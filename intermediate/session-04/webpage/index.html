@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 4 — RAG : donner de la mémoire au modèle | Applied AI</title>
+<style>
+  :root{
+    --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A;
+    --teal-light:#E9F6F3; --bg:#F4F7F6;
+    --white:#FFFFFF; --border:#D8E2DF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Segoe UI', system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6;}
+  header{background:var(--ink); color:var(--white); padding:28px 24px; text-align:center;}
+  header h1{font-size:1.6rem; margin-bottom:6px;}
+  header p{color:#AEC8C3; font-size:.95rem;}
+  header .badge{display:inline-block; background:var(--teal); color:#fff; padding:2px 12px; border-radius:12px; font-size:.8rem; margin-bottom:10px;}
+  main{max-width:1060px; margin:0 auto; padding:24px 16px 60px;}
+
+  nav.tabs{display:flex; gap:8px; margin:20px 0; flex-wrap:wrap;}
+  .tab-btn{flex:1; min-width:200px; padding:14px 10px; border:2px solid var(--border); background:var(--white); border-radius:10px; cursor:pointer; font-size:.95rem; font-weight:600; color:var(--ink); transition:all .2s;}
+  .tab-btn:hover{border-color:var(--teal);}
+  .tab-btn.active{background:var(--teal); color:#fff; border-color:var(--teal);}
+  .panel{display:none; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:24px;}
+  .panel.active{display:block;}
+  .panel h2{color:var(--teal); font-size:1.25rem; margin-bottom:6px;}
+  .panel .intro{color:#4A5568; font-size:.92rem; margin-bottom:18px;}
+
+  .hint{background:var(--teal-light); border-left:4px solid var(--teal); padding:10px 14px; border-radius:0 8px 8px 0; font-size:.88rem; margin:14px 0;}
+  .warn{background:#FBF0E8; border-left:4px solid var(--copper); padding:10px 14px; border-radius:0 8px 8px 0; font-size:.88rem; margin:14px 0;}
+
+  input[type=text], textarea{width:100%; padding:11px 14px; border:2px solid var(--border); border-radius:8px; font-size:.95rem; font-family:inherit; background:#fff; color:var(--ink);}
+  input[type=text]:focus, textarea:focus{outline:none; border-color:var(--teal);}
+  button.action{background:var(--teal); color:#fff; border:none; padding:11px 22px; border-radius:8px; font-size:.95rem; font-weight:600; cursor:pointer; transition:background .2s;}
+  button.action:hover{background:#0A5F54;}
+  button.action:disabled{background:#9BB8B2; cursor:not-allowed;}
+  button.ghost{background:transparent; color:var(--teal); border:2px solid var(--teal); padding:9px 18px; border-radius:8px; font-weight:600; cursor:pointer;}
+  button.ghost:hover{background:var(--teal-light);}
+  .preset{background:var(--teal-light); border:1px solid var(--teal); color:var(--teal); padding:6px 12px; border-radius:16px; font-size:.82rem; cursor:pointer; margin:3px;}
+  .preset:hover{background:var(--teal); color:#fff;}
+
+  /* Pipeline steps */
+  .step{border:2px solid var(--border); border-radius:10px; margin:14px 0; overflow:hidden; opacity:.45; transition:opacity .4s;}
+  .step.on{opacity:1; border-color:var(--teal);}
+  .step-head{background:var(--teal-light); padding:10px 16px; font-weight:700; display:flex; align-items:center; gap:10px;}
+  .step.on .step-head{background:var(--teal); color:#fff;}
+  .step-num{display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--ink); color:#fff; align-items:center; justify-content:center; font-size:.85rem; flex-shrink:0;}
+  .step-body{padding:14px 16px; font-size:.9rem; display:none;}
+  .step.on .step-body{display:block;}
+
+  .vec{font-family:'Consolas','Menlo',monospace; background:var(--ink); color:#7EE3D0; padding:10px 14px; border-radius:8px; font-size:.82rem; word-break:break-all; margin:8px 0;}
+  .chunk-card{border:1px solid var(--border); border-radius:8px; padding:10px 14px; margin:8px 0; background:#FAFCFB;}
+  .chunk-card.retrieved{border-color:var(--teal); background:var(--teal-light);}
+  .chunk-card .meta{font-size:.75rem; color:var(--copper); font-weight:600; margin-bottom:4px;}
+  .simbar{height:8px; background:#E2E8E6; border-radius:4px; overflow:hidden; margin-top:6px;}
+  .simbar>div{height:100%; background:var(--teal); border-radius:4px; transition:width .8s;}
+  .simscore{font-size:.78rem; color:var(--teal); font-weight:700;}
+  .promptbox{background:#FDFBF7; border:2px dashed var(--copper); border-radius:8px; padding:14px; font-family:'Consolas',monospace; font-size:.82rem; white-space:pre-wrap; margin:8px 0;}
+  .promptbox .ctx{background:var(--teal-light); display:block; border-radius:4px; padding:4px 8px; margin:4px 0;}
+  .answer{background:var(--teal-light); border-radius:8px; padding:16px; font-size:.95rem; border-left:4px solid var(--teal);}
+  .answer.refuse{background:#FBF0E8; border-left-color:var(--copper);}
+  .cite{font-size:.78rem; color:var(--copper); font-weight:600;}
+
+  /* Chunking */
+  .chunk-controls{display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin:14px 0;}
+  .chunk-controls label{font-size:.88rem; font-weight:600;}
+  .chunk-controls select, .chunk-controls input[type=range]{cursor:pointer;}
+  select{padding:8px 12px; border:2px solid var(--border); border-radius:8px; font-size:.9rem; background:#fff; color:var(--ink);}
+  .chunk-view{margin-top:14px;}
+  .cv-chunk{border-radius:8px; padding:10px 14px; margin:8px 0; font-size:.86rem; border:1px solid;}
+  .cv-chunk .cv-label{font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px;}
+  .cv-overlap{background:#F3E3D6; border-radius:3px; padding:0 2px;}
+  .stat-row{display:flex; gap:12px; flex-wrap:wrap; margin:12px 0;}
+  .stat{background:var(--teal-light); border-radius:8px; padding:10px 18px; text-align:center;}
+  .stat b{display:block; font-size:1.4rem; color:var(--teal);}
+  .stat span{font-size:.78rem; color:#4A5568;}
+
+  /* Similarity explorer */
+  #simCanvas{border:2px solid var(--border); border-radius:10px; background:#fff; cursor:pointer; display:block; max-width:100%;}
+  .sim-result{margin-top:14px;}
+  .sim-gauge{height:22px; background:#E2E8E6; border-radius:11px; overflow:hidden; position:relative; margin:8px 0;}
+  .sim-gauge>div{height:100%; background:linear-gradient(90deg, var(--copper), var(--teal)); transition:width .6s; border-radius:11px;}
+  .sim-gauge span{position:absolute; right:10px; top:0; line-height:22px; font-size:.8rem; font-weight:700; color:var(--ink);}
+  .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:.8rem; margin-top:10px;}
+  .legend i{display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:4px;}
+
+  footer{text-align:center; padding:22px; color:#71808C; font-size:.82rem;}
+  @media(max-width:640px){ .tab-btn{min-width:100%;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Applied AI · Niveau intermédiaire · Session 4</div>
+  <h1>RAG : donner de la mémoire au modèle</h1>
+  <p>RAG = <em>Retrieval-Augmented Generation</em>, c'est-à-dire Génération Augmentée par la Récupération — chaque question devient un examen à livre ouvert.</p>
+</header>
+
+<main>
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="pipeline">🔎 Simulateur de pipeline RAG</button>
+  <button class="tab-btn" data-tab="chunking">✂️ Visualiseur de chunking</button>
+  <button class="tab-btn" data-tab="similarity">📐 Explorateur de similarité</button>
+</nav>
+
+<!-- ==================== TAB 1 : PIPELINE ==================== -->
+<section class="panel active" id="tab-pipeline">
+  <h2>Simulateur de pipeline RAG</h2>
+  <p class="intro">Posez une question sur la base documentaire fictive d'une entreprise (règlement intérieur, accord télétravail, politique de frais, notes de version). Le simulateur déroule les 4 étapes du pipeline de requête, une à une.</p>
+
+  <div class="hint">💡 <b>Base indexée (ingestion déjà faite, hors ligne) :</b> 8 chunks issus de 4 documents internes. L'ingestion — découper, vectoriser, indexer — a eu lieu <em>avant</em> ; vous ne voyez ici que le pipeline de requête (en ligne).</div>
+
+  <div style="margin:14px 0;">
+    <input type="text" id="ragQuestion" placeholder="Ex. : Combien de jours de télétravail par semaine ?" />
+    <div style="margin-top:8px;">
+      <button class="preset" data-q="Combien de jours de télétravail par semaine ?">Télétravail</button>
+      <button class="preset" data-q="Quel est le plafond de remboursement pour un hôtel à l'étranger ?">Frais d'hôtel</button>
+      <button class="preset" data-q="Que corrige la version 12.3 ?">Version 12.3</button>
+      <button class="preset" data-q="Combien de jours de congé paternité ?">Congé paternité</button>
+      <button class="preset" data-q="Quelle est la politique tarifaire pour les ONG ?">❓ Question sans réponse</button>
+    </div>
+    <div style="margin-top:12px; display:flex; gap:10px;">
+      <button class="action" id="ragRun">▶ Lancer le pipeline</button>
+      <button class="ghost" id="ragReset">Réinitialiser</button>
+    </div>
+  </div>
+
+  <div class="step" id="step1">
+    <div class="step-head"><span class="step-num">1</span> Vectorisation de la question (embedding)</div>
+    <div class="step-body" id="step1body"></div>
+  </div>
+  <div class="step" id="step2">
+    <div class="step-head"><span class="step-num">2</span> Récupération : les k chunks les plus proches (ici k = 3)</div>
+    <div class="step-body" id="step2body"></div>
+  </div>
+  <div class="step" id="step3">
+    <div class="step-head"><span class="step-num">3</span> Assemblage du prompt : instruction + contexte + question</div>
+    <div class="step-body" id="step3body"></div>
+  </div>
+  <div class="step" id="step4">
+    <div class="step-head"><span class="step-num">4</span> Génération de la réponse</div>
+    <div class="step-body" id="step4body"></div>
+  </div>
+
+  <div class="warn">⚠ <b>Simulation pédagogique :</b> les vecteurs affichés sont simplifiés (8 dimensions au lieu de centaines ou milliers ⚠) et la « génération » est simulée. Dans un vrai système, chaque étape est assurée par un modèle d'embedding et un LLM réels — mais la logique du pipeline est exactement celle-ci.</div>
+</section>
+
+<!-- ==================== TAB 2 : CHUNKING ==================== -->
+<section class="panel" id="tab-chunking">
+  <h2>Visualiseur de chunking</h2>
+  <p class="intro">Collez un texte (ou utilisez l'exemple) et comparez trois stratégies de découpage. Observez ce que chaque stratégie casse — ou préserve.</p>
+
+  <textarea id="chunkText" rows="9"></textarea>
+  <div style="margin-top:8px;"><button class="ghost" id="chunkExample">↺ Recharger le texte d'exemple</button></div>
+
+  <div class="chunk-controls">
+    <label>Stratégie :
+      <select id="chunkStrategy">
+        <option value="fixed">Taille fixe (caractères)</option>
+        <option value="fixedOverlap">Taille fixe + chevauchement</option>
+        <option value="structure" selected>Découpe structurelle (paragraphes)</option>
+      </select>
+    </label>
+    <label id="sizeCtl">Taille : <input type="range" id="chunkSize" min="80" max="600" value="220" step="20"> <span id="chunkSizeVal">220</span> car.</label>
+    <label id="ovlCtl" style="display:none;">Chevauchement : <input type="range" id="chunkOverlap" min="0" max="40" value="15" step="5"> <span id="chunkOverlapVal">15</span> %</label>
+  </div>
+
+  <div class="stat-row" id="chunkStats"></div>
+  <div class="chunk-view" id="chunkView"></div>
+
+  <div class="hint">💡 <b>À observer :</b> en taille fixe, le tableau des barèmes est coupé en plein milieu — une ligne « 130 € / nuit » sans en-tête ne veut plus rien dire. La découpe structurelle respecte les sections et garde le tableau entier. Le chevauchement (surligné en <span class="cv-overlap">cuivre</span>) évite qu'une phrase-frontière disparaisse des deux chunks.</div>
+</section>
+
+<!-- ==================== TAB 3 : SIMILARITY ==================== -->
+<section class="panel" id="tab-similarity">
+  <h2>Explorateur de similarité vectorielle</h2>
+  <p class="intro">Rappel de la Session 1 : <b>le sens devient géométrie</b>. Chaque mot est un point (ici en 2 dimensions pour la lisibilité ; en réalité des centaines ⚠). Cliquez sur <b>deux mots</b> pour mesurer leur similarité cosinus — le cosinus de l'angle entre leurs vecteurs.</p>
+
+  <canvas id="simCanvas" width="1000" height="520"></canvas>
+  <div class="legend">
+    <span><i style="background:#0F7A6C"></i>Travail &amp; RH</span>
+    <span><i style="background:#B4612A"></i>Finance</span>
+    <span><i style="background:#1A2230"></i>Technique</span>
+    <span><i style="background:#71808C"></i>Codes exacts (⚠ pièges)</span>
+  </div>
+  <div class="sim-result" id="simResult">
+    <div class="hint">Cliquez sur deux points pour comparer. Suggestions : <b>congés</b> vs <b>vacances</b> (proches), puis <b>ERR-4471</b> vs <b>ERR-4472</b> (le piège des codes).</div>
+  </div>
+</section>
+
+<footer>Applied AI — Yann Isola · Session 4 : RAG · Page autonome, fonctionne hors ligne.</footer>
+</main>
+
+<script>
+/* ============ Tabs ============ */
+document.querySelectorAll('.tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('tab-'+b.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============ TAB 1 : Pipeline simulator ============ */
+const CORPUS = [
+  {id:"C1", source:"Accord télétravail 2025", section:"Art. 3", date:"2025-01", text:"Chaque collaborateur éligible peut effectuer jusqu'à 3 jours de télétravail par semaine, après validation du manager. Les jours sont déclarés dans l'outil RH au plus tard la veille.", kw:["télétravail","jours","semaine","manager","distance","remote","maison","domicile"]},
+  {id:"C2", source:"Accord télétravail 2025", section:"Art. 5", date:"2025-01", text:"Les nouveaux embauchés ne sont éligibles au télétravail qu'après 3 mois d'ancienneté, sauf accord exceptionnel de la direction.", kw:["télétravail","nouveaux","embauchés","ancienneté","éligible","onboarding"]},
+  {id:"C3", source:"Politique de frais v3.2", section:"§2 Barèmes", date:"2026-03", text:"Plafonds de remboursement : repas en déplacement 25 €, hôtel en France 130 €/nuit, hôtel à l'étranger 180 €/nuit, indemnité kilométrique 0,52 €/km. Justificatifs obligatoires.", kw:["plafond","remboursement","hôtel","étranger","france","frais","repas","nuit","kilométrique","berlin","déplacement","note"]},
+  {id:"C4", source:"Politique de frais v3.2", section:"§3 Invitations", date:"2026-03", text:"Les invitations de clients sont plafonnées à 60 € par convive. Au-delà de 500 € au total, validation du directeur commercial requise (formulaire REP-07).", kw:["invitation","client","convive","plafond","commercial","restaurant","repas"]},
+  {id:"C5", source:"Note de version 12.3", section:"Correctifs", date:"2026-05", text:"La version 12.3 corrige l'erreur ERR-4471 (échec de synchronisation SSO) et améliore l'export CSV des rapports. Mise à jour recommandée pour tous les clients en 12.x.", kw:["version","12.3","corrige","err-4471","sso","export","csv","correctif","synchronisation","erreur"]},
+  {id:"C6", source:"Règlement intérieur", section:"Ch. 4 Congés", date:"2022-06", text:"Les congés payés sont de 25 jours ouvrés par an, plus les jours de RTT selon l'accord en vigueur. Le congé paternité est de 28 jours calendaires.", kw:["congés","payés","paternité","rtt","jours","vacances","absence","naissance"]},
+  {id:"C7", source:"Avenant congés 2025", section:"Art. 1", date:"2025-09", text:"Le congé paternité est porté à 32 jours calendaires à compter du 1er janvier 2026, dont 10 jours obligatoires à la naissance. Cet avenant remplace le chapitre 4 du règlement intérieur sur ce point.", kw:["congé","paternité","32","jours","naissance","avenant","2026","père","enfant"]},
+  {id:"C8", source:"Guide d'onboarding", section:"Semaine 1", date:"2024-11", text:"À l'arrivée : récupération du badge et du matériel, signature de la charte informatique, présentation de l'équipe. Le parcours de formation obligatoire dure deux semaines.", kw:["onboarding","arrivée","badge","matériel","charte","formation","équipe","nouveau","intégration"]},
+];
+
+const ANSWERS = {
+  "C1":"D'après l'<b>Accord télétravail 2025 (Art. 3)</b>, vous pouvez effectuer <b>jusqu'à 3 jours de télétravail par semaine</b>, après validation de votre manager. Les jours doivent être déclarés dans l'outil RH au plus tard la veille. <br><span class='cite'>Sources : Accord télétravail 2025, Art. 3 · Art. 5</span>",
+  "C3":"Selon la <b>Politique de frais v3.2 (§2 Barèmes)</b>, le plafond pour un hôtel <b>à l'étranger est de 180 € par nuit</b> (contre 130 € en France), sur présentation d'une facture nominative. <br><span class='cite'>Source : Politique de frais v3.2, §2</span>",
+  "C5":"D'après la <b>Note de version 12.3</b>, cette version <b>corrige l'erreur ERR-4471</b> (échec de synchronisation SSO — Single Sign-On, authentification unique) et améliore l'export CSV des rapports. Mise à jour recommandée pour tous les clients en 12.x. <br><span class='cite'>Source : Note de version 12.3, Correctifs</span>",
+  "C7":"Selon l'<b>Avenant congés 2025 (Art. 1)</b>, le congé paternité est de <b>32 jours calendaires</b> depuis le 1er janvier 2026, dont 10 jours obligatoires à la naissance. ⚠ Nota : le Règlement intérieur (2022) indique encore 28 jours, mais l'avenant, plus récent, le remplace sur ce point. <br><span class='cite'>Sources : Avenant congés 2025, Art. 1 (prioritaire) · Règlement intérieur, Ch. 4</span>",
+};
+
+function hashCode(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}return h;}
+function fakeVec(text){
+  const v=new Array(8).fill(0);
+  text.toLowerCase().split(/[^a-zà-ÿ0-9\-\.]+/).filter(w=>w.length>2).forEach(w=>{
+    const h=hashCode(w);
+    for(let d=0;d<8;d++){ v[d]+= Math.sin(h*(d+1)*0.37); }
+  });
+  const n=Math.hypot(...v)||1;
+  return v.map(x=>x/n);
+}
+function scoreChunk(question, chunk){
+  const qw=question.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z0-9\-\.]+/).filter(w=>w.length>2);
+  const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  let hits=0;
+  qw.forEach(w=>{
+    if(chunk.kw.some(k=>norm(k).includes(w)||w.includes(norm(k)))) hits++;
+  });
+  const base=hits/Math.max(qw.length,3);
+  return Math.min(0.97, 0.18 + base*0.95 + (hashCode(question+chunk.id)%100)/2500);
+}
+
+const steps=[1,2,3,4].map(i=>document.getElementById('step'+i));
+function resetPipeline(){
+  steps.forEach(s=>s.classList.remove('on'));
+  [1,2,3,4].forEach(i=>document.getElementById('step'+i+'body').innerHTML='');
+}
+document.getElementById('ragReset').addEventListener('click',resetPipeline);
+document.querySelectorAll('.preset').forEach(p=>p.addEventListener('click',()=>{
+  document.getElementById('ragQuestion').value=p.dataset.q; resetPipeline();
+}));
+
+document.getElementById('ragRun').addEventListener('click',()=>{
+  const q=document.getElementById('ragQuestion').value.trim();
+  if(!q){alert("Saisissez une question (ou choisissez un exemple).");return;}
+  resetPipeline();
+  const btn=document.getElementById('ragRun'); btn.disabled=true;
+
+  // Step 1 : embedding
+  setTimeout(()=>{
+    steps[0].classList.add('on');
+    const v=fakeVec(q);
+    document.getElementById('step1body').innerHTML=
+      `<p>La question est transformée en vecteur par le <b>même modèle d'embedding</b> que celui utilisé pour les chunks à l'ingestion — condition pour que question et chunks vivent dans le même espace géométrique.</p>
+       <div class="vec">« ${q} »<br>→ [ ${v.map(x=>x.toFixed(3)).join(", ")} ]  <span style="color:#B98">(8 dimensions affichées — en réalité des centaines ⚠)</span></div>`;
+  },200);
+
+  // Step 2 : retrieval
+  const scored=CORPUS.map(c=>({c, s:scoreChunk(q,c)})).sort((a,b)=>b.s-a.s);
+  const top=scored.slice(0,3);
+  const best=top[0].s;
+  setTimeout(()=>{
+    steps[1].classList.add('on');
+    let html=`<p>L'index vectoriel renvoie les <b>k = 3</b> chunks dont les vecteurs sont les plus proches de celui de la question (similarité cosinus) :</p>`;
+    scored.forEach(({c,s},i)=>{
+      const r=i<3;
+      html+=`<div class="chunk-card ${r?'retrieved':''}">
+        <div class="meta">${r?'✅ RÉCUPÉRÉ · ':''}${c.source} — ${c.section} · ${c.date}</div>
+        <div>${c.text}</div>
+        <div class="simbar"><div style="width:0%" data-w="${(s*100).toFixed(0)}"></div></div>
+        <span class="simscore">similarité ≈ ${s.toFixed(2)}</span>
+      </div>`;
+    });
+    document.getElementById('step2body').innerHTML=html;
+    requestAnimationFrame(()=>document.querySelectorAll('#step2body .simbar>div').forEach(d=>d.style.width=d.dataset.w+'%'));
+  },900);
+
+  // Step 3 : prompt assembly
+  setTimeout(()=>{
+    steps[2].classList.add('on');
+    const ctx=top.map(({c})=>`<span class="ctx">[${c.source} — ${c.section}] ${c.text}</span>`).join("");
+    document.getElementById('step3body').innerHTML=
+      `<p>Le prompt final = <b>instruction de cadrage</b> + <b>chunks récupérés</b> + <b>question</b>. C'est ce texte — et lui seul — que le modèle voit :</p>
+       <div class="promptbox">Tu es un assistant interne. Réponds <b>uniquement</b> à partir du contexte ci-dessous. Cite tes sources. Si la réponse ne s'y trouve pas, dis-le clairement.
+
+--- CONTEXTE ---${ctx}--- FIN DU CONTEXTE ---
+
+Question : ${q}</div>`;
+  },1900);
+
+  // Step 4 : generation
+  setTimeout(()=>{
+    steps[3].classList.add('on');
+    let html;
+    if(best<0.42){
+      html=`<div class="answer refuse">🚫 <b>« Je ne trouve pas cette information dans les documents fournis. »</b><br><br>
+      Les chunks récupérés ont une similarité trop faible : l'information demandée est <b>absente de l'index</b>. Grâce à l'instruction « réponds uniquement à partir du contexte », le modèle <b>refuse élégamment</b> au lieu d'inventer une réponse plausible. <b>Ce refus est un succès, pas un échec</b> — c'est un mode d'échec de la <em>récupération</em> (document manquant), pas du modèle.</div>`;
+    } else {
+      const key=top[0].c.id;
+      const canned=ANSWERS[key];
+      html=`<div class="answer">${canned || `D'après <b>${top[0].c.source} (${top[0].c.section})</b> : ${top[0].c.text} <br><span class='cite'>Source : ${top[0].c.source}, ${top[0].c.section}</span>`}</div>
+      <p style="margin-top:10px;font-size:.85rem;color:#4A5568;">La réponse est <b>ancrée dans les chunks</b> et cite ses sources — l'utilisateur peut vérifier. C'est l'examen à livre ouvert.</p>`;
+    }
+    document.getElementById('step4body').innerHTML=html;
+    document.getElementById('ragRun').disabled=false;
+  },2900);
+});
+
+/* ============ TAB 2 : Chunking visualizer ============ */
+const EXAMPLE_TEXT=`Politique de remboursement des frais professionnels — v3.2
+
+1. Principes généraux
+Tout collaborateur peut demander le remboursement des frais engagés dans le cadre de ses missions. Les demandes se font via l'outil NotaFrais dans un délai de 30 jours après la dépense. Passé ce délai, la demande est refusée sauf dérogation du manager.
+
+2. Barèmes de remboursement
+Type de frais | Plafond | Justificatif
+Repas (déplacement) | 25 € | Ticket
+Hôtel (France) | 130 €/nuit | Facture nominative
+Hôtel (étranger) | 180 €/nuit | Facture nominative
+Kilomètres | 0,52 €/km | Relevé de trajet
+Ces plafonds sont révisés chaque année en janvier. Les dépassements doivent être validés avant la dépense.
+
+3. Cas particuliers
+Les invitations de clients suivent une procédure distincte : le formulaire REP-07 doit être joint, avec la liste des invités. Le plafond est de 60 € par convive. Au-delà de 500 € au total, validation du directeur commercial.
+
+4. Contact
+Service comptabilité, comptes@exemple.fr, poste 4412.`;
+
+const chunkTextEl=document.getElementById('chunkText');
+chunkTextEl.value=EXAMPLE_TEXT;
+document.getElementById('chunkExample').addEventListener('click',()=>{chunkTextEl.value=EXAMPLE_TEXT; renderChunks();});
+
+const CHUNK_COLORS=[["#0F7A6C","#E9F6F3"],["#B4612A","#FBF0E8"],["#1A2230","#EDF0F4"],["#5B7A99","#EEF3F8"],["#7A5E0F","#F8F4E6"],["#7A0F5B","#F8E9F3"]];
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function makeChunks(text, strategy, size, overlapPct){
+  if(strategy==="structure"){
+    return text.split(/\n\s*\n/).map(p=>({text:p.trim(), overlapLen:0})).filter(p=>p.text);
+  }
+  const chunks=[]; const step= strategy==="fixedOverlap" ? Math.max(20, Math.round(size*(1-overlapPct/100))) : size;
+  const ovl= strategy==="fixedOverlap" ? size-step : 0;
+  for(let i=0;i<text.length;i+=step){
+    const t=text.slice(i, i+size);
+    if(t.trim()) chunks.push({text:t, overlapLen: i>0?ovl:0});
+    if(i+size>=text.length) break;
+  }
+  return chunks;
+}
+
+function renderChunks(){
+  const text=chunkTextEl.value;
+  const strategy=document.getElementById('chunkStrategy').value;
+  const size=+document.getElementById('chunkSize').value;
+  const ovl=+document.getElementById('chunkOverlap').value;
+  document.getElementById('sizeCtl').style.display = strategy==="structure"?"none":"inline";
+  document.getElementById('ovlCtl').style.display = strategy==="fixedOverlap"?"inline":"none";
+
+  const chunks=makeChunks(text, strategy, size, ovl);
+  const sizes=chunks.map(c=>c.text.length);
+  const avg=sizes.length?Math.round(sizes.reduce((a,b)=>a+b,0)/sizes.length):0;
+  document.getElementById('chunkStats').innerHTML=
+    `<div class="stat"><b>${chunks.length}</b><span>chunks</span></div>
+     <div class="stat"><b>${avg}</b><span>car. en moyenne</span></div>
+     <div class="stat"><b>${sizes.length?Math.min(...sizes):0}–${sizes.length?Math.max(...sizes):0}</b><span>min–max</span></div>`;
+
+  document.getElementById('chunkView').innerHTML=chunks.map((c,i)=>{
+    const [fg,bg]=CHUNK_COLORS[i%CHUNK_COLORS.length];
+    let body;
+    if(c.overlapLen>0){
+      body=`<span class="cv-overlap">${esc(c.text.slice(0,c.overlapLen))}</span>${esc(c.text.slice(c.overlapLen))}`;
+    } else body=esc(c.text);
+    return `<div class="cv-chunk" style="border-color:${fg};background:${bg};">
+      <div class="cv-label" style="color:${fg};">Chunk ${i+1} · ${c.text.length} car.${c.overlapLen>0?` · dont ${c.overlapLen} car. de chevauchement`:''}</div>
+      <div style="white-space:pre-wrap;">${body}</div></div>`;
+  }).join("");
+}
+['chunkStrategy','chunkSize','chunkOverlap'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',()=>{
+    document.getElementById('chunkSizeVal').textContent=document.getElementById('chunkSize').value;
+    document.getElementById('chunkOverlapVal').textContent=document.getElementById('chunkOverlap').value;
+    renderChunks();
+  });
+});
+chunkTextEl.addEventListener('input',renderChunks);
+renderChunks();
+
+/* ============ TAB 3 : Similarity explorer ============ */
+const WORDS=[
+  {w:"congés",       x:0.80, y:0.72, g:0},
+  {w:"vacances",     x:0.84, y:0.66, g:0},
+  {w:"télétravail",  x:0.66, y:0.80, g:0},
+  {w:"salaire",      x:0.72, y:0.45, g:0},
+  {w:"embauche",     x:0.60, y:0.62, g:0},
+  {w:"facture",      x:0.30, y:0.30, g:1},
+  {w:"remboursement",x:0.38, y:0.36, g:1},
+  {w:"budget",       x:0.24, y:0.40, g:1},
+  {w:"plafond",      x:0.33, y:0.44, g:1},
+  {w:"serveur",      x:-0.55, y:0.55, g:2},
+  {w:"base de données", x:-0.65, y:0.45, g:2},
+  {w:"sauvegarde",   x:-0.48, y:0.62, g:2},
+  {w:"synchronisation", x:-0.60, y:0.68, g:2},
+  {w:"ERR-4471",     x:-0.20, y:-0.62, g:3},
+  {w:"ERR-4472",     x:-0.16, y:-0.66, g:3},
+  {w:"REF-2024-8812",x:-0.26, y:-0.58, g:3},
+];
+const GROUP_COLORS=["#0F7A6C","#B4612A","#1A2230","#71808C"];
+const cv=document.getElementById('simCanvas'), cx=cv.getContext('2d');
+let selected=[];
+
+function toPx(p){ return {x: cv.width/2 + p.x*(cv.width/2-70), y: cv.height/2 - p.y*(cv.height/2-50)}; }
+function drawSim(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  // axes
+  cx.strokeStyle="#D8E2DF"; cx.lineWidth=1;
+  cx.beginPath(); cx.moveTo(cv.width/2,10); cx.lineTo(cv.width/2,cv.height-10); cx.stroke();
+  cx.beginPath(); cx.moveTo(10,cv.height/2); cx.lineTo(cv.width-10,cv.height/2); cx.stroke();
+  cx.fillStyle="#9BB0AB"; cx.font="12px sans-serif";
+  cx.fillText("espace sémantique (projection 2D — en réalité des centaines de dimensions ⚠)", 18, 24);
+  // vectors of selected
+  selected.forEach(i=>{
+    const p=toPx(WORDS[i]);
+    cx.strokeStyle=GROUP_COLORS[WORDS[i].g]; cx.lineWidth=2; cx.setLineDash([6,4]);
+    cx.beginPath(); cx.moveTo(cv.width/2,cv.height/2); cx.lineTo(p.x,p.y); cx.stroke(); cx.setLineDash([]);
+  });
+  // points
+  WORDS.forEach((wd,i)=>{
+    const p=toPx(wd);
+    cx.beginPath(); cx.arc(p.x,p.y, selected.includes(i)?10:7, 0, 7);
+    cx.fillStyle=GROUP_COLORS[wd.g]; cx.fill();
+    if(selected.includes(i)){ cx.lineWidth=3; cx.strokeStyle="#B4612A"; cx.stroke(); }
+    cx.fillStyle="#1A2230"; cx.font=(selected.includes(i)?"bold ":"")+"13px sans-serif";
+    cx.fillText(wd.w, p.x+12, p.y+4);
+  });
+}
+function cosine(a,b){
+  const dot=a.x*b.x+a.y*b.y, na=Math.hypot(a.x,a.y), nb=Math.hypot(b.x,b.y);
+  return dot/(na*nb||1);
+}
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect();
+  const mx=(e.clientX-r.left)*(cv.width/r.width), my=(e.clientY-r.top)*(cv.height/r.height);
+  let hit=-1;
+  WORDS.forEach((wd,i)=>{ const p=toPx(wd); if(Math.hypot(p.x-mx,p.y-my)<16) hit=i; });
+  if(hit<0) return;
+  if(selected.includes(hit)) selected=selected.filter(i=>i!==hit);
+  else { selected.push(hit); if(selected.length>2) selected.shift(); }
+  drawSim();
+  const res=document.getElementById('simResult');
+  if(selected.length===2){
+    const [a,b]=selected.map(i=>WORDS[i]);
+    const c=cosine(a,b);
+    const pct=Math.max(0,(c+1)/2*100);
+    let verdict, extra="";
+    if(c>0.93) verdict="🟢 Quasi-synonymes dans cet espace : une recherche vectorielle les rapprochera fortement.";
+    else if(c>0.7) verdict="🟡 Même champ sémantique : proches, mais distinguables.";
+    else if(c>0.2) verdict="🟠 Faiblement liés.";
+    else verdict="🔴 Sens très différents (voire opposés dans cet espace).";
+    if(a.g===3 && b.g===3){
+      extra=`<div class="warn">⚠ <b>Le piège des codes exacts :</b> « ${a.w} » et « ${b.w} » sont quasi identiques pour l'embedding (similarité ${c.toFixed(2)}) alors qu'ils désignent des choses <b>totalement différentes</b>. C'est exactement pourquoi on ajoute une <b>recherche par mots-clés</b> (recherche hybride) : elle seule distingue les chaînes exactes.</div>`;
+    }
+    res.innerHTML=`<p><b>${a.w}</b> ↔ <b>${b.w}</b> — similarité cosinus : <b>${c.toFixed(2)}</b></p>
+      <div class="sim-gauge"><div style="width:${pct}%"></div><span>${c.toFixed(2)}</span></div>
+      <p style="font-size:.9rem;">${verdict}</p>${extra}`;
+  } else {
+    res.innerHTML=`<div class="hint">Sélectionnez un second mot pour mesurer la similarité.</div>`;
+  }
+});
+drawSim();
+</script>
+</body>
+</html>
