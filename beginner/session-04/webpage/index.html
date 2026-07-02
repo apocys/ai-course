@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 4 — L'art de parler à l'IA (prompting)</title>
+<style>
+  :root {
+    --ink: #1A2230;
+    --teal: #0F7A6C;
+    --amber: #B4612A;
+    --mint: #E9F6F3;
+    --paper: #F4F7F6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--ink);
+    color: var(--mint);
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  header h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+  header p.sub { opacity: 0.85; margin-top: 0.5rem; }
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    background: var(--ink);
+    padding: 0 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  nav.tabs button {
+    background: transparent;
+    color: var(--mint);
+    border: 2px solid var(--teal);
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  nav.tabs button:hover { background: rgba(15,122,108,0.35); }
+  nav.tabs button.active { background: var(--teal); color: #fff; }
+  main { max-width: 980px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+  section.panel { display: none; animation: fadeIn 0.35s ease; }
+  section.panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  h2 { color: var(--teal); margin-bottom: 0.4rem; font-size: 1.6rem; }
+  p.lead { margin-bottom: 1.4rem; color: #3d4757; }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 10px rgba(26,34,48,0.08);
+    margin-bottom: 1.3rem;
+  }
+  .card h3 { color: var(--ink); margin-bottom: 0.6rem; }
+  textarea {
+    width: 100%;
+    min-height: 110px;
+    border: 2px solid #cfdedb;
+    border-radius: 10px;
+    padding: 0.8rem;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    background: var(--paper);
+  }
+  textarea:focus { outline: none; border-color: var(--teal); }
+  button.btn {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+    margin-top: 0.8rem;
+  }
+  button.btn:hover { background: #0c635a; transform: translateY(-2px); }
+  button.btn.amber { background: var(--amber); }
+  button.btn.amber:hover { background: #96501f; }
+  button.btn.ghost {
+    background: transparent;
+    color: var(--teal);
+    border: 2px solid var(--teal);
+  }
+  button.btn.ghost:hover { background: var(--mint); }
+  .ing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+  .ing {
+    border: 2px solid #d8e5e2;
+    border-radius: 12px;
+    padding: 0.9rem;
+    text-align: center;
+    background: var(--paper);
+    transition: all 0.3s;
+  }
+  .ing .emoji { font-size: 1.8rem; }
+  .ing .name { font-weight: 700; margin-top: 0.2rem; }
+  .ing .status { font-size: 0.85rem; margin-top: 0.3rem; color: #7a8595; }
+  .ing.ok { border-color: var(--teal); background: var(--mint); }
+  .ing.ok .status { color: var(--teal); font-weight: 600; }
+  .ing.missing { border-color: #e3c4ad; background: #fbf3ec; }
+  .ing.missing .status { color: var(--amber); font-weight: 600; }
+  .score-wrap { text-align: center; margin-top: 1.2rem; }
+  .score-big { font-size: 2.6rem; font-weight: 800; color: var(--teal); }
+  .score-label { font-size: 1.05rem; font-weight: 600; }
+  .tips {
+    background: var(--mint);
+    border-left: 5px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    padding: 0.9rem 1.1rem;
+    margin-top: 1rem;
+  }
+  .tips ul { margin-left: 1.2rem; }
+  .tips li { margin: 0.3rem 0; }
+  .examples-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+  .chip {
+    background: var(--mint);
+    border: 1.5px solid var(--teal);
+    color: var(--teal);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .chip:hover { background: var(--teal); color: #fff; }
+  /* Gallery */
+  .gallery-item { margin-bottom: 1.5rem; }
+  .toggle-row { display: flex; gap: 0.6rem; margin: 0.8rem 0; }
+  .toggle-row button {
+    flex: 1;
+    padding: 0.6rem;
+    border-radius: 10px;
+    border: 2px solid #d8e5e2;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .toggle-row button.bad-active { background: #fbf3ec; border-color: var(--amber); color: var(--amber); }
+  .toggle-row button.good-active { background: var(--mint); border-color: var(--teal); color: var(--teal); }
+  .prompt-box {
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.7rem;
+  }
+  .prompt-box.bad { background: #fbf3ec; border: 2px dashed var(--amber); }
+  .prompt-box.good { background: var(--mint); border: 2px solid var(--teal); }
+  .response-box {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    border: 1.5px solid #dde7e4;
+    white-space: pre-line;
+    font-size: 0.95rem;
+  }
+  .response-box .rlabel {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7a8595;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+  /* Builder */
+  .builder-grid { display: grid; gap: 1rem; }
+  .builder-step {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    gap: 0.8rem;
+    align-items: start;
+  }
+  .builder-step .num {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .builder-step label { font-weight: 700; display: block; margin-bottom: 0.3rem; }
+  .builder-step select, .builder-step input[type=text] {
+    width: 100%;
+    padding: 0.6rem 0.7rem;
+    border-radius: 8px;
+    border: 2px solid #cfdedb;
+    font-size: 0.97rem;
+    background: #fff;
+    font-family: inherit;
+  }
+  .builder-step select:focus, .builder-step input[type=text]:focus { outline: none; border-color: var(--teal); }
+  .assembled {
+    background: var(--ink);
+    color: var(--mint);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    margin-top: 1.2rem;
+    font-size: 1.05rem;
+    min-height: 70px;
+  }
+  .assembled em { color: #9fd8cf; font-style: normal; font-size: 0.85rem; display: block; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .footer-note {
+    text-align: center;
+    color: #7a8595;
+    font-size: 0.85rem;
+    margin-top: 2.5rem;
+  }
+  .copied { color: var(--teal); font-weight: 700; margin-left: 0.8rem; }
+  @media (max-width: 600px) {
+    .builder-step { grid-template-columns: 36px 1fr; }
+    .builder-step .num { width: 36px; height: 36px; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">🟢 Applied AI — Débutant — Session 4</span>
+  <h1>🗣️ L'art de parler à l'IA</h1>
+  <p class="sub">Apprenez à écrire des prompts qui obtiennent d'excellentes réponses — Yann Isola</p>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-tab="atelier">🔬 Atelier de prompts</button>
+  <button data-tab="galerie">🖼️ Avant / Après</button>
+  <button data-tab="recette">🧑‍🍳 Fabrique de recettes</button>
+</nav>
+
+<main>
+
+<!-- ============ TAB 1: ATELIER ============ -->
+<section class="panel active" id="atelier">
+  <h2>🔬 L'atelier de prompts</h2>
+  <p class="lead">Écrivez un prompt ci-dessous : l'atelier vérifie s'il contient les <strong>5 ingrédients</strong> et vous donne un score sur 5 avec des conseils !</p>
+
+  <div class="card">
+    <h3>✍️ Votre prompt</h3>
+    <textarea id="promptInput" placeholder="Exemple : Je prépare un exposé pour ma classe de 5ème. Tu es un professeur de sciences. Explique-moi comment se forment les nuages, en 5 étapes numérotées, avec des mots simples."></textarea>
+    <div class="examples-row">
+      <span style="font-size:0.85rem;color:#7a8595;align-self:center;">Essayez :</span>
+      <button class="chip" data-ex="Parle-moi des dinosaures.">Prompt vague 🤒</button>
+      <button class="chip" data-ex="Je suis en 6ème et je découvre les dinosaures. Tu es un paléontologue passionné. Explique-moi pourquoi les dinosaures ont disparu, sous forme de liste de 4 points, en phrases courtes pour un enfant de 11 ans.">Prompt soigné ✨</button>
+    </div>
+    <button class="btn" id="analyzeBtn">🔍 Analyser mon prompt</button>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none;">
+    <h3>📊 Résultat de l'analyse</h3>
+    <div class="ing-grid" id="ingGrid">
+      <div class="ing" data-ing="contexte"><div class="emoji">🌍</div><div class="name">Contexte</div><div class="status">—</div></div>
+      <div class="ing" data-ing="role"><div class="emoji">🎭</div><div class="name">Rôle</div><div class="status">—</div></div>
+      <div class="ing" data-ing="tache"><div class="emoji">🎯</div><div class="name">Tâche</div><div class="status">—</div></div>
+      <div class="ing" data-ing="format"><div class="emoji">📐</div><div class="name">Format</div><div class="status">—</div></div>
+      <div class="ing" data-ing="contraintes"><div class="emoji">🚧</div><div class="name">Contraintes</div><div class="status">—</div></div>
+    </div>
+    <div class="score-wrap">
+      <div class="score-big" id="scoreBig">–/5</div>
+      <div class="score-label" id="scoreLabel"></div>
+    </div>
+    <div class="tips" id="tipsBox" style="display:none;">
+      <strong>💡 Pour améliorer votre prompt :</strong>
+      <ul id="tipsList"></ul>
+    </div>
+  </div>
+
+  <div class="card" style="background:var(--mint);">
+    <h3>ℹ️ Comment ça marche ?</h3>
+    <p>Cet atelier fonctionne <strong>sans Internet</strong> : il cherche des indices dans votre texte (mots comme « tu es… », « liste », « en 3 phrases »…). Ce n'est pas une vraie IA — c'est un <strong>entraîneur</strong> ! Il peut se tromper sur des formulations originales : l'important, c'est de prendre le réflexe des 5 ingrédients. 🧠</p>
+  </div>
+</section>
+
+<!-- ============ TAB 2: GALERIE ============ -->
+<section class="panel" id="galerie">
+  <h2>🖼️ La galerie Avant / Après</h2>
+  <p class="lead">Même sujet, deux prompts. Basculez entre le prompt <strong>vague</strong> 🤒 et le prompt <strong>soigné</strong> ✨ et comparez les réponses (simulées) de l'IA !</p>
+  <div id="galleryContainer"></div>
+</section>
+
+<!-- ============ TAB 3: RECETTE ============ -->
+<section class="panel" id="recette">
+  <h2>🧑‍🍳 La fabrique de recettes de prompts</h2>
+  <p class="lead">Choisissez vos ingrédients dans les menus, et regardez votre prompt s'assembler tout seul, étape par étape !</p>
+
+  <div class="card">
+    <div class="builder-grid">
+      <div class="builder-step">
+        <div class="num">🌍</div>
+        <div>
+          <label for="selContexte">1. Le contexte — « Voici ma situation »</label>
+          <select id="selContexte">
+            <option value="">(aucun contexte)</option>
+            <option>Je suis en 6ème et je découvre ce sujet pour la première fois.</option>
+            <option>Je prépare un exposé de 5 minutes pour ma classe.</option>
+            <option>Je veux expliquer ce sujet à mes grands-parents.</option>
+            <option>Je débute complètement et je n'y connais rien.</option>
+            <option>C'est pour un projet d'école à rendre cette semaine.</option>
+          </select>
+        </div>
+      </div>
+      <div class="builder-step">
+        <div class="num">🎭</div>
+        <div>
+          <label for="selRole">2. Le rôle — « Tu es… »</label>
+          <select id="selRole">
+            <option value="">(aucun rôle)</option>
+            <option>Tu es un professeur patient qui adore expliquer simplement.</option>
+            <option>Tu es un scientifique passionné qui parle à des enfants.</option>
+            <option>Tu es un conteur qui transforme tout en histoire captivante.</option>
+            <option>Tu es un commentateur sportif plein d'énergie.</option>
+            <option>Tu es un chef cuisinier qui explique tout avec des recettes.</option>
+          </select>
+        </div>
+      </div>
+      <div class="builder-step">
+        <div class="num">🎯</div>
+        <div>
+          <label for="inpTache">3. La tâche — « Fais ceci » (écrivez-la !)</label>
+          <input type="text" id="inpTache" placeholder="Ex. : Explique-moi pourquoi la mer est salée">
+        </div>
+      </div>
+      <div class="builder-step">
+        <div class="num">📐</div>
+        <div>
+          <label for="selFormat">4. Le format — « Présente-le comme ça »</label>
+          <select id="selFormat">
+            <option value="">(aucun format)</option>
+            <option>sous forme de liste à puces</option>
+            <option>en 5 étapes numérotées</option>
+            <option>dans un tableau clair</option>
+            <option>sous forme de questions-réponses</option>
+            <option>comme une mini-histoire</option>
+          </select>
+        </div>
+      </div>
+      <div class="builder-step">
+        <div class="num">🚧</div>
+        <div>
+          <label for="selContrainte">5. Les contraintes — « Avec ces limites »</label>
+          <select id="selContrainte">
+            <option value="">(aucune contrainte)</option>
+            <option>en 5 phrases maximum</option>
+            <option>avec des mots simples, pour un enfant de 10 ans</option>
+            <option>avec un emoji par idée</option>
+            <option>sur un ton drôle et léger</option>
+            <option>avec un exemple concret pour chaque point</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="assembled" id="assembledBox">
+      <em>🧾 Votre prompt assemblé</em>
+      <span id="assembledText">Choisissez des ingrédients ci-dessus… votre prompt apparaîtra ici !</span>
+    </div>
+    <button class="btn amber" id="copyBtn">📋 Copier le prompt</button>
+    <button class="btn ghost" id="sendToLab">🔬 Analyser dans l'atelier</button>
+    <span class="copied" id="copiedMsg"></span>
+  </div>
+
+  <div class="card" style="background:var(--mint);">
+    <h3>🎯 Mission</h3>
+    <p>Assemblez un prompt avec <strong>au moins 4 ingrédients</strong>, copiez-le, puis testez-le dans une vraie IA (ChatGPT, Le Chat, Claude, Gemini…). Comparez avec la même question posée toute seule. Verdict ?</p>
+  </div>
+</section>
+
+<p class="footer-note">Programme « Applied AI » — Yann Isola — Session 4 : L'art de parler à l'IA 🟢<br>Page 100 % hors-ligne : aucune donnée n'est envoyée nulle part.</p>
+
+</main>
+
+<script>
+// ---------- Tabs ----------
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+});
+
+// ---------- Atelier: analyzer ----------
+const detectors = {
+  contexte: {
+    test: t => /\b(je suis|je prépare|je veux|je dois|j'ai (un|une)|pour (ma|mon|notre) (classe|exposé|projet|école|famille)|je débute|je découvre|j'apprends|nous sommes|c'est pour|dans le cadre)\b/i.test(t),
+    tip: "🌍 Ajoutez du <strong>contexte</strong> : qui êtes-vous, pourquoi cette demande ? Ex. : « Je suis en 5ème et je prépare un exposé… »"
+  },
+  role: {
+    test: t => /\b(tu es|tu joues|agis (comme|en tant que)|comporte[- ]toi comme|en tant que|imagine que tu es|fais comme si tu étais|joue le rôle)\b/i.test(t),
+    tip: "🎭 Donnez un <strong>rôle</strong> à l'IA : « Tu es un professeur de 6ème », « Tu es un guide de musée »… Ça change tout le ton de la réponse !"
+  },
+  tache: {
+    test: t => /\b(explique|résume|liste|donne|décris|compare|corrige|traduis|invente|propose|rédige|écris|crée|imagine|raconte|présente|analyse|trouve|classe|calcule|montre|détaille|conseille|aide[- ]moi à)\b/i.test(t),
+    tip: "🎯 Précisez la <strong>tâche</strong> avec un verbe d'action : explique, résume, compare, liste, invente…"
+  },
+  format: {
+    test: t => /\b(liste|tableau|étapes?( numérotées)?|points?|colonnes?|numérot|puces?|paragraphes?|questions?[- ]réponses?|dialogue|plan|schéma|histoire|poème|titre)\b/i.test(t),
+    tip: "📐 Demandez un <strong>format</strong> : « sous forme de liste », « dans un tableau », « en 5 étapes numérotées »…"
+  },
+  contraintes: {
+    test: t => /\b(maximum|minimum|au plus|au moins|en \d+ (phrases?|lignes?|mots?|points?)|\d+ (phrases?|lignes?|mots?) (maximum|max)|pour un enfant|simple(s|ment)?|sans mots compliqués|court(e|es)?|bref|ton (drôle|sérieux|léger|amical)|avec (des|un) emoji|niveau|facile à comprendre|vocabulaire)\b/i.test(t),
+    tip: "🚧 Ajoutez des <strong>contraintes</strong> : « en 3 phrases », « pour un enfant de 10 ans », « avec des emojis »…"
+  }
+};
+
+const scoreLabels = [
+  "🤒 Prompt tout nu ! L'IA va devoir deviner… ajoutez des ingrédients !",
+  "🌱 Un début ! Ajoutez encore des ingrédients pour guider l'IA.",
+  "👍 Pas mal ! Encore un ou deux ingrédients et ce sera du solide.",
+  "💪 Bon prompt ! L'IA sait déjà bien quoi faire.",
+  "✨ Très bon prompt ! Précis et bien guidé.",
+  "🏆 Prompt 5 étoiles ! Vous êtes un·e vrai·e chuchoteur·se d'IA !"
+];
+
+document.getElementById('analyzeBtn').addEventListener('click', () => {
+  const text = document.getElementById('promptInput').value.trim();
+  const card = document.getElementById('resultCard');
+  if (!text) {
+    card.style.display = 'none';
+    alert("Écrivez d'abord un prompt dans la zone de texte ! ✍️");
+    return;
+  }
+  card.style.display = 'block';
+  let score = 0;
+  const tips = [];
+  document.querySelectorAll('#ingGrid .ing').forEach(el => {
+    const key = el.dataset.ing;
+    const ok = detectors[key].test(text);
+    el.classList.toggle('ok', ok);
+    el.classList.toggle('missing', !ok);
+    el.querySelector('.status').textContent = ok ? '✅ Détecté !' : '❌ Manquant';
+    if (ok) score++;
+    else tips.push(detectors[key].tip);
+  });
+  document.getElementById('scoreBig').textContent = score + '/5';
+  document.getElementById('scoreLabel').textContent = scoreLabels[score];
+  const tipsBox = document.getElementById('tipsBox');
+  const tipsList = document.getElementById('tipsList');
+  if (tips.length) {
+    tipsBox.style.display = 'block';
+    tipsList.innerHTML = tips.map(t => '<li>' + t + '</li>').join('');
+  } else {
+    tipsBox.style.display = 'none';
+  }
+  card.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+});
+
+document.querySelectorAll('.chip[data-ex]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.getElementById('promptInput').value = chip.dataset.ex;
+    document.getElementById('analyzeBtn').click();
+  });
+});
+
+// ---------- Galerie ----------
+const gallery = [
+  {
+    title: "🌋 Les volcans",
+    bad: "Parle-moi des volcans.",
+    badResp: "Les volcans sont des formations géologiques résultant de la remontée de magma à travers la croûte terrestre. Il en existe plusieurs types, effusifs ou explosifs, répartis principalement le long des frontières des plaques tectoniques. Leur activité varie… (et ça continue longtemps, de façon très générale, sans savoir ce qui vous intéresse vraiment).",
+    good: "Tu es un guide de musée qui parle à des enfants de 10 ans. Explique comment un volcan entre en éruption, en 4 étapes numérotées, avec une comparaison amusante par étape. Maximum 8 lignes.",
+    goodResp: "1️⃣ Sous terre, la roche fond et devient du magma — comme du chocolat qui fond au micro-ondes !\n2️⃣ Le magma remonte car il est plus léger — comme les bulles dans une limonade.\n3️⃣ La pression monte, monte… comme quand on secoue une bouteille de soda fermée !\n4️⃣ BOUM : le volcan explose et le magma jaillit — le bouchon de la bouteille saute ! 🌋"
+  },
+  {
+    title: "🎂 Un anniversaire à organiser",
+    bad: "Donne-moi des idées pour un anniversaire.",
+    badResp: "Voici quelques idées pour un anniversaire : organiser une fête à thème, prévoir un gâteau, inviter des amis, préparer des jeux, choisir de la musique, décorer la salle… (des idées valables pour n'importe qui, de 5 à 95 ans, sans budget ni contexte).",
+    good: "J'organise l'anniversaire de ma sœur qui aura 12 ans, avec 8 invités et un budget de 40 €. Propose 3 thèmes de fête dans un tableau avec les colonnes : thème, activité principale, idée de gâteau. Reste simple et réalisable à la maison.",
+    goodResp: "| Thème | Activité principale | Idée de gâteau |\n|---|---|---|\n| 🕵️ Enquête mystère | Chasse au trésor à indices dans la maison | Gâteau « coffre au trésor » au chocolat |\n| 🎬 Soirée cinéma | Projection + quiz sur ses films préférés | Gâteau pop-corn et caramel |\n| 🧪 Savant fou | Petites expériences rigolotes (volcan de bicarbonate !) | Gâteau arc-en-ciel « potion magique » |\n\nLes trois tiennent dans un budget de 40 € pour 8 invités. 🎉"
+  },
+  {
+    title: "📖 Réviser une leçon d'histoire",
+    bad: "C'est quoi la Révolution française ?",
+    badResp: "La Révolution française est une période majeure de l'histoire de France qui s'étend de 1789 à 1799. Elle marque la fin de l'Ancien Régime et bouleverse profondément les structures politiques, sociales et économiques du pays. Ses causes sont multiples : crise financière, inégalités… (un long article encyclopédique difficile à retenir pour réviser).",
+    good: "Je révise pour un contrôle d'histoire en 4ème. Tu es un professeur d'histoire qui adore les moyens mnémotechniques. Résume la Révolution française en 5 dates clés, sous forme de liste, avec pour chaque date une phrase simple et une astuce pour la retenir.",
+    goodResp: "📅 Tes 5 dates clés :\n1. 1789 (14 juillet) — Prise de la Bastille. Astuce : 14/07 = jour de la fête nationale, facile !\n2. 1789 (26 août) — Déclaration des droits de l'homme. Astuce : la même année, tout s'accélère.\n3. 1792 — La France devient une République. Astuce : 92 comme « Roi Zéro ».\n4. 1793 — Louis XVI est guillotiné. Astuce : 93 juste après la République, logique.\n5. 1799 — Napoléon prend le pouvoir. Astuce : 99, la fin du siècle ET de la Révolution. 💪 Bon courage pour le contrôle !"
+  },
+  {
+    title: "🍝 Cuisiner ce soir",
+    bad: "Une recette de pâtes.",
+    badResp: "Voici une recette de pâtes à la carbonara traditionnelle : il vous faut du guanciale, du pecorino romano, des œufs frais… (Des ingrédients que vous n'avez peut-être pas, un niveau peut-être trop avancé, et ce n'est même pas sûr que vous aimiez la carbonara.)",
+    good: "Je suis débutant en cuisine et j'ai seulement : des pâtes, des tomates, du fromage râpé et un oignon. Tu es un chef sympa et encourageant. Propose-moi une recette avec UNIQUEMENT ces ingrédients, en étapes numérotées très simples, pour 2 personnes, prête en moins de 25 minutes.",
+    goodResp: "🍝 Pâtes express aux tomates fondantes (2 pers., ~20 min)\n1. Fais bouillir une grande casserole d'eau salée, plonge 200 g de pâtes.\n2. Pendant ce temps : coupe l'oignon en petits morceaux, fais-le dorer 3 min dans une poêle avec un peu d'huile.\n3. Ajoute les tomates coupées en dés, laisse mijoter 10 min. \n4. Égoutte les pâtes, mélange-les à la sauce.\n5. Couvre de fromage râpé et sers bien chaud. Tu vas te régaler, chef ! 👨‍🍳"
+  }
+];
+
+const galleryContainer = document.getElementById('galleryContainer');
+gallery.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'card gallery-item';
+  div.innerHTML = `
+    <h3>${item.title}</h3>
+    <div class="toggle-row">
+      <button class="bad-active" data-i="${i}" data-mode="bad">🤒 Prompt vague</button>
+      <button data-i="${i}" data-mode="good">✨ Prompt soigné</button>
+    </div>
+    <div class="prompt-box bad" id="pb-${i}">« ${item.bad} »</div>
+    <div class="response-box" id="rb-${i}"><span class="rlabel">🤖 Réponse simulée de l'IA</span>${item.badResp}</div>
+  `;
+  galleryContainer.appendChild(div);
+});
+
+galleryContainer.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-mode]');
+  if (!btn) return;
+  const i = +btn.dataset.i, mode = btn.dataset.mode;
+  const item = gallery[i];
+  const pb = document.getElementById('pb-' + i);
+  const rb = document.getElementById('rb-' + i);
+  const row = btn.parentElement;
+  row.querySelectorAll('button').forEach(b => b.classList.remove('bad-active', 'good-active'));
+  if (mode === 'bad') {
+    btn.classList.add('bad-active');
+    pb.className = 'prompt-box bad';
+    pb.textContent = '« ' + item.bad + ' »';
+    rb.innerHTML = '<span class="rlabel">🤖 Réponse simulée de l\'IA</span>' + item.badResp;
+  } else {
+    btn.classList.add('good-active');
+    pb.className = 'prompt-box good';
+    pb.textContent = '« ' + item.good + ' »';
+    rb.innerHTML = '<span class="rlabel">🤖 Réponse simulée de l\'IA</span>' + item.goodResp;
+  }
+});
+
+// ---------- Builder ----------
+const builderInputs = ['selContexte', 'selRole', 'inpTache', 'selFormat', 'selContrainte'];
+function assemble() {
+  const ctx = document.getElementById('selContexte').value;
+  const role = document.getElementById('selRole').value;
+  const tache = document.getElementById('inpTache').value.trim();
+  const fmt = document.getElementById('selFormat').value;
+  const con = document.getElementById('selContrainte').value;
+  const parts = [];
+  if (ctx) parts.push(ctx);
+  if (role) parts.push(role);
+  if (tache) {
+    let t = tache.replace(/[.。]\s*$/, '');
+    if (fmt) t += ', ' + fmt;
+    if (con) t += ', ' + con;
+    parts.push(t + '.');
+  } else if (fmt || con) {
+    parts.push('(Écrivez votre tâche à l\'étape 3 pour y accrocher le format et les contraintes !)');
+  }
+  const out = document.getElementById('assembledText');
+  out.textContent = parts.length ? parts.join(' ') : 'Choisissez des ingrédients ci-dessus… votre prompt apparaîtra ici !';
+}
+builderInputs.forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('change', assemble);
+  el.addEventListener('input', assemble);
+});
+
+document.getElementById('copyBtn').addEventListener('click', () => {
+  const txt = document.getElementById('assembledText').textContent;
+  const msg = document.getElementById('copiedMsg');
+  if (txt.startsWith('Choisissez')) { msg.textContent = '⚠️ Rien à copier encore !'; setTimeout(()=>msg.textContent='',2000); return; }
+  const done = () => { msg.textContent = '✅ Copié !'; setTimeout(() => msg.textContent = '', 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+  } else { fallbackCopy(txt, done); }
+});
+function fallbackCopy(txt, done) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+document.getElementById('sendToLab').addEventListener('click', () => {
+  const txt = document.getElementById('assembledText').textContent;
+  if (txt.startsWith('Choisissez')) { alert('Assemblez d\'abord un prompt ! 🧑‍🍳'); return; }
+  document.getElementById('promptInput').value = txt;
+  document.querySelector('nav.tabs button[data-tab="atelier"]').click();
+  document.getElementById('analyzeBtn').click();
+});
+</script>
+</body>
+</html>
