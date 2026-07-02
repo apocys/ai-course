@@ -346,3 +346,457 @@ serveur.démarrer(transport: stdio)</code></pre>
 </main>
 
 <footer>Applied AI — Session 7 · Multi-agents &amp; MCP · Yann Isola · Page 100 % hors ligne</footer>
+
+<script>
+/* ================= Onglets ================= */
+document.querySelectorAll('nav.tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('section.tab-panel').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.tab).classList.add('active');
+  });
+});
+
+/* ================= Données ================= */
+const AGENTS = {
+  chercheur:   {ico:'🔍', name:'Chercheur',    desc:'recherche web, lecture'},
+  redacteurA:  {ico:'✍️', name:'Rédacteur A',  desc:'aucun outil'},
+  redacteurB:  {ico:'🖋️', name:'Rédacteur B',  desc:'aucun outil'},
+  verificateur:{ico:'🕵️', name:'Vérificateur', desc:'recherche (contre-vérif.)'},
+  publieur:    {ico:'📣', name:'Publieur',     desc:'publication (irréversible !)'},
+  orchestrateur:{ico:'🎛️', name:'Orchestrateur',desc:'décompose · délègue · assemble'},
+  juge:        {ico:'⚖️', name:'Juge',         desc:'compare et tranche'}
+};
+
+/* Emplacements : positions en % du plateau (left, top), rôle attendu */
+const PATTERNS = {
+  pipeline: {
+    label:'➡️ Pipeline (chaîne)',
+    info:[
+      ['Qui décide du flux ?','Le développeur — chemin fixé d\u2019avance (chaîne de montage).'],
+      ['Force','Simple, prévisible, débogable : chaque livrable intermédiaire est inspectable.'],
+      ['Faiblesse','Rigide : un rejet impose un retour en arrière, que le pipeline pur ne prévoit pas.'],
+      ['Cas type','Traitement de factures : extraction → normalisation → vérification → enregistrement.']
+    ],
+    agents:['chercheur','redacteurA','verificateur','publieur'],
+    slots:[
+      {id:'s0', x:2,  y:38, role:'chercheur',   label:'Étape 1 — cherche'},
+      {id:'s1', x:28, y:38, role:'redacteurA',  label:'Étape 2 — rédige'},
+      {id:'s2', x:54, y:38, role:'verificateur',label:'Étape 3 — vérifie'},
+      {id:'s3', x:80, y:38, role:'publieur',    label:'Étape 4 — publie'}
+    ],
+    wires:[['s0','s1'],['s1','s2'],['s2','s3']],
+    run:[
+      {t:'sys', txt:'Mission : « synthèse stablecoins de 500 mots, sourcée, vérifiée, publiée »'},
+      {from:'s0', to:'s1', txt:'5 sources fiables trouvées + extraits cités'},
+      {from:'s1', to:'s2', txt:'brouillon de 500 mots structuré'},
+      {from:'s2', to:'s3', txt:'✅ vérifié : aucune erreur factuelle'},
+      {t:'sys', txt:'✋ Garde-fou : validation humaine avant publication (action irréversible)…'},
+      {t:'sys', txt:'📣 Publieur : synthèse publiée. Pipeline terminé — 3 messages, chemin fixe.'}
+    ],
+    runErr:[
+      {t:'sys', txt:'Mission lancée — cette fois le Vérificateur va trouver un problème…'},
+      {from:'s0', to:'s1', txt:'5 sources trouvées (dont une douteuse…)'},
+      {from:'s1', to:'s2', txt:'brouillon de 500 mots'},
+      {from:'s2', to:'s1', err:true, txt:'⛔ REJET : le chiffre du paragraphe 2 contredit la source 3 → retour au Rédacteur'},
+      {from:'s1', to:'s2', txt:'brouillon corrigé (chiffre rectifié, source citée)'},
+      {from:'s2', to:'s3', txt:'✅ vérifié après correction'},
+      {t:'sys', txt:'Leçon : le pipeline pur est linéaire — le retour en arrière doit être PRÉVU par le développeur.'}
+    ]
+  },
+  orchestrator: {
+    label:'🎛️ Orchestrateur / exécutants',
+    info:[
+      ['Qui décide du flux ?','L\u2019orchestrateur — décomposition décidée À L\u2019EXÉCUTION (chef de projet).'],
+      ['Force','Flexible ; sous-tâches parallélisables ; s\u2019adapte à chaque mission.'],
+      ['Faiblesse','Goulot d\u2019étranglement et point de défaillance unique : s\u2019il décompose mal, tout rate.'],
+      ['Cas type','« Dossier complet sur l\u2019entreprise X » : la décomposition dépend du cas.']
+    ],
+    agents:['orchestrateur','chercheur','redacteurA','verificateur'],
+    slots:[
+      {id:'o',  x:38, y:6,  role:'orchestrateur', label:'Chef — décompose'},
+      {id:'w1', x:6,  y:58, role:'chercheur',     label:'Exécutant 1'},
+      {id:'w2', x:38, y:58, role:'redacteurA',    label:'Exécutant 2'},
+      {id:'w3', x:70, y:58, role:'verificateur',  label:'Exécutant 3'}
+    ],
+    wires:[['o','w1'],['o','w2'],['o','w3']],
+    run:[
+      {t:'sys', txt:'Mission reçue. L\u2019orchestrateur décompose : (1) sourcer, (2) rédiger, (3) vérifier.'},
+      {from:'o', to:'w1', txt:'sous-tâche : « trouve 5 sources fiables sur les stablecoins »'},
+      {from:'w1', to:'o', txt:'5 sources livrées'},
+      {from:'o', to:'w2', txt:'sous-tâche : « rédige 500 mots à partir de ces sources »'},
+      {from:'w2', to:'o', txt:'brouillon livré'},
+      {from:'o', to:'w3', txt:'sous-tâche : « vérifie ce brouillon contre les sources »'},
+      {from:'w3', to:'o', txt:'✅ conforme'},
+      {t:'sys', txt:'L\u2019orchestrateur assemble et conclut. 6 messages — tout passe par le chef.'}
+    ],
+    runErr:[
+      {t:'sys', txt:'Même mission — le Vérificateur va signaler un problème.'},
+      {from:'o', to:'w1', txt:'sous-tâche : sourcer'},
+      {from:'w1', to:'o', txt:'5 sources livrées'},
+      {from:'o', to:'w2', txt:'sous-tâche : rédiger'},
+      {from:'w2', to:'o', txt:'brouillon livré'},
+      {from:'o', to:'w3', txt:'sous-tâche : vérifier'},
+      {from:'w3', to:'o', err:true, txt:'⛔ erreur factuelle détectée au paragraphe 2'},
+      {t:'sys', txt:'L\u2019orchestrateur DÉCIDE de la reprise : il réassigne la rédaction avec l\u2019objection jointe.'},
+      {from:'o', to:'w2', txt:'reprise : « corrige le §2, voici l\u2019objection du Vérificateur »'},
+      {from:'w2', to:'o', txt:'brouillon corrigé'},
+      {from:'o', to:'w3', txt:'re-vérification'},
+      {from:'w3', to:'o', txt:'✅ conforme'},
+      {t:'sys', txt:'Leçon : ici, personne n\u2019a codé le chemin de reprise — l\u2019orchestrateur l\u2019a décidé à l\u2019exécution.'}
+    ]
+  },
+  debate: {
+    label:'⚖️ Débat / consensus',
+    info:[
+      ['Qui décide du flux ?','Le juge (ou un vote) — après des productions INDÉPENDANTES.'],
+      ['Force','Fiabilité par recoupement : deux agents hallucinent rarement pareil. Les divergences = de l\u2019information.'],
+      ['Faiblesse','Coût multiplié par le nombre de débatteurs — à réserver aux décisions à fort enjeu.'],
+      ['Cas type','Validation d\u2019une analyse réglementaire avant envoi au régulateur.']
+    ],
+    agents:['redacteurA','redacteurB','juge'],
+    slots:[
+      {id:'a', x:4,  y:12, role:'redacteurA', label:'Débatteur A'},
+      {id:'b', x:4,  y:64, role:'redacteurB', label:'Débatteur B'},
+      {id:'j', x:62, y:38, role:'juge',       label:'Juge — tranche'}
+    ],
+    wires:[['a','j'],['b','j']],
+    run:[
+      {t:'sys', txt:'Question à fort enjeu : « cette clause est-elle conforme à notre politique ? » Deux analyses INDÉPENDANTES.'},
+      {from:'a', to:'j', txt:'analyse A : conforme, sous réserve de la durée de préavis'},
+      {from:'b', to:'j', txt:'analyse B : conforme, sous réserve de la durée de préavis'},
+      {t:'sys', txt:'⚖️ Convergence des deux analyses indépendantes → confiance élevée. Le juge valide.'},
+      {t:'sys', txt:'Coût : 2× les appels. Justifié quand le coût d\u2019une erreur dépasse largement celui des appels.'}
+    ],
+    runErr:[
+      {t:'sys', txt:'Même question — cette fois les analyses DIVERGENT.'},
+      {from:'a', to:'j', txt:'analyse A : clause conforme'},
+      {from:'b', to:'j', err:true, txt:'analyse B : ⛔ clause NON conforme (plafond de responsabilité)'},
+      {t:'sys', txt:'⚖️ Divergence détectée. Le juge n\u2019invente pas : il ESCALADE à l\u2019humain avec les deux argumentaires.'},
+      {t:'sys', txt:'Leçon : la divergence n\u2019est pas un échec — c\u2019est un détecteur d\u2019incertitude. C\u2019est exactement ce qu\u2019on achète.'}
+    ]
+  }
+};
+
+/* ================= État ================= */
+let currentPattern = 'pipeline';
+let placements = {};   // slotId -> agentId
+let animating = false;
+
+const board = document.getElementById('board');
+const wiresSvg = document.getElementById('wires');
+const palette = document.getElementById('palette');
+const journal = document.getElementById('journal');
+const boardStatus = document.getElementById('boardStatus');
+const btnRun = document.getElementById('btnRun');
+const btnErr = document.getElementById('btnErr');
+
+/* ================= Rendu ================= */
+function renderPatternInfo(){
+  const p = PATTERNS[currentPattern];
+  document.getElementById('patternInfo').innerHTML =
+    p.info.map(([k,v])=>`<div class="pi"><b>${k}</b>${v}</div>`).join('');
+}
+
+function renderPalette(){
+  const p = PATTERNS[currentPattern];
+  palette.innerHTML = '<div class="palette-label">Agents disponibles — glissez-les sur le plateau</div>';
+  p.agents.forEach(aid=>{
+    const a = AGENTS[aid];
+    const chip = document.createElement('div');
+    chip.className = 'agent-chip';
+    chip.draggable = true;
+    chip.dataset.agent = aid;
+    chip.title = a.desc;
+    chip.innerHTML = `<span class="ico">${a.ico}</span>${a.name}`;
+    if(Object.values(placements).includes(aid)) chip.classList.add('placed');
+    chip.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', aid);
+      chip.classList.add('dragging');
+    });
+    chip.addEventListener('dragend', ()=>chip.classList.remove('dragging'));
+    palette.appendChild(chip);
+  });
+}
+
+function renderBoard(){
+  board.querySelectorAll('.slot').forEach(s=>s.remove());
+  const p = PATTERNS[currentPattern];
+  p.slots.forEach(sl=>{
+    const d = document.createElement('div');
+    d.className = 'slot';
+    d.id = 'slot-'+sl.id;
+    d.style.left = sl.x+'%';
+    d.style.top = sl.y+'%';
+    d.dataset.slot = sl.id;
+    fillSlot(d, sl);
+    d.addEventListener('dragover', e=>{e.preventDefault(); d.classList.add('over');});
+    d.addEventListener('dragleave', ()=>d.classList.remove('over'));
+    d.addEventListener('drop', e=>{
+      e.preventDefault(); d.classList.remove('over');
+      const aid = e.dataTransfer.getData('text/plain');
+      tryPlace(sl, aid);
+    });
+    board.appendChild(d);
+  });
+  drawWires();
+  updateControls();
+}
+
+function fillSlot(d, sl){
+  const aid = placements[sl.id];
+  if(aid){
+    const a = AGENTS[aid];
+    d.classList.add('filled');
+    d.innerHTML = `<div class="placed-agent"><span class="ico">${a.ico}</span><strong>${a.name}</strong><span style="font-size:.62rem;color:#5A6B7A">${sl.label}</span></div>`;
+  } else {
+    d.classList.remove('filled');
+    d.innerHTML = `<span class="role">${sl.label}</span><span class="hint">déposez ici : ${AGENTS[sl.role].name}</span>`;
+  }
+}
+
+function tryPlace(sl, aid){
+  if(animating) return;
+  if(!aid || !AGENTS[aid]) return;
+  if(aid !== sl.role){
+    setStatus(`❌ ${AGENTS[aid].name} n'est pas fait pour ce rôle (« ${sl.label} »). Indice : lisez le pointillé. Rappel : chaque agent a SA mission — séparation des responsabilités !`, 'warn');
+    return;
+  }
+  // retirer l'agent d'un autre slot éventuel
+  Object.keys(placements).forEach(k=>{ if(placements[k]===aid) delete placements[k]; });
+  placements[sl.id] = aid;
+  setStatus(`✅ ${AGENTS[aid].name} placé — ${sl.label}.`, 'ok');
+  renderPalette();
+  renderBoard();
+}
+
+function slotCenter(slotId){
+  const el = document.getElementById('slot-'+slotId);
+  const b = board.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  return {x: r.left - b.left + r.width/2, y: r.top - b.top + r.height/2};
+}
+
+function drawWires(litPair, isErr){
+  const p = PATTERNS[currentPattern];
+  wiresSvg.innerHTML = '';
+  wiresSvg.setAttribute('viewBox', `0 0 ${board.clientWidth} ${board.clientHeight}`);
+  p.wires.forEach(([a,b])=>{
+    const ca = slotCenter(a), cb = slotCenter(b);
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const mx = (ca.x+cb.x)/2;
+    path.setAttribute('d', `M ${ca.x} ${ca.y} C ${mx} ${ca.y}, ${mx} ${cb.y}, ${cb.x} ${cb.y}`);
+    if(litPair && ((litPair[0]===a&&litPair[1]===b)||(litPair[0]===b&&litPair[1]===a))){
+      path.classList.add(isErr?'err':'lit');
+    }
+    wiresSvg.appendChild(path);
+  });
+}
+
+function updateControls(){
+  const p = PATTERNS[currentPattern];
+  const complete = p.slots.every(sl=>placements[sl.id]);
+  btnRun.disabled = !complete || animating;
+  btnErr.disabled = !complete || animating;
+  if(complete && !animating) setStatus('🏗️ Équipe au complet — lancez l\u2019animation !', 'ok');
+}
+
+function setStatus(msg, cls){
+  boardStatus.textContent = msg;
+  boardStatus.className = 'status-msg ' + (cls||'');
+}
+
+function log(html, cls){
+  const d = document.createElement('div');
+  d.className = 'line ' + (cls||'');
+  d.innerHTML = html;
+  journal.appendChild(d);
+  journal.scrollTop = journal.scrollHeight;
+}
+
+/* ================= Animation ================= */
+function animatePacket(fromId, toId, isErr){
+  return new Promise(resolve=>{
+    const ca = slotCenter(fromId), cb = slotCenter(toId);
+    const pk = document.createElement('div');
+    pk.className = 'packet' + (isErr?' err':'');
+    pk.textContent = isErr ? '⛔' : '✉️';
+    board.appendChild(pk);
+    drawWires([fromId,toId], isErr);
+    const fromEl = document.getElementById('slot-'+fromId);
+    const toEl = document.getElementById('slot-'+toId);
+    fromEl.classList.add(isErr?'error-node':'active-node');
+    const dur = 1100;
+    const t0 = performance.now();
+    const mx = (ca.x+cb.x)/2;
+    function bez(t){
+      // cubic bezier: P0=ca, P1=(mx,ca.y), P2=(mx,cb.y), P3=cb
+      const u = 1-t;
+      return {
+        x: u*u*u*ca.x + 3*u*u*t*mx + 3*u*t*t*mx + t*t*t*cb.x,
+        y: u*u*u*ca.y + 3*u*u*t*ca.y + 3*u*t*t*cb.y + t*t*t*cb.y
+      };
+    }
+    function step(now){
+      const t = Math.min(1,(now-t0)/dur);
+      const pt = bez(t);
+      pk.style.left = (pt.x-13)+'px';
+      pk.style.top = (pt.y-13)+'px';
+      if(t<1) requestAnimationFrame(step);
+      else {
+        pk.remove();
+        fromEl.classList.remove('active-node','error-node');
+        toEl.classList.add(isErr?'error-node':'active-node');
+        setTimeout(()=>{
+          toEl.classList.remove('active-node','error-node');
+          drawWires();
+          resolve();
+        }, 350);
+      }
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+async function runSequence(seq){
+  animating = true;
+  updateControls();
+  journal.innerHTML = '';
+  for(const step of seq){
+    if(step.t === 'sys'){
+      log(`— ${step.txt}`, 'sysline');
+      await new Promise(r=>setTimeout(r, 900));
+    } else {
+      const fromA = AGENTS[placements[step.from]];
+      const toA = AGENTS[placements[step.to]];
+      log(`<span class="from">${fromA.ico} ${fromA.name}</span> <span class="arrow">→</span> <span class="from">${toA.ico} ${toA.name}</span> : ${step.txt}`, step.err?'errline':'');
+      await animatePacket(step.from, step.to, !!step.err);
+      await new Promise(r=>setTimeout(r, 250));
+    }
+  }
+  log('— ✅ Fin de la simulation.', 'sysline');
+  animating = false;
+  updateControls();
+}
+
+btnRun.addEventListener('click', ()=>runSequence(PATTERNS[currentPattern].run));
+btnErr.addEventListener('click', ()=>runSequence(PATTERNS[currentPattern].runErr));
+
+document.getElementById('btnReset').addEventListener('click', ()=>{
+  if(animating) return;
+  placements = {};
+  journal.innerHTML = '';
+  setStatus('Plateau réinitialisé — replacez les agents.', '');
+  renderPalette(); renderBoard();
+});
+
+document.getElementById('btnAuto').addEventListener('click', ()=>{
+  if(animating) return;
+  const p = PATTERNS[currentPattern];
+  placements = {};
+  p.slots.forEach(sl=>placements[sl.id]=sl.role);
+  setStatus('✨ Placement automatique effectué — observez qui va où, puis lancez.', 'ok');
+  renderPalette(); renderBoard();
+});
+
+document.getElementById('patternPicker').querySelectorAll('button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    if(animating) return;
+    document.getElementById('patternPicker').querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    currentPattern = b.dataset.pattern;
+    placements = {};
+    journal.innerHTML = '';
+    setStatus('Nouveau patron sélectionné — placez les agents.', '');
+    renderPatternInfo(); renderPalette(); renderBoard();
+  });
+});
+
+window.addEventListener('resize', ()=>drawWires());
+
+/* ================= MCP explorer ================= */
+const MCP_DETAILS = {
+  host: `<h4>🖥️ HÔTE (host) — votre application</h4>
+    C'est l'application où <strong>vit le modèle</strong> : Claude Desktop, un IDE (Integrated Development Environment, environnement de développement intégré), votre application NewsRoom…
+    <ul><li>Il <strong>décide quels serveurs brancher</strong> et applique les autorisations.</li>
+    <li>Il contient un client MCP <em>par serveur connecté</em> (3 serveurs = 3 clients).</li>
+    <li>Analogie : l'hôte est <strong>l'ordinateur</strong> dans lequel on branche les périphériques USB.</li></ul>`,
+  client: `<h4>🔌 CLIENT MCP — le connecteur</h4>
+    Composant <strong>à l'intérieur de l'hôte</strong> qui gère la connexion avec <strong>UN</strong> serveur (relation 1 ↔ 1).
+    <ul><li>Il transmet les appels d'outils du modèle vers le serveur et rapporte les résultats.</li>
+    <li>Il découvre les capacités du serveur (liste des tools, resources, prompts).</li>
+    <li>Analogie : le client est <strong>le port USB</strong>.</li></ul>`,
+  server: `<h4>🧰 SERVEUR MCP — le fournisseur de capacités</h4>
+    Le programme qui <strong>expose</strong> des Tools, Resources et Prompts. Exemple : le serveur « GitHub » expose <code style="background:#1A2230;color:#7FD6C8;padding:2px 6px;border-radius:5px">créer_issue</code>, <code style="background:#1A2230;color:#7FD6C8;padding:2px 6px;border-radius:5px">lire_fichier</code>…
+    <ul><li>⚠️ Piège n°1 : « serveur » ≠ datacenter — c'est souvent un <strong>petit programme local</strong> de quelques centaines de lignes. Le mot désigne un <em>rôle</em> (celui qui fournit).</li>
+    <li>⚠️ Piège n°2 : le serveur <strong>ne contient pas de modèle d'IA</strong> — l'intelligence reste côté hôte.</li>
+    <li>Analogie : le serveur est <strong>le périphérique</strong> qu'on branche.</li></ul>`
+};
+document.querySelectorAll('.mcp-box').forEach(box=>{
+  box.addEventListener('click', e=>{
+    e.stopPropagation();
+    document.querySelectorAll('.mcp-box').forEach(x=>x.classList.remove('selected'));
+    box.classList.add('selected');
+    document.getElementById('mcpDetail').innerHTML = MCP_DETAILS[box.dataset.mcp];
+  });
+});
+document.querySelectorAll('.prim-card').forEach(c=>{
+  c.addEventListener('click', ()=>c.classList.toggle('open'));
+});
+
+/* ================= Mini-quiz ================= */
+const QUIZ = [
+  {q:"Dans le patron orchestrateur/exécutants, qui décide de la décomposition de la mission ?",
+   opts:["Le développeur, dans le code, avant l'exécution","L'orchestrateur, à l'exécution","Chaque exécutant, pour sa partie","L'utilisateur final, à chaque étape"],
+   good:1,
+   expl:"C'est LA différence avec le pipeline : pipeline = chemin fixé d'avance par le développeur ; orchestrateur = décomposition décidée dynamiquement par un agent."},
+  {q:"MCP (Model Context Protocol) résout quel problème ?",
+   opts:["La lenteur des modèles de langage","Le coût des appels d'API (Application Programming Interface)","Les N×M intégrations sur mesure entre modèles et outils","L'hallucination des modèles"],
+   good:2,
+   expl:"Sans standard : N modèles × M outils = N×M intégrations à coder et maintenir. Avec MCP : N+M connecteurs. D'où l'analogie « USB de l'IA »."},
+  {q:"Un serveur MCP…",
+   opts:["contient obligatoirement un modèle d'IA","tourne forcément dans un datacenter","expose des Tools, Resources et Prompts — c'est un rôle, souvent un petit programme local","remplace le tool calling de la Session 5"],
+   good:2,
+   expl:"Deux pièges déjoués : « serveur » = rôle de fournisseur (souvent un petit script local, transport stdio), et l'intelligence reste côté hôte. MCP ne remplace pas le tool calling : il le standardise."},
+  {q:"Quelle est la différence entre un Tool et une Resource MCP ?",
+   opts:["Le Tool est payant, la Resource gratuite","Le Tool est invoqué par le modèle (action) ; la Resource est contrôlée par l'application (donnée en lecture)","La Resource fonctionne uniquement à distance","Aucune différence"],
+   good:1,
+   expl:"Tout tient au déclencheur : Tools → le modèle décide · Resources → l'application décide · Prompts → l'utilisateur choisit. Même donnée, contrôle différent — et en production, le contrôle est toute la question."}
+];
+const quizlet = document.getElementById('quizlet');
+QUIZ.forEach((item,i)=>{
+  const div = document.createElement('div');
+  div.className = 'q';
+  div.innerHTML = `<p>${i+1}. ${item.q}</p>`;
+  const opts = document.createElement('div');
+  opts.className = 'opts';
+  item.opts.forEach((o,j)=>{
+    const b = document.createElement('button');
+    b.textContent = String.fromCharCode(65+j)+'. '+o;
+    b.addEventListener('click', ()=>{
+      opts.querySelectorAll('button').forEach((x,k)=>{
+        x.classList.remove('good','bad');
+        if(k===item.good) x.classList.add('good');
+      });
+      if(j!==item.good) b.classList.add('bad');
+      expl.classList.add('show');
+    });
+    opts.appendChild(b);
+  });
+  const expl = document.createElement('div');
+  expl.className = 'expl';
+  expl.innerHTML = '💡 ' + item.expl;
+  div.appendChild(opts);
+  div.appendChild(expl);
+  quizlet.appendChild(div);
+});
+
+/* ================= Init ================= */
+renderPatternInfo();
+renderPalette();
+renderBoard();
+setStatus('Glissez les agents dans les emplacements en pointillés — ou utilisez « ✨ Placement automatique ».', '');
+</script>
+</body>
+</html>
