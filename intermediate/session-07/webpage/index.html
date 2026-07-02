@@ -54,7 +54,8 @@ h3{color:var(--ink);margin:18px 0 8px;font-size:1.05rem}
 .agent-chip .ico{font-size:1.15rem}
 .agent-chip.placed{cursor:default;border-color:#B9C4CE;opacity:.35;pointer-events:none}
 /* Board */
-.board{position:relative;background:#fff;border:2px dashed #C8D6D2;border-radius:var(--radius);padding:24px;min-height:340px;margin-bottom:16px}
+.board-wrap{overflow-x:auto;margin-bottom:16px}
+.board{position:relative;background:#fff;border:2px dashed #C8D6D2;border-radius:var(--radius);padding:24px;min-height:340px;min-width:640px}
 .slot{position:absolute;width:150px;height:88px;border:2px dashed var(--copper);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:.72rem;color:var(--copper);font-weight:700;background:#FBF4EE;transition:.2s;padding:6px}
 .slot .role{text-transform:uppercase;letter-spacing:.5px}
 .slot .hint{font-weight:400;color:#B4612A;opacity:.75;margin-top:3px}
@@ -141,7 +142,7 @@ table.simple tr:nth-child(even) td{background:var(--teal-light)}
 .quizlet .expl.show{display:block;animation:fadeIn .25s ease}
 footer{text-align:center;padding:24px;color:#7A8894;font-size:.82rem}
 @media(max-width:760px){
-  .board{min-height:520px}
+  .board{min-height:380px}
   .mcp-diagram{flex-direction:column}
   .mcp-link{min-height:70px;min-width:0}
   .mcp-link .wire{width:4px;height:50px;background:linear-gradient(180deg,var(--teal),var(--copper))}
@@ -190,9 +191,9 @@ footer{text-align:center;padding:24px;color:#7A8894;font-size:.82rem}
       <div class="palette-label">Agents disponibles — glissez-les sur le plateau</div>
     </div>
     <div class="status-msg" id="boardStatus"></div>
-    <div class="board" id="board">
+    <div class="board-wrap"><div class="board" id="board">
       <svg class="wires" id="wires"></svg>
-    </div>
+    </div></div>
     <div class="controls">
       <button class="btn" id="btnRun" disabled>▶ Lancer l'animation</button>
       <button class="btn copper" id="btnErr" disabled>💥 Injecter une erreur</button>
