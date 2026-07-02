@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied AI — Avancé S4 : Architecture multi-agents</title>
+<style>
+  :root {
+    --ink: #1A2230;
+    --teal: #0F7A6C;
+    --copper: #B4612A;
+    --mint: #E9F6F3;
+    --paper: #F4F7F6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--ink);
+    color: var(--mint);
+    padding: 2.2rem 1.5rem 1.8rem;
+    text-align: center;
+  }
+  header h1 { font-size: 1.7rem; letter-spacing: .5px; }
+  header .sub { color: #9fc4bd; margin-top: .4rem; font-size: .95rem; }
+  header .badge {
+    display: inline-block; background: var(--copper); color: #fff;
+    border-radius: 20px; padding: .15rem .8rem; font-size: .78rem;
+    margin-top: .7rem; letter-spacing: .8px; text-transform: uppercase;
+  }
+  nav {
+    background: var(--teal); position: sticky; top: 0; z-index: 50;
+    display: flex; justify-content: center; gap: .3rem; flex-wrap: wrap;
+    padding: .45rem;
+  }
+  nav a {
+    color: #fff; text-decoration: none; padding: .35rem .9rem;
+    border-radius: 6px; font-size: .88rem; transition: background .2s;
+  }
+  nav a:hover { background: rgba(255,255,255,.18); }
+  main { max-width: 1060px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  section {
+    background: #fff; border-radius: 12px; padding: 1.6rem;
+    margin-top: 1.6rem; box-shadow: 0 2px 10px rgba(26,34,48,.08);
+  }
+  h2 {
+    color: var(--teal); font-size: 1.35rem; margin-bottom: .3rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  h2 .num {
+    background: var(--teal); color: #fff; width: 1.9rem; height: 1.9rem;
+    border-radius: 50%; display: inline-flex; align-items: center;
+    justify-content: center; font-size: .95rem; flex: none;
+  }
+  .lede { color: #4a5568; font-size: .93rem; margin-bottom: 1.1rem; }
+  h3 { color: var(--ink); margin: 1rem 0 .5rem; font-size: 1.05rem; }
+  button {
+    font-family: inherit; cursor: pointer; border: none; border-radius: 8px;
+    padding: .5rem 1.05rem; font-size: .9rem; font-weight: 600;
+    transition: transform .1s, box-shadow .2s;
+  }
+  button:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(26,34,48,.18); }
+  button:active { transform: translateY(0); }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-copper { background: var(--copper); color: #fff; }
+  .btn-ghost { background: var(--mint); color: var(--teal); border: 1.5px solid var(--teal); }
+  .btn-dark { background: var(--ink); color: var(--mint); }
+  select, input[type=text], input[type=number] {
+    font-family: inherit; font-size: .9rem; padding: .45rem .6rem;
+    border: 1.5px solid #cfd8d6; border-radius: 8px; background: #fff;
+    color: var(--ink);
+  }
+  select:focus, input:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+  .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+  .hint {
+    background: var(--mint); border-left: 4px solid var(--teal);
+    padding: .7rem .9rem; border-radius: 0 8px 8px 0; font-size: .87rem;
+    margin-top: 1rem;
+  }
+  .warn { border-left-color: var(--copper); background: #faf0e8; }
+
+  /* ===== Décomposition ===== */
+  .strategy-tabs { display: flex; gap: .4rem; margin: .9rem 0; flex-wrap: wrap; }
+  .strategy-tabs button {
+    background: var(--paper); color: var(--ink); border: 1.5px solid #cfd8d6;
+    font-weight: 500;
+  }
+  .strategy-tabs button.active {
+    background: var(--teal); color: #fff; border-color: var(--teal); font-weight: 700;
+  }
+  #decomp-canvas {
+    background: var(--paper); border-radius: 10px; padding: 1.2rem;
+    min-height: 300px; margin-top: .8rem; overflow-x: auto;
+  }
+  .agent-node {
+    display: inline-block; border-radius: 10px; padding: .55rem .9rem;
+    font-size: .82rem; font-weight: 600; margin: .3rem;
+    box-shadow: 0 2px 6px rgba(26,34,48,.14);
+    animation: pop .35s ease both;
+  }
+  @keyframes pop { from { opacity: 0; transform: scale(.75); } to { opacity: 1; transform: scale(1); } }
+  .n-orch { background: var(--ink); color: var(--mint); }
+  .n-plan { background: var(--teal); color: #fff; }
+  .n-exec { background: var(--copper); color: #fff; }
+  .n-verif { background: #5a6b8c; color: #fff; }
+  .n-dom { background: var(--teal); color: #fff; }
+  .n-sub { background: #7aa8a1; color: #fff; font-weight: 500; }
+  .n-subsub { background: #a8c9c4; color: var(--ink); font-weight: 500; }
+  .tree-level { text-align: center; margin: .35rem 0; }
+  .tree-arrow { text-align: center; color: var(--copper); font-size: 1.15rem; line-height: 1; }
+  .decomp-explain {
+    margin-top: 1rem; padding: .9rem; border-radius: 8px;
+    background: var(--mint); font-size: .88rem;
+  }
+  .decomp-explain strong { color: var(--teal); }
+  .crit-table { width: 100%; border-collapse: collapse; margin-top: .8rem; font-size: .84rem; }
+  .crit-table th { background: var(--ink); color: var(--mint); padding: .5rem; text-align: left; }
+  .crit-table td { padding: .5rem; border-bottom: 1px solid #e2e8e6; }
+  .crit-table tr:nth-child(even) { background: var(--paper); }
+
+  /* ===== Escalade ===== */
+  .esc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .9rem; }
+  @media (max-width: 760px) { .esc-grid { grid-template-columns: 1fr; } }
+  .esc-panel { background: var(--paper); border-radius: 10px; padding: 1rem; }
+  .esc-panel h4 { color: var(--teal); font-size: .95rem; margin-bottom: .6rem; }
+  .field { margin-bottom: .7rem; }
+  .field label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: .25rem; }
+  .field select, .field input { width: 100%; }
+  .slider-row { display: flex; align-items: center; gap: .7rem; }
+  input[type=range] { flex: 1; accent-color: var(--teal); }
+  .rule-card {
+    background: #fff; border: 1.5px solid var(--teal); border-radius: 10px;
+    padding: .7rem .9rem; margin-top: .6rem; font-size: .85rem;
+    animation: pop .3s ease both; position: relative;
+  }
+  .rule-card .del {
+    position: absolute; top: .4rem; right: .5rem; background: none;
+    color: var(--copper); font-size: 1rem; padding: 0 .3rem; box-shadow: none;
+  }
+  .rule-card .del:hover { transform: none; box-shadow: none; }
+  .tag {
+    display: inline-block; border-radius: 12px; padding: .05rem .55rem;
+    font-size: .72rem; font-weight: 700; margin-right: .3rem;
+  }
+  .tag-conf { background: var(--mint); color: var(--teal); }
+  .tag-scope { background: #ece4f5; color: #6b4a9e; }
+  .tag-risk { background: #faf0e8; color: var(--copper); }
+  .tag-p1 { background: #b4612a; color: #fff; }
+  .tag-p2 { background: var(--teal); color: #fff; }
+  .tag-p3 { background: #5a6b8c; color: #fff; }
+  #esc-test-result {
+    margin-top: .8rem; padding: .8rem; border-radius: 8px; font-size: .88rem;
+    display: none;
+  }
+  .flow-viz {
+    display: flex; align-items: center; gap: .4rem; flex-wrap: wrap;
+    margin-top: .5rem; font-size: .82rem;
+  }
+  .flow-step {
+    background: #fff; border: 1.5px solid #cfd8d6; border-radius: 8px;
+    padding: .35rem .6rem; font-weight: 600;
+  }
+  .flow-step.hit { border-color: var(--copper); background: #faf0e8; color: var(--copper); }
+  .flow-step.pass { border-color: var(--teal); background: var(--mint); color: var(--teal); }
+
+  /* ===== Circuit breaker ===== */
+  .cb-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1rem; }
+  @media (max-width: 760px) { .cb-wrap { grid-template-columns: 1fr; } }
+  .cb-state-box {
+    text-align: center; padding: 1.4rem 1rem; border-radius: 12px;
+    transition: background .4s;
+  }
+  .cb-closed { background: var(--mint); }
+  .cb-open { background: #f8e3d5; }
+  .cb-half { background: #fdf3d8; }
+  .cb-state-label {
+    font-size: 1.5rem; font-weight: 800; letter-spacing: 1px;
+  }
+  .cb-closed .cb-state-label { color: var(--teal); }
+  .cb-open .cb-state-label { color: var(--copper); }
+  .cb-half .cb-state-label { color: #9a7b1e; }
+  .cb-meter { font-size: .85rem; margin-top: .5rem; color: #4a5568; }
+  .cb-diagram { display: flex; justify-content: center; gap: .6rem; margin: 1rem 0; flex-wrap: wrap; }
+  .cb-dstate {
+    border: 2px solid #cfd8d6; border-radius: 10px; padding: .5rem .9rem;
+    font-weight: 700; font-size: .85rem; color: #8a97a5; transition: all .3s;
+  }
+  .cb-dstate.on { border-color: var(--copper); color: var(--copper); background: #faf0e8; transform: scale(1.08); }
+  .cb-dstate.on-closed { border-color: var(--teal); color: var(--teal); background: var(--mint); transform: scale(1.08); }
+  .cb-dstate.on-half { border-color: #c79a2a; color: #9a7b1e; background: #fdf3d8; transform: scale(1.08); }
+  #cb-log {
+    background: var(--ink); color: #b7d6d0; border-radius: 10px;
+    font-family: "Consolas", "Menlo", monospace; font-size: .78rem;
+    padding: .9rem; height: 260px; overflow-y: auto; white-space: pre-wrap;
+  }
+  #cb-log .ok { color: #6fd3c1; }
+  #cb-log .ko { color: #e8956b; }
+  #cb-log .st { color: #f0d080; font-weight: 700; }
+  .cooldown-bar {
+    height: 8px; background: #e2e8e6; border-radius: 4px; margin-top: .6rem;
+    overflow: hidden;
+  }
+  .cooldown-fill { height: 100%; background: var(--copper); width: 0%; transition: width .25s linear; }
+  .switch { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; user-select: none; }
+  .switch input { display: none; }
+  .switch .track {
+    width: 46px; height: 24px; border-radius: 12px; background: #6fd3c1;
+    position: relative; transition: background .25s;
+  }
+  .switch input:checked + .track { background: var(--copper); }
+  .switch .track::after {
+    content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; top: 3px; left: 3px; transition: left .25s;
+  }
+  .switch input:checked + .track::after { left: 25px; }
+  footer {
+    text-align: center; padding: 1.6rem; color: #6b7885; font-size: .82rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧩 Architecture multi-agents</h1>
+  <div class="sub">Applied AI · Niveau avancé · Session 4 · Yann Isola</div>
+  <div class="badge">Préparation Claude Certified Architect</div>
+</header>
+
+<nav>
+  <a href="#decomp">1 · Décomposition de tâches</a>
+  <a href="#escalade">2 · Escalade &amp; HITL</a>
+  <a href="#breaker">3 · Circuit breaker</a>
+</nav>
+
+<main>
+
+<!-- ================= 1. DÉCOMPOSITION ================= -->
+<section id="decomp">
+  <h2><span class="num">1</span> Visualiseur de décomposition de tâches</h2>
+  <p class="lede">Choisissez une tâche complexe (ou saisissez la vôtre), puis comparez comment chaque stratégie la découpe en agents. Observez la structure, la latence et les risques propres à chaque approche.</p>
+
+  <div class="row">
+    <select id="decomp-task">
+      <option value="dd">Due diligence d'une contrepartie financière</option>
+      <option value="report">Rédiger un rapport trimestriel de conformité</option>
+      <option value="migration">Migrer 4 000 documents vers un référentiel</option>
+      <option value="custom">✏️ Tâche personnalisée…</option>
+    </select>
+    <input type="text" id="decomp-custom" placeholder="Décrivez votre tâche…" style="display:none; min-width:260px;">
+  </div>
+
+  <div class="strategy-tabs">
+    <button data-strat="vertical" class="active">Verticale (profondeur)</button>
+    <button data-strat="horizontal">Horizontale (domaines)</button>
+    <button data-strat="recursive">Récursive (arbre)</button>
+    <button data-strat="none">Aucune (agent unique)</button>
+  </div>
+
+  <div id="decomp-canvas"></div>
+  <div id="decomp-explain" class="decomp-explain"></div>
+
+  <h3>Les trois critères de décision</h3>
+  <table class="crit-table">
+    <tr><th>Critère</th><th>Question à poser</th><th>Seuil indicatif ⚠</th></tr>
+    <tr><td><strong>Complexité</strong></td><td>Plus de 5–7 étapes hétérogènes ? Un seul prompt couvre-t-il tout ?</td><td>&gt; 5–7 étapes → décomposer</td></tr>
+    <tr><td><strong>Budget de tokens</strong></td><td>Le contexte nécessaire sature-t-il la fenêtre (~60–70 %) ?</td><td>Saturation prévisible → décomposer</td></tr>
+    <tr><td><strong>Spécialisation</strong></td><td>Des prompts spécialisés amélioreraient-ils mesurablement la qualité ?</td><td>Gain qualité &gt; surcoût orchestration</td></tr>
+  </table>
+  <div class="hint">💡 <strong>Réflexe d'architecte :</strong> l'architecture la plus robuste est celle qui n'existe pas. Si la tâche tient dans un contexte avec une qualité acceptable — ne décomposez pas. Le volume d'exécutions se traite par parallélisation d'<em>instances</em>, pas par décomposition.</div>
+</section>
+
+<!-- ================= 2. ESCALADE ================= -->
+<section id="escalade">
+  <h2><span class="num">2</span> Constructeur de flux d'escalade</h2>
+  <p class="lede">Concevez une politique d'escalade : ajoutez des règles (déclencheur → patron → priorité), puis testez-la contre des scénarios. HITL = <em>Human-in-the-Loop</em>, humain dans la boucle.</p>
+
+  <div class="esc-grid">
+    <div class="esc-panel">
+      <h4>➕ Nouvelle règle d'escalade</h4>
+      <div class="field">
+        <label>Déclencheur</label>
+        <select id="esc-trigger">
+          <option value="conf">Confiance sous le seuil</option>
+          <option value="scope">Détection hors périmètre</option>
+          <option value="risk">Niveau de risque élevé</option>
+        </select>
+      </div>
+      <div class="field" id="esc-thresh-field">
+        <label>Seuil de confiance : <span id="esc-thresh-val">0.75</span></label>
+        <div class="slider-row">
+          <input type="range" id="esc-thresh" min="0.3" max="0.95" step="0.05" value="0.75">
+        </div>
+      </div>
+      <div class="field">
+        <label>Patron d'escalade (routage)</label>
+        <select id="esc-pattern">
+          <option value="pause">⏸ Pause-and-ask — l'agent suspend et interroge l'humain</option>
+          <option value="queue">📥 Queue-for-review — l'agent finit, l'humain valide avant publication</option>
+          <option value="fallback">🤝 Fallback-to-human — transfert complet avec contexte</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Priorité SLA</label>
+        <select id="esc-prio">
+          <option value="P1">P1 — Critique (&lt; 15 min ⚠)</option>
+          <option value="P2" selected>P2 — Standard (&lt; 4 h ⚠)</option>
+          <option value="P3">P3 — Différable (&lt; 48 h ⚠)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Action au timeout du SLA</label>
+        <select id="esc-timeout">
+          <option value="failsafe">Fail-safe — geler/annuler la tâche</option>
+          <option value="failop">Fail-operational — option conservatrice par défaut</option>
+          <option value="reesc">Ré-escalade — monter d'un niveau (n+1 / astreinte)</option>
+        </select>
+      </div>
+      <button class="btn-teal" id="esc-add">Ajouter la règle</button>
+      <button class="btn-ghost" id="esc-preset">Charger la politique type</button>
+    </div>
+
+    <div class="esc-panel">
+      <h4>📋 Politique actuelle</h4>
+      <div id="esc-rules"><em style="font-size:.85rem;color:#6b7885;">Aucune règle. Ajoutez-en ou chargez la politique type.</em></div>
+
+      <h4 style="margin-top:1.1rem;">🧪 Tester un scénario</h4>
+      <div class="field">
+        <select id="esc-scenario">
+          <option value="s1">Question produit — confiance du juge : 0.92</option>
+          <option value="s2">Question produit — confiance du juge : 0.55</option>
+          <option value="s3">Demande de conseil fiscal (hors périmètre), confiance : 0.88</option>
+          <option value="s4">Retrait de 250 000 € (risque élevé), confiance : 0.90</option>
+          <option value="s5">Récupération de compte + signaux de fraude (risque élevé)</option>
+        </select>
+      </div>
+      <button class="btn-copper" id="esc-run">Évaluer contre la politique</button>
+      <div id="esc-test-result"></div>
+    </div>
+  </div>
+  <div class="hint warn">⚠ <strong>Piège de certification :</strong> une hallucination assurée a une confiance auto-déclarée <em>élevée</em>. Le seuil de confiance seul ne l'attrape pas — d'où la nécessité du déclencheur « hors périmètre » indépendant (défense en profondeur). Testez le scénario 3 avec une politique ne contenant qu'une règle de confiance pour le constater.</div>
+</section>
+
+<!-- ================= 3. CIRCUIT BREAKER ================= -->
+<section id="breaker">
+  <h2><span class="num">3</span> Simulateur de circuit breaker (disjoncteur logiciel)</h2>
+  <p class="lede">Un orchestrateur appelle un sous-agent toutes les 1,5 s. Basculez l'interrupteur de panne et observez les transitions d'état : <strong>FERMÉ → OUVERT → SEMI-OUVERT</strong>. Seuil : 5 échecs consécutifs · Refroidissement : 8 s (valeurs de démonstration ⚠).</p>
+
+  <div class="cb-diagram">
+    <div class="cb-dstate on-closed" id="cbd-closed">FERMÉ<br><small style="font-weight:400">appels normaux</small></div>
+    <div style="align-self:center; color:#8a97a5;">→</div>
+    <div class="cb-dstate" id="cbd-open">OUVERT<br><small style="font-weight:400">rejet immédiat</small></div>
+    <div style="align-self:center; color:#8a97a5;">→</div>
+    <div class="cb-dstate" id="cbd-half">SEMI-OUVERT<br><small style="font-weight:400">un appel d'essai</small></div>
+  </div>
+
+  <div class="cb-wrap">
+    <div>
+      <div class="cb-state-box cb-closed" id="cb-box">
+        <div class="cb-state-label" id="cb-state">FERMÉ</div>
+        <div class="cb-meter">Échecs consécutifs : <strong id="cb-fails">0</strong> / 5</div>
+        <div class="cb-meter">Appels : <span id="cb-total">0</span> · Réussis : <span id="cb-ok">0</span> · Échoués : <span id="cb-ko">0</span> · Rejetés (circuit ouvert) : <span id="cb-rej">0</span></div>
+        <div class="cooldown-bar"><div class="cooldown-fill" id="cb-cool"></div></div>
+        <div class="cb-meter" id="cb-cool-label" style="visibility:hidden;">Refroidissement avant essai…</div>
+      </div>
+      <div class="row" style="margin-top:1rem;">
+        <label class="switch">
+          <input type="checkbox" id="cb-fail-toggle">
+          <span class="track"></span>
+          <span id="cb-fail-label">Service sain ✅</span>
+        </label>
+      </div>
+      <div class="row" style="margin-top:.8rem;">
+        <button class="btn-teal" id="cb-start">▶ Démarrer</button>
+        <button class="btn-dark" id="cb-stop">⏸ Pause</button>
+        <button class="btn-ghost" id="cb-reset">↺ Réinitialiser</button>
+      </div>
+      <div class="hint" style="margin-top:1rem;">💡 Scénario pédagogique : démarrez sain, basculez la panne, comptez les 5 échecs jusqu'à l'ouverture, observez les rejets instantanés (<em>fail fast</em>), attendez le refroidissement, puis re-basculez sur sain <em>pendant</em> l'état semi-ouvert pour voir la fermeture — ou laissez la panne pour voir le retour en OUVERT.</div>
+    </div>
+    <div>
+      <h3 style="margin-top:0;">Journal (avec correlation ID)</h3>
+      <div id="cb-log"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>Applied AI — Yann Isola · Session 4 avancée · Document hors-ligne · Palette #1A2230 / #0F7A6C / #B4612A</footer>
+
+<script>
+"use strict";
+/* ============ 1. DÉCOMPOSITION ============ */
+(function () {
+  const TASKS = {
+    dd: {
+      label: "Due diligence d'une contrepartie",
+      domains: ["Juridique", "Financier", "Réputationnel", "Technique"],
+      steps: ["Collecter les documents", "Analyser chaque volet", "Réconcilier les contradictions", "Rédiger le mémo GO/NO-GO"]
+    },
+    report: {
+      label: "Rapport trimestriel de conformité",
+      domains: ["Transactions", "KYC/AML", "Incidents", "Réglementaire"],
+      steps: ["Extraire les données", "Analyser par volet", "Contrôler la cohérence", "Assembler le rapport"]
+    },
+    migration: {
+      label: "Migration de 4 000 documents",
+      domains: ["Classification", "Résumé", "Indexation", "Rattachement réglementaire"],
+      steps: ["Inventorier l'arborescence", "Traiter chaque dossier", "Vérifier l'exhaustivité", "Publier l'index"]
+    },
+    custom: { label: "", domains: ["Domaine A", "Domaine B", "Domaine C"], steps: ["Planifier", "Exécuter", "Vérifier"] }
+  };
+
+  const canvas = document.getElementById("decomp-canvas");
+  const explain = document.getElementById("decomp-explain");
+  const taskSel = document.getElementById("decomp-task");
+  const customIn = document.getElementById("decomp-custom");
+  let strat = "vertical";
+
+  const EXPLAIN = {
+    vertical: "<strong>Verticale :</strong> étapes séquentielles de natures différentes — Planification → Exécution → Vérification. ✅ Prompts courts et ciblés, vérificateur indépendant (moins de biais d'auto-évaluation), plan auditable. ⚠ Latence cumulée (chaque étage attend le précédent) ; prévoir une boucle de replanification si l'environnement change.",
+    horizontal: "<strong>Horizontale :</strong> découpage par domaines de compétence, agents en <em>parallèle</em>, puis fan-in (convergence) vers un agent de synthèse. ✅ Latence ≈ celle de l'agent le plus lent ; spécialisation maximale ; isolation des pannes (3 volets sur 4 restent livrables). ⚠ Risque de contradictions inter-domaines → étape de réconciliation obligatoire.",
+    recursive: "<strong>Récursive :</strong> chaque agent peut décomposer sa sous-tâche à son tour — idéal pour les structures imprévisibles ou fractales. ⚠ Garde-fous OBLIGATOIRES : profondeur max (2–3 niveaux ⚠), budget de tokens hérité par niveau, contrat de résultat structuré (JSON : statut, artefacts, coût).",
+    none: "<strong>Aucune décomposition :</strong> la tâche tient dans un contexte avec une qualité acceptable → un agent unique. ✅ Coût et latence minimaux, zéro complexité d'orchestration. 💡 Le volume élevé (500 exécutions/jour) se traite en parallélisant des <em>instances</em> du même agent — pas en décomposant la tâche."
+  };
+
+  function node(cls, txt, delay) {
+    return `<span class="agent-node ${cls}" style="animation-delay:${delay}ms">${txt}</span>`;
+  }
+
+  function render() {
+    const t = TASKS[taskSel.value];
+    const title = taskSel.value === "custom" ? (customIn.value.trim() || "Votre tâche") : t.label;
+    let h = `<div class="tree-level"><em style="font-size:.85rem;color:#6b7885;">Tâche : ${title}</em></div>`;
+    let d = 0;
+    const D = () => (d += 90);
+
+    if (strat === "vertical") {
+      h += `<div class="tree-level">${node("n-plan", "🗺 Agent planificateur", D())}</div>`;
+      h += `<div class="tree-arrow">↓ plan structuré (contrat auditable)</div>`;
+      h += `<div class="tree-level">${node("n-exec", "⚙️ Agent exécutant", D())}</div>`;
+      h += `<div class="tree-arrow">↓ artefacts produits</div>`;
+      h += `<div class="tree-level">${node("n-verif", "🔍 Agent vérificateur", D())}</div>`;
+      h += `<div class="tree-arrow">↓ OK → livraison · KO → réparation (boucle) · 2 échecs → escalade humaine</div>`;
+      h += `<div class="tree-level">${t.steps.map((s, i) => node("n-subsub", s, D())).join("")}</div>`;
+    } else if (strat === "horizontal") {
+      h += `<div class="tree-level">${node("n-orch", "🎛 Orchestrateur", D())}</div>`;
+      h += `<div class="tree-arrow">↓ fan-out — dispatch parallèle ↓</div>`;
+      h += `<div class="tree-level">${t.domains.map(x => node("n-dom", "🤖 Agent " + x, D())).join("")}</div>`;
+      h += `<div class="tree-arrow">↓ fan-in — réconciliation des contradictions ↓</div>`;
+      h += `<div class="tree-level">${node("n-exec", "📝 Agent de synthèse", D())}</div>`;
+    } else if (strat === "recursive") {
+      h += `<div class="tree-level">${node("n-orch", "🎛 Orchestrateur racine (profondeur 0)", D())}</div>`;
+      h += `<div class="tree-arrow">↓ budget hérité : 30 % du parent par enfant ↓</div>`;
+      h += `<div class="tree-level">${node("n-dom", "🤖 Agent « " + t.domains[0] + " » (prof. 1)", D())}${node("n-dom", "🤖 Agent « " + t.domains[1] + " » (prof. 1)", D())}</div>`;
+      h += `<div class="tree-arrow">↓ chaque agent décompose ce qu'il découvre ↓</div>`;
+      h += `<div class="tree-level">${node("n-sub", "Sous-agent A1 (prof. 2)", D())}${node("n-sub", "Sous-agent A2 (prof. 2)", D())}${node("n-sub", "Sous-agent B1 (prof. 2)", D())}</div>`;
+      h += `<div class="tree-arrow">⛔ max_depth = 2 atteint → délégation refusée au-delà</div>`;
+      h += `<div class="tree-level">${node("n-subsub", "Contrat de retour : {statut, artefacts, coût}", D())}</div>`;
+    } else {
+      h += `<div class="tree-level">${node("n-orch", "🤖 Agent unique — prompt complet + outils", D())}</div>`;
+      h += `<div class="tree-arrow">↓ (volume ? → N instances parallèles du même agent) ↓</div>`;
+      h += `<div class="tree-level">${node("n-subsub", "Instance 1", D())}${node("n-subsub", "Instance 2", D())}${node("n-subsub", "… Instance N", D())}</div>`;
+    }
+    canvas.innerHTML = h;
+    explain.innerHTML = EXPLAIN[strat];
+  }
+
+  document.querySelectorAll(".strategy-tabs button").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".strategy-tabs button").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      strat = b.dataset.strat;
+      render();
+    });
+  });
+  taskSel.addEventListener("change", () => {
+    customIn.style.display = taskSel.value === "custom" ? "inline-block" : "none";
+    render();
+  });
+  customIn.addEventListener("input", render);
+  render();
+})();
+
+/* ============ 2. ESCALADE ============ */
+(function () {
+  const rules = [];
+  const rulesEl = document.getElementById("esc-rules");
+  const triggerSel = document.getElementById("esc-trigger");
+  const threshField = document.getElementById("esc-thresh-field");
+  const thresh = document.getElementById("esc-thresh");
+  const threshVal = document.getElementById("esc-thresh-val");
+
+  const TRIG_LABEL = { conf: "Confiance < seuil", scope: "Hors périmètre", risk: "Risque élevé" };
+  const TRIG_TAG = { conf: "tag-conf", scope: "tag-scope", risk: "tag-risk" };
+  const PAT_LABEL = { pause: "⏸ Pause-and-ask", queue: "📥 Queue-for-review", fallback: "🤝 Fallback-to-human" };
+  const TO_LABEL = { failsafe: "fail-safe (geler)", failop: "fail-operational (défaut conservateur)", reesc: "ré-escalade n+1" };
+
+  thresh.addEventListener("input", () => threshVal.textContent = thresh.value);
+  triggerSel.addEventListener("change", () => {
+    threshField.style.display = triggerSel.value === "conf" ? "block" : "none";
+  });
+
+  function renderRules() {
+    if (!rules.length) {
+      rulesEl.innerHTML = '<em style="font-size:.85rem;color:#6b7885;">Aucune règle. Ajoutez-en ou chargez la politique type.</em>';
+      return;
+    }
+    rulesEl.innerHTML = rules.map((r, i) => `
+      <div class="rule-card">
+        <button class="del" data-i="${i}" title="Supprimer">✕</button>
+        <span class="tag ${TRIG_TAG[r.trigger]}">${TRIG_LABEL[r.trigger]}${r.trigger === "conf" ? " (" + r.threshold + ")" : ""}</span>
+        <span class="tag tag-${r.prio.toLowerCase()}">${r.prio}</span><br>
+        → ${PAT_LABEL[r.pattern]} · timeout : ${TO_LABEL[r.timeout]}
+      </div>`).join("");
+    rulesEl.querySelectorAll(".del").forEach(b =>
+      b.addEventListener("click", () => { rules.splice(+b.dataset.i, 1); renderRules(); }));
+  }
+
+  document.getElementById("esc-add").addEventListener("click", () => {
+    rules.push({
+      trigger: triggerSel.value,
+      threshold: parseFloat(thresh.value),
+      pattern: document.getElementById("esc-pattern").value,
+      prio: document.getElementById("esc-prio").value,
+      timeout: document.getElementById("esc-timeout").value
+    });
+    renderRules();
+  });
+
+  document.getElementById("esc-preset").addEventListener("click", () => {
+    rules.length = 0;
+    rules.push(
+      { trigger: "risk", threshold: 0, pattern: "pause", prio: "P1", timeout: "failsafe" },
+      { trigger: "scope", threshold: 0, pattern: "fallback", prio: "P2", timeout: "reesc" },
+      { trigger: "conf", threshold: 0.75, pattern: "queue", prio: "P3", timeout: "failop" }
+    );
+    renderRules();
+  });
+
+  const SCENARIOS = {
+    s1: { desc: "Question produit, confiance 0.92", conf: 0.92, scope: false, risk: false },
+    s2: { desc: "Question produit, confiance 0.55", conf: 0.55, scope: false, risk: false },
+    s3: { desc: "Conseil fiscal (hors périmètre), confiance 0.88", conf: 0.88, scope: true, risk: false },
+    s4: { desc: "Retrait 250 000 € (risque élevé), confiance 0.90", conf: 0.90, scope: false, risk: true },
+    s5: { desc: "Récupération de compte + signaux de fraude", conf: 0.80, scope: false, risk: true }
+  };
+
+  document.getElementById("esc-run").addEventListener("click", () => {
+    const sc = SCENARIOS[document.getElementById("esc-scenario").value];
+    const res = document.getElementById("esc-test-result");
+    res.style.display = "block";
+
+    let flow = `<div class="flow-viz">`;
+    let matched = null;
+    // Ordre d'évaluation : risque > périmètre > confiance (le plus grave d'abord)
+    const order = ["risk", "scope", "conf"];
+    for (const trig of order) {
+      const rule = rules.find(r => r.trigger === trig);
+      const label = TRIG_LABEL[trig];
+      if (!rule) { flow += `<div class="flow-step" style="opacity:.45">${label} (aucune règle)</div><span>→</span>`; continue; }
+      const hit = trig === "risk" ? sc.risk : trig === "scope" ? sc.scope : sc.conf < rule.threshold;
+      flow += `<div class="flow-step ${hit ? "hit" : "pass"}">${label}${trig === "conf" ? " < " + rule.threshold : ""} : ${hit ? "DÉCLENCHÉ" : "ok"}</div><span>→</span>`;
+      if (hit && !matched) matched = rule;
+    }
+    flow += matched
+      ? `<div class="flow-step hit">🚨 ESCALADE</div></div>`
+      : `<div class="flow-step pass">✅ AUTONOME</div></div>`;
+
+    let verdict;
+    if (matched) {
+      verdict = `<strong style="color:var(--copper);">🚨 Escalade déclenchée</strong> — <em>${sc.desc}</em><br>
+        Patron : <strong>${PAT_LABEL[matched.pattern]}</strong> · Priorité : <strong>${matched.prio}</strong> · Au timeout : ${TO_LABEL[matched.timeout]}.`;
+      res.style.background = "#faf0e8";
+    } else {
+      const danger = (sc.scope || sc.risk);
+      verdict = `<strong style="color:var(--teal);">✅ Traitement autonome</strong> — <em>${sc.desc}</em>.`;
+      if (danger) {
+        verdict += `<br><strong style="color:var(--copper);">⚠ TROU DANS LA POLITIQUE :</strong> ce scénario comporte un ${sc.scope ? "signal hors périmètre" : "risque élevé"} non couvert par vos règles. C'est exactement ainsi que naissent les incidents (cf. hallucination fiscale assurée : confiance 0.88 &gt; seuil → le filtre de confiance seul ne suffit pas).`;
+        res.style.background = "#faf0e8";
+      } else {
+        res.style.background = "var(--mint)";
+      }
+    }
+    res.innerHTML = verdict + flow;
+  });
+
+  renderRules();
+})();
+
+/* ============ 3. CIRCUIT BREAKER ============ */
+(function () {
+  const THRESHOLD = 5, COOLDOWN_MS = 8000, TICK_MS = 1500;
+  let state = "closed", failures = 0, openedAt = null;
+  let total = 0, ok = 0, ko = 0, rej = 0;
+  let timer = null, coolTimer = null;
+  const cid = "corr-" + Math.random().toString(16).slice(2, 10);
+
+  const el = id => document.getElementById(id);
+  const logEl = el("cb-log");
+
+  function log(msg, cls) {
+    const t = new Date().toLocaleTimeString("fr-FR");
+    logEl.innerHTML += `<span class="${cls || ""}">[${t}] [${cid}] ${msg}</span>\n`;
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function setState(s) {
+    if (state === s) return;
+    log(`ÉTAT : ${state.toUpperCase()} → ${s.toUpperCase()}`, "st");
+    state = s;
+    render();
+  }
+
+  function render() {
+    const box = el("cb-box");
+    const labels = { closed: "FERMÉ", open: "OUVERT", half_open: "SEMI-OUVERT" };
+    el("cb-state").textContent = labels[state];
+    box.className = "cb-state-box " + (state === "closed" ? "cb-closed" : state === "open" ? "cb-open" : "cb-half");
+    el("cb-fails").textContent = failures;
+    el("cb-total").textContent = total;
+    el("cb-ok").textContent = ok;
+    el("cb-ko").textContent = ko;
+    el("cb-rej").textContent = rej;
+    el("cbd-closed").className = "cb-dstate" + (state === "closed" ? " on-closed" : "");
+    el("cbd-open").className = "cb-dstate" + (state === "open" ? " on" : "");
+    el("cbd-half").className = "cb-dstate" + (state === "half_open" ? " on-half" : "");
+    el("cb-cool-label").style.visibility = state === "open" ? "visible" : "hidden";
+    if (state !== "open") el("cb-cool").style.width = "0%";
+  }
+
+  function updateCooldown() {
+    if (state !== "open" || openedAt === null) return;
+    const pct = Math.min(100, ((Date.now() - openedAt) / COOLDOWN_MS) * 100);
+    el("cb-cool").style.width = pct + "%";
+  }
+
+  function tick() {
+    const failing = el("cb-fail-toggle").checked;
+    if (state === "open") {
+      if (Date.now() - openedAt >= COOLDOWN_MS) {
+        setState("half_open");
+        log("Refroidissement écoulé → un appel d'essai sera autorisé", "st");
+      } else {
+        total++; rej++;
+        log("Appel REJETÉ sans tentative (fail fast, circuit ouvert)", "ko");
+        render();
+        return;
+      }
+    }
+    // closed ou half_open : l'appel part réellement
+    total++;
+    if (failing) {
+      ko++;
+      failures++;
+      log(`Appel au sous-agent → ÉCHEC (TransientError) — échecs consécutifs : ${failures}`, "ko");
+      if (state === "half_open") {
+        openedAt = Date.now();
+        setState("open");
+        log("Essai raté en semi-ouvert → retour en OUVERT, nouveau refroidissement", "st");
+      } else if (failures >= THRESHOLD) {
+        openedAt = Date.now();
+        setState("open");
+        log(`Seuil de ${THRESHOLD} échecs atteint → OUVERTURE du circuit (cooldown ${COOLDOWN_MS / 1000} s)`, "st");
+        log("→ L'orchestrateur active la DÉGRADATION GRACIEUSE : livraison partielle + mention explicite", "st");
+      }
+    } else {
+      ok++;
+      if (state === "half_open") {
+        failures = 0;
+        setState("closed");
+        log("Appel d'essai RÉUSSI → circuit refermé, service rétabli", "ok");
+      } else {
+        failures = 0;
+        log("Appel au sous-agent → succès", "ok");
+      }
+    }
+    render();
+  }
+
+  el("cb-fail-toggle").addEventListener("change", e => {
+    el("cb-fail-label").textContent = e.target.checked ? "Service en panne 🔥" : "Service sain ✅";
+    log(e.target.checked ? "‼ Panne du sous-agent simulée ACTIVÉE" : "✔ Panne simulée désactivée (service réparé)", "st");
+  });
+  el("cb-start").addEventListener("click", () => {
+    if (timer) return;
+    log("Orchestrateur démarré — un appel toutes les " + TICK_MS / 1000 + " s", "ok");
+    timer = setInterval(tick, TICK_MS);
+    coolTimer = setInterval(updateCooldown, 250);
+  });
+  el("cb-stop").addEventListener("click", () => {
+    clearInterval(timer); clearInterval(coolTimer); timer = coolTimer = null;
+    log("Orchestrateur en pause");
+  });
+  el("cb-reset").addEventListener("click", () => {
+    clearInterval(timer); clearInterval(coolTimer); timer = coolTimer = null;
+    state = "closed"; failures = 0; openedAt = null;
+    total = ok = ko = rej = 0;
+    logEl.innerHTML = "";
+    el("cb-fail-toggle").checked = false;
+    el("cb-fail-label").textContent = "Service sain ✅";
+    log("Simulation réinitialisée — circuit FERMÉ", "st");
+    render();
+  });
+
+  log("Prêt. Cliquez sur ▶ Démarrer, puis basculez la panne.", "ok");
+  render();
+})();
+</script>
+</body>
+</html>

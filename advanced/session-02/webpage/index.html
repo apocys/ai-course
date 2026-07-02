@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tool use avancé — Applied AI · Session 2 (Avancé)</title>
+<style>
+:root {
+  --ink: #1A2230;
+  --teal: #0F7A6C;
+  --copper: #B4612A;
+  --light-teal: #E9F6F3;
+  --bg: #F4F7F6;
+  --code-bg: #10141C;
+  --code-fg: #E9F6F3;
+  --err: #B4362A;
+  --ok: #0F7A6C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+header {
+  background: var(--ink);
+  color: #fff;
+  padding: 28px 24px;
+  text-align: center;
+}
+header h1 { font-size: 1.7rem; }
+header h1 span { color: var(--light-teal); }
+header p { color: #B8C4CE; margin-top: 6px; font-size: .95rem; }
+.badge {
+  display: inline-block; background: var(--copper); color: #fff;
+  padding: 2px 12px; border-radius: 12px; font-size: .78rem;
+  margin-bottom: 10px; letter-spacing: .5px;
+}
+nav {
+  display: flex; justify-content: center; gap: 8px;
+  background: var(--ink); padding: 0 12px 18px;
+  flex-wrap: wrap;
+}
+nav button {
+  background: transparent; color: #B8C4CE;
+  border: 1px solid #3A4556; border-radius: 8px;
+  padding: 9px 20px; font-size: .95rem; cursor: pointer;
+  transition: all .2s;
+}
+nav button.active, nav button:hover {
+  background: var(--teal); color: #fff; border-color: var(--teal);
+}
+main { max-width: 1080px; margin: 0 auto; padding: 28px 18px 80px; }
+.panel { display: none; }
+.panel.active { display: block; }
+h2 { color: var(--teal); margin-bottom: 6px; }
+h3 { color: var(--ink); margin: 18px 0 8px; }
+.intro {
+  background: var(--light-teal); border-left: 5px solid var(--teal);
+  padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 14px 0 22px;
+  font-size: .95rem;
+}
+.card {
+  background: #fff; border: 1px solid #DDE6E3; border-radius: 12px;
+  padding: 20px; margin-bottom: 18px;
+  box-shadow: 0 1px 4px rgba(26,34,48,.06);
+}
+
+/* ============ DEBUGGER ============ */
+.flow-strip {
+  display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 20px;
+}
+.flow-step {
+  flex: 1; min-width: 120px; text-align: center;
+  padding: 10px 6px; border-radius: 8px;
+  background: #fff; border: 2px solid #DDE6E3;
+  font-size: .8rem; color: #7A8794; cursor: default;
+  transition: all .25s;
+}
+.flow-step .num {
+  display: inline-block; width: 22px; height: 22px; line-height: 22px;
+  border-radius: 50%; background: #DDE6E3; color: var(--ink);
+  font-weight: 700; margin-bottom: 4px; font-size: .75rem;
+}
+.flow-step.done { border-color: var(--teal); color: var(--ink); }
+.flow-step.done .num { background: var(--teal); color: #fff; }
+.flow-step.current {
+  border-color: var(--copper); color: var(--ink);
+  background: #FBF3EC; transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(180,97,42,.18);
+}
+.flow-step.current .num { background: var(--copper); color: #fff; }
+.flow-step.error-step { border-color: var(--err); background: #FBEEEC; }
+.flow-step.error-step .num { background: var(--err); color: #fff; }
+
+.actor-line {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+}
+.actor {
+  font-weight: 700; padding: 3px 14px; border-radius: 14px; font-size: .85rem;
+}
+.actor.client { background: var(--light-teal); color: var(--teal); }
+.actor.model { background: #EDE3DA; color: var(--copper); }
+.actor.system { background: #F3D9D5; color: var(--err); }
+.arrow { color: #7A8794; font-size: .85rem; }
+
+pre.json {
+  background: var(--code-bg); color: var(--code-fg);
+  padding: 16px; border-radius: 10px; overflow-x: auto;
+  font-size: .82rem; font-family: 'Cascadia Code', Consolas, monospace;
+  line-height: 1.5; margin: 10px 0;
+  white-space: pre;
+}
+.jk { color: #7EC8BC; }      /* keys */
+.js { color: #E8B77E; }      /* strings */
+.jn { color: #C6A5E8; }      /* numbers/bool */
+.jhl { background: rgba(180,97,42,.35); border-radius: 3px; padding: 0 2px; }
+.jerr { background: rgba(180,54,42,.45); border-radius: 3px; padding: 0 2px; }
+
+.explain {
+  background: var(--light-teal); border-radius: 8px; padding: 12px 16px;
+  font-size: .92rem; margin-top: 8px;
+}
+.explain.err-note { background: #FBEEEC; border-left: 4px solid var(--err); }
+.explain strong { color: var(--copper); }
+
+.controls { display: flex; gap: 10px; margin: 18px 0 8px; flex-wrap: wrap; align-items: center; }
+button.btn {
+  background: var(--teal); color: #fff; border: none; border-radius: 8px;
+  padding: 10px 22px; font-size: .95rem; cursor: pointer; font-weight: 600;
+  transition: opacity .2s;
+}
+button.btn:hover { opacity: .88; }
+button.btn:disabled { background: #B8C4CE; cursor: not-allowed; }
+button.btn.secondary { background: #fff; color: var(--teal); border: 2px solid var(--teal); }
+button.btn.copper { background: var(--copper); }
+button.btn.danger-outline { background: #fff; color: var(--err); border: 2px solid var(--err); }
+
+.err-injector { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #DDE6E3; }
+.err-injector .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.chip {
+  border: 2px solid #DDE6E3; background: #fff; border-radius: 20px;
+  padding: 7px 16px; font-size: .85rem; cursor: pointer; transition: all .2s;
+}
+.chip:hover { border-color: var(--err); }
+.chip.on { background: var(--err); border-color: var(--err); color: #fff; }
+.chip.chip-ok.on { background: var(--teal); border-color: var(--teal); }
+
+.step-counter { font-size: .88rem; color: #7A8794; margin-left: auto; }
+
+/* ============ VALIDATOR ============ */
+textarea {
+  width: 100%; min-height: 300px; font-family: Consolas, monospace;
+  font-size: .85rem; padding: 14px; border-radius: 10px;
+  border: 2px solid #DDE6E3; background: #fff; color: var(--ink);
+  resize: vertical; line-height: 1.5;
+}
+textarea:focus { outline: none; border-color: var(--teal); }
+.results { margin-top: 16px; }
+.rule {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-size: .92rem;
+}
+.rule .ico { font-weight: 900; flex-shrink: 0; }
+.rule.pass { background: var(--light-teal); }
+.rule.pass .ico { color: var(--ok); }
+.rule.fail { background: #FBEEEC; }
+.rule.fail .ico { color: var(--err); }
+.rule.warn { background: #FBF3EC; }
+.rule.warn .ico { color: var(--copper); }
+.rule code { background: rgba(26,34,48,.08); padding: 1px 6px; border-radius: 4px; font-size: .85em; }
+.score-band {
+  display: flex; align-items: center; gap: 16px; margin: 14px 0;
+  background: #fff; border: 1px solid #DDE6E3; border-radius: 12px; padding: 16px 20px;
+}
+.score-num { font-size: 2.2rem; font-weight: 800; color: var(--teal); min-width: 110px; }
+.score-num.bad { color: var(--err); }
+.score-num.mid { color: var(--copper); }
+.examples-bar { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+footer {
+  text-align: center; color: #7A8794; font-size: .82rem;
+  padding: 24px; border-top: 1px solid #DDE6E3; margin-top: 30px;
+}
+.legend { font-size: .82rem; color: #7A8794; margin-top: 6px; }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">NIVEAU AVANCÉ · SESSION 2</div>
+  <h1>🔧 Tool use avancé — <span>laboratoire interactif</span></h1>
+  <p>Applied AI · Yann Isola · Préparation Claude Certified Architect · 100 % hors ligne</p>
+</header>
+
+<nav>
+  <button class="active" data-panel="debugger" onclick="switchPanel(this)">🔬 Débogueur de flux tool_use</button>
+  <button data-panel="validator" onclick="switchPanel(this)">✅ Validateur de schéma d'outil</button>
+</nav>
+
+<main>
+
+<!-- ==================== PANEL 1 : DEBUGGER ==================== -->
+<section id="panel-debugger" class="panel active">
+  <h2>Débogueur de flux tool_use</h2>
+  <div class="intro">
+    Avancez pas à pas dans une conversation complète avec appel d'outil : à chaque étape, le JSON
+    (JavaScript Object Notation — format d'échange de données) exact échangé avec l'API
+    (Application Programming Interface — interface de programmation) est affiché et commenté.
+    Puis <strong>injectez des erreurs</strong> pour observer comment le protocole réagit — et comment un architecte doit les traiter.
+  </div>
+
+  <div class="card">
+    <h3>Scénario : « Il fait combien à Lyon ? »</h3>
+    <div class="flow-strip" id="flowStrip"></div>
+
+    <div class="controls">
+      <button class="btn secondary" id="btnPrev" onclick="stepPrev()">⟵ Précédent</button>
+      <button class="btn" id="btnNext" onclick="stepNext()">Suivant ⟶</button>
+      <button class="btn copper" onclick="resetFlow()">↺ Réinitialiser</button>
+      <span class="step-counter" id="stepCounter"></span>
+    </div>
+
+    <div id="stepView"></div>
+
+    <div class="err-injector">
+      <strong>💉 Injection d'erreurs</strong> — activez une erreur puis réinitialisez et redéroulez le flux :
+      <div class="chips">
+        <button class="chip" id="chipNone" onclick="setError(null)">✔ Flux nominal</button>
+        <button class="chip" id="chipTrunc" onclick="setError('trunc')">✂ JSON tronqué (max_tokens)</button>
+        <button class="chip" id="chipBadId" onclick="setError('badid')">🔗 tool_use_id incorrect</button>
+        <button class="chip" id="chipExec" onclick="setError('exec')">💥 Erreur d'exécution de l'outil</button>
+      </div>
+      <div class="legend" style="margin-top:10px;">
+        <span class="sw" style="background:rgba(180,97,42,.55)"></span> élément clé de l'étape &nbsp;
+        <span class="sw" style="background:rgba(180,54,42,.65)"></span> élément fautif injecté
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PANEL 2 : VALIDATOR ==================== -->
+<section id="panel-validator" class="panel">
+  <h2>Validateur de schéma d'outil</h2>
+  <div class="intro">
+    Collez une définition d'outil (l'objet complet : <code>name</code>, <code>description</code>,
+    <code>input_schema</code>). Le validateur vérifie la conformité à la spécification de l'API Messages,
+    puis évalue la <strong>qualité prompt-engineering</strong> de la définition — car la description d'un outil est un prompt, pas de la documentation.
+  </div>
+
+  <div class="card">
+    <div class="examples-bar">
+      <button class="btn secondary" onclick="loadExample('bad')">Charger un mauvais exemple</button>
+      <button class="btn secondary" onclick="loadExample('good')">Charger un bon exemple</button>
+      <button class="btn danger-outline" onclick="document.getElementById('schemaInput').value=''; document.getElementById('valResults').innerHTML='';">Effacer</button>
+    </div>
+    <textarea id="schemaInput" spellcheck="false" placeholder='{
+  "name": "mon_outil",
+  "description": "…",
+  "input_schema": {
+    "type": "object",
+    "properties": { … },
+    "required": [ … ]
+  }
+}'></textarea>
+    <div class="controls">
+      <button class="btn" onclick="validateSchema()">🔍 Valider le schéma</button>
+    </div>
+    <div class="results" id="valResults"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Applied AI — Yann Isola · Niveau Avancé, Session 2 : Tool use avancé ·
+  Page autonome, aucune donnée transmise. ⚠ Les noms de modèles cités sont volatils — vérifier la documentation officielle.
+</footer>
+
+<script>
+/* ================================================================
+   NAVIGATION
+================================================================ */
+function switchPanel(btn) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + btn.dataset.panel).classList.add('active');
+}
+
+/* ================================================================
+   MODULE 1 : DEBUGGER
+================================================================ */
+let currentStep = 0;
+let injectedError = null; // null | 'trunc' | 'badid' | 'exec'
+
+// Highlighted JSON builder: hl() = teal-copper highlight, err() = red highlight
+const k = s => `<span class="jk">"${s}"</span>`;
+const st = s => `<span class="js">"${s}"</span>`;
+const hl = s => `<span class="jhl">${s}</span>`;
+const er = s => `<span class="jerr">${s}</span>`;
+
+function stepsFor(errMode) {
+  const steps = [];
+
+  // STEP 1 — request
+  steps.push({
+    label: "Requête initiale",
+    actor: "client", dir: "→ API",
+    json:
+`{
+  ${k("model")}: ${st("claude-sonnet-4-5")},
+  ${k("max_tokens")}: ${errMode==='trunc' ? er('<span class="jn">25</span>') : '<span class="jn">1024</span>'},
+  ${k("tools")}: [{
+    ${k("name")}: ${st("get_weather")},
+    ${k("description")}: ${st("Récupère la météo actuelle pour une ville donnée. Retourne la température en Celsius et les conditions. À utiliser dès qu'une question porte sur la météo actuelle.")},
+    ${k("input_schema")}: {
+      ${k("type")}: ${st("object")},
+      ${k("properties")}: {
+        ${k("city")}: { ${k("type")}: ${st("string")},
+                  ${k("description")}: ${st("Nom de la ville, ex. \\\"Paris\\\".")} }
+      },
+      ${k("required")}: [${st("city")}]
+    }
+  }],
+  ${k("messages")}: [
+    { ${k("role")}: ${st("user")}, ${k("content")}: ${st("Il fait combien à Lyon ?")} }
+  ]
+}`,
+    note: errMode==='trunc'
+      ? `<strong>Erreur injectée :</strong> <code>max_tokens: 25</code> est bien trop bas. Le modèle n'aura pas le budget de tokens nécessaire pour émettre le bloc <code>tool_use</code> complet. Observez la suite…`
+      : `Votre code envoie les <strong>définitions d'outils</strong> avec la conversation. La <code>description</code> est un <strong>prompt</strong> : elle conditionne le déclenchement et le remplissage des paramètres. Notez que <code>tools</code> est renvoyé à chaque requête — vous pouvez le faire varier (sélection conditionnelle).`
+  });
+
+  // STEP 2 — model responds with tool_use
+  if (errMode === 'trunc') {
+    steps.push({
+      label: "Réponse tool_use (tronquée)",
+      actor: "model", dir: "→ votre code",
+      json:
+`{
+  ${k("id")}: ${st("msg_01AbC…")},
+  ${k("role")}: ${st("assistant")},
+  ${k("stop_reason")}: ${er(st("max_tokens"))},
+  ${k("content")}: [
+    { ${k("type")}: ${st("text")}, ${k("text")}: ${st("Je vérifie la météo à")} },
+    { ${k("type")}: ${st("tool_use")},
+      ${k("id")}: ${st("toolu_01XyZ…")},
+      ${k("name")}: ${st("get_weather")},
+      ${k("input")}: ${er('{ "city": "Ly')} ${'// ← JSON coupé net'}
+  ]
+}`,
+      err: true,
+      note: `<strong>Erreur SYNTAXIQUE.</strong> <code>stop_reason: "max_tokens"</code> — la génération a été coupée en plein bloc <code>tool_use</code> : le JSON d'<code>input</code> est tronqué et illisible. <br><br>🔧 <strong>Remède :</strong> réflexe d'architecte = <em>toujours tester <code>stop_reason</code> AVANT de parser</em>. Ici : ne pas exécuter, relancer la requête avec <code>max_tokens</code> plus élevé (retry). C'est une erreur de format, pas de compréhension → le retry corrige.`
+    });
+    steps.push({
+      label: "Correction & retry",
+      actor: "client", dir: "→ API",
+      json:
+`${'// Détection dans la boucle :'}
+${k("if")} response.stop_reason == ${st("max_tokens")}:
+    ${'// NE PAS parser input — relancer :'}
+    response = client.messages.create(
+        model=${st("claude-sonnet-4-5")},
+        ${hl('max_tokens=<span class="jn">1024</span>')},   ${'// budget suffisant'}
+        tools=tools,
+        messages=messages,
+    )`,
+      note: `Après le retry avec un budget correct, le flux repart normalement. <strong>Règle de certification :</strong> erreur syntaxique → <em>retry</em> (souvent après correction d'un paramètre technique) ; erreur sémantique → <em>réécriture du prompt</em>. Cliquez sur « ✔ Flux nominal » puis Réinitialiser pour voir la suite du protocole.`
+    });
+    return steps;
+  }
+
+  steps.push({
+    label: "Réponse : tool_use",
+    actor: "model", dir: "→ votre code",
+    json:
+`{
+  ${k("id")}: ${st("msg_01AbC…")},
+  ${k("role")}: ${st("assistant")},
+  ${k("stop_reason")}: ${hl(st("tool_use"))},
+  ${k("content")}: [
+    { ${k("type")}: ${st("text")},
+      ${k("text")}: ${st("Je vérifie la météo à Lyon.")} },
+    { ${k("type")}: ${st("tool_use")},
+      ${k("id")}: ${hl(st("toolu_01XyZ…"))},
+      ${k("name")}: ${st("get_weather")},
+      ${k("input")}: { ${k("city")}: ${st("Lyon")} } }
+  ]
+}`,
+    note: `<code>stop_reason: "tool_use"</code> = le modèle <strong>demande</strong> une exécution — il n'a rien exécuté. Deux pièges de certification : (1) le bloc <code>text</code> peut précéder le <code>tool_use</code> → ne jamais lire <code>content[0]</code> en aveugle, <strong>itérer sur les blocs</strong> ; (2) mémoriser l'<code>id</code> <code>toolu_…</code> : il servira à corréler le résultat.`
+  });
+
+  // STEP 3 — client executes
+  steps.push({
+    label: "Exécution côté client",
+    actor: "client", dir: "(votre infrastructure)",
+    json: errMode === 'exec'
+? `${'# Votre code Python — VOTRE authentification, VOS permissions'}
+${k("for")} block ${k("in")} response.content:
+    ${k("if")} block.type == ${st("tool_use")}:
+        ${k("try")}:
+            output = get_weather(**block.input)
+        ${k("except")} WeatherAPITimeout ${k("as")} e:
+            ${er('# 💥 L\'API météo externe ne répond pas (timeout 5 s)')}
+            output = ${k("None")}; error = e`
+: `${'# Votre code Python — VOTRE authentification, VOS permissions'}
+${k("for")} block ${k("in")} response.content:      ${'# itérer : multi-outils possible'}
+    ${k("if")} block.type == ${st("tool_use")}:
+        ${k("if")} block.name == ${st("get_weather")}:
+            output = get_weather(**block.input)
+            ${'# → "18°C, nuageux avec éclaircies"'}`,
+    err: errMode === 'exec',
+    note: errMode === 'exec'
+      ? `<strong>Erreur injectée :</strong> l'API météo externe est en timeout. Question d'architecte : que faire ? ❌ Ne PAS casser la boucle. ❌ Ne PAS omettre le <code>tool_result</code> (un <code>tool_use</code> orphelin → erreur 400 au tour suivant). ✅ Renvoyer l'échec <strong>au modèle</strong> via <code>is_error: true</code> — étape suivante.`
+      : `<strong>Point de sécurité central :</strong> l'exécution se fait <em>dans votre code, avec vos identifiants</em>. Le modèle ne détient aucune clé. Conséquence : validation des entrées (traiter <code>block.input</code> comme un formulaire web non fiable), moindre privilège, confirmation humaine pour l'irréversible — tout cela est de VOTRE responsabilité.`
+  });
+
+  // STEP 4 — tool_result
+  if (errMode === 'badid') {
+    steps.push({
+      label: "tool_result (id erroné)",
+      actor: "client", dir: "→ API",
+      json:
+`{
+  ${k("role")}: ${st("user")},
+  ${k("content")}: [{
+    ${k("type")}: ${st("tool_result")},
+    ${k("tool_use_id")}: ${er(st("toolu_9999_INVENTE"))},  ${'// ≠ toolu_01XyZ…'}
+    ${k("content")}: ${st("18°C, nuageux avec éclaircies")}
+  }]
+}`,
+      err: true,
+      note: `<strong>Erreur injectée :</strong> le <code>tool_use_id</code> ne correspond à aucun bloc <code>tool_use</code> de l'historique. L'API va rejeter la requête — étape suivante.`
+    });
+    steps.push({
+      label: "Rejet API : 400",
+      actor: "system", dir: "← API",
+      json:
+`HTTP/1.1 ${er('<span class="jn">400</span> Bad Request')}
+{
+  ${k("type")}: ${st("error")},
+  ${k("error")}: {
+    ${k("type")}: ${st("invalid_request_error")},
+    ${k("message")}: ${st("unexpected tool_use_id found in tool_result blocks: toolu_9999_INVENTE. Each tool_result block must have a corresponding tool_use block in the previous message.")}
+  }
+}`,
+      err: true,
+      note: `<strong>Erreur PROTOCOLAIRE</strong> (rejetée avant même d'atteindre le modèle). La corrélation <code>tool_use</code> ↔ <code>tool_result</code> est vérifiée structurellement par l'API. Même famille d'erreur 400 : oublier de renvoyer le message assistant contenant le <code>tool_use</code>, ou laisser un <code>tool_use</code> sans <code>tool_result</code>. <br><br>🔧 <strong>Remède :</strong> toujours recopier <code>block.id</code> tel quel ; en multi-outils, un <code>tool_result</code> par <code>tool_use</code>, tous dans le même message user. C'est un bug de code → correctif, ni retry ni prompt.`
+    });
+    return steps;
+  }
+
+  steps.push({
+    label: errMode === 'exec' ? "tool_result (is_error)" : "Renvoi du tool_result",
+    actor: "client", dir: "→ API",
+    json: errMode === 'exec'
+? `{
+  ${k("role")}: ${hl(st("user"))},         ${'// pas de rôle "tool" chez Anthropic !'}
+  ${k("content")}: [{
+    ${k("type")}: ${st("tool_result")},
+    ${k("tool_use_id")}: ${st("toolu_01XyZ…")},
+    ${k("content")}: ${st("Erreur : le service météo ne répond pas (timeout). Réessayer dans quelques minutes ou informer l'utilisateur de l'indisponibilité.")},
+    ${hl(k("is_error") + ': <span class="jn">true</span>')}
+  }]
+}`
+: `{
+  ${k("role")}: ${hl(st("user"))},         ${'// pas de rôle "tool" chez Anthropic !'}
+  ${k("content")}: [{
+    ${k("type")}: ${st("tool_result")},
+    ${k("tool_use_id")}: ${hl(st("toolu_01XyZ…"))},   ${'// corrélation exacte'}
+    ${k("content")}: ${st("18°C, nuageux avec éclaircies")}
+  }]
+}`,
+    note: errMode === 'exec'
+      ? `<code>is_error: true</code> signale l'échec <strong>au modèle</strong> sans casser la boucle. Le message est rédigé <em>pour le modèle</em> : actionnable, sans stack trace brute (bruit, tokens, fuite d'information). L'historique complet envoyé contient : message user initial + message assistant (avec le <code>tool_use</code>, intact) + ce message.`
+      : `Trois règles à réciter en certification : (1) <code>role: "user"</code> — il n'existe pas de rôle <code>tool</code> dans l'API Anthropic (≠ OpenAI) ; (2) <code>tool_use_id</code> recopié exactement ; (3) le message assistant précédent (contenant le <code>tool_use</code>) figure <strong>intact</strong> dans l'historique renvoyé.`
+  });
+
+  // STEP 5 — final answer
+  steps.push({
+    label: "Réponse finale",
+    actor: "model", dir: "→ votre code",
+    json: errMode === 'exec'
+? `{
+  ${k("role")}: ${st("assistant")},
+  ${k("stop_reason")}: ${hl(st("end_turn"))},
+  ${k("content")}: [
+    { ${k("type")}: ${st("text")},
+      ${k("text")}: ${st("Je n'arrive pas à joindre le service météo pour le moment. Voulez-vous que je réessaie dans quelques minutes ?")} }
+  ]
+}`
+: `{
+  ${k("role")}: ${st("assistant")},
+  ${k("stop_reason")}: ${hl(st("end_turn"))},
+  ${k("content")}: [
+    { ${k("type")}: ${st("text")},
+      ${k("text")}: ${st("Il fait actuellement 18°C à Lyon, avec un ciel nuageux et quelques éclaircies. 🌤")} }
+  ]
+}`,
+    note: errMode === 'exec'
+      ? `Le modèle s'est <strong>rattrapé proprement</strong> : il a compris l'échec et propose une suite raisonnable à l'utilisateur, au lieu de crasher ou d'halluciner une météo. C'est tout l'intérêt d'<code>is_error: true</code> : l'erreur reste <em>dans</em> la conversation. Classification : erreur d'<strong>exécution</strong> (côté outil), gérée protocolairement — ni retry aveugle, ni réécriture de prompt.`
+      : `<code>stop_reason: "end_turn"</code> : le modèle a intégré le résultat et répond. C'est la condition de sortie de votre boucle <code>while</code>. Si le modèle avait eu besoin d'un autre outil, on aurait revu <code>stop_reason: "tool_use"</code> — d'où la boucle. Flux nominal terminé ✔ Essayez maintenant les injections d'erreurs !`
+  });
+
+  return steps;
+}
+
+let steps = stepsFor(null);
+
+function renderStrip() {
+  const strip = document.getElementById('flowStrip');
+  strip.innerHTML = steps.map((s, i) => {
+    let cls = 'flow-step';
+    if (i < currentStep) cls += ' done';
+    if (i === currentStep) cls += ' current';
+    if (i === currentStep && s.err) cls += ' error-step';
+    return `<div class="${cls}"><span class="num">${i+1}</span><br>${s.label}</div>`;
+  }).join('');
+}
+
+function renderStep() {
+  const s = steps[currentStep];
+  const actorLabel = { client: '🖥 VOTRE CODE', model: '🤖 MODÈLE', system: '⛔ API (rejet)' }[s.actor];
+  document.getElementById('stepView').innerHTML = `
+    <div class="actor-line">
+      <span class="actor ${s.actor}">${actorLabel}</span>
+      <span class="arrow">${s.dir}</span>
+    </div>
+    <pre class="json">${s.json}</pre>
+    <div class="explain ${s.err ? 'err-note' : ''}">${s.note}</div>
+  `;
+  document.getElementById('btnPrev').disabled = currentStep === 0;
+  document.getElementById('btnNext').disabled = currentStep === steps.length - 1;
+  document.getElementById('stepCounter').textContent = `Étape ${currentStep + 1} / ${steps.length}`;
+  renderStrip();
+}
+
+function stepNext() { if (currentStep < steps.length - 1) { currentStep++; renderStep(); } }
+function stepPrev() { if (currentStep > 0) { currentStep--; renderStep(); } }
+function resetFlow() { currentStep = 0; steps = stepsFor(injectedError); renderStep(); }
+
+function setError(mode) {
+  injectedError = mode;
+  ['chipNone','chipTrunc','chipBadId','chipExec'].forEach(id => document.getElementById(id).classList.remove('on'));
+  const map = { null: 'chipNone', trunc: 'chipTrunc', badid: 'chipBadId', exec: 'chipExec' };
+  const chip = document.getElementById(map[mode] || 'chipNone');
+  chip.classList.add('on');
+  if (mode === null) chip.classList.add('chip-ok');
+  currentStep = 0;
+  steps = stepsFor(mode);
+  renderStep();
+}
+
+// init
+document.getElementById('chipNone').classList.add('on', 'chip-ok');
+renderStep();
+
+/* ================================================================
+   MODULE 2 : SCHEMA VALIDATOR
+================================================================ */
+const EXAMPLES = {
+  bad: `{
+  "name": "FleetManager",
+  "description": "Gère la flotte",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "action": {"type": "string"},
+      "data": {"type": "object"}
+    },
+    "required": ["action", "data"]
+  }
+}`,
+  good: `{
+  "name": "search_client_contracts",
+  "description": "Recherche en texte intégral dans la base des contrats clients signés. À utiliser quand l'utilisateur mentionne un contrat, une clause, un client ou une échéance contractuelle. Ne couvre pas les devis ni les factures (utiliser search_invoices). Retourne au maximum 10 contrats avec id, titre, client et extrait pertinent ; retourne une liste vide si aucun résultat.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Termes de recherche en langage naturel. Pas d'opérateurs booléens. Exemple : \\"clause de résiliation Acme 2025\\"."
+      },
+      "client_id": {
+        "type": "string",
+        "description": "Optionnel. Identifiant client (format CLI-XXXX) pour restreindre la recherche."
+      },
+      "max_results": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10,
+        "description": "Nombre maximal de résultats. Défaut : 5."
+      }
+    },
+    "required": ["query"]
+  }
+}`
+};
+
+function loadExample(which) {
+  document.getElementById('schemaInput').value = EXAMPLES[which];
+  document.getElementById('valResults').innerHTML = '';
+}
+
+function rule(status, text) {
+  const ico = { pass: '✔', fail: '✘', warn: '⚠' }[status];
+  return `<div class="rule ${status}"><span class="ico">${ico}</span><div>${text}</div></div>`;
+}
+
+const VALID_TYPES = ['object','string','number','integer','boolean','array','null'];
+
+function walkProps(props, path, out) {
+  for (const [name, def] of Object.entries(props || {})) {
+    const p = path ? path + '.' + name : name;
+    if (typeof def !== 'object' || def === null) {
+      out.fails.push(`La propriété <code>${p}</code> n'est pas un objet de schéma valide.`);
+      continue;
+    }
+    if (!def.type) {
+      out.warns.push(`<code>${p}</code> : pas de <code>type</code> déclaré — le modèle devra deviner.`);
+    } else if (!VALID_TYPES.includes(def.type)) {
+      out.fails.push(`<code>${p}</code> : type <code>${def.type}</code> inconnu du JSON Schema (valides : ${VALID_TYPES.join(', ')}).`);
+    }
+    if (!def.description || String(def.description).trim().length === 0) {
+      out.noDesc.push(p);
+    } else if (String(def.description).trim().length < 15) {
+      out.shortDesc.push(p);
+    }
+    if (def.type === 'object' && !def.properties) {
+      out.warns.push(`<code>${p}</code> : objet sans <code>properties</code> — structure totalement libre, le modèle inventera. Définir les champs attendus.`);
+    }
+    if (def.type === 'array' && !def.items) {
+      out.warns.push(`<code>${p}</code> : tableau sans <code>items</code> — préciser le type des éléments.`);
+    }
+    if (def.type === 'string' && def.description && /statut|status|type|catégorie|categorie|mode|état|etat|unité|unite|devise|currency/i.test(name) && !def.enum) {
+      out.hints.push(`<code>${p}</code> ressemble à une valeur à domaine fermé : envisager un <code>enum</code> plutôt qu'une chaîne libre.`);
+    }
+    if (def.properties) walkProps(def.properties, p, out);
+    if (def.items && def.items.properties) walkProps(def.items.properties, p + '[]', out);
+  }
+}
+
+function validateSchema() {
+  const raw = document.getElementById('schemaInput').value.trim();
+  const R = document.getElementById('valResults');
+  if (!raw) { R.innerHTML = rule('fail', 'Aucun contenu à valider.'); return; }
+
+  let tool;
+  try { tool = JSON.parse(raw); }
+  catch (e) {
+    R.innerHTML = rule('fail', `<strong>JSON invalide</strong> — erreur de parsing : <code>${e.message}</code>. (Erreur syntaxique → corriger le format avant toute autre analyse.)`);
+    return;
+  }
+
+  const rows = [];
+  let score = 0, maxScore = 0;
+  const add = (pts, ok, passTxt, failTxt, status) => {
+    maxScore += pts;
+    if (ok) { score += pts; rows.push(rule('pass', passTxt)); }
+    else rows.push(rule(status || 'fail', failTxt));
+  };
+
+  /* ---- Conformité spécification ---- */
+  rows.push('<h3>1. Conformité à la spécification</h3>');
+
+  add(2, typeof tool.name === 'string' && tool.name.length > 0,
+      `<code>name</code> présent : <code>${tool.name}</code>`,
+      `<code>name</code> manquant ou vide — champ obligatoire.`);
+
+  if (typeof tool.name === 'string' && tool.name) {
+    add(1, /^[a-zA-Z0-9_-]{1,64}$/.test(tool.name),
+        `<code>name</code> conforme au motif autorisé (<code>^[a-zA-Z0-9_-]{1,64}$</code>).`,
+        `<code>name</code> non conforme : caractères autorisés = lettres, chiffres, <code>_</code>, <code>-</code> ; longueur max 64.`);
+  }
+
+  add(2, typeof tool.description === 'string' && tool.description.trim().length > 0,
+      `<code>description</code> présente.`,
+      `<code>description</code> manquante — techniquement optionnelle, mais c'est le prompt de l'outil : indispensable en pratique.`, 'fail');
+
+  add(2, tool.input_schema && typeof tool.input_schema === 'object',
+      `<code>input_schema</code> présent.`,
+      `<code>input_schema</code> manquant — champ obligatoire.`);
+
+  if (tool.input_schema && typeof tool.input_schema === 'object') {
+    add(2, tool.input_schema.type === 'object',
+        `Racine du schéma : <code>"type": "object"</code> ✔ (exigence de la spécification).`,
+        `La racine d'<code>input_schema</code> doit être <code>"type": "object"</code> (trouvé : <code>${tool.input_schema.type || 'absent'}</code>).`);
+
+    const props = tool.input_schema.properties;
+    add(1, props && typeof props === 'object' && Object.keys(props).length > 0,
+        `<code>properties</code> défini (${props ? Object.keys(props).length : 0} champ(s)).`,
+        `<code>properties</code> absent ou vide — un outil sans paramètres se déclare avec <code>"properties": {}</code>, mais vérifiez que c'est voulu.`, 'warn');
+
+    const req = tool.input_schema.required;
+    if (req) {
+      const unknown = (Array.isArray(req) ? req : []).filter(r => !props || !(r in props));
+      add(1, Array.isArray(req) && unknown.length === 0,
+          `<code>required</code> cohérent : tous les champs requis existent dans <code>properties</code>.`,
+          Array.isArray(req)
+            ? `<code>required</code> référence des champs inexistants : <code>${unknown.join(', ')}</code>.`
+            : `<code>required</code> doit être un tableau de chaînes.`);
+    } else { maxScore += 1; score += 1; rows.push(rule('pass', 'Pas de <code>required</code> : tous les champs sont optionnels (valide).')); }
+
+    /* recursive property checks */
+    const out = { fails: [], warns: [], hints: [], noDesc: [], shortDesc: [] };
+    walkProps(props, '', out);
+    out.fails.forEach(t => { maxScore += 1; rows.push(rule('fail', t)); });
+    out.warns.forEach(t => rows.push(rule('warn', t)));
+
+    /* ---- Qualité prompt-engineering ---- */
+    rows.push('<h3>2. Qualité « prompt-engineering »</h3>');
+
+    add(1, /^[a-z][a-z0-9_]*$/.test(tool.name || ''),
+        `Nommage <code>snake_case</code> ✔`,
+        `Le nom <code>${tool.name}</code> n'est pas en <code>snake_case</code> — convention recommandée (ex. <code>get_weather</code>).`, 'warn');
+
+    const verbs = ['get','search','find','list','create','update','delete','send','fetch','record','compute','convert','check','plan','schedule','add','remove','set','run','query','extract','analyser','analyze','summarize'];
+    add(1, verbs.some(v => (tool.name||'').toLowerCase().startsWith(v)),
+        `Le nom commence par un verbe d'action ✔`,
+        `Le nom ne commence pas par un verbe d'action (<code>get_</code>, <code>search_</code>, <code>create_</code>…) — un nom = une action.`, 'warn');
+
+    const desc = (tool.description || '').trim();
+    add(2, desc.length >= 80,
+        `Description substantielle (${desc.length} caractères) ✔`,
+        `Description trop courte (${desc.length} caractères). Visez 3-4 phrases : ce que fait l'outil / quand l'utiliser / quand ne pas l'utiliser / ce qu'il retourne.`, 'warn');
+
+    add(1, /retour|renvoie|retourne|returns?/i.test(desc),
+        `La description documente ce que l'outil <strong>retourne</strong> ✔`,
+        `La description ne dit pas ce que l'outil retourne (format, unités, cas vide) — le modèle interprétera mieux le <code>tool_result</code> s'il sait quoi attendre.`, 'warn');
+
+    add(1, /à utiliser|utiliser quand|utiliser lorsque|quand l|use when|dès que|ne couvre pas|ne pas utiliser/i.test(desc),
+        `La description contient des déclencheurs (« à utiliser quand… ») ✔`,
+        `Aucun déclencheur explicite (« À utiliser quand… », « Ne couvre pas… ») : le modèle décidera seul quand appeler l'outil, avec plus d'erreurs de sélection.`, 'warn');
+
+    add(2, out.noDesc.length === 0,
+        `Chaque champ de <code>properties</code> a une <code>description</code> ✔`,
+        `Champs sans <code>description</code> : <code>${out.noDesc.join('</code>, <code>')}</code>. Chaque champ non documenté est une invitation à l'hallucination de valeur.`);
+
+    if (out.shortDesc.length) {
+      rows.push(rule('warn', `Descriptions de champ très courtes : <code>${out.shortDesc.join('</code>, <code>')}</code> — préciser format, exemples, valeur par défaut.`));
+    }
+
+    const nProps = props ? Object.keys(props).length : 0;
+    const nReq = Array.isArray(req) ? req.length : 0;
+    add(1, !(nProps > 1 && nReq === nProps),
+        `<code>required</code> minimal : certains champs sont optionnels ✔`,
+        `Tous les champs (${nReq}/${nProps}) sont requis. Chaque champ obligatoire est un risque d'erreur : rendre optionnel ce qui a un défaut raisonnable, et documenter ce défaut.`, 'warn');
+
+    add(1, !(props && ('action' in props || 'operation' in props || 'command' in props)),
+        `Pas de paramètre fourre-tout (<code>action</code>/<code>operation</code>) ✔ — responsabilité unique respectée.`,
+        `Paramètre <code>action</code>/<code>operation</code>/<code>command</code> détecté : outil polymorphe. Préférer <strong>un outil par action</strong> (responsabilité unique) — les modèles se trompent plus sur les outils fourre-tout.`, 'warn');
+
+    out.hints.forEach(t => rows.push(rule('warn', t)));
+  }
+
+  const pct = maxScore ? Math.round(100 * score / maxScore) : 0;
+  const cls = pct >= 80 ? '' : (pct >= 55 ? 'mid' : 'bad');
+  const verdict = pct >= 80
+    ? 'Qualité certification : cette définition peut partir en production (relisez les avertissements résiduels).'
+    : pct >= 55
+      ? 'Base correcte, mais la qualité « prompt » est insuffisante : traitez les avertissements ⚠ avant de tester contre l\'API.'
+      : 'Définition à retravailler en profondeur : reprenez les principes de conception (responsabilité unique, description-prompt, champs documentés).';
+
+  R.innerHTML = `
+    <div class="score-band">
+      <div class="score-num ${cls}">${pct}<span style="font-size:1rem">/100</span></div>
+      <div>${verdict}</div>
+    </div>
+    ${rows.join('')}
+  `;
+}
+</script>
+</body>
+</html>
