@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 2 — Comment l'IA apprend-elle ? · Applied AI</title>
+<style>
+  :root{
+    --ink:#1A2230;
+    --teal:#0F7A6C;
+    --copper:#B4612A;
+    --mist:#E9F6F3;
+    --paper:#F4F7F6;
+    --teal-soft:rgba(15,122,108,.12);
+    --copper-soft:rgba(180,97,42,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:var(--ink);color:var(--mist);line-height:1.55;
+  }
+  header{
+    text-align:center;padding:38px 16px 24px;
+    background:linear-gradient(160deg,#1A2230 0%,#14332e 100%);
+    border-bottom:3px solid var(--teal);
+  }
+  header .kicker{color:var(--copper);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+  header h1{font-size:clamp(1.5rem,4vw,2.4rem);margin:.35em 0 .2em}
+  header p{color:#a9c6c0;max-width:640px;margin:0 auto;font-size:.98rem}
+  .badge{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:3px 14px;font-size:.8rem;font-weight:700;margin-top:12px}
+
+  nav{
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+    padding:16px;background:#151b27;position:sticky;top:0;z-index:50;
+    border-bottom:1px solid #2a3446;
+  }
+  nav button{
+    background:transparent;border:2px solid var(--teal);color:var(--mist);
+    padding:10px 20px;border-radius:999px;font-size:.95rem;font-weight:700;
+    cursor:pointer;transition:.2s;
+  }
+  nav button:hover{background:var(--teal-soft)}
+  nav button.active{background:var(--teal);color:#fff}
+
+  main{max-width:1000px;margin:0 auto;padding:28px 16px 80px}
+  section.tab{display:none;animation:fade .35s ease}
+  section.tab.visible{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--paper);color:var(--ink);border-radius:16px;
+    padding:22px;margin-bottom:22px;box-shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  .card h2{color:var(--teal);margin-bottom:8px;font-size:1.35rem}
+  .card h3{color:var(--copper);margin:14px 0 6px;font-size:1.05rem}
+  .card p{margin-bottom:8px}
+  .hint{
+    background:var(--mist);border-left:4px solid var(--teal);
+    padding:10px 14px;border-radius:0 10px 10px 0;font-size:.92rem;margin:12px 0;
+  }
+  .hint.orange{border-left-color:var(--copper);background:#fdf1e8}
+
+  .btn{
+    background:var(--teal);color:#fff;border:none;border-radius:10px;
+    padding:11px 20px;font-size:.95rem;font-weight:700;cursor:pointer;
+    transition:.15s;margin:4px 4px 4px 0;
+  }
+  .btn:hover{filter:brightness(1.12)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.orange{background:var(--copper)}
+  .btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+  .btn.ghost:hover{background:var(--teal-soft)}
+
+  /* ===== Réseau de neurones ===== */
+  #nnCanvas{width:100%;height:auto;background:var(--ink);border-radius:12px;display:block}
+  .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+  .sliderBox{background:var(--mist);border-radius:10px;padding:10px 14px}
+  .sliderBox label{font-size:.85rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between}
+  .sliderBox label .val{color:var(--copper);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--teal);margin-top:6px}
+  .outRow{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap}
+  .outBox{flex:1;min-width:200px;background:var(--mist);border-radius:10px;padding:12px 16px}
+  .meter{height:18px;background:#d3e5e1;border-radius:9px;overflow:hidden;margin-top:6px}
+  .meter>div{height:100%;border-radius:9px;transition:width .3s;background:var(--teal)}
+  .meter>div.orange{background:var(--copper)}
+  .verdict{font-weight:800;font-size:1.05rem;margin-top:10px;text-align:center}
+
+  /* ===== Simulateur supervisé ===== */
+  .stage{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+  .panel{flex:1;min-width:270px;background:var(--mist);border-radius:12px;padding:14px}
+  .panel h4{color:var(--teal);margin-bottom:8px}
+  .cards{display:flex;flex-wrap:wrap;gap:8px;min-height:56px}
+  .exCard{
+    background:#fff;border:2px solid #c8ddd8;border-radius:10px;
+    padding:6px 10px;font-size:1.5rem;position:relative;text-align:center;min-width:58px;
+    animation:pop .3s ease;
+  }
+  @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+  .exCard .lbl{display:block;font-size:.62rem;font-weight:800;letter-spacing:.03em}
+  .exCard .lbl.A{color:var(--teal)} .exCard .lbl.B{color:var(--copper)}
+  .exCard.good{border-color:var(--teal);box-shadow:0 0 0 2px rgba(15,122,108,.3)}
+  .exCard.bad{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.35)}
+  .exCard .guess{display:block;font-size:.62rem;font-weight:800}
+  .brainWrap{text-align:center;padding:8px}
+  .brain{font-size:3rem;transition:transform .25s;display:inline-block}
+  .brain.thinking{animation:wob .5s ease infinite}
+  @keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  .progress{height:14px;background:#d3e5e1;border-radius:7px;overflow:hidden;margin:8px 0}
+  .progress>div{height:100%;background:linear-gradient(90deg,var(--teal),#15a893);width:0%;transition:width .25s}
+  .simStatus{font-size:.88rem;font-weight:700;min-height:1.4em}
+  .switchRow{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.9rem;font-weight:700;color:var(--ink)}
+  .switchRow input{transform:scale(1.3);accent-color:var(--copper)}
+  .score{font-size:1.5rem;font-weight:900;color:var(--teal);text-align:center;margin-top:6px}
+
+  /* ===== Overfitting ===== */
+  #ofCanvas{width:100%;height:auto;background:#fff;border-radius:12px;display:block;border:1px solid #d7e5e1}
+  .legend{display:flex;gap:20px;justify-content:center;margin-top:10px;font-size:.9rem;font-weight:700;flex-wrap:wrap}
+  .legend span::before{content:"";display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  .legend .train::before{background:var(--teal)}
+  .legend .test::before{background:var(--copper)}
+  .ofControls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .ofControls .sliderBox{flex:1;min-width:240px}
+  .diag{margin-top:12px;padding:12px 16px;border-radius:10px;font-weight:700;text-align:center;transition:.3s}
+  .diag.ok{background:var(--teal-soft);color:var(--teal)}
+  .diag.warn{background:#fdeeda;color:#8a5a1d}
+  .diag.bad{background:#fadbd8;color:#96281b}
+
+  footer{text-align:center;padding:26px;color:#6c7f8f;font-size:.85rem;border-top:1px solid #2a3446}
+  .tag{font-size:.72rem;background:var(--copper);color:#fff;border-radius:6px;padding:2px 8px;vertical-align:middle;font-weight:800}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Applied AI · Yann Isola</div>
+  <h1>🧠 Comment l'IA apprend-elle ?</h1>
+  <p>Trois expériences interactives pour comprendre l'apprentissage des machines : un réseau de neurones à manipuler, une IA à entraîner soi-même, et le fameux « apprentissage par cœur » à observer en direct.</p>
+  <span class="badge">🟢 Niveau Débutant · Session 2 · 100 % hors ligne</span>
+</header>
+
+<nav>
+  <button class="tabBtn active" data-tab="tab-nn">🕸️ Réseau de neurones</button>
+  <button class="tabBtn" data-tab="tab-sim">👩‍🏫 Simulateur supervisé</button>
+  <button class="tabBtn" data-tab="tab-of">📉 Démo overfitting</button>
+</nav>
+
+<main>
+
+<!-- ================= TAB 1 : RÉSEAU ================= -->
+<section id="tab-nn" class="tab visible">
+  <div class="card">
+    <h2>🕸️ Le visualiseur de réseau de neurones</h2>
+    <p>Ce mini-réseau doit décider : <strong>« Est-ce un chat ? »</strong> 🐱 Il reçoit 3 indices (les <em>entrées</em>), les fait passer à travers une couche de petits calculateurs (les <em>neurones</em>), et donne un verdict.</p>
+    <p>Chaque connexion a un <strong>poids</strong> : plus il est fort, plus le signal compte. <strong>Apprendre, c'est régler ces poids.</strong> À vous de jouer avec les curseurs !</p>
+
+    <canvas id="nnCanvas" width="920" height="430"></canvas>
+
+    <div class="sliders">
+      <div class="sliderBox">
+        <label>👂 Oreilles pointues <span class="val" id="inV0">1.0</span></label>
+        <input type="range" id="in0" min="0" max="1" step="0.05" value="1">
+      </div>
+      <div class="sliderBox">
+        <label>〰️ Moustaches <span class="val" id="inV1">1.0</span></label>
+        <input type="range" id="in1" min="0" max="1" step="0.05" value="1">
+      </div>
+      <div class="sliderBox">
+        <label>🔊 Aboie fort <span class="val" id="inV2">0.0</span></label>
+        <input type="range" id="in2" min="0" max="1" step="0.05" value="0">
+      </div>
+    </div>
+
+    <h3>🎛️ Les poids du réseau (l'importance de chaque indice)</h3>
+    <div class="sliders">
+      <div class="sliderBox">
+        <label>Poids « oreilles » <span class="val" id="wV0">+0.5</span></label>
+        <input type="range" id="w0" min="-1" max="1" step="0.05" value="0.5">
+      </div>
+      <div class="sliderBox">
+        <label>Poids « moustaches » <span class="val" id="wV1">+0.5</span></label>
+        <input type="range" id="w1" min="-1" max="1" step="0.05" value="0.5">
+      </div>
+      <div class="sliderBox">
+        <label>Poids « aboiement » <span class="val" id="wV2">+0.5</span></label>
+        <input type="range" id="w2" min="-1" max="1" step="0.05" value="0.5">
+      </div>
+    </div>
+
+    <div class="outRow">
+      <div class="outBox">
+        <strong>🐱 Score « chat »</strong>
+        <div class="meter"><div id="mCat" style="width:50%"></div></div>
+      </div>
+      <div class="outBox">
+        <strong>🐶 Score « pas chat »</strong>
+        <div class="meter"><div id="mDog" class="orange" style="width:50%"></div></div>
+      </div>
+    </div>
+    <div class="verdict" id="nnVerdict">🤔 Le réseau hésite…</div>
+
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn" id="btnTrain">⚡ Entraînement auto (regardez les poids se régler !)</button>
+      <button class="btn ghost" id="btnReset">↩️ Réinitialiser</button>
+    </div>
+
+    <div class="hint">💡 <strong>Défi :</strong> réglez les poids à la main pour que le réseau dise « CHAT » quand oreilles + moustaches sont à fond, et « PAS CHAT » dès qu'il y a de l'aboiement. Puis cliquez « Entraînement auto » : l'IA trouve le réglage toute seule — c'est exactement ça, apprendre. Astuce : un poids peut être <em>négatif</em> (l'indice joue CONTRE le chat).</div>
+    <div class="hint orange">⚠️ Les vraies IA font pareil… avec des <strong>milliards</strong> de curseurs, réglés automatiquement des millions de fois.</div>
+  </div>
+</section>
+
+<!-- ================= TAB 2 : SIMULATEUR ================= -->
+<section id="tab-sim" class="tab">
+  <div class="card">
+    <h2>👩‍🏫 Le simulateur d'apprentissage supervisé</h2>
+    <p>Entraînez votre propre IA à distinguer les <strong>animaux</strong> 🐾 des <strong>véhicules</strong> 🚗. Donnez-lui des exemples <em>étiquetés</em>, entraînez-la, puis testez-la sur des choses qu'elle n'a <strong>jamais vues</strong>.</p>
+
+    <div class="stage">
+      <div class="panel">
+        <h4>1️⃣ Les données d'entraînement (avec étiquettes)</h4>
+        <button class="btn" id="btnFeed">➕ Ajouter 4 exemples étiquetés</button>
+        <div class="cards" id="trainCards"></div>
+        <div class="switchRow">
+          <input type="checkbox" id="chkNarrow">
+          <label for="chkNarrow">😈 Mode « données peu variées » (que des chats et des voitures)</label>
+        </div>
+      </div>
+      <div class="panel brainWrap">
+        <h4>2️⃣ Le modèle</h4>
+        <span class="brain" id="brain">🤖</span>
+        <div class="progress"><div id="learnBar"></div></div>
+        <div class="simStatus" id="simStatus">En attente d'exemples… (0 exemple)</div>
+        <button class="btn orange" id="btnTrainSim" disabled>🏋️ Entraîner le modèle</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="panel">
+        <h4>3️⃣ L'examen : des exemples JAMAIS vus</h4>
+        <button class="btn" id="btnTest" disabled>🎓 Lancer le test</button>
+        <div class="cards" id="testCards"></div>
+        <div class="score" id="testScore"></div>
+      </div>
+    </div>
+
+    <div class="hint">💡 <strong>Expérience à faire :</strong> ① entraînez avec seulement 4 exemples → testez (souvent moyen). ② Ajoutez jusqu'à 16-20 exemples → testez (bien meilleur : <strong>plus de données = meilleur apprentissage</strong>). ③ Cochez « données peu variées », réinitialisez et recommencez → le modèle rate les chiens et les avions : <strong>il n'a jamais rien vu de tel !</strong> La diversité compte autant que la quantité.</div>
+  </div>
+</section>
+
+<!-- ================= TAB 3 : OVERFITTING ================= -->
+<section id="tab-of" class="tab">
+  <div class="card">
+    <h2>📉 La démo overfitting : l'élève qui apprend par cœur</h2>
+    <p>On entraîne une IA et on suit <strong>deux notes</strong> : sa réussite sur les exercices <span style="color:var(--teal);font-weight:800">déjà vus (entraînement)</span> et sur des exercices <span style="color:var(--copper);font-weight:800">gardés secrets (test)</span>. Faites glisser le curseur du temps… et regardez les courbes se séparer.</p>
+
+    <canvas id="ofCanvas" width="920" height="420"></canvas>
+    <div class="legend">
+      <span class="train">Score sur l'ENTRAÎNEMENT (le connu)</span>
+      <span class="test">Score sur le TEST (le jamais-vu)</span>
+    </div>
+
+    <div class="ofControls">
+      <div class="sliderBox" style="flex:2">
+        <label>⏱️ Durée d'entraînement <span class="val" id="epV">0</span></label>
+        <input type="range" id="epSlider" min="0" max="100" step="1" value="0">
+      </div>
+      <button class="btn" id="btnPlay">▶️ Lancer l'entraînement</button>
+      <button class="btn ghost" id="btnOfReset">↩️ Recommencer</button>
+    </div>
+
+    <div class="diag ok" id="ofDiag">🌱 L'entraînement n'a pas commencé. Cliquez sur ▶️ !</div>
+
+    <div class="hint">💡 <strong>La question à 1 million :</strong> à quel moment fallait-il ARRÊTER l'entraînement ? Cherchez le sommet de la courbe orange — les pros appellent ça <em>l'arrêt anticipé</em>. Après ce point, l'IA n'apprend plus : elle <strong>récite</strong>.</div>
+    <div class="hint orange">🧠 <strong>Traduction humaine :</strong> l'élève qui refait 50 fois les mêmes exercices finit par connaître les <em>réponses</em> par cœur (courbe verte au sommet)… et échoue au contrôle avec des exercices nouveaux (courbe orange qui plonge).</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Applied AI — Yann Isola · Session 2 : Comment l'IA apprend-elle ? · 🟢 Niveau Débutant<br>
+  Page 100 % autonome (aucune connexion requise) · ⚠ Les chiffres sur les IA réelles évoluent vite : vérifiez-les régulièrement.
+</footer>
+
+<script>
+"use strict";
+/* ================= Onglets ================= */
+document.querySelectorAll(".tabBtn").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll(".tabBtn").forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll("section.tab").forEach(x=>x.classList.remove("visible"));
+    b.classList.add("active");
+    document.getElementById(b.dataset.tab).classList.add("visible");
+  });
+});
+
+/* ================= TAB 1 : Réseau de neurones ================= */
+const nn = {
+  canvas: document.getElementById("nnCanvas"),
+  inputs:[1,1,0],
+  w:[0.5,0.5,0.5],          // poids entrée -> neurones cachés (simplifiés : un poids "thème" par entrée)
+  t:0, anim:null, training:false
+};
+const nctx = nn.canvas.getContext("2d");
+const IN_LABELS=["👂","〰️","🔊"];
+// cible pédagogique : oreilles +, moustaches +, aboiement - (fort)
+const TARGET=[0.9,0.9,-0.9];
+
+function sigmoid(x){return 1/(1+Math.exp(-x));}
+function nnForward(){
+  // couche cachée : 4 neurones, chacun mélange les entrées pondérées avec des coefficients fixes variés
+  const mix=[[1.0,0.2,0.4],[0.3,1.0,0.3],[0.4,0.4,1.0],[0.7,0.7,0.7]];
+  const hidden = mix.map(m=>{
+    let s=0;
+    for(let i=0;i<3;i++) s += nn.inputs[i]*nn.w[i]*m[i];
+    return sigmoid(2.2*s-0.6);
+  });
+  // sortie : moyenne des neurones cachés -> score chat
+  const cat = sigmoid(4*(hidden.reduce((a,b)=>a+b,0)/4 - 0.5));
+  return {hidden,cat};
+}
+
+function drawNN(){
+  const c=nn.canvas, ctx=nctx, W=c.width, H=c.height;
+  ctx.clearRect(0,0,W,H);
+  const {hidden,cat}=nnForward();
+  const layers=[
+    nn.inputs.map((v,i)=>({x:110,y:90+i*125,v,label:IN_LABELS[i]})),
+    hidden.map((v,i)=>({x:440,y:62+i*102,v})),
+    [{x:790,y:150,v:cat,label:"🐱"},{x:790,y:290,v:1-cat,label:"🐶"}]
+  ];
+  // connexions entrée->cachée (épaisseur = |poids|, couleur = signe)
+  for(let i=0;i<3;i++)for(let j=0;j<4;j++){
+    const w=nn.w[i];
+    ctx.strokeStyle = w>=0 ? "rgba(15,122,108,"+(0.25+Math.abs(w)*0.6)+")" : "rgba(180,97,42,"+(0.25+Math.abs(w)*0.6)+")";
+    ctx.lineWidth = 1+Math.abs(w)*5;
+    ctx.beginPath();ctx.moveTo(layers[0][i].x+34,layers[0][i].y);ctx.lineTo(layers[1][j].x-30,layers[1][j].y);ctx.stroke();
+  }
+  // connexions cachée->sortie
+  for(let j=0;j<4;j++)for(let k=0;k<2;k++){
+    ctx.strokeStyle="rgba(233,246,243,.28)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(layers[1][j].x+30,layers[1][j].y);ctx.lineTo(layers[2][k].x-34,layers[2][k].y);ctx.stroke();
+  }
+  // impulsions animées
+  nn.t+=0.02;
+  const pulse=(nn.t%1);
+  for(let i=0;i<3;i++)for(let j=0;j<4;j++){
+    if(nn.inputs[i]*Math.abs(nn.w[i])<0.08)continue;
+    const a=layers[0][i],b=layers[1][j];
+    const px=a.x+34+(b.x-30-(a.x+34))*pulse, py=a.y+(b.y-a.y)*pulse;
+    ctx.fillStyle = nn.w[i]>=0 ? "#3ddbc4" : "#f0a468";
+    ctx.beginPath();ctx.arc(px,py,4,0,7);ctx.fill();
+  }
+  const pulse2=((nn.t+0.5)%1);
+  for(let j=0;j<4;j++)for(let k=0;k<2;k++){
+    if(hidden[j]<0.15)continue;
+    const a=layers[1][j],b=layers[2][k];
+    const px=a.x+30+(b.x-34-(a.x+30))*pulse2, py=a.y+(b.y-a.y)*pulse2;
+    ctx.fillStyle="#cfe9e4";ctx.beginPath();ctx.arc(px,py,3,0,7);ctx.fill();
+  }
+  // neurones
+  const drawNode=(n,r,base)=>{
+    const glow=Math.max(0,Math.min(1,n.v));
+    ctx.fillStyle=base;
+    ctx.beginPath();ctx.arc(n.x,n.y,r,0,7);ctx.fill();
+    ctx.fillStyle="rgba(61,219,196,"+(glow*0.85)+")";
+    ctx.beginPath();ctx.arc(n.x,n.y,r,0,7);ctx.fill();
+    ctx.strokeStyle="#E9F6F3";ctx.lineWidth=2;ctx.stroke();
+    if(n.label){ctx.font=(r*0.9)+"px serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(n.label,n.x,n.y+2);}
+    else{ctx.fillStyle="#0e1420";ctx.font="bold 12px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(Math.round(n.v*100)+"%",n.x,n.y);}
+  };
+  layers[0].forEach(n=>drawNode(n,32,"#26314a"));
+  layers[1].forEach(n=>drawNode(n,26,"#26314a"));
+  layers[2].forEach(n=>drawNode(n,34,"#26314a"));
+  // titres colonnes
+  ctx.fillStyle="#8fb5ae";ctx.font="bold 13px sans-serif";ctx.textAlign="center";
+  ctx.fillText("ENTRÉES (indices)",110,24);
+  ctx.fillText("COUCHE CACHÉE (calculateurs)",440,24);
+  ctx.fillText("SORTIE (verdict)",790,24);
+  // barres + verdict DOM
+  document.getElementById("mCat").style.width=Math.round(cat*100)+"%";
+  document.getElementById("mDog").style.width=Math.round((1-cat)*100)+"%";
+  const v=document.getElementById("nnVerdict");
+  if(cat>0.62) v.textContent="😺 Verdict : c'est un CHAT ! ("+Math.round(cat*100)+"% sûr)";
+  else if(cat<0.38) v.textContent="🐶 Verdict : PAS un chat ("+Math.round((1-cat)*100)+"% sûr)";
+  else v.textContent="🤔 Le réseau hésite… ("+Math.round(cat*100)+"% chat)";
+  requestAnimationFrame(drawNN);
+}
+
+function bindNN(){
+  [0,1,2].forEach(i=>{
+    const inp=document.getElementById("in"+i), w=document.getElementById("w"+i);
+    inp.addEventListener("input",()=>{nn.inputs[i]=+inp.value;document.getElementById("inV"+i).textContent=(+inp.value).toFixed(1);});
+    w.addEventListener("input",()=>{nn.w[i]=+w.value;nn.training=false;showW(i);});
+  });
+}
+function showW(i){
+  const v=nn.w[i];
+  document.getElementById("wV"+i).textContent=(v>=0?"+":"")+v.toFixed(2);
+  document.getElementById("w"+i).value=v;
+}
+document.getElementById("btnTrain").addEventListener("click",()=>{
+  if(nn.training)return; nn.training=true;
+  const btn=document.getElementById("btnTrain");
+  btn.disabled=true;btn.textContent="🏋️ Entraînement en cours…";
+  let steps=0;
+  const iv=setInterval(()=>{
+    steps++;
+    for(let i=0;i<3;i++){
+      nn.w[i]+= (TARGET[i]-nn.w[i])*0.08 + (Math.random()-0.5)*0.02; // descente + petit bruit
+      nn.w[i]=Math.max(-1,Math.min(1,nn.w[i]));
+      showW(i);
+    }
+    if(steps>=60){
+      clearInterval(iv);nn.training=false;
+      btn.disabled=false;btn.textContent="⚡ Entraînement auto (regardez les poids se régler !)";
+    }
+  },60);
+});
+document.getElementById("btnReset").addEventListener("click",()=>{
+  nn.w=[0.5,0.5,0.5];[0,1,2].forEach(showW);
+  nn.inputs=[1,1,0];
+  [1,1,0].forEach((v,i)=>{document.getElementById("in"+i).value=v;document.getElementById("inV"+i).textContent=v.toFixed(1);});
+});
+bindNN();drawNN();
+
+/* ================= TAB 2 : Simulateur supervisé ================= */
+const POOL_A_WIDE=["🐱","🐶","🐰","🐴","🐮","🐷","🐸","🦁","🐯","🐨"];      // animaux (variés)
+const POOL_B_WIDE=["🚗","🚌","🚚","🏍️","🚜","🚂","✈️","🚁","⛵","🚀"];     // véhicules (variés)
+const POOL_A_NARROW=["🐱","🐈","🐈‍⬛","😺","😸","😻"];                       // que des chats
+const POOL_B_NARROW=["🚗","🚙","🏎️","🚕"];                                  // que des voitures
+const TEST_SET=[["🐹","A"],["🚑","B"],["🦊","A"],["🚲","B"],["🐻","A"],["🛴","B"],["🐔","A"],["🚤","B"]];
+const NARROW_FRIENDLY=new Set(["🐱","🐈","😺","🚗","🚙","🚕"]); // ce qu'un modèle "étroit" saurait reconnaître
+
+const sim={examples:[],trained:false,strength:0};
+const $=id=>document.getElementById(id);
+
+function simRefresh(){
+  $("btnTrainSim").disabled = sim.examples.length===0;
+  $("simStatus").textContent = sim.trained
+    ? "✅ Modèle entraîné ("+sim.examples.length+" exemples, force ≈ "+Math.round(sim.strength*100)+"%)"
+    : "En attente d'entraînement… ("+sim.examples.length+" exemple"+(sim.examples.length>1?"s":"")+")";
+}
+$("btnFeed").addEventListener("click",()=>{
+  const narrow=$("chkNarrow").checked;
+  const A=narrow?POOL_A_NARROW:POOL_A_WIDE, B=narrow?POOL_B_NARROW:POOL_B_WIDE;
+  for(let k=0;k<2;k++){
+    [["A",A],["B",B]].forEach(([lbl,pool])=>{
+      const e=pool[Math.floor(Math.random()*pool.length)];
+      sim.examples.push({e,lbl});
+      const d=document.createElement("div");d.className="exCard";
+      d.innerHTML=e+'<span class="lbl '+lbl+'">'+(lbl==="A"?"ANIMAL":"VÉHICULE")+"</span>";
+      $("trainCards").appendChild(d);
+    });
+  }
+  sim.trained=false;$("btnTest").disabled=true;$("learnBar").style.width="0%";
+  simRefresh();
+});
+$("btnTrainSim").addEventListener("click",()=>{
+  const brain=$("brain");brain.classList.add("thinking");brain.textContent="🤖";
+  $("btnTrainSim").disabled=true;
+  let p=0;
+  const iv=setInterval(()=>{
+    p+=5;$("learnBar").style.width=p+"%";
+    $("simStatus").textContent="🏋️ Entraînement… ajustement des poids ("+p+"%)";
+    if(p>=100){
+      clearInterval(iv);brain.classList.remove("thinking");brain.textContent="🧠";
+      sim.trained=true;
+      // force du modèle : croît avec le nb d'exemples (saturation ~20)
+      sim.strength=Math.min(0.95,0.35+0.6*(1-Math.exp(-sim.examples.length/8)));
+      simRefresh();$("btnTest").disabled=false;
+    }
+  },80);
+});
+$("btnTest").addEventListener("click",()=>{
+  $("testCards").innerHTML="";$("testScore").textContent="";
+  const narrow=$("chkNarrow").checked;
+  let correct=0,done=0;
+  TEST_SET.forEach(([e,truth],idx)=>{
+    setTimeout(()=>{
+      // proba de bonne réponse : force du modèle, écrasée si données étroites & exemple hors-domaine
+      let pGood=sim.strength;
+      if(narrow && !NARROW_FRIENDLY.has(e)) pGood=0.25;
+      const good=Math.random()<pGood;
+      const guess = good?truth:(truth==="A"?"B":"A");
+      if(good)correct++;
+      const d=document.createElement("div");
+      d.className="exCard "+(good?"good":"bad");
+      d.innerHTML=e+'<span class="guess" style="color:'+(good?"#0F7A6C":"#c0392b")+'">'
+        +(guess==="A"?"« animal »":"« véhicule »")+" "+(good?"✔":"✘")+"</span>";
+      $("testCards").appendChild(d);
+      done++;
+      if(done===TEST_SET.length){
+        const pct=Math.round(100*correct/TEST_SET.length);
+        $("testScore").textContent="Score sur du JAMAIS-VU : "+correct+"/"+TEST_SET.length+" ("+pct+"%)"
+          +(pct>=80?" 🏆":pct>=60?" 🙂":" 😬 → plus d'exemples, plus variés !");
+      }
+    },idx*350);
+  });
+});
+$("chkNarrow").addEventListener("change",()=>{
+  // reset propre quand on change de régime de données
+  sim.examples=[];sim.trained=false;sim.strength=0;
+  $("trainCards").innerHTML="";$("testCards").innerHTML="";$("testScore").textContent="";
+  $("learnBar").style.width="0%";$("btnTest").disabled=true;$("brain").textContent="🤖";
+  simRefresh();
+});
+simRefresh();
+
+/* ================= TAB 3 : Overfitting ================= */
+const ofC=$("ofCanvas"), ofx=ofC.getContext("2d");
+const EPOCH_MAX=100, BEST=42;
+function trainCurve(t){ return 55+44*(1-Math.exp(-t/22)); }                    // monte vers 99
+function testCurve(t){ const up=55+30*(1-Math.exp(-t/16)); const down=Math.max(0,t-BEST); return up - 0.012*down*down; } // pic puis chute
+let ofT=0, ofPlaying=false, ofAnim=null;
+
+function ofDraw(){
+  const W=ofC.width,H=ofC.height,L=70,R=W-30,T=30,B=H-58;
+  ofx.clearRect(0,0,W,H);
+  // grille + axes
+  ofx.strokeStyle="#e2ecea";ofx.lineWidth=1;ofx.font="12px sans-serif";ofx.fillStyle="#7b8a86";ofx.textAlign="right";
+  for(let s=50;s<=100;s+=10){
+    const y=B-(s-50)/50*(B-T);
+    ofx.beginPath();ofx.moveTo(L,y);ofx.lineTo(R,y);ofx.stroke();
+    ofx.fillText(s+"%",L-8,y+4);
+  }
+  ofx.textAlign="center";ofx.fillText("⏱️ Temps d'entraînement →",(L+R)/2,H-14);
+  ofx.strokeStyle="#1A2230";ofx.lineWidth=2;
+  ofx.beginPath();ofx.moveTo(L,T);ofx.lineTo(L,B);ofx.lineTo(R,B);ofx.stroke();
+  const X=t=>L+(t/EPOCH_MAX)*(R-L), Y=s=>B-(Math.max(50,Math.min(100,s))-50)/50*(B-T);
+  // zone "par cœur"
+  if(ofT>BEST){
+    ofx.fillStyle="rgba(180,97,42,.08)";
+    ofx.fillRect(X(BEST),T,X(Math.min(ofT,EPOCH_MAX))-X(BEST),B-T);
+  }
+  // courbes
+  const plot=(fn,color)=>{
+    ofx.strokeStyle=color;ofx.lineWidth=4;ofx.lineJoin="round";ofx.beginPath();
+    for(let t=0;t<=ofT;t++){const x=X(t),y=Y(fn(t)); t===0?ofx.moveTo(x,y):ofx.lineTo(x,y);}
+    ofx.stroke();
+  };
+  plot(trainCurve,"#0F7A6C");
+  plot(testCurve,"#B4612A");
+  // point optimal
+  if(ofT>=BEST){
+    ofx.fillStyle="#B4612A";ofx.beginPath();ofx.arc(X(BEST),Y(testCurve(BEST)),7,0,7);ofx.fill();
+    ofx.fillStyle="#1A2230";ofx.font="bold 13px sans-serif";ofx.textAlign="center";
+    ofx.fillText("⭐ moment idéal pour s'arrêter",X(BEST),Y(testCurve(BEST))-16);
+  }
+  // curseurs de fin de courbe
+  if(ofT>0){
+    [[trainCurve,"#0F7A6C"],[testCurve,"#B4612A"]].forEach(([fn,col])=>{
+      ofx.fillStyle=col;ofx.beginPath();ofx.arc(X(ofT),Y(fn(ofT)),6,0,7);ofx.fill();
+      ofx.font="bold 12px sans-serif";ofx.textAlign="left";
+      ofx.fillText(Math.round(fn(ofT))+"%",X(ofT)+10,Y(fn(ofT))+4);
+    });
+  }
+  // diagnostic
+  const d=$("ofDiag");
+  if(ofT===0){d.className="diag ok";d.textContent="🌱 L'entraînement n'a pas commencé. Cliquez sur ▶️ !";}
+  else if(ofT<BEST-8){d.className="diag ok";d.textContent="📈 Tout va bien : l'IA progresse sur le connu ET sur le nouveau. Elle comprend !";}
+  else if(ofT<=BEST+8){d.className="diag warn";d.textContent="⭐ Zone idéale : le score sur le jamais-vu est au sommet. C'est ICI qu'il faudrait s'arrêter (arrêt anticipé).";}
+  else{d.className="diag bad";d.textContent="🚨 OVERFITTING ! Le score d'entraînement monte encore ("+Math.round(trainCurve(ofT))+"%) mais le score de test s'effondre ("+Math.round(testCurve(ofT))+"%). L'IA récite par cœur au lieu de comprendre.";}
+  $("epV").textContent=ofT;$("epSlider").value=ofT;
+}
+$("epSlider").addEventListener("input",e=>{ofT=+e.target.value;ofPlaying=false;$("btnPlay").textContent="▶️ Lancer l'entraînement";ofDraw();});
+$("btnPlay").addEventListener("click",()=>{
+  if(ofPlaying){ofPlaying=false;$("btnPlay").textContent="▶️ Reprendre";return;}
+  if(ofT>=EPOCH_MAX)ofT=0;
+  ofPlaying=true;$("btnPlay").textContent="⏸️ Pause";
+  const step=()=>{
+    if(!ofPlaying)return;
+    ofT++;ofDraw();
+    if(ofT<EPOCH_MAX)ofAnim=setTimeout(step,70);
+    else{ofPlaying=false;$("btnPlay").textContent="▶️ Rejouer";}
+  };
+  step();
+});
+$("btnOfReset").addEventListener("click",()=>{ofPlaying=false;ofT=0;$("btnPlay").textContent="▶️ Lancer l'entraînement";ofDraw();});
+ofDraw();
+</script>
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied AI — Session 3 : Le langage des machines</title>
+<style>
+  :root{
+    --ink:#1A2230;
+    --teal:#0F7A6C;
+    --copper:#B4612A;
+    --mint:#E9F6F3;
+    --paper:#F4F7F6;
+    --teal-soft:rgba(15,122,108,.12);
+    --copper-soft:rgba(180,97,42,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.6;
+  }
+  header{
+    background:linear-gradient(135deg,var(--ink) 0%,#25334a 60%,var(--teal) 130%);
+    color:var(--mint);padding:36px 20px 30px;text-align:center;
+  }
+  header h1{font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:.5px;}
+  header .sub{opacity:.85;margin-top:8px;font-size:1.05rem;}
+  header .badge{
+    display:inline-block;margin-top:14px;background:var(--teal);
+    padding:5px 16px;border-radius:999px;font-size:.85rem;font-weight:600;
+  }
+  nav{
+    position:sticky;top:0;z-index:50;background:var(--ink);
+    display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:8px;
+    box-shadow:0 2px 10px rgba(26,34,48,.35);
+  }
+  nav button{
+    background:transparent;border:none;color:var(--mint);font-size:.95rem;
+    padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:600;
+    transition:background .2s;
+  }
+  nav button:hover{background:rgba(233,246,243,.12);}
+  nav button.active{background:var(--teal);color:#fff;}
+  main{max-width:980px;margin:0 auto;padding:26px 16px 80px;}
+  section.panel{display:none;animation:fade .35s ease;}
+  section.panel.visible{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .card{
+    background:#fff;border-radius:16px;padding:24px;margin-bottom:22px;
+    box-shadow:0 3px 14px rgba(26,34,48,.08);border:1px solid rgba(26,34,48,.06);
+  }
+  h2{color:var(--teal);font-size:1.5rem;margin-bottom:8px;}
+  h3{color:var(--ink);margin:16px 0 8px;font-size:1.1rem;}
+  .lead{color:#3c4a61;margin-bottom:14px;}
+  .tip{
+    background:var(--mint);border-left:5px solid var(--teal);
+    padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.95rem;
+  }
+  .warn{
+    background:var(--copper-soft);border-left:5px solid var(--copper);
+    padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.95rem;
+  }
+  textarea{
+    width:100%;min-height:90px;font-size:1.05rem;padding:14px;
+    border:2px solid var(--teal);border-radius:12px;resize:vertical;
+    font-family:inherit;background:var(--paper);color:var(--ink);
+  }
+  textarea:focus{outline:3px solid var(--teal-soft);}
+  .tokens-out{
+    margin-top:16px;padding:18px;background:var(--paper);border-radius:12px;
+    min-height:70px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;
+  }
+  .tok{
+    display:inline-flex;flex-direction:column;align-items:center;
+    padding:6px 10px 4px;border-radius:9px;color:#fff;font-weight:600;
+    font-size:1rem;animation:pop .25s ease;box-shadow:0 2px 5px rgba(26,34,48,.18);
+  }
+  .tok small{font-size:.68rem;font-weight:400;opacity:.9;margin-top:2px;font-family:monospace;}
+  @keyframes pop{from{transform:scale(.6);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;}
+  .stat{
+    background:var(--ink);color:var(--mint);border-radius:12px;
+    padding:10px 18px;text-align:center;flex:1;min-width:110px;
+  }
+  .stat b{display:block;font-size:1.5rem;color:#fff;}
+  .stat span{font-size:.8rem;opacity:.85;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .chip{
+    background:var(--teal-soft);color:var(--teal);border:1px solid var(--teal);
+    border-radius:999px;padding:5px 14px;cursor:pointer;font-size:.88rem;font-weight:600;
+    transition:all .15s;
+  }
+  .chip:hover{background:var(--teal);color:#fff;}
+  /* ---- carte des mots ---- */
+  #mapwrap{position:relative;background:linear-gradient(160deg,#fff, var(--mint));
+    border:2px solid var(--teal);border-radius:16px;overflow:hidden;touch-action:none;}
+  #map{width:100%;height:520px;display:block;cursor:grab;}
+  .maplegend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.85rem;}
+  .maplegend span{display:inline-flex;align-items:center;gap:6px;}
+  .dotleg{width:12px;height:12px;border-radius:50%;display:inline-block;}
+  #neigh{margin-top:14px;}
+  .neigh-row{
+    display:flex;align-items:center;gap:10px;margin:6px 0;
+  }
+  .neigh-bar{height:14px;border-radius:7px;background:var(--teal);transition:width .3s;}
+  .eq-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;}
+  select,button.btn{
+    font-size:1rem;padding:9px 14px;border-radius:10px;border:2px solid var(--teal);
+    background:#fff;color:var(--ink);cursor:pointer;font-family:inherit;
+  }
+  button.btn{background:var(--teal);color:#fff;font-weight:700;border:none;transition:transform .1s;}
+  button.btn:hover{transform:translateY(-2px);}
+  button.btn.copper{background:var(--copper);}
+  #eqresult{font-size:1.25rem;font-weight:700;color:var(--copper);margin-top:8px;min-height:1.6em;}
+  /* ---- température ---- */
+  .thermo-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0;}
+  input[type=range]{
+    flex:1;min-width:220px;height:14px;-webkit-appearance:none;appearance:none;border-radius:8px;
+    background:linear-gradient(90deg,#7ec8f2 0%, var(--teal) 35%, var(--copper) 70%, #d4452c 100%);
+    outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:30px;height:30px;border-radius:50%;
+    background:#fff;border:4px solid var(--ink);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);
+  }
+  #tval{font-size:1.6rem;font-weight:800;min-width:120px;text-align:center;}
+  #genout{
+    background:var(--ink);color:var(--mint);border-radius:14px;padding:20px;
+    min-height:120px;font-size:1.12rem;margin-top:14px;line-height:1.8;
+  }
+  #genout .w{opacity:0;animation:wordin .18s forwards;}
+  @keyframes wordin{to{opacity:1;}}
+  .probbox{margin-top:16px;}
+  .probbar-row{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:.92rem;}
+  .probbar-label{width:130px;text-align:right;font-weight:600;}
+  .probbar{height:18px;border-radius:9px;background:var(--teal);min-width:2px;transition:width .4s;position:relative;}
+  .probbar.won{background:var(--copper);}
+  .probbar-pct{font-size:.8rem;color:#5a6a84;}
+  footer{
+    text-align:center;padding:26px;color:#5a6a84;font-size:.85rem;
+    border-top:1px solid rgba(26,34,48,.1);
+  }
+  .bigmoji{font-size:1.9rem;line-height:1;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🤖 Le langage des machines</h1>
+  <div class="sub">Comment une IA lit-elle vraiment vos messages ? Spoiler : elle ne lit pas. Elle calcule.</div>
+  <div class="badge">Applied AI · Niveau Débutant 🟢 · Session 3 · Yann Isola</div>
+</header>
+
+<nav>
+  <button class="active" data-p="p-tok">✂️ Tokeniseur</button>
+  <button data-p="p-map">🗺️ Carte des mots</button>
+  <button data-p="p-temp">🌡️ Labo température</button>
+</nav>
+
+<main>
+
+<!-- ==================== TOKENISEUR ==================== -->
+<section id="p-tok" class="panel visible">
+  <div class="card">
+    <h2>✂️ Le tokeniseur en direct</h2>
+    <p class="lead">Tapez du texte : regardez la machine le découper en <b>tokens</b>, chacun avec son numéro. C'est exactement la première étape quand vous parlez à une IA.</p>
+    <textarea id="tokin" placeholder="Écrivez quelque chose ici… par exemple : Aujourd'hui, l'intelligence artificielle est incroyablement fascinante !">Aujourd'hui, l'intelligence artificielle est incroyablement fascinante !</textarea>
+    <div class="chips">
+      <span class="chip" data-t="Le chat mange une pizza.">Le chat mange une pizza. 🐱🍕</span>
+      <span class="chip" data-t="Anticonstitutionnellement !">Anticonstitutionnellement !</span>
+      <span class="chip" data-t="La schtroumpfologie est passionnante.">Mot inventé 🧪</span>
+      <span class="chip" data-t="J'adore les mathématiques et le chocolat 😀">Avec un emoji 😀</span>
+    </div>
+    <div class="tokens-out" id="tokout"></div>
+    <div class="stats">
+      <div class="stat"><b id="s-chars">0</b><span>caractères</span></div>
+      <div class="stat"><b id="s-words">0</b><span>mots</span></div>
+      <div class="stat"><b id="s-toks">0</b><span>tokens</span></div>
+      <div class="stat"><b id="s-ratio">—</b><span>caractères / token</span></div>
+    </div>
+    <div class="tip">💡 <b>Observez :</b> les mots courants tiennent souvent en 1 token, les mots longs ou rares sont découpés en plusieurs morceaux. Les mots inventés explosent en petits bouts ! Chaque numéro affiché sous le token, c'est ce que le modèle « voit » à votre place.</div>
+    <div class="warn">⚠ Ce tokeniseur est une <b>simulation pédagogique</b> : les vrais modèles d'IA ont chacun leur propre découpage et leurs propres numéros, appris automatiquement. Le principe, lui, est le même.</div>
+  </div>
+</section>
+
+<!-- ==================== CARTE DES MOTS ==================== -->
+<section id="p-map" class="panel">
+  <div class="card">
+    <h2>🗺️ L'explorateur d'embeddings</h2>
+    <p class="lead">Chaque mot devient un <b>point sur une carte du sens</b>. Les mots proches en sens sont voisins. <b>Attrapez la loupe 🔍 et déplacez-la</b> : elle vous montre les mots les plus proches. Vous pouvez aussi déplacer les mots eux-mêmes !</p>
+    <div id="mapwrap"><canvas id="map"></canvas></div>
+    <div class="maplegend">
+      <span><i class="dotleg" style="background:#0F7A6C"></i> Animaux</span>
+      <span><i class="dotleg" style="background:#B4612A"></i> Nourriture</span>
+      <span><i class="dotleg" style="background:#7048b4"></i> Royauté</span>
+      <span><i class="dotleg" style="background:#2a6ab4"></i> Émotions</span>
+      <span><i class="dotleg" style="background:#b42a5c"></i> École</span>
+    </div>
+    <div id="neigh"></div>
+    <div style="margin-top:10px"><button class="btn copper" id="mapreset">↺ Remettre la carte en ordre</button></div>
+  </div>
+
+  <div class="card">
+    <h3>✨ L'équation magique des mots</h3>
+    <p class="lead">Sur la carte, on peut faire des <b>maths avec le sens</b> ! Essayez la plus célèbre : roi − homme + femme = ?</p>
+    <div class="eq-controls">
+      <select id="eqA"></select>
+      <span class="bigmoji">−</span>
+      <select id="eqB"></select>
+      <span class="bigmoji">+</span>
+      <select id="eqC"></select>
+      <button class="btn" id="eqgo">= Calculer !</button>
+    </div>
+    <div id="eqresult"></div>
+    <div class="warn">⚠ Cette arithmétique vient des premiers modèles de mots (word2vec, 2013). Les IA modernes utilisent des cartes bien plus complexes — mais l'idée <b>« sens = position »</b> reste vraie.</div>
+  </div>
+</section>
+
+<!-- ==================== TEMPÉRATURE ==================== -->
+<section id="p-temp" class="panel">
+  <div class="card">
+    <h2>🌡️ Le labo température</h2>
+    <p class="lead">L'IA choisit chaque token suivant selon des <b>probabilités</b>. La température règle le hasard : 🧊 basse = elle prend presque toujours le plus probable. 🔥 haute = les options folles ont leur chance. <b>Même question, curseur différent → réponse différente !</b></p>
+
+    <h3>1. Choisissez une question :</h3>
+    <div class="chips" id="promptchips"></div>
+
+    <h3>2. Réglez la température :</h3>
+    <div class="thermo-row">
+      <span class="bigmoji">🧊</span>
+      <input type="range" id="temp" min="0" max="2" step="0.1" value="0.7">
+      <span class="bigmoji">🔥</span>
+      <div id="tval">0.7</div>
+    </div>
+
+    <button class="btn" id="genbtn" style="font-size:1.1rem;padding:12px 26px;">▶ Générer la réponse</button>
+    <button class="btn copper" id="genagain">🎲 Encore ! (même réglage)</button>
+
+    <div id="genout"><span style="opacity:.5">La réponse apparaîtra ici, token par token…</span></div>
+
+    <div class="probbox">
+      <h3>🔬 Dans la tête de la machine : un choix en direct</h3>
+      <p class="lead" style="font-size:.92rem">Voici les probabilités du <b>dernier choix intéressant</b> de la génération, après réglage par la température. La barre orange = le token qui a gagné le tirage.</p>
+      <div id="probbars"><span style="opacity:.5">Générez une réponse pour voir un choix en direct.</span></div>
+    </div>
+
+    <div class="tip">💡 <b>Expérience à faire :</b> générez 3 fois de suite à température 0 → les réponses sont (presque) identiques. Puis 3 fois à température 2 → chaque réponse est différente… et parfois complètement absurde ! C'est exactement l'exercice 3 de la feuille d'exercices.</div>
+    <div class="warn">⚠ Simulation pédagogique : une vraie IA choisit parmi des dizaines de milliers de tokens à chaque étape, des dizaines de fois par phrase. Ici on simplifie pour <b>voir</b> le mécanisme. Dans la plupart des chatbots grand public, la température n'est pas réglable — elle est fixée par le service.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>Applied AI · Session 3 — Le langage des machines · Yann Isola · Page 100 % hors ligne, aucune donnée envoyée nulle part 🔒</footer>
+
+<script>
+/* ================= NAVIGATION ================= */
+document.querySelectorAll('nav button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('section.panel').forEach(x=>x.classList.remove('visible'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.p).classList.add('visible');
+    if(b.dataset.p==='p-map') drawMap();
+  });
+});
+
+/* ================= TOKENISEUR ================= */
+// Vocabulaire pédagogique : morceaux fréquents du français (simulation)
+const VOCAB = [
+  // mots très courants (1 token)
+  "aujourd","hui","bonjour","salut","merci","chat","chien","chats","chiens","pizza","robot","école",
+  "le","la","les","un","une","des","de","du","et","est","sont","je","tu","il","elle","nous","vous",
+  "mon","ma","mes","ton","son","ce","cette","dans","pour","avec","sur","pas","ne","que","qui","quoi",
+  "adore","aime","mange","joue","être","avoir","faire","dire","voir","très","bien","plus","tout",
+  "artificielle","artificiel","machine","ordinateur","langage","texte","mot","mots","jour","fois",
+  "chocolat","fromage","gâteau","maison","monde","temps","chose","histoire","phrase",
+  // morceaux fréquents
+  "intelli","gence","intel","ligence","in","croyable","ment","fasci","nante","nant",
+  "anti","constitution","nelle","con","sti","tu","tion","tions","sion",
+  "re","dé","pré","sur","sous","inter","trans","para","pluie","auto","méta","mathé","matiques",
+  "able","ible","age","iste","isme","eur","euse","ette","aire","erie","ance","ence","ique","ogie",
+  "er","ez","ais","ait","ons","ent","es","é","ée","és","ées","ant",
+  "bot","bots","pro","gramme","tech","no","logie","ologie","numé","rique",
+  "pas","sion","nante","géni","al","ale","aux","formid","extra"
+];
+// tri par longueur décroissante pour le "plus long match d'abord"
+const VOCAB_SORTED = [...new Set(VOCAB.map(v=>v.toLowerCase()))].sort((a,b)=>b.length-a.length);
+
+// ID déterministe façon "numéro de vocabulaire"
+function tokId(s){
+  let h=5381;
+  for(let i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0;}
+  return 100+(h%89900);
+}
+
+function tokenizeWord(w){
+  const toks=[]; let rest=w.toLowerCase(); let orig=w; let pos=0;
+  while(rest.length>0){
+    let matched=null;
+    for(const v of VOCAB_SORTED){
+      if(rest.startsWith(v)){matched=v;break;}
+    }
+    if(matched && matched.length>0){
+      toks.push(orig.substr(pos,matched.length));
+      pos+=matched.length; rest=rest.slice(matched.length);
+    } else {
+      // morceau inconnu : on croque 2-3 caractères (comme un vrai tokeniseur avec des sous-mots rares)
+      const n=Math.min(rest.length,(rest.length%2===0?2:3));
+      toks.push(orig.substr(pos,n));
+      pos+=n; rest=rest.slice(n);
+    }
+  }
+  return toks;
+}
+
+function tokenize(text){
+  const out=[];
+  // séparer mots / ponctuation / emojis / espaces
+  const re=/([\p{L}\p{M}]+|\p{Extended_Pictographic}(?:\uFE0F)?|\d+|[^\s\p{L}\p{M}\d]|\s+)/gu;
+  let m;
+  while((m=re.exec(text))!==null){
+    const seg=m[0];
+    if(/^\s+$/.test(seg)) continue;                       // espaces : absorbés (simplification)
+    if(/^[\p{L}\p{M}]+$/u.test(seg)){
+      tokenizeWord(seg).forEach(t=>out.push(t));
+    } else if(/\p{Extended_Pictographic}/u.test(seg)){
+      out.push(seg); out.push("␦");                       // les emojis coûtent souvent >1 token
+    } else {
+      out.push(seg);
+    }
+  }
+  return out;
+}
+
+const TOKCOLORS=["#0F7A6C","#B4612A","#2a6ab4","#7048b4","#b42a5c","#1A2230","#0d8f5a","#a3541f"];
+const tokin=document.getElementById('tokin');
+function renderTokens(){
+  const text=tokin.value;
+  const toks=tokenize(text);
+  const out=document.getElementById('tokout');
+  out.innerHTML="";
+  toks.forEach((t,i)=>{
+    const d=document.createElement('span');
+    d.className='tok';
+    d.style.background=TOKCOLORS[i%TOKCOLORS.length];
+    d.style.animationDelay=(i*0.03)+"s";
+    d.innerHTML=`${t==="␦"?"·":t.replace(/</g,"&lt;")}<small>#${tokId(t)}</small>`;
+    out.appendChild(d);
+  });
+  const words=(text.match(/[\p{L}\p{M}]+/gu)||[]).length;
+  document.getElementById('s-chars').textContent=text.length;
+  document.getElementById('s-words').textContent=words;
+  document.getElementById('s-toks').textContent=toks.length;
+  document.getElementById('s-ratio').textContent=toks.length?(text.replace(/\s/g,'').length/toks.length).toFixed(1):"—";
+}
+tokin.addEventListener('input',renderTokens);
+document.querySelectorAll('#p-tok .chip').forEach(c=>c.addEventListener('click',()=>{tokin.value=c.dataset.t;renderTokens();}));
+renderTokens();
+
+/* ================= CARTE DES MOTS ================= */
+const GROUPS={
+  animaux:{color:"#0F7A6C",words:{chat:[0.18,0.30],chien:[0.24,0.26],hamster:[0.14,0.38],lion:[0.30,0.34],poisson:[0.22,0.44]}},
+  nourriture:{color:"#B4612A",words:{pizza:[0.78,0.70],sushi:[0.86,0.66],gâteau:[0.74,0.78],pomme:[0.82,0.80],fromage:[0.70,0.64]}},
+  royauté:{color:"#7048b4",words:{roi:[0.62,0.16],reine:[0.74,0.16],prince:[0.60,0.26],princesse:[0.72,0.26],château:[0.66,0.36],homme:[0.44,0.18],femme:[0.56,0.18]}},
+  émotions:{color:"#2a6ab4",words:{joie:[0.12,0.72],rire:[0.18,0.66],tristesse:[0.08,0.84],colère:[0.20,0.86],peur:[0.14,0.92]}},
+  école:{color:"#b42a5c",words:{crayon:[0.44,0.60],cahier:[0.50,0.56],professeur:[0.40,0.70],élève:[0.48,0.68],tableau:[0.54,0.62]}}
+};
+let points=[], probe={x:0.5,y:0.45};
+function buildPoints(){
+  points=[];
+  for(const g in GROUPS) for(const w in GROUPS[g].words){
+    const [x,y]=GROUPS[g].words[w];
+    points.push({w,x,y,color:GROUPS[g].color,g});
+  }
+}
+buildPoints();
+const originalPoints=JSON.parse(JSON.stringify(points));
+
+const canvas=document.getElementById('map');
+const ctx=canvas.getContext('2d');
+function sizeMap(){
+  const r=canvas.getBoundingClientRect();
+  canvas.width=r.width*devicePixelRatio;
+  canvas.height=520*devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+function px(p){const r=canvas.getBoundingClientRect();return{x:p.x*r.width,y:p.y*520};}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+
+function drawMap(){
+  sizeMap();
+  const r=canvas.getBoundingClientRect();
+  ctx.clearRect(0,0,r.width,520);
+  // grille légère
+  ctx.strokeStyle="rgba(15,122,108,.08)";ctx.lineWidth=1;
+  for(let i=1;i<10;i++){
+    ctx.beginPath();ctx.moveTo(i*r.width/10,0);ctx.lineTo(i*r.width/10,520);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,i*52);ctx.lineTo(r.width,i*52);ctx.stroke();
+  }
+  // voisins de la sonde
+  const sorted=[...points].sort((a,b)=>dist(a,probe)-dist(b,probe));
+  const near=sorted.slice(0,3);
+  const pp=px(probe);
+  near.forEach(n=>{
+    const np=px(n);
+    ctx.strokeStyle="rgba(180,97,42,.55)";ctx.lineWidth=2.5;ctx.setLineDash([6,5]);
+    ctx.beginPath();ctx.moveTo(pp.x,pp.y);ctx.lineTo(np.x,np.y);ctx.stroke();ctx.setLineDash([]);
+  });
+  // points
+  points.forEach(p=>{
+    const q=px(p);
+    const isNear=near.includes(p);
+    ctx.beginPath();ctx.arc(q.x,q.y,isNear?11:8,0,7);
+    ctx.fillStyle=p.color;ctx.fill();
+    if(isNear){ctx.strokeStyle="#B4612A";ctx.lineWidth=3;ctx.stroke();}
+    ctx.fillStyle="#1A2230";ctx.font=(isNear?"700 15px":"600 13px")+" 'Segoe UI',sans-serif";
+    ctx.textAlign="center";
+    ctx.fillText(p.w,q.x,q.y-14);
+  });
+  // sonde
+  ctx.font="26px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText("🔍",pp.x,pp.y);
+  ctx.textBaseline="alphabetic";
+  // panneau voisins
+  const nd=document.getElementById('neigh');
+  const maxd=0.55;
+  nd.innerHTML="<b>Les 3 mots les plus proches de la loupe 🔍 :</b>"+near.map(n=>{
+    const d=dist(n,probe);
+    const w=Math.max(4,Math.round((1-Math.min(d/maxd,1))*100));
+    return `<div class="neigh-row"><span style="width:110px;font-weight:700;color:${n.color}">${n.w}</span>
+      <div class="neigh-bar" style="width:${w}%"></div>
+      <span class="probbar-pct">${d<0.12?"très proche !":d<0.25?"proche":"assez loin"}</span></div>`;
+  }).join("");
+}
+
+// drag : sonde OU mots
+let dragging=null;
+function pickAt(mx,my){
+  const pp=px(probe);
+  if(Math.hypot(mx-pp.x,my-pp.y)<24) return probe;
+  for(const p of points){const q=px(p);if(Math.hypot(mx-q.x,my-q.y)<22)return p;}
+  return null;
+}
+function evPos(e){
+  const r=canvas.getBoundingClientRect();
+  const t=e.touches?e.touches[0]:e;
+  return{mx:t.clientX-r.left,my:t.clientY-r.top,r};
+}
+function startDrag(e){const{mx,my}=evPos(e);dragging=pickAt(mx,my);if(dragging)e.preventDefault();}
+function moveDrag(e){
+  if(!dragging)return;
+  const{mx,my,r}=evPos(e);
+  dragging.x=Math.min(.98,Math.max(.02,mx/r.width));
+  dragging.y=Math.min(.98,Math.max(.02,my/520));
+  drawMap();e.preventDefault();
+}
+canvas.addEventListener('mousedown',startDrag);
+canvas.addEventListener('mousemove',moveDrag);
+window.addEventListener('mouseup',()=>dragging=null);
+canvas.addEventListener('touchstart',startDrag,{passive:false});
+canvas.addEventListener('touchmove',moveDrag,{passive:false});
+canvas.addEventListener('touchend',()=>dragging=null);
+window.addEventListener('resize',()=>{if(document.getElementById('p-map').classList.contains('visible'))drawMap();});
+document.getElementById('mapreset').addEventListener('click',()=>{
+  points.forEach((p,i)=>{p.x=originalPoints[i].x;p.y=originalPoints[i].y;});
+  probe={x:0.5,y:0.45};drawMap();
+});
+
+// équation magique
+const eqWords=points.map(p=>p.w);
+["eqA","eqB","eqC"].forEach((id,i)=>{
+  const s=document.getElementById(id);
+  eqWords.forEach(w=>{const o=document.createElement('option');o.value=w;o.textContent=w;s.appendChild(o);});
+  s.value=["roi","homme","femme"][i];
+});
+document.getElementById('eqgo').addEventListener('click',()=>{
+  const g=id=>points.find(p=>p.w===document.getElementById(id).value);
+  const A=g("eqA"),B=g("eqB"),C=g("eqC");
+  const target={x:A.x-B.x+C.x,y:A.y-B.y+C.y};
+  const best=[...points].filter(p=>![A.w,B.w,C.w].includes(p.w))
+    .sort((a,b)=>dist(a,target)-dist(b,target))[0];
+  document.getElementById('eqresult').innerHTML=
+    `${A.w} − ${B.w} + ${C.w} ≈ <span style="font-size:1.5rem">✨ ${best.w} ✨</span>`;
+  probe={x:Math.min(.98,Math.max(.02,target.x)),y:Math.min(.98,Math.max(.02,target.y))};
+  drawMap();
+  document.getElementById('mapwrap').scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* ================= TEMPÉRATURE ================= */
+// Chaque prompt = suite d'étapes ; chaque étape = candidats {t:texte, w:poids}
+const PROMPTS=[
+ {label:"Il était une fois un robot… 🤖", steps:[
+   [{t:"Il était une fois un robot",w:1}],
+   [{t:"qui vivait",w:.55},{t:"qui travaillait",w:.25},{t:"qui rêvait",w:.15},{t:"qui dansait la samba",w:.04},{t:"qui collectionnait les chaussettes",w:.01}],
+   [{t:"dans une grande ville.",w:.5},{t:"dans une vieille usine.",w:.3},{t:"au fond de l'océan.",w:.12},{t:"dans une théière géante.",w:.05},{t:"à l'intérieur d'un croissant.",w:.03}],
+   [{t:"Chaque jour, il aidait",w:.6},{t:"Chaque nuit, il réparait",w:.25},{t:"Le mardi, il chantait pour",w:.1},{t:"En secret, il déguisait",w:.05}],
+   [{t:"les habitants du quartier.",w:.55},{t:"les machines fatiguées.",w:.3},{t:"les nuages perdus.",w:.1},{t:"des spaghettis timides.",w:.05}],
+   [{t:"Un matin, tout changea :",w:.7},{t:"Mais un soir d'orage :",w:.2},{t:"Soudain, à l'heure du goûter :",w:.1}],
+   [{t:"il découvrit qu'il pouvait apprendre.",w:.5},{t:"il rencontra un enfant curieux.",w:.3},{t:"il reçut une lettre mystérieuse.",w:.15},{t:"il devint champion de limbo.",w:.04},{t:"ses boulons se mirent à chanter l'opéra.",w:.01}]
+ ]},
+ {label:"Un nom pour un club de sciences 🔬", steps:[
+   [{t:"Voici une idée de nom :",w:1}],
+   [{t:"« Les Petits",w:.5},{t:"« Les Super",w:.3},{t:"« Les Mystérieux",w:.12},{t:"« Les Improbables",w:.08}],
+   [{t:"Scientifiques »",w:.45},{t:"Chercheurs »",w:.3},{t:"Atomes »",w:.15},{t:"Axolotls Quantiques »",w:.07},{t:"Sandwichs de l'Espace »",w:.03}],
+   [{t:"— un nom simple et efficace",w:.6},{t:"— facile à retenir",w:.25},{t:"— qui intrigue tout le monde",w:.1},{t:"— totalement inexplicable, donc parfait",w:.05}],
+   [{t:"pour votre club !",w:.8},{t:"pour recruter des curieux !",w:.15},{t:"pour conquérir la galaxie !",w:.05}]
+ ]},
+ {label:"Le petit-déjeuner idéal 🥐", steps:[
+   [{t:"Le petit-déjeuner idéal, c'est",w:1}],
+   [{t:"des tartines avec du jus d'orange,",w:.5},{t:"un bol de céréales avec des fruits,",w:.3},{t:"des crêpes tièdes au chocolat,",w:.15},{t:"une soupe de nuages caramélisés,",w:.04},{t:"un cactus grillé sauce arc-en-ciel,",w:.01}],
+   [{t:"pris tranquillement",w:.6},{t:"partagé en famille",w:.25},{t:"dévoré en pyjama",w:.1},{t:"servi par un pingouin majordome",w:.05}],
+   [{t:"avant de commencer la journée.",w:.65},{t:"en regardant le soleil se lever.",w:.25},{t:"sur le toit d'un sous-marin.",w:.07},{t:"pendant un concert de kazoo.",w:.03}],
+   [{t:"Simple et parfait !",w:.7},{t:"Le bonheur, tout simplement.",w:.2},{t:"Qui dit mieux ?",w:.07},{t:"La routine des champions intergalactiques.",w:.03}]
+ ]}
+];
+let curPrompt=0;
+const pc=document.getElementById('promptchips');
+PROMPTS.forEach((p,i)=>{
+  const c=document.createElement('span');c.className='chip';c.textContent=p.label;
+  if(i===0){c.style.background="var(--teal)";c.style.color="#fff";}
+  c.addEventListener('click',()=>{
+    curPrompt=i;
+    pc.querySelectorAll('.chip').forEach(x=>{x.style.background="";x.style.color="";});
+    c.style.background="var(--teal)";c.style.color="#fff";
+  });
+  pc.appendChild(c);
+});
+
+const tempEl=document.getElementById('temp'),tval=document.getElementById('tval');
+function tLabel(t){return t<0.4?t.toFixed(1)+" 🧊":t<1.2?t.toFixed(1)+" 🌤️":t.toFixed(1)+" 🔥";}
+function updT(){tval.textContent=tLabel(parseFloat(tempEl.value));}
+tempEl.addEventListener('input',updT);updT();
+
+// échantillonnage avec température : p_i ∝ w_i^(1/T)
+function sample(cands,T){
+  if(T<=0.05){ // quasi-déterministe
+    let best=cands[0];cands.forEach(c=>{if(c.w>best.w)best=c;});
+    return{chosen:best,probs:cands.map(c=>({t:c.t,p:c===best?1:0}))};
+  }
+  const adj=cands.map(c=>Math.pow(c.w,1/T));
+  const sum=adj.reduce((a,b)=>a+b,0);
+  const probs=adj.map(a=>a/sum);
+  let r=Math.random(),acc=0,idx=0;
+  for(let i=0;i<probs.length;i++){acc+=probs[i];if(r<=acc){idx=i;break;}idx=i;}
+  return{chosen:cands[idx],probs:cands.map((c,i)=>({t:c.t,p:probs[i]}))};
+}
+
+let genTimer=null;
+function generate(){
+  clearTimeout(genTimer);
+  const T=parseFloat(tempEl.value);
+  const steps=PROMPTS[curPrompt].steps;
+  const out=document.getElementById('genout');
+  out.innerHTML="";
+  let lastInteresting=null;
+  const picks=steps.map(s=>{
+    const r=sample(s,T);
+    if(s.length>1)lastInteresting=r;
+    return r.chosen.t;
+  });
+  // affichage token par token
+  let i=0;
+  function next(){
+    if(i>=picks.length)return showProbs(lastInteresting);
+    const span=document.createElement('span');
+    span.className='w';span.textContent=(i>0?" ":"")+picks[i];
+    out.appendChild(span);
+    i++;genTimer=setTimeout(next,260);
+  }
+  next();
+}
+function showProbs(r){
+  if(!r)return;
+  const box=document.getElementById('probbars');
+  const sorted=[...r.probs].sort((a,b)=>b.p-a.p);
+  box.innerHTML=sorted.map(p=>{
+    const won=p.t===r.chosen.t;
+    return `<div class="probbar-row">
+      <span class="probbar-label">${p.t.length>22?p.t.slice(0,22)+"…":p.t}</span>
+      <div class="probbar ${won?"won":""}" style="width:${Math.max(2,p.p*100*0.6)}%"></div>
+      <span class="probbar-pct">${(p.p*100).toFixed(0)} %${won?" 🏆 choisi":""}</span>
+    </div>`;
+  }).join("");
+}
+document.getElementById('genbtn').addEventListener('click',generate);
+document.getElementById('genagain').addEventListener('click',generate);
+</script>
+</body>
+</html>
