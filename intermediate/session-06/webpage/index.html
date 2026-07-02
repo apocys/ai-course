@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 6 — La boucle agentique | Applied AI</title>
+<style>
+  :root{
+    --ink:#1A2230;
+    --teal:#0F7A6C;
+    --copper:#B4612A;
+    --teal-light:#E9F6F3;
+    --bg:#F4F7F6;
+    --white:#FFFFFF;
+    --err:#B3382E;
+    --ok:#2E7D4F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+  }
+  header{
+    background:var(--ink);color:var(--white);
+    padding:2.2rem 1.5rem;text-align:center;
+  }
+  header .kicker{color:var(--teal-light);font-size:.85rem;letter-spacing:.15em;text-transform:uppercase}
+  header h1{font-size:1.9rem;margin:.35rem 0 .3rem}
+  header p{color:#B8C4CE;max-width:720px;margin:0 auto;font-size:.98rem}
+  nav{
+    background:var(--white);border-bottom:3px solid var(--teal);
+    display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;
+    padding:.6rem 1rem;position:sticky;top:0;z-index:50;
+  }
+  nav button{
+    background:none;border:2px solid transparent;border-radius:8px;
+    padding:.5rem 1.1rem;font-size:.95rem;font-weight:600;color:var(--ink);
+    cursor:pointer;transition:.15s;
+  }
+  nav button:hover{background:var(--teal-light)}
+  nav button.active{background:var(--teal);color:var(--white)}
+  main{max-width:1000px;margin:0 auto;padding:1.5rem 1rem 4rem}
+  section.panel{display:none}
+  section.panel.visible{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h2{color:var(--teal);margin:1.4rem 0 .6rem;font-size:1.45rem}
+  h3{color:var(--ink);margin:1rem 0 .4rem}
+  .card{
+    background:var(--white);border-radius:12px;padding:1.3rem 1.4rem;
+    box-shadow:0 2px 8px rgba(26,34,48,.08);margin:1rem 0;
+  }
+  .lead{font-size:1.05rem;margin:.6rem 0}
+  .tag{
+    display:inline-block;background:var(--teal-light);color:var(--teal);
+    font-size:.78rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;
+    letter-spacing:.03em;
+  }
+  .tag.copper{background:#F7EBE1;color:var(--copper)}
+  .warn{color:var(--copper);font-weight:700}
+
+  /* ====== Cycle diagram ====== */
+  .cycle{
+    display:flex;justify-content:center;align-items:center;gap:.6rem;
+    flex-wrap:wrap;margin:1.2rem 0;
+  }
+  .cycle .step{
+    background:var(--white);border:3px solid #C9D6D3;border-radius:12px;
+    padding:.8rem 1rem;min-width:150px;text-align:center;transition:.3s;
+  }
+  .cycle .step .num{font-size:.75rem;color:#7A8894;font-weight:700;letter-spacing:.08em}
+  .cycle .step .name{font-weight:800;font-size:1.02rem}
+  .cycle .step .desc{font-size:.78rem;color:#5A6773}
+  .cycle .arrow{font-size:1.4rem;color:#9AA8A5;font-weight:700}
+  .cycle .step.active{border-color:var(--teal);background:var(--teal-light);transform:scale(1.06);box-shadow:0 4px 14px rgba(15,122,108,.25)}
+  .cycle .step.active .name{color:var(--teal)}
+  .loopback{text-align:center;font-size:.85rem;color:#7A8894;margin-top:-.3rem}
+
+  /* ====== Simulator ====== */
+  .sim-top{display:flex;gap:1rem;flex-wrap:wrap;align-items:stretch;margin:1rem 0}
+  .meter{
+    flex:1;min-width:200px;background:var(--white);border-radius:12px;
+    padding:.8rem 1rem;box-shadow:0 2px 8px rgba(26,34,48,.08);
+  }
+  .meter .label{font-size:.78rem;font-weight:700;color:#5A6773;text-transform:uppercase;letter-spacing:.06em}
+  .meter .value{font-size:1.5rem;font-weight:800;color:var(--teal)}
+  .meter .bar{height:8px;background:#E2EAE8;border-radius:99px;overflow:hidden;margin-top:.35rem}
+  .meter .bar i{display:block;height:100%;background:var(--teal);width:0%;transition:width .4s;border-radius:99px}
+  .meter.budget .value{color:var(--copper)}
+  .meter.budget .bar i{background:var(--copper)}
+
+  .mission-box{
+    background:var(--ink);color:var(--teal-light);border-radius:12px;
+    padding:1rem 1.2rem;font-size:.95rem;margin:1rem 0;
+  }
+  .mission-box strong{color:var(--white)}
+
+  .sim-grid{display:grid;grid-template-columns:1fr 320px;gap:1rem}
+  @media(max-width:820px){.sim-grid{grid-template-columns:1fr}}
+  .log{
+    background:var(--white);border-radius:12px;padding:1rem 1.2rem;
+    box-shadow:0 2px 8px rgba(26,34,48,.08);min-height:340px;
+  }
+  .log-entry{
+    border-left:4px solid #C9D6D3;padding:.55rem .9rem;margin:.55rem 0;
+    border-radius:0 8px 8px 0;background:#FAFCFB;font-size:.92rem;
+    animation:fadeIn .35s ease;
+  }
+  .log-entry .who{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .log-entry.perceive{border-color:#5A8FB8}.log-entry.perceive .who{color:#5A8FB8}
+  .log-entry.think{border-color:var(--teal)}.log-entry.think .who{color:var(--teal)}
+  .log-entry.act{border-color:var(--copper)}.log-entry.act .who{color:var(--copper)}
+  .log-entry.observe{border-color:#7B6BA8}.log-entry.observe .who{color:#7B6BA8}
+  .log-entry.human{border-color:var(--err);background:#FBF1F0}.log-entry.human .who{color:var(--err)}
+  .log-entry.done{border-color:var(--ok);background:#EFF8F2}.log-entry.done .who{color:var(--ok)}
+  .log-entry code{background:#EEF3F2;padding:.05rem .35rem;border-radius:5px;font-size:.85em}
+  .iter-title{
+    font-weight:800;color:var(--ink);margin:1rem 0 .2rem;font-size:.95rem;
+    border-bottom:2px dashed #DCE5E3;padding-bottom:.25rem;
+  }
+  .scratchpad{
+    background:var(--white);border-radius:12px;padding:1rem 1.2rem;
+    box-shadow:0 2px 8px rgba(26,34,48,.08);
+  }
+  .scratchpad h3{margin-top:0;font-size:1rem;color:var(--teal)}
+  .scratchpad ul{list-style:none;font-size:.85rem}
+  .scratchpad li{
+    padding:.35rem .5rem;border-bottom:1px solid #EEF3F2;
+    animation:fadeIn .35s ease;
+  }
+  .scratchpad li::before{content:"📝 ";opacity:.7}
+  .scratchpad .empty{color:#9AA8A5;font-style:italic}
+  .controls{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+  .btn{
+    background:var(--teal);color:var(--white);border:none;border-radius:10px;
+    padding:.7rem 1.4rem;font-size:1rem;font-weight:700;cursor:pointer;transition:.15s;
+  }
+  .btn:hover{filter:brightness(1.1)}
+  .btn:disabled{background:#B9C7C4;cursor:not-allowed}
+  .btn.secondary{background:var(--white);color:var(--teal);border:2px solid var(--teal)}
+  .btn.secondary:hover{background:var(--teal-light)}
+  .btn.copper{background:var(--copper)}
+  .status-line{font-size:.92rem;color:#5A6773;margin:.4rem 0;min-height:1.4em}
+  .status-line strong{color:var(--teal)}
+
+  /* human checkpoint modal-ish inline */
+  .checkpoint{
+    background:#FBF1F0;border:2px solid var(--err);border-radius:12px;
+    padding:1rem 1.2rem;margin:1rem 0;animation:fadeIn .3s ease;
+  }
+  .checkpoint h3{color:var(--err);margin-top:0}
+  .hidden{display:none!important}
+
+  /* ====== Decision tree ====== */
+  .tree-q{
+    background:var(--white);border-radius:12px;padding:1.4rem;
+    box-shadow:0 2px 8px rgba(26,34,48,.08);margin:1rem 0;text-align:center;
+    animation:fadeIn .3s ease;
+  }
+  .tree-q .qnum{font-size:.78rem;color:var(--copper);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+  .tree-q h3{font-size:1.2rem;margin:.4rem 0 .3rem}
+  .tree-q p{color:#5A6773;font-size:.92rem;max-width:620px;margin:0 auto .9rem}
+  .tree-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+  .result-box{
+    border-radius:12px;padding:1.4rem;margin:1rem 0;text-align:center;
+    animation:fadeIn .35s ease;
+  }
+  .result-box.r-prompt{background:var(--teal-light);border:3px solid var(--teal)}
+  .result-box.r-tool{background:#EAF1F7;border:3px solid #5A8FB8}
+  .result-box.r-flow{background:#F3EFF9;border:3px solid #7B6BA8}
+  .result-box.r-agent{background:#F7EBE1;border:3px solid var(--copper)}
+  .result-box .big{font-size:1.5rem;font-weight:800}
+  .result-box p{max-width:640px;margin:.5rem auto 0;font-size:.95rem}
+  .breadcrumb{font-size:.85rem;color:#7A8894;text-align:center;margin:.4rem 0}
+  .examples-row{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:.8rem 0}
+  .chip{
+    background:var(--white);border:2px solid #C9D6D3;border-radius:99px;
+    padding:.35rem .9rem;font-size:.85rem;cursor:pointer;transition:.15s;font-weight:600;
+  }
+  .chip:hover{border-color:var(--teal);background:var(--teal-light)}
+
+  /* ====== Recap table ====== */
+  table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.93rem}
+  th,td{padding:.6rem .8rem;text-align:left;border-bottom:1px solid #E2EAE8}
+  th{background:var(--teal);color:var(--white)}
+  tr:nth-child(even){background:var(--teal-light)}
+
+  footer{
+    text-align:center;padding:1.6rem;color:#7A8894;font-size:.85rem;
+    border-top:1px solid #E2EAE8;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Applied AI — Niveau intermédiaire · Session 6</div>
+  <h1>🔁 La boucle agentique</h1>
+  <p>Du chatbot qui répond une fois… à l'agent qui perçoit, réfléchit, agit, observe — et recommence jusqu'à ce que la mission soit accomplie. Page 100 % hors ligne.</p>
+</header>
+
+<nav>
+  <button class="active" data-panel="p-loop">🔁 Visualiseur de boucle</button>
+  <button data-panel="p-tree">🌳 Faut-il un agent ?</button>
+  <button data-panel="p-recap">📋 L'essentiel</button>
+</nav>
+
+<main>
+
+<!-- ================= PANEL 1 : LOOP VISUALIZER ================= -->
+<section id="p-loop" class="panel visible">
+  <h2>Le visualiseur : TripDesk en action</h2>
+  <p class="lead">TripDesk est un <strong>agent de réservation de voyages</strong>. Avancez pas à pas et observez chaque temps de la boucle : <span class="tag">Percevoir</span> <span class="tag">Réfléchir</span> <span class="tag copper">Agir</span> <span class="tag">Observer</span>. Vous verrez aussi un point de contrôle humain, une panne… et la décision d'arrêt prise par l'agent lui-même.</p>
+
+  <div class="mission-box">
+    <strong>🎯 Mission confiée à TripDesk :</strong> « Trouve-moi un vol Paris → Lisbonne la semaine du 14, compatible avec mon agenda, réserve-le et envoie-moi la confirmation. »<br>
+    <strong>🧰 Outils :</strong> <code>chercher_vols</code> · <code>consulter_agenda</code> · <code>reserver_vol</code> (irréversible !) · <code>envoyer_confirmation</code>
+  </div>
+
+  <div class="cycle" id="cycle">
+    <div class="step" data-phase="perceive"><div class="num">1</div><div class="name">👁️ Percevoir</div><div class="desc">lire mission &amp; contexte</div></div>
+    <div class="arrow">→</div>
+    <div class="step" data-phase="think"><div class="num">2</div><div class="name">🧠 Réfléchir</div><div class="desc">décider la prochaine action</div></div>
+    <div class="arrow">→</div>
+    <div class="step" data-phase="act"><div class="num">3</div><div class="name">🛠️ Agir</div><div class="desc">appeler un outil</div></div>
+    <div class="arrow">→</div>
+    <div class="step" data-phase="observe"><div class="num">4</div><div class="name">🔍 Observer</div><div class="desc">lire le résultat</div></div>
+  </div>
+  <div class="loopback">↻ …et la boucle recommence, jusqu'à ce que l'agent décide que la mission est accomplie</div>
+
+  <div class="sim-top">
+    <div class="meter">
+      <div class="label">Itérations (garde-fou : max 15)</div>
+      <div class="value"><span id="iterCount">0</span> / 15</div>
+      <div class="bar"><i id="iterBar"></i></div>
+    </div>
+    <div class="meter budget">
+      <div class="label">Budget consommé (garde-fou : 0,50 € ⚠)</div>
+      <div class="value"><span id="budgetCount">0,00</span> €</div>
+      <div class="bar"><i id="budgetBar"></i></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="btnNext">▶ Étape suivante</button>
+    <button class="btn secondary" id="btnReset">↺ Recommencer</button>
+    <span class="status-line" id="statusLine">Cliquez sur « Étape suivante » pour lancer la boucle.</span>
+  </div>
+
+  <div class="checkpoint hidden" id="checkpoint">
+    <h3>🖐️ Point de contrôle humain (human-in-the-loop)</h3>
+    <p id="checkpointText"></p>
+    <div class="controls">
+      <button class="btn" id="btnApprove">✅ J'autorise</button>
+      <button class="btn copper" id="btnRefuse">❌ Je refuse</button>
+    </div>
+  </div>
+
+  <div class="sim-grid">
+    <div class="log" id="log">
+      <p class="status-line">Le journal d'exécution apparaîtra ici, étape par étape…</p>
+    </div>
+    <div class="scratchpad">
+      <h3>🗒️ Bloc-notes de l'agent (mémoire de travail)</h3>
+      <ul id="scratchList"><li class="empty">Vide — l'exécution n'a pas commencé.</li></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💡 Trois choses à remarquer</h3>
+    <p>1️⃣ Les <strong>compteurs</strong> en haut : itérations max et plafond budgétaire — deux garde-fous qui empêchent une boucle de tourner à l'infini.<br>
+    2️⃣ Le <strong>bloc-notes</strong> (scratchpad) qui s'enrichit : c'est la mémoire de travail — l'historique relu à chaque itération. Elle est <span class="warn">effacée</span> à la fin de l'exécution.<br>
+    3️⃣ La <strong>fin</strong> : personne n'arrête TripDesk — il évalue lui-même que l'objectif est atteint. C'est LA différence avec un chatbot.</p>
+  </div>
+</section>
+
+<!-- ================= PANEL 2 : DECISION TREE ================= -->
+<section id="p-tree" class="panel">
+  <h2>Faut-il vraiment un agent ?</h2>
+  <p class="lead">Les agents sont puissants… et coûteux : chaque itération = un appel au modèle = coût + latence + risque. Répondez aux questions pour trouver <strong>l'architecture la plus simple qui suffit</strong>. Règle d'or : <em>prompt &lt; outil unique &lt; workflow fixe &lt; agent</em>.</p>
+
+  <div class="examples-row">
+    <span style="font-size:.85rem;color:#7A8894;align-self:center">Essayez avec :</span>
+    <button class="chip" data-ex="« Résume ce rapport de 30 pages »">📄 Résumer un rapport</button>
+    <button class="chip" data-ex="« Quelle est la météo à Lisbonne en ce moment ? »">🌦️ Météo actuelle</button>
+    <button class="chip" data-ex="« Chaque lundi : extraire les ventes, calculer le total, générer le PDF, l'envoyer » (toujours ces 4 étapes)">📊 Rapport hebdo fixe</button>
+    <button class="chip" data-ex="« Trouve un créneau qui convient à 3 personnes, propose-le, et gère les refus jusqu'à accord »">📅 Négocier une réunion</button>
+  </div>
+  <div class="breadcrumb" id="treeExample"></div>
+  <div class="breadcrumb" id="treeCrumb"></div>
+
+  <div id="treeArea"></div>
+
+  <div class="controls" style="justify-content:center">
+    <button class="btn secondary" id="btnTreeReset">↺ Recommencer l'arbre</button>
+  </div>
+</section>
+
+<!-- ================= PANEL 3 : RECAP ================= -->
+<section id="p-recap" class="panel">
+  <h2>L'essentiel de la session</h2>
+
+  <div class="card">
+    <h3>La définition en une phrase</h3>
+    <p class="lead" style="color:var(--teal);font-weight:700">Un agent = un modèle de langage dans une boucle, avec des outils, et le droit de décider quand il a fini.</p>
+    <p>Ce n'est pas un modèle « plus intelligent » : c'est souvent <strong>exactement le même modèle</strong> qu'un chatbot, placé dans une architecture différente. L'agentivité est une propriété du <em>système</em>.</p>
+  </div>
+
+  <div class="card">
+    <h3>Chatbot vs agent</h3>
+    <table>
+      <tr><th></th><th>Chatbot</th><th>Agent</th></tr>
+      <tr><td><strong>Fonctionnement</strong></td><td>Un tour : question → réponse → stop</td><td>Une boucle, jusqu'à la fin de la tâche</td></tr>
+      <tr><td><strong>Arrêt</strong></td><td>Mécanique, après la réponse</td><td><strong>Décidé par l'agent</strong> quand l'objectif est atteint</td></tr>
+      <tr><td><strong>Production</strong></td><td>Du texte</td><td>Des actions (outils) + du texte</td></tr>
+      <tr><td><strong>Erreur</strong></td><td>Réponse fausse</td><td>Action ratée → rattrapage possible</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>La boucle et ses briques</h3>
+    <table>
+      <tr><th>Brique</th><th>Rôle</th><th>Exemple TripDesk</th></tr>
+      <tr><td>🔁 Boucle</td><td>Percevoir → réfléchir → agir → observer, en cycle</td><td>5 itérations de la mission à la confirmation</td></tr>
+      <tr><td>🛠️ Outils</td><td>Les « mains » de l'agent = l'étape « agir » (tool calling, Session 5)</td><td><code>chercher_vols</code>, <code>reserver_vol</code>…</td></tr>
+      <tr><td>🗺️ Planification</td><td>Décomposer l'objectif en sous-étapes — plan <em>révisable</em></td><td>Le plan change quand le conflit d'agenda est découvert</td></tr>
+      <tr><td>🗒️ Mémoire de travail</td><td>Historique / bloc-notes relu à chaque itération — <strong>effacée à la fin</strong></td><td>Les 3 vols trouvés à l'itération 1 restent disponibles à l'itération 4</td></tr>
+      <tr><td>🚧 Garde-fous</td><td>Itérations max · plafond budgétaire ⚠ · validation humaine des actions irréversibles</td><td>Max 15 itérations, 0,50 € ⚠, validation avant <code>reserver_vol</code></td></tr>
+      <tr><td>🩹 Récupération d'erreur</td><td>Lire l'erreur → adapter → réessayer <em>différemment</em></td><td>« Vol complet » → choisir l'alternative, pas le même vol</td></tr>
+    </table>
+    <p style="font-size:.85rem;color:#7A8894">⚠ Les montants et nombres d'itérations sont des ordres de grandeur : les prix des API (Application Programming Interface, interface de programmation applicative) et les pratiques évoluent vite.</p>
+  </div>
+
+  <div class="card">
+    <h3>Quand NE PAS utiliser un agent</h3>
+    <p>Si un seul prompt bien écrit suffit (résumé, traduction), ou si un seul appel d'outil suffit (météo), ou si les étapes sont fixes et connues d'avance (workflow), un agent est de la <strong>sur-ingénierie</strong> : plus cher, plus lent, plus risqué, pour zéro bénéfice.</p>
+    <p class="lead" style="color:var(--copper);font-weight:700">« Prenez toujours l'arme la plus simple qui accomplit la mission. »</p>
+  </div>
+</section>
+
+</main>
+
+<footer>Applied AI — Yann Isola · Session 6 : La boucle agentique · Page autonome, aucune connexion requise.</footer>
+
+<script>
+/* ============ NAV ============ */
+document.querySelectorAll('nav button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('visible'));
+    document.getElementById(b.dataset.panel).classList.add('visible');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ============ SIMULATOR DATA ============ */
+/* Each step: phase (perceive|think|act|observe|human|done), iter, text, scratch (optional note), cost (added at 'act') */
+const SCRIPT = [
+ {iter:1, phase:'perceive', text:"Mission reçue : vol Paris → Lisbonne, semaine du 14, compatible agenda, réserver, confirmer. Je ne connais encore ni les vols ni l'agenda."},
+ {iter:1, phase:'think',    text:"Plan : 1) chercher les vols · 2) consulter l'agenda · 3) choisir le meilleur vol sans conflit · 4) faire valider · 5) réserver · 6) confirmer. Je commence par les vols.", scratch:"Plan établi en 6 étapes"},
+ {iter:1, phase:'act',      text:"Appel d'outil : <code>chercher_vols(origine=\"CDG\", destination=\"LIS\", semaine=\"14\")</code> — rappel : le modèle <em>demande</em>, c'est le code de l'application qui exécute.", cost:0.06},
+ {iter:1, phase:'observe',  text:"Résultat : 3 vols trouvés — <strong>Mardi 9h05 (89 €)</strong>, <strong>Jeudi 10h20 (112 €)</strong>, <strong>Vendredi 18h40 (98 €)</strong>.", scratch:"3 vols : mar 89 € · jeu 112 € · ven 98 €"},
+
+ {iter:2, phase:'perceive', text:"Nouvel état : j'ai 3 vols candidats. Il me manque l'agenda pour vérifier les conflits."},
+ {iter:2, phase:'think',    text:"Étape 2 du plan : consulter l'agenda de l'utilisateur sur la semaine du 14."},
+ {iter:2, phase:'act',      text:"Appel d'outil : <code>consulter_agenda(semaine=\"14\")</code>", cost:0.05},
+ {iter:2, phase:'observe',  text:"Résultat : <strong>réunion importante mardi 8h30–11h00</strong>. Jeudi et vendredi sont libres.", scratch:"Conflit : réunion mardi matin"},
+
+ {iter:3, phase:'perceive', text:"Le vol de mardi 9h05 (le moins cher) est en conflit direct avec la réunion."},
+ {iter:3, phase:'think',    text:"Je <strong>révise mon plan</strong> : j'écarte le vol de mardi malgré son prix. Le jeudi 10h20 arrive plus tôt dans la semaine que le vendredi soir → meilleur choix. Avant de réserver (paiement, action <em>irréversible</em>), garde-fou : validation humaine obligatoire.", scratch:"Choix : jeudi 10h20 (112 €) — mardi écarté"},
+ {iter:3, phase:'human',    text:"reserver_vol — Vol de jeudi 10h20, 112 € ⚠. Paiement immédiat, non remboursable. Autorisez-vous la réservation ?"},
+
+ {iter:4, phase:'act',      text:"Validation accordée ✅ — Appel d'outil : <code>reserver_vol(vol=\"jeudi_1020\")</code>", cost:0.07},
+ {iter:4, phase:'observe',  text:"<strong style='color:var(--err)'>❌ ERREUR : « vol complet — plus de places sur le vol de jeudi 10h20 ; d'autres vols restent disponibles. »</strong>", scratch:"Échec réservation : jeudi complet"},
+ {iter:4, phase:'perceive', text:"La réservation a échoué. Le message d'erreur est explicite : ce vol précis est complet, mais d'autres restent disponibles."},
+ {iter:4, phase:'think',    text:"<strong>Récupération d'erreur</strong> : inutile de réessayer le même appel à l'identique — le vol restera complet. J'adapte ma stratégie : je reprends mes résultats de recherche (bloc-notes !) et je bascule sur le vol de vendredi 18h40 (98 €), lui aussi sans conflit. Nouvelle action irréversible → nouvelle validation.", scratch:"Repli : vendredi 18h40 (98 €)"},
+ {iter:4, phase:'human',    text:"reserver_vol — Le vol de jeudi est complet. Alternative : vendredi 18h40, 98 € ⚠, sans conflit d'agenda. Autorisez-vous la réservation ?"},
+
+ {iter:5, phase:'act',      text:"Validation accordée ✅ — Appel d'outil : <code>reserver_vol(vol=\"vendredi_1840\")</code>", cost:0.07},
+ {iter:5, phase:'observe',  text:"✅ Résultat : réservation confirmée — référence <strong>TD-88412</strong>, vendredi 18h40, 98 €.", scratch:"Réservé ! Réf. TD-88412"},
+ {iter:5, phase:'think',    text:"Il reste le dernier volet de la mission : prévenir l'utilisateur."},
+ {iter:5, phase:'act',      text:"Appel d'outil : <code>envoyer_confirmation(ref=\"TD-88412\")</code>", cost:0.04},
+ {iter:5, phase:'observe',  text:"✅ Courriel de confirmation envoyé.", scratch:"Confirmation envoyée"},
+ {iter:5, phase:'done',     text:"🏁 <strong>L'agent évalue la mission :</strong> vol trouvé ✔ · compatible agenda ✔ · réservé ✔ · confirmation envoyée ✔. <strong>Objectif atteint → je m'arrête.</strong> Personne ne l'a interrompu : c'est l'agent qui a <em>décidé</em> que c'était fini. (Et son bloc-notes sera effacé : mémoire de travail éphémère.)"}
+];
+
+const PHASE_LABEL = {perceive:'👁️ Percevoir', think:'🧠 Réfléchir', act:'🛠️ Agir', observe:'🔍 Observer', human:'🖐️ Contrôle humain', done:'✅ Fin décidée par l\u2019agent'};
+
+let idx = 0, budget = 0, curIter = 0, waitingHuman = false, pendingHumanStep = null;
+
+const logEl = document.getElementById('log');
+const scratchEl = document.getElementById('scratchList');
+const btnNext = document.getElementById('btnNext');
+const btnReset = document.getElementById('btnReset');
+const statusLine = document.getElementById('statusLine');
+const checkpoint = document.getElementById('checkpoint');
+const checkpointText = document.getElementById('checkpointText');
+const iterCount = document.getElementById('iterCount');
+const iterBar = document.getElementById('iterBar');
+const budgetCount = document.getElementById('budgetCount');
+const budgetBar = document.getElementById('budgetBar');
+
+function highlightPhase(phase){
+  document.querySelectorAll('#cycle .step').forEach(s=>s.classList.remove('active'));
+  const map = {perceive:'perceive', think:'think', act:'act', observe:'observe', human:'act', done:null};
+  const p = map[phase];
+  if(p){ const el=document.querySelector(`#cycle .step[data-phase="${p}"]`); if(el) el.classList.add('active'); }
+}
+
+function updateMeters(){
+  iterCount.textContent = curIter;
+  iterBar.style.width = Math.min(100, curIter/15*100) + '%';
+  budgetCount.textContent = budget.toFixed(2).replace('.',',');
+  budgetBar.style.width = Math.min(100, budget/0.50*100) + '%';
+}
+
+function addScratch(note){
+  const empty = scratchEl.querySelector('.empty');
+  if(empty) empty.remove();
+  const li = document.createElement('li');
+  li.textContent = note;
+  scratchEl.appendChild(li);
+}
+
+function renderStep(step){
+  if(step.iter !== curIter){
+    curIter = step.iter;
+    const t = document.createElement('div');
+    t.className = 'iter-title';
+    t.textContent = '🔁 Itération ' + curIter;
+    logEl.appendChild(t);
+  }
+  const e = document.createElement('div');
+  e.className = 'log-entry ' + step.phase;
+  e.innerHTML = `<div class="who">${PHASE_LABEL[step.phase]}</div><div>${step.text}</div>`;
+  logEl.appendChild(e);
+  logEl.scrollTop = logEl.scrollHeight;
+  if(step.cost) budget += step.cost;
+  if(step.scratch) addScratch(step.scratch);
+  highlightPhase(step.phase);
+  updateMeters();
+}
+
+btnNext.addEventListener('click', ()=>{
+  if(waitingHuman) return;
+  if(idx === 0) logEl.innerHTML = '';
+  if(idx >= SCRIPT.length) return;
+  const step = SCRIPT[idx];
+
+  if(step.phase === 'human'){
+    // show checkpoint UI, pause
+    waitingHuman = true;
+    pendingHumanStep = step;
+    checkpointText.innerHTML = '⏸️ L\u2019agent est <strong>en pause</strong> avant une action irréversible : <code>' + step.text + '</code>';
+    checkpoint.classList.remove('hidden');
+    btnNext.disabled = true;
+    statusLine.innerHTML = 'Garde-fou <strong>human-in-the-loop</strong> : l\u2019agent attend VOTRE décision.';
+    highlightPhase('act');
+    idx++;
+    return;
+  }
+
+  renderStep(step);
+  idx++;
+
+  if(step.phase === 'done'){
+    btnNext.disabled = true;
+    statusLine.innerHTML = '🏁 Exécution terminée en <strong>' + curIter + ' itérations</strong> pour <strong>' + budget.toFixed(2).replace('.',',') + ' €</strong> — bien en dessous des garde-fous (15 it. / 0,50 € ⚠).';
+  } else {
+    statusLine.innerHTML = 'Étape <strong>' + PHASE_LABEL[step.phase] + '</strong> — itération ' + curIter + '. Continuez…';
+  }
+});
+
+document.getElementById('btnApprove').addEventListener('click', ()=>{
+  if(!waitingHuman) return;
+  const e = document.createElement('div');
+  e.className = 'log-entry human';
+  e.innerHTML = `<div class="who">🖐️ Contrôle humain</div><div>Demande : <em>${pendingHumanStep.text}</em><br><strong style="color:var(--ok)">→ Autorisation accordée par l'humain ✅</strong></div>`;
+  logEl.appendChild(e);
+  logEl.scrollTop = logEl.scrollHeight;
+  addScratch('Validation humaine obtenue');
+  checkpoint.classList.add('hidden');
+  waitingHuman = false;
+  btnNext.disabled = false;
+  statusLine.innerHTML = 'Autorisation accordée — la boucle reprend.';
+});
+
+document.getElementById('btnRefuse').addEventListener('click', ()=>{
+  if(!waitingHuman) return;
+  const e = document.createElement('div');
+  e.className = 'log-entry human';
+  e.innerHTML = `<div class="who">🖐️ Contrôle humain</div><div>Demande : <em>${pendingHumanStep.text}</em><br><strong>→ Refusé par l'humain ❌.</strong> L'agent s'arrête proprement et rend compte : « Réservation non autorisée. Voici les vols trouvés et mon analyse ; dites-moi comment procéder. » Aucun paiement n'a eu lieu : <strong>c'est exactement le rôle du garde-fou.</strong></div>`;
+  logEl.appendChild(e);
+  logEl.scrollTop = logEl.scrollHeight;
+  checkpoint.classList.add('hidden');
+  waitingHuman = false;
+  btnNext.disabled = true;
+  statusLine.innerHTML = '⛔ Exécution interrompue par l\u2019humain. Cliquez sur « Recommencer » pour rejouer (et autoriser, cette fois !).';
+});
+
+btnReset.addEventListener('click', ()=>{
+  idx = 0; budget = 0; curIter = 0; waitingHuman = false; pendingHumanStep = null;
+  logEl.innerHTML = '<p class="status-line">Le journal d\u2019exécution apparaîtra ici, étape par étape…</p>';
+  scratchEl.innerHTML = '<li class="empty">Vide — l\u2019exécution n\u2019a pas commencé.</li>';
+  checkpoint.classList.add('hidden');
+  btnNext.disabled = false;
+  statusLine.textContent = 'Cliquez sur « Étape suivante » pour lancer la boucle.';
+  document.querySelectorAll('#cycle .step').forEach(s=>s.classList.remove('active'));
+  updateMeters();
+});
+
+/* ============ DECISION TREE ============ */
+const TREE = {
+  q1: {
+    num:'Question 1 / 4',
+    title:'La tâche exige-t-elle d\u2019AGIR sur des systèmes externes, ou de lire des données vivantes ?',
+    help:'« Agir » = réserver, envoyer, écrire, payer… « Données vivantes » = météo, cours de bourse, agenda, base de données — tout ce que le modèle seul ne peut pas connaître.',
+    yes:'q2', no:'r-prompt'
+  },
+  q2: {
+    num:'Question 2 / 4',
+    title:'Un SEUL appel d\u2019outil suffit-il ?',
+    help:'Exemple : « Quelle météo à Lisbonne ? » = un appel à l\u2019API météo, et c\u2019est réglé. Pas besoin de boucle pour un aller simple.',
+    yes:'r-tool', no:'q3'
+  },
+  q3: {
+    num:'Question 3 / 4',
+    title:'Les étapes et leur ordre sont-ils FIXES et connus d\u2019avance ?',
+    help:'Exemple : « chaque lundi : extraire → calculer → générer → envoyer », toujours dans cet ordre. Si oui, un enchaînement codé en dur est plus prévisible et moins cher qu\u2019un agent.',
+    yes:'r-flow', no:'q4'
+  },
+  q4: {
+    num:'Question 4 / 4 — bonus',
+    title:'Le coût d\u2019une erreur est-il élevé (paiement, envoi externe, action irréversible) ?',
+    help:'Cette question ne change pas l\u2019architecture — vous avez besoin d\u2019un agent — mais elle détermine les garde-fous.',
+    yes:'r-agent-hitl', no:'r-agent'
+  }
+};
+
+const RESULTS = {
+  'r-prompt': {cls:'r-prompt', big:'💬 Un prompt simple suffit', text:'Aucune action, aucune donnée externe : un seul appel au modèle (éventuellement avec du RAG — Retrieval-Augmented Generation, génération augmentée par récupération — si des documents sont nécessaires). Un agent ici serait de la sur-ingénierie : plus cher, plus lent, plus risqué, pour zéro bénéfice.'},
+  'r-tool':   {cls:'r-tool', big:'🛠️ Un appel d\u2019outil unique (Session 5)', text:'Le tool calling classique : le modèle demande UN appel, votre code l\u2019exécute, le modèle formule la réponse. Pas de boucle nécessaire pour un aller simple.'},
+  'r-flow':   {cls:'r-flow', big:'⛓️ Un workflow fixe', text:'Les étapes sont connues d\u2019avance : codez l\u2019enchaînement en dur, avec le modèle appelé aux étapes qui en ont besoin. Plus prévisible, moins cher, plus facile à tester qu\u2019un agent. Beaucoup de « faux agents » en production sont en réalité d\u2019excellents workflows.'},
+  'r-agent':  {cls:'r-agent', big:'🤖 Un agent', text:'Le nombre d\u2019étapes ou leur ordre dépend des résultats intermédiaires : il faut une boucle qui perçoit, réfléchit, agit, observe et s\u2019adapte. N\u2019oubliez pas le kit minimal : itérations max + plafond budgétaire ⚠ + journalisation.'},
+  'r-agent-hitl': {cls:'r-agent', big:'🤖🖐️ Un agent AVEC points de contrôle humains', text:'Boucle agentique indispensable, ET le coût d\u2019erreur est élevé : ajoutez une validation humaine (human-in-the-loop) obligatoire avant chaque action irréversible ou coûteuse — comme TripDesk avant reserver_vol. Plus itérations max, plafond budgétaire ⚠ et journalisation complète.'}
+};
+
+let treePath = [];
+const treeArea = document.getElementById('treeArea');
+const treeCrumb = document.getElementById('treeCrumb');
+const treeExample = document.getElementById('treeExample');
+
+function renderTreeNode(key){
+  if(RESULTS[key]){
+    const r = RESULTS[key];
+    treeArea.innerHTML = `<div class="result-box ${r.cls}"><div class="big">${r.big}</div><p>${r.text}</p></div>`;
+    return;
+  }
+  const q = TREE[key];
+  treeArea.innerHTML = `
+    <div class="tree-q">
+      <div class="qnum">${q.num}</div>
+      <h3>${q.title}</h3>
+      <p>${q.help}</p>
+      <div class="tree-btns">
+        <button class="btn" data-next="${q.yes}" data-ans="Oui">✅ Oui</button>
+        <button class="btn secondary" data-next="${q.no}" data-ans="Non">❌ Non</button>
+      </div>
+    </div>`;
+  treeArea.querySelectorAll('button[data-next]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      treePath.push(q.num.split(' ')[1].split('/')[0].trim() + ':' + b.dataset.ans);
+      treeCrumb.textContent = 'Vos réponses : ' + treePath.map(p=>{const [n,a]=p.split(':');return 'Q'+n+' → '+a;}).join(' · ');
+      renderTreeNode(b.dataset.next);
+    });
+  });
+}
+
+document.getElementById('btnTreeReset').addEventListener('click', ()=>{
+  treePath = []; treeCrumb.textContent=''; treeExample.textContent='';
+  renderTreeNode('q1');
+});
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click', ()=>{
+    treePath = []; treeCrumb.textContent='';
+    treeExample.innerHTML = 'Cas en cours d\u2019analyse : <strong>' + c.dataset.ex + '</strong>';
+    renderTreeNode('q1');
+    document.getElementById('treeArea').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+});
+
+renderTreeNode('q1');
+updateMeters();
+</script>
+</body>
+</html>
