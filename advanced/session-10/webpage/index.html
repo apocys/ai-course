@@ -606,7 +606,7 @@ function showReview(i){
     box.appendChild(div);
   });
   document.getElementById('rExplain').innerHTML='<strong>Explication :</strong> '+esc(q.ex);
-  document.getElementById('reviewBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+  if(document.getElementById('reviewBox').scrollIntoView)document.getElementById('reviewBox').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 /* ================= AUTO-ÉVALUATION & RADAR ================= */
@@ -655,7 +655,7 @@ const assessState={};
           assessState[key]=val;
           tri.querySelectorAll('button').forEach(x=>x.className='');
           b.className='on-'+val;
-          drawRadar(); buildPlan();
+          buildPlan(); drawRadar();
         };
         tri.appendChild(b);
       });
@@ -688,7 +688,7 @@ function echoExamScores(){
 
 function drawRadar(){
   const cv=document.getElementById('radar'); if(!cv)return;
-  const ctx=cv.getContext('2d');
+  const ctx=cv.getContext&&cv.getContext('2d'); if(!ctx)return;
   const cx=190,cy=190,R=140,N=5;
   ctx.clearRect(0,0,380,380);
   // grille
