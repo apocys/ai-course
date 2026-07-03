@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Guide du professeur — beginner/session-02</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Débutant 🟢 · Session 2</span>
+  <div class="kind">📝 Guide du professeur</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/beginner/session-02/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>🟢 Applied AI — Niveau Débutant</h1>
+<h1>Session 2 : Comment l’IA apprend-elle ?</h1>
+<p><strong>Programme :</strong> Applied AI — Yann Isola
+<strong>Public :</strong> grand public, accessible dès 12 ans, aucun prérequis technique
+<strong>Durée conseillée :</strong> 2 h (adaptable 1 h 30 – 2 h 30)
+<strong>Matériel :</strong> vidéoprojecteur, la page web interactive de la session (<code>webpage/index.html</code>, fonctionne hors ligne), idéalement 1 ordinateur ou tablette pour 2 participants, une webcam si l’on utilise Teachable Machine.</p>
+<hr>
+<h2>1. Objectifs pédagogiques</h2>
+<p>À la fin de la session, chaque participant doit être capable de :</p>
+<ol>
+<li><strong>Expliquer avec ses mots</strong> les 3 grandes façons dont une IA apprend : supervisé, non supervisé, par renforcement — chacune avec une analogie de la vie courante.</li>
+<li><strong>Comprendre le rôle des données</strong> : le “carburant” de l’IA, et pourquoi la qualité compte autant que la quantité.</li>
+<li><strong>Distinguer entraînement et utilisation</strong> (inférence) : apprendre est long et cher, utiliser est rapide.</li>
+<li><strong>Décrire un neurone artificiel</strong> comme un petit calculateur, et un réseau de neurones comme des couches de calculateurs connectés.</li>
+<li><strong>Reconnaître l’overfitting</strong> (surapprentissage) : quand l’IA apprend “par cœur” au lieu de comprendre.</li>
+<li><strong>Entraîner soi-même un mini-modèle</strong> (Teachable Machine ou simulateur intégré à la page web).</li>
+</ol>
+<blockquote>
+<p>🎯 <strong>Le message central de la session :</strong> l’IA n’est pas “intelligente” par magie — elle apprend à partir d’exemples, comme nous, mais différemment. Et comme un élève, elle peut mal apprendre !</p>
+</blockquote>
+<hr>
+<h2>2. Rappel express de la Session 1 (5 min)</h2>
+<p>Poser la question : <em>« La dernière fois, on a vu ce qu’était une IA. Qui peut me le rappeler en une phrase ? »</em></p>
+<p>Réponse attendue (ou à donner) : <strong>un programme qui apprend à partir d’exemples au lieu de suivre uniquement des règles écrites à la main.</strong></p>
+<p>Aujourd’hui, on ouvre le capot : <strong>COMMENT apprend-elle exactement ?</strong></p>
+<hr>
+<h2>3. Déroulé minuté</h2>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Séquence</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00 – 0:05</td>
+<td>Accueil + rappel Session 1</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>0:05 – 0:15</td>
+<td>Accroche : le jeu du “prof et de l’élève”</td>
+<td>Jeu collectif</td>
+</tr>
+<tr>
+<td>0:15 – 0:35</td>
+<td>Les 3 façons d’apprendre (supervisé, non supervisé, renforcement)</td>
+<td>Exposé + analogies</td>
+</tr>
+<tr>
+<td>0:35 – 0:45</td>
+<td>Les données : le carburant de l’IA</td>
+<td>Exposé + discussion</td>
+</tr>
+<tr>
+<td>0:45 – 0:55</td>
+<td>Entraînement vs utilisation</td>
+<td>Exposé + analogie</td>
+</tr>
+<tr>
+<td>0:55 – 1:10</td>
+<td>Les neurones artificiels + réseau de neurones (page web : visualiseur)</td>
+<td>Démo interactive</td>
+</tr>
+<tr>
+<td>1:10 – 1:20</td>
+<td>☕ Pause</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1:20 – 1:30</td>
+<td>L’overfitting : l’élève qui apprend par cœur (page web : démo)</td>
+<td>Démo + discussion</td>
+</tr>
+<tr>
+<td>1:30 – 1:55</td>
+<td>🖐️ Activité pratique : entraîner un mini-modèle</td>
+<td>Atelier par binômes</td>
+</tr>
+<tr>
+<td>1:55 – 2:00</td>
+<td>Quiz + synthèse + teaser Session 3</td>
+<td>Quiz</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Contenu détaillé, séquence par séquence</h2>
+<h3>4.1 Accroche : le jeu du “prof et de l’élève” (10 min)</h3>
+<p><strong>But :</strong> faire vivre l’apprentissage supervisé AVANT de le nommer.</p>
+<p><strong>Déroulé :</strong></p>
+<ol>
+<li>Choisir un volontaire : il devient “l’IA”. Il sort de la salle (ou ferme les yeux).</li>
+<li>Le groupe choisit une règle secrète simple, par exemple : <em>« les objets ronds sont dans la catégorie A, les objets carrés dans la catégorie B »</em>.</li>
+<li>L’animateur montre des objets (ou dessins) un par un à “l’IA” et annonce la bonne catégorie : <em>« Ballon → A. Livre → B. Orange → A… »</em></li>
+<li>Après 6-8 exemples, on montre un objet NOUVEAU sans donner la réponse : <em>« Assiette → ? »</em></li>
+<li>Si “l’IA” répond A : elle a <strong>généralisé</strong> ! Elle a appris la règle sans qu’on la lui dise.</li>
+</ol>
+<p><strong>Débriefing (essentiel) :</strong></p>
+<ul>
+<li><em>« Est-ce que je lui ai donné la règle ? »</em> → Non !</li>
+<li><em>« Comment a-t-il/elle trouvé ? »</em> → En observant les <strong>exemples + les bonnes réponses</strong>.</li>
+<li><em>« C’est EXACTEMENT comme ça qu’apprend une IA. »</em></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Astuce animateur :</strong> si le volontaire ne trouve pas, c’est encore mieux ! On peut dire : <em>« Il lui faut plus d’exemples — comme une IA ! »</em> et continuer. L’échec fait partie de la démonstration.</p>
+</blockquote>
+<hr>
+<h3>4.2 Les 3 façons d’apprendre (20 min)</h3>
+<p>C’est le cœur de la session. Une analogie par mode, à marteler.</p>
+<h4>A. L’apprentissage supervisé 👩‍🏫 — “le prof qui corrige des copies”</h4>
+<p><strong>L’idée :</strong> on donne à l’IA des exemples <strong>avec les bonnes réponses</strong> (on dit que les données sont “étiquetées”). L’IA fait une prédiction, on la compare à la bonne réponse, et elle se corrige. Des milliers, des millions de fois.</p>
+<p><strong>L’analogie à développer :</strong> imaginez un élève qui fait des exercices de maths. Il propose une réponse, le prof corrige : <em>« Faux, la bonne réponse était 12. »</em> L’élève ajuste sa méthode. À force de corrections, il finit par savoir résoudre des exercices <strong>qu’il n’a jamais vus</strong>.</p>
+<p><strong>Le vocabulaire à introduire (simplement) :</strong></p>
+<ul>
+<li><strong>Entrée (input)</strong> : ce qu’on donne à l’IA (une photo, un texte…)</li>
+<li><strong>Étiquette (label)</strong> : la bonne réponse associée (“chat”, “chien”, “spam”…)</li>
+<li><strong>Erreur</strong> : l’écart entre ce que l’IA a répondu et la bonne réponse. Apprendre = réduire cette erreur.</li>
+</ul>
+<p><strong>Exemples concrets à citer :</strong></p>
+<ul>
+<li>Reconnaître des photos de chats/chiens (photos + étiquettes “chat”/“chien”)</li>
+<li>Filtrer les spams (e-mails + étiquettes “spam”/“pas spam”)</li>
+<li>Prédire le prix d’un appartement (caractéristiques + prix réel)</li>
+</ul>
+<h4>B. L’apprentissage non supervisé 🍬 — “trier des bonbons sans consigne”</h4>
+<p><strong>L’idée :</strong> cette fois, PAS de bonnes réponses. On donne juste un tas de données, et l’IA doit trouver <strong>toute seule</strong> des groupes, des ressemblances, des structures.</p>
+<p><strong>L’analogie à développer :</strong> on vous verse un énorme sac de bonbons sur la table et on vous dit juste : <em>« Triez. »</em> Personne ne vous dit les catégories. Vous allez naturellement regrouper par couleur, ou par forme, ou par taille. Vous avez <strong>découvert des catégories</strong> que personne ne vous avait données.</p>
+<blockquote>
+<p>🎲 <strong>Mini-activité éclair (2 min) :</strong> demander au groupe : <em>« Si je vous donne 1000 chansons sans aucune info, comment les trieriez-vous ? »</em> (rythme, ambiance, voix/instrumental…). C’est ce que fait une plateforme de streaming pour créer des playlists automatiques.</p>
+</blockquote>
+<p><strong>Exemples concrets :</strong></p>
+<ul>
+<li>Regrouper les clients d’un magasin par habitudes d’achat</li>
+<li>Détecter des comportements “bizarres” (fraude bancaire : une dépense qui ne ressemble à aucun groupe habituel)</li>
+<li>Suggérer “les gens qui aiment X aiment aussi Y”</li>
+</ul>
+<h4>C. L’apprentissage par renforcement 🎮 — “apprendre un jeu vidéo”</h4>
+<p><strong>L’idée :</strong> l’IA essaie des actions dans un environnement. Bonne action → <strong>récompense</strong> (des points). Mauvaise action → <strong>punition</strong> (perte de points). Elle recommence des millions de fois et découvre la stratégie qui maximise ses points.</p>
+<p><strong>L’analogie à développer :</strong> votre première partie d’un jeu vidéo. Personne ne vous a donné le manuel. Vous appuyez sur des boutons : vous tombez dans un trou → “punition”, vous recommencez. Vous attrapez une pièce → “récompense”, vous refaites. Après 50 parties, vous êtes bien meilleur. <strong>Essai → résultat → ajustement.</strong></p>
+<p><strong>Exemples concrets :</strong></p>
+<ul>
+<li>AlphaGo (l’IA qui a battu le champion du monde de go en 2016) a joué des millions de parties contre elle-même</li>
+<li>Les robots qui apprennent à marcher (ils tombent des milliers de fois… en simulation !)</li>
+<li>Les voitures autonomes s’entraînent d’abord dans des simulateurs</li>
+</ul>
+<p><strong>Tableau récapitulatif à faire construire par le groupe :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>On lui donne…</th>
+<th>Elle apprend…</th>
+<th>Analogie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supervisé 👩‍🏫</td>
+<td>Exemples + bonnes réponses</td>
+<td>À prédire la bonne réponse</td>
+<td>Le prof qui corrige</td>
+</tr>
+<tr>
+<td>Non supervisé 🍬</td>
+<td>Exemples sans réponses</td>
+<td>À trouver des groupes</td>
+<td>Trier des bonbons</td>
+</tr>
+<tr>
+<td>Renforcement 🎮</td>
+<td>Un terrain de jeu + des points</td>
+<td>La meilleure stratégie</td>
+<td>Apprendre un jeu vidéo</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>Question fréquente :</strong> <em>« Et ChatGPT, il apprend comment ? »</em> Réponse honnête et simple : <strong>un mélange !</strong> D’abord une forme d’apprentissage sur d’énormes quantités de textes (prédire le mot suivant), puis un réglage fin avec des humains qui notent les réponses (ce qui ressemble au renforcement). ⚠ Les méthodes exactes évoluent vite — c’est un domaine en mouvement.</p>
+</blockquote>
+<hr>
+<h3>4.3 Les données : le carburant de l’IA (10 min)</h3>
+<p><strong>Message 1 — Pas de données, pas d’IA.</strong> Une IA qui n’a jamais vu de chats ne reconnaîtra jamais un chat. Les données sont son carburant : c’est à partir d’elles, et d’elles seules, qu’elle apprend.</p>
+<p><strong>Message 2 — Plus de données = (souvent) meilleur apprentissage.</strong> Un élève qui a fait 1000 exercices est généralement meilleur que celui qui en a fait 10.</p>
+<p><strong>Message 3 — MAIS pas n’importe lesquelles !</strong> C’est le point le plus important. Trois pièges :</p>
+<ol>
+<li><strong>Données fausses</strong> → IA fausse. Si le prof corrige avec un corrigé faux, l’élève apprend faux. (<em>« Garbage in, garbage out »</em> : déchets en entrée, déchets en sortie.)</li>
+<li><strong>Données non variées</strong> → IA à œillères. Si l’IA n’a vu que des chats noirs, elle risque de rater les chats blancs.</li>
+<li><strong>Données déséquilibrées ou biaisées</strong> → IA injuste. Exemple réel à citer : des IA de recrutement ont défavorisé les femmes parce qu’elles avaient été entraînées sur des historiques d’embauche majoritairement masculins. <strong>L’IA reproduit les défauts de ses données.</strong></li>
+</ol>
+<blockquote>
+<p>💬 <strong>Discussion (3 min) :</strong> <em>« Vous voulez créer une IA qui reconnaît les chiens. Vous ne lui montrez que des photos de labradors. Que va-t-il se passer avec un chihuahua ? »</em> → Elle risque de ne pas le reconnaître comme un chien. Moralité : la <strong>diversité</strong> des données compte.</p>
+</blockquote>
+<hr>
+<h3>4.4 Entraînement vs utilisation (10 min)</h3>
+<p>Deux moments TRÈS différents dans la vie d’une IA :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>🏋️ Entraînement</th>
+<th>⚡ Utilisation (inférence)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C’est quoi ?</td>
+<td>L’IA apprend à partir des données</td>
+<td>L’IA répond à une question</td>
+</tr>
+<tr>
+<td>Combien de temps ?</td>
+<td>Des semaines, des mois</td>
+<td>Moins d’une seconde</td>
+</tr>
+<tr>
+<td>Combien ça coûte ?</td>
+<td>Très cher (⚠ des millions, voire plus, pour les plus grosses IA — les chiffres évoluent vite)</td>
+<td>Très peu par requête</td>
+</tr>
+<tr>
+<td>Combien de fois ?</td>
+<td>Une fois (puis des mises à jour)</td>
+<td>Des milliards de fois par jour</td>
+</tr>
+<tr>
+<td>Analogie</td>
+<td>Les années d’études d’un médecin</td>
+<td>Une consultation de 20 minutes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>L’analogie du médecin est la plus efficace :</strong> former un médecin prend 10 ans et coûte très cher. Mais une fois formé, chaque consultation est rapide. On ne re-forme pas le médecin à chaque patient !</p>
+<p><strong>Le mot savant à donner :</strong> l’utilisation s’appelle <strong>l’inférence</strong>. Quand vous posez une question à ChatGPT, il ne “réapprend” pas : il <strong>utilise</strong> ce qu’il a déjà appris. C’est pour ça que la réponse arrive en quelques secondes.</p>
+<blockquote>
+<p>💡 <strong>Question piège à poser au groupe :</strong> <em>« Quand je discute avec ChatGPT, est-ce qu’il apprend de notre conversation ? »</em> → Non, pas pendant la conversation : son “cerveau” est figé après l’entraînement. Il se souvient de la conversation en cours (comme des notes sur un brouillon), mais il n’en tire pas de leçon permanente. ⚠ Certains services peuvent utiliser les conversations pour de FUTURS entraînements — d’où les questions de vie privée (on en reparlera dans une session dédiée).</p>
+</blockquote>
+<hr>
+<h3>4.5 Les neurones artificiels et le réseau (15 min)</h3>
+<p><strong>⚠ Prévenir d’emblée :</strong> l’analogie avec le cerveau est <strong>une inspiration, pas une copie</strong>. Un neurone artificiel est infiniment plus simple qu’un vrai neurone.</p>
+<h4>Le neurone artificiel = un petit calculateur</h4>
+<p>Un neurone artificiel, c’est une boîte minuscule qui fait 3 choses :</p>
+<ol>
+<li><strong>Il reçoit</strong> des signaux (des nombres) venant d’autres neurones.</li>
+<li><strong>Il les pèse</strong> : certains signaux comptent beaucoup (poids fort), d’autres peu (poids faible).</li>
+<li><strong>Il décide</strong> : si le total dépasse un seuil, il “s’allume” et envoie un signal à son tour.</li>
+</ol>
+<p><strong>Analogie du videur de boîte de nuit :</strong> le videur reçoit plusieurs informations (âge, tenue, attitude…), il donne plus ou moins d’importance à chacune (les <strong>poids</strong>), et il prend une décision : entre / n’entre pas. Un neurone, c’est ça.</p>
+<p><strong>Le point clé : apprendre = ajuster les poids.</strong> Quand l’IA se trompe, elle modifie légèrement l’importance donnée à chaque signal, dans le bon sens. Des millions de petits ajustements → l’IA s’améliore. C’est TOUT le secret de l’apprentissage.</p>
+<h4>Le réseau = des couches de neurones connectés</h4>
+<ul>
+<li><strong>Couche d’entrée</strong> : reçoit les données brutes (ex. : les pixels d’une image).</li>
+<li><strong>Couches cachées</strong> : chaque couche détecte des choses de plus en plus complexes (des traits → des formes → des oreilles/moustaches → “c’est un chat !”).</li>
+<li><strong>Couche de sortie</strong> : donne la réponse finale.</li>
+</ul>
+<p><strong>Chiffre qui impressionne :</strong> notre visualiseur en montre une dizaine ; ⚠ les grandes IA de conversation en ont l’équivalent de <strong>centaines de milliards de poids</strong> (paramètres) — les ordres de grandeur changent chaque année.</p>
+<h4>🖥️ Démo : le visualiseur de réseau (page web, onglet 1)</h4>
+<ol>
+<li>Projeter la page. Montrer les signaux qui circulent de gauche à droite, couche par couche.</li>
+<li>Bouger les <strong>curseurs de poids</strong> : montrer que la sortie change. <em>« Voilà ce que fait l’apprentissage : régler ces curseurs automatiquement. Sauf qu’il y en a des milliards. »</em></li>
+<li>Utiliser le bouton “Entraînement auto” pour montrer les poids qui se règlent tout seuls.</li>
+<li>Laisser 2-3 volontaires manipuler.</li>
+</ol>
+<hr>
+<h3>4.6 L’overfitting : l’élève qui apprend par cœur (10 min)</h3>
+<p>Le concept le plus subtil de la session — mais l’analogie le rend limpide.</p>
+<p><strong>L’histoire à raconter :</strong> deux élèves préparent un contrôle de maths avec le même livre de 50 exercices corrigés.</p>
+<ul>
+<li><strong>Élève A</strong> cherche à <strong>comprendre la méthode</strong> derrière chaque exercice.</li>
+<li><strong>Élève B</strong> <strong>apprend par cœur</strong> les 50 réponses : “exercice 12 → réponse 42”.</li>
+</ul>
+<p>Le jour du contrôle, le prof donne des exercices <strong>nouveaux</strong> (mais du même type).</p>
+<ul>
+<li>Élève A : réussit. Il a <strong>généralisé</strong>.</li>
+<li>Élève B : échoue totalement. Il ne savait que réciter.</li>
+</ul>
+<p><strong>L’élève B, c’est l’overfitting</strong> (en français : <strong>surapprentissage</strong>). L’IA colle tellement à ses exemples d’entraînement qu’elle est excellente sur eux… et nulle sur tout ce qui est nouveau. Or une IA ne sert QUE sur du nouveau !</p>
+<p><strong>Comment on le détecte ?</strong> On garde des exercices secrets (les <strong>données de test</strong>) que l’IA ne voit jamais pendant l’entraînement. Si elle est brillante sur l’entraînement mais mauvaise sur le test → elle a appris par cœur.</p>
+<h4>🖥️ Démo : la courbe d’overfitting (page web, onglet 3)</h4>
+<ol>
+<li>Lancer l’animation : deux courbes montent ensemble au début (l’IA progresse sur tout).</li>
+<li>Puis la courbe “test” <strong>stagne et redescend</strong> pendant que la courbe “entraînement” continue de monter → <strong>les courbes divergent : c’est le moment où l’IA commence à apprendre par cœur.</strong></li>
+<li>Demander : <em>« À quel moment aurait-il fallu ARRÊTER l’entraînement ? »</em> → au sommet de la courbe de test. (Les pros appellent ça l’arrêt anticipé.)</li>
+</ol>
+<blockquote>
+<p>💡 <strong>Bonus discussion :</strong> l’inverse existe aussi — l’élève qui n’a pas assez travaillé et qui est mauvais partout (<strong>underfitting</strong>, sous-apprentissage). Le but : l’équilibre.</p>
+</blockquote>
+<hr>
+<h3>4.7 🖐️ Activité pratique : entraîner un mini-modèle (25 min)</h3>
+<p><strong>Option A — Teachable Machine (recommandée si Internet disponible)</strong>
+⚠ Outil gratuit de Google, l’interface peut évoluer : <a href="https://teachablemachine.withgoogle.com">teachablemachine.withgoogle.com</a></p>
+<ol>
+<li>Par binômes : créer un “Projet Image”.</li>
+<li>Créer 2 classes, ex. : “main ouverte ✋” / “poing ✊” (ou deux objets : stylo / gomme).</li>
+<li>Capturer ~30 images par classe avec la webcam (varier les angles ! rappeler la leçon sur la diversité des données).</li>
+<li>Cliquer “Entraîner” (≈ 30 secondes — faire remarquer : <em>« vous vivez un VRAI entraînement, en miniature »</em>).</li>
+<li>Tester en direct : le modèle reconnaît les gestes !</li>
+<li><strong>Le twist pédagogique :</strong> demander de tester avec l’AUTRE main, ou une autre personne, ou un autre éclairage. Souvent, ça marche moins bien → <em>« Pourquoi ? »</em> → données pas assez variées. <strong>Toute la théorie de la session vient de se vérifier sous leurs yeux.</strong></li>
+</ol>
+<p><strong>Option B — Simulateur intégré (sans Internet)</strong>
+Utiliser l’onglet 2 de la page web (“Simulateur d’apprentissage supervisé”) : on entraîne un classifieur de formes étiquetées, puis on le teste sur des formes jamais vues. Suivre les consignes à l’écran. Le twist : le bouton “données peu variées” montre l’échec de généralisation.</p>
+<p><strong>Débriefing commun (5 min) :</strong> faire verbaliser : <em>« Qu’est-ce qui a rendu votre modèle bon ? Mauvais ? »</em> → nombre d’exemples, diversité, qualité. Boucle bouclée.</p>
+<hr>
+<h3>4.8 Synthèse + teaser (5 min)</h3>
+<p><strong>Les 6 idées à retenir (faire réciter par le groupe) :</strong></p>
+<ol>
+<li>L’IA apprend à partir d’<strong>exemples</strong>, pas de règles magiques.</li>
+<li><strong>3 modes</strong> : supervisé (prof), non supervisé (bonbons), renforcement (jeu vidéo).</li>
+<li>Les <strong>données</strong> sont le carburant : quantité, qualité, diversité.</li>
+<li><strong>Entraîner</strong> = long et cher. <strong>Utiliser</strong> = rapide. (Le médecin : 10 ans d’études, 20 min de consultation.)</li>
+<li>Un réseau de neurones = des couches de petits calculateurs ; <strong>apprendre = régler les poids</strong>.</li>
+<li><strong>Overfitting</strong> = apprendre par cœur au lieu de comprendre. Le test sur du jamais-vu est le juge de paix.</li>
+</ol>
+<p><strong>Teaser Session 3 :</strong> <em>« Maintenant qu’on sait comment l’IA apprend… on va rencontrer la star : l’IA générative. Comment une machine peut-elle ÉCRIRE, DESSINER, COMPOSER ? Réponse la prochaine fois. »</em></p>
+<hr>
+<h2>5. Questions fréquentes des participants (et réponses prêtes)</h2>
+<p><strong>« L’IA a-t-elle un vrai cerveau ? »</strong>
+Non. Les “neurones” artificiels sont des calculs très simples, juste <em>inspirés</em> du cerveau. Un vrai neurone biologique est des milliers de fois plus complexe. C’est une métaphore utile, pas une copie.</p>
+<p><strong>« Si l’IA apprend toute seule, peut-elle devenir incontrôlable ? »</strong>
+Elle n’apprend pas “toute seule” au sens libre : elle apprend ce que ses données et son objectif lui font apprendre, dans un cadre défini par des humains. Les vrais risques actuels sont plus concrets : erreurs, biais des données, mauvais usages. (Session dédiée à l’éthique plus tard.)</p>
+<p><strong>« Pourquoi l’IA se trompe encore alors qu’elle a vu des millions d’exemples ? »</strong>
+Parce que le monde réel contient toujours des cas qu’elle n’a jamais vus, et qu’elle ne “comprend” pas comme nous : elle repère des régularités statistiques. Nouveauté + régularités imparfaites = erreurs possibles.</p>
+<p><strong>« C’est quoi la différence entre IA, machine learning et deep learning ? »</strong>
+Des poupées russes 🪆 : l’<strong>IA</strong> est la grande famille ; le <strong>machine learning</strong> (apprentissage automatique) est la partie qui apprend à partir de données (le sujet du jour !) ; le <strong>deep learning</strong> (apprentissage profond) est la partie qui utilise de GROS réseaux de neurones à nombreuses couches.</p>
+<p><strong>« Mes photos servent-elles à entraîner des IA ? »</strong>
+Possiblement, selon les services que vous utilisez et leurs conditions d’utilisation. ⚠ Les règles (et les lois, comme l’AI Act européen) évoluent — bonne question à creuser dans la session éthique/vie privée.</p>
+<hr>
+<h2>6. Adaptations selon le public</h2>
+<ul>
+<li><strong>Collégiens (12-15 ans) :</strong> insister sur les jeux (accroche + jeu vidéo + Teachable Machine). Réduire la partie “données biaisées” à un exemple simple. Quiz en mode équipes.</li>
+<li><strong>Adultes grand public :</strong> développer les exemples pro (spam, fraude, recrutement) et la discussion sur les données personnelles.</li>
+<li><strong>Groupe rapide :</strong> ajouter la notion d’underfitting et le tableau IA/ML/DL en poupées russes.</li>
+<li><strong>Sans Internet / sans webcam :</strong> tout est prévu — la page web fonctionne 100 % hors ligne, l’option B remplace Teachable Machine.</li>
+</ul>
+<h2>7. Pièges d’animation à éviter</h2>
+<ul>
+<li>❌ Entrer dans les maths (fonctions d’activation, gradients…) : AUCUNE formule dans cette session.</li>
+<li>❌ Dire “l’IA comprend” sans guillemets : préférer “elle repère des régularités”.</li>
+<li>❌ Laisser croire que cerveau = réseau de neurones.</li>
+<li>❌ Passer trop vite sur l’activité pratique : c’est le moment le plus mémorable, protéger ses 25 minutes.</li>
+<li>❌ Donner des chiffres précis sur les coûts/tailles des modèles sans le marqueur ⚠ : ces chiffres périment en quelques mois.</li>
+</ul>
+<hr>
+<p><em>Applied AI — Yann Isola · Niveau Débutant 🟢 · Session 2/…</em>
+<em>⚠ = information volatile, à re-vérifier avant chaque session.</em></p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

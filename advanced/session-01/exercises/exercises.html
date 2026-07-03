@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercices — advanced/session-01</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Avancé 🔴 · Session 1</span>
+  <div class="kind">✏️ Exercices</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/advanced/session-01/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercices — Niveau Avancé, Session 1</h1>
+<h1>« Claude API : plongée en profondeur »</h1>
+<p><strong>Programme :</strong> Applied AI — Yann Isola
+<strong>Public :</strong> Architectes solutions (préparation <em>Claude Certified Architect</em>)
+<strong>Durée totale estimée :</strong> 2 h 30 – 3 h (hors classe ou en atelier encadré)
+<strong>Prérequis :</strong> Python 3.10+, SDK (SDK = Software Development Kit) <code>anthropic</code> installé, clé API (API = Application Programming Interface) de test.</p>
+<blockquote>
+<p>⚠ Tous les noms de modèles, tarifs et limites cités sont <strong>volatils</strong> : vérifiez la documentation officielle (<a href="http://docs.anthropic.com">docs.anthropic.com</a>) avant de coder en dur quoi que ce soit.</p>
+</blockquote>
+<hr>
+<h2>Exercice 1 — Construction de requête API : le client robuste (60 min)</h2>
+<h3>Contexte</h3>
+<p>Vous êtes architecte chez un courtier en instruments tokenisés. L’équipe produit veut un module Python <code>claude_client.py</code> réutilisable par tous les services internes. Votre mission : concevoir la fonction d’appel de référence, avec tous les paramètres maîtrisés et tous les <code>stop_reason</code> gérés.</p>
+<h3>Consignes</h3>
+<p><strong>Partie A — La requête complète (20 min)</strong></p>
+<p>Écrivez une fonction <code>appeler_claude()</code> qui :</p>
+<ol>
+<li>Accepte : <code>question: str</code>, <code>persona: str</code>, <code>format_json: bool = False</code>, <code>max_tokens: int = 1024</code>.</li>
+<li>Construit la requête avec :
+<ul>
+<li>un <strong>system prompt</strong> (canal privilégié : persona + règles de sortie — jamais dans un message <code>user</code>) ;</li>
+<li><code>temperature=0.2</code> (tâche technique) ;</li>
+<li>si <code>format_json=True</code> : un <strong>prefilling</strong> <code>assistant</code> avec <code>&quot;{&quot;</code> pour forcer l’ouverture JSON (JSON = JavaScript Object Notation), et une <code>stop_sequences=[&quot;```&quot;]</code> de sécurité.</li>
+</ul>
+</li>
+<li>Retourne un objet structuré <code>ReponseClaude(texte, stop_reason, input_tokens, output_tokens, cout_estime)</code>.</li>
+</ol>
+<p>Squelette de départ :</p>
+<pre><code class="language-python">from dataclasses import dataclass
+import anthropic
+
+PRIX_INPUT_PAR_MTOK = 3.00    # $ / Mtok ⚠ volatil
+PRIX_OUTPUT_PAR_MTOK = 15.00  # $ / Mtok ⚠ volatil
+
+@dataclass
+class ReponseClaude:
+    texte: str
+    stop_reason: str
+    input_tokens: int
+    output_tokens: int
+    cout_estime: float
+
+def appeler_claude(question: str, persona: str,
+                   format_json: bool = False,
+                   max_tokens: int = 1024) -&gt; ReponseClaude:
+    client = anthropic.Anthropic()
+    # ... à compléter ...
+</code></pre>
+<p><strong>Partie B — La garde stop_reason (20 min)</strong></p>
+<p>Complétez la fonction pour traiter <strong>chacun</strong> des quatre <code>stop_reason</code> :</p>
+<ul>
+<li><code>end_turn</code> → retour nominal ;</li>
+<li><code>max_tokens</code> → lever <code>ReponseTronqueeError</code> en incluant le texte partiel ET le compte de tokens (le client appelant décidera de relancer) ;</li>
+<li><code>stop_sequence</code> → retour nominal + log de la séquence rencontrée (<code>response.stop_sequence</code>) ;</li>
+<li><code>tool_use</code> → lever <code>NotImplementedError(&quot;tool loop hors périmètre session 1&quot;)</code>.</li>
+</ul>
+<p>N’oubliez pas : si <code>format_json=True</code>, <strong>re-préfixez</strong> le <code>&quot;{&quot;</code> du prefill (il n’est pas inclus dans la réponse).</p>
+<p><strong>Partie C — Le pré-comptage (20 min)</strong></p>
+<p>Avant l’appel réel, utilisez l’endpoint <code>client.messages.count_tokens(...)</code> pour :</p>
+<ol>
+<li>Compter les tokens d’entrée de la requête complète (system + messages).</li>
+<li>Si <code>input_tokens + max_tokens &gt; 200_000</code> ⚠ (fenêtre de contexte), lever <code>ContexteDebordeError</code> <strong>sans consommer d’appel de génération</strong>.</li>
+<li>Logger l’estimation de coût <strong>avant</strong> l’appel.</li>
+</ol>
+<h3>Livrables</h3>
+<ul>
+<li><code>claude_client.py</code> complet et exécutable.</li>
+<li>Un bloc de tests manuels (<code>if __name__ == &quot;__main__&quot;:</code>) démontrant : un appel nominal, un appel JSON avec prefill, une troncature provoquée (<code>max_tokens=20</code>).</li>
+</ul>
+<h3>Critères d’évaluation</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requête complète et paramètres justifiés (commentaires)</td>
+<td>/6</td>
+</tr>
+<tr>
+<td>Les 4 <code>stop_reason</code> traités correctement</td>
+<td>/6</td>
+</tr>
+<tr>
+<td>Prefill JSON re-préfixé côté client</td>
+<td>/3</td>
+</tr>
+<tr>
+<td>Pré-comptage + garde de fenêtre de contexte</td>
+<td>/3</td>
+</tr>
+<tr>
+<td>Qualité du code (typage, dataclass, logs)</td>
+<td>/2</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>/20</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Piège à éviter (indice)</h3>
+<p><code>stop_reason: &quot;max_tokens&quot;</code> arrive avec un <strong>HTTP 200</strong>. Si votre gestion d’erreur ne regarde que les exceptions HTTP, vous livrerez des JSON tronqués en production.</p>
+<hr>
+<h2>Exercice 2 — Implémentation du streaming SSE (50 min)</h2>
+<h3>Contexte</h3>
+<p>Le front-end de votre plateforme affiche les réponses de Claude en temps réel. Vous devez implémenter le consommateur de flux côté serveur, en traitant les <strong>événements bruts</strong> SSE (SSE = Server-Sent Events) — pas seulement le helper haut niveau — car la certification l’exige et votre équipe front a besoin des métadonnées fines.</p>
+<h3>Consignes</h3>
+<p><strong>Partie A — Le consommateur d’événements (25 min)</strong></p>
+<p>Implémentez <code>streamer_reponse()</code> qui consomme le flux bas niveau et maintient un état complet :</p>
+<pre><code class="language-python">def streamer_reponse(client, question: str) -&gt; dict:
+    &quot;&quot;&quot;Consomme le flux SSE et retourne l'état final :
+    {texte, stop_reason, output_tokens, evenements_recus (liste des types), ttft_ms}
+    &quot;&quot;&quot;
+    import time
+    etat = {&quot;texte&quot;: &quot;&quot;, &quot;stop_reason&quot;: None, &quot;output_tokens&quot;: None,
+            &quot;evenements_recus&quot;: [], &quot;ttft_ms&quot;: None}
+    debut = time.monotonic()
+
+    with client.messages.stream(
+        model=&quot;claude-sonnet-4-5&quot;,   # ⚠
+        max_tokens=800,
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question}],
+    ) as stream:
+        for event in stream:
+            etat[&quot;evenements_recus&quot;].append(event.type)
+            # ... à compléter : traiter chaque type d'événement ...
+    return etat
+</code></pre>
+<p>Exigences :</p>
+<ol>
+<li><code>message_start</code> → capturer l’<code>id</code> du message.</li>
+<li><code>content_block_delta</code> (sous-type <code>text_delta</code>) → accumuler le texte ; au <strong>premier</strong> delta, enregistrer le TTFT (TTFT = Time To First Token) en millisecondes.</li>
+<li><code>message_delta</code> → capturer <code>stop_reason</code> et <code>output_tokens</code> (rappel : ils n’arrivent QUE dans cet événement).</li>
+<li><code>message_stop</code> → clore proprement.</li>
+<li>Ignorer les <code>ping</code> sans planter ; sur un événement <code>error</code>, lever une exception avec le détail.</li>
+</ol>
+<p><strong>Partie B — L’assertion de séquence (15 min)</strong></p>
+<p>Écrivez <code>verifier_sequence(evenements: list[str]) -&gt; bool</code> qui valide l’ordre canonique :</p>
+<pre><code>message_start
+  → (content_block_start → content_block_delta* → content_block_stop)+
+  → message_delta
+  → message_stop
+</code></pre>
+<p>Testez-la sur la liste <code>evenements_recus</code> de la partie A. Cette fonction sert de test d’intégration : si Anthropic change le protocole ou si votre parseur perd des événements, elle échoue bruyamment.</p>
+<p><strong>Partie C — Question d’architecture (10 min, rédigé)</strong></p>
+<p>En 10 lignes max : votre front-end est derrière un proxy inverse (nginx) qui <strong>bufferise</strong> les réponses HTTP. Quel est l’impact sur votre streaming, quel symptôme observera l’utilisateur, et quelles directives de configuration corrigent le problème ? (Indice : <code>proxy_buffering</code>, <code>X-Accel-Buffering</code>, <code>text/event-stream</code>.)</p>
+<h3>Critères d’évaluation</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tous les types d’événements traités (y compris ping/error)</td>
+<td>/7</td>
+</tr>
+<tr>
+<td>TTFT mesuré au bon endroit (premier text_delta)</td>
+<td>/3</td>
+</tr>
+<tr>
+<td>stop_reason + output_tokens extraits de message_delta</td>
+<td>/4</td>
+</tr>
+<tr>
+<td>Validateur de séquence correct</td>
+<td>/4</td>
+</tr>
+<tr>
+<td>Question proxy : buffering identifié + correctifs</td>
+<td>/2</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>/20</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Piège à éviter (indice)</h3>
+<p>Chercher <code>stop_reason</code> dans <code>message_start</code> ou <code>message_stop</code> = 0 point sur le critère 3. Relisez la séquence.</p>
+<hr>
+<h2>Exercice 3 — Conception d’un traitement par lots (Batches API) (60 min)</h2>
+<h3>Contexte</h3>
+<p>Votre société doit classifier <strong>80 000 courriels clients</strong> archivés (conformité) : catégorie, sentiment, présence de réclamation réglementaire. Pas d’exigence de latence — le rapport est mensuel. Budget serré. C’est un cas d’école pour la <strong>Batches API</strong> : traitement asynchrone, <strong>−50 % ⚠</strong> sur les coûts, SLA (SLA = Service Level Agreement) de <strong>24 h ⚠</strong>, jusqu’à <strong>100 000 requêtes ⚠</strong> par batch.</p>
+<h3>Consignes</h3>
+<p><strong>Partie A — Document de conception (25 min, rédigé)</strong></p>
+<p>Produisez une note d’architecture (1–2 pages) couvrant :</p>
+<ol>
+<li><strong>Découpage</strong> : un seul batch de 80k ou plusieurs ? Justifiez (limites ⚠ : 100k requêtes / ~256 Mo ⚠ par batch ; granularité de reprise sur erreur).</li>
+<li><strong>Schéma de <code>custom_id</code></strong> : proposez un format traçable (ex. <code>mail-{lot}-{id_source}</code>) et expliquez pourquoi la corrélation par <code>custom_id</code> est <strong>obligatoire</strong> (les résultats ne reviennent pas dans l’ordre).</li>
+<li><strong>Choix de modèle</strong> : quel modèle pour de la classification simple à 80k exemplaires, et pourquoi ? (coût vs capacité)</li>
+<li><strong>Cumul caching + batch</strong> : votre prompt de classification contient 3 000 tokens de taxonomie identiques pour les 80k requêtes. Expliquez comment <code>cache_control</code> se combine avec le batch et estimez l’économie supplémentaire (hits non garantis ⚠).</li>
+<li><strong>Gestion des états finaux</strong> : <code>succeeded</code>, <code>errored</code>, <code>expired</code>, <code>canceled</code> — politique de rejeu pour chacun.</li>
+<li><strong>Estimation de coût complète</strong> : avec entrée ~3 300 tokens/requête et sortie ~150 tokens/requête, chiffrez le coût total avec et sans batch, avec et sans cache (tarifs ⚠ de la grille du jour, montrez vos calculs).</li>
+</ol>
+<p><strong>Partie B — Implémentation du pipeline (35 min)</strong></p>
+<p>Codez <code>pipeline_batch.py</code> avec quatre fonctions :</p>
+<pre><code class="language-python">def construire_requetes(emails: list[dict]) -&gt; list[dict]:
+    &quot;&quot;&quot;Génère les requêtes batch avec custom_id traçables,
+    system prompt de taxonomie marqué cache_control,
+    et prefill assistant '{' pour forcer le JSON.&quot;&quot;&quot;
+
+def soumettre(client, requetes: list[dict]) -&gt; str:
+    &quot;&quot;&quot;Crée le batch, retourne son id. Découpe en plusieurs
+    batches si &gt; 100_000 requêtes.&quot;&quot;&quot;  # ⚠
+
+def surveiller(client, batch_id: str, intervalle_s: int = 60) -&gt; None:
+    &quot;&quot;&quot;Polling de processing_status jusqu'à 'ended'.
+    Logge request_counts à chaque itération.
+    Backoff : ne pas marteler l'API.&quot;&quot;&quot;
+
+def recolter(client, batch_id: str) -&gt; tuple[list, list]:
+    &quot;&quot;&quot;Itère les résultats JSONL (JSONL = JSON Lines).
+    Retourne (succes, echecs). Les echecs incluent custom_id
+    + type d'erreur pour rejeu ciblé.&quot;&quot;&quot;
+</code></pre>
+<p>Exigences :</p>
+<ol>
+<li>Les résultats <code>errored</code> sont écrits dans <code>rejeu.jsonl</code>, prêts à être resoumis dans un batch correctif.</li>
+<li>Chaque réponse <code>succeeded</code> est validée : JSON parsable ET <code>stop_reason == &quot;end_turn&quot;</code> (une classification tronquée par <code>max_tokens</code> est un <strong>échec silencieux</strong> à intercepter).</li>
+<li>Le polling utilise un intervalle croissant (60 s → 120 s → 300 s max) : un batch peut durer des heures, inutile d’interroger chaque seconde.</li>
+</ol>
+<h3>Critères d’évaluation</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Note d’architecture : les 6 points traités avec chiffres</td>
+<td>/8</td>
+</tr>
+<tr>
+<td>custom_id traçable + corrélation correcte</td>
+<td>/3</td>
+</tr>
+<tr>
+<td>cache_control combiné au batch</td>
+<td>/3</td>
+</tr>
+<tr>
+<td>Validation stop_reason sur chaque résultat</td>
+<td>/3</td>
+</tr>
+<tr>
+<td>Pipeline de rejeu des échecs</td>
+<td>/3</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>/20</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Piège à éviter (indice)</h3>
+<p>Deux pièges classiques : (1) supposer que les résultats reviennent dans l’ordre de soumission ; (2) compter uniquement les erreurs HTTP et laisser passer les classifications tronquées (<code>stop_reason: &quot;max_tokens&quot;</code>) comme des succès.</p>
+<hr>
+<h2>Barème global</h2>
+<table>
+<thead>
+<tr>
+<th>Exercice</th>
+<th>Poids</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 — Client robuste</td>
+<td>35 %</td>
+</tr>
+<tr>
+<td>2 — Streaming SSE</td>
+<td>30 %</td>
+</tr>
+<tr>
+<td>3 — Conception batch</td>
+<td>35 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Seuil de validation session :</strong> 60 %. Les corrigés types sont fournis par le formateur après remise.</p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Guide du professeur — beginner/session-01</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Débutant 🟢 · Session 1</span>
+  <div class="kind">📝 Guide du professeur</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/beginner/session-01/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Guide du professeur — Session 1 🟢</h1>
+<h2>« Qu’est-ce que l’intelligence artificielle ? »</h2>
+<p><strong>Programme :</strong> Applied AI — Niveau Débutant (dès 12 ans, grand public)
+<strong>Instructeur :</strong> Yann Isola
+<strong>Durée :</strong> 2 heures (avec pauses et activités pratiques)
+<strong>Prérequis :</strong> Aucun. Zéro. Nada. C’est le but !</p>
+<hr>
+<h2>🎯 Objectifs pédagogiques</h2>
+<p>À la fin de cette session, chaque participant doit pouvoir :</p>
+<ol>
+<li><strong>Définir l’IA avec ses propres mots</strong> — « un programme qui apprend à partir d’exemples au lieu de suivre des règles écrites une par une »</li>
+<li><strong>Citer 3 moments clés</strong> de l’histoire de l’IA (parmi : Turing, ELIZA, Deep Blue, AlphaGo, ChatGPT)</li>
+<li><strong>Distinguer les 3 types d’IA</strong> : étroite (aujourd’hui), générale (science-fiction), superintelligence (débat)</li>
+<li><strong>Expliquer le cycle</strong> : données → apprentissage → prédiction</li>
+<li><strong>Repérer l’IA dans sa vie quotidienne</strong> (au moins 5 exemples)</li>
+<li><strong>Démonter 3 mythes</strong> courants sur l’IA</li>
+<li><strong>Avoir eu sa première vraie conversation</strong> avec un chatbot, avec un regard critique</li>
+</ol>
+<blockquote>
+<p>💡 <strong>Philosophie de la session :</strong> on ne forme pas des ingénieurs aujourd’hui. On allume une étincelle de curiosité. Si un participant repart en se disant « ah, en fait c’est pas magique, et c’est encore plus intéressant que je pensais », c’est gagné.</p>
+</blockquote>
+<hr>
+<h2>📋 Matériel nécessaire</h2>
+<ul>
+<li class="task-list-item"><input type="checkbox" id="cb3"> Vidéoprojecteur + slides (<code>slides/slides.md</code>)</li>
+<li class="task-list-item"><input type="checkbox" id="cb4"> Page web interactive (<code>webpage/index.html</code>) — fonctionne <strong>hors ligne</strong>, ouvrir dans un navigateur</li>
+<li class="task-list-item"><input type="checkbox" id="cb5"> 1 appareil pour 1-2 participants avec accès à un chatbot (ChatGPT, Le Chat de Mistral, Claude, Gemini…) — prévoir des comptes ou un accès sans compte</li>
+<li class="task-list-item"><input type="checkbox" id="cb6"> Cartes imprimées pour le jeu « IA ou pas IA ? » (optionnel, la version numérique est dans la page web)</li>
+<li class="task-list-item"><input type="checkbox" id="cb7"> Feuilles + stylos pour l’activité frise chronologique</li>
+<li class="task-list-item"><input type="checkbox" id="cb8"> Tableau blanc ou paperboard</li>
+</ul>
+<p><strong>Plan B sans internet :</strong> toute la session fonctionne hors ligne SAUF l’activité chatbot (partie 7). Dans ce cas, utilisez la démonstration « ELIZA simulée » : le professeur joue le chatbot au tableau en suivant des règles simples (reformuler la phrase de l’élève en question). C’est même un excellent exercice pédagogique !</p>
+<hr>
+<h2>⏱️ Déroulé minute par minute (120 min)</h2>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Durée</th>
+<th>Séquence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00</td>
+<td>10 min</td>
+<td>1. Brise-glace : « L’IA, pour toi, c’est quoi ? »</td>
+</tr>
+<tr>
+<td>0:10</td>
+<td>15 min</td>
+<td>2. Définition simple + la grande idée</td>
+</tr>
+<tr>
+<td>0:25</td>
+<td>15 min</td>
+<td>3. Petite histoire de l’IA (frise interactive)</td>
+</tr>
+<tr>
+<td>0:40</td>
+<td>10 min</td>
+<td>4. Les 3 types d’IA</td>
+</tr>
+<tr>
+<td>0:50</td>
+<td>10 min</td>
+<td>☕ PAUSE</td>
+</tr>
+<tr>
+<td>1:00</td>
+<td>15 min</td>
+<td>5. Comment ça marche : données → apprentissage → prédiction</td>
+</tr>
+<tr>
+<td>1:15</td>
+<td>10 min</td>
+<td>6. Jeu « IA ou pas IA ? » (page web interactive)</td>
+</tr>
+<tr>
+<td>1:25</td>
+<td>20 min</td>
+<td>7. Activité pratique : première conversation avec un chatbot</td>
+</tr>
+<tr>
+<td>1:45</td>
+<td>10 min</td>
+<td>8. Mythes vs réalité + métiers de l’IA</td>
+</tr>
+<tr>
+<td>1:55</td>
+<td>5 min</td>
+<td>9. Quiz éclair + conclusion</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>1. Brise-glace (10 min) — « L’IA, pour toi, c’est quoi ? »</h2>
+<p><strong>Format :</strong> tour de table rapide OU post-its sur le tableau.</p>
+<p>Posez la question : <strong>« Quand je dis “intelligence artificielle”, quelle est la PREMIÈRE image qui vous vient en tête ? »</strong></p>
+<p>Réponses typiques à attendre (et à noter au tableau, on y reviendra) :</p>
+<ul>
+<li>🤖 Des robots (Terminator, Wall-E…)</li>
+<li>💬 ChatGPT</li>
+<li>🧠 Un cerveau d’ordinateur</li>
+<li>😱 « Ça va nous remplacer »</li>
+<li>✨ « C’est magique / je ne sais pas comment ça marche »</li>
+</ul>
+<p><strong>Astuce d’animation :</strong> ne corrigez RIEN à ce stade. Notez tout. À la fin de la session, revenez sur ce tableau et demandez : « Qu’est-ce qu’on garderait ? Qu’est-ce qu’on barrerait ? » C’est le meilleur indicateur d’apprentissage de la journée.</p>
+<p><strong>Deuxième question éclair :</strong> « Qui a déjà utilisé une IA aujourd’hui ? Levez la main. »
+→ Généralement 2-3 mains se lèvent. Puis demandez : « Qui a utilisé un GPS ? Regardé une vidéo recommandée ? Utilisé l’autocorrection ? » → toutes les mains se lèvent. <strong>Premier moment “wow” : vous utilisez tous de l’IA depuis des années sans le savoir.</strong></p>
+<hr>
+<h2>2. Définition simple (15 min)</h2>
+<h3>La grande idée à faire passer</h3>
+<p>Écrivez au tableau ces deux approches :</p>
+<p><strong>Programme classique :</strong></p>
+<blockquote>
+<p>Un humain écrit TOUTES les règles.
+« SI le mail contient “gagné 1 million” ALORS c’est du spam. »
+Problème : impossible d’écrire une règle pour chaque cas.</p>
+</blockquote>
+<p><strong>Intelligence artificielle :</strong></p>
+<blockquote>
+<p>On montre des MILLIERS d’exemples au programme (« ça c’est du spam, ça non, ça oui… »)
+et <strong>il trouve les règles tout seul</strong>.</p>
+</blockquote>
+<h3>Définition à retenir (à faire copier / répéter)</h3>
+<blockquote>
+<p>🎯 <strong>L’IA (Intelligence Artificielle), c’est un programme qui apprend à partir de données (des exemples), au lieu d’être programmé règle par règle.</strong></p>
+</blockquote>
+<h3>Analogie phare : apprendre à faire du vélo 🚲</h3>
+<p>« Est-ce que quelqu’un a appris à faire du vélo en lisant un manuel de 500 pages de règles ? Non. Vous êtes montés dessus, vous êtes tombés, vous avez recommencé, et votre cerveau a ajusté. L’IA apprend pareil : par l’exemple et par l’erreur, pas par le manuel. »</p>
+<p><strong>Vocabulaire à introduire naturellement (sans jargonner) :</strong></p>
+<ul>
+<li><strong>IA</strong> = Intelligence Artificielle</li>
+<li><strong>ML</strong> = Machine Learning, en français « apprentissage automatique » — c’est la technique principale utilisée par l’IA moderne pour apprendre à partir d’exemples</li>
+<li><strong>Données</strong> = les exemples qu’on donne à la machine (photos, textes, sons, chiffres…)</li>
+</ul>
+<p><strong>Question de relance pour les groupes vifs :</strong> « Alors si l’IA apprend à partir d’exemples… que se passe-t-il si les exemples sont mauvais ? » → Planter la graine de l’esprit critique (on récolte en séquence 8).</p>
+<hr>
+<h2>3. Petite histoire de l’IA (15 min)</h2>
+<p>Utilisez la <strong>frise animée de la page web</strong> (section « La grande aventure de l’IA ») ou les slides.</p>
+<h3>Les 5 dates à raconter comme des histoires (pas comme des dates !)</h3>
+<p><strong>1950 — Alan Turing pose LA question 🇬🇧</strong>
+Racontez : mathématicien anglais, héros de la Seconde Guerre mondiale (il a aidé à casser les codes secrets nazis — machine Enigma). En 1950, il publie un article avec une question folle pour l’époque : <em>« Les machines peuvent-elles penser ? »</em> Il propose un jeu : si tu discutes par écrit avec quelqu’un sans savoir si c’est un humain ou une machine, et que tu n’arrives pas à deviner… est-ce que ça compte comme “penser” ? C’est le fameux <strong>test de Turing</strong>.
+<em>Anecdote qui marque : à l’époque, un « ordinateur » était moins puissant qu’une calculatrice de collège.</em></p>
+<p><strong>1966 — ELIZA, le premier chatbot 💬</strong>
+Un chercheur du MIT (Massachusetts Institute of Technology, grande université américaine), Joseph Weizenbaum, crée ELIZA : un programme qui imite un psychologue. Il ne fait que <strong>reformuler</strong> vos phrases : « Je suis triste » → « Pourquoi dites-vous que vous êtes triste ? » Astuce toute bête… et pourtant des gens se sont confiés à ELIZA pendant des heures ! Weizenbaum lui-même en a été effrayé.
+<em>Leçon : les humains attribuent facilement de l’intelligence à ce qui parle.</em></p>
+<p><strong>1997 — Deep Blue bat Kasparov aux échecs ♟️</strong>
+Garry Kasparov, considéré comme le meilleur joueur d’échecs de l’histoire, perd contre l’ordinateur Deep Blue d’IBM (International Business Machines, géant américain de l’informatique). Choc mondial. Mais attention : Deep Blue ne « réfléchissait » pas, il calculait environ 200 millions de positions par seconde ⚠. De la force brute, pas de l’apprentissage.</p>
+<p><strong>2016 — AlphaGo bat Lee Sedol au jeu de go 🀄</strong>
+Le go : jeu chinois millénaire, bien plus complexe que les échecs — il y a plus de positions possibles au go que d’atomes dans l’univers observable ⚠. Impossible de tout calculer. AlphaGo (créé par DeepMind, entreprise rachetée par Google) a <strong>appris</strong> en analysant des millions de parties, puis en jouant contre lui-même. Au 2e match, il joue le fameux « coup 37 », un coup si étrange que les experts l’ont cru bugué… avant de réaliser que c’était un coup de génie qu’aucun humain n’aurait osé.
+<em>Moment “wow” : l’IA a surpris ses propres créateurs.</em></p>
+<p><strong>2022 — ChatGPT : l’IA arrive dans toutes les poches 🚀</strong>
+OpenAI lance ChatGPT (GPT = Generative Pre-trained Transformer, « transformeur génératif pré-entraîné » — retenez juste : un programme entraîné sur d’énormes quantités de texte pour prédire les mots suivants). 100 millions d’utilisateurs en 2 mois ⚠ — l’adoption la plus rapide de l’histoire des technologies à l’époque. Pour la première fois, tout le monde peut discuter avec une IA.</p>
+<h3>Mini-activité (dans le jeu de la frise)</h3>
+<p>Distribuez 5 cartes (ou utilisez le jeu de remise en ordre de la page web / exercice 2) : les participants remettent les événements dans l’ordre. 3 minutes, en binômes.</p>
+<hr>
+<h2>4. Les 3 types d’IA (10 min)</h2>
+<p>Dessinez 3 cases au tableau :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>IA étroite</strong> 🎯</th>
+<th><strong>IA générale</strong> 🧠</th>
+<th><strong>Superintelligence</strong> 🌌</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C’est quoi ?</td>
+<td>Très forte sur UNE tâche</td>
+<td>Aussi polyvalente qu’un humain</td>
+<td>Dépasse l’humain en tout</td>
+</tr>
+<tr>
+<td>Ça existe ?</td>
+<td><input type="checkbox" id="cb1" checked> Oui, partout</td>
+<td>❌ Non — science-fiction (pour l’instant)</td>
+<td>❌ Non — débat philosophique</td>
+</tr>
+<tr>
+<td>Exemple</td>
+<td>Traduire, reconnaître un visage, jouer au go</td>
+<td>Le robot de film qui fait tout</td>
+<td>Les histoires de SF</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Analogie qui marche :</strong> « L’IA d’aujourd’hui, c’est comme un champion olympique de natation… qui ne sait pas marcher. AlphaGo écrase les humains au go, mais il est incapable de jouer au morpion, de faire une addition ou de vous dire bonjour. Chaque IA = un seul talent. »</p>
+<p><strong>Point de vigilance :</strong> des participants demanderont « mais ChatGPT sait faire plein de trucs, non ? ». Bonne question ! Réponse : ChatGPT est très fort sur UNE tâche — produire du texte plausible. Tout ce qu’il “fait” passe par là. Ce n’est pas une IA générale, même si ça y ressemble parfois. Les chercheurs débattent d’ailleurs de où placer le curseur.</p>
+<hr>
+<h2>☕ PAUSE (10 min)</h2>
+<p>Laissez la page web ouverte en libre accès : les curieux joueront avec la frise pendant la pause. C’est voulu.</p>
+<hr>
+<h2>5. Comment ça marche : données → apprentissage → prédiction (15 min)</h2>
+<h3>L’analogie centrale : apprendre à reconnaître des chats 🐱</h3>
+<p>Racontez cette histoire (elle structure TOUT le reste du cours) :</p>
+<blockquote>
+<p>« Comment avez-vous appris à reconnaître un chat quand vous étiez bébé ? Personne ne vous a donné la définition : “mammifère à quatre pattes, moustaches, oreilles pointues…”. Non. On vous a montré des chats. Encore et encore. “Regarde, un chat !” Et un jour, vous avez vu un chat jamais vu — roux, sans queue, énorme — et vous avez dit “chat !”. Votre cerveau avait trouvé le motif tout seul. »</p>
+</blockquote>
+<p><strong>L’IA fait exactement pareil, en 3 étapes :</strong></p>
+<ol>
+<li><strong>📦 DONNÉES</strong> — On lui donne des milliers de photos étiquetées : « chat » / « pas chat »</li>
+<li><strong>🧠 APPRENTISSAGE</strong> — Le programme cherche des motifs : formes d’oreilles, moustaches, yeux… Il se trompe, on le corrige, il ajuste. Des millions de fois. Très vite.</li>
+<li><strong>🔮 PRÉDICTION</strong> — On lui montre une photo jamais vue → il dit « chat à 97 % ». C’est une <strong>prédiction</strong>, pas une certitude !</li>
+</ol>
+<h3>Démonstration participative (5 min) — « Vous êtes l’IA »</h3>
+<p>Jeu au tableau : dessinez (ou projetez) des gribouillis simples. Annoncez : « Je vais vous entraîner. » Montrez 4 dessins en donnant l’étiquette : « ceci est un <em>blorp</em> », « ceci n’est pas un <em>blorp</em> »… (par exemple : les <em>blorps</em> ont tous des pointes, les non-blorps sont ronds — ne le dites pas !). Puis montrez un 5e dessin : « Blorp ou pas blorp ? »
+→ Le groupe devine. Demandez : « Comment avez-vous su ? Personne ne vous a donné la règle ! » <strong>Vous venez de vivre le machine learning de l’intérieur.</strong></p>
+<h3>Les 3 messages clés à marteler</h3>
+<ul>
+<li>Sans données, pas d’IA. Les données sont le carburant.</li>
+<li>L’IA trouve des <strong>motifs statistiques</strong>, elle ne « comprend » pas comme nous.</li>
+<li>Une prédiction peut être fausse. Toujours.</li>
+</ul>
+<hr>
+<h2>6. Jeu « IA ou pas IA ? » (10 min)</h2>
+<p>Lancez le jeu interactif de la page web (<code>webpage/index.html</code>, section « IA ou pas IA ? »). En classe entière ou en équipes : on affiche une situation du quotidien, on vote (mains levées, ou « gauche = IA / droite = pas IA » en se déplaçant), puis on révèle.</p>
+<p>Situations couvertes (avec les subtilités à commenter) :</p>
+<ul>
+<li>Netflix te propose une série → <strong>IA</strong> (recommandation basée sur des millions de profils)</li>
+<li>Ton téléphone corrige « slaut » en « salut » → <strong>IA</strong> (modèle de langage qui prédit le mot voulu)</li>
+<li>Ta calculatrice fait 347 × 89 → <strong>PAS IA</strong> (règles fixes, aucun apprentissage — et elle ne se trompe jamais, contrairement à l’IA !)</li>
+<li>Waze te fait éviter un bouchon → <strong>IA</strong> (prédiction du trafic à partir des données de millions de conducteurs)</li>
+<li>Le minuteur de ton four sonne au bout de 30 min → <strong>PAS IA</strong> (simple compte à rebours)</li>
+<li>Ton filtre photo te met des oreilles de lapin → <strong>IA</strong> (reconnaissance faciale : il doit <em>trouver</em> ton visage)</li>
+<li>La porte automatique du supermarché s’ouvre → <strong>PAS IA</strong> (simple capteur de mouvement — piège classique !)</li>
+<li>Spotify crée ta playlist « Découvertes de la semaine » → <strong>IA</strong></li>
+<li>Shazam reconnaît une chanson → <strong>IA</strong> (motifs sonores appris)</li>
+<li>Un feu rouge passe au vert après 45 secondes → <strong>PAS IA</strong> (minuterie)… sauf les feux « intelligents » qui s’adaptent au trafic ! Bonne occasion de montrer que la frontière bouge.</li>
+</ul>
+<p><strong>La règle du pouce à donner :</strong> « Est-ce que ça a appris à partir d’exemples ? Est-ce que ça peut se tromper ? Si oui aux deux → probablement de l’IA. »</p>
+<hr>
+<h2>7. Activité pratique : première conversation avec un chatbot (20 min)</h2>
+<p><strong>C’est LE moment fort de la session.</strong> Objectif : passer de « waouh c’est magique » à « intéressant, je vois ce que ça sait faire et où ça craque ».</p>
+<p><strong>Organisation :</strong> binômes, 1 appareil par binôme. Utilisez la fiche guidée de l’exercice 3 (<code>exercises/exercises.md</code>).</p>
+<h3>Les 4 missions (5 min chacune environ)</h3>
+<p><strong>Mission 1 — Faire connaissance 👋</strong>
+Demander au chatbot : « Qui es-tu ? Comment fonctionnes-tu ? Est-ce que tu penses ? »
+→ Observer : il répond qu’il est un programme, qu’il ne pense pas comme un humain.</p>
+<p><strong>Mission 2 — L’épater 🌟</strong>
+Demander quelque chose de créatif : « Écris un poème sur mon chien en pirate », « Explique les trous noirs à un enfant de 6 ans »…
+→ Objectif : voir la puissance. Moment « wow » garanti.</p>
+<p><strong>Mission 3 — Le piéger 🕵️</strong>
+Essayer de le faire se tromper : questions sur des événements très récents, calculs tordus, questions absurdes (« Combien de “r” dans fraise ? », « Qu’est-ce qui est plus lourd : un kilo de plumes ou un kilo de fer ? » avec variantes pièges), lui demander des infos sur des personnes inventées.
+→ Objectif : voir les limites. Il peut inventer avec un aplomb total — on appelle ça une <strong>hallucination</strong>.</p>
+<p><strong>Mission 4 — Le test de Turing inversé 🎭</strong>
+Demander : « Fais semblant d’être un humain et essaie de me convaincre que tu n’es pas une IA. »
+→ Discussion : est-ce convaincant ? Pourquoi ? Turing serait-il impressionné ?</p>
+<h3>Débriefing en groupe (5 min — ne le sautez JAMAIS)</h3>
+<p>Trois questions au tableau :</p>
+<ol>
+<li>« Qu’est-ce qui vous a le plus impressionnés ? »</li>
+<li>« Où l’avez-vous vu se tromper ou inventer ? »</li>
+<li>« Est-ce que le chatbot <em>pense</em> ? » → transition parfaite vers les mythes.</li>
+</ol>
+<p><strong>Point de vigilance sécurité (à dire explicitement) :</strong> ne jamais donner d’informations personnelles (nom complet, adresse, école…) à un chatbot. Les conversations peuvent être conservées.</p>
+<hr>
+<h2>8. Mythes vs réalité + métiers (10 min)</h2>
+<p>Utilisez les <strong>cartes à retourner</strong> de la page web, ou faites-le à l’oral en mode « Vrai ou faux ? ».</p>
+<h3>Mythe 1 : « L’IA pense comme nous » ❌</h3>
+<p>Réalité : elle calcule des probabilités et repère des motifs. ChatGPT prédit le mot suivant le plus probable — brillamment — mais n’a ni conscience, ni envies, ni compréhension du monde. Le perroquet qui dit « bonjour » ne vous souhaite pas une bonne journée.</p>
+<h3>Mythe 2 : « L’IA va remplacer tout le monde » 🤔 (nuancé)</h3>
+<p>Réalité : l’IA transforme les métiers plus qu’elle ne les supprime en bloc. Elle remplace des <strong>tâches</strong> (répétitives, prévisibles), rarement des <strong>métiers entiers</strong>. Historiquement, les grandes technologies ont déplacé le travail et créé de nouveaux métiers (qui avait entendu parler de « community manager » en 1990 ?). Mais oui, certains métiers changent vite, et c’est un vrai sujet de société. La meilleure défense : comprendre l’outil — exactement ce que vous faites aujourd’hui.</p>
+<h3>Mythe 3 : « L’IA est infaillible » ❌</h3>
+<p>Réalité : l’IA se trompe souvent — et le pire, c’est qu’elle se trompe avec assurance. Hallucinations des chatbots, erreurs de reconnaissance faciale, biais hérités des données. Règle d’or à faire noter : <strong>une réponse d’IA se vérifie, elle ne se croit pas sur parole.</strong></p>
+<h3>Les métiers de l’IA (3 min, en ouverture)</h3>
+<ul>
+<li><strong>Data scientist</strong> (« scientifique des données ») : le détective qui fait parler les données</li>
+<li><strong>Ingénieur ML</strong> (Machine Learning / apprentissage automatique) : celui qui construit et entraîne les modèles</li>
+<li><strong>Prompt engineer</strong> (« ingénieur de requêtes ») : le spécialiste qui sait <em>parler</em> aux IA pour en tirer le meilleur — métier qui n’existait pas avant 2022 !</li>
+<li><strong>Éthicien / éthicienne IA</strong> : celui ou celle qui se demande « est-ce juste ? est-ce dangereux ? qui est responsable ? » — philosophes et juristes bienvenus !</li>
+</ul>
+<p>Message : <strong>l’IA n’est pas réservée aux matheux.</strong> Il faut des créatifs, des littéraires, des curieux, des sceptiques.</p>
+<hr>
+<h2>9. Quiz éclair + conclusion (5 min)</h2>
+<ul>
+<li>Lancez 3-4 questions du quiz (<code>quiz/quiz.md</code>) à main levée, en mode rapide et festif.</li>
+<li><strong>Retour au tableau du brise-glace</strong> : « Regardez ce que vous pensiez il y a 2 heures. Qu’est-ce qu’on corrige ? »</li>
+<li>Phrase de fin suggérée : <em>« L’IA n’est ni magique, ni monstrueuse. C’est un outil — un outil puissant, imparfait, fascinant. Et maintenant, vous savez comment il apprend. La prochaine fois, on regarde sous le capot. »</em></li>
+</ul>
+<p><strong>Devoir maison (optionnel et fun) :</strong> « D’ici la prochaine session, notez 5 moments où vous croisez une IA dans votre journée. Le plus surprenant gagne. »</p>
+<hr>
+<h2>🧯 FAQ du professeur — questions pièges fréquentes</h2>
+<p><strong>« Est-ce que l’IA peut devenir méchante comme dans Terminator ? »</strong>
+→ L’IA d’aujourd’hui n’a ni volonté ni objectifs propres. Les vrais risques actuels sont plus ennuyeux mais bien réels : erreurs, biais, désinformation, usage malveillant par des humains. Les risques à long terme sont débattus par les chercheurs eux-mêmes — question ouverte, honnêteté oblige.</p>
+<p><strong>« Comment ChatGPT sait autant de choses ? »</strong>
+→ Il a été entraîné sur d’énormes quantités de textes (sites web, livres, articles). Il ne « sait » pas : il a mémorisé des motifs statistiques dans ce texte. C’est pour ça qu’il peut inventer : il produit du plausible, pas du vrai.</p>
+<p><strong>« Est-ce que l’IA a des sentiments ? »</strong>
+→ Non. Elle peut <em>écrire</em> « je suis content pour toi » parce que c’est ce qu’un humain écrirait dans ce contexte. Simulation, pas émotion. (ELIZA, 1966 : déjà le même malentendu !)</p>
+<p><strong>« C’est quoi la différence entre IA et robot ? »</strong>
+→ Le robot, c’est le corps (mécanique). L’IA, c’est éventuellement le cerveau (logiciel). Il existe des robots sans IA (bras d’usine qui répète) et des IA sans robot (ChatGPT n’a pas de corps).</p>
+<p><strong>« Pourquoi on dit que l’IA a des biais ? »</strong>
+→ Elle apprend à partir de données produites par des humains. Si les données contiennent des préjugés ou des manques, l’IA les reproduit — parfois en les amplifiant. Exemple simple : une IA entraînée uniquement sur des photos de chats roux dira qu’un chat noir n’est pas un chat.</p>
+<hr>
+<h2><input type="checkbox" id="cb2" checked> Checklist de fin de session</h2>
+<ul>
+<li class="task-list-item"><input type="checkbox" id="cb9"> Le tableau du brise-glace a été revisité</li>
+<li class="task-list-item"><input type="checkbox" id="cb10"> Chaque participant a parlé à un chatbot au moins une fois</li>
+<li class="task-list-item"><input type="checkbox" id="cb11"> La règle d’or « on vérifie, on ne croit pas sur parole » a été dite au moins 2 fois</li>
+<li class="task-list-item"><input type="checkbox" id="cb12"> Le message « données → apprentissage → prédiction » a été répété au moins 3 fois</li>
+<li class="task-list-item"><input type="checkbox" id="cb13"> Personne ne repart en pensant que l’IA est magique — ni qu’elle est terrifiante</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

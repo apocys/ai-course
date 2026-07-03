@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercices — advanced/session-10</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Avancé 🔴 · Session 10</span>
+  <div class="kind">✏️ Exercices</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/advanced/session-10/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercices — Niveau Avancé, Session 10</h1>
+<h1>« Examen blanc &amp; projet final »</h1>
+<p><strong>Programme :</strong> Applied AI — Yann Isola
+<strong>Contenu :</strong> grille d’évaluation détaillée du projet final (/100) + 3 mini-défis d’architecture pour l’échauffement
+<strong>Usage :</strong> les mini-défis se font en ouverture de séance ou en révision individuelle (10 min chacun) ; la grille sert aux soutenances du bloc 3 et à l’auto-évaluation en amont.</p>
+<blockquote>
+<p>⚠ Les chiffres d’examen (60 questions, 90 min, seuil 72 %, pondérations) et les tarifs/limites d’API cités sont volatils : vérifier les sources officielles Anthropic.</p>
+</blockquote>
+<hr>
+<h1>Partie 1 — Le projet final : cadre et grille d’évaluation</h1>
+<h2>Le livrable attendu</h2>
+<p>Chaque participant présente <strong>l’architecture complète d’un système IA répondant à un problème réel</strong> — idéalement issu de son contexte professionnel — conçue et raffinée au fil des sessions 4 à 9. Le livrable comprend :</p>
+<ol>
+<li><strong>Un dossier d’architecture</strong> (4–8 pages ou équivalent slides) remis avant la séance.</li>
+<li><strong>Une soutenance de 4 minutes</strong> + 2 minutes de questions.</li>
+<li><strong>Un schéma d’architecture</strong> obligatoire (flux, composants, points de contrôle humain).</li>
+</ol>
+<p>Les quatre familles de projets travaillées dans le parcours sont des bases valables (à personnaliser) :</p>
+<ul>
+<li>Système de support client multi-agents (routage, spécialistes, escalade humaine)</li>
+<li>Serveur MCP (MCP = Model Context Protocol) pour un domaine métier avec outils, ressources et prompts</li>
+<li>Intégration Claude Code dans le pipeline CI/CD (CI/CD = intégration et déploiement continus) d’une équipe</li>
+<li>Pipeline de traitement documentaire avec harnais d’évaluation complet</li>
+</ul>
+<h2>Grille d’évaluation — /100</h2>
+<h3>Critère 1 — Problème &amp; cadrage métier (15 points)</h3>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Points</th>
+<th>Descripteur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excellent</td>
+<td>13–15</td>
+<td>Problème réel, chiffré (volume, coût actuel, enjeu) ; périmètre explicite avec ce qui est <em>exclu</em> et pourquoi ; critères de succès mesurables définis avant l’architecture.</td>
+</tr>
+<tr>
+<td>Solide</td>
+<td>9–12</td>
+<td>Problème réel et clair ; périmètre défini ; critères de succès présents mais partiellement mesurables.</td>
+</tr>
+<tr>
+<td>Fragile</td>
+<td>5–8</td>
+<td>Problème plausible mais non chiffré ; périmètre flou ; succès défini comme « ça marche ».</td>
+</tr>
+<tr>
+<td>Insuffisant</td>
+<td>0–4</td>
+<td>Problème artificiel ou prétexte ; aucune notion de périmètre ni de mesure.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question du jury associée :</strong> « Comment sauras-tu, chiffres à l’appui, que le système vaut son coût ? »</p>
+<h3>Critère 2 — Architecture &amp; justification des choix (30 points)</h3>
+<p>Le cœur de la note. On évalue la <strong>justesse du niveau de complexité</strong> autant que la conception elle-même.</p>
+<table>
+<thead>
+<tr>
+<th>Sous-critère</th>
+<th>Points</th>
+<th>Ce qu’on vérifie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2a. Niveau de complexité justifié</td>
+<td>10</td>
+<td>Chaque étage (appel simple → chaîne → agent → multi-agents) est justifié par une insuffisance démontrée de l’étage inférieur. La sur-ingénierie est pénalisée au même titre que la sous-ingénierie.</td>
+</tr>
+<tr>
+<td>2b. Découpage &amp; responsabilités</td>
+<td>8</td>
+<td>Composants à responsabilité unique ; frontières nettes ; contextes isolés là où c’est utile ; le schéma correspond au discours.</td>
+</tr>
+<tr>
+<td>2c. Choix de modèles &amp; routage</td>
+<td>6</td>
+<td>Modèle rapide/économique pour les tâches fermées, modèle puissant où le raisonnement le justifie ; le routage des requêtes est explicite.</td>
+</tr>
+<tr>
+<td>2d. Gestion de l’état &amp; des sessions</td>
+<td>6</td>
+<td>État durable hors contexte (l’API est sans état) ; stratégie de reprise ; compaction prévue pour les sessions longues.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Questions du jury associées :</strong> « Pourquoi pas un simple workflow ici ? » · « Qu’est-ce qui casse si tu doubles le volume ? »</p>
+<h3>Critère 3 — Conception des outils &amp; intégrations (15 points)</h3>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Points</th>
+<th>Descripteur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excellent</td>
+<td>13–15</td>
+<td>Outils orientés tâche (pas calqués sur l’API interne) ; descriptions avec périmètre ET contre-indications ; erreurs d’outils retournées comme données actionnables ; si MCP : primitives (outils/ressources/prompts) correctement affectées, transport justifié.</td>
+</tr>
+<tr>
+<td>Solide</td>
+<td>9–12</td>
+<td>Outils cohérents, schémas corrects ; descriptions honnêtes mais sans contre-indications ; gestion d’erreur présente.</td>
+</tr>
+<tr>
+<td>Fragile</td>
+<td>5–8</td>
+<td>Granularité calquée sur l’API existante (trop fine ou trop grosse) ; descriptions vagues ; erreurs = exceptions techniques.</td>
+</tr>
+<tr>
+<td>Insuffisant</td>
+<td>0–4</td>
+<td>Outils « fourre-tout » ou accès brut (SQL/shell) sans garde-fou ; aucune réflexion sur la sélection d’outils.</td>
+</tr>
+</tbody>
+</table>
+<h3>Critère 4 — Fiabilité, sécurité &amp; supervision humaine (20 points)</h3>
+<table>
+<thead>
+<tr>
+<th>Sous-critère</th>
+<th>Points</th>
+<th>Ce qu’on vérifie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4a. Consigne vs garantie</td>
+<td>6</td>
+<td>Tout ce qui est critique (validation de sortie, permissions, limites d’action) est appliqué par du <strong>code</strong>, pas seulement demandé dans un prompt. La confusion consigne/garantie est éliminatoire de l’excellence.</td>
+</tr>
+<tr>
+<td>4b. Humain dans la boucle</td>
+<td>5</td>
+<td>Point d’approbation placé au point de non-retour, proportionné au risque (seuils) ; ni approbation-partout (système inutilisable), ni autonomie totale sur l’irréversible.</td>
+</tr>
+<tr>
+<td>4c. Modes de panne</td>
+<td>5</td>
+<td>Réponse aux questions : que se passe-t-il si un outil échoue ? si l’API renvoie 429/529 ? si le modèle hallucine ? Dégradation gracieuse décrite, pas seulement « on gère les erreurs ».</td>
+</tr>
+<tr>
+<td>4d. Surface d’attaque</td>
+<td>4</td>
+<td>Injection de prompt via contenus externes envisagée ; données sensibles (PII = données personnelles identifiantes) minimisées dans les contextes et les journaux.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Drapeau rouge (à sanctionner) :</strong> « le modèle est intelligent, il gérera. »</p>
+<h3>Critère 5 — Coûts, évaluation &amp; exploitation (10 points)</h3>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Points</th>
+<th>Descripteur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excellent</td>
+<td>9–10</td>
+<td>Estimation de coût par requête et par mois au volume cible ⚠ ; cache de prompt exploité (contenu stable en tête) ; harnais d’évaluation défini (golden set, métriques, déclenchement) ; journalisation de provenance (version de prompt, modèle, outils appelés).</td>
+</tr>
+<tr>
+<td>Solide</td>
+<td>6–8</td>
+<td>Ordres de grandeur de coût présents ; évaluation prévue mais sommaire ; journalisation évoquée.</td>
+</tr>
+<tr>
+<td>Fragile</td>
+<td>3–5</td>
+<td>Coûts « à voir plus tard » ; pas d’éval automatisée ; logs = logs applicatifs génériques.</td>
+</tr>
+<tr>
+<td>Insuffisant</td>
+<td>0–2</td>
+<td>Aucune notion de coût, d’éval ni de traçabilité.</td>
+</tr>
+</tbody>
+</table>
+<h3>Critère 6 — Clarté de la soutenance (10 points)</h3>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Points</th>
+<th>Descripteur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excellent</td>
+<td>9–10</td>
+<td>Tient les 4 minutes ; schéma lisible et exploité ; hiérarchise (l’essentiel d’abord) ; répond aux questions en assumant les limites (« non couvert, et voici pourquoi c’est acceptable »).</td>
+</tr>
+<tr>
+<td>Solide</td>
+<td>6–8</td>
+<td>Structure claire, léger dépassement ; répond aux questions honnêtement.</td>
+</tr>
+<tr>
+<td>Fragile</td>
+<td>3–5</td>
+<td>Déborde nettement ; lit ses slides ; élude les questions difficiles.</td>
+</tr>
+<tr>
+<td>Insuffisant</td>
+<td>0–2</td>
+<td>Confus, sans schéma, réponses défensives ou fabulées.</td>
+</tr>
+</tbody>
+</table>
+<h2>Barème global</h2>
+<table>
+<thead>
+<tr>
+<th>Total</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>85–100</td>
+<td>Niveau architecte confirmé — le dossier pourrait être présenté à un comité d’architecture réel.</td>
+</tr>
+<tr>
+<td>70–84</td>
+<td>Solide — quelques angles morts identifiés, corrigés en une itération.</td>
+</tr>
+<tr>
+<td>50–69</td>
+<td>Fondations en place — retravailler les critères &lt; 60 % avant tout usage en production.</td>
+</tr>
+<tr>
+<td>&lt; 50</td>
+<td>Reprendre la conception avec l’appui des guides des sessions 4 à 8.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Modalité de notation en séance :</strong> évaluation croisée (2 pairs par projet) + note du formateur ; note indicative = moyenne des trois. L’écart entre auto-évaluation préalable et note reçue est en soi un enseignement — le sous-estimé chronique et le sur-confiant chronique ont tous deux un biais à corriger avant l’examen.</p>
+<hr>
+<h1>Partie 2 — Trois mini-défis d’architecture (échauffement)</h1>
+<p>Format : 10 minutes par défi, seul ou en binôme. Produire : (1) un choix d’architecture en une phrase, (2) trois justifications, (3) le principal risque résiduel. Puis comparer au corrigé.</p>
+<hr>
+<h2>Défi A — « Le triage des sinistres »</h2>
+<p><strong>Énoncé.</strong> Un assureur reçoit 30 000 déclarations de sinistre par jour (formulaire libre + photos). Il faut : classifier le type de sinistre (7 catégories), estimer l’urgence (3 niveaux), extraire les champs clés en JSON, et transmettre les cas « urgence maximale + montant estimé &gt; 10 k€ » à un gestionnaire humain. Latence cible : &lt; 5 s. L’équipe propose un système multi-agents avec un orchestrateur et sept agents spécialisés (un par catégorie de sinistre).</p>
+<p><strong>Question.</strong> Valider ou contre-proposer, en justifiant.</p>
+<details>
+<summary>Corrigé</summary>
+<p><strong>Contre-proposition : pas de multi-agents.</strong> C’est un <strong>pipeline à étapes fixes</strong> — le chemin est connu d’avance (classifier → estimer → extraire → router), rien ne dépend de découvertes intermédiaires.</p>
+<p>Architecture cible : <strong>un seul appel multimodal</strong> (texte + photos) avec sortie structurée forcée par schéma d’outil (catégorie en énumération, urgence, champs extraits, montant estimé) sur un modèle rapide ; puis <strong>règle programmatique</strong> (pas un prompt !) pour l’escalade « urgence max + &gt; 10 k€ → file humaine ». Éventuellement un second appel de vérification sur les seuls cas escaladés (faible volume, enjeu élevé).</p>
+<p>Justifications : (1) volume élevé + tâche fermée → latence et coût dominent, un appel suffit ; (2) l’escalade est un <strong>seuil critique</strong> → garantie par code, jamais par consigne ; (3) le schéma force la structure → le pipeline aval ne casse pas.</p>
+<p>Risque résiduel : les cas ambigus entre catégories — se traite par few-shot de cas limites + éval sur golden set, pas par des agents supplémentaires.</p>
+<p><strong>Piège évité :</strong> « 7 catégories = 7 agents » — la taxonomie métier ne dicte pas la topologie du système.</p>
+</details>
+<hr>
+<h2>Défi B — « L’assistant d’investigation »</h2>
+<p><strong>Énoncé.</strong> Une équipe SRE (SRE = Site Reliability Engineering, ingénierie de fiabilité des systèmes) veut un assistant qui, sur incident, explore de lui-même : logs, métriques, changements récents (déploiements, PR fusionnées), et propose un diagnostic avec les preuves. Les causes sont par nature imprévisibles. L’assistant a accès en lecture aux systèmes d’observabilité et au dépôt Git. L’équipe hésite : workflow scripté ou agent autonome ? Et faut-il lui donner le droit de redémarrer les services ?</p>
+<p><strong>Question.</strong> Trancher les deux points, avec les garde-fous.</p>
+<details>
+<summary>Corrigé</summary>
+<p><strong>Point 1 : agent.</strong> Cas d’école — chaque indice détermine la prochaine investigation, le chemin est inconnaissable d’avance. Un workflow scripté ne couvrirait que les pannes déjà vues. Garde-fous d’agent : budget d’itérations plafonné, compaction du contexte pour les investigations longues, outils de <strong>lecture seule</strong> avec descriptions incluant les contre-indications, obligation de citer les preuves (extraits de logs, identifiants de déploiements) — la citation vérifiable est l’anti-hallucination du diagnostic.</p>
+<p><strong>Point 2 : non au redémarrage autonome — mais oui au redémarrage <em>proposé</em>.</strong> Le redémarrage est une action à effet de bord sur la production : point de non-retour → approbation humaine. Conception : l’agent produit une proposition structurée (action, cible, justification, risque), un humain approuve en un clic, l’exécution est faite par le système avec journalisation complète. La frontière lecture/écriture est appliquée par les <strong>permissions</strong> (garantie), pas par le prompt (consigne).</p>
+<p>Risque résiduel : l’injection via les logs eux-mêmes (un attaquant peut écrire dans les logs des instructions déguisées) → traiter tout contenu de log comme donnée non fiable, jamais comme instruction.</p>
+</details>
+<hr>
+<h2>Défi C — « Le savoir de l’équipe dans Claude Code »</h2>
+<p><strong>Énoncé.</strong> Une équipe de 15 développeurs adopte Claude Code sur un monorepo (monorepo = dépôt unique contenant plusieurs projets). Constats après 3 semaines : l’agent propose des commandes de build fausses, ignore les conventions de l’équipe, et un incident a eu lieu — un développeur a laissé l’agent exécuter une migration de base sur l’environnement de staging sans relecture. Proposer le dispositif de gouvernance complet.</p>
+<p><strong>Question.</strong> Quels fichiers, quels mécanismes, quelle répartition consigne/garantie ?</p>
+<details>
+<summary>Corrigé</summary>
+<p><strong>Trois couches :</strong></p>
+<ol>
+<li><strong><code>CLAUDE.md</code> versionné à la racine (+ par sous-projet du monorepo)</strong> — la <em>consigne permanente</em> : commandes de build/test exactes par sous-projet, conventions de code, architecture des dossiers, pièges connus. Court et dense : chargé à chaque session, chaque ligne coûte des tokens. Revu en revue de code comme n’importe quel fichier.</li>
+<li><strong><code>.claude/settings.json</code> versionné</strong> — la <em>garantie partagée</em> : allowlist des commandes toujours autorisées (tests, lint, build), approbation obligatoire pour le reste, <strong>interdiction explicite</strong> des commandes de migration et de tout ce qui touche staging/production. C’est ce qui aurait empêché l’incident — un <code>CLAUDE.md</code> disant « ne pas migrer sans relecture » ne l’aurait <em>pas</em> empêché (consigne contournable/oubliable).</li>
+<li><strong><code>.claude/commands/</code></strong> — les <em>rituels à la demande</em> : <code>/revue-pr</code>, <code>/notes-version</code>, <code>/verif-migration</code> (qui prépare et vérifie une migration sans l’exécuter). Chargés seulement à l’appel : zéro coût permanent.</li>
+</ol>
+<p>Compléments : mode plan par défaut recommandé pour tout changement multi-fichiers ; revue automatique headless en CI (<code>claude -p … --output-format json</code> ⚠, lecture seule) ; l’incident devient un post-mortem qui alimente <code>CLAUDE.md</code> (piège connu) ET <code>settings.json</code> (interdiction).</p>
+<p><strong>Répartition à retenir :</strong> ce que l’agent doit <em>savoir</em> → <code>CLAUDE.md</code> ; ce que l’agent ne doit pas <em>pouvoir</em> → <code>settings.json</code> ; ce qu’on lui demande <em>parfois</em> → commandes slash.</p>
+</details>
+<hr>
+<h2>Après les défis</h2>
+<p>Reporter vos trois auto-diagnostics dans le tableau de bord de préparation (page web, onglet « Préparation ») : chaque défi couvre respectivement les domaines D1+D4 (défi A), D1+D2+D5 (défi B), D3 (défi C). Un défi raté avec le corrigé incompris = zone rouge sur les domaines associés, quelle que soit votre impression générale.</p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

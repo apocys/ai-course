@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Guide du professeur — intermediate/session-09</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Intermédiaire 🟡 · Session 9</span>
+  <div class="kind">📝 Guide du professeur</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/intermediate/session-09/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Guide du formateur — Session 9 : Construire des produits IA</h1>
+<p><strong>Programme :</strong> Applied AI — Niveau intermédiaire
+<strong>Formateur :</strong> Yann Isola
+<strong>Durée :</strong> 2 heures (120 minutes)
+<strong>Module source :</strong> Module 7</p>
+<hr>
+<h2>🎯 Objectifs pédagogiques</h2>
+<p>À la fin de cette session, les participants sauront :</p>
+<ol>
+<li><strong>Distinguer</strong> la pensée produit de la pensée technique — partir du problème, pas du modèle</li>
+<li><strong>Concevoir</strong> une expérience utilisateur adaptée à l’incertitude inhérente à l’IA</li>
+<li><strong>Positionner</strong> un produit sur le spectre « human in the loop » (humain dans la boucle)</li>
+<li><strong>Évaluer</strong> quand l’IA apporte de la valeur — et quand elle n’en apporte pas</li>
+<li><strong>Mesurer</strong> un produit IA avec les bonnes métriques (complétion, temps gagné, confiance, escalade)</li>
+<li><strong>Calculer</strong> un rapport coût-bénéfice et un point d’équilibre (breakeven)</li>
+<li><strong>Décider</strong> entre acheter (API), affiner (fine-tuning) ou construire (from scratch)</li>
+<li><strong>Intégrer</strong> les principes d’IA responsable dès la conception</li>
+</ol>
+<hr>
+<h2>📋 Prérequis et matériel</h2>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Détail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prérequis participants</td>
+<td>Sessions 1–8 (bases des LLM, prompting, RAG, agents, évaluation)</td>
+</tr>
+<tr>
+<td>Matériel formateur</td>
+<td>Slides (<code>slides/slides.md</code>), page interactive (<code>webpage/index.html</code>) ouverte dans un navigateur</td>
+</tr>
+<tr>
+<td>Matériel participants</td>
+<td>Ordinateur portable, exercices imprimés ou accessibles, calculatrice (ou tableur)</td>
+</tr>
+<tr>
+<td>Salle</td>
+<td>Vidéoprojecteur, tableau blanc, disposition en îlots de 3–4 pour les ateliers</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Astuce logistique :</strong> la page interactive fonctionne <strong>hors ligne</strong> — la distribuer par clé USB ou intranet si le Wi-Fi est capricieux.</p>
+<hr>
+<h2>⏱ Déroulé minuté (120 min)</h2>
+<h3>Bloc 1 — Ouverture et pensée produit (0:00 → 0:20, 20 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Activité</th>
+<th>Notes formateur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–0:05</td>
+<td>Accueil + accroche</td>
+<td>Question flash : « Qui a déjà utilisé un produit IA frustrant ? Pourquoi ? » Récolter 3–4 réponses au tableau. Elles resserviront tout au long de la session.</td>
+</tr>
+<tr>
+<td>0:05–0:15</td>
+<td><strong>Pensée produit vs pensée technique</strong> (slides 3–6)</td>
+<td>Le message clé : <em>« Quel problème est-ce que je résous ? »</em> avant <em>« Quel modèle utiliser ? »</em>. Exemple concret : une startup qui construit un chatbot RAG (Retrieval-Augmented Generation, génération augmentée par récupération) sophistiqué… alors que les utilisateurs voulaient juste une barre de recherche rapide. Insister : la techno la plus impressionnante n’est pas la solution la plus utile.</td>
+</tr>
+<tr>
+<td>0:15–0:20</td>
+<td>Mini-débat</td>
+<td>« Citez un produit où l’IA est invisible mais utile » (ex. : tri anti-spam, suggestions de réponse dans Gmail, correction automatique). Contraste avec les produits où l’IA est mise en avant comme argument marketing sans valeur réelle.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Piège fréquent :</strong> des participants techniques voudront parler d’architecture. Recadrer gentiment : « aujourd’hui, on porte la casquette produit, pas la casquette ingénieur ».</p>
+<hr>
+<h3>Bloc 2 — UX de l’incertitude et human in the loop (0:20 → 0:45, 25 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Activité</th>
+<th>Notes formateur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:20–0:32</td>
+<td><strong>UX (User Experience, expérience utilisateur) pour produits IA</strong> (slides 7–10)</td>
+<td>Trois piliers : <strong>gérer l’incertitude</strong> (l’IA se trompe — le produit doit le prévoir), <strong>indicateurs de confiance</strong> (montrer quand l’IA est sûre ou non), <strong>dégradation gracieuse</strong> (que se passe-t-il quand l’IA échoue ? Le produit reste utilisable). Exemples : DeepL affiche des alternatives de traduction ; GitHub Copilot propose sans imposer ; un OCR (Optical Character Recognition, reconnaissance optique de caractères) surligne en orange les champs à faible confiance pour relecture humaine.</td>
+</tr>
+<tr>
+<td>0:32–0:42</td>
+<td><strong>Le spectre human in the loop</strong> (slides 11–13)</td>
+<td>Dessiner le spectre au tableau : <strong>entièrement automatisé → approbation humaine → contrôle humain (override) → entièrement manuel</strong>. Faire placer des cas par les participants : filtrage spam (auto), diagnostic médical assisté (approbation), modération de contenu (override), rédaction d’un contrat (manuel avec assistance). Règle d’or : plus le coût d’une erreur est élevé, plus l’humain doit être proche de la boucle.</td>
+</tr>
+<tr>
+<td>0:42–0:45</td>
+<td>Exit ticket n°1 (oral rapide)</td>
+<td>« Pour un virement bancaire automatique détecté comme frauduleux : quel niveau de human in the loop ? Justifiez. » (Réponse attendue : approbation humaine — coût d’erreur élevé dans les deux sens : bloquer un vrai client ou laisser passer une fraude.)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3>Bloc 3 — Quand l’IA a de la valeur + métriques (0:45 → 1:10, 25 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Activité</th>
+<th>Notes formateur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:45–0:55</td>
+<td><strong>Quand l’IA ajoute de la valeur</strong> (slides 14–16)</td>
+<td>Le triangle de la valeur IA : <strong>volume élevé</strong> + <strong>tolérance à l’imperfection</strong> + <strong>boucle de rétroaction claire</strong>. Exemples positifs : tri de 10 000 tickets support/jour, résumés de réunions, première ébauche de contenu marketing. Contre-exemples : calcul de paie (zéro tolérance à l’erreur), tâche exécutée 2 fois par an (volume trop faible), décision juridique finale (imperfection inacceptable). Faire l’exercice inverse : « donnez-moi une tâche de votre métier et testons-la contre le triangle ».</td>
+</tr>
+<tr>
+<td>0:55–1:07</td>
+<td><strong>Métriques produit IA</strong> (slides 17–19)</td>
+<td>Quatre métriques phares : <strong>taux de complétion de tâche</strong> (l’utilisateur finit-il ce qu’il a commencé ?), <strong>temps gagné</strong> (mesuré, pas déclaré), <strong>score de confiance utilisateur</strong> (enquêtes, taux de réutilisation), <strong>taux d’escalade</strong> (combien de fois l’humain doit reprendre la main ?). Puis <strong>tests A/B</strong> (comparaison de deux variantes sur des populations distinctes) appliqués à l’IA : variantes de prompt, routage de modèle (petit modèle pour les cas simples, gros pour les complexes), feature flags (interrupteurs logiciels pour activer une fonction pour un sous-groupe). Exemple chiffré : variante A du prompt → 72 % de complétion, variante B → 81 % → on déploie B progressivement via feature flag.</td>
+</tr>
+<tr>
+<td>1:07–1:10</td>
+<td>Exit ticket n°2 (écrit, 3 min)</td>
+<td>« Votre chatbot support a un taux d’escalade qui passe de 20 % à 35 % après une mise à jour. Citez deux causes possibles et une action. »</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pause conseillée : 5 minutes à 1:10 si le groupe fatigue</strong> (déduire sur le bloc 4, qui a de la marge).</p>
+<hr>
+<h3>Bloc 4 — Coût-bénéfice et build/buy/fine-tune (1:10 → 1:35, 25 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Activité</th>
+<th>Notes formateur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:10–1:22</td>
+<td><strong>Analyse coût-bénéfice</strong> (slides 20–22)</td>
+<td>Côté coûts : appels API (Application Programming Interface, interface de programmation), infrastructure, maintenance, supervision humaine. Côté valeur : temps gagné × coût horaire, revenus additionnels, gains de qualité. <strong>Démo live</strong> : ouvrir la page interactive, onglet « Calculateur ROI » (Return On Investment, retour sur investissement). Saisir un cas : traitement manuel d’un ticket = 12 min à 30 €/h ; coût IA ≈ 0,08 €/ticket ⚠ (les prix d’API évoluent vite) ; volume 5 000 tickets/mois ; précision IA 85 % (15 % escaladés vers l’humain). Montrer le point d’équilibre en direct.</td>
+</tr>
+<tr>
+<td>1:22–1:32</td>
+<td><strong>L’arbre de décision build / buy / fine-tune</strong> (slides 23–25)</td>
+<td>Trois branches : <strong>acheter (API sur étagère)</strong> — défaut raisonnable pour 80 % des cas : rapide, peu de maintenance ; <strong>affiner (fine-tuning)</strong> — quand le domaine est spécifique, que le volume justifie le coût, et que les données d’entraînement existent ; <strong>construire (from scratch)</strong> — rarissime : contraintes de souveraineté, cas où le modèle EST le produit, budgets conséquents. Démo : onglet « Arbre de décision » de la page interactive. Faire répondre le groupe aux questions pour 2 scénarios : (a) classification de courriels internes, (b) modèle de détection de fraude propriétaire.</td>
+</tr>
+<tr>
+<td>1:32–1:35</td>
+<td>Exit ticket n°3 (oral)</td>
+<td>« Une PME (Petite et Moyenne Entreprise) veut un assistant de rédaction de devis. Build, buy ou fine-tune ? » (Attendu : buy — API + prompting suffit ; le fine-tuning ne se justifie qu’avec un volume et une spécificité prouvés.)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3>Bloc 5 — Confiance, IA responsable et études de cas (1:35 → 1:55, 20 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Activité</th>
+<th>Notes formateur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:35–1:43</td>
+<td><strong>Construire la confiance</strong> (slides 26–27)</td>
+<td>Trois leviers : <strong>expliquer ce que l’IA a fait</strong> (pas comment elle fonctionne — l’utilisateur se moque des transformers, il veut savoir « j’ai résumé ces 3 documents ») ; <strong>montrer les sources</strong> (citations cliquables dans un RAG) ; <strong>permettre les corrections</strong> (bouton « c’est faux » qui alimente l’amélioration). Anti-exemple : un assistant qui affirme sans jamais citer → confiance qui s’érode à la première erreur détectée.</td>
+</tr>
+<tr>
+<td>1:43–1:50</td>
+<td><strong>IA responsable dans les produits</strong> (slide 28)</td>
+<td>Quatre chantiers concrets : <strong>détection de biais</strong> (tester le produit sur des sous-populations : le tri de CV note-t-il différemment selon le prénom ?), <strong>filtrage de contenu</strong> (entrées ET sorties), <strong>consentement utilisateur</strong> (l’utilisateur sait-il qu’il parle à une IA ? RGPD — Règlement Général sur la Protection des Données), <strong>confidentialité des données</strong> (quelles données partent vers l’API ? Sont-elles utilisées pour l’entraînement ?). Mentionner l’AI Act européen ⚠ (calendrier d’application en cours d’évolution).</td>
+</tr>
+<tr>
+<td>1:50–1:55</td>
+<td><strong>Études de cas éclair</strong> (slides 29–30)</td>
+<td>Trois cas en 90 secondes chacun : <strong>(1) Automatisation du support client</strong> — triage auto + réponse suggérée + escalade humaine, métriques : taux de résolution au premier contact, escalade. <strong>(2) Pipeline de génération de contenu</strong> — brief humain → ébauche IA → révision humaine → publication ; l’IA fait le premier jet, jamais la validation. <strong>(3) Base de connaissances interne</strong> — RAG sur la documentation d’entreprise avec citations obligatoires et bouton de signalement. Relier chaque cas au triangle de la valeur et au spectre human in the loop.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3>Bloc 6 — Synthèse et clôture (1:55 → 2:00, 5 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Activité</th>
+<th>Notes formateur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:55–1:58</td>
+<td>Synthèse en 4 phrases</td>
+<td>1. Le problème avant le modèle. 2. L’incertitude se design, elle ne se cache pas. 3. Mesurez : complétion, temps, confiance, escalade. 4. Buy par défaut, fine-tune si justifié, build presque jamais.</td>
+</tr>
+<tr>
+<td>1:58–2:00</td>
+<td>Exit tickets n°4 et n°5 + annonces</td>
+<td>Distribuer les deux derniers exit tickets (ci-dessous). Annoncer les exercices à rendre et la session suivante.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>🎫 Les 5 exit tickets (récapitulatif)</h2>
+<ol>
+<li><strong>(Oral, bloc 2)</strong> Virement suspecté frauduleux : quel niveau de human in the loop et pourquoi ?</li>
+<li><strong>(Écrit, bloc 3)</strong> Taux d’escalade 20 % → 35 % après mise à jour : deux causes possibles, une action.</li>
+<li><strong>(Oral, bloc 4)</strong> Assistant de devis pour une PME : build, buy ou fine-tune ?</li>
+<li><strong>(Écrit, clôture)</strong> « Citez les trois conditions du triangle de la valeur IA et donnez un contre-exemple tiré de votre métier. »</li>
+<li><strong>(Écrit, clôture)</strong> « Un produit IA affiche une réponse sans source ni indicateur de confiance. Proposez deux améliorations UX concrètes et dites quelle métrique elles amélioreraient. »</li>
+</ol>
+<p><strong>Correction rapide :</strong> les tickets 4 et 5 se corrigent en 30 secondes chacun. Un ticket 4 raté = revoir le bloc 3 en début de session 10.</p>
+<hr>
+<h2>⚠ Points de vigilance formateur</h2>
+<ul>
+<li><strong>Les chiffres de coûts d’API sont volatils ⚠</strong> — annoncer les ordres de grandeur comme « au moment où je vous parle » et montrer où vérifier (pages de tarifs des fournisseurs).</li>
+<li><strong>Éviter le débat « l’IA va remplacer les humains »</strong> — recentrer sur le spectre human in the loop : la question n’est pas « remplacer ou pas » mais « où placer le curseur ».</li>
+<li><strong>Participants non techniques :</strong> le bloc 4 (coût-bénéfice) est leur moment fort — les faire manipuler le calculateur eux-mêmes.</li>
+<li><strong>Participants très techniques :</strong> les frustrer positivement — leur demander de défendre un « buy » alors qu’ils rêvent de « build ».</li>
+<li><strong>Timing serré sur le bloc 5</strong> — si retard, couper l’étude de cas n°2 (pipeline de contenu) plutôt que l’IA responsable, qui est non négociable.</li>
+</ul>
+<hr>
+<h2>📚 Pour aller plus loin (à partager après la session)</h2>
+<ul>
+<li>Les exercices (<code>exercises/exercises.md</code>) — le canvas produit peut se faire en binôme d’ici la session 10</li>
+<li>Le quiz (<code>quiz/quiz.md</code>) — 10 questions, à faire en autonomie, correction en ouverture de session 10</li>
+<li>La page interactive (<code>webpage/index.html</code>) — canvas, calculateur ROI et arbre de décision réutilisables sur leurs propres projets</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

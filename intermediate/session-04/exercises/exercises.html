@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercices — intermediate/session-04</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Intermédiaire 🟡 · Session 4</span>
+  <div class="kind">✏️ Exercices</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/intermediate/session-04/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercices — Session 4 : RAG, donner de la mémoire au modèle</h1>
+<p><strong>Programme :</strong> Applied AI — Yann Isola · Niveau intermédiaire
+<strong>Rappel :</strong> RAG = <em>Retrieval-Augmented Generation</em>, c’est-à-dire Génération Augmentée par la Récupération.</p>
+<hr>
+<h2>Exercice 1 — Stratégie de découpage (chunking) sur document réel</h2>
+<p><strong>Durée :</strong> 10 minutes · <strong>Format :</strong> binômes · <strong>Matériel :</strong> papier ou éditeur de texte</p>
+<h3>Contexte</h3>
+<p>Vous devez ingérer le document suivant dans un système RAG d’entreprise. Votre travail : décider <strong>où couper</strong>, et justifier chaque choix.</p>
+<h3>Document à découper</h3>
+<blockquote>
+<p><strong>Politique de remboursement des frais professionnels — v3.2 (mise à jour : mars 2026)</strong></p>
+<p><strong>1. Principes généraux</strong>
+Tout collaborateur peut demander le remboursement des frais engagés dans le cadre de ses missions. Les demandes se font via l’outil NotaFrais dans un délai de 30 jours après la dépense. Passé ce délai, la demande est refusée sauf dérogation du manager.</p>
+<p><strong>2. Barèmes de remboursement</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type de frais</th>
+<th>Plafond</th>
+<th>Justificatif requis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repas (déplacement)</td>
+<td>25 € / repas</td>
+<td>Ticket ou facture</td>
+</tr>
+<tr>
+<td>Hôtel (France)</td>
+<td>130 € / nuit</td>
+<td>Facture nominative</td>
+</tr>
+<tr>
+<td>Hôtel (étranger)</td>
+<td>180 € / nuit</td>
+<td>Facture nominative</td>
+</tr>
+<tr>
+<td>Kilomètres (véhicule perso)</td>
+<td>0,52 € / km</td>
+<td>Relevé de trajet</td>
+</tr>
+</tbody>
+</table>
+<p>Ces plafonds sont révisés chaque année en janvier. Les dépassements exceptionnels doivent être validés <strong>avant</strong> la dépense par le responsable de service.</p>
+<p><strong>3. Cas particuliers</strong>
+Les invitations de clients suivent une procédure distincte : le formulaire REP-07 doit être joint à la demande, avec la liste nominative des invités. Le plafond est de 60 € par convive. Toute invitation dépassant 500 € au total requiert la validation du directeur commercial.</p>
+<p><strong>4. Contact</strong>
+Pour toute question : service comptabilité, <a href="mailto:comptes@exemple.fr">comptes@exemple.fr</a>, poste 4412.</p>
+</blockquote>
+<h3>Questions</h3>
+<ol>
+<li><strong>Proposez un découpage</strong> en chunks. Pour chaque chunk : indiquez son contenu (par numéros de section ou de paragraphe) et sa taille approximative.</li>
+<li><strong>Justifiez</strong> : pourquoi ces frontières et pas d’autres ?</li>
+<li><strong>Le tableau des barèmes</strong> : que faites-vous ? Pourquoi ?</li>
+<li><strong>Métadonnées</strong> : listez au moins 4 métadonnées que vous attacheriez à chaque chunk, et donnez pour chacune un usage concret (filtrage, citation, sécurité…).</li>
+<li><strong>Question piège</strong> : un utilisateur demande « quel est le plafond pour un hôtel à Berlin ? ». Quel(s) chunk(s) doivent sortir ? Votre découpage le permet-il ?</li>
+</ol>
+<h3>Corrigé indicatif</h3>
+<ol>
+<li><strong>Découpage recommandé (4 chunks) :</strong>
+<ul>
+<li>Chunk A : Section 1 entière (principes généraux) — une unité de sens complète, ~80 tokens ⚠.</li>
+<li>Chunk B : Section 2 entière <strong>avec le tableau intact et son introduction + les deux phrases qui suivent</strong> (révision annuelle, dépassements) — le tableau et ses règles associées forment un tout, ~120 tokens ⚠.</li>
+<li>Chunk C : Section 3 (cas particuliers / invitations clients) — sujet distinct, ~90 tokens ⚠.</li>
+<li>Chunk D : Section 4 (contact) — très court ; acceptable de le fusionner avec le chunk C ou de le garder seul avec de bonnes métadonnées. Les deux réponses se défendent.</li>
+</ul>
+</li>
+<li><strong>Justification :</strong> découpe sur la <strong>structure</strong> (les titres de section), jamais au milieu d’une phrase ; chaque chunk est autonome — compréhensible sans lire les autres. Le document est court : inutile de viser 800 tokens, on privilégie l’unité de sens.</li>
+<li><strong>Tableau : jamais coupé.</strong> Une ligne « 130 € / nuit | Facture nominative » séparée de son en-tête et de la colonne « Type de frais » est inexploitable. On garde le tableau entier dans un seul chunk, avec la phrase d’introduction. Astuce avancée : préfixer le chunk d’un résumé (« Barèmes de remboursement des frais : repas, hôtel, kilomètres »).</li>
+<li><strong>Métadonnées attendues :</strong> <code>source</code> (Politique de remboursement v3.2) → citation dans la réponse ; <code>section</code> (1, 2, 3, 4) → citation précise ; <code>date</code> (mars 2026) → filtrage des versions périmées ; <code>version</code> (3.2) → détection de doublons entre versions ; <code>niveau_acces</code> (tous collaborateurs) → filtrage de sécurité à la récupération ; <code>type</code> (politique interne / RH-finance) → filtrage thématique.</li>
+<li><strong>« Hôtel à Berlin »</strong> doit sortir le chunk B (barèmes, ligne « Hôtel (étranger) : 180 € »). Piège : « Berlin » n’apparaît nulle part dans le document — c’est l’embedding qui doit rapprocher « Berlin » de « étranger ». Si le tableau a été coupé de son contexte, la récupération échoue. C’est exactement le genre de cas qui justifie de garder tableau + contexte ensemble.</li>
+</ol>
+<hr>
+<h2>Exercice 2 — Conception complète d’un pipeline RAG ⭐ (exercice central)</h2>
+<p><strong>Durée :</strong> 25 minutes · <strong>Format :</strong> groupes de 3–4 · <strong>Matériel :</strong> grande feuille ou document partagé</p>
+<h3>Contexte</h3>
+<p>Vous êtes l’équipe chargée de concevoir « AssistDoc », un assistant interne pour le support client d’un éditeur de logiciels. Corpus disponible :</p>
+<ul>
+<li><strong>450 fiches produit</strong> (formats hétérogènes, certaines avec tableaux de compatibilité) ;</li>
+<li><strong>1 200 tickets de support résolus</strong> (question client + réponse de l’agent) ;</li>
+<li><strong>1 manuel utilisateur</strong> de 300 pages (PDF structuré en chapitres et sections) ;</li>
+<li><strong>80 notes de version</strong> (changelogs) datées, dont certaines contredisent les fiches produit anciennes ;</li>
+<li><strong>1 base de codes d’erreur</strong> : 600 codes du type <code>ERR-4471</code> avec leur explication.</li>
+</ul>
+<p>Les agents du support poseront des questions comme : <em>« Le client a l’erreur ERR-4471 sur la version 12.3, que faire ? »</em> ou <em>« Est-ce que le module export est compatible avec le SSO ? »</em> (SSO = <em>Single Sign-On</em>, authentification unique).</p>
+<h3>Votre mission — concevez le pipeline en répondant aux 6 volets</h3>
+<p><strong>Volet 1 — Ingestion.</strong> Dessinez le pipeline d’ingestion (hors ligne) de bout en bout : quelles étapes, dans quel ordre, pour quels documents ?</p>
+<p><strong>Volet 2 — Chunking différencié.</strong> Le même découpage pour les 5 types de documents serait une erreur. Proposez une stratégie <strong>par type de document</strong> (taille, frontières, cas des tableaux, cas des tickets question/réponse, cas des codes d’erreur).</p>
+<p><strong>Volet 3 — Métadonnées.</strong> Définissez le schéma de métadonnées : quels champs, et pour quel usage (filtrage, citation, gestion des contradictions entre changelogs et fiches anciennes) ?</p>
+<p><strong>Volet 4 — Requête.</strong> Dessinez le pipeline de requête (en ligne) pour la question <em>« Le client a l’erreur ERR-4471 sur la version 12.3, que faire ? »</em>. Pourquoi une recherche <strong>purement vectorielle</strong> risque-t-elle d’échouer sur cette question précise ? Que proposez-vous ?</p>
+<p><strong>Volet 5 — Cadrage du prompt.</strong> Rédigez l’instruction système que vous donneriez au modèle au moment de la génération (3–5 lignes), en incluant : la restriction au contexte fourni, l’exigence de citations, et le comportement en cas d’absence de réponse.</p>
+<p><strong>Volet 6 — Plan de test.</strong> Proposez 3 questions de test qui vérifieraient chacune un risque différent (une pour les codes exacts, une pour les contradictions de version, une pour l’absence d’information).</p>
+<h3>Corrigé indicatif</h3>
+<p><strong>Volet 1.</strong> Collecte → conversion en texte propre (PDF → texte, en conservant la structure des titres et des tableaux) → découpage en chunks selon la stratégie du volet 2 → attachement des métadonnées → calcul de l’embedding de chaque chunk (le sens devient géométrie) → indexation dans la base vectorielle + index lexical (mots-clés) en parallèle. Ré-ingestion planifiée à chaque nouvelle note de version.</p>
+<p><strong>Volet 2.</strong></p>
+<ul>
+<li><em>Fiches produit</em> : 1 fiche = 1 à 3 chunks, découpe sur les sections ; <strong>tableaux de compatibilité entiers</strong>, jamais coupés.</li>
+<li><em>Tickets résolus</em> : <strong>1 ticket = 1 chunk</strong> (la paire question/réponse est l’unité de sens ; séparer la question de sa réponse détruit la valeur). Filtrer les tickets de mauvaise qualité avant ingestion.</li>
+<li><em>Manuel 300 pages</em> : découpe sur la hiérarchie chapitre → section → sous-section, chunks de 300–800 tokens ⚠ avec chevauchement de 10–20 % ⚠ ; préfixer chaque chunk de son fil d’Ariane (« Chapitre 4 &gt; Export &gt; Formats supportés ») pour qu’il reste autonome.</li>
+<li><em>Notes de version</em> : 1 note = 1 chunk si courte ; découpe par rubrique sinon ; la <strong>date et le numéro de version en métadonnées obligatoires</strong>.</li>
+<li><em>Codes d’erreur</em> : <strong>1 code = 1 chunk</strong> (petit, autonome), avec le code lui-même répété dans le texte et en métadonnée.</li>
+<li>Toute réponse qui applique une taille unique à tout le corpus doit être challengée au débrief.</li>
+</ul>
+<p><strong>Volet 3.</strong> <code>source_type</code> (fiche / ticket / manuel / changelog / code_erreur), <code>produit</code>, <code>version_produit</code>, <code>date</code>, <code>chapitre_section</code>, <code>code_erreur</code> (si applicable), <code>qualite</code> (pour les tickets). Usages : filtrer par version (« ne récupérer que les documents ≤ 12.3 » ou privilégier les plus récents), citer la source exacte dans la réponse, <strong>résoudre les contradictions en donnant priorité au changelog le plus récent</strong> — règle exprimable grâce à <code>date</code> + <code>source_type</code>.</p>
+<p><strong>Volet 4.</strong> Question → embedding → recherche vectorielle top-k <strong>+ recherche par mots-clés</strong> sur <code>ERR-4471</code> (et filtre métadonnée <code>version_produit</code>) → fusion des résultats → assemblage du prompt → génération. Risque du vectoriel pur : <code>ERR-4471</code> est une chaîne arbitraire sans contenu sémantique ; son embedding est quasi indistinguable de celui d’<code>ERR-4472</code>. La recherche lexicale (exacte) trouve le bon code à coup sûr → <strong>recherche hybride</strong> indispensable ici.</p>
+<p><strong>Volet 5.</strong> Exemple attendu :</p>
+<blockquote>
+<p>« Tu es l’assistant du support client. Réponds <strong>uniquement</strong> à partir des extraits fournis ci-dessous. Cite systématiquement la source de chaque affirmation (nom du document et section). Si les extraits ne contiennent pas la réponse, réponds : “Je ne trouve pas cette information dans la documentation fournie” et suggère de reformuler ou de vérifier le document source. En cas de contradiction entre deux extraits, privilégie le plus récent et signale la contradiction. »</p>
+</blockquote>
+<p><strong>Volet 6.</strong> Exemples :</p>
+<ol>
+<li><em>Code exact</em> : « Que signifie ERR-4471 ? » → vérifie que l’hybride retrouve le bon code (et pas ERR-4417).</li>
+<li><em>Contradiction</em> : « Le module export est-il compatible SSO ? » quand une fiche de 2024 dit non et le changelog 12.2 dit oui → vérifie la priorité au plus récent et le signalement.</li>
+<li><em>Absence</em> : « Quelle est la politique tarifaire pour les ONG ? » (absente du corpus) → vérifie le <strong>refus élégant</strong> au lieu d’une invention.</li>
+</ol>
+<hr>
+<h2>Exercice 3 — Autopsie d’un RAG qui échoue</h2>
+<p><strong>Durée :</strong> 15 minutes · <strong>Format :</strong> individuel puis mise en commun</p>
+<h3>Contexte</h3>
+<p>Vous auditez le RAG interne d’une entreprise. Pour chaque incident ci-dessous, on vous donne : la question, les chunks récupérés (résumés), et la réponse générée. <strong>Diagnostiquez : la faute est-elle à la récupération ou à la génération ? Que corriger ?</strong></p>
+<h3>Incident A</h3>
+<ul>
+<li><strong>Question :</strong> « Quel est le délai de rétractation pour un contrat signé en ligne ? »</li>
+<li><strong>Chunks récupérés :</strong> [1] procédure de signature électronique ; [2] archivage des contrats ; [3] modèle d’e-mail de relance commerciale.</li>
+<li><strong>Réponse :</strong> « Le délai de rétractation est de 14 jours. » <em>(exact en droit français, mais absent des chunks)</em></li>
+</ul>
+<h3>Incident B</h3>
+<ul>
+<li><strong>Question :</strong> « Quelle est la procédure d’escalade pour l’incident P1 ? »</li>
+<li><strong>Chunks récupérés :</strong> [1] définition des priorités P1–P4 ; [2] procédure d’escalade P1 complète ; [3] annuaire d’astreinte.</li>
+<li><strong>Réponse :</strong> « En cas de P1, prévenez votre manager sous 4 heures. » <em>(le chunk 2 dit : sous 15 minutes, l’astreinte, pas le manager)</em></li>
+</ul>
+<h3>Incident C</h3>
+<ul>
+<li><strong>Question :</strong> « Combien de jours de congé paternité chez nous en 2026 ? »</li>
+<li><strong>Chunks récupérés :</strong> [1] accord congés 2022 (28 jours) ; [2] page intranet 2021 ; [3] FAQ RH 2022.</li>
+<li><strong>Réponse :</strong> « 28 jours, selon l’accord congés. » <em>(un avenant 2025 porte le congé à 32 jours ; il n’a jamais été ingéré)</em></li>
+</ul>
+<h3>Incident D</h3>
+<ul>
+<li><strong>Question :</strong> « Le produit AlphaSync gère-t-il la norme ISO 27001 ? » (ISO = Organisation internationale de normalisation)</li>
+<li><strong>Chunks récupérés :</strong> [1] fiche AlphaSync — sécurité ; [2] fiche BetaSync — certifications (mentionne ISO 27001) ; [3] communiqué de presse générique.</li>
+<li><strong>Réponse :</strong> « Oui, AlphaSync est certifié ISO 27001. » <em>(c’est BetaSync qui l’est)</em></li>
+</ul>
+<h3>Questions</h3>
+<ol>
+<li>Pour chaque incident : <strong>récupération ou génération ?</strong> Justifiez en une phrase.</li>
+<li>Pour chaque incident : <strong>une action corrective concrète.</strong></li>
+<li>Question de synthèse : quel réflexe systématique de débogage ces quatre cas illustrent-ils ?</li>
+</ol>
+<h3>Corrigé indicatif</h3>
+<p><strong>Incident A — Récupération défaillante + cadrage absent.</strong> Les chunks sont hors sujet ; le modèle a répondu depuis sa mémoire interne (la réponse est juste par chance, mais le système est incontrôlable). Corrections : améliorer la récupération (le document juridique pertinent est-il indexé ? le découpage est-il bon ?) <strong>et</strong> ajouter l’instruction « réponds uniquement à partir du contexte » — sans elle, on ne peut pas distinguer une réponse sourcée d’une réponse inventée.</p>
+<p><strong>Incident B — Génération défaillante.</strong> La récupération a parfaitement fonctionné (le chunk 2 contient la bonne procédure) ; le modèle a mal restitué. C’est le cas le plus rare mais il existe. Corrections : renforcer le prompt (exiger la citation textuelle de la procédure), tester un modèle plus capable, réduire le bruit dans le contexte (le chunk 3 était-il utile ?).</p>
+<p><strong>Incident C — Récupération défaillante : document manquant.</strong> Le modèle a correctement utilisé les chunks fournis — qui étaient tous périmés. Aucun modèle ne peut retrouver un avenant jamais ingéré. Corrections : processus de mise à jour de l’index (ré-ingestion à chaque nouvel accord) ; métadonnée <code>date</code> + privilégier les documents récents ; alerte sur l’âge des sources citées.</p>
+<p><strong>Incident D — Récupération partiellement défaillante + génération fautive.</strong> La récupération a mélangé deux produits (chunk BetaSync récupéré pour une question AlphaSync) et le modèle a fusionné les informations sans distinguer les sources. Corrections : métadonnée <code>produit</code> + filtrage à la récupération ; instruction de génération exigeant d’attribuer chaque affirmation à sa source ; test de non-confusion entre produits aux noms proches.</p>
+<p><strong>Synthèse attendue :</strong> avant d’accuser le modèle, <strong>toujours inspecter les chunks récupérés</strong>. Trois incidents sur quatre viennent de la récupération (hors sujet, périmée, ou mal filtrée). Le débogage d’un RAG commence côté récupération : les bons documents sont-ils dans l’index, bien découpés, bien filtrés, et effectivement récupérés ?</p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

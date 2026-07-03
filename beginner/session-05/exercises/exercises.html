@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercices — beginner/session-05</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Débutant 🟢 · Session 5</span>
+  <div class="kind">✏️ Exercices</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/beginner/session-05/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercices — Session 5 🟢</h1>
+<h1>« L’IA qui voit, entend et crée »</h1>
+<p><strong>Programme :</strong> Applied AI — Niveau Débutant · Instructeur : Yann Isola
+<strong>Matériel :</strong> papier + crayon. Accès à un outil d’IA générative pour l’exercice 3 (version « sans écran » fournie).</p>
+<hr>
+<h2>Exercice 1 — Décris l’image pour une IA aveugle 👁</h2>
+<p><strong>Durée : 15 min · En binômes</strong></p>
+<h3>L’idée</h3>
+<p>Une IA de génération d’images ne « voit » pas ce que vous avez en tête : elle ne connaît que les <strong>mots</strong> de votre description (le <em>prompt</em>). Cet exercice vous met à sa place… et vous apprend à écrire de bonnes descriptions.</p>
+<h3>Déroulé</h3>
+<p><strong>Étape 1 (5 min) :</strong> Le joueur A choisit en secret une image simple (fournie par l’instructeur, ou une image de son choix : un paysage, une scène, un animal dans un décor). Le joueur B ne la voit pas.</p>
+<p><strong>Étape 2 (5 min) :</strong> Le joueur A décrit l’image <strong>uniquement avec des mots</strong>, comme s’il écrivait un prompt pour une IA. Le joueur B dessine ce qu’il comprend (un dessin rapide et moche, c’est parfait !). Interdit de regarder le dessin de B en cours de route — une IA n’a pas de deuxième chance non plus.</p>
+<p><strong>Étape 3 (5 min) :</strong> Comparez le dessin et l’image d’origine. Discutez :</p>
+<ul>
+<li>Qu’est-ce qui manquait dans la description ? (couleurs ? positions ? tailles ? ambiance ?)</li>
+<li>Réécrivez ensemble une description « version 2 » qui aurait donné un meilleur résultat.</li>
+</ul>
+<h3>Ce qu’il faut retenir</h3>
+<p>Une bonne description pour une IA précise : <strong>le sujet</strong> (quoi ?), <strong>l’action</strong> (il fait quoi ?), <strong>le décor</strong> (où ?), <strong>le style et l’ambiance</strong> (réaliste ? dessin animé ? jour ? nuit ?). Plus c’est précis, plus le résultat correspond à ce que vous imaginez. C’est exactement le métier de « bien prompter ».</p>
+<h3>Grille d’auto-évaluation du prompt (à cocher)</h3>
+<ul>
+<li class="task-list-item"><input type="checkbox" id="cb3"> J’ai nommé le sujet principal</li>
+<li class="task-list-item"><input type="checkbox" id="cb4"> J’ai décrit ce qu’il fait</li>
+<li class="task-list-item"><input type="checkbox" id="cb5"> J’ai décrit le décor / l’arrière-plan</li>
+<li class="task-list-item"><input type="checkbox" id="cb6"> J’ai donné les couleurs ou l’ambiance</li>
+<li class="task-list-item"><input type="checkbox" id="cb7"> J’ai précisé le style (photo, dessin, peinture…)</li>
+</ul>
+<hr>
+<h2>Exercice 2 — Le défi du détective deepfake 🕵</h2>
+<p><strong>Durée : 15 min · En petits groupes (3-4)</strong></p>
+<h3>L’idée</h3>
+<p>Apprendre à repérer les contenus créés par IA — et surtout, adopter les bons réflexes <strong>même quand l’image est parfaite</strong>.</p>
+<h3>Partie A — La chasse aux indices (5 min)</h3>
+<p>L’instructeur projette une série d’images (ou utilisez le <strong>jeu du détective</strong> de la page web de la session). Pour chaque image, votre groupe vote : <strong>RÉEL</strong> ou <strong>IA</strong> ?</p>
+<p>Notez pour chaque image l’indice qui vous a décidés :</p>
+<table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Vote (Réel / IA)</th>
+<th>Indice décisif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Partie B — La check-list du détective (5 min)</h3>
+<p>En groupe, classez ces indices en deux familles : 👁 <strong>indices visuels</strong> (dans l’image) et 🧠 <strong>indices de contexte</strong> (autour de l’image) :</p>
+<p>mains bizarres · compte anonyme qui publie · texte illisible en arrière-plan · aucune autre source n’en parle · reflets incohérents dans les lunettes · l’image provoque une émotion très forte · dents ou oreilles étranges · publication qui tombe « trop bien » (élection, scandale…) · arrière-plan flou et déformé · média connu et fiable</p>
+<p><strong>Question piège :</strong> dans un an, les indices visuels marcheront-ils encore aussi bien ? Lesquels resteront valables pour toujours ? ⚠</p>
+<h3>Partie C — Le scénario (5 min)</h3>
+<p>Votre groupe reçoit ce scénario :</p>
+<blockquote>
+<p><em>Vous recevez sur votre téléphone une vidéo où une célébrité annonce quelque chose d’incroyable. Un ami vous presse : « Partage, vite !! »</em></p>
+</blockquote>
+<p>Écrivez en 3 lignes ce que vous faites, dans l’ordre, <strong>avant</strong> de partager (ou pas).</p>
+<h3>Ce qu’il faut retenir</h3>
+<p>Les défauts visuels des deepfakes disparaissent au fil des progrès de l’IA ⚠. Les réflexes qui restent valables pour toujours : <strong>vérifier la source, recouper l’information, se méfier de ses émotions fortes</strong>. Un détective moderne vérifie <em>autour</em> de l’image autant que <em>dans</em> l’image.</p>
+<hr>
+<h2>Exercice 3 — Mon mini-studio IA 🎨🎵</h2>
+<p><strong>Durée : 25-30 min · Seul ou en binôme · Projet créatif</strong></p>
+<h3>L’idée</h3>
+<p>Vous devenez un mini-studio de création : vous allez produire une petite œuvre en combinant <strong>au moins deux contenus</strong> créés (ou conçus) avec l’IA, puis la présenter.</p>
+<h3>Mission</h3>
+<p>Choisissez un thème parmi (ou inventez le vôtre, validé par l’instructeur) :</p>
+<ul>
+<li>🚀 « Une carte postale de l’an 3000 »</li>
+<li>🐉 « L’animal fantastique de notre classe »</li>
+<li>🌍 « Une affiche pour protéger la planète »</li>
+<li>🎬 « La bande-annonce d’un film qui n’existe pas »</li>
+</ul>
+<h3>Version A — Avec accès aux outils IA ⚠</h3>
+<ol>
+<li><strong>Image :</strong> écrivez un prompt soigné (utilisez la grille de l’exercice 1) et générez une image avec l’outil indiqué par l’instructeur. Vous avez droit à <strong>3 essais maximum</strong> — améliorez votre prompt entre chaque essai et gardez une trace de vos 3 versions.</li>
+<li><strong>Texte :</strong> demandez à une IA de texte un slogan, un mini-poème ou un synopsis de 3 phrases accompagnant votre image.</li>
+<li><strong>Bonus son :</strong> si un outil de musique est disponible ⚠, décrivez la musique d’ambiance de votre œuvre (style, instruments, tempo) et générez 30 secondes.</li>
+<li><strong>Assemblez</strong> le tout (une page, une diapo ou simplement côte à côte).</li>
+</ol>
+<h3>Version B — Sans écran (tout aussi valable !)</h3>
+<ol>
+<li><strong>Image :</strong> écrivez le prompt parfait pour votre image (5 lignes max) et <strong>dessinez</strong> rapidement ce que l’IA produirait selon vous — y compris ses erreurs probables (mains ? texte ? détails ?).</li>
+<li><strong>Texte :</strong> écrivez vous-même le slogan, puis écrivez le prompt que vous auriez donné à l’IA pour l’obtenir.</li>
+<li><strong>Son :</strong> décrivez en 3 lignes la musique que vous demanderiez à une IA musicale (style, instruments, ambiance, tempo).</li>
+</ol>
+<h3>Présentation (1 minute par studio)</h3>
+<p>Structure imposée :</p>
+<ol>
+<li><strong>Ce que j’ai demandé</strong> (mon prompt)</li>
+<li><strong>Ce que j’ai obtenu</strong> (montrer)</li>
+<li><strong>Ce que j’ai dû corriger</strong> (l’écart entre l’idée et le résultat)</li>
+</ol>
+<h3>Règles d’or du studio 📜</h3>
+<ul>
+<li>❌ Jamais le visage, le nom ou la voix d’une <strong>personne réelle</strong> sans son accord (camarades, profs, célébrités : interdit).</li>
+<li><input type="checkbox" id="cb1" checked> On dit toujours que c’est fait avec l’IA — un créateur honnête ne fait pas passer l’IA pour sa propre main.</li>
+<li><input type="checkbox" id="cb2" checked> L’IA propose, <strong>vous</strong> décidez : le choix, le tri et les corrections, c’est votre travail de créateur.</li>
+</ul>
+<h3>Ce qu’il faut retenir</h3>
+<p>Créer avec l’IA, ce n’est pas appuyer sur un bouton : c’est <strong>décrire précisément, évaluer le résultat, corriger, recommencer</strong>. L’idée, le goût et la responsabilité restent humains.</p>
+<hr>
+<h2>Pour aller plus loin (à la maison, facultatif)</h2>
+<ul>
+<li>Activez les <strong>sous-titres automatiques</strong> sur une vidéo YouTube et comptez les erreurs sur 2 minutes : la reconnaissance vocale est bonne, mais pas parfaite. Sur quels mots se trompe-t-elle ? (noms propres, mots techniques, quand on parle vite…)</li>
+<li>Demandez à un proche s’il connaît les arnaques par <strong>voix clonée</strong> — expliquez-lui comment s’en protéger (rappeler la personne sur son vrai numéro, convenir d’un mot de code en famille).</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

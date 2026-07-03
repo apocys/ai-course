@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Guide du professeur — advanced/session-06</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Avancé 🔴 · Session 6</span>
+  <div class="kind">📝 Guide du professeur</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/advanced/session-06/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Guide Professeur — Session 6 : Claude Code &amp; CI/CD</h1>
+<p><strong>Programme :</strong> Applied AI — Niveau Avancé (préparation certification <em>Claude Certified Architect</em>)
+<strong>Instructeur :</strong> Yann Isola
+<strong>Durée :</strong> 2 heures 30 (150 minutes)
+<strong>Modules couverts :</strong> Chapitres 5 et 13 du guide de référence — Claude Code, outils intégrés, intégration continue</p>
+<hr>
+<h2>1. Vue d’ensemble de la session</h2>
+<h3>Objectifs pédagogiques</h3>
+<p>À la fin de cette session, chaque participant doit être capable de :</p>
+<ol>
+<li><strong>Définir Claude Code</strong> : un assistant de codage <em>agentique</em> (agentic coding assistant) qui s’exécute dans le terminal, capable de lire, modifier et exécuter du code de manière autonome dans un périmètre de permissions contrôlé.</li>
+<li><strong>Structurer un fichier <code>CLAUDE.md</code> efficace</strong> : vue d’ensemble du projet, conventions, commandes courantes, pièges connus (gotchas) — et expliquer pourquoi ce fichier est <em>le levier n°1</em> de la qualité des sorties.</li>
+<li><strong>Configurer le répertoire <code>.claude/</code></strong> : <code>settings.json</code> (outils autorisés via <code>allowedTools</code>), commandes personnalisées (<code>.claude/commands/</code>), hooks.</li>
+<li><strong>Maîtriser le modèle de permissions</strong> : allow/deny par outil, motifs d’auto-acceptation (auto-accept patterns), principe du moindre privilège appliqué à un agent de codage.</li>
+<li><strong>Concevoir un système de hooks</strong> : événements de cycle de vie (<code>PreToolCall</code>, <code>PostToolCall</code>, <code>Notification</code>, <code>Stop</code>) pour l’automatisation personnalisée — audit, garde-fous, notifications.</li>
+<li><strong>Exécuter Claude Code en mode headless</strong> (sans interface, non interactif) avec <code>--print</code> / <code>-p</code> pour l’intégrer dans un pipeline CI/CD (Continuous Integration / Continuous Deployment, intégration et déploiement continus).</li>
+<li><strong>Concevoir trois patterns d’intégration CI/CD</strong> : revue automatique de PR (Pull Request, demande de fusion), génération de tests, mise à jour de documentation.</li>
+<li><strong>Cartographier les outils intégrés</strong> (Chapitre 13) : <code>Read</code>, <code>Write</code>, <code>Edit</code>, <code>MultiEdit</code>, <code>Bash</code>, <code>Glob</code>, <code>Grep</code>, <code>LS</code>, <code>TodoRead</code>, <code>TodoWrite</code>, <code>WebFetch</code>, <code>mcp__*</code> — et associer chaque outil à son niveau de risque et son besoin de permission.</li>
+<li><strong>Gérer les coûts</strong> : commande <code>/cost</code>, mise en cache des prompts (prompt caching) dans les sessions longues, <code>/compact</code> pour compresser le contexte.</li>
+</ol>
+<h3>Prérequis</h3>
+<ul>
+<li>Sessions 1 à 5 du niveau Avancé (notamment : architecture d’agents, tool calling, MCP — Model Context Protocol, protocole de contexte de modèle).</li>
+<li>Aisance en ligne de commande (terminal, shell bash ou équivalent).</li>
+<li>Notions de Git et de CI/CD : savoir ce qu’est une PR, un pipeline, un runner.</li>
+<li>Idéalement : avoir déjà installé Claude Code (<code>npm install -g @anthropic-ai/claude-code</code> ⚠ <em>vérifier la commande d’installation actuelle avant la session, elle peut évoluer</em>).</li>
+</ul>
+<h3>Positionnement certification</h3>
+<p>Cette session couvre un domaine <strong>fortement pondéré</strong> dans l’examen <em>Claude Certified Architect</em> : la configuration d’environnements agentiques et leur industrialisation. Les questions d’examen types portent sur :</p>
+<ul>
+<li>le choix des outils à autoriser dans un contexte donné (scénarios de moindre privilège) ;</li>
+<li>l’ordre et la sémantique des hooks ;</li>
+<li>la différence entre mode interactif et mode headless ;</li>
+<li>la structure canonique d’un <code>CLAUDE.md</code>.</li>
+</ul>
+<p>Insistez auprès des participants : <strong>l’examen teste le jugement d’architecte, pas la mémorisation de flags</strong>. Chaque partie du cours se termine par une « question type certification » — utilisez-les.</p>
+<h3>Matériel nécessaire</h3>
+<ul>
+<li>Vidéoprojecteur + slides (<code>slides/slides.md</code>).</li>
+<li>Page web interactive (<code>webpage/index.html</code>) — <strong>hors ligne</strong> : constructeur de <code>CLAUDE.md</code>, concepteur de pipeline CI/CD, configurateur de permissions.</li>
+<li>Feuilles d’exercices (<code>exercises/exercises.md</code>).</li>
+<li>Quiz (<code>quiz/quiz.md</code>).</li>
+<li><strong>Fortement recommandé :</strong> chaque participant avec un terminal et Claude Code installé. Prévoyez un dépôt Git d’exercice cloné à l’avance (n’importe quel petit projet avec tests fera l’affaire).</li>
+</ul>
+<h3>Message central de la session</h3>
+<blockquote>
+<p>« Claude Code n’est pas un chatbot qui parle de code : c’est un <strong>agent</strong> qui agit sur votre dépôt, dans un périmètre que <strong>vous</strong> définissez. Le fichier <code>CLAUDE.md</code> est son cerveau contextuel, <code>settings.json</code> est sa cage, les hooks sont vos caméras de surveillance, et le mode headless en fait un employé de votre pipeline. »</p>
+</blockquote>
+<p>Répétez cette métaphore en quatre temps (cerveau / cage / caméras / employé) — elle structure toute la session.</p>
+<h3>Fil conducteur narratif</h3>
+<p>Toute la session s’appuie sur <strong>un projet fil rouge unique</strong> : <code>facturation-api</code>, une API de facturation fictive en Python avec des tests pytest. Chaque concept est illustré sur ce même projet :</p>
+<ul>
+<li>Le <code>CLAUDE.md</code> décrit <code>facturation-api</code>.</li>
+<li>Les permissions sont calibrées pour <code>facturation-api</code>.</li>
+<li>Le pipeline CI/CD révise les PR de <code>facturation-api</code>.</li>
+</ul>
+<p>La répétition du même contexte ancre les concepts et prépare aux questions de scénario de la certification.</p>
+<hr>
+<h2>2. Déroulé minute par minute</h2>
+<table>
+<thead>
+<tr>
+<th>Horaire</th>
+<th>Durée</th>
+<th>Séquence</th>
+<th>Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00 – 0:05</td>
+<td>5 min</td>
+<td>Accueil, rappel Session 5, objectifs, enjeu certification</td>
+<td>Slides 1–3</td>
+</tr>
+<tr>
+<td>0:05 – 0:25</td>
+<td>20 min</td>
+<td><strong>Partie A — Claude Code : anatomie d’un agent de terminal</strong></td>
+<td>Slides 4–8 + démo live</td>
+</tr>
+<tr>
+<td>0:25 – 0:45</td>
+<td>20 min</td>
+<td><strong>Partie B — <a href="http://CLAUDE.md">CLAUDE.md</a> : le cerveau contextuel</strong></td>
+<td>Slides 9–12 + constructeur web</td>
+</tr>
+<tr>
+<td>0:45 – 1:05</td>
+<td>20 min</td>
+<td><strong>Exercice 1 : Rédiger un <a href="http://CLAUDE.md">CLAUDE.md</a></strong></td>
+<td>Feuille d’exercices + constructeur web</td>
+</tr>
+<tr>
+<td>1:05 – 1:10</td>
+<td>5 min</td>
+<td>☕ Pause courte</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1:10 – 1:30</td>
+<td>20 min</td>
+<td><strong>Partie C — Permissions &amp; outils intégrés : la cage</strong></td>
+<td>Slides 13–18 + configurateur web</td>
+</tr>
+<tr>
+<td>1:30 – 1:45</td>
+<td>15 min</td>
+<td><strong>Partie D — Hooks : les caméras de surveillance</strong></td>
+<td>Slides 19–22</td>
+</tr>
+<tr>
+<td>1:45 – 2:00</td>
+<td>15 min</td>
+<td><strong>Exercice 3 (démarrage) : Concevoir un système de hooks</strong></td>
+<td>Feuille d’exercices</td>
+</tr>
+<tr>
+<td>2:00 – 2:15</td>
+<td>15 min</td>
+<td><strong>Partie E — Mode headless &amp; CI/CD : l’employé du pipeline</strong></td>
+<td>Slides 23–27 + concepteur de pipeline web</td>
+</tr>
+<tr>
+<td>2:15 – 2:25</td>
+<td>10 min</td>
+<td><strong>Exercice 2 (cadrage) : Pipeline CI/CD avec Claude Code</strong> — lancement, finition à la maison</td>
+<td>Feuille d’exercices</td>
+</tr>
+<tr>
+<td>2:25 – 2:30</td>
+<td>5 min</td>
+<td>Quiz éclair + Exit Tickets + annonce Session 7</td>
+<td>Slides 28–30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note de flexibilité :</strong> l’Exercice 2 (CI/CD complet) est le plus long — il est conçu pour être <em>cadré en séance et terminé à la maison</em>. Si vous prenez du retard, compressez la Partie D à 10 minutes (montrez uniquement <code>PreToolCall</code> et <code>Stop</code>), mais ne sacrifiez <strong>jamais</strong> la Partie C (permissions) : c’est le cœur du modèle de sécurité et le sujet le plus piégeux à l’examen.</p>
+<hr>
+<h2>3. Notes pédagogiques détaillées par séquence</h2>
+<h3>0:00 – 0:05 | Accueil et cadrage</h3>
+<p><strong>Quoi dire :</strong></p>
+<blockquote>
+<p>« Jusqu’ici, vous avez conçu des agents <em>dans</em> des applications. Aujourd’hui, on retourne la table : l’agent, c’est votre collègue de terminal. Il lit votre code, le modifie, lance vos tests. Et à la fin de la session, il travaillera tout seul dans votre pipeline CI/CD, la nuit, pendant que vous dormez. La question de la session n’est pas “est-ce que c’est possible ?” — c’est “comment garder le contrôle ?”. »</p>
+</blockquote>
+<p>Annoncez l’enjeu certification : ce chapitre pèse lourd à l’examen. Distribuez le plan.</p>
+<hr>
+<h3>0:05 – 0:25 | Partie A — Claude Code : anatomie d’un agent de terminal</h3>
+<p><strong>Concepts clés :</strong></p>
+<ol>
+<li>
+<p><strong>Définition.</strong> Claude Code est un assistant de codage agentique en ligne de commande. « Agentique » signifie : il ne se contente pas de répondre, il <strong>boucle</strong> — lit des fichiers, propose des modifications, exécute des commandes, observe les résultats, corrige. C’est la boucle agentique de la Session 3, incarnée dans le terminal.</p>
+</li>
+<li>
+<p><strong>Démarrage d’un projet.</strong> La commande <code>/init</code> inspecte le dépôt et <strong>génère un premier <code>CLAUDE.md</code></strong> automatiquement. Insistez : c’est un <em>brouillon</em> — un bon architecte le retravaille toujours (transition vers la Partie B).</p>
+</li>
+<li>
+<p><strong>Interaction en langage naturel.</strong> On ne tape pas des commandes rigides : « corrige le bug de calcul de TVA dans <code>invoice.py</code> et ajoute un test » est une instruction valide. Claude Code planifie, ouvre les bons fichiers (via <code>Glob</code>/<code>Grep</code>), édite (via <code>Edit</code>/<code>MultiEdit</code>), teste (via <code>Bash</code>).</p>
+</li>
+<li>
+<p><strong>Éditions multi-fichiers.</strong> Contrairement à l’autocomplétion classique, Claude Code raisonne à l’échelle du dépôt : un renommage de fonction peut toucher 12 fichiers en une seule tâche.</p>
+</li>
+<li>
+<p><strong>Slash commands intégrées :</strong></p>
+<ul>
+<li><code>/init</code> — génère le <code>CLAUDE.md</code> initial ;</li>
+<li><code>/compact</code> — compresse l’historique de conversation pour libérer du contexte (résumé automatique) ;</li>
+<li><code>/cost</code> — affiche la consommation de tokens et le coût de la session ;</li>
+<li><code>/review</code> — lance une revue de code ;</li>
+<li>commandes <strong>personnalisées</strong> dans <code>.claude/commands/*.md</code> — un fichier Markdown = une commande (ex. <code>.claude/commands/deploy-check.md</code> devient <code>/deploy-check</code>).</li>
+</ul>
+</li>
+</ol>
+<p><strong>Démo live (8 min) :</strong> sur le projet <code>facturation-api</code>, lancez <code>claude</code>, puis <code>/init</code>, montrez le <code>CLAUDE.md</code> généré. Demandez ensuite en langage naturel : « liste les fichiers de test et dis-moi ce qui n’est pas couvert ». Montrez les demandes de permission qui apparaissent — c’est le teaser parfait de la Partie C.</p>
+<p><strong>Piège pédagogique :</strong> certains participants penseront que Claude Code « voit » tout le dépôt en permanence. Faux : il <strong>explore</strong> à la demande (via <code>Glob</code>, <code>Grep</code>, <code>Read</code>). Le contexte est construit incrémentalement — d’où l’importance du <code>CLAUDE.md</code> qui, lui, est chargé systématiquement.</p>
+<p><strong>Question type certification :</strong> « Un développeur constate que Claude Code ignore les conventions de nommage de l’équipe. Quelle est la première action corrective ? » → Documenter les conventions dans <code>CLAUDE.md</code> (pas : répéter l’instruction à chaque prompt, ni : changer de modèle).</p>
+<hr>
+<h3>0:25 – 0:45 | Partie B — <a href="http://CLAUDE.md">CLAUDE.md</a> : le cerveau contextuel</h3>
+<p><strong>Concepts clés :</strong></p>
+<ol>
+<li>
+<p><strong>Ce que c’est.</strong> Un fichier Markdown à la racine du projet, <strong>chargé automatiquement au début de chaque session</strong>. C’est l’équivalent projet du message système : des instructions permanentes, versionnées avec le code, partagées par toute l’équipe.</p>
+</li>
+<li>
+<p><strong>Structure canonique (à faire noter) :</strong></p>
+<ul>
+<li><strong>Vue d’ensemble du projet</strong> — quoi, pour qui, stack technique. 3 à 5 lignes.</li>
+<li><strong>Conventions</strong> — style de code, nommage, structure des dossiers, langue des commentaires.</li>
+<li><strong>Commandes courantes</strong> — comment lancer les tests, le linter, le build, le serveur local. <em>Exactes et copiables.</em></li>
+<li><strong>Pièges connus (gotchas)</strong> — « le module X a une API trompeuse », « ne jamais toucher au dossier <code>migrations/</code> à la main », « les tests d’intégration exigent Docker ».</li>
+</ul>
+</li>
+<li>
+<p><strong>Pourquoi ça marche.</strong> Chaque instruction dans <code>CLAUDE.md</code> économise des dizaines de corrections en aval. Analogie : c’est le document d’onboarding d’un nouveau développeur — sauf que ce développeur le relit <em>à chaque session</em>, intégralement, sans jamais l’oublier.</p>
+</li>
+<li>
+<p><strong>Anti-patterns à dénoncer :</strong></p>
+<ul>
+<li>Le <code>CLAUDE.md</code> de 800 lignes : il consomme du contexte à chaque session et dilue les instructions critiques. Cible : <strong>moins de 150 lignes</strong>, dense.</li>
+<li>Les généralités (« écris du code propre ») : zéro valeur. Chaque ligne doit être <em>spécifique au projet</em>.</li>
+<li>Le fichier périmé : commandes qui ne marchent plus = l’agent perd confiance… non, correction : <em>vous</em> perdez du temps, car l’agent exécute des commandes cassées. Traitez <code>CLAUDE.md</code> comme du code : revue, mise à jour, responsabilité.</li>
+</ul>
+</li>
+<li>
+<p><strong>Hiérarchie.</strong> Il peut exister un <code>CLAUDE.md</code> global (niveau utilisateur, <code>~/.claude/CLAUDE.md</code>) et des <code>CLAUDE.md</code> par sous-dossier pour les monorepos. Le plus spécifique complète le plus général.</p>
+</li>
+</ol>
+<p><strong>Activité (5 min) :</strong> projetez le <strong>constructeur de <a href="http://CLAUDE.md">CLAUDE.md</a></strong> de la page web. Remplissez-le en direct avec la salle pour <code>facturation-api</code>. Générez le fichier, critiquez-le ensemble : qu’est-ce qui manque ? Qu’est-ce qui est trop vague ?</p>
+<p><strong>Question type certification :</strong> « Quelle section de <a href="http://CLAUDE.md">CLAUDE.md</a> a le plus d’impact sur la réduction des erreurs d’exécution de commandes ? » → Les commandes courantes exactes (l’agent n’a pas à deviner <code>npm test</code> vs <code>pnpm test</code> vs <code>make test</code>).</p>
+<hr>
+<h3>0:45 – 1:05 | Exercice 1 — Rédiger un <a href="http://CLAUDE.md">CLAUDE.md</a></h3>
+<p>Voir feuille d’exercices. Les participants rédigent un <code>CLAUDE.md</code> complet pour un projet décrit dans l’énoncé (ou leur propre projet s’ils en ont un). Le constructeur web peut servir d’échafaudage, mais exigez une passe manuelle de densification.</p>
+<p><strong>Critères de correction (annoncez-les) :</strong></p>
+<ul>
+<li>Les 4 sections canoniques présentes.</li>
+<li>Commandes copiables-collables, pas de pseudo-commandes.</li>
+<li>Au moins 2 gotchas réels et spécifiques.</li>
+<li>Moins de 100 lignes.</li>
+</ul>
+<p><strong>Circulation :</strong> repérez les fichiers « génériques » (qui pourraient décrire n’importe quel projet) et challengez : « si je donne ce fichier à un autre binôme, saura-t-il que ce n’est pas son projet ? Si non, tout est à réécrire. »</p>
+<hr>
+<h3>1:10 – 1:30 | Partie C — Permissions &amp; outils intégrés : la cage</h3>
+<p><strong>C’est la partie la plus importante de la session.</strong> Ralentissez.</p>
+<p><strong>Concepts clés :</strong></p>
+<ol>
+<li>
+<p><strong>Le catalogue d’outils intégrés (Chapitre 13).</strong> Faites construire le tableau avec la salle, par niveau de risque croissant :</p>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Fonction</th>
+<th>Risque</th>
+<th>Permission typique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Read</code></td>
+<td>Lire un fichier</td>
+<td>Faible (fuite d’info possible)</td>
+<td>Souvent auto-accepté</td>
+</tr>
+<tr>
+<td><code>LS</code></td>
+<td>Lister un répertoire</td>
+<td>Faible</td>
+<td>Auto-accepté</td>
+</tr>
+<tr>
+<td><code>Glob</code></td>
+<td>Trouver des fichiers par motif</td>
+<td>Faible</td>
+<td>Auto-accepté</td>
+</tr>
+<tr>
+<td><code>Grep</code></td>
+<td>Chercher dans les contenus</td>
+<td>Faible</td>
+<td>Auto-accepté</td>
+</tr>
+<tr>
+<td><code>TodoRead</code> / <code>TodoWrite</code></td>
+<td>Gérer la liste de tâches interne</td>
+<td>Négligeable</td>
+<td>Auto-accepté</td>
+</tr>
+<tr>
+<td><code>WebFetch</code></td>
+<td>Récupérer une page web</td>
+<td>Moyen (exfiltration, contenu non fiable)</td>
+<td>Validation recommandée</td>
+</tr>
+<tr>
+<td><code>Write</code></td>
+<td>Créer/écraser un fichier</td>
+<td>Élevé</td>
+<td>Validation</td>
+</tr>
+<tr>
+<td><code>Edit</code> / <code>MultiEdit</code></td>
+<td>Modifier un/plusieurs fichiers</td>
+<td>Élevé</td>
+<td>Validation ou motifs ciblés</td>
+</tr>
+<tr>
+<td><code>Bash</code></td>
+<td>Exécuter une commande shell</td>
+<td><strong>Critique</strong></td>
+<td>Validation systématique ou liste blanche fine</td>
+</tr>
+<tr>
+<td><code>mcp__*</code></td>
+<td>Outils MCP externes (serveurs Model Context Protocol)</td>
+<td>Variable — dépend du serveur</td>
+<td>Au cas par cas</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Le modèle allow/deny.</strong> Dans <code>.claude/settings.json</code>, la clé <code>allowedTools</code> définit ce qui est autorisé sans confirmation. La granularité descend jusqu’au <strong>motif de commande</strong> : <code>Bash(npm test)</code> autorise exactement <code>npm test</code>, <code>Bash(git diff:*)</code> autorise les variantes de <code>git diff</code>. Tout ce qui n’est pas explicitement permis déclenche une demande de confirmation interactive — ou un <strong>refus en mode headless</strong> (point crucial pour la Partie E).</p>
+</li>
+<li>
+<p><strong>Exemple canonique à projeter :</strong></p>
+</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [
+      &quot;Read&quot;, &quot;Glob&quot;, &quot;Grep&quot;, &quot;LS&quot;,
+      &quot;Bash(npm test:*)&quot;,
+      &quot;Bash(git diff:*)&quot;,
+      &quot;Bash(git log:*)&quot;,
+      &quot;Edit&quot;
+    ],
+    &quot;deny&quot;: [
+      &quot;Bash(rm:*)&quot;,
+      &quot;Bash(git push:*)&quot;,
+      &quot;WebFetch&quot;
+    ]
+  }
+}
+</code></pre>
+<p>⚠ <em>La syntaxe exacte du fichier de settings évolue avec les versions de Claude Code — vérifiez la documentation officielle avant la session et adaptez la slide si nécessaire. La <strong>logique</strong> (allow explicite, deny prioritaire, motifs par préfixe) est stable et c’est elle qui est testée en certification.</em></p>
+<ol start="4">
+<li>
+<p><strong>Principe d’architecte :</strong> le <code>deny</code> l’emporte toujours sur le <code>allow</code>. On raisonne en trois cercles : <em>lecture libre</em> (explorer ne coûte rien), <em>écriture surveillée</em> (modifications validées ou ciblées), <em>exécution verrouillée</em> (le shell est une surface d’attaque totale — <code>Bash</code> non contraint équivaut à donner un accès SSH).</p>
+</li>
+<li>
+<p><strong>Ce que Claude Code ne peut PAS faire :</strong> sortir du répertoire de travail sans permission, exécuter quoi que ce soit sans passer par ses outils déclarés, masquer une action (tout appel d’outil est visible et journalisable via hooks). Mais rappelez le vecteur d’attaque n°1 : l’<strong>injection de prompt</strong> via le contenu lu (un commentaire de code malveillant, une page <code>WebFetch</code> piégée peuvent contenir des instructions). Les permissions sont la défense : même manipulé, l’agent ne peut pas exécuter ce qui est refusé.</p>
+</li>
+</ol>
+<p><strong>Activité (5 min) :</strong> configurateur de permissions de la page web. Scénario : « Claude Code doit faire de la revue de code en CI, lecture seule + commentaires ». La salle choisit les outils, la page génère le <code>settings.json</code>. Réponse attendue : Read/Glob/Grep/LS seulement, tout le reste en deny.</p>
+<p><strong>Question type certification :</strong> « Un pipeline CI utilise Claude Code en headless pour générer des tests. Quel ensemble minimal d’outils faut-il autoriser ? » → Read, Glob, Grep, LS (exploration), Write ou Edit (créer les fichiers de test), <code>Bash(pytest:*)</code> ou équivalent (vérifier que les tests passent). Rien d’autre. Chaque outil superflu est un point perdu.</p>
+<hr>
+<h3>1:30 – 1:45 | Partie D — Hooks : les caméras de surveillance</h3>
+<p><strong>Concepts clés :</strong></p>
+<ol>
+<li>
+<p><strong>Définition.</strong> Un hook est un script <strong>à vous</strong> que Claude Code exécute automatiquement à des moments précis du cycle de vie. Contrairement au prompt (que le modèle peut mal interpréter), un hook est <strong>déterministe</strong> : il s’exécute toujours, exactement comme écrit.</p>
+</li>
+<li>
+<p><strong>Les quatre événements :</strong></p>
+<ul>
+<li><code>PreToolCall</code> — <em>avant</em> chaque appel d’outil. Peut <strong>bloquer</strong> l’appel (garde-fou). Ex. : refuser tout <code>Bash</code> contenant <code>DROP TABLE</code>.</li>
+<li><code>PostToolCall</code> — <em>après</em> chaque appel d’outil. Ne bloque pas, mais observe et réagit. Ex. : lancer le formateur de code après chaque <code>Edit</code>.</li>
+<li><code>Notification</code> — quand Claude Code a besoin d’une attention humaine (demande de permission, question). Ex. : envoyer un message Slack.</li>
+<li><code>Stop</code> — quand l’agent termine sa réponse/sa tâche. Ex. : jouer un son, déclencher la suite du pipeline, archiver le journal de session.</li>
+</ul>
+</li>
+<li>
+<p><strong>Cas d’usage d’architecte (les trois familles) :</strong></p>
+<ul>
+<li><strong>Garde-fous</strong> (PreToolCall) : politiques de sécurité <em>inviolables</em>, complémentaires aux permissions — les permissions disent <em>quels</em> outils, les hooks disent <em>quelles utilisations</em> de ces outils.</li>
+<li><strong>Automatisation qualité</strong> (PostToolCall) : lint/format automatique, vérification que les fichiers modifiés compilent.</li>
+<li><strong>Observabilité</strong> (tous) : journal d’audit complet de chaque action de l’agent — exigence fréquente en environnement régulé. Reliez au contexte des participants : dans une banque, ce journal est ce que l’auditeur demandera.</li>
+</ul>
+</li>
+<li>
+<p><strong>Sémantique de blocage :</strong> un hook <code>PreToolCall</code> qui sort avec un code d’échec (et/ou un message) <strong>empêche l’appel</strong> et renvoie l’explication au modèle, qui peut ajuster sa stratégie. C’est un dialogue, pas juste un mur.</p>
+</li>
+</ol>
+<p><strong>À dire :</strong></p>
+<blockquote>
+<p>« Retenez la division du travail : <code>CLAUDE.md</code> = ce que l’agent <em>devrait</em> faire (persuasion). Permissions = ce qu’il <em>peut</em> faire (capacité). Hooks = ce qui se passe <em>quand il agit</em> (contrôle et réaction). Un architecte certifié sait choisir le bon niveau : on ne met pas dans le prompt ce qui doit être un hook, et on ne met pas dans un hook ce qui doit être une permission. »</p>
+</blockquote>
+<p><strong>Question type certification :</strong> « L’équipe sécurité exige qu’aucune commande contenant <code>curl</code> vers un domaine externe ne soit jamais exécutée, même si l’utilisateur l’approuve. Prompt, permission ou hook ? » → Hook <code>PreToolCall</code> (inspection du contenu de la commande + blocage inconditionnel). Une permission <code>deny Bash(curl:*)</code> est aussi défendable — excellente occasion de débattre : la permission bloque <em>tout</em> curl, le hook permet une logique fine (curl interne OK, externe non).</p>
+<hr>
+<h3>1:45 – 2:00 | Exercice 3 (démarrage) — Concevoir un système de hooks</h3>
+<p>Voir feuille d’exercices. Travail sur papier/éditeur : concevoir les hooks d’un environnement régulé. Pas besoin d’exécuter — l’exercice évalue le <strong>design</strong> : choix de l’événement, logique de filtrage, action.</p>
+<p><strong>Circulation :</strong> l’erreur classique est de tout mettre en <code>PreToolCall</code>. Poussez à justifier : « pourquoi ce contrôle <em>avant</em> plutôt qu’<em>après</em> ? Qu’est-ce que ça coûte en latence ? »</p>
+<hr>
+<h3>2:00 – 2:15 | Partie E — Mode headless &amp; CI/CD : l’employé du pipeline</h3>
+<p><strong>Concepts clés :</strong></p>
+<ol>
+<li>
+<p><strong>Le mode headless.</strong> <code>claude -p &quot;instruction&quot;</code> (ou <code>--print</code>) exécute la tâche <strong>sans interface interactive</strong> : Claude Code reçoit l’instruction, agit, imprime le résultat, se termine. Code de sortie exploitable par le pipeline.</p>
+</li>
+<li>
+<p><strong>Conséquence critique :</strong> en headless, <strong>personne ne clique sur “autoriser”</strong>. Toutes les permissions doivent être pré-accordées dans <code>settings.json</code> (ou via les flags de permission en ligne de commande). Un outil non autorisé = action refusée = tâche potentiellement incomplète. D’où la règle d’or : <em>calibrer les permissions headless au strict nécessaire de la tâche, et rien de plus</em> — c’est un agent sans surveillance humaine.</p>
+</li>
+<li>
+<p><strong>Les trois patterns d’intégration à connaître pour la certification :</strong></p>
+<p><strong>a) Revue automatique de PR.</strong> Déclencheur : ouverture/mise à jour d’une PR. Le job checkout le code, lance <code>claude -p &quot;Révise ce diff : bugs, sécurité, conventions du CLAUDE.md. Formate en Markdown.&quot;</code> avec des permissions <strong>lecture seule</strong> + <code>Bash(git diff:*)</code>. La sortie est postée en commentaire de PR via l’API de la forge (GitHub/GitLab). <em>Point d’architecte : la revue IA complète la revue humaine, elle ne la remplace pas — configurez-la comme non bloquante au début.</em></p>
+<p><strong>b) Génération de tests.</strong> Déclencheur : baisse de couverture ou demande manuelle. Permissions : lecture + <code>Write</code> (limité au dossier <code>tests/</code> si possible via hook !) + <code>Bash(pytest:*)</code>. Le job commit les tests sur une branche et ouvre une PR — <strong>jamais de push direct sur main</strong>. <em>Voilà un mariage parfait permission + hook : <code>Write</code> autorisé, hook <code>PreToolCall</code> qui vérifie que le chemin commence par <code>tests/</code>.</em></p>
+<p><strong>c) Mise à jour de documentation.</strong> Déclencheur : merge sur main. Claude Code compare le code et la doc, met à jour les sections périmées, ouvre une PR de doc. Permissions : lecture + <code>Edit</code> sur <code>docs/</code>.</p>
+</li>
+<li>
+<p><strong>Gestion des coûts en CI :</strong></p>
+<ul>
+<li>Chaque run consomme des tokens : suivez <code>/cost</code> en interactif, et en CI, plafonnez (limite de tours, timeout du job).</li>
+<li>Le <strong>prompt caching</strong> (mise en cache des préfixes de prompt) réduit fortement le coût des sessions longues : le <code>CLAUDE.md</code> et le contexte stable sont mis en cache, seul le nouveau contenu est facturé au tarif plein. ⚠ <em>Les tarifs et taux de réduction du cache évoluent — donnez l’ordre de grandeur (« le token en cache coûte une fraction du token normal ») et renvoyez à la grille tarifaire du jour.</em></li>
+<li><code>/compact</code> en session interactive longue : résume l’historique pour éviter l’engorgement du contexte (et la dégradation de qualité qui va avec).</li>
+</ul>
+</li>
+<li>
+<p><strong>Anti-pattern à clouer au mur :</strong> <code>--dangerously-skip-permissions</code> (ou tout équivalent « autorise tout ») dans un pipeline connecté à des secrets de production. Si vous devez l’utiliser, c’est dans un conteneur jetable, sans réseau sortant, sans secrets. Un architecte qui met « autorise tout » dans un runner CI avec des credentials AWS a raté sa certification <em>et</em> son audit de sécurité.</p>
+</li>
+</ol>
+<p><strong>Activité (5 min) :</strong> concepteur de pipeline de la page web. Construisez en direct le flux PR → revue Claude → tests → déploiement, en configurant chaque étape (permissions, blocant/non-blocant).</p>
+<p><strong>Question type certification :</strong> « En mode headless, Claude Code s’arrête sans terminer car un outil est refusé. Cause la plus probable ? » → Permission manquante dans <code>settings.json</code> : en headless il n’y a pas de confirmation interactive possible.</p>
+<hr>
+<h3>2:15 – 2:25 | Exercice 2 (cadrage) — Pipeline CI/CD</h3>
+<p>Lancez l’exercice 2 : lecture de l’énoncé ensemble, choix du pattern par binôme, écriture du squelette de workflow. La finition (workflow YAML complet + settings.json + hook) se fait à la maison. Annoncez que les productions seront relues en début de Session 7.</p>
+<hr>
+<h3>2:25 – 2:30 | Clôture</h3>
+<ul>
+<li><strong>Quiz éclair</strong> : 3 questions orales tirées du quiz (Q2, Q5, Q9 recommandées).</li>
+<li><strong>Exit ticket</strong> : chaque participant écrit <em>une</em> décision d’architecture de la session qu’il appliquerait dès demain dans son organisation.</li>
+<li><strong>Annonce Session 7</strong> et rappel : Exercice 2 à terminer, il sera relu.</li>
+</ul>
+<hr>
+<h2>4. Questions fréquentes des participants (et réponses)</h2>
+<p><strong>« Claude Code peut-il détruire mon dépôt ? »</strong>
+Avec des permissions par défaut : non — les actions d’écriture et d’exécution demandent confirmation, et Git vous protège (tout est réversible avant push). Avec « autorise tout » et sans Git : oui, comme n’importe quel script auquel vous donnez les clés. La réponse d’architecte : ce n’est pas une question de confiance dans le modèle, c’est une question de périmètre de permissions.</p>
+<p><strong>« Pourquoi ne pas tout mettre dans <a href="http://CLAUDE.md">CLAUDE.md</a> plutôt que dans des hooks ? »</strong>
+Parce que <code>CLAUDE.md</code> est de la <em>persuasion</em> : le modèle suit les instructions avec une très haute probabilité, mais pas une garantie. Un hook est du <em>code</em> : il s’exécute à 100 %. Les politiques de sécurité vont dans les hooks/permissions ; les préférences et conventions vont dans <code>CLAUDE.md</code>.</p>
+<p><strong>« Le mode headless est-il le même binaire ? »</strong>
+Oui — même outil, flag <code>-p</code>/<code>--print</code>. Ce qui change : pas d’interactivité, donc pas de confirmations, donc pré-configuration obligatoire.</p>
+<p><strong>« Que valent les revues de PR par IA ? »</strong>
+Excellentes pour : bugs évidents, incohérences de convention, oublis (gestion d’erreur, cas limites), fautes de documentation. Limitées pour : pertinence métier, choix d’architecture de fond. D’où la recommandation : non bloquantes, en complément de l’humain.</p>
+<p><strong>« Et les outils MCP (<code>mcp__*</code>) ? »</strong>
+Chaque serveur MCP connecté expose ses outils sous le préfixe <code>mcp__nomserveur__nomoutil</code>. Ils entrent dans le même modèle allow/deny. Règle d’architecte : auditer chaque serveur MCP comme une dépendance de sécurité (qui l’a écrit ? que fait-il vraiment ?) avant de l’autoriser — c’était l’objet de la Session 5.</p>
+<hr>
+<h2>5. Barème et corrigés synthétiques</h2>
+<ul>
+<li><strong>Exercice 1 (<a href="http://CLAUDE.md">CLAUDE.md</a>)</strong> : /10 — 4 sections (4 pts), commandes exactes (2 pts), 2+ gotchas spécifiques (2 pts), concision &lt; 100 lignes (2 pts).</li>
+<li><strong>Exercice 2 (CI/CD)</strong> : /15 — pattern correctement choisi et justifié (3 pts), workflow fonctionnellement plausible (4 pts), <code>settings.json</code> au moindre privilège (4 pts), gestion d’échec/coûts (2 pts), aucune faute de sécurité rédhibitoire (2 pts). <strong>Faute rédhibitoire = « autorise tout » avec secrets : plafonne la note à 7.</strong></li>
+<li><strong>Exercice 3 (hooks)</strong> : /10 — bon événement pour chaque besoin (4 pts), logique de filtrage réaliste (3 pts), justification prompt vs permission vs hook (3 pts).</li>
+<li><strong>Quiz</strong> : /10, corrigé en annexe du quiz. Seuil indicatif de préparation certification : <strong>8/10</strong>.</li>
+</ul>
+<hr>
+<h2>6. Pour aller plus loin (à mentionner en clôture)</h2>
+<ul>
+<li>Documentation officielle Claude Code (référence des settings, hooks et flags — à consulter <em>à jour</em>, l’outil évolue vite ⚠).</li>
+<li>Guide de référence du cours, chapitres 5 et 13.</li>
+<li>Exercice bonus : brancher un hook <code>Notification</code> sur le canal de messagerie de l’équipe et mesurer le temps de réaction moyen aux demandes de permission.</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

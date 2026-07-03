@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercices — intermediate/session-01</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Intermédiaire 🟡 · Session 1</span>
+  <div class="kind">✏️ Exercices</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/intermediate/session-01/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercices — Session 1 : Fondements : Transformers &amp; Tokenisation</h1>
+<p><strong>Programme :</strong> Applied AI — Niveau Intermédiaire
+<strong>Instructeur :</strong> Yann Isola
+<strong>Session :</strong> 1 / Module 1</p>
+<p>Trois exercices de difficulté croissante. Les corrigés détaillés figurent après chaque exercice — ne les consultez qu’après avoir cherché !</p>
+<hr>
+<h2>Exercice 1 — Safari tokens 🔍 (pratique)</h2>
+<p><strong>Difficulté :</strong> ★☆☆
+<strong>Durée :</strong> 10 minutes (8 min d’exploration + 2 min de mise en commun)
+<strong>Matériel :</strong> la page web interactive de la session (onglet « Tokeniseur ») ou un tokeniseur en ligne.
+<strong>Format :</strong> individuel ou en binôme.</p>
+<h3>Consignes</h3>
+<p>Vous allez explorer comment un modèle découpe réellement le texte. Tapez chacune des entrées suivantes dans le tokeniseur et notez vos observations dans le tableau.</p>
+<ol>
+<li><code>le chat</code></li>
+<li><code>anticonstitutionnellement</code></li>
+<li><code>ChatGPT</code></li>
+<li><code>2024</code> puis <code>20240115</code></li>
+<li><code>bonjour</code> puis <code>bonjuor</code> (avec la faute de frappe)</li>
+<li>Une phrase de votre métier (jargon inclus) — par exemple un terme technique de votre secteur.</li>
+</ol>
+<p>Pour chaque entrée, remplissez :</p>
+<table>
+<thead>
+<tr>
+<th>Entrée</th>
+<th>Nombre de tokens</th>
+<th>Le découpage vous surprend-il ? Pourquoi ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<h3>Questions de synthèse</h3>
+<p><strong>Q1.</strong> Quels types de textes produisent PEU de tokens par caractère ? Lesquels en produisent BEAUCOUP ?</p>
+<p><strong>Q2.</strong> Un collègue vous dit : « J’ai demandé au modèle d’écrire “anticonstitutionnellement” à l’envers, il s’est trompé. Cette IA est nulle. » Que lui répondez-vous, en une ou deux phrases, en utilisant ce que vous venez d’observer ?</p>
+<p><strong>Q3.</strong> (Bonus) Votre entreprise paie l’API (interface de programmation applicative) d’un fournisseur d’IA au token. Vous rédigez vos prompts en français. Quelle conséquence budgétaire tirez-vous de vos observations ?</p>
+<hr>
+<h3><input type="checkbox" id="cb1" checked> Corrigé — Exercice 1</h3>
+<p><strong>Observations attendues :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Entrée</th>
+<th>Observation typique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>le chat</code></td>
+<td>2 tokens environ — mots très fréquents = 1 token chacun (l’espace est souvent inclus dans le token suivant).</td>
+</tr>
+<tr>
+<td><code>anticonstitutionnellement</code></td>
+<td>Mot rare et long → découpé en plusieurs fragments (ex. <code>anti</code> / <code>constitution</code> / <code>nelle</code> / <code>ment</code> — le découpage exact varie selon le tokeniseur ⚠).</td>
+</tr>
+<tr>
+<td><code>ChatGPT</code></td>
+<td>Souvent 2–3 tokens (ex. <code>Chat</code> / <code>G</code> / <code>PT</code>) : les noms propres récents ou les mélanges majuscules/minuscules sont fragmentés.</td>
+</tr>
+<tr>
+<td><code>2024</code> vs <code>20240115</code></td>
+<td><code>2024</code> peut être 1 token (fréquent) ; <code>20240115</code> est découpé en fragments arbitraires (<code>2024</code> / <code>01</code> / <code>15</code> ou autre). Explique les erreurs sur les manipulations de chaînes de chiffres.</td>
+</tr>
+<tr>
+<td><code>bonjour</code> vs <code>bonjuor</code></td>
+<td>Le mot correct = 1 token ; la faute de frappe explose en 2–4 fragments. Le tokeniseur ne « connaît » que les séquences fréquentes.</td>
+</tr>
+<tr>
+<td>Jargon métier</td>
+<td>Plus le terme est rare dans le corpus d’entraînement, plus il est fragmenté.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Q1 — Réponse modèle :</strong> Peu de tokens : le texte courant, les mots fréquents de la langue, l’anglais standard. Beaucoup de tokens : mots rares, jargon, fautes de frappe, suites de chiffres, code, langues peu représentées dans les données d’entraînement.</p>
+<p><strong>Q2 — Réponse modèle :</strong> « Le modèle ne voit pas les lettres : il voit des blocs de plusieurs caractères (tokens). Inverser un mot lettre par lettre exige un accès aux caractères individuels qu’il n’a pas nativement — c’est une limite structurelle de la tokenisation, pas un signe de “bêtise” générale. Sur des tâches où les tokens suffisent (résumer, rédiger, traduire), le même modèle excelle. »</p>
+<p><strong>Q3 — Réponse modèle (bonus) :</strong> Le français est généralement découpé en plus de tokens que l’anglais pour un contenu équivalent (les tokeniseurs sont optimisés sur des corpus majoritairement anglophones ⚠). Conséquences : coût API supérieur à contenu égal, et fenêtre de contexte consommée plus vite. Pistes : prompts concis, éventuellement composants système en anglais quand c’est acceptable, et surveillance de la consommation réelle de tokens.</p>
+<p><strong>Critères de réussite :</strong> l’exercice est réussi si le participant a constaté par lui-même (1) que fréquence ⇒ moins de tokens, (2) qu’un même contenu peut coûter des nombres de tokens très différents, (3) et sait relier le comptage de lettres raté à l’opacité des tokens.</p>
+<hr>
+<h2>Exercice 2 — Le jeu des analogies vectorielles 🧭 (conceptuel)</h2>
+<p><strong>Difficulté :</strong> ★★☆
+<strong>Durée :</strong> 8 minutes (6 min en binôme + 2 min de correction collective)
+<strong>Matériel :</strong> papier/stylo. Aucun ordinateur nécessaire.
+<strong>Format :</strong> binômes.</p>
+<h3>Rappel du principe</h3>
+<p>Dans l’espace des embeddings, les relations de sens sont des <strong>directions</strong> : <code>roi − homme + femme ≈ reine</code> signifie que la « flèche » qui va de <em>homme</em> à <em>femme</em> est la même que celle qui va de <em>roi</em> à <em>reine</em>.</p>
+<h3>Partie A — Complétez les analogies</h3>
+<p>Pour chaque ligne, trouvez le mot manquant ET nommez la « direction de sens » utilisée (ex. : masculin→féminin, pays→capitale…).</p>
+<ol>
+<li><code>Paris − France + Japon ≈ ?</code></li>
+<li><code>marcher − marche + mange ≈ ?</code> <em>(indice : pensez aux formes verbales)</em></li>
+<li><code>chaton − chat + chien ≈ ?</code></li>
+<li><code>pilote − avion + navire ≈ ?</code></li>
+<li><code>Berlin − Allemagne + Italie ≈ ?</code></li>
+</ol>
+<h3>Partie B — Créez vos propres analogies</h3>
+<p>Inventez <strong>deux</strong> analogies de la forme <code>A − B + C ≈ D</code> :</p>
+<ul>
+<li>une issue de la langue courante ;</li>
+<li>une issue de VOTRE domaine professionnel (finance, droit, santé, marketing…).</li>
+</ul>
+<p>Pour chacune, nommez la direction de sens.</p>
+<h3>Partie C — La question piège</h3>
+<p><code>avocat − tribunal + salade ≈ ?</code> … Cette « équation » a-t-elle un sens ? Que nous apprend ce cas sur les limites des embeddings <strong>statiques</strong> (un vecteur unique par mot) et sur l’intérêt de l’<strong>attention</strong> vue en cours ?</p>
+<hr>
+<h3><input type="checkbox" id="cb2" checked> Corrigé — Exercice 2</h3>
+<p><strong>Partie A :</strong></p>
+<ol>
+<li><strong>Tokyo</strong> — direction : pays → capitale.</li>
+<li><strong>manger</strong> <em>(ou « mange » selon l’interprétation)</em> — direction : forme conjuguée → infinitif (relation morphologique). Réponse acceptée : toute forme montrant que la direction « conjugué→infinitif » appliquée à « mange » donne « manger ».</li>
+<li><strong>chiot</strong> — direction : adulte → petit de l’animal.</li>
+<li><strong>capitaine</strong> <em>(ou « marin/skipper », accepter si justifié)</em> — direction : véhicule → personne qui le conduit.</li>
+<li><strong>Rome</strong> — direction : pays → capitale (même direction qu’en 1 et 5 : c’est le point clé — LA MÊME flèche fonctionne pour tous les couples pays/capitale).</li>
+</ol>
+<p><strong>Partie B — exemples de réponses valables :</strong></p>
+<ul>
+<li>Langue courante : <code>voir − vu + pris ≈ prendre</code> (participe→infinitif) ; <code>grand − plus grand + plus petit ≈ petit</code> (comparatif).</li>
+<li>Professionnel : <code>action − dividende + obligation ≈ coupon</code> (instrument → revenu associé) ; <code>diagnostic − médecin + avocat ≈ consultation juridique</code> (professionnel → acte) ; <code>prospect − marketing + recrutement ≈ candidat</code> (domaine → cible).</li>
+<li><strong>Critère de correction :</strong> la réponse est correcte si la MÊME relation lie A→B et D→C. Faites verbaliser la direction : c’est la compétence visée.</li>
+</ul>
+<p><strong>Partie C — Réponse modèle :</strong> L’équation est bancale parce que « avocat » a deux sens (métier / fruit) : un embedding <strong>statique</strong> ne peut donner qu’UN vecteur, qui mélange les deux sens — le résultat est un point flou entre le champ juridique et le champ alimentaire. C’est précisément ce que corrige l’<strong>attention</strong> dans les transformers : la représentation de « avocat » devient <strong>contextuelle</strong> — tirée vers le fruit si « salade » est dans le contexte, vers le juriste si « tribunal » l’est. Moralité : embeddings = position de départ ; attention = ajustement au contexte.</p>
+<p><strong>Critères de réussite :</strong> le participant sait (1) résoudre une analogie en identifiant la direction, (2) en construire une, (3) expliquer pourquoi l’ambiguïté lexicale nécessite l’attention.</p>
+<hr>
+<h2>Exercice 3 — Triage : quelle étape du pipeline ? 🏗️ (application)</h2>
+<p><strong>Difficulté :</strong> ★★★
+<strong>Durée :</strong> 15 minutes (10 min en petits groupes + 5 min de correction) — peut être donné en devoir à la maison si le temps manque.
+<strong>Matériel :</strong> papier/stylo.
+<strong>Format :</strong> groupes de 3–4.</p>
+<h3>Contexte</h3>
+<p>Vous êtes consultant·e IA. Six clients vous exposent leur situation. Pour chacune, déterminez <strong>quelle notion du cours</strong> est en jeu et <strong>quelle réponse</strong> vous leur donnez. Les notions mobilisables : <em>pré-entraînement, post-entraînement/RLHF (apprentissage par renforcement à partir de retours humains), fine-tuning, inférence &amp; bande passante mémoire, tokenisation, lois d’échelle.</em></p>
+<p><strong>Scénario 1.</strong> Un cabinet juridique : « Le modèle généraliste rédige bien, mais il n’utilise jamais nos formulations contractuelles maison ni notre plan type. Faut-il entraîner notre propre modèle à partir de zéro ? »</p>
+<p><strong>Scénario 2.</strong> Une banque : « Notre chatbot répond correctement mais TROP LENTEMENT aux heures de pointe. Notre prestataire propose de doubler la puissance de calcul des serveurs. Bonne idée ? »</p>
+<p><strong>Scénario 3.</strong> Une startup : « Notre assistant donne parfois des réponses factuellement bonnes mais sèches, parfois limite désagréables avec les clients. Le savoir est là, le ton ne va pas. »</p>
+<p><strong>Scénario 4.</strong> Un e-commerçant : « Le modèle échoue à valider nos références produit du type “REF-88472-XL-2024” : il inverse des chiffres, en oublie. Pourtant il rédige des fiches produit impeccables ! »</p>
+<p><strong>Scénario 5.</strong> Un directeur innovation : « Les fournisseurs sortent des modèles toujours plus gros et annoncent à l’avance leurs performances. Comment peuvent-ils promettre des résultats sur un modèle pas encore entraîné ? Marketing mensonger ? »</p>
+<p><strong>Scénario 6.</strong> Un service client international : « Nos coûts d’API ont augmenté de 40 % depuis qu’on a basculé nos prompts de l’anglais vers le français et le polonais, à volume de demandes égal. Le fournisseur nous facture-t-il en douce ? »</p>
+<h3>Pour chaque scénario, produisez :</h3>
+<ol>
+<li>La <strong>notion du cours</strong> concernée (une ligne).</li>
+<li>Le <strong>diagnostic</strong> en 1–2 phrases.</li>
+<li>La <strong>recommandation</strong> concrète en 1–2 phrases.</li>
+</ol>
+<hr>
+<h3><input type="checkbox" id="cb3" checked> Corrigé — Exercice 3</h3>
+<p><strong>Scénario 1 — Fine-tuning.</strong>
+<em>Diagnostic :</em> le modèle possède déjà la compétence générale (acquise au pré-entraînement) ; il lui manque la spécialisation maison — cas d’école du fine-tuning (l’« onboarding en entreprise »).
+<em>Recommandation :</em> surtout PAS d’entraînement from scratch (coût de dizaines à centaines de millions ⚠, données massives requises). Options par coût croissant : (a) instructions + exemples dans le prompt, (b) fine-tuning d’un modèle existant sur un corpus de contrats maison. Commencer par (a), passer à (b) si insuffisant.</p>
+<p><strong>Scénario 2 — Inférence &amp; bande passante mémoire.</strong>
+<em>Diagnostic :</em> l’inférence est gouvernée par la bande passante mémoire (chaque token généré exige de faire transiter tous les paramètres du modèle), pas par la puissance de calcul. Doubler le calcul risque de ne presque rien changer.
+<em>Recommandation :</em> examiner plutôt : un modèle plus petit pour les demandes simples (moins de paramètres à déplacer = plus rapide), du matériel à mémoire plus rapide (HBM — High Bandwidth Memory, mémoire à haute bande passante), des réponses plus courtes, ou des techniques d’optimisation d’inférence proposées par le prestataire. Exiger du prestataire un diagnostic du goulot réel avant de payer.</p>
+<p><strong>Scénario 3 — Post-entraînement / RLHF.</strong>
+<em>Diagnostic :</em> problème typique d’alignement du comportement, pas de connaissances : c’est le rôle du post-entraînement (l’« école de finition »). Le RLHF (apprentissage par renforcement à partir de retours humains) façonne ton, utilité et politesse à partir de préférences humaines.
+<em>Recommandation :</em> à l’échelle d’un client : d’abord corriger via les instructions système (ton attendu, exemples de bonnes réponses) ; si insuffisant, choisir un modèle dont le post-entraînement correspond mieux à l’usage, ou affiner sur des paires de réponses préférées si le fournisseur le permet.</p>
+<p><strong>Scénario 4 — Tokenisation.</strong>
+<em>Diagnostic :</em> « REF-88472-XL-2024 » est découpé en tokens arbitraires ; le modèle manipule des blocs opaques, pas des caractères — d’où inversions et oublis sur les chaînes de type référence, alors que la rédaction (tâche au niveau des tokens) reste excellente.
+<em>Recommandation :</em> ne pas confier la validation caractère par caractère au modèle seul : la déléguer à du code classique (expression régulière, comparaison exacte) et réserver le modèle à la rédaction. Règle générale : ce qui exige une précision au caractère près relève de l’outil programmatique.</p>
+<p><strong>Scénario 5 — Lois d’échelle.</strong>
+<em>Diagnostic :</em> pas du marketing mensonger : les lois d’échelle montrent que la performance (mesurée par la qualité de prédiction) évolue de façon régulière et prévisible avec les paramètres, les données et le calcul. Les laboratoires extrapolent ces courbes avant d’entraîner.
+<em>Recommandation :</em> expliquer au directeur que la prédiction porte sur des métriques statistiques agrégées ; l’apparition de capacités précises est moins prévisible (émergence par paliers) et les benchmarks publicitaires méritent toujours une vérification sur VOS cas d’usage.</p>
+<p><strong>Scénario 6 — Tokenisation (efficacité multilingue).</strong>
+<em>Diagnostic :</em> aucune facturation cachée : les tokeniseurs, optimisés sur des corpus majoritairement anglophones, découpent le français et surtout le polonais en davantage de tokens à contenu égal (⚠ ratio variable selon les tokeniseurs). Facturé au token, le même volume coûte donc plus cher.
+<em>Recommandation :</em> mesurer le ratio tokens/mot réel par langue, compresser les instructions système (voire les garder en anglais si acceptable), comparer les fournisseurs — certains tokeniseurs récents sont plus efficaces sur les langues européennes (⚠ évolutif).</p>
+<p><strong>Barème indicatif (pour correction en groupe) :</strong> 1 point par notion correctement identifiée, 1 point par diagnostic exact, 1 point par recommandation actionnable — 18 points au total. À partir de 13/18 : très bonne maîtrise du module.</p>
+<hr>
+<p><em>Exercices — Applied AI, Niveau Intermédiaire, Session 1. © Yann Isola. Version 1.0.</em></p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

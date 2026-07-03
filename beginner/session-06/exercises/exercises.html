@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercices — beginner/session-06</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Débutant 🟢 · Session 6</span>
+  <div class="kind">✏️ Exercices</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/beginner/session-06/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercices — Session 6 🟢 « L’IA et l’éthique »</h1>
+<p><strong>Programme :</strong> Applied AI — Niveau Débutant · <strong>Instructeur :</strong> Yann Isola
+<strong>Matériel :</strong> un crayon, votre téléphone (exercice 2), votre esprit critique (tous les exercices)</p>
+<hr>
+<h2>Exercice 1 — Détective des biais 🕵️</h2>
+<p><strong>Durée :</strong> 20 min · <strong>Format :</strong> seul ou en binôme · <strong>Difficulté :</strong> ⭐⭐</p>
+<p>Votre mission : dans chaque situation ci-dessous, une IA produit un résultat étrange ou injuste. À vous de jouer au détective : <strong>trouvez d’où vient le biais</strong> et <strong>proposez un remède</strong>.</p>
+<blockquote>
+<p>🔑 Rappel de la loupe du détective : une IA apprend des <strong>données</strong>. Quand elle déraille, la première question est toujours : <em>« Qu’y avait-il (ou pas) dans ses données d’entraînement ? »</em></p>
+</blockquote>
+<h3>Affaire n°1 : le savon distrait</h3>
+<p>Un distributeur de savon automatique (avec capteur) fonctionne parfaitement pour certaines personnes… mais ne détecte pas les mains des personnes à peau foncée.</p>
+<ol>
+<li>Quelle est votre hypothèse sur la cause ?</li>
+<li>Que faudrait-il changer pour corriger le problème ?</li>
+</ol>
+<h3>Affaire n°2 : le traducteur stéréotypé</h3>
+<p>Un traducteur automatique traduit depuis une langue où « docteur » et « infirmier » n’ont pas de genre. Résultat systématique : « <strong>il</strong> est docteur », « <strong>elle</strong> est infirmière ».</p>
+<ol>
+<li>L’IA a-t-elle « décidé » cela ? D’où vient ce réflexe ?</li>
+<li>Comment un traducteur pourrait-il présenter la traduction de façon plus juste ? (Indice : certains le font déjà — comment ?)</li>
+</ol>
+<h3>Affaire n°3 : la banque prudente… trop prudente</h3>
+<p>Une IA de crédit refuse plus souvent les demandes venant d’un certain quartier — même quand les personnes ont un bon salaire. L’IA n’a jamais reçu l’information « quartier »… mais elle connaît le code postal.</p>
+<ol>
+<li>Comment l’IA a-t-elle pu « deviner » le quartier alors qu’on ne le lui a pas donné directement ?</li>
+<li>Pourquoi ce cas serait-il classé « haut risque » par l’AI Act ?</li>
+<li>Que doit pouvoir faire la personne refusée ? (Pensez transparence…)</li>
+</ol>
+<h3>Affaire n°4 : le générateur d’images qui manque d’imagination</h3>
+<p>On demande à une IA de générer « une photo de PDG ». Sur 20 images, 19 montrent des hommes en costume. On demande « une personne qui fait le ménage » : presque que des femmes.</p>
+<ol>
+<li>D’où vient ce déséquilibre ?</li>
+<li>Est-ce grave ? Débattez : « ce ne sont que des images » vs « les images façonnent nos idées ».</li>
+</ol>
+<h3>🏆 Question bonus du chef-détective</h3>
+<p>Trouvez un point commun aux 4 affaires, et complétez la règle d’or :
+<em>« Une IA n’est jamais plus juste que ________________. »</em></p>
+<h3>Corrigé (à ne pas lire avant d’avoir cherché !)</h3>
+<details>
+<summary>Voir les pistes de correction</summary>
+<ul>
+<li><strong>Affaire 1 :</strong> le capteur (et/ou ses données de calibration) a surtout été testé sur des peaux claires. Remède : tester et calibrer sur toute la diversité des utilisateurs réels, avec des équipes de test diverses.</li>
+<li><strong>Affaire 2 :</strong> l’IA a appris sur des millions de textes humains où « docteur » est plus souvent associé au masculin. Elle reproduit la statistique, pas une vérité. Remède : proposer <strong>les deux traductions</strong> (« il/elle est docteur ») — certains traducteurs le font déjà.</li>
+<li><strong>Affaire 3 :</strong> le code postal est un <strong>indice indirect</strong> (on dit une « variable proxy ») : il est corrélé au quartier, donc parfois à l’origine sociale des habitants. L’IA trouve ces raccourcis toute seule. Haut risque car décision financière majeure sur une vie. La personne doit pouvoir obtenir une <strong>explication</strong> et un <strong>réexamen humain</strong>.</li>
+<li><strong>Affaire 4 :</strong> les images d’entraînement (photos du web, banques d’images) reflètent des décennies de stéréotypes. C’est grave à grande échelle : ces images alimentent à leur tour le web… que les prochaines IA utiliseront pour apprendre. Cercle vicieux possible.</li>
+<li><strong>Règle d’or :</strong> « …que les données qui l’ont nourrie. »</li>
+</ul>
+</details>
+<hr>
+<h2>Exercice 2 — Audit de vie privée de VOTRE téléphone 🔍📱</h2>
+<p><strong>Durée :</strong> 25 min (ou à la maison) · <strong>Format :</strong> individuel · <strong>Difficulté :</strong> ⭐⭐
+<strong>Complément :</strong> l’onglet « Vérificateur de vie privée » de la page web de la session.</p>
+<p>Aujourd’hui, l’inspecteur, c’est vous — et le suspect, c’est votre propre téléphone. Objectif : découvrir <strong>ce que vos applis savent de vous</strong>, et reprendre un peu de contrôle. Sans paniquer : on constate, on comprend, on ajuste.</p>
+<h3>Étape 1 — L’inventaire (5 min)</h3>
+<p>Listez vos <strong>5 applis les plus utilisées</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Appli</th>
+<th>Gratuite ?</th>
+<th>À votre avis, comment gagne-t-elle de l’argent ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.</td>
+<td><input type="checkbox" id="cb1"> oui <input type="checkbox" id="cb2"> non</td>
+<td></td>
+</tr>
+<tr>
+<td>2.</td>
+<td><input type="checkbox" id="cb3"> oui <input type="checkbox" id="cb4"> non</td>
+<td></td>
+</tr>
+<tr>
+<td>3.</td>
+<td><input type="checkbox" id="cb5"> oui <input type="checkbox" id="cb6"> non</td>
+<td></td>
+</tr>
+<tr>
+<td>4.</td>
+<td><input type="checkbox" id="cb7"> oui <input type="checkbox" id="cb8"> non</td>
+<td></td>
+</tr>
+<tr>
+<td>5.</td>
+<td><input type="checkbox" id="cb9"> oui <input type="checkbox" id="cb10"> non</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Étape 2 — La perquisition des autorisations (10 min)</h3>
+<p>Sur votre téléphone, ouvrez : <strong>Réglages → Confidentialité</strong> (iPhone) ou <strong>Paramètres → Sécurité et confidentialité → Gestionnaire d’autorisations</strong> (Android — le chemin exact varie selon les marques ⚠).</p>
+<p>Pour chacune de vos 5 applis, cochez ce à quoi elle a accès :</p>
+<table>
+<thead>
+<tr>
+<th>Appli</th>
+<th>📍 Position</th>
+<th>📸 Appareil photo</th>
+<th>🎤 Micro</th>
+<th>👥 Contacts</th>
+<th>🖼️ Photos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.</td>
+<td><input type="checkbox" id="cb11"></td>
+<td><input type="checkbox" id="cb12"></td>
+<td><input type="checkbox" id="cb13"></td>
+<td><input type="checkbox" id="cb14"></td>
+<td><input type="checkbox" id="cb15"></td>
+</tr>
+<tr>
+<td>2.</td>
+<td><input type="checkbox" id="cb16"></td>
+<td><input type="checkbox" id="cb17"></td>
+<td><input type="checkbox" id="cb18"></td>
+<td><input type="checkbox" id="cb19"></td>
+<td><input type="checkbox" id="cb20"></td>
+</tr>
+<tr>
+<td>3.</td>
+<td><input type="checkbox" id="cb21"></td>
+<td><input type="checkbox" id="cb22"></td>
+<td><input type="checkbox" id="cb23"></td>
+<td><input type="checkbox" id="cb24"></td>
+<td><input type="checkbox" id="cb25"></td>
+</tr>
+<tr>
+<td>4.</td>
+<td><input type="checkbox" id="cb26"></td>
+<td><input type="checkbox" id="cb27"></td>
+<td><input type="checkbox" id="cb28"></td>
+<td><input type="checkbox" id="cb29"></td>
+<td><input type="checkbox" id="cb30"></td>
+</tr>
+<tr>
+<td>5.</td>
+<td><input type="checkbox" id="cb31"></td>
+<td><input type="checkbox" id="cb32"></td>
+<td><input type="checkbox" id="cb33"></td>
+<td><input type="checkbox" id="cb34"></td>
+<td><input type="checkbox" id="cb35"></td>
+</tr>
+</tbody>
+</table>
+<h3>Étape 3 — L’interrogatoire (5 min)</h3>
+<p>Pour chaque case cochée, posez LA question du détective :</p>
+<blockquote>
+<p><strong>« Cette appli a-t-elle vraiment BESOIN de cet accès pour faire son travail ? »</strong></p>
+</blockquote>
+<ul>
+<li>Une appli de cartes qui demande la position : logique <input type="checkbox" id="cb41" checked></li>
+<li>Un jeu de puzzle qui demande vos contacts et votre micro : 🤨 pourquoi ?!</li>
+</ul>
+<p>Notez vos 2 découvertes les plus surprenantes :</p>
+<ol>
+<li>
+<hr>
+</li>
+<li>
+<hr>
+</li>
+</ol>
+<h3>Étape 4 — La reprise de contrôle (5 min)</h3>
+<p>Choisissez <strong>au moins 2 actions</strong> et faites-les vraiment :</p>
+<ul>
+<li><input type="checkbox" id="cb36"> Retirer une autorisation inutile (on peut toujours la remettre après !)</li>
+<li><input type="checkbox" id="cb37"> Passer une position de « Toujours » à « Seulement quand l’appli est utilisée »</li>
+<li><input type="checkbox" id="cb38"> Supprimer une appli que vous n’utilisez plus (elle collecte peut-être encore)</li>
+<li><input type="checkbox" id="cb39"> Regarder 2 minutes la « politique de confidentialité » d’une appli et noter une chose comprise… ou pas comprise du tout</li>
+<li><input type="checkbox" id="cb40"> (Avancé) Chercher comment demander la copie de vos données à un grand service — c’est votre droit d’accès <strong>RGPD</strong> !</li>
+</ul>
+<h3>Étape 5 — Le rapport d’enquête</h3>
+<p>Complétez : <em>« Avant cet audit, je pensais que mes applis savaient ______. En vérifiant, j’ai découvert ______. J’ai décidé de ______. »</em></p>
+<blockquote>
+<p>👨‍👩‍👧 <strong>Pour les plus jeunes :</strong> faites cet audit avec un parent — vous serez probablement l’expert·e des réglages, et il/elle sera aussi surpris·e que vous. Le RGPD prévoit d’ailleurs une protection renforcée pour les mineurs.</p>
+</blockquote>
+<hr>
+<h2>Exercice 3 — Le Tribunal de l’IA ⚖️ (débat sur dilemme éthique)</h2>
+<p><strong>Durée :</strong> 20–30 min · <strong>Format :</strong> groupe entier · <strong>Difficulté :</strong> ⭐⭐⭐
+<strong>Complément :</strong> l’onglet « Dilemmes éthiques » de la page web (vote et affichage des résultats).</p>
+<h3>L’affaire à juger</h3>
+<blockquote>
+<p><strong>« Le collège Jules-Verne souhaite utiliser une IA pour noter les copies des élèves et prédire leurs chances de réussite. Le tribunal doit décider : autoriser, interdire, ou autoriser sous conditions. »</strong></p>
+</blockquote>
+<h3>Les rôles</h3>
+<ul>
+<li>⚖️ <strong>Juge(s)</strong> : dirigent les débats, coupent la parole aux tricheurs de temps, rendent un verdict <strong>motivé</strong> (le verdict doit citer au moins 2 arguments entendus).</li>
+<li>🟢 <strong>La défense</strong> (POUR l’IA de notation) : vous plaidez pour le collège. Même si vous pensez le contraire ! Plaider une position imposée, c’est de la musculation pour le cerveau.</li>
+<li>🔴 <strong>L’accusation</strong> (CONTRE) : vous plaidez pour l’association de parents d’élèves inquiets.</li>
+<li>👥 <strong>Le jury</strong> : écoute, pose des questions, vote à la fin (sur la page web ou à main levée).</li>
+</ul>
+<h3>Le déroulé (chronométré, c’est important !)</h3>
+<ol>
+<li>Préparation des équipes — <strong>5 min</strong></li>
+<li>Plaidoirie de la défense — <strong>2 min</strong></li>
+<li>Plaidoirie de l’accusation — <strong>2 min</strong></li>
+<li>Droit de réponse (1 min chacune) — <strong>2 min</strong></li>
+<li>Questions du jury — <strong>3 min</strong></li>
+<li>Vote du jury + verdict des juges — <strong>3 min</strong></li>
+<li>Débrief tous ensemble — <strong>3 min</strong></li>
+</ol>
+<h3>Fiche d’aide — Défense 🟢 (à découper)</h3>
+<p>Pistes (choisissez, développez, ajoutez les vôtres) :</p>
+<ul>
+<li>Une IA note <strong>tous les élèves avec les mêmes critères</strong> — pas de favoritisme, pas de prof fatigué le dimanche soir.</li>
+<li>Notation <strong>plus rapide</strong> → les profs ont plus de temps pour aider les élèves.</li>
+<li>La prédiction permet de <strong>repérer tôt</strong> un élève qui décroche et de l’aider AVANT l’échec.</li>
+<li>On peut imposer des <strong>garanties</strong> : un humain revoit chaque note, l’IA est testée contre les biais.</li>
+</ul>
+<h3>Fiche d’aide — Accusation 🔴 (à découper)</h3>
+<p>Pistes :</p>
+<ul>
+<li>L’IA apprend d’<strong>anciennes notes</strong>… qui contenaient peut-être déjà des injustices. Le biais est recopié, puis amplifié.</li>
+<li><strong>Boîte noire</strong> : comment contester sa note si personne ne peut expliquer pourquoi ?</li>
+<li>Les données d’élèves sont <strong>des données de mineurs</strong> → protection maximale (RGPD !).</li>
+<li>Une <strong>prédiction</strong> peut devenir une étiquette : « l’IA a dit que tu vas échouer »… et si on finissait par y croire ?</li>
+<li>L’AI Act européen classe l’IA dans l’éducation en <strong>haut risque</strong> — ce n’est pas un hasard.</li>
+</ul>
+<h3>Questions que le jury peut poser (aide)</h3>
+<ul>
+<li>« Qui sera responsable si l’IA se trompe sur une note du brevet ? »</li>
+<li>« Les parents ont-ils donné leur consentement ? Et les élèves ? »</li>
+<li>« Que se passe-t-il pour un élève au style d’écriture original que l’IA n’a jamais vu ? »</li>
+<li>« Quelles garanties précises proposez-vous ? »</li>
+</ul>
+<h3>Le débrief (la partie la plus importante !)</h3>
+<ol>
+<li>Ceux qui ont plaidé contre leur opinion : qu’avez-vous ressenti ? Avez-vous trouvé de bons arguments quand même ?</li>
+<li>Quelqu’un a-t-il <strong>changé d’avis</strong> pendant le procès ? Grâce à quel argument ?</li>
+<li>Existe-t-il une solution <strong>médiane</strong> (autoriser sous conditions) ? Laquelle ?</li>
+<li>🎬 <strong>Révélation du prof :</strong> cette affaire a déjà eu lieu en vrai (notes par algorithme au Royaume-Uni en 2020 → injustices → manifestations → abandon). Qu’est-ce que ça change à votre verdict ?</li>
+</ol>
+<h3>Affaires supplémentaires (si le tribunal veut siéger encore)</h3>
+<ul>
+<li>📹 « Faut-il installer des caméras à reconnaissance faciale à l’entrée du collège pour la sécurité ? »</li>
+<li>🏥 « Un village sans médecin doit-il s’équiper d’une IA de diagnostic utilisable sans docteur ? »</li>
+<li>💬 « Faut-il autoriser les chatbots “amis virtuels” pour les personnes qui se sentent seules ? »</li>
+<li>🌍 « Faut-il limiter l’usage des grosses IA génératives pour raisons écologiques ? »</li>
+</ul>
+<blockquote>
+<p>⚖️ <strong>Morale du tribunal :</strong> sur ces questions, il n’y a pas UNE bonne réponse cachée quelque part. Il y a des arguments, des valeurs, des garanties possibles — et des citoyens (vous !) qui devront trancher. C’est exactement pour ça qu’on en débat.</p>
+</blockquote>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Guide du professeur — intermediate/session-06</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Intermédiaire 🟡 · Session 6</span>
+  <div class="kind">📝 Guide du professeur</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/intermediate/session-06/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Guide Professeur — Session 6 : La boucle agentique</h1>
+<p><strong>Programme :</strong> Applied AI — Niveau Intermédiaire
+<strong>Instructeur :</strong> Yann Isola
+<strong>Durée :</strong> 2 heures (120 minutes)
+<strong>Module couvert :</strong> Module 4 — Partie 1 (La boucle agentique)</p>
+<hr>
+<h2>1. Vue d’ensemble de la session</h2>
+<h3>Objectifs pédagogiques</h3>
+<p>À la fin de cette session, chaque participant doit être capable de :</p>
+<ol>
+<li><strong>Distinguer chatbot et agent</strong> : un chatbot produit <em>une</em> réponse puis s’arrête ; un agent <strong>boucle</strong> — il enchaîne des actions jusqu’à ce que la tâche soit accomplie.</li>
+<li><strong>Dérouler la boucle agentique</strong> : percevoir → réfléchir → agir → observer → recommencer, et savoir situer chaque étape dans un exemple concret.</li>
+<li><strong>Énoncer la distinction clé</strong> : c’est l’<strong>agent qui décide</strong> quand il a terminé (le chatbot, lui, s’arrête mécaniquement après une réponse).</li>
+<li><strong>Relier les outils à la boucle</strong> : l’appel d’outil (tool calling, vu en Session 5) <em>est</em> l’étape « agir » — les outils sont les mains de l’agent.</li>
+<li><strong>Expliquer la planification</strong> : le modèle décompose un objectif en sous-étapes <em>avant</em> d’agir, et peut réviser ce plan en cours de route.</li>
+<li><strong>Décrire la mémoire de travail d’un agent</strong> : l’historique de conversation et le bloc-notes (scratchpad) servent de mémoire <em>pendant</em> une exécution.</li>
+<li><strong>Lister les garde-fous indispensables</strong> : nombre maximal d’itérations, plafond budgétaire, points de contrôle humains (human-in-the-loop, littéralement « humain dans la boucle »).</li>
+<li><strong>Décrire la récupération d’erreur</strong> : un outil échoue → le modèle <em>lit</em> le message d’erreur → adapte sa stratégie → réessaie différemment.</li>
+<li><strong>Savoir quand NE PAS utiliser un agent</strong> : si un seul prompt suffit, un agent est de la sur-ingénierie (coût, latence, risques inutiles).</li>
+</ol>
+<h3>Prérequis</h3>
+<ul>
+<li><strong>Session 5 (Outils &amp; Tool Calling) est indispensable.</strong> La boucle agentique est littéralement la boucle <code>tool_use</code> de la Session 5, généralisée et prolongée. Si des participants ont manqué la Session 5, prévoyez 5 minutes de rattrapage individuel avant le début.</li>
+<li>Savoir lire un objet JSON (JavaScript Object Notation, format d’échange de données) simple.</li>
+<li>Comprendre la notion d’API (Application Programming Interface, interface de programmation applicative).</li>
+</ul>
+<h3>Matériel nécessaire</h3>
+<ul>
+<li>Vidéoprojecteur + slides de la session (<code>slides/slides.md</code>).</li>
+<li>Page web interactive (<code>webpage/index.html</code>) — fonctionne <strong>hors ligne</strong> : visualiseur animé de la boucle agentique avec le scénario TripDesk pas à pas, et arbre de décision interactif « Faut-il un agent ? ».</li>
+<li>Feuilles d’exercices (<code>exercises/exercises.md</code>) imprimées ou partagées.</li>
+<li>Quiz de fin de session (<code>quiz/quiz.md</code>).</li>
+<li>Idéalement : un ordinateur portable pour deux participants, pour manipuler le visualiseur.</li>
+</ul>
+<h3>Message central de la session</h3>
+<blockquote>
+<p>« Un agent, c’est un modèle de langage dans une boucle, avec des outils, et le droit de décider quand il a fini. Tout le reste — planification, mémoire, garde-fous — existe pour que cette boucle soit <em>utile</em> et <em>sûre</em>. »</p>
+</blockquote>
+<p>Répétez cette idée au moins trois fois pendant la session, sous des formes différentes. Un participant qui ne retient que cette phrase repart avec l’essentiel.</p>
+<h3>Fil conducteur narratif</h3>
+<p>Toute la session s’appuie sur <strong>un seul exemple filé : TripDesk</strong>, un agent de réservation de voyages. Sa mission type :</p>
+<blockquote>
+<p>« Trouve-moi un vol Paris → Lisbonne la semaine du 14, compatible avec mon agenda, réserve-le et envoie-moi la confirmation. »</p>
+</blockquote>
+<p>Ses outils : 🔍 <code>chercher_vols</code> (recherche de vols), 📅 <code>consulter_agenda</code> (lecture du calendrier de l’utilisateur), ✈️ <code>reserver_vol</code> (réservation — action irréversible !), ✉️ <code>envoyer_confirmation</code> (courriel de confirmation).</p>
+<p>TripDesk sert à illustrer <strong>chaque</strong> concept : la boucle, la planification, la mémoire, les garde-fous (le point de contrôle humain avant <code>reserver_vol</code>), la récupération d’erreur (un vol complet → l’agent cherche une alternative). La répétition du même exemple ancre les concepts.</p>
+<hr>
+<h2>2. Déroulé minute par minute</h2>
+<table>
+<thead>
+<tr>
+<th>Horaire</th>
+<th>Durée</th>
+<th>Séquence</th>
+<th>Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00 – 0:05</td>
+<td>5 min</td>
+<td>Accueil, rappel Session 5 (tool calling), objectifs</td>
+<td>Slides 1–3</td>
+</tr>
+<tr>
+<td>0:05 – 0:20</td>
+<td>15 min</td>
+<td>Séquence A — Du chatbot à l’agent</td>
+<td>Slides 4–7</td>
+</tr>
+<tr>
+<td>0:20 – 0:40</td>
+<td>20 min</td>
+<td>Séquence B — La boucle agentique (percevoir → réfléchir → agir → observer)</td>
+<td>Slides 8–12 + visualiseur</td>
+</tr>
+<tr>
+<td>0:40 – 0:55</td>
+<td>15 min</td>
+<td>Séquence C — Démo guidée TripDesk pas à pas</td>
+<td>Webpage (visualiseur)</td>
+</tr>
+<tr>
+<td>0:55 – 1:05</td>
+<td>10 min</td>
+<td>☕ Pause</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1:05 – 1:20</td>
+<td>15 min</td>
+<td>Séquence D — Planification &amp; mémoire de travail</td>
+<td>Slides 13–17</td>
+</tr>
+<tr>
+<td>1:20 – 1:35</td>
+<td>15 min</td>
+<td>Séquence E — Garde-fous &amp; récupération d’erreur</td>
+<td>Slides 18–22</td>
+</tr>
+<tr>
+<td>1:35 – 1:45</td>
+<td>10 min</td>
+<td>Séquence F — Quand NE PAS utiliser un agent (arbre de décision)</td>
+<td>Slides 23–25 + webpage</td>
+</tr>
+<tr>
+<td>1:45 – 1:55</td>
+<td>10 min</td>
+<td>Exercice flash en binômes (Exercice 1 de la feuille)</td>
+<td>Exercices</td>
+</tr>
+<tr>
+<td>1:55 – 2:00</td>
+<td>5 min</td>
+<td>Quiz express (5 questions à l’oral), exit tickets, annonce Session 7</td>
+<td>Quiz + slides 26–28</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⏱️ <strong>Marge de sécurité :</strong> si vous prenez du retard, la Séquence F peut être compressée à 5 minutes (l’arbre de décision est aussi dans la webpage, que les participants peuvent explorer chez eux). Ne sacrifiez <strong>jamais</strong> la Séquence C (démo TripDesk) : c’est le moment où « ça clique ».</p>
+</blockquote>
+<hr>
+<h2>3. Notes détaillées par séquence</h2>
+<h3>Séquence A — Du chatbot à l’agent (15 min)</h3>
+<p><strong>Objectif :</strong> faire émerger la définition d’un agent par contraste avec ce que les participants connaissent déjà.</p>
+<p><strong>Accroche (2 min).</strong> Posez la question : « Quand vous demandez à ChatGPT de vous réserver un vol, que se passe-t-il ? » Réponse attendue : il <em>explique comment faire</em>, ou il <em>invente</em> une réservation. Il ne la fait pas. Pourquoi ? Parce qu’un chatbot fonctionne en <strong>un tour</strong> : une question → une réponse → stop.</p>
+<p><strong>Le contraste fondamental (8 min).</strong> Écrivez au tableau, en deux colonnes :</p>
+<table>
+<thead>
+<tr>
+<th>Chatbot</th>
+<th>Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un tour : question → réponse → <strong>stop</strong></td>
+<td>Une <strong>boucle</strong> : agit tant que la tâche n’est pas finie</td>
+</tr>
+<tr>
+<td>S’arrête mécaniquement après sa réponse</td>
+<td><strong>Décide lui-même</strong> quand il a terminé</td>
+</tr>
+<tr>
+<td>Produit du texte</td>
+<td>Produit des <strong>actions</strong> (via des outils) + du texte</td>
+</tr>
+<tr>
+<td>Aucun effet sur le monde</td>
+<td>Peut modifier le monde (réserver, écrire, envoyer)</td>
+</tr>
+<tr>
+<td>Erreur = réponse fausse</td>
+<td>Erreur = action ratée → il peut <strong>se rattraper</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Point d’insistance :</strong> la ligne 2 est LA distinction conceptuelle. Un chatbot s’arrête parce que c’est son architecture. Un agent s’arrête parce qu’il <strong>évalue</strong> que l’objectif est atteint. Le contrôle du « quand c’est fini » passe du code au modèle. C’est puissant — et c’est exactement pour ça qu’il faut des garde-fous (teaser de la Séquence E).</p>
+<p><strong>Analogie qui fonctionne bien (3 min).</strong> Le chatbot est un <strong>consultant au téléphone</strong> : il vous dit quoi faire, puis raccroche. L’agent est un <strong>assistant personnel</strong> : vous lui confiez la mission, il passe les appels, compare, réserve, et revient vers vous quand c’est fait — ou quand il a besoin de votre accord.</p>
+<p><strong>Piège à désamorcer (2 min).</strong> Certains participants croient qu’un agent est « un autre modèle », plus intelligent. Non : <strong>c’est souvent exactement le même modèle</strong> (Claude, GPT, etc.), placé dans une architecture différente — une boucle avec des outils. L’agentivité est une propriété du <em>système</em>, pas du modèle seul.</p>
+<hr>
+<h3>Séquence B — La boucle agentique (20 min)</h3>
+<p><strong>Objectif :</strong> que chaque participant sache dessiner et commenter le cycle percevoir → réfléchir → agir → observer.</p>
+<p><strong>Le cycle (10 min).</strong> Dessinez le cycle au tableau (ou projetez le slide 9) :</p>
+<pre><code>        ┌──────────────┐
+   ┌───▶│ 1. PERCEVOIR │  (lire la mission, le contexte, les résultats précédents)
+   │    └──────┬───────┘
+   │           ▼
+   │    ┌──────────────┐
+   │    │ 2. RÉFLÉCHIR │  (raisonner : où en suis-je ? que faire ensuite ?)
+   │    └──────┬───────┘
+   │           ▼
+   │    ┌──────────────┐
+   │    │ 3. AGIR      │  (appeler un outil — les « mains » de l'agent)
+   │    └──────┬───────┘
+   │           ▼
+   │    ┌──────────────┐
+   └────│ 4. OBSERVER  │  (lire le résultat de l'outil : succès ? erreur ? données ?)
+        └──────────────┘
+              │
+              ▼  (si l'objectif est atteint)
+        <input type="checkbox" id="cb1" checked> TERMINÉ — l'agent le décide lui-même
+</code></pre>
+<p>Commentez chaque étape avec TripDesk :</p>
+<ol>
+<li><strong>Percevoir</strong> : TripDesk lit la mission (« vol Paris–Lisbonne semaine du 14, compatible agenda, réserver, confirmer ») et tout ce qu’il sait déjà.</li>
+<li><strong>Réfléchir</strong> : « Je ne connais ni les vols disponibles ni l’agenda. Je commence par chercher les vols. »</li>
+<li><strong>Agir</strong> : appel de l’outil <code>chercher_vols(origine=&quot;CDG&quot;, destination=&quot;LIS&quot;, semaine=&quot;2026-07-14&quot;)</code>. Rappel Session 5 : le modèle <em>demande</em> l’appel, c’est <strong>votre code</strong> qui l’exécute.</li>
+<li><strong>Observer</strong> : l’outil renvoie 3 vols. TripDesk lit ce résultat… et la boucle repart : percevoir (nouvel état), réfléchir (« maintenant, vérifier l’agenda »), agir (<code>consulter_agenda</code>), observer…</li>
+</ol>
+<p><strong>Lien explicite avec la Session 5 (5 min).</strong> Insistez : « Vous connaissez déjà l’étape 3 ! L’appel d’outil de la Session 5, c’est exactement le “agir” de la boucle. Ce qui est nouveau, c’est qu’on <strong>enchaîne</strong> les tours au lieu de s’arrêter après un seul. » Les outils sont les <strong>mains</strong> de l’agent ; sans outils, la boucle réfléchit dans le vide — elle ne peut rien faire d’autre que parler.</p>
+<p><strong>Vocabulaire (3 min).</strong> Introduisez les termes anglais que les participants croiseront partout : <em>agentic loop</em> (boucle agentique), <em>reasoning</em> (raisonnement, l’étape « réfléchir »), <em>tool call</em> (appel d’outil), <em>observation</em> (le résultat renvoyé). Mentionnez que certains frameworks appellent ce motif « ReAct » (Reasoning + Acting, raisonner + agir) — pas besoin d’entrer dans le détail académique, c’est le même cycle.</p>
+<p><strong>Question de contrôle (2 min).</strong> « Dans la boucle, qui exécute réellement l’appel d’outil ? » Réponse attendue (acquis Session 5) : le code de l’application, jamais le modèle. Si moins de la moitié de la salle répond juste, refaites un rappel de 2 minutes.</p>
+<hr>
+<h3>Séquence C — Démo guidée TripDesk (15 min)</h3>
+<p><strong>Objectif :</strong> voir la boucle <em>tourner</em>, itération par itération.</p>
+<p>Ouvrez <code>webpage/index.html</code>, section « Visualiseur de boucle ». Le scénario TripDesk y est simulé en 5 itérations, chacune décomposée en percevoir / réfléchir / agir / observer. Avancez avec le bouton « Étape suivante » et <strong>commentez à voix haute chaque étape</strong> :</p>
+<ul>
+<li><strong>Itération 1</strong> : recherche de vols → 3 résultats.</li>
+<li><strong>Itération 2</strong> : consultation de l’agenda → conflit détecté avec le vol le moins cher (réunion le mardi matin).</li>
+<li><strong>Itération 3</strong> : l’agent <strong>adapte son plan</strong> — il écarte le vol en conflit, choisit le vol de jeudi. ⚠️ Point de contrôle humain : avant de réserver (action irréversible, paiement !), l’agent demande la validation de l’utilisateur. Faites remarquer la pause : <em>c’est un garde-fou, pas une faiblesse</em>.</li>
+<li><strong>Itération 4</strong> : réservation → <strong>échec simulé</strong> (« vol complet »). L’agent lit l’erreur, ne panique pas, ne réessaie pas à l’identique : il <strong>change de stratégie</strong> et réserve le vol suivant (après nouvelle validation). C’est la récupération d’erreur en action.</li>
+<li><strong>Itération 5</strong> : envoi de la confirmation → l’agent <strong>évalue que la mission est accomplie</strong> et décide de s’arrêter.</li>
+</ul>
+<p><strong>Trois choses à faire remarquer explicitement :</strong></p>
+<ol>
+<li>Le compteur d’itérations et le compteur de budget en haut du visualiseur — teaser des garde-fous (Séquence E).</li>
+<li>Le panneau « bloc-notes » (scratchpad) qui s’enrichit à chaque itération — teaser de la mémoire (Séquence D).</li>
+<li>Le moment final où l’agent déclare « objectif atteint » : <strong>personne ne l’a arrêté, il l’a décidé</strong> — la boucle sur la distinction clé de la Séquence A.</li>
+</ol>
+<p>Si le temps le permet, laissez 3 minutes aux binômes pour rejouer la simulation eux-mêmes.</p>
+<hr>
+<h3>Séquence D — Planification &amp; mémoire de travail (15 min)</h3>
+<p><strong>Objectif :</strong> comprendre comment l’agent structure son travail <em>avant</em> et <em>pendant</em> la boucle.</p>
+<p><strong>Planification (8 min).</strong> Avant d’agir, un bon agent <strong>décompose</strong> l’objectif en sous-étapes. Pour TripDesk :</p>
+<pre><code>Objectif : réserver un vol Paris–Lisbonne compatible agenda
+Plan :
+  1. Chercher les vols disponibles la semaine du 14
+  2. Consulter l'agenda pour identifier les conflits
+  3. Sélectionner le meilleur vol sans conflit
+  4. Demander validation à l'utilisateur
+  5. Réserver
+  6. Envoyer la confirmation
+</code></pre>
+<p>Deux points d’insistance :</p>
+<ul>
+<li>Le plan est produit <strong>par le modèle lui-même</strong> (souvent déclenché par une consigne du prompt système du type « avant d’agir, établis un plan »). C’est du texte, dans le contexte — rien de magique.</li>
+<li>Le plan <strong>n’est pas figé</strong> : à l’itération 2, TripDesk découvre le conflit d’agenda et révise l’étape 3. Un plan agentique est une hypothèse de travail, pas un contrat. Comparez à un itinéraire GPS (Global Positioning System, système de positionnement par satellites) qui recalcule quand vous ratez une sortie.</li>
+</ul>
+<p><strong>Mémoire de travail (7 min).</strong> Question à la salle : « Entre l’itération 1 et l’itération 4, comment TripDesk se souvient-il des 3 vols trouvés ? » Réponse : <strong>tout est dans l’historique de conversation</strong>. Chaque appel d’outil et chaque résultat sont ajoutés au contexte ; à chaque itération, le modèle relit l’ensemble. C’est sa <strong>mémoire de travail</strong> — on parle aussi de <em>scratchpad</em> (bloc-notes).</p>
+<p>Conséquences pratiques à énoncer :</p>
+<ul>
+<li>Cette mémoire est <strong>limitée par la fenêtre de contexte</strong> (context window, la quantité maximale de texte que le modèle peut lire d’un coup). Un agent qui boucle 50 fois avec des résultats d’outils volumineux peut saturer sa fenêtre — d’où des techniques de résumé ou de troncature des vieux résultats.</li>
+<li>Cette mémoire est <strong>effacée à la fin de l’exécution</strong>. La mémoire <em>persistante</em> entre les sessions (profils utilisateur, préférences) est un autre sujet — teaser d’une session ultérieure.</li>
+</ul>
+<p><strong>Analogie :</strong> le bloc-notes d’un enquêteur pendant une affaire. Tout y est noté (indices, pistes écartées, prochaines actions) ; il le relit avant chaque décision ; et il ouvre un bloc-notes neuf à la prochaine affaire.</p>
+<hr>
+<h3>Séquence E — Garde-fous &amp; récupération d’erreur (15 min)</h3>
+<p><strong>Objectif :</strong> comprendre que l’autonomie sans limites est un défaut de conception, pas une prouesse.</p>
+<p><strong>Pourquoi des garde-fous (3 min).</strong> Rappelez la distinction clé : l’agent décide quand il a fini. Et s’il ne finit jamais ? Et s’il se trompe d’objectif ? Un agent sans limites peut : boucler à l’infini (et brûler du budget d’API à chaque itération), entreprendre des actions irréversibles à tort, dériver loin de la mission. Les garde-fous ne bride pas l’agent : ils rendent son autonomie <em>acceptable</em>.</p>
+<p><strong>Les trois garde-fous canoniques (7 min).</strong> Au tableau :</p>
+<table>
+<thead>
+<tr>
+<th>Garde-fou</th>
+<th>Ce que c’est</th>
+<th>Exemple TripDesk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Itérations max</strong></td>
+<td>Nombre maximal de tours de boucle avant arrêt forcé</td>
+<td>15 itérations, sinon abandon avec rapport</td>
+</tr>
+<tr>
+<td><strong>Plafond budgétaire</strong></td>
+<td>Limite de coût (jetons/appels d’API) ou de temps</td>
+<td>⚠ p. ex. 0,50 € d’API par mission (ordre de grandeur : les prix des API évoluent)</td>
+</tr>
+<tr>
+<td><strong>Point de contrôle humain</strong> (human-in-the-loop)</td>
+<td>L’agent DOIT demander validation avant certaines actions</td>
+<td>Toujours avant <code>reserver_vol</code> (paiement, irréversible)</td>
+</tr>
+</tbody>
+</table>
+<p>Règle pratique à faire noter : <strong>toute action irréversible ou coûteuse passe par un humain</strong>. Lire des vols : autonome. Payer un billet : validation. C’est le prolongement direct du principe du moindre privilège vu en Session 5.</p>
+<p><strong>Récupération d’erreur (5 min).</strong> Déroulez le motif en 4 temps, avec l’échec de réservation de la démo :</p>
+<ol>
+<li><strong>L’outil échoue</strong> : <code>reserver_vol</code> → <code>{&quot;erreur&quot;: &quot;vol complet&quot;}</code> (avec le drapeau <code>is_error</code> de la Session 5).</li>
+<li><strong>Le modèle lit l’erreur</strong> : le message d’erreur est renvoyé <em>dans le contexte</em>, comme n’importe quel résultat d’outil. D’où l’importance de messages d’erreur <strong>explicites</strong> : « vol complet » permet d’adapter ; « erreur 500 » ne dit rien.</li>
+<li><strong>Il adapte sa stratégie</strong> : inutile de réessayer le même vol — il repart des résultats de recherche et sélectionne l’alternative.</li>
+<li><strong>Il réessaie différemment</strong> : nouvelle validation humaine, nouvelle réservation, succès.</li>
+</ol>
+<p><strong>Point d’insistance :</strong> la qualité de la récupération dépend de la qualité des messages d’erreur <em>que vous écrivez dans vos outils</em>. Un agent robuste, ça se conçoit côté outils autant que côté modèle. Anti-motif à nommer : l’agent qui réessaie <strong>à l’identique</strong> en boucle — c’est précisément ce que le garde-fou d’itérations max vient arrêter.</p>
+<hr>
+<h3>Séquence F — Quand NE PAS utiliser un agent (10 min)</h3>
+<p><strong>Objectif :</strong> vacciner contre la sur-ingénierie. C’est la séquence « esprit critique » de la session.</p>
+<p><strong>Le piège (3 min).</strong> Les agents sont à la mode ; le réflexe « mettons un agent partout » coûte cher. Chaque itération = un appel au modèle = coût + latence + un risque d’erreur supplémentaire. <strong>Si un seul prompt bien écrit suffit, un agent est de la sur-ingénierie.</strong></p>
+<p>Exemples à trancher avec la salle (faites-les voter à main levée) :</p>
+<ul>
+<li>« Résume ce document » → <strong>un prompt suffit.</strong> Aucune action, aucune donnée externe, aucune décision multi-étapes.</li>
+<li>« Traduis cet e-mail en anglais » → <strong>un prompt suffit.</strong></li>
+<li>« Quelle est la météo à Lisbonne ? » → <strong>un seul appel d’outil suffit</strong> (Session 5) — pas besoin de boucle.</li>
+<li>« Réserve-moi le meilleur vol compatible avec mon agenda » → <strong>agent</strong> : plusieurs outils, ordre inconnu à l’avance, décisions intermédiaires, adaptation aux résultats.</li>
+</ul>
+<p><strong>L’arbre de décision (5 min).</strong> Projetez l’arbre interactif de la webpage :</p>
+<ol>
+<li>La tâche exige-t-elle d’<strong>agir</strong> sur des systèmes externes ou de lire des données vivantes ? → Non : <strong>prompt simple</strong> (éventuellement avec RAG, Retrieval-Augmented Generation, génération augmentée par récupération).</li>
+<li>Un <strong>seul</strong> appel d’outil suffit-il, dans un ordre connu d’avance ? → Oui : <strong>tool calling simple</strong> (Session 5) ou un enchaînement fixe codé en dur (workflow).</li>
+<li>Le nombre d’étapes ou leur ordre <strong>dépend-il des résultats intermédiaires</strong> ? → Oui : <strong>agent</strong>.</li>
+<li>Bonus : le coût de l’erreur est-il élevé ? → Ajoutez des points de contrôle humains.</li>
+</ol>
+<p>Formule à faire noter : <strong>« Prompt &lt; outil unique &lt; workflow fixe &lt; agent. Prenez toujours l’arme la plus simple qui accomplit la mission. »</strong></p>
+<p><strong>Passage en revue (2 min).</strong> Faites classer 2–3 cas proposés par les participants eux-mêmes (leurs contextes métier). C’est souvent le moment le plus riche de la session.</p>
+<hr>
+<h3>Clôture (5 min)</h3>
+<ul>
+<li>Quiz express : posez à l’oral les questions 1, 3, 5, 7, 10 du quiz (les réponses complètes sont dans <code>quiz/quiz.md</code> pour travail à la maison).</li>
+<li>Distribuez les <strong>exit tickets</strong> (ci-dessous).</li>
+<li>Annoncez la Session 7 et le pont : « Vous savez maintenant faire tourner UN agent. Et si plusieurs agents collaboraient ? » (ou l’accroche adaptée au programme).</li>
+</ul>
+<hr>
+<h2>4. Questions fréquentes des participants (et réponses)</h2>
+<p><strong>« Un agent, c’est un modèle différent d’un chatbot ? »</strong>
+Non. Souvent le même modèle exactement. La différence est architecturale : boucle + outils + critère d’arrêt décidé par le modèle. L’agentivité est une propriété du système.</p>
+<p><strong>« Comment l’agent sait-il qu’il a fini ? »</strong>
+À chaque itération, le modèle relit la mission et l’état courant, et évalue si l’objectif est atteint. Concrètement : soit il répond sans demander d’outil (fin naturelle de la boucle <code>tool_use</code>), soit il appelle un outil explicite de type <code>terminer(rapport)</code>. C’est une évaluation par le modèle — d’où les garde-fous, car cette évaluation peut être erronée.</p>
+<p><strong>« Et si l’agent boucle à l’infini ? »</strong>
+C’est exactement le rôle du garde-fou d’itérations max : arrêt forcé + rapport de ce qui a été fait. En pratique, on journalise aussi chaque itération pour diagnostiquer <em>pourquoi</em> il tournait en rond (souvent : un message d’erreur d’outil trop vague, ou une mission ambiguë).</p>
+<p><strong>« L’agent peut-il dépenser de l’argent sans autorisation ? »</strong>
+Seulement si vous l’avez conçu ainsi — et c’est une faute de conception. Toute action irréversible ou coûteuse doit passer par un point de contrôle humain. Rappel Session 5 : c’est <em>votre code</em> qui exécute les appels ; c’est donc votre code qui impose la validation.</p>
+<p><strong>« La planification, c’est une fonctionnalité de l’API ? »</strong>
+Non, c’est un comportement du modèle, généralement encouragé par le prompt système (« établis un plan avant d’agir ») et par les capacités de raisonnement du modèle. Le plan vit dans le contexte, comme le reste. ⚠ Certaines plateformes ajoutent des mécanismes dédiés (modes de raisonnement étendu, planificateurs intégrés) — le paysage évolue vite.</p>
+<p><strong>« Combien d’itérations, c’est normal ? »</strong>
+⚠ Ordre de grandeur, très dépendant de la tâche : 3 à 10 itérations pour une tâche type TripDesk ; des agents de développement logiciel peuvent en faire des dizaines. Au-delà de ce que vous aviez estimé, c’est un signal d’inspection, pas forcément une panne.</p>
+<p><strong>« Quelle différence entre un workflow et un agent ? »</strong>
+Un workflow enchaîne des étapes <strong>fixées à l’avance par le développeur</strong> (étape 1 puis 2 puis 3). Un agent choisit <strong>lui-même</strong> ses étapes et leur ordre en fonction des résultats. Le workflow est plus prévisible et moins cher ; l’agent est plus flexible. Beaucoup de « faux agents » en production sont en réalité des workflows — et c’est très bien ainsi.</p>
+<hr>
+<h2>5. Pièges pédagogiques à éviter</h2>
+<ol>
+<li><strong>Passer trop vite sur la Séquence A.</strong> Si la distinction « l’agent décide quand il a fini » n’est pas ancrée, tout le reste flotte.</li>
+<li><strong>Faire la démo TripDesk sans commenter les étapes internes.</strong> Le visualiseur montre percevoir/réfléchir/agir/observer à chaque itération : verbalisez-les systématiquement, sinon les participants ne voient qu’une succession de résultats.</li>
+<li><strong>Présenter les garde-fous comme optionnels.</strong> Non : itérations max + budget + validation humaine des actions irréversibles = le kit minimal de tout agent en production.</li>
+<li><strong>Glorifier les agents.</strong> La Séquence F existe pour ça. Un formateur crédible est celui qui dit <em>quand ne pas</em> utiliser la technologie qu’il enseigne.</li>
+<li><strong>Laisser croire que la mémoire de travail est persistante.</strong> Elle disparaît à la fin de l’exécution — dites-le explicitement, la confusion est fréquente.</li>
+</ol>
+<hr>
+<h2>6. Exit tickets (5)</h2>
+<p>À distribuer sur papier ou formulaire dans les 5 dernières minutes. Une phrase de réponse suffit.</p>
+<ol>
+<li>
+<p><strong>En une phrase : quelle est LA différence entre un chatbot et un agent ?</strong>
+<em>(Attendu : le chatbot s’arrête après une réponse ; l’agent boucle et décide lui-même quand la tâche est accomplie.)</em></p>
+</li>
+<li>
+<p><strong>Citez les 4 étapes de la boucle agentique, dans l’ordre.</strong>
+<em>(Attendu : percevoir → réfléchir → agir → observer, puis on recommence.)</em></p>
+</li>
+<li>
+<p><strong>Citez deux garde-fous que vous imposeriez à un agent qui peut effectuer des paiements.</strong>
+<em>(Attendu, deux parmi : validation humaine avant paiement, plafond budgétaire, nombre max d’itérations, journalisation.)</em></p>
+</li>
+<li>
+<p><strong>Un outil renvoie « erreur : vol complet ». Que fait un agent bien conçu ?</strong>
+<em>(Attendu : il lit l’erreur, adapte sa stratégie — p. ex. choisit un autre vol — et réessaie différemment ; il ne réessaie pas à l’identique.)</em></p>
+</li>
+<li>
+<p><strong>Donnez un exemple de tâche pour laquelle utiliser un agent serait de la sur-ingénierie, et dites pourquoi.</strong>
+<em>(Attendu : toute tâche en un coup — résumé, traduction, question météo simple — car un prompt ou un appel d’outil unique suffit : moins cher, plus rapide, moins risqué.)</em></p>
+</li>
+</ol>
+<hr>
+<h2>7. Pont vers la suite</h2>
+<ul>
+<li><strong>Acquis après cette session :</strong> l’architecture complète d’un agent individuel — boucle, outils, plan, mémoire de travail, garde-fous, récupération d’erreur, et le discernement d’usage.</li>
+<li><strong>Prochaine session :</strong> approfondissement du Module 4 (selon le programme : conception d’agents en pratique, orchestration multi-agents, ou évaluation d’agents). Accroche suggérée : « Cette semaine, observez autour de vous une tâche de votre métier et demandez-vous : prompt, outil unique, workflow ou agent ? Apportez votre cas, on le décortiquera. »</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

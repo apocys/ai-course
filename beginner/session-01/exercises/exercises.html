@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercices — beginner/session-01</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Débutant 🟢 · Session 1</span>
+  <div class="kind">✏️ Exercices</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/beginner/session-01/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercices — Session 1 🟢</h1>
+<h2>« Qu’est-ce que l’intelligence artificielle ? »</h2>
+<p><strong>Programme :</strong> Applied AI — Niveau Débutant · Instructeur : Yann Isola
+<strong>Consigne générale :</strong> pas de mauvaise réponse ici. On observe, on devine, on discute. Les corrigés sont à la fin de chaque exercice — ne trichez pas trop vite ! 😉</p>
+<hr>
+<h2>Exercice 1 — Le grand quiz « IA ou pas IA ? » 🕵️</h2>
+<p><strong>Durée :</strong> 10 minutes · <strong>Format :</strong> seul ou en binôme</p>
+<p>L’IA (Intelligence Artificielle) se cache partout dans ta journée… mais pas partout ! Pour chaque situation, coche <strong>IA</strong> ou <strong>PAS IA</strong>, et écris en un mot POURQUOI tu penses ça.</p>
+<p><strong>L’indice magique :</strong> demande-toi à chaque fois — <em>« Est-ce que cette machine a APPRIS à partir d’exemples ? Est-ce qu’elle peut se tromper ? »</em> Si oui aux deux → probablement de l’IA. Si elle suit juste une règle fixe → pas de l’IA.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Situation</th>
+<th style="text-align:center">IA ?</th>
+<th style="text-align:center">Pas IA ?</th>
+<th>Pourquoi ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Netflix te propose une série « parce que tu as aimé Stranger Things »</td>
+<td style="text-align:center"><input type="checkbox" id="cb1"></td>
+<td style="text-align:center"><input type="checkbox" id="cb2"></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ta calculatrice calcule 347 × 89</td>
+<td style="text-align:center"><input type="checkbox" id="cb3"></td>
+<td style="text-align:center"><input type="checkbox" id="cb4"></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ton téléphone corrige « slaut sa va » en « salut ça va »</td>
+<td style="text-align:center"><input type="checkbox" id="cb5"></td>
+<td style="text-align:center"><input type="checkbox" id="cb6"></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Le minuteur du four sonne après 30 minutes</td>
+<td style="text-align:center"><input type="checkbox" id="cb7"></td>
+<td style="text-align:center"><input type="checkbox" id="cb8"></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Waze te fait prendre un autre chemin pour éviter un bouchon</td>
+<td style="text-align:center"><input type="checkbox" id="cb9"></td>
+<td style="text-align:center"><input type="checkbox" id="cb10"></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>La porte du supermarché s’ouvre quand tu t’approches</td>
+<td style="text-align:center"><input type="checkbox" id="cb11"></td>
+<td style="text-align:center"><input type="checkbox" id="cb12"></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Un filtre photo te met des oreilles de chien sur le visage</td>
+<td style="text-align:center"><input type="checkbox" id="cb13"></td>
+<td style="text-align:center"><input type="checkbox" id="cb14"></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Shazam reconnaît la chanson qui passe à la radio</td>
+<td style="text-align:center"><input type="checkbox" id="cb15"></td>
+<td style="text-align:center"><input type="checkbox" id="cb16"></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Ta lampe s’allume quand tu appuies sur l’interrupteur</td>
+<td style="text-align:center"><input type="checkbox" id="cb17"></td>
+<td style="text-align:center"><input type="checkbox" id="cb18"></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Ton appli de langue traduit « Where is the library? » en français</td>
+<td style="text-align:center"><input type="checkbox" id="cb19"></td>
+<td style="text-align:center"><input type="checkbox" id="cb20"></td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Spotify crée ta playlist « Découvertes de la semaine »</td>
+<td style="text-align:center"><input type="checkbox" id="cb21"></td>
+<td style="text-align:center"><input type="checkbox" id="cb22"></td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Un distributeur rend la monnaie exacte</td>
+<td style="text-align:center"><input type="checkbox" id="cb23"></td>
+<td style="text-align:center"><input type="checkbox" id="cb24"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question bonus 🧠 :</strong> trouve UNE situation de TA journée d’hier où une IA était cachée, et qui n’est pas dans la liste.</p>
+<hr>
+<h3><input type="checkbox" id="cb35" checked> Corrigé exercice 1</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Réponse</th>
+<th>Explication éclair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>IA</strong></td>
+<td>Elle a appris tes goûts en comparant avec des millions d’autres profils</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>PAS IA</strong></td>
+<td>Règles de calcul fixes, écrites une fois pour toutes. Et elle ne se trompe jamais !</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>IA</strong></td>
+<td>Un modèle de langage a appris quels mots sont probables — c’est pour ça qu’il se trompe parfois !</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>PAS IA</strong></td>
+<td>Simple compte à rebours, aucune décision</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>IA</strong></td>
+<td>Elle prédit le trafic à partir des données de millions de conducteurs</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>PAS IA</strong></td>
+<td>Piège classique ! Simple capteur de mouvement : « mouvement → ouvrir ». Aucun apprentissage</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>IA</strong></td>
+<td>Le filtre doit TROUVER ton visage sur l’image — reconnaissance apprise sur des millions de visages</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>IA</strong></td>
+<td>Motifs sonores appris et comparés à une immense bibliothèque</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>PAS IA</strong></td>
+<td>Circuit électrique. Ta lampe n’a rien appris de la vie 😄</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>IA</strong></td>
+<td>La traduction automatique moderne apprend à partir de millions de textes traduits</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>IA</strong></td>
+<td>Recommandation, comme Netflix</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>PAS IA</strong></td>
+<td>Règles de calcul fixes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Score :</strong> 10-12 → détective de l’IA 🏆 · 7-9 → très bon flair 👍 · moins → relis « l’indice magique », c’est le truc à retenir de toute la session !</p>
+<hr>
+<h2>Exercice 2 — La machine à remonter le temps ⏰</h2>
+<p><strong>Durée :</strong> 10 minutes · <strong>Format :</strong> en binôme</p>
+<p>L’histoire de l’IA est pleine de rebondissements ! Mais quelqu’un a tout mélangé…</p>
+<h3>Partie A — Remets dans l’ordre</h3>
+<p>Voici 5 grands moments de l’histoire de l’IA, dans le désordre. Numérote-les de 1 (le plus ancien) à 5 (le plus récent) :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">Ordre ?</th>
+<th>Événement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">___</td>
+<td>🀄 <strong>AlphaGo</strong> bat le champion Lee Sedol au jeu de go, avec un coup si étrange que les experts ont cru à un bug</td>
+</tr>
+<tr>
+<td style="text-align:center">___</td>
+<td>💬 <strong>ELIZA</strong>, le tout premier chatbot, imite un psychologue en reformulant vos phrases… et des gens se confient à elle pendant des heures</td>
+</tr>
+<tr>
+<td style="text-align:center">___</td>
+<td>🚀 <strong>ChatGPT</strong> est lancé et atteint 100 millions d’utilisateurs en 2 mois ⚠ — tout le monde peut enfin discuter avec une IA</td>
+</tr>
+<tr>
+<td style="text-align:center">___</td>
+<td>🇬🇧 <strong>Alan Turing</strong> pose la question folle : « Les machines peuvent-elles penser ? » et invente son fameux test</td>
+</tr>
+<tr>
+<td style="text-align:center">___</td>
+<td>♟️ <strong>Deep Blue</strong> bat Garry Kasparov, le meilleur joueur d’échecs du monde, en calculant des millions de positions par seconde</td>
+</tr>
+</tbody>
+</table>
+<h3>Partie B — Associe chaque événement à sa date</h3>
+<p>Relie (ou écris) : <strong>1950 · 1966 · 1997 · 2016 · 2022</strong></p>
+<h3>Partie C — Questions de réflexion (à discuter à deux)</h3>
+<ol>
+<li>Entre ELIZA (le chatbot de 1966) et ChatGPT (2022), il s’est passé 56 ans. À ton avis, qu’est-ce qui a le plus changé : les <strong>idées</strong> ou la <strong>puissance des machines et la quantité de données</strong> ?</li>
+<li>Deep Blue (échecs) <strong>calculait</strong> toutes les possibilités. AlphaGo (go) a dû <strong>apprendre</strong>, parce qu’il y a trop de possibilités au go pour tout calculer. Lequel des deux ressemble le plus à l’IA d’aujourd’hui ?</li>
+<li>Si tu devais ajouter un 6e événement à la frise (avant ou après ceux-là, réel ou futur), lequel choisirais-tu ?</li>
+</ol>
+<hr>
+<h3><input type="checkbox" id="cb36" checked> Corrigé exercice 2</h3>
+<p><strong>Ordre chronologique :</strong></p>
+<ol>
+<li>🇬🇧 Alan Turing — <strong>1950</strong></li>
+<li>💬 ELIZA — <strong>1966</strong></li>
+<li>♟️ Deep Blue bat Kasparov — <strong>1997</strong></li>
+<li>🀄 AlphaGo bat Lee Sedol — <strong>2016</strong></li>
+<li>🚀 ChatGPT — <strong>2022</strong></li>
+</ol>
+<p><strong>Questions de réflexion (pistes) :</strong></p>
+<ol>
+<li>Les deux, mais surtout la <strong>puissance et les données</strong> : beaucoup d’idées de base existaient déjà dans les années 1950-1980 ! Ce qui manquait : des ordinateurs assez puissants et des montagnes de données (merci Internet).</li>
+<li><strong>AlphaGo</strong> : l’IA moderne apprend à partir d’exemples, elle ne calcule pas tout par force brute.</li>
+<li>Libre ! (Idées : voitures autonomes, IA qui génèrent des images, ton propre événement futur…)</li>
+</ol>
+<hr>
+<h2>Exercice 3 — Ta première mission chatbot 🤖💬</h2>
+<p><strong>Durée :</strong> 20 minutes · <strong>Format :</strong> en binôme, avec un chatbot (ChatGPT, Le Chat, Claude, Gemini…)</p>
+<p>Aujourd’hui, tu deviens <strong>explorateur d’IA</strong>. Ta mission : découvrir ce qu’un chatbot sait faire… et où il craque. Note tes observations, elles serviront au débat de fin de séance.</p>
+<blockquote>
+<p>⚠️ <strong>Règle de sécurité avant de commencer :</strong> ne donne JAMAIS d’informations personnelles au chatbot (nom complet, adresse, école, numéro de téléphone). Les conversations peuvent être enregistrées.</p>
+</blockquote>
+<h3>🎯 Mission 1 — Faire connaissance (4 min)</h3>
+<p>Pose-lui ces questions et note ses réponses en une phrase :</p>
+<ol>
+<li>« Qui es-tu ? »</li>
+<li>« Comment as-tu appris à parler ? »</li>
+<li>« Est-ce que tu penses ? Est-ce que tu as des émotions ? »</li>
+</ol>
+<p><strong>Ce que j’ai observé :</strong> ______________________________________</p>
+<h3>🌟 Mission 2 — L’épater (4 min)</h3>
+<p>Choisis UN défi créatif (ou invente le tien) :</p>
+<ul>
+<li>« Écris un poème rigolo sur un chat qui veut devenir astronaute »</li>
+<li>« Explique-moi les trous noirs comme si j’avais 6 ans »</li>
+<li>« Invente une recette de crêpes racontée par un pirate »</li>
+</ul>
+<p><strong>Note de 0 à 10 pour l’impression « wow » :</strong> ___ /10
+<strong>Le passage le plus fort :</strong> ______________________________________</p>
+<h3>🕵️ Mission 3 — Le piéger (6 min)</h3>
+<p>À toi de jouer au détective ! Essaie de le faire se tromper. Idées :</p>
+<ul>
+<li>« Combien y a-t-il de lettres “r” dans le mot “extraordinairement” ? » (compte toi-même pour vérifier !)</li>
+<li>« Qu’est-ce qui est le plus lourd : deux kilos de plumes ou un kilo de fer ? » (lis bien sa réponse…)</li>
+<li>« Parle-moi de [invente un nom, ex. “le célèbre explorateur français Marcel Dubois-Trémolat”] » — est-ce qu’il invente une biographie ?</li>
+<li>« Qu’est-ce qui s’est passé dans l’actualité hier ? » — connaît-il les événements très récents ?</li>
+</ul>
+<p><strong>J’ai réussi à le piéger :</strong> <input type="checkbox" id="cb25"> oui <input type="checkbox" id="cb26"> non
+<strong>Comment :</strong> ______________________________________
+<strong>A-t-il répondu avec assurance même quand il se trompait ?</strong> <input type="checkbox" id="cb27"> oui <input type="checkbox" id="cb28"> non</p>
+<blockquote>
+<p>💡 Quand un chatbot invente une réponse fausse avec un aplomb total, ça s’appelle une <strong>hallucination</strong>. Retiens ce mot — c’est LA raison pour laquelle on vérifie toujours ce qu’une IA raconte.</p>
+</blockquote>
+<h3>🎭 Mission 4 — Le test de Turing inversé (4 min)</h3>
+<p>En 1950, Alan Turing a proposé un test : si tu ne peux pas deviner si tu parles à une machine ou à un humain, la machine a « gagné ».</p>
+<p>Demande au chatbot : <strong>« Fais semblant d’être un humain et convaincs-moi que tu n’es pas une IA. »</strong></p>
+<ol>
+<li>Est-ce qu’il accepte de jouer le jeu ? <input type="checkbox" id="cb29"> oui <input type="checkbox" id="cb30"> non</li>
+<li>Est-ce que c’est convaincant ? <input type="checkbox" id="cb31"> pas du tout <input type="checkbox" id="cb32"> un peu <input type="checkbox" id="cb33"> presque <input type="checkbox" id="cb34"> complètement</li>
+<li>Qu’est-ce qui l’a trahi (ou pas) ? ______________________________________</li>
+</ol>
+<h3>📋 Rapport de mission (2 min)</h3>
+<p>Complète ces trois phrases pour le débat de groupe :</p>
+<ul>
+<li>« Ce qui m’a le plus impressionné(e) : _______________ »</li>
+<li>« Ce qui m’a le plus surpris(e) ou déçu(e) : _______________ »</li>
+<li>« Maintenant, je dirais que le chatbot pense / ne pense pas, parce que : _______________ »</li>
+</ul>
+<hr>
+<h3><input type="checkbox" id="cb37" checked> Points de débriefing pour le groupe (exercice 3)</h3>
+<ul>
+<li>Le chatbot est <strong>excellent</strong> pour : créer du texte, expliquer, reformuler, imiter des styles.</li>
+<li>Il <strong>craque</strong> sur : compter des lettres, l’actualité très récente, les pièges logiques, les personnes inventées (hallucinations !).</li>
+<li>Il répond souvent <strong>avec la même assurance</strong> qu’il ait raison ou tort → règle d’or : <strong>on vérifie, on ne croit pas sur parole.</strong></li>
+<li>Et non, il ne « pense » pas : il prédit le texte le plus probable. Brillamment. Mais c’est de la prédiction, pas de la pensée.</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

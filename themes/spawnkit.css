@@ -1,0 +1,91 @@
+/* @theme spawnkit */
+/* SpawnKit — Applied AI course slide theme
+   Palette: ink #1A2230 · teal #0F7A6C · copper #B4612A · light-teal #E9F6F3 · bg #F4F7F6 */
+
+@import 'default';
+
+:root {
+  --sk-ink: #1A2230;
+  --sk-teal: #0F7A6C;
+  --sk-copper: #B4612A;
+  --sk-lightteal: #E9F6F3;
+  --sk-bg: #F4F7F6;
+}
+
+section {
+  background: var(--sk-bg);
+  color: var(--sk-ink);
+  font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 26px;
+  padding: 60px 70px;
+  line-height: 1.5;
+}
+
+h1 {
+  color: var(--sk-teal);
+  font-size: 1.7em;
+  font-weight: 800;
+}
+
+h2 {
+  color: var(--sk-ink);
+  border-bottom: 3px solid var(--sk-teal);
+  padding-bottom: 8px;
+  font-size: 1.25em;
+}
+
+h3 { color: var(--sk-copper); }
+
+strong { color: var(--sk-teal); }
+
+a { color: var(--sk-teal); }
+
+blockquote {
+  border-left: 6px solid var(--sk-copper);
+  background: var(--sk-lightteal);
+  padding: 0.6em 1em;
+  border-radius: 8px;
+  color: var(--sk-ink);
+}
+
+code {
+  background: var(--sk-lightteal);
+  color: var(--sk-ink);
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+}
+
+pre {
+  background: var(--sk-ink);
+  border-radius: 10px;
+}
+pre code { background: transparent; color: #E9F6F3; }
+
+ul li::marker { color: var(--sk-teal); }
+ol li::marker { color: var(--sk-copper); font-weight: 700; }
+
+table th {
+  background: var(--sk-teal);
+  color: #fff;
+}
+table td, table th { border-color: #cfdcd9; }
+
+/* Lead / title slides */
+section.lead {
+  background: linear-gradient(135deg, var(--sk-ink) 0%, var(--sk-teal) 100%);
+  color: var(--sk-lightteal);
+  text-align: center;
+  justify-content: center;
+}
+section.lead h1 { color: #fff; }
+section.lead h2 { color: var(--sk-lightteal); border: none; }
+section.lead strong { color: #fff; }
+
+/* Pagination + footer */
+section::after {
+  color: var(--sk-teal);
+  font-weight: 700;
+}
+
+header { color: var(--sk-copper); font-weight: 700; }
+footer { color: #6b7684; }

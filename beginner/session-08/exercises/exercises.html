@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercices — beginner/session-08</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Débutant 🟢 · Session 8</span>
+  <div class="kind">✏️ Exercices</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/beginner/session-08/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercices — Session 8 🟢</h1>
+<h1>« Créer avec l’IA : ton studio créatif »</h1>
+<p><strong>Programme :</strong> Applied AI — Niveau Débutant · Instructeur : Yann Isola
+<strong>Matériel :</strong> papier + feutres. Accès aux outils IA utile mais <strong>jamais obligatoire</strong> : chaque exercice a sa version « sans écran ».</p>
+<hr>
+<h2>Exercice 1 — Le prompt en 5 ingrédients 🧪</h2>
+<p><strong>Durée : 12 min · En binômes · Restitution : lecture à voix haute</strong></p>
+<h3>L’idée</h3>
+<p>Un prompt créatif réussi contient <strong>5 ingrédients</strong> : <strong>sujet, style, ambiance, détails, contraintes</strong>. Votre mission : en écrire un complet… et savoir reconnaître les ingrédients chez les autres.</p>
+<h3>Déroulé</h3>
+<p><strong>Étape 1 (3 min) — Le diagnostic.</strong> Voici trois prompts. Pour chacun, cochez les ingrédients présents et notez ce qui manque :</p>
+<ol>
+<li>« Dessine un chat. »</li>
+<li>« Un chat pirate sur un radeau en fromage, style bande dessinée. »</li>
+<li>« Un chat pirate sur un radeau en fromage, style bande dessinée, ambiance coucher de soleil paisible, avec une mouette qui vole son chapeau, sans texte dans l’image. »</li>
+</ol>
+<p><strong>Étape 2 (7 min) — La création.</strong> En binôme, écrivez VOTRE prompt complet avec les 5 ingrédients, à partir d’un des sujets suivants (ou du vôtre) :
+🌊 une ville sous la mer · 🤖 un robot jardinier · 🎪 un cirque sur la Lune · 🐉 un dragon timide</p>
+<p>Écrivez chaque ingrédient sur une ligne séparée, puis assemblez la phrase finale.</p>
+<p><strong>Étape 3 (2 min) — Le contrôle croisé.</strong> Échangez votre prompt avec un autre binôme : ils doivent retrouver les 5 ingrédients. S’il en manque un ou si deux se contredisent, corrigez !</p>
+<h3>Version sans écran</h3>
+<p>Cet exercice est déjà 100 % papier. Bonus sans écran : dessinez en 60 secondes ce que VOUS imaginez à partir du prompt reçu — comparez avec l’intention du binôme auteur.</p>
+<hr>
+<h2>Exercice 2 — L’IA humaine 🎭 (la boucle I-P-C-I)</h2>
+<p><strong>Durée : 15 min · En équipes de 4 · Aucun écran nécessaire</strong></p>
+<h3>L’idée</h3>
+<p>Pour comprendre la boucle <strong>Idée → Prompt → Critique → Itération</strong>, on la joue en vrai : dans chaque équipe, une personne devient « l’IA » et dessine <strong>exactement</strong> ce qu’on lui demande — au pied de la lettre, sans deviner les intentions. Comme une vraie IA !</p>
+<h3>Les rôles</h3>
+<ul>
+<li>🖍️ <strong>L’IA</strong> : dessine en 60 secondes, très littéralement. Si le prompt dit « un gâteau avec des étoiles », libre à elle de mettre les étoiles DANS le gâteau. Interdiction de poser des questions.</li>
+<li>🎨 <strong>Le directeur artistique</strong> : a une image secrète en tête (fournie par l’instructeur ou inventée), écrit les prompts.</li>
+<li>🔎 <strong>Les deux critiques</strong> : après chaque dessin, disent 1 chose qui marche et 1 chose à changer.</li>
+</ul>
+<h3>Déroulé</h3>
+<p><strong>Tour 1 (3 min).</strong> Le directeur écrit un prompt court (1 phrase). L’IA dessine 60 s. Les critiques commentent.
+<strong>Tour 2 (3 min).</strong> Le directeur réécrit son prompt en tenant compte des critiques (les 5 ingrédients aident !). L’IA redessine. Critiques.
+<strong>Tour 3 (3 min).</strong> Dernière itération. Objectif : se rapprocher le plus possible de l’image secrète.
+<strong>Bilan (3 min).</strong> Comparez le dessin final avec l’intention de départ. Qu’est-ce qui a le plus amélioré le résultat : dessiner mieux, ou décrire mieux ?</p>
+<p><strong>Tournez les rôles</strong> si le temps le permet.</p>
+<h3>Ce qu’on apprend</h3>
+<ul>
+<li>Une IA prend tout <strong>au pied de la lettre</strong> : c’est au prompt d’être précis.</li>
+<li>Le premier résultat est rarement le bon : <strong>itérer fait partie du métier</strong>.</li>
+<li>La critique utile est précise (« le ciel devrait être orageux ») et pas vague (« c’est moche »).</li>
+</ul>
+<hr>
+<h2>Exercice 3 — Le projet studio : la commande du client 🎬</h2>
+<p><strong>Durée : 25 min · En équipes de 3-4 · Restitution : 1 min par équipe</strong></p>
+<h3>L’idée</h3>
+<p>Votre équipe est un <strong>studio créatif</strong>. Un client (fictif) vous passe commande. Vous devez livrer un prompt final professionnel en appliquant toute la boucle I-P-C-I — et respecter les règles d’honnêteté créative.</p>
+<h3>Déroulé</h3>
+<p><strong>Étape 1 (2 min) — La commande.</strong> Tirez une fiche « commande du client » (fournie par l’instructeur : affiche de boulangerie, mascotte de mairie, pochette d’album, logo d’astronomie…). Lisez bien le besoin ET les deux contraintes.</p>
+<p><strong>Étape 2 (5 min) — Idée.</strong> Brainstorm : 3 idées minimum, puis votez pour UNE. Faites un croquis d’intention (30 secondes, moche autorisé).</p>
+<p><strong>Étape 3 (6 min) — Prompt v1.</strong> Rédigez le prompt avec les 5 ingrédients. Vérifiez que les contraintes du client y figurent.</p>
+<p><strong>Étape 4 (5 min) — Critique croisée.</strong> Passez votre prompt à l’équipe voisine. Elle « joue l’IA » : elle dessine ou décrit le résultat littéral, puis vous le rend avec <strong>2 critiques précises</strong>. (Règle du studio : on critique le prompt et le résultat, jamais les personnes.)</p>
+<p><strong>Étape 5 (5 min) — Prompt v2.</strong> Améliorez votre prompt grâce aux critiques. Notez CE QUE vous avez changé et POURQUOI.</p>
+<p><strong>Étape 6 (2 min) — Préparez la livraison.</strong> Une phrase de présentation + la mention d’honnêteté : <em>« Créé avec l’aide d’une IA »</em>.</p>
+<h3>La fiche de livraison (à rendre)</h3>
+<pre><code>STUDIO : ................  CLIENT : ................
+PROMPT v1 : ..............................................
+CRITIQUES REÇUES : 1) .................. 2) ..................
+PROMPT v2 : ..............................................
+CE QU'ON A CHANGÉ ET POURQUOI : ..........................
+CONTRAINTES DU CLIENT RESPECTÉES ? <input type="checkbox" id="cb1"> oui <input type="checkbox" id="cb2"> non
+MENTION D'HONNÊTETÉ PRÉVUE ? <input type="checkbox" id="cb3"> oui
+</code></pre>
+<h3>Version avec écrans</h3>
+<p>Aux étapes 4 et 5, générez réellement les images v1 et v2 avec l’outil disponible — mais gardez l’échange de critiques entre équipes : c’est lui qui fait progresser.</p>
+<h3>Version sans écran</h3>
+<p>Telle quelle ! L’« IA » est jouée par l’équipe voisine à l’étape 4. C’est même souvent plus drôle.</p>
+<hr>
+<h2>Exercice 4 (bonus) — Le tribunal des créateurs ⚖️</h2>
+<p><strong>Durée : 15 min · Toute la salle · Sans écran</strong></p>
+<h3>L’idée</h3>
+<p>Un mini-procès pour trancher : <strong>« Lila, 14 ans, a gagné le concours d’affiches du collège avec une image générée par IA, sans le dire. Doit-elle garder son prix ? »</strong></p>
+<h3>Déroulé</h3>
+<ul>
+<li>3 volontaires : <strong>l’avocat de Lila</strong>, <strong>l’avocat du concours</strong>, <strong>le/la juge</strong>.</li>
+<li>Le reste de la salle est le <strong>jury</strong> : chacun note un argument pour chaque camp pendant les plaidoiries (2 min par avocat).</li>
+<li>Le juge pose UNE question à chaque avocat, puis le jury vote à main levée.</li>
+<li>Débrief avec les 3 règles d’honnêteté créative : qu’est-ce qui aurait tout changé ? (Réponse attendue : <strong>le dire</strong>. Le problème n’est pas d’avoir utilisé l’IA, c’est de l’avoir caché — et de concourir dans une catégorie où c’était interdit.)</li>
+</ul>
+<blockquote>
+<p>⚠ <strong>Pour l’instructeur :</strong> garder le débat sur la transparence et le règlement du concours, pas sur « l’IA c’est bien/mal ». Personne ne doit repartir en pensant que la classe a jugé les utilisateurs d’IA.</p>
+</blockquote>
+<hr>
+<p><em>Fin des exercices — Session 8 🟢 · L’important n’est pas le plus beau résultat, mais la meilleure boucle Idée → Prompt → Critique → Itération.</em></p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

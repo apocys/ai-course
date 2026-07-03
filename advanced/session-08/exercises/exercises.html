@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercices — advanced/session-08</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Avancé 🔴 · Session 8</span>
+  <div class="kind">✏️ Exercices</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/advanced/session-08/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercices — Niveau Avancé, Session 8</h1>
+<h1>« Contexte, fiabilité &amp; provenance »</h1>
+<p><strong>Programme :</strong> Applied AI — Yann Isola
+<strong>Public :</strong> Architectes solutions — préparation <em>Claude Certified Architect</em>
+<strong>Durée totale estimée :</strong> 3 h 30 à 4 h 30 (individuel ou binôme)
+<strong>Prérequis :</strong> clé API Anthropic, Python 3.10+, SDK (SDK = Software Development Kit) <code>anthropic</code>, la session 8 suivie, la page web interactive de la session pour vérifier vos calculs.</p>
+<blockquote>
+<p>⚠ Tous les chiffres de tarification, tailles de fenêtres, quotas et SLA (SLA = Service Level Agreement, engagement de niveau de service) utilisés ci-dessous sont <strong>volatils</strong>. Notez systématiquement la date et la source de la grille tarifaire que vous utilisez — c’est même une exigence explicite de l’exercice 1.</p>
+</blockquote>
+<hr>
+<h2>Exercice 1 — Calculateur de budget de contexte (60-75 min)</h2>
+<h3>Contexte</h3>
+<p>Votre équipe déploie « ComplianceScan », l’agent d’investigation de conformité vu en session. Avant toute ligne de code d’agent, l’architecte que vous êtes doit répondre à trois questions : <strong>combien de tours l’agent peut-il tenir ? combien coûte une investigation ? quelle stratégie de contexte s’impose ?</strong> Vous allez construire l’outil qui répond — un calculateur de budget de contexte réutilisable.</p>
+<h3>Données d’entrée (profil de charge)</h3>
+<table>
+<thead>
+<tr>
+<th>Poste</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fenêtre de contexte du modèle</td>
+<td>200 000 tokens ⚠</td>
+</tr>
+<tr>
+<td>Prompt système + politique de conformité</td>
+<td>3 200 tokens</td>
+</tr>
+<tr>
+<td>Définitions d’outils (12 outils)</td>
+<td>4 100 tokens</td>
+</tr>
+<tr>
+<td>Tour utilisateur/agent moyen (question + raisonnement + appel d’outil)</td>
+<td>800 tokens</td>
+</tr>
+<tr>
+<td>Résultat d’outil brut moyen</td>
+<td>2 500 tokens</td>
+</tr>
+<tr>
+<td>Résultat d’outil filtré par hook PostToolUse</td>
+<td>400 tokens</td>
+</tr>
+<tr>
+<td>Réserve de sortie (<code>max_tokens</code>)</td>
+<td>8 000 tokens</td>
+</tr>
+<tr>
+<td>Investigation type</td>
+<td>150 tours, 1 appel d’outil par tour</td>
+</tr>
+</tbody>
+</table>
+<h3>Travail demandé</h3>
+<ol>
+<li>
+<p><strong>Modèle de calcul.</strong> Écrivez un module Python <code>context_budget.py</code> avec une fonction <code>simulate(profile, strategy) -&gt; Report</code> qui simule tour par tour la taille du contexte et retourne : le tour de saturation (ou <code>None</code>), le total de tokens d’entrée facturés cumulés sur l’investigation (rappel : à chaque tour, <strong>tout le contexte est renvoyé et refacturé</strong>), et la répartition finale par poste (système / outils / historique / résultats d’outils).</p>
+</li>
+<li>
+<p><strong>Scénario A — brut, sans stratégie.</strong> Résultats d’outils bruts, aucun filtrage, aucune compression. À quel tour l’agent sature-t-il ? L’investigation de 150 tours est-elle possible ?</p>
+</li>
+<li>
+<p><strong>Scénario B — hook PostToolUse.</strong> Résultats filtrés (400 tokens au lieu de 2 500). Nouveau tour de saturation ? Facteur de gain ?</p>
+</li>
+<li>
+<p><strong>Scénario C — hybride (hook + résumé + fenêtre glissante).</strong> En plus du filtrage : tous les 30 tours, les tours au-delà des 10 derniers sont compressés en un résumé de 1 500 tokens (le résumé précédent est absorbé dans le nouveau). Modélisez aussi le <strong>coût de l’appel de compression</strong> lui-même. L’investigation de 150 tours passe-t-elle ? Avec quelle marge ?</p>
+</li>
+<li>
+<p><strong>Chiffrage économique.</strong> Pour chaque scénario faisable, calculez le coût d’une investigation complète, puis de 200 investigations/jour, en utilisant la grille tarifaire officielle <strong>du jour</strong> (datez et sourcez ⚠). Bonus : ajoutez la variante « prompt système + définitions d’outils en cache » et quantifiez l’économie.</p>
+</li>
+<li>
+<p><strong>Note d’architecture (1 page max).</strong> Votre recommandation : quelle stratégie, quels seuils (palier de compression, taille de fenêtre verbatim, plafonds du hook), quels risques résiduels (que perd-on dans les résumés ? comment le scratchpad compense-t-il ?).</p>
+</li>
+</ol>
+<h3>Critères de réussite</h3>
+<ul>
+<li class="task-list-item"><input type="checkbox" id="cb1"> Le simulateur est paramétrique (aucune constante en dur dans la logique).</li>
+<li class="task-list-item"><input type="checkbox" id="cb2"> Le scénario A démontre chiffres à l’appui l’impossibilité des 150 tours.</li>
+<li class="task-list-item"><input type="checkbox" id="cb3"> Le coût des appels de compression du scénario C est compté (l’oublier est l’erreur classique).</li>
+<li class="task-list-item"><input type="checkbox" id="cb4"> Les tarifs utilisés sont datés et sourcés.</li>
+<li class="task-list-item"><input type="checkbox" id="cb5"> La note d’architecture arbitre explicitement coût / capacité / risque de perte d’information.</li>
+</ul>
+<h3>Pour aller plus loin</h3>
+<p>Comparez vos estimations heuristiques (~4 caractères/token en anglais, ratio différent en français) avec l’endpoint officiel de comptage de tokens sur 5 messages réels. Quel écart ? Quelle marge de sécurité en déduisez-vous pour votre simulateur ?</p>
+<hr>
+<h2>Exercice 2 — Conception d’une chaîne de provenance (75-90 min)</h2>
+<h3>Contexte</h3>
+<p>L’équipe conformité accepte de déployer ComplianceScan <strong>à une condition</strong> posée par l’audit interne : <em>« Pour tout rapport généré, nous devons pouvoir remonter de chaque affirmation jusqu’à sa source primaire, reconstituer ce que le modèle a vu, et savoir quelle version du système a produit quoi. »</em> Vous concevez et prototypez la chaîne de provenance complète.</p>
+<h3>Travail demandé</h3>
+<ol>
+<li>
+<p><strong>Schéma de sortie avec attribution.</strong> Définissez un schéma JSON (JSON = JavaScript Object Notation) de rapport où chaque <code>finding</code> porte : l’affirmation, un pointeur de source résoluble (<code>tool</code>, <code>call_id</code>, <code>record_id(s)</code>), un niveau de confiance (<code>établi</code> / <code>à vérifier</code> / <code>inféré</code>), et où l’enveloppe porte : <code>prompt_version</code> (hash + identifiant sémantique), identifiant de modèle complet, température, horodatage, identifiant de corrélation d’investigation.</p>
+</li>
+<li>
+<p><strong>Prompt de génération.</strong> Écrivez le prompt (système + structure XML d’injection séparant <code>&lt;contexte_systeme&gt;</code>, <code>&lt;donnees&gt;</code>, <code>&lt;instructions&gt;</code>) qui contraint le modèle à produire ce schéma, avec la règle explicite : <em>aucune affirmation sans pointeur de source ; en l’absence de source, l’affirmation passe en <code>inféré</code> avec justification.</em></p>
+</li>
+<li>
+<p><strong>Journal d’audit.</strong> Implémentez un <code>AuditLog</code> (fichiers JSON dans une arborescence <code>audit/&lt;date&gt;/&lt;investigation_id&gt;/</code>) qui journalise : prompt système (avec hash), chaque message, chaque appel d’outil — <strong>arguments, résultat brut, résultat filtré entré au contexte</strong> (le triplet args/raw/ctx), et le manifeste final (modèle, version, paramètres, hashes).</p>
+</li>
+<li>
+<p><strong>Vérificateur de citations.</strong> Écrivez <code>verify_provenance(report, audit_log) -&gt; VerificationResult</code> qui, pour chaque <code>finding</code> : (a) vérifie que le <code>call_id</code> existe dans le journal ; (b) vérifie que les <code>record_id</code> cités apparaissent bien dans le <strong>résultat brut</strong> de cet appel ; © signale toute citation orpheline. Testez-le en corrompant volontairement un rapport (inventez un <code>record_id</code> plausible — simulez l’hallucination de citation) et vérifiez que le contrôle le détecte.</p>
+</li>
+<li>
+<p><strong>Scénario d’audit à blanc.</strong> En binôme : l’un joue l’auditeur et choisit une affirmation au hasard dans un rapport généré ; l’autre doit, en moins de 5 minutes et uniquement avec le journal, produire : la source primaire, ce que le modèle a réellement vu (ctx vs raw), et la version du prompt. Documentez ce qui a manqué ou ralenti.</p>
+</li>
+<li>
+<p><strong>Question de fond (10 lignes).</strong> Votre direction demande : « Peut-on garantir la regénération à l’identique d’un rapport pour prouver son origine ? » Rédigez la réponse honnête de l’architecte : ce que température 0 + version épinglée + seed ⚠ garantissent, ce qu’ils ne garantissent pas (« déterministe-ish »), et pourquoi le journal d’audit — pas la regénération — est la véritable garantie de conformité.</p>
+</li>
+</ol>
+<h3>Critères de réussite</h3>
+<ul>
+<li class="task-list-item"><input type="checkbox" id="cb6"> Le schéma distingue provenance des <strong>données</strong> (sources) et provenance du <strong>générateur</strong> (prompt, modèle, paramètres).</li>
+<li class="task-list-item"><input type="checkbox" id="cb7"> Le vérificateur détecte la citation hallucinée du test de corruption.</li>
+<li class="task-list-item"><input type="checkbox" id="cb8"> Le journal permet de répondre « qu’a vu le modèle exactement ? » (ctx ≠ raw).</li>
+<li class="task-list-item"><input type="checkbox" id="cb9"> L’audit à blanc aboutit en &lt; 5 min.</li>
+<li class="task-list-item"><input type="checkbox" id="cb10"> La réponse sur la reproductibilité ne sur-promet pas.</li>
+</ul>
+<h3>Pour aller plus loin</h3>
+<p>Ajoutez un chaînage d’intégrité : chaque entrée du journal inclut le hash de l’entrée précédente (chaîne de hachage). Que gagne-t-on face à un auditeur ? Que ne prouve-t-on toujours pas ?</p>
+<hr>
+<h2>Exercice 3 — Pipeline de traitement batch (60-90 min)</h2>
+<h3>Contexte</h3>
+<p>Nouvelle politique de conformité v3.3 : les <strong>80 000 dossiers clients</strong> doivent être re-notés cette semaine. Appels synchrones = trop lent, trop cher, rate limits. Vous construisez le pipeline complet sur la <strong>Message Batches API</strong> : soumission, suivi, dépouillement, reprise sur erreur — avec optimisation batch + cache et chiffrage à l’appui.</p>
+<p><em>(Pour l’exercice, travaillez sur 200 dossiers synthétiques ; le code doit être dimensionné pour 80 000.)</em></p>
+<h3>Travail demandé</h3>
+<ol>
+<li>
+<p><strong>Génération du jeu.</strong> Script <code>make_dossiers.py</code> : 200 dossiers synthétiques JSON (id, pays, activité déclarée, liste de transactions, drapeaux divers) — dont ~10 volontairement malformés (champ manquant, encodage douteux) pour tester la robustesse aval.</p>
+</li>
+<li>
+<p><strong>Soumission.</strong> Script <code>submit_batch.py</code> :</p>
+<ul>
+<li>construit les requêtes avec un <strong><code>custom_id</code> robuste</strong> (convention à documenter : p. ex. <code>v33-{dossier_id}-{hash_court_du_contenu}</code> — justifiez chaque composant) ;</li>
+<li>place la politique de conformité (bloc système long et identique) en <strong>cache</strong> (<code>cache_control</code>) ;</li>
+<li>découpe en lots si nécessaire (limite de 100 000 requêtes/batch ⚠ — votre code doit gérer le découpage même si le jeu de test tient en un lot) ;</li>
+<li>persiste localement le manifeste de soumission : <code>batch_id</code>, liste des <code>custom_id</code>, horodatage, version de prompt (provenance !).</li>
+</ul>
+</li>
+<li>
+<p><strong>Suivi.</strong> Script <code>poll_batch.py</code> : interroge le statut à intervalle raisonnable (backoff progressif, pas de boucle serrée), journalise les transitions <code>in_progress</code> → <code>ended</code>.</p>
+</li>
+<li>
+<p><strong>Dépouillement et reprise.</strong> Script <code>collect_results.py</code> :</p>
+<ul>
+<li>dépouille les résultats en rattachant chaque résultat à son dossier via <code>custom_id</code> (rappel : <strong>l’ordre n’est pas garanti</strong>) ;</li>
+<li>route par type : <code>succeeded</code> → base de résultats ; <code>errored</code> → file de retry avec le détail d’erreur ; <code>expired</code> / <code>canceled</code> → file de re-soumission ;</li>
+<li>est <strong>idempotent</strong> : relançable après plantage à mi-course sans double-traitement (justifiez le mécanisme — marqueurs de progression, upsert par <code>custom_id</code>…) ;</li>
+<li>produit un rapport de complétude : soumis / réussis / échoués / manquants, avec la liste nominative des manquants.</li>
+</ul>
+</li>
+<li>
+<p><strong>Chiffrage comparatif.</strong> Avec la grille tarifaire du jour (datée, sourcée ⚠), calculez pour 80 000 dossiers (système partagé 3 200 tokens, entrée variable ~900 tokens, sortie ~350 tokens) le coût dans 4 configurations : synchrone sans cache / synchrone + cache / batch sans cache / <strong>batch + cache</strong>. Présentez le tableau et le facteur d’économie total. Vérifiez vos ordres de grandeur avec le calculateur de la page web de la session.</p>
+</li>
+<li>
+<p><strong>Note d’exploitation (½ page).</strong> SLA 24 h ⚠ : quelles conséquences sur la planification (fenêtre de nuit, marge, criticité) ? Que se passe-t-il si 3 % des requêtes expirent ? Quel est votre critère de « campagne terminée » ?</p>
+</li>
+</ol>
+<h3>Critères de réussite</h3>
+<ul>
+<li class="task-list-item"><input type="checkbox" id="cb11"> La convention de <code>custom_id</code> est documentée et permet corrélation + idempotence + audit.</li>
+<li class="task-list-item"><input type="checkbox" id="cb12"> Le dépouillement traite les 4 statuts terminaux et survit aux 10 dossiers malformés.</li>
+<li class="task-list-item"><input type="checkbox" id="cb13"> <code>collect_results.py</code> relancé deux fois de suite ne double-traite rien.</li>
+<li class="task-list-item"><input type="checkbox" id="cb14"> Le chiffrage montre le cumul batch + cache, tarifs datés et sourcés.</li>
+<li class="task-list-item"><input type="checkbox" id="cb15"> Le rapport de complétude désigne nominativement tout dossier manquant.</li>
+</ul>
+<h3>Pour aller plus loin</h3>
+<p>Branchez la sortie de l’exercice 2 : chaque résultat de batch alimente le journal d’audit et le schéma de provenance. Un <code>custom_id</code> devient alors le fil qui relie dossier → requête → réponse → rapport → audit. C’est exactement l’architecture attendue d’un <em>Claude Certified Architect</em> : les trois briques de la session n’en font qu’une.</p>
+<hr>
+<h2>Barème indicatif (si évaluation notée)</h2>
+<table>
+<thead>
+<tr>
+<th>Exercice</th>
+<th>Points</th>
+<th>Dont</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 — Budget de contexte</td>
+<td>30</td>
+<td>Simulateur 12, scénarios 10, note d’architecture 8</td>
+</tr>
+<tr>
+<td>2 — Chaîne de provenance</td>
+<td>40</td>
+<td>Schéma 8, journal 10, vérificateur 12, audit à blanc 5, reproductibilité 5</td>
+</tr>
+<tr>
+<td>3 — Pipeline batch</td>
+<td>30</td>
+<td>Soumission 8, dépouillement/reprise 12, chiffrage 6, exploitation 4</td>
+</tr>
+</tbody>
+</table>
+<p>Seuil de validation : 60/100. La détection de la citation hallucinée (ex. 2.4) et l’idempotence du dépouillement (ex. 3.4) sont <strong>éliminatoires</strong> si absentes : ce sont les deux réflexes non négociables du métier.</p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

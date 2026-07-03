@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Guide du professeur — beginner/session-08</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Débutant 🟢 · Session 8</span>
+  <div class="kind">📝 Guide du professeur</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/beginner/session-08/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Guide du professeur — Session 8 🟢</h1>
+<h1>« Créer avec l’IA : ton studio créatif »</h1>
+<p><strong>Programme :</strong> Applied AI — Niveau Débutant (dès 12 ans, grand public)
+<strong>Instructeur :</strong> Yann Isola
+<strong>Durée conseillée :</strong> 2 h (adaptable 1 h 30 – 2 h 30)
+<strong>Prérequis :</strong> Sessions 1 à 7 (notions : IA, apprentissage, prompting, IA générative, éthique, secteurs d’application)</p>
+<hr>
+<h2>1. Objectifs pédagogiques</h2>
+<p>À la fin de la session, chaque participant doit être capable de :</p>
+<ol>
+<li><strong>Expliquer</strong> la différence entre <em>utiliser</em> une IA générative (S5) et <em>créer avec</em> une IA : direction, itération, choix.</li>
+<li><strong>Appliquer</strong> la méthode des 4 temps du studio créatif : <strong>Idée → Prompt → Critique → Itération</strong> (boucle I-P-C-I).</li>
+<li><strong>Rédiger</strong> un prompt créatif complet avec les 5 ingrédients : sujet, style, ambiance, détails, contraintes.</li>
+<li><strong>Débattre</strong> de la question « qui est l’auteur d’une œuvre créée avec l’IA ? » en citant au moins 2 arguments de chaque côté. ⚠</li>
+<li><strong>Énoncer</strong> les 3 règles d’honnêteté créative : dire quand on a utilisé l’IA, ne pas copier le style d’un artiste vivant sans le citer, vérifier avant de publier.</li>
+<li><strong>Réaliser</strong> en équipe un mini-projet créatif (la « commande du client ») en appliquant la boucle I-P-C-I.</li>
+</ol>
+<blockquote>
+<p>⚠ <strong>Contenu volatile</strong> : le droit d’auteur sur les œuvres générées par IA évolue (décisions de justice, lois nationales, conditions d’utilisation des outils). Vérifiez l’actualité juridique <strong>avant chaque session</strong> (15 min de veille). Les passages marqués ⚠ sont à re-vérifier en priorité.</p>
+</blockquote>
+<hr>
+<h2>2. Vue d’ensemble et fil rouge</h2>
+<p><strong>Fil rouge de la session :</strong> <em>« En session 5, vous avez découvert que l’IA sait dessiner, composer, écrire. Aujourd’hui, on change de rôle : vous n’êtes plus spectateurs, vous devenez directeurs artistiques. L’IA est votre studio — mais c’est VOUS l’artiste. »</em></p>
+<p>C’est la session « atelier » du programme : 60 % de pratique. Elle recycle et approfondit trois acquis :</p>
+<ul>
+<li>le <strong>prompting</strong> de la S4 (on passe du prompt utilitaire au prompt créatif),</li>
+<li>les <strong>outils génératifs</strong> de la S5 (on passe de la découverte à la méthode),</li>
+<li>l’<strong>éthique</strong> de la S6 (on l’applique à un cas concret : le droit d’auteur).</li>
+</ul>
+<p>Le moment fort est le <strong>projet studio final</strong> : chaque équipe reçoit une « commande de client » fictive et doit la réaliser en appliquant la boucle I-P-C-I, puis présenter son résultat ET son processus.</p>
+<p><strong>Posture pédagogique :</strong> vous êtes le « producteur » du studio : vous donnez les commandes, vous chronométrez, vous poussez à itérer (« c’est bien… mais peut-on faire mieux ? »). Valorisez le <em>processus</em> autant que le résultat : une équipe qui a itéré 4 fois avec un résultat moyen a mieux travaillé qu’une équipe qui s’est arrêtée au premier essai réussi par chance.</p>
+<h3>Déroulé minuté (base 2 h)</h3>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Séquence</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00 – 0:08</td>
+<td>Accroche : « Qui a fait cette image ? »</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>0:08 – 0:20</td>
+<td>Utiliser vs créer : le rôle du directeur artistique</td>
+<td>Exposé interactif</td>
+</tr>
+<tr>
+<td>0:20 – 0:35</td>
+<td>La boucle I-P-C-I : démonstration en direct ⚠</td>
+<td>Démo commentée</td>
+</tr>
+<tr>
+<td>0:35 – 0:50</td>
+<td>Le prompt créatif : les 5 ingrédients</td>
+<td>Exposé + exercice 1</td>
+</tr>
+<tr>
+<td>0:50 – 1:00</td>
+<td>☕ Pause</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1:00 – 1:15</td>
+<td>Qui est l’auteur ? Droits d’auteur et IA ⚠</td>
+<td>Mini-débat cadré</td>
+</tr>
+<tr>
+<td>1:15 – 1:25</td>
+<td>Les 3 règles d’honnêteté créative</td>
+<td>Exposé + cas pratiques</td>
+</tr>
+<tr>
+<td>1:25 – 1:50</td>
+<td>🎬 Projet studio : « la commande du client »</td>
+<td>Atelier (exercice 3)</td>
+</tr>
+<tr>
+<td>1:50 – 2:00</td>
+<td>Présentations éclair + synthèse + quiz teaser</td>
+<td>Restitution</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Adaptation 1 h 30 :</strong> réduire la démo à 10 min, fusionner débat et règles d’honnêteté (15 min), projet studio à 18 min avec présentations à 1 phrase.
+<strong>Adaptation 2 h 30 :</strong> ajouter l’exercice 2 complet (le remix respectueux) après la pause, et allonger les présentations finales (2 min par équipe avec questions).</p>
+<hr>
+<h2>3. Matériel</h2>
+<h3>Indispensable</h3>
+<ul>
+<li>Feuilles A4 + feutres de couleur (au moins 4 couleurs par table).</li>
+<li>Fiches « commande du client » imprimées (modèles en annexe A du présent guide).</li>
+<li>Tableau blanc ou paperboard pour dessiner la boucle I-P-C-I.</li>
+<li>Le diaporama de la session (<code>slides/slides.md</code>) projeté, ou imprimé en secours.</li>
+</ul>
+<h3>Recommandé</h3>
+<ul>
+<li>Un poste connecté pour la démo en direct (un outil de génération d’images OU de texte). ⚠ Testez l’outil <strong>la veille</strong> : comptes, quotas, filtres de contenu.</li>
+<li>La page web de la session (<code>webpage/index.html</code>) ouverte sur les postes ou en libre accès (fonctionne hors ligne, aucun compte requis).</li>
+<li>Un minuteur visible pour rythmer l’atelier.</li>
+</ul>
+<h3>Version 100 % sans écran</h3>
+<p>Toute la session fonctionne sans machine : la démo I-P-C-I se fait avec <strong>vous comme IA humaine</strong> (voir §5, encadré « démo sans écran »), et les exercices ont tous une version papier.</p>
+<hr>
+<h2>4. Séquence 1 — Accroche : « Qui a fait cette image ? » (0:00 – 0:08)</h2>
+<p>Projetez (ou décrivez) une image générée par IA d’après un prompt très travaillé — par exemple : <em>« un phare au sommet d’une baleine volante, style affiche de voyage des années 1930, lumière dorée du soir »</em>.</p>
+<p>Posez la question : <strong>« Qui a fait cette image ? »</strong> Laissez venir les réponses : « l’IA », « l’ordinateur », « personne »…</p>
+<p>Puis révélez le prompt et demandez : <strong>« Et maintenant ? L’idée de la baleine, du phare, du style années 30 — elle vient d’où ? »</strong> Réponse : d’un humain. L’IA a exécuté ; l’humain a imaginé, choisi, dirigé.</p>
+<blockquote>
+<p>💡 <strong>Message clé de l’accroche :</strong> <em>une IA sans idée humaine ne produit rien d’intéressant. La créativité, c’est le choix — et le choix reste humain.</em></p>
+</blockquote>
+<p>⚠ Attention à ne pas trancher trop vite : certains participants défendront « c’est l’IA l’artiste ». Ne fermez pas le débat — dites « on y revient après la pause, gardez vos arguments ! ». Cela nourrit le mini-débat de 1:00.</p>
+<hr>
+<h2>5. Séquence 2 — Utiliser vs créer + la boucle I-P-C-I (0:08 – 0:35)</h2>
+<h3>5.1 Utiliser vs créer (0:08 – 0:20)</h3>
+<p>Analogie centrale : <strong>le réalisateur de cinéma</strong>. Il ne joue pas, ne filme pas, ne compose pas la musique — et pourtant c’est SON film. Pourquoi ? Parce qu’il <strong>décide</strong> : le scénario, le cadrage, les prises qu’on garde, celles qu’on refait.</p>
+<p>Avec l’IA générative, c’est pareil :</p>
+<table>
+<thead>
+<tr>
+<th>Utilisateur passif</th>
+<th>Directeur artistique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tape une demande vague</td>
+<td>Décrit une vision précise</td>
+</tr>
+<tr>
+<td>Prend le premier résultat</td>
+<td>Compare, critique, refait</td>
+</tr>
+<tr>
+<td>Ne sait pas dire pourquoi c’est bien/raté</td>
+<td>Sait ce qu’il veut changer</td>
+</tr>
+<tr>
+<td>S’arrête là</td>
+<td>Itère jusqu’à SA vision</td>
+</tr>
+</tbody>
+</table>
+<p>Question à la salle : « Quand vous demandez une image à une IA et que vous prenez la première, qui a créé quoi ? » — attendu : l’IA a tout choisi (composition, couleurs…), l’humain n’a fait qu’un déclencheur.</p>
+<h3>5.2 La boucle I-P-C-I (0:20 – 0:35) ⚠</h3>
+<p>Dessinez la boucle au tableau et faites-la vivre en direct :</p>
+<ol>
+<li><strong>Idée</strong> — qu’est-ce que je veux ? (vision, émotion, usage)</li>
+<li><strong>Prompt</strong> — je la décris précisément (les 5 ingrédients, cf. séquence 3)</li>
+<li><strong>Critique</strong> — je regarde le résultat : qu’est-ce qui marche ? qu’est-ce qui rate ?</li>
+<li><strong>Itération</strong> — je modifie le prompt (ou je change d’idée) et je recommence.</li>
+</ol>
+<p><strong>Démo en direct (si écran) :</strong> partez d’un prompt volontairement pauvre (« dessine un dragon »), montrez le résultat générique, puis itérez 3 fois en commentant chaque critique à voix haute. Le but : montrer que le 4ᵉ résultat est <em>le vôtre</em>, pas celui de la machine. ⚠ Générez vos exemples de secours <strong>la veille</strong> au cas où l’outil serait en panne ou filtrerait la demande.</p>
+<blockquote>
+<p>🎭 <strong>Démo sans écran :</strong> jouez l’IA vous-même ! Les participants vous donnent un prompt, vous dessinez au tableau en 30 secondes, volontairement littéral et maladroit (comme une IA qui prend tout au pied de la lettre). Ils critiquent, reformulent, vous redessinez. Fous rires garantis et la boucle I-P-C-I est comprise pour toujours.</p>
+</blockquote>
+<p><strong>Point d’attention ⚠ :</strong> certains participants concluront « donc il faut des prompts très longs ». Corrigez : un bon prompt est <em>précis</em>, pas forcément long. Trop de contraintes contradictoires = résultat confus.</p>
+<hr>
+<h2>6. Séquence 3 — Le prompt créatif : les 5 ingrédients (0:35 – 0:50)</h2>
+<p>Rappel express de la S4 (prompting utilitaire : rôle, contexte, tâche, format). Aujourd’hui on ajoute la dimension <strong>artistique</strong>. Les 5 ingrédients du prompt créatif :</p>
+<ol>
+<li><strong>Sujet</strong> — quoi ? (« un renard astronaute »)</li>
+<li><strong>Style</strong> — comme quoi ? (« aquarelle », « pixel art », « photo argentique »)</li>
+<li><strong>Ambiance</strong> — quelle émotion ? (« mélancolique », « joyeux », « inquiétant »)</li>
+<li><strong>Détails</strong> — quoi précisément ? (« casque fissuré, drapeau planté dans un fromage »)</li>
+<li><strong>Contraintes</strong> — quoi éviter / imposer ? (« pas de texte dans l’image », « format affiche »)</li>
+</ol>
+<p>Exemple complet à construire AVEC la salle, ingrédient par ingrédient, au tableau.</p>
+<p><strong>Lancez l’exercice 1</strong> (« Le prompt en 5 ingrédients », cf. <code>exercises/exercises.md</code>) : 12 min, en binômes, 100 % papier. Corrigé : un bon prompt de l’exercice contient les 5 ingrédients identifiables et sans contradiction. Faites lire 2-3 prompts à voix haute et faites identifier les ingrédients par le reste de la salle.</p>
+<p><strong>Corrigé type (exercice 1)</strong> : <em>« Une bibliothèque sous l’océan (sujet), style vitrail (style), ambiance calme et mystérieuse (ambiance), avec des poissons qui lisent des livres lumineux (détails), sans aucun humain visible (contrainte). »</em></p>
+<hr>
+<h2>7. Séquence 4 — Qui est l’auteur ? (1:00 – 1:15) ⚠</h2>
+<p>Après la pause, mini-débat cadré (format « deux camps + juges ») sur : <strong>« Une image générée par IA : à qui appartient-elle ? »</strong></p>
+<p>Donnez les éléments factuels AVANT le débat (3 min) :</p>
+<ul>
+<li>Dans de nombreux pays, une œuvre doit venir d’un <strong>humain</strong> pour être protégée par le droit d’auteur. Une image générée « toute seule » par une IA n’est souvent protégée pour personne. ⚠ (état du droit à re-vérifier régulièrement : jurisprudences en cours dans plusieurs pays)</li>
+<li>Plus l’humain a <strong>dirigé</strong> le travail (prompts détaillés, itérations, retouches), plus il peut revendiquer un apport créatif.</li>
+<li>Les IA ont appris sur des <strong>millions d’œuvres existantes</strong>, souvent sans l’accord des artistes → c’est la source de la colère de nombreux créateurs, et de procès en cours. ⚠</li>
+<li>Les conditions d’utilisation des outils varient : certains autorisent l’usage commercial des images générées, d’autres non. ⚠</li>
+</ul>
+<p>Arguments attendus côté « c’est l’humain l’auteur » : l’idée, la direction, l’itération, le choix final. Côté « ce n’est pas si simple » : l’IA a fait les choix visuels concrets ; elle s’est nourrie du travail d’autres artistes ; sans eux, rien n’existerait.</p>
+<p><strong>Point d’attention ⚠ :</strong> ne donnez PAS de conseil juridique définitif (« vous avez le droit de… »). Restez sur : « le droit évolue, en cas de doute pour un usage public ou commercial, on se renseigne ». C’est la posture honnête et la seule tenable dans la durée.</p>
+<hr>
+<h2>8. Séquence 5 — Les 3 règles d’honnêteté créative (1:15 – 1:25)</h2>
+<p>À écrire au tableau et à faire recopier (c’est LE résumé à retenir) :</p>
+<ol>
+<li><strong>Je le dis.</strong> Quand je publie ou rends un travail fait avec l’IA, je le mentionne. (Lien direct avec la S6 : transparence.)</li>
+<li><strong>Je respecte les artistes.</strong> Je ne demande pas « à la manière de [artiste vivant] » pour faire passer ça pour du neuf, et je ne fais pas passer le style de quelqu’un pour le mien.</li>
+<li><strong>Je vérifie avant de publier.</strong> Contenu exact ? Pas blessant ? Pas de personne réelle reconnaissable sans accord ? (Lien avec les deepfakes de la S5.)</li>
+</ol>
+<p>Cas pratiques éclair (répondre « ok / pas ok / ça dépend ») :</p>
+<ul>
+<li>Illustrer son exposé d’école avec une image IA <strong>en le disant</strong> → ok.</li>
+<li>Gagner un concours de dessin avec une image IA <strong>sans le dire</strong> → pas ok (tricherie).</li>
+<li>Générer « dans le style de Van Gogh » → ça dépend : artiste mort depuis longtemps, œuvre dans le domaine public — acceptable, mais on le mentionne.</li>
+<li>Générer « dans le style de [illustratrice vivante] » et vendre le résultat → pas ok.</li>
+</ul>
+<p><strong>Corrigé attendu :</strong> l’important est le raisonnement (transparence, respect, vérification), pas la réponse binaire.</p>
+<hr>
+<h2>9. Séquence 6 — Projet studio : « la commande du client » (1:25 – 1:50)</h2>
+<p>C’est l’exercice 3 du fichier <code>exercises/exercises.md</code>. Équipes de 3-4. Chaque équipe tire une <strong>fiche commande</strong> (annexe A) : un client fictif, un besoin créatif, deux contraintes.</p>
+<p>Déroulé côté instructeur :</p>
+<ul>
+<li>2 min : tirage des commandes + lecture.</li>
+<li>5 min : phase <strong>Idée</strong> (brainstorm, croquis d’intention).</li>
+<li>6 min : phase <strong>Prompt</strong> (rédaction avec les 5 ingrédients).</li>
+<li>5 min : phase <strong>Critique</strong> — chaque équipe passe son prompt à l’équipe voisine, qui « joue l’IA » en dessinant/décrivant le résultat littéral, puis le rend avec 2 critiques.</li>
+<li>5 min : phase <strong>Itération</strong> (prompt v2 amélioré).</li>
+<li>2 min : préparation de la restitution.</li>
+</ul>
+<p><strong>Avec écrans :</strong> remplacez la phase « équipe voisine joue l’IA » par une vraie génération, mais gardez l’échange de critiques entre équipes.</p>
+<p><strong>Critères de réussite (corrigé) :</strong> ① les 5 ingrédients présents dans le prompt v2 ; ② au moins 2 différences claires entre v1 et v2, justifiées par les critiques reçues ; ③ la commande du client respectée (besoin + 2 contraintes) ; ④ mention d’honnêteté prévue (« créé avec l’aide d’une IA »).</p>
+<p><strong>Point d’attention ⚠ :</strong> des équipes voudront « gagner » en moquant le dessin de l’équipe voisine. Rappelez la règle du studio : <em>on critique le prompt et le résultat, jamais les personnes.</em></p>
+<hr>
+<h2>10. Séquence 7 — Restitution et synthèse (1:50 – 2:00)</h2>
+<p>Chaque équipe : 1 minute — la commande, le prompt v1, ce que la critique a changé, le prompt v2. Applaudissements systématiques.</p>
+<p>Synthèse au tableau (faire compléter par la salle) :</p>
+<ul>
+<li>L’IA générative est un <strong>studio</strong>, pas un artiste : elle exécute, l’humain dirige.</li>
+<li>La méthode : <strong>Idée → Prompt → Critique → Itération</strong>, en boucle.</li>
+<li>Un prompt créatif = <strong>5 ingrédients</strong> : sujet, style, ambiance, détails, contraintes.</li>
+<li>Le droit d’auteur des œuvres IA est <strong>en construction</strong> ⚠ ; dans le doute, on se renseigne.</li>
+<li>Les <strong>3 règles d’honnêteté</strong> : je le dis, je respecte les artistes, je vérifie avant de publier.</li>
+</ul>
+<p>Teaser du quiz (2 questions à l’oral, cf. <code>quiz/quiz.md</code>) et annonce de la session 9.</p>
+<hr>
+<h2>11. Annexe A — Fiches « commande du client » (à imprimer et découper)</h2>
+<ol>
+<li><strong>La boulangerie « Au Pain Levant »</strong> veut une affiche pour son nouveau croissant géant. Contraintes : ambiance chaleureuse du matin ; aucun texte dans l’image.</li>
+<li><strong>La mairie</strong> veut une mascotte pour la semaine du tri des déchets. Contraintes : mascotte non humaine ; couleurs de la nature.</li>
+<li><strong>Un groupe de musique de collégiens</strong> veut une pochette pour son premier titre « Orage d’été ». Contraintes : ambiance électrique ; sans visage reconnaissable.</li>
+<li><strong>La bibliothèque municipale</strong> veut une image pour son club de lecture fantasy. Contraintes : style conte illustré ; un animal doit apparaître.</li>
+<li><strong>Le club d’astronomie</strong> veut un logo pour sa nuit des étoiles. Contraintes : lisible en petit ; maximum 3 couleurs.</li>
+<li><strong>Une refuge pour animaux</strong> veut une carte de remerciement pour ses donateurs. Contraintes : émotion douce ; pas de texte.</li>
+</ol>
+<hr>
+<h2>12. Annexe B — FAQ de l’instructeur</h2>
+<p><strong>« L’IA va-t-elle remplacer les artistes ? »</strong> — Reliez à la règle d’or de la S7 : l’IA assiste, elle ne remplace pas. Les métiers créatifs évoluent (les directeurs artistiques utilisent ces outils), mais l’intention, le goût et le choix restent humains. Soyez honnête : certains marchés (illustration rapide, banque d’images) sont réellement bousculés. ⚠</p>
+<p><strong>« Est-ce que c’est tricher d’utiliser l’IA pour un devoir ? »</strong> — Ça dépend des règles fixées par le professeur : si c’est interdit, oui ; si c’est autorisé et mentionné, non. Renvoyer à la règle 1 (je le dis).</p>
+<p><strong>« Les images IA, on peut les vendre ? »</strong> — « Ça dépend de l’outil et du pays, et ça change vite. Avant tout usage commercial : lire les conditions de l’outil et se renseigner. » ⚠ Ne pas improviser de réponse juridique.</p>
+<p><strong>« Pourquoi l’IA rate les mains / le texte dans les images ? »</strong> — Elle reproduit des motifs statistiques appris (S2, S5) : les détails à forte variabilité (doigts, lettres) sont les plus durs à modéliser. C’est aussi un bon indice de détection (lien deepfakes, S5). ⚠ Les modèles s’améliorent vite : re-vérifiez si l’exemple tient toujours.</p>
+<hr>
+<p><em>Fin du guide — Session 8 🟢 · Applied AI · Yann Isola. Prochaine étape : Session 9.</em></p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

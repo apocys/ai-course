@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Guide du professeur — advanced/session-02</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Avancé 🔴 · Session 2</span>
+  <div class="kind">📝 Guide du professeur</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/advanced/session-02/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Guide enseignant — Niveau Avancé, Session 2</h1>
+<h1>« Tool use avancé »</h1>
+<p><strong>Programme :</strong> Applied AI — Yann Isola
+<strong>Public :</strong> Architectes de solutions préparant la certification Claude Certified Architect
+<strong>Durée :</strong> 2 heures
+<strong>Prérequis :</strong> Session 1 (architecture API Messages, gestion du contexte), Python intermédiaire, JSON Schema de base</p>
+<hr>
+<h2>Objectifs pédagogiques</h2>
+<p>À la fin de la session, chaque participant doit être capable de :</p>
+<ol>
+<li><strong>Décrire le cycle de vie complet</strong> d’un appel d’outil (tool use) : message utilisateur → bloc <code>tool_use</code> → exécution côté client → message <code>tool_result</code> → poursuite du modèle.</li>
+<li><strong>Concevoir une définition d’outil de qualité certification</strong> : nommage, description-prompt, <code>input_schema</code> documenté champ par champ.</li>
+<li><strong>Choisir le bon <code>tool_choice</code></strong> (<code>auto</code>, <code>any</code>, <code>tool</code> ciblé) selon le cas d’usage.</li>
+<li><strong>Forcer une sortie structurée</strong> via le pattern du « faux outil » (fake tool).</li>
+<li><strong>Distinguer et traiter les erreurs syntaxiques et sémantiques</strong>, y compris via <code>is_error: true</code>.</li>
+<li><strong>Appliquer les patterns avancés</strong> : chaînage d’outils, sélection conditionnelle, mise en cache des résultats.</li>
+<li><strong>Répondre aux questions de certification</strong> sur <code>stop_reason: &quot;tool_use&quot;</code> et les cas limites du flux de messages.</li>
+</ol>
+<hr>
+<h2>Plan de la session (120 min)</h2>
+<table>
+<thead>
+<tr>
+<th>Bloc</th>
+<th>Durée</th>
+<th>Contenu</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>5 min</td>
+<td>Accueil, rappel Session 1, objectifs</td>
+<td>Plénière</td>
+</tr>
+<tr>
+<td>1</td>
+<td>20 min</td>
+<td>Le cycle de vie tool_use, pas à pas</td>
+<td>Démo live + slides</td>
+</tr>
+<tr>
+<td>2</td>
+<td>20 min</td>
+<td>Anatomie d’une définition d’outil</td>
+<td>Slides + code review</td>
+</tr>
+<tr>
+<td>3</td>
+<td>10 min</td>
+<td><code>tool_choice</code> : les trois modes</td>
+<td>Slides + mini-démo</td>
+</tr>
+<tr>
+<td>4</td>
+<td>15 min</td>
+<td>Sortie structurée : le pattern « faux outil »</td>
+<td>Démo live</td>
+</tr>
+<tr>
+<td>5</td>
+<td>15 min</td>
+<td>Gestion des erreurs (syntaxiques, sémantiques, <code>is_error</code>)</td>
+<td>Slides + démo</td>
+</tr>
+<tr>
+<td>—</td>
+<td>5 min</td>
+<td><strong>Pause</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>10 min</td>
+<td>Multi-outils et patterns avancés</td>
+<td>Slides</td>
+</tr>
+<tr>
+<td>7</td>
+<td>15 min</td>
+<td>Atelier : débogueur de flux (page web interactive)</td>
+<td>TP guidé</td>
+</tr>
+<tr>
+<td>8</td>
+<td>5 min</td>
+<td>Points de certification et pièges</td>
+<td>Plénière</td>
+</tr>
+</tbody>
+</table>
+<p>Les exercices (fichier <code>exercises.md</code>) sont donnés en travail dirigé ou à la maison selon le temps restant. Le quiz clôture la session ou sert d’évaluation asynchrone.</p>
+<hr>
+<h2>Bloc 1 — Le cycle de vie tool_use (20 min)</h2>
+<h3>Message clé à faire passer</h3>
+<blockquote>
+<p><strong>Le modèle n’exécute jamais rien.</strong> Il <em>demande</em> une exécution en produisant un bloc de contenu <code>tool_use</code>. C’est VOTRE code, avec VOS identifiants et VOS permissions, qui exécute. Le modèle ne voit que ce que vous lui renvoyez.</p>
+</blockquote>
+<p>C’est le point de sécurité le plus important de toute la session — et une question quasi certaine en certification.</p>
+<h3>Le cycle en 5 étapes (à dessiner au tableau)</h3>
+<pre><code>┌─────────────┐   1. Requête + tools[]        ┌─────────────┐
+│             │ ────────────────────────────► │             │
+│  VOTRE CODE │   2. stop_reason:&quot;tool_use&quot;   │   MODÈLE    │
+│  (client)   │ ◄──────────────────────────── │  (Claude)   │
+│             │                               │             │
+│  3. Vous    │   4. tool_result (role:user)  │             │
+│  exécutez   │ ────────────────────────────► │             │
+│  l'outil    │   5. Réponse finale           │             │
+│             │ ◄──────────────────────────── │             │
+└─────────────┘   stop_reason:&quot;end_turn&quot;      └─────────────┘
+</code></pre>
+<ol>
+<li><strong>Requête</strong> : vous envoyez les messages + le tableau <code>tools</code> (définitions).</li>
+<li><strong>Décision du modèle</strong> : si le modèle veut utiliser un outil, la réponse contient un bloc <code>tool_use</code> et le champ <code>stop_reason</code> vaut <code>&quot;tool_use&quot;</code>.</li>
+<li><strong>Exécution côté client</strong> : votre code lit <code>name</code> et <code>input</code> du bloc, exécute la fonction correspondante.</li>
+<li><strong>Renvoi du résultat</strong> : vous ajoutez à la conversation un message <code>role: &quot;user&quot;</code> contenant un bloc <code>tool_result</code> avec le <code>tool_use_id</code> correspondant.</li>
+<li><strong>Poursuite</strong> : le modèle intègre le résultat et répond (ou demande un autre outil — boucle).</li>
+</ol>
+<h3>Démo live — API brute (JSON)</h3>
+<p>Montrer la requête HTTP (Application Programming Interface — interface de programmation applicative — au format REST) :</p>
+<pre><code class="language-json">POST https://api.anthropic.com/v1/messages
+{
+  &quot;model&quot;: &quot;claude-sonnet-4-5&quot;,
+  &quot;max_tokens&quot;: 1024,
+  &quot;tools&quot;: [
+    {
+      &quot;name&quot;: &quot;get_weather&quot;,
+      &quot;description&quot;: &quot;Récupère la météo actuelle pour une ville donnée. Retourne la température en Celsius et les conditions. À utiliser dès que l'utilisateur pose une question sur la météo actuelle ou demande s'il doit prendre un parapluie, un manteau, etc.&quot;,
+      &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;city&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;description&quot;: &quot;Nom de la ville, en français, sans le pays. Exemple : \&quot;Paris\&quot;, \&quot;Genève\&quot;.&quot;
+          },
+          &quot;unit&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [&quot;celsius&quot;, &quot;fahrenheit&quot;],
+            &quot;description&quot;: &quot;Unité de température. Par défaut : celsius.&quot;
+          }
+        },
+        &quot;required&quot;: [&quot;city&quot;]
+      }
+    }
+  ],
+  &quot;messages&quot;: [
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Il fait combien à Lyon ?&quot;}
+  ]
+}
+</code></pre>
+<p>Réponse du modèle (à décortiquer ligne par ligne) :</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;msg_01AbC...&quot;,
+  &quot;role&quot;: &quot;assistant&quot;,
+  &quot;stop_reason&quot;: &quot;tool_use&quot;,
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;Je vérifie la météo à Lyon.&quot;
+    },
+    {
+      &quot;type&quot;: &quot;tool_use&quot;,
+      &quot;id&quot;: &quot;toolu_01XyZ...&quot;,
+      &quot;name&quot;: &quot;get_weather&quot;,
+      &quot;input&quot;: {&quot;city&quot;: &quot;Lyon&quot;, &quot;unit&quot;: &quot;celsius&quot;}
+    }
+  ]
+}
+</code></pre>
+<p><strong>Points d’attention à verbaliser :</strong></p>
+<ul>
+<li><code>stop_reason: &quot;tool_use&quot;</code> — c’est LE signal que votre boucle doit détecter.</li>
+<li>Le bloc <code>content</code> peut contenir du texte <strong>avant</strong> le bloc <code>tool_use</code> (chaîne de pensée visible). Ne jamais supposer que <code>content[0]</code> est le <code>tool_use</code>.</li>
+<li>L’<code>id</code> du bloc <code>tool_use</code> (<code>toolu_...</code>) est obligatoire pour corréler le résultat.</li>
+</ul>
+<p>Puis le renvoi du résultat :</p>
+<pre><code class="language-json">{
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;tool_result&quot;,
+      &quot;tool_use_id&quot;: &quot;toolu_01XyZ...&quot;,
+      &quot;content&quot;: &quot;18°C, nuageux avec éclaircies&quot;
+    }
+  ]
+}
+</code></pre>
+<p><strong>Piège certification :</strong> le <code>tool_result</code> est envoyé dans un message <code>role: &quot;user&quot;</code>, PAS <code>role: &quot;tool&quot;</code> (contrairement à l’API d’OpenAI). Le message assistant contenant le <code>tool_use</code> doit être renvoyé tel quel dans l’historique, sinon erreur 400.</p>
+<h3>Démo live — SDK Python</h3>
+<p>SDK = Software Development Kit (kit de développement logiciel).</p>
+<pre><code class="language-python">import anthropic
+
+client = anthropic.Anthropic()  # clé lue dans ANTHROPIC_API_KEY
+
+tools = [{
+    &quot;name&quot;: &quot;get_weather&quot;,
+    &quot;description&quot;: (
+        &quot;Récupère la météo actuelle pour une ville donnée. &quot;
+        &quot;Retourne la température en Celsius et les conditions. &quot;
+        &quot;À utiliser dès que l'utilisateur pose une question météo.&quot;
+    ),
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;city&quot;: {&quot;type&quot;: &quot;string&quot;,
+                     &quot;description&quot;: &quot;Nom de la ville, ex. \&quot;Paris\&quot;.&quot;},
+            &quot;unit&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;celsius&quot;, &quot;fahrenheit&quot;],
+                     &quot;description&quot;: &quot;Unité. Défaut : celsius.&quot;},
+        },
+        &quot;required&quot;: [&quot;city&quot;],
+    },
+}]
+
+def get_weather(city: str, unit: str = &quot;celsius&quot;) -&gt; str:
+    # Ici : appel à une vraie API météo, avec VOTRE clé d'API météo.
+    return f&quot;18°{'C' if unit == 'celsius' else 'F'}, nuageux&quot;
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Il fait combien à Lyon ?&quot;}]
+
+# Boucle agentique minimale
+while True:
+    response = client.messages.create(
+        model=&quot;claude-sonnet-4-5&quot;,   # ⚠ nom de modèle volatile, vérifier la doc
+        max_tokens=1024,
+        tools=tools,
+        messages=messages,
+    )
+
+    if response.stop_reason != &quot;tool_use&quot;:
+        break  # réponse finale
+
+    # 1. Renvoyer le message assistant TEL QUEL dans l'historique
+    messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: response.content})
+
+    # 2. Exécuter chaque bloc tool_use (il peut y en avoir plusieurs !)
+    results = []
+    for block in response.content:
+        if block.type == &quot;tool_use&quot;:
+            if block.name == &quot;get_weather&quot;:
+                output = get_weather(**block.input)
+                results.append({
+                    &quot;type&quot;: &quot;tool_result&quot;,
+                    &quot;tool_use_id&quot;: block.id,
+                    &quot;content&quot;: output,
+                })
+
+    # 3. Les résultats repartent dans UN message user
+    messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: results})
+
+print(response.content[0].text)
+</code></pre>
+<p><strong>À souligner :</strong></p>
+<ul>
+<li>La boucle <code>while</code> : c’est le squelette de tout agent. Le modèle peut enchaîner plusieurs tours d’outils avant de répondre.</li>
+<li><code>for block in response.content</code> : gère nativement le cas multi-outils.</li>
+<li>Tous les <code>tool_result</code> d’un même tour vont dans <strong>un seul</strong> message <code>user</code>.</li>
+</ul>
+<hr>
+<h2>Bloc 2 — Anatomie d’une définition d’outil (20 min)</h2>
+<h3>La description EST un prompt</h3>
+<p>Insister lourdement : la <code>description</code> n’est pas de la documentation pour les humains, c’est un <strong>prompt injecté dans le contexte du modèle</strong>. Elle conditionne :</p>
+<ul>
+<li><strong>quand</strong> le modèle choisit l’outil (déclenchement),</li>
+<li><strong>comment</strong> il remplit les paramètres,</li>
+<li>ce qu’il <strong>attend</strong> en retour.</li>
+</ul>
+<p>Bonne heuristique de rédaction (3-4 phrases) :</p>
+<ol>
+<li><strong>Ce que fait l’outil</strong> (une phrase, verbe d’action).</li>
+<li><strong>Quand l’utiliser</strong> (déclencheurs explicites, y compris formulations indirectes).</li>
+<li><strong>Quand ne PAS l’utiliser</strong> (frontières avec les autres outils).</li>
+<li><strong>Ce qu’il retourne</strong> (format, unités, cas vides).</li>
+</ol>
+<h3>Contre-exemple vs bon exemple (code review collective)</h3>
+<p>Mauvais :</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;search&quot;,
+  &quot;description&quot;: &quot;Recherche&quot;,
+  &quot;input_schema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {&quot;q&quot;: {&quot;type&quot;: &quot;string&quot;}},
+    &quot;required&quot;: [&quot;q&quot;]
+  }
+}
+</code></pre>
+<p>Problèmes à faire identifier par le groupe : nom générique (recherche de quoi ?), description inutile, paramètre <code>q</code> non documenté (quelle syntaxe ? quelle langue ? opérateurs booléens ?).</p>
+<p>Bon :</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;search_client_contracts&quot;,
+  &quot;description&quot;: &quot;Recherche en texte intégral dans la base des contrats clients signés. À utiliser quand l'utilisateur mentionne un contrat, une clause, un client ou une échéance contractuelle. Ne couvre PAS les devis ni les factures (utiliser search_invoices). Retourne au maximum 10 contrats avec id, titre, client et extrait pertinent ; retourne une liste vide si aucun résultat.&quot;,
+  &quot;input_schema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;query&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;description&quot;: &quot;Termes de recherche en langage naturel. Pas d'opérateurs booléens. Exemple : \&quot;clause de résiliation Acme 2025\&quot;.&quot;
+      },
+      &quot;client_id&quot;: {
+        &quot;type&quot;: &quot;string&quot;,
+        &quot;description&quot;: &quot;Optionnel. Identifiant client (format CLI-XXXX) pour restreindre la recherche à un seul client.&quot;
+      },
+      &quot;max_results&quot;: {
+        &quot;type&quot;: &quot;integer&quot;,
+        &quot;minimum&quot;: 1,
+        &quot;maximum&quot;: 10,
+        &quot;description&quot;: &quot;Nombre maximal de résultats. Défaut : 5.&quot;
+      }
+    },
+    &quot;required&quot;: [&quot;query&quot;]
+  }
+}
+</code></pre>
+<h3>Principes de conception (à retenir pour la certification)</h3>
+<ol>
+<li><strong>Responsabilité unique</strong> : un outil = une action. Pas de <code>manage_database(action, ...)</code> fourre-tout : le modèle se trompe plus souvent sur les outils polymorphes.</li>
+<li><strong>Nommage clair</strong> : <code>snake_case</code>, verbe + objet (<code>create_invoice</code>, <code>get_user_profile</code>). Le nom seul doit suffire à deviner la fonction.</li>
+<li><strong>Documenter les cas limites</strong> : que se passe-t-il si vide, si trop de résultats, si l’entité n’existe pas ? Le modèle gère mieux ce qu’il anticipe.</li>
+<li><strong>Minimum de champs <code>required</code></strong> : chaque champ obligatoire est une occasion d’erreur ou d’hallucination de valeur. Rendre optionnel tout ce qui a un défaut raisonnable — et documenter ce défaut.</li>
+<li><strong><code>enum</code> et contraintes JSON Schema</strong> (<code>minimum</code>, <code>maximum</code>, <code>format</code>) plutôt que des consignes en prose : le schéma contraint mieux que la description.</li>
+</ol>
+<h3>JSON Schema — rappel express</h3>
+<p>JSON Schema (JavaScript Object Notation Schema — schéma de description de données JSON) : <code>input_schema</code> doit être un objet (<code>&quot;type&quot;: &quot;object&quot;</code>) au niveau racine. Sous-ensemble utile en certification : <code>type</code>, <code>properties</code>, <code>required</code>, <code>enum</code>, <code>description</code>, <code>items</code> (tableaux), objets imbriqués, <code>minimum</code>/<code>maximum</code>, <code>format</code> (indicatif, non strictement validé).</p>
+<hr>
+<h2>Bloc 3 — <code>tool_choice</code> : les trois modes (10 min)</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Syntaxe</th>
+<th>Comportement</th>
+<th>Cas d’usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>auto</strong> (défaut)</td>
+<td><code>{&quot;type&quot;: &quot;auto&quot;}</code></td>
+<td>Le modèle décide : outil ou réponse texte</td>
+<td>Assistant conversationnel général</td>
+</tr>
+<tr>
+<td><strong>any</strong></td>
+<td><code>{&quot;type&quot;: &quot;any&quot;}</code></td>
+<td>Le modèle DOIT appeler un outil, mais choisit lequel</td>
+<td>Routeur d’intentions, dispatch</td>
+</tr>
+<tr>
+<td><strong>tool</strong></td>
+<td><code>{&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;extract_data&quot;}</code></td>
+<td>Le modèle DOIT appeler CET outil</td>
+<td>Extraction structurée, pipeline déterministe</td>
+</tr>
+</tbody>
+</table>
+<p>Points de certification :</p>
+<ul>
+<li>Avec <code>any</code> ou <code>tool</code>, la réponse contient <strong>toujours</strong> un <code>tool_use</code> et <code>stop_reason</code> vaut <code>&quot;tool_use&quot;</code>.</li>
+<li>Avec <code>any</code>/<code>tool</code>, le modèle ne produit pas de raisonnement en texte libre avant l’appel de la même manière qu’en <code>auto</code> — les paramètres peuvent être légèrement moins réfléchis. Pour les tâches complexes, <code>auto</code> + prompt directif est parfois plus fiable que <code>tool</code> forcé.</li>
+<li>⚠ Interaction avec le « thinking » étendu : les modes forcés (<code>any</code>, <code>tool</code>) sont incompatibles avec la réflexion étendue (extended thinking) au moment de la rédaction de ce guide — vérifier la documentation courante.</li>
+<li>Il existe aussi <code>{&quot;type&quot;: &quot;none&quot;}</code> pour interdire tout appel d’outil tout en gardant les définitions dans le contexte.</li>
+</ul>
+<p>Mini-démo : même question (« Analyse ce ticket support ») lancée avec <code>auto</code> puis <code>tool</code> forcé sur un outil d’extraction, comparer les sorties.</p>
+<hr>
+<h2>Bloc 4 — Sortie structurée : le pattern « faux outil » (15 min)</h2>
+<h3>Le problème</h3>
+<p>Vous voulez du JSON garanti et conforme à un schéma (pour insérer en base, alimenter un pipeline…). Demander « réponds en JSON » dans le prompt fonctionne souvent, mais sans garantie : texte parasite autour, champ manquant, clé renommée.</p>
+<h3>La solution</h3>
+<p>Définir un outil qui <strong>n’exécute rien</strong> — il ne sert qu’à contraindre la forme de la sortie — et forcer son appel avec <code>tool_choice</code>.</p>
+<pre><code class="language-python">extraction_tool = {
+    &quot;name&quot;: &quot;record_ticket_analysis&quot;,
+    &quot;description&quot;: &quot;Enregistre l'analyse structurée d'un ticket de support client.&quot;,
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;sentiment&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;enum&quot;: [&quot;positif&quot;, &quot;neutre&quot;, &quot;negatif&quot;],
+                &quot;description&quot;: &quot;Sentiment global du client.&quot;
+            },
+            &quot;urgence&quot;: {
+                &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1, &quot;maximum&quot;: 5,
+                &quot;description&quot;: &quot;Urgence de 1 (faible) à 5 (critique).&quot;
+            },
+            &quot;categorie&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;enum&quot;: [&quot;facturation&quot;, &quot;technique&quot;, &quot;commercial&quot;, &quot;autre&quot;],
+                &quot;description&quot;: &quot;Catégorie principale du ticket.&quot;
+            },
+            &quot;resume&quot;: {
+                &quot;type&quot;: &quot;string&quot;,
+                &quot;description&quot;: &quot;Résumé en une phrase, max 25 mots.&quot;
+            }
+        },
+        &quot;required&quot;: [&quot;sentiment&quot;, &quot;urgence&quot;, &quot;categorie&quot;, &quot;resume&quot;]
+    }
+}
+
+response = client.messages.create(
+    model=&quot;claude-sonnet-4-5&quot;,  # ⚠ volatile
+    max_tokens=1024,
+    tools=[extraction_tool],
+    tool_choice={&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;record_ticket_analysis&quot;},
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;Analyse ce ticket :\n{ticket}&quot;}],
+)
+
+data = next(b for b in response.content if b.type == &quot;tool_use&quot;).input
+# data est un dict Python déjà parsé : {&quot;sentiment&quot;: &quot;negatif&quot;, &quot;urgence&quot;: 4, ...}
+</code></pre>
+<p><strong>À souligner :</strong></p>
+<ul>
+<li>Pas besoin de renvoyer un <code>tool_result</code> : on ne continue pas la conversation, on récupère juste <code>input</code>. C’est un « appel à sens unique ».</li>
+<li>Le SDK parse le JSON pour vous — <code>block.input</code> est déjà un dictionnaire.</li>
+<li>Les <code>enum</code> + <code>minimum</code>/<code>maximum</code> donnent une validation structurelle forte, mais <strong>pas sémantique</strong> (le modèle peut se tromper de catégorie tout en respectant l’enum) → transition parfaite vers le Bloc 5.</li>
+<li>⚠ Mentionner que des modes de sortie structurée natifs évoluent rapidement côté API ; le pattern « faux outil » reste la technique de référence portable et au programme de la certification.</li>
+</ul>
+<hr>
+<h2>Bloc 5 — Gestion des erreurs (15 min)</h2>
+<h3>Taxonomie : syntaxique vs sémantique</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Définition</th>
+<th>Exemple</th>
+<th>Remède</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Syntaxique</strong></td>
+<td>La sortie viole le format attendu</td>
+<td>JSON tronqué (<code>max_tokens</code> trop bas), champ requis absent, type incorrect</td>
+<td><strong>Réessayer</strong> (retry), augmenter <code>max_tokens</code>, valider puis re-demander</td>
+</tr>
+<tr>
+<td><strong>Sémantique</strong></td>
+<td>Le format est valide mais le contenu est faux</td>
+<td>Mauvaise catégorie, ville hallucinée, montant erroné</td>
+<td><strong>Affiner le prompt</strong> : meilleure description, exemples, enum plus stricts, découpage de la tâche</td>
+</tr>
+</tbody>
+</table>
+<p>Règle mnémotechnique : <em>syntaxique → retry ; sémantique → réécriture</em>. Un retry sur une erreur sémantique redonnera souvent la même erreur (le modèle est cohérent avec sa compréhension) ; réécrire le prompt sur une erreur syntaxique traite le symptôme, pas la cause (souvent <code>max_tokens</code> ou schéma trop complexe).</p>
+<p>Cause fréquente d’erreur syntaxique à connaître pour la certification : <code>stop_reason: &quot;max_tokens&quot;</code> au milieu d’un bloc <code>tool_use</code> → le JSON d’<code>input</code> est tronqué. Détection : vérifier <code>stop_reason</code> AVANT de parser.</p>
+<h3>Renvoyer une erreur au modèle : <code>is_error: true</code></h3>
+<p>Quand VOTRE outil échoue (exception, 404, timeout), ne cassez pas la boucle : renvoyez l’erreur au modèle, il sait souvent se rattraper (reformuler, changer de paramètre, essayer un autre outil, ou expliquer l’échec à l’utilisateur).</p>
+<pre><code class="language-json">{
+  &quot;role&quot;: &quot;user&quot;,
+  &quot;content&quot;: [
+    {
+      &quot;type&quot;: &quot;tool_result&quot;,
+      &quot;tool_use_id&quot;: &quot;toolu_01XyZ...&quot;,
+      &quot;content&quot;: &quot;Erreur : ville \&quot;Lyno\&quot; introuvable. Villes proches : Lyon, Lens.&quot;,
+      &quot;is_error&quot;: true
+    }
+  ]
+}
+</code></pre>
+<p>En Python :</p>
+<pre><code class="language-python">try:
+    output = get_weather(**block.input)
+    result = {&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: block.id,
+              &quot;content&quot;: output}
+except CityNotFoundError as e:
+    result = {&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: block.id,
+              &quot;content&quot;: f&quot;Erreur : {e}. Vérifie l'orthographe de la ville.&quot;,
+              &quot;is_error&quot;: True}
+</code></pre>
+<p><strong>Bonnes pratiques du message d’erreur :</strong></p>
+<ul>
+<li>Rédigé <strong>pour le modèle</strong>, pas pour un log : actionnable, avec suggestion de correction.</li>
+<li>Ne jamais renvoyer une stack trace brute complète (bruit, tokens gaspillés, fuite d’information).</li>
+<li>Toujours renvoyer UN <code>tool_result</code> par <code>tool_use</code> reçu, même en cas d’échec — un <code>tool_use</code> orphelin sans <code>tool_result</code> provoque une erreur 400 à la requête suivante.</li>
+</ul>
+<h3>Anecdote d’architecte</h3>
+<p>Un pattern robuste en production : valider <code>block.input</code> avec Pydantic (bibliothèque Python de validation de données) AVANT d’exécuter, et renvoyer les erreurs de validation en <code>is_error: true</code>. Le modèle corrige ses paramètres au tour suivant dans la grande majorité des cas.</p>
+<hr>
+<h2>Bloc 6 — Multi-outils et patterns avancés (10 min)</h2>
+<h3>Plusieurs outils dans un tour</h3>
+<p>Le modèle peut émettre <strong>plusieurs blocs <code>tool_use</code> dans une même réponse</strong> (appels parallèles) ou enchaîner sur plusieurs tours (appels séquentiels). Votre code doit :</p>
+<ul>
+<li>itérer sur TOUS les blocs <code>tool_use</code> de la réponse,</li>
+<li>renvoyer TOUS les <code>tool_result</code> correspondants dans le message <code>user</code> suivant, chacun avec le bon <code>tool_use_id</code>.</li>
+</ul>
+<h3>Trois patterns d’architecture</h3>
+<ol>
+<li><strong>Chaînage d’outils (tool chaining)</strong> : la sortie de l’outil A nourrit l’entrée de l’outil B, orchestré par le modèle sur plusieurs tours. Exemple : <code>search_client</code> → <code>get_client_contracts</code> → <code>summarize_contract</code>. Conception : faire en sorte que la sortie de A contienne exactement les identifiants dont B a besoin (ex. A retourne <code>client_id</code>, B prend <code>client_id</code> en paramètre).</li>
+<li><strong>Sélection conditionnelle</strong> : exposer des outils différents selon l’état de la session (utilisateur authentifié ou non, module actif…). Le tableau <code>tools</code> est envoyé À CHAQUE requête : vous pouvez le faire varier dynamiquement. C’est un contrôle d’accès côté client, plus fiable que « ne l’utilise pas » en prompt.</li>
+<li><strong>Cache de résultats (tool result caching)</strong> : mémoïser côté client les appels identiques (même outil, mêmes paramètres) pendant une session. Économise latence et coûts d’API externes. Attention à l’invalidation (TTL — Time To Live, durée de vie — courte pour les données volatiles). Ne pas confondre avec le <em>prompt caching</em> de l’API, qui cache le préfixe du contexte (dont les définitions d’outils) côté Anthropic.</li>
+</ol>
+<h3>Sécurité — le point non négociable</h3>
+<ul>
+<li>Les outils s’exécutent <strong>dans votre code, avec vos authentifications</strong>. Le modèle ne détient aucune clé et n’exécute rien.</li>
+<li>Conséquence : <strong>toute validation, autorisation et limitation doit être dans votre code</strong>. Traiter chaque <code>input</code> d’outil comme une entrée non fiable (au même titre qu’un formulaire web) : injection SQL, chemins de fichiers (<code>../</code>), montants, permissions.</li>
+<li>Principe du moindre privilège : l’outil <code>get_invoice</code> interroge la base avec un compte en lecture seule, restreint au tenant de l’utilisateur courant — pas avec le compte admin.</li>
+<li>Actions irréversibles (paiement, suppression, envoi d’email) : confirmation humaine (human-in-the-loop) côté client avant exécution.</li>
+</ul>
+<hr>
+<h2>Bloc 7 — Atelier : débogueur de flux (15 min)</h2>
+<p>Ouvrir <code>webpage/index.html</code> (fonctionne hors ligne). Deux modules :</p>
+<ol>
+<li><strong>Débogueur de flux tool_use</strong> : les participants avancent pas à pas dans une conversation complète (requête → <code>tool_use</code> → exécution → <code>tool_result</code> → réponse finale), voient le JSON exact à chaque étape, et peuvent <strong>injecter des erreurs</strong> (JSON tronqué, <code>tool_use_id</code> incorrect, erreur d’exécution) pour observer le traitement attendu.</li>
+<li><strong>Validateur de schéma d’outil</strong> : coller une définition d’outil, obtenir une validation contre la spécification + suggestions de qualité (description trop courte, champs non documentés, etc.).</li>
+</ol>
+<p>Consigne d’atelier : chaque binôme doit (a) dérouler le scénario nominal, (b) injecter les 3 erreurs et noter pour chacune si elle est syntaxique ou sémantique et le remède, © faire passer au validateur le schéma de l’exercice 1 s’il est déjà rédigé.</p>
+<hr>
+<h2>Bloc 8 — Points de certification et pièges (5 min)</h2>
+<p>Check-list à faire réciter :</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" id="cb1"> <code>stop_reason: &quot;tool_use&quot;</code> = le modèle attend des résultats d’outils.</li>
+<li class="task-list-item"><input type="checkbox" id="cb2"> <code>tool_result</code> part dans un message <code>role: &quot;user&quot;</code>, avec <code>tool_use_id</code> obligatoire.</li>
+<li class="task-list-item"><input type="checkbox" id="cb3"> Le message assistant contenant le(s) <code>tool_use</code> doit être conservé intact dans l’historique.</li>
+<li class="task-list-item"><input type="checkbox" id="cb4"> Un <code>tool_result</code> par <code>tool_use</code>, tous dans le même message user, sinon erreur 400.</li>
+<li class="task-list-item"><input type="checkbox" id="cb5"> La description d’outil est un prompt ; <code>input_schema</code> est du JSON Schema avec racine <code>object</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="cb6"> <code>tool_choice</code> : <code>auto</code> / <code>any</code> / <code>tool</code> ciblé / <code>none</code> ; <code>any</code> et <code>tool</code> garantissent un appel.</li>
+<li class="task-list-item"><input type="checkbox" id="cb7"> Faux outil + <code>tool_choice: tool</code> = sortie structurée garantie syntaxiquement.</li>
+<li class="task-list-item"><input type="checkbox" id="cb8"> Syntaxique → retry ; sémantique → affiner le prompt.</li>
+<li class="task-list-item"><input type="checkbox" id="cb9"> <code>is_error: true</code> pour signaler un échec d’exécution sans casser la boucle.</li>
+<li class="task-list-item"><input type="checkbox" id="cb10"> Sécurité : exécution côté client, moindre privilège, validation des inputs, human-in-the-loop pour l’irréversible.</li>
+</ul>
+<hr>
+<h2>Matériel et logistique</h2>
+<ul>
+<li>Projeter : <code>slides/slides.md</code> (format Marp/compatible markdown).</li>
+<li>Démos : compte API avec clé de test, Python ≥ 3.10, <code>pip install anthropic pydantic</code>. ⚠ Les noms de modèles et tarifs évoluent : vérifier <a href="https://docs.anthropic.com">https://docs.anthropic.com</a> avant la session.</li>
+<li>Page interactive : <code>webpage/index.html</code> — aucun serveur requis.</li>
+<li>Prévoir un plan B hors ligne : captures d’écran des réponses API si le réseau de la salle est défaillant.</li>
+</ul>
+<h2>Erreurs fréquentes des participants (retours de terrain)</h2>
+<ol>
+<li>Oublier de renvoyer le message assistant dans l’historique → erreur 400 incomprise. Faire reproduire l’erreur volontairement, c’est le meilleur vaccin.</li>
+<li>Chercher <code>response.content[0]</code> au lieu d’itérer sur les blocs.</li>
+<li>Confondre <code>is_error: true</code> (erreur d’exécution renvoyée AU modèle) avec une erreur HTTP de l’API Anthropic.</li>
+<li>Écrire des descriptions d’outils pour des humains (« Cette fonction permet de… ») au lieu de prompts opérationnels.</li>
+<li>Mettre tous les champs en <code>required</code> « par sécurité » — c’est l’inverse d’une sécurité.</li>
+</ol>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

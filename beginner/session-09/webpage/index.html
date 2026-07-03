@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 9 — Info ou intox ?</title>
+<style>
+  :root {
+    --ink: #1A2230;
+    --teal: #0F7A6C;
+    --amber: #B4612A;
+    --mint: #E9F6F3;
+    --paper: #F4F7F6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--ink);
+    color: var(--mint);
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  header h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+  header p.sub { opacity: 0.85; margin-top: 0.5rem; }
+
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    background: var(--ink);
+    padding: 0 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  nav.tabs button {
+    background: transparent;
+    color: var(--mint);
+    border: 2px solid var(--teal);
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  nav.tabs button:hover { background: rgba(15,122,108,0.35); }
+  nav.tabs button.active { background: var(--teal); color: #fff; }
+
+  main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+  section.panel { display: none; animation: fadeIn 0.35s ease; }
+  section.panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  h2 { color: var(--teal); margin-bottom: 0.4rem; font-size: 1.6rem; }
+  p.lead { margin-bottom: 1.4rem; color: #3d4757; }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 10px rgba(26,34,48,0.08);
+    margin-bottom: 1.3rem;
+  }
+  .card h3 { color: var(--ink); margin-bottom: 0.6rem; }
+
+  button.btn {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+    margin-top: 0.8rem;
+  }
+  button.btn:hover { background: #0c6357; transform: translateY(-2px); }
+
+  /* ===== Callouts ===== */
+  .callout {
+    border-radius: 12px;
+    padding: 1.1rem 1.3rem;
+    margin: 0.8rem 0;
+    border-left: 6px solid var(--teal);
+    background: var(--mint);
+  }
+  .callout.warn { border-left-color: var(--amber); background: #fdf0e6; }
+  .callout strong { color: var(--ink); }
+
+  /* ===== Checklist ===== */
+  .checklist { list-style: none; margin-top: 0.5rem; }
+  .checklist li {
+    background: #fff;
+    border-radius: 10px;
+    padding: 0.8rem 1rem 0.8rem 2.6rem;
+    margin: 0.5rem 0;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(26,34,48,0.06);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .checklist li::before {
+    content: "☐";
+    position: absolute;
+    left: 0.9rem;
+    font-size: 1.2rem;
+    color: var(--teal);
+  }
+  .checklist li.checked { background: var(--mint); }
+  .checklist li.checked::before { content: "☑"; color: var(--teal); }
+
+  /* ===== Deepfake tips grid ===== */
+  .tips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+  .tip {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1rem;
+    border-top: 5px solid var(--amber);
+    box-shadow: 0 2px 8px rgba(26,34,48,0.07);
+  }
+  .tip .emoji { font-size: 1.8rem; }
+  .tip h4 { color: var(--amber); margin: 0.3rem 0; }
+  .tip p { font-size: 0.9rem; color: #4a5563; }
+
+  /* ===== Privacy do/don't ===== */
+  .dodont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 640px) { .dodont { grid-template-columns: 1fr; } }
+  .do-box, .dont-box {
+    border-radius: 14px;
+    padding: 1.2rem;
+  }
+  .do-box { background: var(--mint); border: 2px solid var(--teal); }
+  .dont-box { background: #fdf0e6; border: 2px solid var(--amber); }
+  .do-box h3, .dont-box h3 { margin-bottom: 0.5rem; }
+  .do-box ul, .dont-box ul { list-style: none; }
+  .do-box li, .dont-box li { padding: 0.35rem 0; padding-left: 1.6rem; position: relative; }
+  .do-box li::before { content: "✅"; position: absolute; left: 0; }
+  .dont-box li::before { content: "🚫"; position: absolute; left: 0; }
+
+  /* ===== Bias illustration ===== */
+  .bias-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin: 1rem 0;
+  }
+  .bias-node {
+    background: var(--teal);
+    color: #fff;
+    border-radius: 12px;
+    padding: 0.9rem 1.1rem;
+    text-align: center;
+    min-width: 120px;
+  }
+  .bias-node.bad { background: var(--amber); }
+  .bias-arrow { font-size: 1.6rem; color: var(--ink); font-weight: 800; }
+
+  /* ===== Quiz mini ===== */
+  .qopt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 2px solid #cfdcd9;
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    margin: 0.4rem 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.15s;
+  }
+  .qopt:hover { border-color: var(--teal); }
+  .qopt.right { background: var(--mint); border-color: var(--teal); }
+  .qopt.wrong { background: #fdf0e6; border-color: var(--amber); }
+  .q-feedback { margin-top: 0.6rem; font-weight: 600; }
+
+  footer {
+    text-align: center;
+    padding: 1.6rem;
+    color: #6b7684;
+    font-size: 0.9rem;
+    border-top: 1px solid #dde4e2;
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">Applied AI · Niveau Débutant 🟢</span>
+  <h1>Info ou intox ? L'esprit critique à l'ère de l'IA</h1>
+  <p class="sub">par Yann Isola · Session 9 🔎</p>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-tab="biais">Les biais de l'IA</button>
+  <button data-tab="deepfake">Deepfakes</button>
+  <button data-tab="verifier">Vérifier une info</button>
+  <button data-tab="privacy">Vie privée</button>
+  <button data-tab="quiz">Mini-quiz</button>
+</nav>
+
+<main>
+  <!-- BIAIS -->
+  <section class="panel active" id="biais">
+    <h2>Les biais de l'IA 🟢</h2>
+    <p class="lead">Une IA n'est pas « neutre ». Elle apprend sur des données faites par des humains — et elle hérite de leurs erreurs et de leurs préjugés.</p>
+    <div class="bias-flow">
+      <div class="bias-node">Données humaines<br><small>parfois déséquilibrées</small></div>
+      <span class="bias-arrow">→</span>
+      <div class="bias-node bad">L'IA apprend<br><small>les biais aussi</small></div>
+      <span class="bias-arrow">→</span>
+      <div class="bias-node bad">Résultat biaisé<br><small>qui semble « objectif »</small></div>
+    </div>
+    <div class="card">
+      <h3>Exemple</h3>
+      <p>Si une IA n'a vu que des photos de médecins hommes, elle « pensera » qu'un médecin est forcément un homme. Ce n'est pas de la méchanceté — c'est un <strong>reflet des données</strong>.</p>
+    </div>
+    <div class="callout warn">
+      ⚠ <strong>Le piège :</strong> une réponse d'IA a l'air sûre et bien écrite. Ça ne veut pas dire qu'elle a raison.
+    </div>
+  </section>
+
+  <!-- DEEPFAKE -->
+  <section class="panel" id="deepfake">
+    <h2>Désinformation & deepfakes</h2>
+    <p class="lead">Un <strong>deepfake</strong> est une vidéo, une image ou une voix fabriquée par IA pour faire dire ou faire quelque chose à quelqu'un… qui ne l'a jamais fait.</p>
+    <h3 style="color:var(--amber); margin-bottom:0.4rem;">🔍 Comment les repérer</h3>
+    <div class="tips">
+      <div class="tip"><div class="emoji">👁️</div><h4>Les yeux</h4><p>Regard fixe, clignements bizarres ou absents.</p></div>
+      <div class="tip"><div class="emoji">👄</div><h4>La bouche</h4><p>Lèvres mal synchronisées avec le son.</p></div>
+      <div class="tip"><div class="emoji">💡</div><h4>La lumière</h4><p>Ombres qui ne collent pas au visage.</p></div>
+      <div class="tip"><div class="emoji">✋</div><h4>Les mains</h4><p>Doigts en trop, déformés ou flous.</p></div>
+      <div class="tip"><div class="emoji">🔊</div><h4>La voix</h4><p>Ton plat, respiration absente, robotique.</p></div>
+      <div class="tip"><div class="emoji">📅</div><h4>La source</h4><p>D'où vient la vidéo ? Qui l'a publiée ?</p></div>
+    </div>
+    <div class="callout warn">
+      ⚠ <strong>Réflexe :</strong> avant de partager une vidéo choc, demande-toi « et si c'était faux ? ». Le partage rapide, c'est le carburant de l'intox.
+    </div>
+  </section>
+
+  <!-- VERIFIER -->
+  <section class="panel" id="verifier">
+    <h2>Vérifier une info : la checklist</h2>
+    <p class="lead">Avant de croire (et de partager), passe l'info au filtre. Clique pour cocher chaque réflexe.</p>
+    <ul class="checklist" id="checklist">
+      <li>Qui l'a dit ? (source connue, sérieuse ?)</li>
+      <li>Est-ce que d'autres sources fiables le disent aussi ?</li>
+      <li>De quand date l'info ? (pas une vieille photo ressortie)</li>
+      <li>Est-ce que ça cherche à me faire réagir très fort ? ⚠</li>
+      <li>Est-ce une preuve, ou juste une opinion / une image ?</li>
+      <li>Ai-je vérifié sur un site de fact-checking ?</li>
+    </ul>
+    <div class="callout">
+      🟢 <strong>La règle d'or :</strong> plus une info te met en colère ou t'étonne, plus il faut la vérifier <em>avant</em> d'y croire.
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="panel" id="privacy">
+    <h2>Vie privée & données personnelles</h2>
+    <p class="lead">Les IA adorent les données. Ce que tu leur donnes peut être stocké, lu, réutilisé. Protège ce qui est à toi.</p>
+    <div class="dodont">
+      <div class="do-box">
+        <h3>À faire</h3>
+        <ul>
+          <li>Réfléchir avant de coller un texte perso dans une IA</li>
+          <li>Utiliser un pseudo quand c'est possible</li>
+          <li>Lire (au moins vite) ce qu'on accepte</li>
+          <li>Demander à un adulte en cas de doute</li>
+        </ul>
+      </div>
+      <div class="dont-box">
+        <h3>À éviter</h3>
+        <ul>
+          <li>Donner ton adresse, ton école, ton numéro</li>
+          <li>Envoyer des photos privées à une IA</li>
+          <li>Partager les secrets des autres</li>
+          <li>Croire que « c'est privé » par défaut</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout warn">
+      ⚠ <strong>Souviens-toi :</strong> une fois qu'une donnée est en ligne, tu ne la contrôles plus vraiment.
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="quiz">
+    <h2>Mini-quiz : ton esprit critique 🟢</h2>
+    <div class="card">
+      <h3>Une vidéo virale montre une célébrité disant une énormité. Que fais-tu en premier ?</h3>
+      <button class="qopt" data-ok="0">Je la partage tout de suite, c'est drôle</button>
+      <button class="qopt" data-ok="0">J'y crois : c'est en vidéo, donc c'est vrai</button>
+      <button class="qopt" data-ok="1">Je vérifie la source et je cherche d'autres médias fiables</button>
+      <button class="qopt" data-ok="0">Je like sans réfléchir</button>
+      <div class="q-feedback" id="qfb"></div>
+    </div>
+    <div class="callout">
+      🟢 Bravo : douter, vérifier, puis décider. C'est ça, l'esprit critique à l'ère de l'IA.
+    </div>
+  </section>
+</main>
+
+<footer>
+  Applied AI — Session 9 · « Info ou intox ? L'esprit critique à l'ère de l'IA » · par Yann Isola 🎭
+</footer>
+
+<script>
+  document.querySelectorAll('nav.tabs button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  document.querySelectorAll('#checklist li').forEach(function(li){
+    li.addEventListener('click', function(){ li.classList.toggle('checked'); });
+  });
+
+  document.querySelectorAll('#quiz .qopt').forEach(function(opt){
+    opt.addEventListener('click', function(){
+      var ok = opt.dataset.ok === "1";
+      opt.classList.add(ok ? 'right' : 'wrong');
+      document.getElementById('qfb').textContent = ok
+        ? "✅ Exact ! On vérifie d'abord, on partage ensuite."
+        : "⚠ Attention — le bon réflexe, c'est de vérifier avant de croire ou de partager.";
+      document.getElementById('qfb').style.color = ok ? '#0F7A6C' : '#B4612A';
+    });
+  });
+</script>
+</body>
+</html>

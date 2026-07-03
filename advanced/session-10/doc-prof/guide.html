@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Guide du professeur — advanced/session-10</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Avancé 🔴 · Session 10</span>
+  <div class="kind">📝 Guide du professeur</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/advanced/session-10/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Guide du formateur — Niveau Avancé, Session 10</h1>
+<h1>« Examen blanc &amp; projet final »</h1>
+<p><strong>Programme :</strong> Applied AI — Yann Isola
+<strong>Public :</strong> Architectes solutions préparant la certification <em>Claude Certified Architect</em>
+<strong>Durée :</strong> 2 h 00 (structure serrée : 45 min examen blanc + 45 min soutenances + 30 min rétrospective)
+<strong>Prérequis :</strong> Sessions 1 à 9 du niveau avancé — <strong>cette session est le capstone</strong> (capstone = projet de synthèse final) : aucune notion nouvelle, uniquement de la validation et de la consolidation.
+<strong>Matériel :</strong> page web interactive (<code>webpage/index.html</code> — simulateur d’examen complet 30 questions/45 min, tableau de bord de préparation avec radar des 5 domaines, carte du parcours des 10 sessions), <code>quiz/quiz.md</code> (version papier de l’examen blanc avec corrections commentées), <code>exercises/exercises.md</code> (grille /100 du projet final + 3 défis d’échauffement), chronomètre visible, projecteur, une grille d’évaluation imprimée par soutenance.</p>
+<hr>
+<h2>Positionnement de la session</h2>
+<p>C’est la dernière séance du parcours avancé et elle a trois fonctions distinctes qu’il ne faut pas laisser se mélanger :</p>
+<ol>
+<li><strong>Certifier la préparation</strong> — l’examen blanc en conditions réelles donne à chacun une mesure honnête : prêt, presque prêt, ou pas prêt. Le rôle du formateur est de rendre cette mesure <strong>exploitable</strong> (diagnostic par domaine, plan de révision), pas de rassurer.</li>
+<li><strong>Faire aboutir le projet final</strong> — chaque participant a conçu au fil du parcours l’architecture complète d’un système IA réel. Aujourd’hui il la <strong>défend</strong> devant le groupe. C’est l’exercice le plus proche du métier réel : convaincre des pairs qu’une architecture tient debout.</li>
+<li><strong>Fermer la boucle</strong> — la rétrospective relie les 10 sessions en un système cohérent et trace la suite : réservation d’examen, veille, pratique continue.</li>
+</ol>
+<blockquote>
+<p>⚠ <strong>Convention :</strong> tous les chiffres marqués ⚠ (format d’examen : 60 questions, 90 minutes, seuil 720/1000 ≈ 72 % ; pondérations : 27/18/20/20/15 % ; tarifs, durées de cache, drapeaux CLI) sont <strong>volatils</strong>. Dernier réflexe à installer avant de se quitter : <em>on vérifie la source officielle avant de réserver, avant de chiffrer, avant d’affirmer.</em></p>
+</blockquote>
+<hr>
+<h2>Plan minuté</h2>
+<table>
+<thead>
+<tr>
+<th>Bloc</th>
+<th>Durée</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Ouverture &amp; consignes d’examen</td>
+<td>5 min</td>
+<td>Règles de l’examen blanc, rappel de la méthode de gestion du temps</td>
+</tr>
+<tr>
+<td>1. <strong>EXAMEN BLANC</strong></td>
+<td>45 min</td>
+<td>30 questions chronométrées, conditions réelles, via le simulateur web (ou papier)</td>
+</tr>
+<tr>
+<td>2. Correction éclair &amp; diagnostic</td>
+<td>10 min</td>
+<td>Score par domaine, lecture du radar, identification des zones rouges</td>
+</tr>
+<tr>
+<td>3. <strong>SOUTENANCES DU PROJET FINAL</strong></td>
+<td>45 min</td>
+<td>5 à 7 soutenances de 6 min (4 min présentation + 2 min questions), évaluation croisée</td>
+</tr>
+<tr>
+<td>4. Rétrospective du parcours</td>
+<td>12 min</td>
+<td>Carte des 10 sessions, les 10 réflexes d’architecte, ce qui change en production</td>
+</tr>
+<tr>
+<td>5. Auto-évaluation de préparation &amp; plan</td>
+<td>8 min</td>
+<td>Tableau de bord de préparation, décision individuelle : réserver ou réviser</td>
+</tr>
+<tr>
+<td>6. Clôture</td>
+<td>5 min</td>
+<td>Logistique de certification, ressources de veille, mot de fin</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Arbitrage de temps :</strong> si le groupe dépasse 7 participants, réduire les soutenances à 5 min (3 + 2) et annoncer la contrainte dès l’ouverture. Ne <strong>jamais</strong> rogner sur les 45 min d’examen : la valeur diagnostique exige les conditions réelles.</p>
+<hr>
+<h2>Bloc 0 — Ouverture &amp; consignes d’examen (5 min)</h2>
+<p><strong>Message d’accroche :</strong> « Dix sessions. Aujourd’hui, on ne rajoute rien — on vérifie que tout tient. D’abord seul face à 30 questions, comme le jour J. Ensuite debout, à défendre votre architecture devant vos pairs. À la fin de la séance, chacun sait s’il réserve son examen ou ce qu’il révise d’abord. »</p>
+<h3>Consignes d’examen blanc (projeter)</h3>
+<ol>
+<li><strong>30 questions, 45 minutes</strong> — même rythme que l’examen réel : 90 s/question en moyenne ⚠.</li>
+<li><strong>Aucune documentation, aucune IA</strong> — le jour J vous serez seuls.</li>
+<li><strong>Répondre à tout</strong> — aucune pénalité pour erreur ⚠ : une case vide est un point offert au hasard qu’on refuse.</li>
+<li><strong>Méthode des deux passages</strong> : premier passage rapide (répondre à tout ce qui est sûr, marquer les douteuses), second passage sur les marquées. Le simulateur web a un bouton « marquer pour révision » qui reproduit ce mécanisme.</li>
+<li><strong>Grille de lecture des QCM</strong> (rappel de la session 9) : identifier la <em>cause racine</em> du problème décrit → chercher la réponse de <em>moindre effort</em> qui la traite → vérifier si l’énoncé exige une <em>garantie</em> (mécanisme programmatique) ou accepte une <em>consigne</em> (instruction au modèle). Trois distracteurs sur quatre tombent à cette grille.</li>
+</ol>
+<p><strong>Logistique :</strong> chaque participant ouvre <code>webpage/index.html</code>, onglet « Examen blanc », et lance le chronomètre en même temps que tous. À défaut de machines, distribuer le quiz papier (sans la section corrections !) et chronométrer au tableau.</p>
+<hr>
+<h2>Bloc 1 — Examen blanc (45 min)</h2>
+<p>Le formateur <strong>ne circule pas</strong> et <strong>ne répond à aucune question de fond</strong> — conditions réelles. Trois interventions autorisées uniquement :</p>
+<ul>
+<li>Annonce du temps restant à <strong>20 min</strong>, <strong>10 min</strong>, <strong>2 min</strong>.</li>
+<li>Panne technique (basculer le participant sur la version papier).</li>
+<li>Rappel de la consigne « répondez à tout » à 2 min de la fin.</li>
+</ul>
+<p><strong>Pendant l’examen, le formateur prépare le bloc 3 :</strong> ordre de passage des soutenances (tirage ou volontariat noté au tableau), grilles d’évaluation distribuées face cachée.</p>
+<h3>Répartition des questions (pour information du formateur)</h3>
+<table>
+<thead>
+<tr>
+<th>Domaine</th>
+<th>Poids examen ⚠</th>
+<th>Questions</th>
+<th>Sessions du parcours couvertes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 Architecture &amp; orchestration</td>
+<td>27 %</td>
+<td>Q1–Q8</td>
+<td>S3 (Agent SDK), S4 (multi-agents)</td>
+</tr>
+<tr>
+<td>D2 Outils &amp; MCP</td>
+<td>18 %</td>
+<td>Q9–Q13</td>
+<td>S2 (tool use), S5 (MCP)</td>
+</tr>
+<tr>
+<td>D3 Claude Code</td>
+<td>20 %</td>
+<td>Q14–Q19</td>
+<td>S6 (Claude Code &amp; CI/CD)</td>
+</tr>
+<tr>
+<td>D4 Prompt engineering &amp; sortie structurée</td>
+<td>20 %</td>
+<td>Q20–Q25</td>
+<td>S1 (API), S7 (prompt engineering)</td>
+</tr>
+<tr>
+<td>D5 Contexte &amp; fiabilité</td>
+<td>15 %</td>
+<td>Q26–Q30</td>
+<td>S8 (contexte, fiabilité, provenance)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Bloc 2 — Correction éclair &amp; diagnostic (10 min)</h2>
+<p>Le simulateur corrige automatiquement et affiche : score global, <strong>score par domaine</strong>, et un radar à 5 axes. En papier : auto-correction avec la grille rapide de <code>quiz.md</code> (2 min), calcul par domaine à la main.</p>
+<p><strong>Ne PAS corriger les 30 questions une à une</strong> — il n’y a pas le temps et le mode révision du simulateur (explication détaillée par question) est fait pour le travail individuel post-séance.</p>
+<p><strong>À la place, corriger 3 questions choisies stratégiquement :</strong></p>
+<ol>
+<li><strong>La plus échouée du groupe</strong> (le simulateur ne remonte pas les stats de groupe : demander à main levée sur 4–5 questions que vous soupçonnez — typiquement Q20 prefill, Q27 cache, Q8 workflow/agent).</li>
+<li><strong>Une question « consigne vs garantie »</strong> (Q18 ou Q28) — c’est LA distinction que l’examen teste sous dix déguisements.</li>
+<li><strong>Une question « moindre effort »</strong> (Q9 ou Q4) — le distracteur « passer à un modèle plus puissant » ou « déployer un agent complet » piège ceux qui n’ont pas le réflexe d’économie architecturale.</li>
+</ol>
+<p><strong>Lecture du score (projeter le barème d’interprétation de <code>quiz.md</code>) :</strong></p>
+<ul>
+<li><strong>27–30</strong> → réserver l’examen, réviser seulement les domaines &lt; 80 %.</li>
+<li><strong>22–26</strong> → au seuil, marge insuffisante : une semaine ciblée + second blanc.</li>
+<li><strong>17–21</strong> → reprendre les sessions des domaines &lt; 60 %, refaire les <strong>exercices pratiques</strong>.</li>
+<li><strong>&lt; 17</strong> → ne pas réserver ; reprise structurée, pratique API réelle avant tout.</li>
+</ul>
+<p><strong>Point d’insistance :</strong> un domaine &lt; 60 % est une zone rouge <strong>même avec un bon score global</strong>. L’examen pondère : D1 à 27 % effondré n’est pas rattrapable par D5 à 15 % parfait.</p>
+<hr>
+<h2>Bloc 3 — Soutenances du projet final (45 min)</h2>
+<h3>Le format</h3>
+<p>Chaque participant présente <strong>l’architecture complète d’un système IA réel</strong> conçue au fil du parcours (consigne donnée en session 4, jalonnée depuis). Format strict :</p>
+<ul>
+<li><strong>4 min de présentation</strong> — problème métier, architecture (schéma obligatoire), justification des choix, stratégie de fiabilité, coûts.</li>
+<li><strong>2 min de questions</strong> — le groupe + le formateur. Une question difficile minimum par soutenance (le formateur la pose si le groupe est tendre).</li>
+<li><strong>Chronomètre visible et impitoyable</strong> — savoir tenir 4 minutes est une compétence d’architecte.</li>
+</ul>
+<h3>La grille d’évaluation (/100 — détail complet dans <code>exercises/exercises.md</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Problème &amp; cadrage métier</td>
+<td>15</td>
+</tr>
+<tr>
+<td>2. Architecture &amp; justification des choix</td>
+<td>30</td>
+</tr>
+<tr>
+<td>3. Conception des outils &amp; intégrations</td>
+<td>15</td>
+</tr>
+<tr>
+<td>4. Fiabilité, sécurité &amp; supervision humaine</td>
+<td>20</td>
+</tr>
+<tr>
+<td>5. Coûts, évaluation &amp; exploitation</td>
+<td>10</td>
+</tr>
+<tr>
+<td>6. Clarté de la soutenance</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Évaluation croisée :</strong> chaque participant note <strong>deux</strong> pairs sur la grille (assignés par le formateur pour couvrir tout le monde), le formateur note tout le monde. La note indicative = moyenne. L’objectif n’est pas la note : c’est d’obliger chacun à <strong>écouter en évaluateur</strong>, c’est-à-dire en architecte qui challenge.</p>
+<h3>Les questions qui départagent (banque du formateur)</h3>
+<p>Poser au moins une question de ce calibre par soutenance :</p>
+<ol>
+<li>« Ton orchestrateur tombe en panne à 3 h du matin. Qu’est-ce que l’utilisateur voit, et qu’est-ce que ton système fait tout seul ? »</li>
+<li>« Pourquoi un agent ici, et pas un workflow à étapes fixes ? Qu’est-ce qui est <em>imprévisible</em> dans le chemin ? »</li>
+<li>« Montre-moi le point exact où un humain approuve. Pourquoi là et pas ailleurs ? »</li>
+<li>« Ce prompt système fait 2 000 tokens et part à chaque requête. Combien ça coûte par mois à ton volume ? As-tu prévu le cache de prompt ? »</li>
+<li>« Comment sauras-tu que la qualité a baissé <em>avant</em> que les utilisateurs se plaignent ? »</li>
+<li>« Quelle est la pire chose qu’un utilisateur malveillant peut faire dire ou faire à ton système ? »</li>
+<li>« Si Anthropic change le comportement de [fonctionnalité volatile utilisée], comment ton système le détecte-t-il ? »</li>
+</ol>
+<p><strong>Ce qu’on veut entendre :</strong> des réponses qui distinguent consigne/garantie, qui chiffrent, qui admettent les limites (« ce cas n’est pas couvert, voici pourquoi c’est acceptable »). <strong>Drapeau rouge :</strong> « le modèle est intelligent, il gérera » — sanctionner systématiquement cette réponse dans la grille (critère 4).</p>
+<h3>Gestion des groupes</h3>
+<ul>
+<li><strong>≤ 5 participants :</strong> format confortable 6 min + discussion collective de 2 min supplémentaires par projet.</li>
+<li><strong>6–7 :</strong> format nominal.</li>
+<li><strong>&gt; 7 :</strong> 5 min par soutenance (3 + 2) OU sessions en binômes évaluateurs parallèles avec restitution des 2 meilleures architectures en plénière. Annoncer le format dès le bloc 0.</li>
+</ul>
+<hr>
+<h2>Bloc 4 — Rétrospective du parcours (12 min)</h2>
+<p>Utiliser l’onglet « Parcours » de la page web : carte interactive des 10 sessions avec leurs concepts clés et leurs connexions.</p>
+<h3>Le fil de la rétrospective (dérouler à l’oral, appuyé sur la carte)</h3>
+<table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Ce qu’on a construit</th>
+<th>Le réflexe qui reste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 — Claude API en profondeur</td>
+<td>Appels bruts, paramètres, streaming, vision</td>
+<td><em>L’API est sans état ; tout ce que le modèle « sait », c’est vous qui l’avez mis dans le contexte.</em></td>
+</tr>
+<tr>
+<td>S2 — Tool use avancé</td>
+<td>Schémas, orchestration d’appels, erreurs d’outils</td>
+<td><em>La description d’outil est un prompt. L’erreur d’outil est une donnée de raisonnement.</em></td>
+</tr>
+<tr>
+<td>S3 — Agent SDK</td>
+<td>Boucles agentiques, sessions, état</td>
+<td><em>Workflow si le chemin est connu, agent s’il dépend des découvertes.</em></td>
+</tr>
+<tr>
+<td>S4 — Architecture multi-agents</td>
+<td>Orchestrateur, sous-agents, consensus, routage</td>
+<td><em>On découpe pour isoler les contextes, pas pour faire joli sur un schéma.</em></td>
+</tr>
+<tr>
+<td>S5 — MCP en profondeur</td>
+<td>Serveurs, outils/ressources/prompts, transports</td>
+<td><em>MCP standardise la connexion ; la qualité des descriptions reste votre travail.</em></td>
+</tr>
+<tr>
+<td>S6 — Claude Code &amp; CI/CD</td>
+<td><a href="http://CLAUDE.md">CLAUDE.md</a>, commandes slash, headless, permissions</td>
+<td><em><a href="http://CLAUDE.md">CLAUDE.md</a> est une consigne ; settings.json est une garantie.</em></td>
+</tr>
+<tr>
+<td>S7 — Prompt engineering avancé</td>
+<td>CoT, few-shot, prefill, chaînes, évals</td>
+<td><em>Un prompt est un composant logiciel : versionné, testé, mesuré.</em></td>
+</tr>
+<tr>
+<td>S8 — Contexte, fiabilité &amp; provenance</td>
+<td>Compaction, cache, hallucinations, traçabilité</td>
+<td><em>Le contexte est une ressource gérée. La confiance se journalise.</em></td>
+</tr>
+<tr>
+<td>S9 — Scénarios de certification</td>
+<td>Grille de lecture, 8 scénarios, plan de révision</td>
+<td><em>Penser comme l’auteur de la question : cause racine, moindre effort, garantie.</em></td>
+</tr>
+<tr>
+<td>S10 — Capstone</td>
+<td>Examen blanc, projet défendu</td>
+<td><em>Une architecture qu’on ne peut pas défendre en 4 minutes n’est pas comprise.</em></td>
+</tr>
+</tbody>
+</table>
+<h3>Les 3 méta-leçons (à faire formuler par le groupe avant de les projeter)</h3>
+<p>Demander : « Si vous ne deviez retenir que trois principes transverses de tout le parcours ? » Laisser 2 min d’échange, puis projeter :</p>
+<ol>
+<li><strong>Consigne ≠ garantie.</strong> Un prompt demande ; le code impose. Tout ce qui est critique (permissions, validation de schéma, approbation humaine, vérification de citations) doit être appliqué par du programme.</li>
+<li><strong>Le moindre effort architectural.</strong> Un appel avant une chaîne ; une chaîne avant un agent ; un agent avant du multi-agents. Chaque étage se paie en coût, latence et débogage — on n’y monte que si l’étage du dessous a prouvé son insuffisance.</li>
+<li><strong>Mesurer avant de croire.</strong> Évals automatisées, golden sets, scores par domaine, logs de provenance : l’intuition initie, la mesure décide. Ça vaut pour les prompts comme pour votre propre préparation à l’examen.</li>
+</ol>
+<hr>
+<h2>Bloc 5 — Auto-évaluation de préparation &amp; plan individuel (8 min)</h2>
+<p>Chacun ouvre l’onglet « Préparation » de la page web : auto-évaluation sur les 5 domaines (5 affirmations par domaine, échelle « je sais le faire / à consolider / à reprendre »), croisée avec le score de l’examen blanc → radar de préparation + recommandation.</p>
+<p><strong>Consigne :</strong> remplir honnêtement, seul, en 5 min. La page génère un plan de révision priorisé par pondération d’examen (un domaine faible à 27 % passe avant un domaine faible à 15 %).</p>
+<p><strong>Décision individuelle à formuler par écrit avant de partir</strong> (une ligne) :</p>
+<ul>
+<li>« Je réserve l’examen pour la semaine du ___ » <strong>ou</strong></li>
+<li>« Je révise [domaines] pendant ___ semaines, second examen blanc le ___, puis je réserve. »</li>
+</ul>
+<p>Le formateur relève ces engagements — c’est la seule « évaluation » du bloc, et elle conditionne le suivi post-formation.</p>
+<hr>
+<h2>Bloc 6 — Clôture (5 min)</h2>
+<h3>Logistique de certification (projeter, tout est volatil ⚠)</h3>
+<ul>
+<li>Vérifier sur la page officielle Anthropic : format courant, prix, langues disponibles, modalités (en ligne surveillé / centre), politique de repassage.</li>
+<li>Réserver un créneau <strong>matinal</strong> si possible ; prévoir 15 min de marge technique pour la surveillance en ligne.</li>
+<li>La veille : relire uniquement ses fiches de réflexes (pas de nouveau contenu), refaire 10 questions du simulateur pour se remettre en rythme.</li>
+</ul>
+<h3>Continuer après le parcours</h3>
+<ol>
+<li><strong>Pratique &gt; lecture</strong> — un projet personnel avec de vrais appels API par semaine maintient le niveau ; la lecture seule le fait décroître.</li>
+<li><strong>Veille structurée</strong> — changelog de l’API Anthropic, notes de version de Claude Code, spécification MCP : trois sources, une revue mensuelle. Tout ce qui porte ⚠ dans vos notes provient de là.</li>
+<li><strong>La communauté</strong> — partager ses architectures et les faire challenger : la soutenance d’aujourd’hui était un entraînement à un exercice permanent du métier.</li>
+</ol>
+<h3>Mot de fin (suggestion)</h3>
+<p>« Vous êtes entrés dans ce parcours en sachant utiliser un modèle. Vous en sortez en sachant concevoir des <em>systèmes</em> : découpés, outillés, mesurés, gouvernés. La certification validera ce que vous savez — mais ce que vous avez défendu aujourd’hui devant le groupe, personne n’a besoin de le certifier : c’était déjà du travail d’architecte. Allez réserver cet examen. »</p>
+<hr>
+<h2>Annexes formateur</h2>
+<h3>A. Barème de correspondance examen blanc → examen réel</h3>
+<p>Le blanc fait 30 questions là où l’examen en fait 60 ⚠ : la variance est plus élevée. Règle prudente : considérer l’intervalle <strong>score ± 2 questions</strong> avant de conclure. Un 23/30 est « 21 à 25 », donc à cheval sur le seuil → recommander la semaine de consolidation.</p>
+<h3>B. Pièges de dernière minute à rappeler si le temps le permet</h3>
+<ol>
+<li>Les questions « TOUS les choix semblent vrais » → relire la question : elle demande souvent le <strong>premier</strong> geste, le <strong>plus</strong> efficace, ou le levier <strong>principal</strong> — un superlatif change la réponse.</li>
+<li>Le distracteur « température 0 supprime les hallucinations » (faux : reproductible ≠ vrai).</li>
+<li>Le distracteur « --dangerously-skip-permissions en CI » (jamais la bonne réponse dans un contexte automatisé non contrôlé).</li>
+<li>Le distracteur « le prompt système garantit » (consigne ≠ garantie, toujours).</li>
+<li>Les chiffres exacts (durées de cache, tarifs, limites) : l’examen teste les <strong>ordres de grandeur et les mécanismes</strong>, pas la gazette tarifaire — mais vérifier la documentation la semaine de l’examen ⚠.</li>
+</ol>
+<h3>C. Si un participant échoue lourdement au blanc (&lt; 15/30)</h3>
+<p>Prendre 3 min en aparté après la séance. Diagnostic type : (a) manque de pratique API réelle → prescrire les exercices pratiques des sessions 1–3 avec de vrais appels ; (b) lecture trop rapide des énoncés → prescrire la méthode des deux passages avec 2 min/question en entraînement ; © confusion des domaines D1/D2 → refaire la session 4 puis la 5, dans cet ordre. Ne jamais laisser partir quelqu’un sans plan concret.</p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>
