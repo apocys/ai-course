@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❓ Quiz — advanced/session-10</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a, .toolbar button { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; border:none; cursor:pointer; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+
+/* ── Quiz-specific styles ── */
+.quiz-question {
+  background:#fff; border-radius:12px; padding:1.2rem 1.4rem; margin:1.4rem 0;
+  box-shadow:0 2px 8px rgba(26,34,48,.06); border-left:4px solid var(--teal);
+  transition: border-color .3s;
+}
+.quiz-question.correct { border-left-color:#2E7D32; background:#f0faf0; }
+.quiz-question.incorrect { border-left-color:#C62828; background:#fdf2f2; }
+.quiz-question h3 { margin-top:0; }
+
+.quiz-choices { display:flex; flex-direction:column; gap:6px; margin:.8rem 0; }
+.quiz-choice {
+  display:flex; align-items:center; gap:10px; padding:.55rem .9rem;
+  border:2px solid #e2e8e6; border-radius:8px; cursor:pointer;
+  transition: all .15s; background:#fff;
+}
+.quiz-choice:hover { border-color:var(--teal); background:var(--mint); }
+.quiz-choice input[type="radio"] { display:none; }
+.quiz-choice input[type="radio"]:checked ~ .quiz-letter {
+  background:var(--teal); color:#fff; border-color:var(--teal);
+}
+.quiz-choice input[type="radio"]:checked ~ .quiz-text { font-weight:600; }
+.quiz-choice.selected { border-color:var(--teal); background:var(--mint); }
+.quiz-choice.chosen-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.chosen-incorrect { border-color:#C62828; background:#ffebee; }
+.quiz-choice.reveal-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.locked { pointer-events:none; }
+.quiz-letter {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:2rem; height:2rem; border-radius:50%; border:2px solid #cfdcd9;
+  font-weight:700; font-size:.85rem; flex-shrink:0; transition:all .15s;
+  color:var(--ink); background:#fff;
+}
+.quiz-text { flex:1; }
+
+.quiz-explanation {
+  margin-top:.8rem; padding:.8rem 1rem; background:var(--mint);
+  border-radius:8px; border-left:4px solid var(--copper);
+  font-size:.92rem;
+}
+.quiz-explanation p:first-child { margin-top:0; }
+
+.quiz-controls { text-align:center; margin:2rem 0; }
+.quiz-controls button {
+  padding:.7rem 2rem; border:none; border-radius:10px;
+  font-size:1rem; font-weight:700; cursor:pointer; margin:.3rem;
+  transition: all .15s;
+}
+#checkBtn { background:var(--teal); color:#fff; }
+#checkBtn:hover { background:#0c6357; transform:translateY(-1px); }
+#resetBtn { background:var(--copper); color:#fff; }
+#resetBtn:hover { background:#8f4d1f; }
+.quiz-score {
+  margin-top:1rem; font-size:1.2rem; font-weight:700;
+  padding:1rem; border-radius:10px;
+}
+.quiz-score.perfect { background:#e8f5e9; color:#2E7D32; }
+.quiz-score.good { background:#fff8e1; color:#F57F17; }
+.quiz-score.retry { background:#ffebee; color:#C62828; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Avancé 🔴 · Session 10</span>
+  <div class="kind">❓ Quiz interactif</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/advanced/session-10/quiz/quiz.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Examen blanc — Niveau Avancé, Session 10</h1>
+<h1>« Examen blanc &amp; projet final »</h1>
+<p><strong>Programme :</strong> Applied AI — Yann Isola
+<strong>Format :</strong> 30 QCM (QCM = Questionnaire à Choix Multiples), conditions d’examen — une seule réponse correcte par question
+<strong>Durée :</strong> 45 minutes (soit 90 secondes par question, le rythme réel de l’examen ⚠)
+<strong>Seuil :</strong> 22/30 (≈ 72 %, aligné sur le seuil de la certification ⚠)
+<strong>Pondération par domaine (alignée sur l’examen officiel ⚠) :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Domaine</th>
+<th>Poids examen ⚠</th>
+<th>Questions ici</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 — Architecture &amp; orchestration d’agents</td>
+<td>27 %</td>
+<td>Q1–Q8 (8)</td>
+</tr>
+<tr>
+<td>D2 — Conception d’outils &amp; intégration MCP</td>
+<td>18 %</td>
+<td>Q9–Q13 (5)</td>
+</tr>
+<tr>
+<td>D3 — Configuration &amp; workflows Claude Code</td>
+<td>20 %</td>
+<td>Q14–Q19 (6)</td>
+</tr>
+<tr>
+<td>D4 — Prompt engineering &amp; sortie structurée</td>
+<td>20 %</td>
+<td>Q20–Q25 (6)</td>
+</tr>
+<tr>
+<td>D5 — Gestion du contexte &amp; fiabilité</td>
+<td>15 %</td>
+<td>Q26–Q30 (5)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠ <strong>Volatilité :</strong> le format d’examen (60 questions, 90 minutes, seuil 720/1000 ≈ 72 %), les pondérations de domaines et les comportements d’API décrits reflètent la documentation au moment de la rédaction. Vérifier la page officielle de la certification Anthropic avant de réserver l’examen.</p>
+</blockquote>
+<blockquote>
+<p><strong>Consigne d’utilisation :</strong> faire cet examen blanc <strong>en conditions réelles</strong> — chronomètre lancé, aucune documentation, toutes les questions répondues (aucune pénalité pour une mauvaise réponse). Corriger ensuite avec les explications, et reporter le score par domaine dans le tableau de bord de préparation (page web de la session).</p>
+</blockquote>
+<hr>
+<h2>Domaine 1 — Architecture &amp; orchestration d’agents (Q1–Q8)</h2>
+<div class="quiz-question" data-q="1" data-answer="B">
+  <h3>Q1 — Agent unique ou orchestrateur ?</h3>
+  <p>Une fintech construit un assistant de support qui doit : (1) répondre aux questions sur les frais, (2) analyser des relevés PDF pour détecter des anomalies, (3) rédiger des courriers de réclamation réglementaires. Chaque capacité exige un prompt système long et des outils différents. Un agent unique commence à confondre les consignes. Quelle évolution d’architecture est la plus justifiée ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q1" value="A" id="q1_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Fusionner les trois prompts systèmes en un seul, plus détaillé, avec des sections XML</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q1" value="B" id="q1_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Un orchestrateur-routeur qui classifie la demande puis délègue à trois agents spécialisés, chacun avec son prompt et ses outils propres</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q1" value="C" id="q1_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Trois instances du même agent en parallèle, avec vote majoritaire sur la réponse finale</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q1" value="D" id="q1_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Augmenter <code>max_tokens</code> et passer au modèle le plus puissant disponible</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Le symptôme décrit — consignes qui se contaminent entre capacités hétérogènes — est le signal canonique de découpage. L’orchestrateur-routeur isole chaque spécialité : prompt court et net, outils minimaux, testabilité par agent. A aggrave la contamination (prompt encore plus long). C (consensus) répond à un problème de fiabilité d’une même tâche, pas d’hétérogénéité des tâches. D traite le symptôme, pas la cause : la puissance du modèle ne remplace pas la séparation des responsabilités.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="2" data-answer="B">
+  <h3>Q2 — Isolation de contexte des sous-agents</h3>
+  <p>Un agent de recherche documentaire lance 4 sous-agents en parallèle, chacun explorant une source différente, puis synthétise leurs rapports. Quel est le bénéfice <strong>principal</strong> de cette architecture par rapport à un agent unique qui explorerait les 4 sources séquentiellement ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q2" value="A" id="q2_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Le coût total en tokens est toujours inférieur avec des sous-agents</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q2" value="B" id="q2_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Chaque sous-agent travaille dans un contexte propre et isolé ; l’orchestrateur ne reçoit que les synthèses, pas les tokens d’exploration bruts</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q2" value="C" id="q2_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Les sous-agents peuvent utiliser des modèles différents, ce qui est impossible autrement</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q2" value="D" id="q2_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">La parallélisation garantit des résultats déterministes</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> L’isolation de contexte est le bénéfice architectural central : les milliers de tokens d’exploration (pages lues, impasses, tentatives) restent dans le contexte de chaque sous-agent et n’encombrent jamais celui de l’orchestrateur, qui raisonne sur des synthèses denses. A est faux — le coût total est souvent <em>supérieur</em> (4 contextes au lieu d’un) ; on paie en tokens ce qu’on gagne en qualité et en latence. C est faux : un agent unique peut aussi appeler des modèles différents par requête. D est faux : la parallélisation n’apporte aucun déterminisme.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="3" data-answer="B">
+  <h3>Q3 — Patron de consensus</h3>
+  <p>Dans quel cas le patron « N agents évaluent indépendamment, puis vote/agrégation » est-il le <strong>mieux</strong> justifié ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q3" value="A" id="q3_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Pour découper une tâche longue en étapes séquentielles</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q3" value="B" id="q3_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Pour une décision à fort enjeu et critères subjectifs — p. ex. valider qu’une réponse réglementaire ne contient aucune affirmation risquée — où une erreur isolée coûte cher</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q3" value="C" id="q3_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Pour réduire la latence d’une tâche simple</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q3" value="D" id="q3_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Pour économiser des tokens sur des tâches à haut volume</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Le consensus multiplie le coût par N ; il ne se justifie que lorsque le coût d’une erreur dépasse largement le surcoût d’inférence, typiquement les décisions à enjeu élevé avec une part de jugement. A décrit le chaînage (workflow), pas le consensus. C et D sont l’inverse de la réalité : le consensus augmente latence et coût.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="4" data-answer="B">
+  <h3>Q4 — Routeur : classifieur ou agent ?</h3>
+  <p>Un routeur doit orienter chaque ticket entrant vers l’une de 5 files. Le trafic est de 80 000 tickets/jour. Quelle implémentation privilégier ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q4" value="A" id="q4_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Un agent complet avec outils et boucle de raisonnement, pour une flexibilité maximale</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q4" value="B" id="q4_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Un appel unique, prompt court avec définitions des 5 classes + exemples few-shot, sortie structurée contrainte, modèle rapide et économique</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q4" value="C" id="q4_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Un système de règles regex uniquement, l’IA étant trop coûteuse à ce volume</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q4" value="D" id="q4_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Un orchestrateur multi-agents où chaque file possède son agent qui « réclame » les tickets</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Le routage est une classification : tâche fermée, à haut volume, où la latence et le coût dominent. Un appel simple avec sortie contrainte sur un modèle rapide est le bon outil. A est un anti-patron classique de l’examen : déployer une boucle agentique là où un appel suffit. C jette la capacité sémantique nécessaire (les tickets sont en langage naturel). D est une sur-ingénierie coûteuse et non déterministe.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="5" data-answer="B">
+  <h3>Q5 — Placement de l'humain dans la boucle</h3>
+  <p>Un agent de gestion de remboursements peut : consulter un dossier (lecture), calculer un montant (calcul), émettre un virement (action irréversible). Où placer la validation humaine obligatoire ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q5" value="A" id="q5_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Avant chaque appel d’outil, sans exception — sécurité maximale</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q5" value="B" id="q5_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Uniquement avant l’action irréversible (virement), avec un seuil de montant au-delà duquel l’approbation est requise</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q5" value="C" id="q5_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Après le virement, sous forme d’audit a posteriori</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q5" value="D" id="q5_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Nulle part : si le prompt système interdit les erreurs, la validation est redondante</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Le principe d’architecture : la friction humaine se place au point de non-retour, proportionnée au risque (seuil de montant). A détruit l’utilité de l’agent (chaque lecture validée à la main). C arrive trop tard pour une action irréversible — l’audit complète mais ne remplace pas l’approbation. D confond consigne et garantie : un prompt n’est jamais une garantie d’exécution ; seul le code (gate d’approbation) en est une.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="6" data-answer="C">
+  <h3>Q6 — Reprise sur incident dans un fan-out parallèle</h3>
+  <p>Un orchestrateur lance 6 sous-agents en parallèle. Le sous-agent n°4 échoue (timeout d’un outil externe). Quelle stratégie de production est la plus robuste ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q6" value="A" id="q6_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Annuler les 6 branches et relancer l’ensemble depuis zéro</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q6" value="B" id="q6_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Ignorer silencieusement la branche 4 et synthétiser sur 5 résultats sans le mentionner</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q6" value="C" id="q6_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Collecter les 5 résultats valides, relancer uniquement la branche 4 avec backoff, et si l’échec persiste, synthétiser en signalant explicitement la lacune</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q6" value="D" id="q6_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Faire échouer toute la requête utilisateur avec l’erreur brute du timeout</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C.</strong> Patron de dégradation gracieuse : résultats partiels conservés, retry ciblé avec backoff (backoff = attente croissante entre tentatives), et transparence sur la lacune si l’échec persiste — la synthèse dit ce qu’elle ne couvre pas. A gaspille 5 succès. B produit une synthèse faussement exhaustive : c’est le pire choix en fiabilité (lacune invisible). D dégrade l’expérience pour une panne partielle et récupérable.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="7" data-answer="B">
+  <h3>Q7 — État et reprise de session (Agent SDK)</h3>
+  <p>Un agent d’onboarding conduit un parcours en 12 étapes qui peut s’étaler sur plusieurs jours. L’utilisateur revient à l’étape 7. Quelle approche est correcte ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q7" value="A" id="q7_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Rejouer l’historique complet des messages des étapes 1–6 dans le contexte à chaque reprise</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q7" value="B" id="q7_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Persister un état structuré (étape courante, données validées, décisions prises) hors du contexte, et réhydrater à la reprise un résumé compact + l’état structuré</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q7" value="C" id="q7_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Compter sur la mémoire implicite du modèle entre deux appels API</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q7" value="D" id="q7_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Demander à l’utilisateur de résumer lui-même où il en était</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> L’état durable vit <strong>hors</strong> du contexte (base de données, store de sessions) sous forme structurée ; à la reprise on réinjecte le minimum utile. A fonctionne mais explose en tokens et en latence au fil des étapes — et finit par saturer la fenêtre. C est une erreur factuelle fondamentale : l’API est sans état (stateless), le modèle ne « se souvient » de rien entre deux appels. D externalise sur l’utilisateur ce que l’architecture doit garantir.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="8" data-answer="C">
+  <h3>Q8 — Workflow ou agent ?</h3>
+  <p>Parmi ces quatre tâches, laquelle justifie une <strong>boucle agentique autonome</strong> (l’agent décide de ses prochaines actions) plutôt qu’un workflow à étapes fixes ?</p>
+<h2>Domaine 2 — Conception d’outils &amp; intégration MCP (Q9–Q13)</h2>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q8" value="A" id="q8_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Extraire les champs d’une facture et les écrire dans une base — schéma stable, étapes connues</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q8" value="B" id="q8_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Traduire chaque nouveau billet de blog en 3 langues, tous les jours</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q8" value="C" id="q8_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Diagnostiquer une panne dont la cause est inconnue, en explorant logs, métriques et code, où chaque indice détermine la prochaine investigation</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q8" value="D" id="q8_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Générer un rapport hebdomadaire à partir des mêmes 4 sources de données</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C.</strong> Règle de décision : si le chemin est connu d’avance → workflow (déterministe, moins cher, testable) ; si le chemin dépend des découvertes intermédiaires → agent. Le diagnostic de panne est le cas d’école de l’agent : impossible de scénariser les étapes d’avance. A, B et D sont des pipelines à étapes fixes — y déployer un agent est une sur-ingénierie que l’examen sanctionne.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="9" data-answer="B">
+  <h3>Q9 — Le levier n°1 de la sélection d'outils</h3>
+  <p>Un agent dispose de 12 outils et en choisit régulièrement un inadapté. Les schémas JSON des paramètres sont corrects. Quel est le levier de correction le plus efficace en premier ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q9" value="A" id="q9_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Passer à un modèle plus puissant</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q9" value="B" id="q9_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Réécrire les <strong>descriptions</strong> des outils : cas d’usage précis, quand l’utiliser ET quand ne pas l’utiliser, distinctions explicites entre outils voisins</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q9" value="C" id="q9_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Réduire la température à 0</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q9" value="D" id="q9_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Ajouter un outil supplémentaire de « désambiguïsation »</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> La description d’outil est le prompt de la sélection : le modèle choisit sur la foi des descriptions, pas des implémentations. Les descriptions de qualité production incluent le périmètre, les contre-indications (« ne pas utiliser pour… ») et les distinctions entre outils proches. A coûte cher pour contourner un défaut de spécification. C réduit la variance mais pas la confusion sémantique. D ajoute de la surface d’erreur au lieu d’en retirer.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="10" data-answer="B">
+  <h3>Q10 — MCP : outils, ressources, prompts</h3>
+  <p>Dans MCP (MCP = Model Context Protocol, protocole ouvert de connexion entre applications IA et systèmes externes), un serveur expose trois primitives. Quelle affectation est correcte pour un serveur « base de connaissances interne » ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q10" value="A" id="q10_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Outil = lire un document ; Ressource = exécuter une recherche ; Prompt = le document lui-même</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q10" value="B" id="q10_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Outil = <code>rechercher(requête)</code> (action à paramètres, déclenchée par le modèle) ; Ressource = contenu d’un document identifié par URI, chargé dans le contexte ; Prompt = gabarit réutilisable « résume ce document pour un client »</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q10" value="C" id="q10_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Outil, ressource et prompt sont interchangeables — le choix est purement stylistique</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q10" value="D" id="q10_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Ressource = toute fonction avec effets de bord ; Outil = données en lecture seule</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> La séparation canonique : <strong>outils</strong> = actions invocables par le modèle avec paramètres (recherche, écriture) ; <strong>ressources</strong> = contenus adressables par URI (URI = Uniform Resource Identifier) que l’application charge dans le contexte, en lecture ; <strong>prompts</strong> = gabarits d’interaction réutilisables exposés à l’utilisateur. D inverse exactement les deux premières. C est faux : les trois primitives ont des cycles de contrôle différents (modèle / application / utilisateur).</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="11" data-answer="B">
+  <h3>Q11 — Granularité des outils</h3>
+  <p>Un serveur MCP interne expose 22 outils, dont <code>get_client_name</code>, <code>get_client_email</code>, <code>get_client_phone</code>, <code>get_client_address</code>… L’agent multiplie les appels et sature son contexte. Quelle refonte est la meilleure ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q11" value="A" id="q11_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Conserver les 22 outils mais documenter chacun davantage</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q11" value="B" id="q11_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Consolider en outils orientés tâche — p. ex. <code>get_client_profile(client_id, champs?)</code> — qui retournent en un appel ce que l’agent consommait en quatre</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q11" value="C" id="q11_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Supprimer tous les outils et donner à l’agent un accès SQL brut à la base</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q11" value="D" id="q11_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Créer un outil unique <code>do_anything(action, params)</code> totalement générique</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> La granularité se conçoit du point de vue de la <strong>tâche de l’agent</strong>, pas de la structure de l’API sous-jacente : un outil = une intention. La consolidation réduit les allers-retours, les tokens et les occasions d’erreur. A ne résout pas le problème structurel. C troque la sur-granularité contre un risque d’injection et de destruction de données. D détruit la valeur du schéma typé : le modèle n’a plus aucun guidage sur les actions possibles.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="12" data-answer="A">
+  <h3>Q12 — Choix du transport MCP</h3>
+  <p>Une équipe hésite entre transport stdio et transport HTTP (streamable) pour ses serveurs MCP. Quelle affirmation est correcte ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q12" value="A" id="q12_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">stdio convient aux serveurs locaux lancés comme sous-processus de l’application hôte ; HTTP convient aux serveurs distants, partagés, avec authentification</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q12" value="B" id="q12_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">HTTP est toujours préférable car plus moderne</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q12" value="C" id="q12_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">stdio permet le partage d’un même serveur entre plusieurs machines distantes</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q12" value="D" id="q12_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Le transport modifie les primitives disponibles : les ressources n’existent qu’en HTTP</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : A.</strong> stdio (stdio = standard input/output, entrée/sortie standard du processus) : serveur local, sous-processus, latence minimale, sécurité par isolation locale — parfait pour l’outillage de poste de travail. HTTP streamable : serveur distant, mutualisé entre clients, avec couche d’authentification (p. ex. OAuth) — parfait pour l’entreprise. B est un réflexe de mode, pas d’architecte. C est faux par définition de stdio. D est faux : les primitives MCP sont indépendantes du transport. ⚠ Les noms exacts des transports évoluent avec la spécification MCP — vérifier la version courante.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="13" data-answer="B">
+  <h3>Q13 — Erreurs d'outil : qui doit les voir ?</h3>
+  <p>Un outil <code>reserver_salle</code> échoue car la salle est déjà prise. Quelle conception permet à l’agent de <strong>récupérer</strong> au lieu d’échouer ?</p>
+<h2>Domaine 3 — Configuration &amp; workflows Claude Code (Q14–Q19)</h2>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q13" value="A" id="q13_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Lever une exception côté serveur : l’appel API échoue et l’application affiche une erreur 500</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q13" value="B" id="q13_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Retourner à l’agent un résultat d’outil marqué comme erreur, avec un message actionnable — « Salle B occupée de 14 h à 15 h ; salles A et C libres sur ce créneau » — pour qu’il ajuste sa stratégie</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q13" value="C" id="q13_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Retourner une chaîne vide pour ne pas perturber le modèle</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q13" value="D" id="q13_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Retourner <code>succès: true</code> avec une note interne, pour que la conversation reste fluide</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> L’erreur d’outil est une <strong>donnée de raisonnement</strong> : renvoyée dans le résultat (champ d’erreur ou <code>is_error</code>), formulée de façon actionnable, elle permet à l’agent de replanifier (proposer la salle A). A transforme un aléa métier récupérable en panne technique. C laisse le modèle halluciner un succès ou une cause. D est le pire cas : mentir au modèle garantit une réponse finale fausse avec assurance.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="14" data-answer="B">
+  <h3>Q14 — Rôle du CLAUDE.md</h3>
+  <p>Que doit contenir en priorité le fichier <code>CLAUDE.md</code> à la racine d’un dépôt pour une équipe de 12 développeurs ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q14" value="A" id="q14_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">La documentation utilisateur complète du produit</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q14" value="B" id="q14_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Les conventions non déductibles du code : commandes de build/test exactes, style et interdits de l’équipe, architecture des dossiers, pièges connus du dépôt</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q14" value="C" id="q14_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Une copie du README destiné aux humains</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q14" value="D" id="q14_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">L’historique des décisions de sprint</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> <code>CLAUDE.md</code> est chargé automatiquement dans le contexte à chaque session : chaque ligne coûte des tokens à chaque interaction. On y met le <strong>contrat opérationnel</strong> que l’agent ne peut pas deviner en lisant le code — commandes exactes (<code>make test-unit</code>, pas « lancer les tests »), conventions, zones dangereuses. A et D diluent le signal et gonflent le coût. C duplique un document écrit pour un autre public avec un autre niveau de détail.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="15" data-answer="B">
+  <h3>Q15 — Mode headless en CI</h3>
+  <p>Dans un pipeline CI (CI = Continuous Integration, intégration continue), quelle invocation est correcte pour une revue automatique non interactive dont la sortie sera parsée par un script ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q15" value="A" id="q15_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text"><code>claude</code> en mode interactif, avec un développeur qui répond aux questions</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q15" value="B" id="q15_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text"><code>claude -p &quot;Analyse ce diff et liste les problèmes&quot; --output-format json</code> avec des permissions d’outils explicitement bornées pour l’environnement CI</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q15" value="C" id="q15_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text"><code>claude --dangerously-skip-permissions</code> systématiquement, pour éviter tout blocage</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q15" value="D" id="q15_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Copier le diff dans l’interface web et coller la réponse dans le pipeline</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Le mode headless (<code>-p</code> / <code>--print</code>) exécute une requête unique sans interaction ; <code>--output-format json</code> rend la sortie parsable de façon fiable par le pipeline ; et en CI, les permissions se déclarent explicitement (allowlist d’outils) plutôt que d’être accordées en bloc. C est le piège sécurité récurrent : contourner toutes les permissions dans un environnement automatisé qui peut exécuter du code arbitraire. ⚠ Les drapeaux CLI évoluent — vérifier <code>claude --help</code> sur la version installée.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="16" data-answer="B">
+  <h3>Q16 — Commandes slash vs CLAUDE.md</h3>
+  <p>Quelle information appartient à une <strong>commande slash</strong> (fichier dans <code>.claude/commands/</code>) plutôt qu’au <code>CLAUDE.md</code> ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q16" value="A" id="q16_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">La convention de nommage des branches, utile en permanence</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q16" value="B" id="q16_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Une procédure à la demande et paramétrable — p. ex. <code>/release-notes v2.3</code> qui génère les notes de version selon un gabarit précis</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q16" value="C" id="q16_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">La commande pour lancer les tests unitaires</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q16" value="D" id="q16_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">La liste des dossiers à ne jamais modifier</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Critère de tri : ce qui doit être <strong>su en permanence</strong> va dans <code>CLAUDE.md</code> (chargé à chaque session) ; ce qui est <strong>invoqué à la demande</strong> avec des arguments va dans une commande slash (chargée seulement à l’appel — zéro coût le reste du temps). A, C et D sont des connaissances permanentes → <code>CLAUDE.md</code>. B est un rituel paramétré ponctuel → commande slash.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="17" data-answer="B">
+  <h3>Q17 — Mode plan</h3>
+  <p>Dans quel cas le mode plan de Claude Code (exploration et proposition <strong>sans modification</strong> de fichiers) apporte-t-il le plus de valeur ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q17" value="A" id="q17_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Corriger une coquille dans un commentaire</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q17" value="B" id="q17_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Un refactoring qui touche 14 fichiers et une migration de schéma de base de données, où l’on veut valider l’approche complète avant la première écriture</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q17" value="C" id="q17_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Ajouter un test unitaire à un fichier de tests existant</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q17" value="D" id="q17_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Renommer une variable locale dans une fonction</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Le mode plan sépare la décision de l’exécution : l’agent explore le code, propose un plan complet, et l’humain arbitre <strong>avant</strong> toute écriture. Sa valeur croît avec l’ampleur et l’irréversibilité du changement (multi-fichiers, migration). A, C, D sont des modifications triviales et locales où le mode plan ajoute une friction sans bénéfice.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="18" data-answer="B">
+  <h3>Q18 — Permissions d'équipe</h3>
+  <p>Une équipe veut que Claude Code, sur le dépôt partagé, puisse toujours lancer les tests et le linter, mais jamais <code>git push</code> sans validation. Quel mécanisme est le bon ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q18" value="A" id="q18_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Le dire dans <code>CLAUDE.md</code> : « Ne jamais pousser sans demander »</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q18" value="B" id="q18_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Un fichier de permissions partagé versionné dans le dépôt (<code>.claude/settings.json</code>) avec allowlist explicite (commandes de test, lint) et exigence d’approbation pour le reste</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q18" value="C" id="q18_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Chaque développeur configure ses permissions locales à sa convenance</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q18" value="D" id="q18_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Interdire complètement l’outil Bash</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Distinction cardinale de l’examen : <code>CLAUDE.md</code> = <strong>consigne</strong> (le modèle peut l’oublier ou la contourner) ; la configuration de permissions = <strong>garantie</strong> (appliquée par le programme, pas par le modèle). Versionner <code>settings.json</code> dans le dépôt rend la politique uniforme et auditable pour toute l’équipe. A confond consigne et garantie. C produit 12 politiques divergentes. D détruit l’usage principal (lancer les tests) pour éviter un cas gérable finement.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="19" data-answer="B">
+  <h3>Q19 — Automatisation de revue de PR</h3>
+  <p>Pour une revue automatique de chaque PR (PR = Pull Request, proposition de fusion de code), quelle intégration est la plus adaptée ?</p>
+<h2>Domaine 4 — Prompt engineering &amp; sortie structurée (Q20–Q25)</h2>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q19" value="A" id="q19_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Un développeur lance Claude Code interactivement sur chaque PR et copie ses conclusions</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q19" value="B" id="q19_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Un job CI déclenché à l’ouverture de la PR : mode headless, contexte = diff + description de la PR + consignes de revue, sortie structurée postée en commentaire, permissions en lecture seule</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q19" value="C" id="q19_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Donner à l’agent le droit de fusionner automatiquement les PR qu’il juge bonnes</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q19" value="D" id="q19_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Faire relire l’intégralité du dépôt à chaque PR pour un maximum de contexte</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Le patron canonique : déclenchement événementiel, mode non interactif, contexte ciblé (le diff, pas le dépôt entier), sortie structurée exploitable, et <strong>lecture seule</strong> — la revue informe, l’humain décide. A ne passe pas à l’échelle. C franchit la ligne rouge de l’action irréversible sans humain. D explose le contexte et le coût pour un gain marginal : le diff et ses environs suffisent à la revue.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="20" data-answer="B">
+  <h3>Q20 — Prefilling + stop_sequences</h3>
+  <p>Vous terminez la requête par le message <code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;&lt;verdict&gt;&quot;}</code> et passez <code>stop_sequences: [&quot;&lt;/verdict&gt;&quot;]</code>. Le modèle génère « conforme</verdict> et je précise… ». Que reçoit votre application dans le texte de la réponse ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q20" value="A" id="q20_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text"><code>&lt;verdict&gt;conforme&lt;/verdict&gt;</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q20" value="B" id="q20_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text"><code>conforme</code> — avec <code>stop_reason: &quot;stop_sequence&quot;</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q20" value="C" id="q20_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text"><code>conforme&lt;/verdict&gt; et je précise…</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q20" value="D" id="q20_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text"><code>&lt;verdict&gt;conforme</code> — avec <code>stop_reason: &quot;end_turn&quot;</code></span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Deux comportements API à connaître par cœur : (1) le texte du prefill (préremplissage du début de réponse) n’est <strong>pas répété</strong> dans la sortie — la génération reprend après lui ; (2) la séquence d’arrêt déclenchée n’est <strong>pas incluse</strong> dans le texte retourné, et tout ce qui suivait est coupé ; <code>stop_reason</code> vaut <code>&quot;stop_sequence&quot;</code>. Résultat : l’application reçoit exactement la valeur utile, sans balises ni bavardage. C’est le patron d’extraction déterministe canonique. ⚠ Comportement volatil : vérifier la documentation API courante.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="21" data-answer="B">
+  <h3>Q21 — Chain of Thought contre-productif</h3>
+  <p>Sur quelle tâche l’ajout d’un raisonnement pas à pas (CoT — Chain of Thought, chaîne de pensée) risque-t-il de <strong>dégrader</strong> la performance ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q21" value="A" id="q21_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Un calcul de plan d’amortissement en 6 étapes</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q21" value="B" id="q21_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">La copie verbatim d’un numéro de contrat depuis un document vers un champ JSON</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q21" value="C" id="q21_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Un diagnostic différentiel entre trois causes de panne possibles</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q21" value="D" id="q21_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">La planification d’une migration en plusieurs phases</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Le CoT aide les tâches où la réponse <em>résulte</em> d’étapes intermédiaires (A, C, D). Sur une copie verbatim, l’étape de « réflexion » invite le modèle à reformuler, normaliser ou paraphraser — exactement ce qu’on ne veut pas. Réflexe d’architecte : le CoT est un outil mesurable, pas un réflexe ; on l’active quand l’éval montre un gain.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="22" data-answer="B">
+  <h3>Q22 — Garantir un JSON conforme au schéma</h3>
+  <p>Votre pipeline aval plante au moindre JSON invalide. Quelle approche donne la <strong>garantie la plus forte</strong> de conformité structurelle ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q22" value="A" id="q22_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Écrire « Réponds UNIQUEMENT en JSON valide » en majuscules dans le prompt</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q22" value="B" id="q22_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Définir la structure attendue comme un outil avec schéma JSON (input_schema) et forcer son appel (tool_choice) : les arguments générés sont contraints par le schéma ; valider ensuite côté code</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q22" value="C" id="q22_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Ajouter 10 exemples few-shot de JSON bien formés</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q22" value="D" id="q22_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Faire relire la sortie par un second appel LLM qui corrige le JSON</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> L’usage d’un outil comme « moule » de sortie structurée est le mécanisme le plus contraignant offert par l’API : la génération des arguments est guidée par le schéma (types, champs requis, énumérations), et <code>tool_choice</code> force l’appel. La validation programmatique en aval reste obligatoire (garantie ceinture + bretelles). A et C améliorent la probabilité sans garantie. D ajoute coût et latence et peut introduire de nouvelles erreurs. ⚠ Les mécanismes de sortie structurée évoluent vite — vérifier les options courantes de l’API.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="23" data-answer="B">
+  <h3>Q23 — Composition d'un jeu few-shot</h3>
+  <p>Avec un budget de 5 exemples few-shot pour un classifieur de conformité, quelle composition est la plus efficace ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q23" value="A" id="q23_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">5 cas nominaux parfaits du cas le plus fréquent</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q23" value="B" id="q23_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">1 cas nominal, 3 cas limites ambigus tranchés avec justification, 1 cas hors périmètre montrant le refus attendu</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q23" value="C" id="q23_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">5 cas choisis au hasard dans les données de production</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q23" value="D" id="q23_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">5 variantes du même exemple avec des formulations différentes</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Les exemples few-shot enseignent les <strong>frontières de décision</strong>, pas le centre de la distribution : le modèle traite déjà bien les cas faciles. Les cas limites tranchés montrent où passe la ligne ; le cas de refus définit le périmètre. A et D gaspillent le budget sur ce qui est déjà acquis. C laisse la composition au hasard — la sélection d’exemples est une décision de conception, pas un échantillonnage.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="24" data-answer="B">
+  <h3>Q24 — Contexte long : placement</h3>
+  <p>Vous soumettez un contrat de 80 pages et une question précise. Quelle organisation du prompt maximise la qualité de réponse ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q24" value="A" id="q24_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Question d’abord, puis le document, pour que le modèle sache quoi chercher</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q24" value="B" id="q24_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Le document long en tête de prompt (idéalement dans des balises structurantes), la question <strong>à la fin</strong>, et demander d’abord au modèle d’extraire les citations pertinentes avant de répondre</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q24" value="C" id="q24_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Découper le contrat en 40 messages utilisateur successifs</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q24" value="D" id="q24_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Mettre le contrat dans le prompt système et la question dans le message utilisateur, l’ordre interne étant sans effet</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Trois bonnes pratiques de contexte long combinées : documents volumineux en <strong>haut</strong> du prompt, requête en <strong>fin</strong> (les instructions finales sont les mieux suivies après un long contexte), et l’ancrage par citations (« cite d’abord les passages pertinents ») force le modèle à s’appuyer sur le texte réel avant de conclure. A inverse le placement optimal. C fragmente sans bénéfice. D est faux : la position dans le contexte a un effet mesurable.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="25" data-answer="A">
+  <h3>Q25 — Concevoir un harnais d'évaluation</h3>
+  <p>Pour évaluer en continu un pipeline d’extraction de données facturier, quel harnais est le mieux conçu ?</p>
+<h2>Domaine 5 — Gestion du contexte &amp; fiabilité (Q26–Q30)</h2>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q25" value="A" id="q25_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Un jeu doré (golden set) de 50 factures annotées, vérifications programmatiques champ par champ (égalité exacte, tolérances numériques), exécution automatique à chaque changement de prompt, suivi des scores dans le temps</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q25" value="B" id="q25_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Demander chaque semaine à un LLM « ce pipeline te semble-t-il bon ? »</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q25" value="C" id="q25_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Tester manuellement 3 factures après chaque modification</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q25" value="D" id="q25_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Mesurer uniquement la latence et le coût, la qualité étant subjective</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : A.</strong> Les quatre piliers d’un harnais : jeu de référence annoté et versionné, métriques <strong>programmatiques</strong> quand la vérité terrain est objective (l’extraction l’est : un montant est juste ou faux), automatisation (l’éval tourne comme un test de CI), et historique (détecter les régressions). Le LLM-juge (B) se réserve aux qualités subjectives (ton, utilité) — et se calibre contre des jugements humains. C n’a aucune couverture ni reproductibilité. D mesure tout sauf ce qui compte.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="26" data-answer="B">
+  <h3>Q26 — Agent long : gérer la saturation du contexte</h3>
+  <p>Un agent d’analyse tourne depuis 2 heures ; son contexte approche de la limite. Quelle stratégie de production est la plus adaptée ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q26" value="A" id="q26_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Laisser l’API tronquer silencieusement les messages les plus anciens</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q26" value="B" id="q26_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Compacter : synthétiser l’historique en un résumé structuré (décisions prises, état courant, tâches restantes), persister les détails hors contexte, et repartir sur un contexte frais contenant le résumé</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q26" value="C" id="q26_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Arrêter l’agent et tout recommencer depuis le début</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q26" value="D" id="q26_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Supprimer aléatoirement un message sur deux</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> La compaction est le patron standard des agents de longue durée : le contexte est une ressource gérée, pas un journal infini. Le résumé conserve l’essentiel décisionnel ; les détails bruts restent accessibles hors contexte (fichiers, base) si besoin. A perd des informations sans contrôle sur <em>lesquelles</em>. C jette 2 heures de travail. D est une caricature de A.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="27" data-answer="A">
+  <h3>Q27 — Prompt caching : invalidation</h3>
+  <p>Votre application utilise le cache de prompt (prompt caching : réutilisation tarifée à prix réduit ⚠ des préfixes de prompt déjà traités). Quelle modification <strong>invalide</strong> le cache d’un préfixe marqué ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q27" value="A" id="q27_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Changer un mot dans le prompt système, situé avant le point de cache</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q27" value="B" id="q27_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Ajouter un nouveau message utilisateur après le préfixe mis en cache</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q27" value="C" id="q27_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Réutiliser le même préfixe dans les 5 minutes ⚠</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q27" value="D" id="q27_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Envoyer la même requête depuis une autre machine du même compte</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : A.</strong> Le cache fonctionne par <strong>préfixe exact</strong> : toute modification en amont du point de cache (un mot, un outil, un ordre de blocs) change le préfixe, donc invalide le cache. B est précisément l’usage prévu : le préfixe stable est réutilisé, seule la suite varie. C décrit la fenêtre de fraîcheur typique (≈ 5 minutes ⚠, rechargée à chaque accès), pas une invalidation. D n’invalide pas : le cache est rattaché au compte/préfixe, pas à la machine. Conséquence d’architecture : contenu <strong>stable en tête</strong> (système, outils, documents), contenu <strong>variable en queue</strong>. ⚠ Durées et tarifs volatils.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="28" data-answer="B">
+  <h3>Q28 — Réduire les hallucinations en système RAG</h3>
+  <p>Un assistant documentaire (RAG — Retrieval-Augmented Generation, génération augmentée par récupération) invente parfois des références. Quelle combinaison de mesures est la plus efficace ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q28" value="A" id="q28_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Baisser la température à 0 — cela supprime les hallucinations</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q28" value="B" id="q28_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Autoriser explicitement « je ne sais pas » quand les documents ne couvrent pas la question, exiger des citations tirées des documents fournis, et vérifier programmatiquement que chaque citation existe dans les sources</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q28" value="C" id="q28_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Ajouter « Ne jamais halluciner » dans le prompt système</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q28" value="D" id="q28_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Augmenter le nombre de documents récupérés à chaque requête</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Triple défense : la <strong>porte de sortie</strong> (autoriser l’aveu d’ignorance réduit la pression à inventer), l’<strong>ancrage</strong> (citations obligatoires depuis les sources), et la <strong>vérification programmatique</strong> (une citation inexistante est détectable par du code — c’est une garantie, pas une consigne). A réduit la variance, pas l’invention : une hallucination à température 0 est simplement reproductible. C est une consigne sans mécanisme. D peut aggraver (plus de bruit, contexte dilué).</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="29" data-answer="B">
+  <h3>Q29 — Résilience aux erreurs API</h3>
+  <p>Votre service reçoit des erreurs 429 (limite de débit) et 529 (surcharge ⚠) aux heures de pointe. Quelle stratégie cliente est correcte ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q29" value="A" id="q29_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Réessayer immédiatement en boucle serrée jusqu’au succès</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q29" value="B" id="q29_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Retry avec backoff exponentiel et jitter (jitter = aléa ajouté aux délais pour désynchroniser les clients), plafond de tentatives, respect de l’en-tête <code>retry-after</code> s’il est présent, et file d’attente amont pour lisser les pics</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q29" value="C" id="q29_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Basculer définitivement toutes les requêtes vers un autre fournisseur au premier 429</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q29" value="D" id="q29_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Augmenter le timeout client à 10 minutes</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Le patron de résilience complet : backoff exponentiel (les réessais immédiats aggravent la congestion — A est un déni de service auto-infligé), jitter contre l’effet troupeau, plafond pour ne pas boucler sans fin, respect des indications serveur, et lissage amont du trafic. C est une décision stratégique disproportionnée pour un phénomène transitoire et normal. D confond lenteur et refus : un 429 répond vite, l’allongement du timeout n’y change rien.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="30" data-answer="B">
+  <h3>Q30 — Traçabilité et provenance en production</h3>
+  <p>Pour un système IA soumis à audit réglementaire, que faut-il journaliser au minimum pour reconstituer <strong>pourquoi</strong> le système a produit une réponse donnée ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q30" value="A" id="q30_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Uniquement la réponse finale envoyée à l’utilisateur</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q30" value="B" id="q30_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Pour chaque requête : identifiant de version du prompt, modèle et paramètres exacts, contexte fourni (ou son empreinte + référence), outils appelés avec arguments et résultats, réponse produite, horodatage — avec les données personnelles protégées (minimisation, rétention bornée)</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q30" value="C" id="q30_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Tout le trafic réseau brut, indéfiniment</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q30" value="D" id="q30_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Rien : les sorties d’un modèle ne sont pas reproductibles, l’audit est donc impossible</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> La provenance exige de pouvoir rejouer la chaîne causale : quel prompt (versionné), quel modèle, quel contexte, quelles actions d’outils, quelle sortie. Sans la version du prompt et les entrées, un incident est indiagnosticable. La protection des données s’applique aux journaux eux-mêmes (PII — Personally Identifiable Information — minimisée, chiffrée, purgée à échéance). A ne permet aucun diagnostic causal. C est illégal à terme (rétention illimitée de données personnelles) et inexploitable. D confond reproductibilité bit à bit et traçabilité : on peut toujours tracer ce qui a été fourni et décidé.</p>
+
+  </div>
+</div>
+
+<div class="quiz-controls">
+  <button id="checkBtn" onclick="checkQuiz()">✅ Vérifier mes réponses</button>
+  <button id="resetBtn" onclick="resetQuiz()" style="display:none">🔄 Recommencer</button>
+  <div id="scoreBoard" class="quiz-score" style="display:none"></div>
+</div>
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+
+<script>
+// Select choice on click
+document.querySelectorAll('.quiz-choice').forEach(label => {
+  label.addEventListener('click', () => {
+    const radio = label.querySelector('input[type="radio"]');
+    if (radio.disabled) return;
+    radio.checked = true;
+    label.closest('.quiz-choices').querySelectorAll('.quiz-choice').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+  });
+});
+
+function checkQuiz() {
+  const questions = document.querySelectorAll('.quiz-question');
+  let correct = 0, total = 0;
+  questions.forEach(q => {
+    const answer = q.dataset.answer;
+    if (!answer) return;
+    total++;
+    const selected = q.querySelector('input[type="radio"]:checked');
+    const choices = q.querySelectorAll('.quiz-choice');
+
+    // Lock all radios
+    q.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    choices.forEach(c => c.classList.add('locked'));
+
+    // Highlight correct answer
+    choices.forEach(c => {
+      if (c.dataset.letter === answer) c.classList.add('reveal-correct');
+    });
+
+    if (selected && selected.value === answer) {
+      correct++;
+      q.classList.add('correct');
+      selected.closest('.quiz-choice').classList.add('chosen-correct');
+    } else {
+      q.classList.add('incorrect');
+      if (selected) selected.closest('.quiz-choice').classList.add('chosen-incorrect');
+    }
+
+    // Show explanation
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'block';
+  });
+
+  const pct = total ? Math.round(100 * correct / total) : 0;
+  const board = document.getElementById('scoreBoard');
+  board.style.display = 'block';
+  board.className = 'quiz-score ' + (pct >= 90 ? 'perfect' : pct >= 60 ? 'good' : 'retry');
+
+  let emoji = pct >= 90 ? '🏆' : pct >= 70 ? '👍' : pct >= 50 ? '💪' : '📚';
+  board.innerHTML = emoji + ' ' + correct + ' / ' + total + ' — ' + pct + '%';
+
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'inline-block';
+}
+
+function resetQuiz() {
+  document.querySelectorAll('.quiz-question').forEach(q => {
+    q.classList.remove('correct', 'incorrect');
+    q.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+    q.querySelectorAll('.quiz-choice').forEach(c => {
+      c.classList.remove('selected', 'chosen-correct', 'chosen-incorrect', 'reveal-correct', 'locked');
+    });
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'none';
+  });
+  document.getElementById('scoreBoard').style.display = 'none';
+  document.getElementById('checkBtn').style.display = 'inline-block';
+  document.getElementById('resetBtn').style.display = 'none';
+}
+</script>
+</body>
+</html>

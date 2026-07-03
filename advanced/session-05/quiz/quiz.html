@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❓ Quiz — advanced/session-05</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a, .toolbar button { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; border:none; cursor:pointer; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+
+/* ── Quiz-specific styles ── */
+.quiz-question {
+  background:#fff; border-radius:12px; padding:1.2rem 1.4rem; margin:1.4rem 0;
+  box-shadow:0 2px 8px rgba(26,34,48,.06); border-left:4px solid var(--teal);
+  transition: border-color .3s;
+}
+.quiz-question.correct { border-left-color:#2E7D32; background:#f0faf0; }
+.quiz-question.incorrect { border-left-color:#C62828; background:#fdf2f2; }
+.quiz-question h3 { margin-top:0; }
+
+.quiz-choices { display:flex; flex-direction:column; gap:6px; margin:.8rem 0; }
+.quiz-choice {
+  display:flex; align-items:center; gap:10px; padding:.55rem .9rem;
+  border:2px solid #e2e8e6; border-radius:8px; cursor:pointer;
+  transition: all .15s; background:#fff;
+}
+.quiz-choice:hover { border-color:var(--teal); background:var(--mint); }
+.quiz-choice input[type="radio"] { display:none; }
+.quiz-choice input[type="radio"]:checked ~ .quiz-letter {
+  background:var(--teal); color:#fff; border-color:var(--teal);
+}
+.quiz-choice input[type="radio"]:checked ~ .quiz-text { font-weight:600; }
+.quiz-choice.selected { border-color:var(--teal); background:var(--mint); }
+.quiz-choice.chosen-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.chosen-incorrect { border-color:#C62828; background:#ffebee; }
+.quiz-choice.reveal-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.locked { pointer-events:none; }
+.quiz-letter {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:2rem; height:2rem; border-radius:50%; border:2px solid #cfdcd9;
+  font-weight:700; font-size:.85rem; flex-shrink:0; transition:all .15s;
+  color:var(--ink); background:#fff;
+}
+.quiz-text { flex:1; }
+
+.quiz-explanation {
+  margin-top:.8rem; padding:.8rem 1rem; background:var(--mint);
+  border-radius:8px; border-left:4px solid var(--copper);
+  font-size:.92rem;
+}
+.quiz-explanation p:first-child { margin-top:0; }
+
+.quiz-controls { text-align:center; margin:2rem 0; }
+.quiz-controls button {
+  padding:.7rem 2rem; border:none; border-radius:10px;
+  font-size:1rem; font-weight:700; cursor:pointer; margin:.3rem;
+  transition: all .15s;
+}
+#checkBtn { background:var(--teal); color:#fff; }
+#checkBtn:hover { background:#0c6357; transform:translateY(-1px); }
+#resetBtn { background:var(--copper); color:#fff; }
+#resetBtn:hover { background:#8f4d1f; }
+.quiz-score {
+  margin-top:1rem; font-size:1.2rem; font-weight:700;
+  padding:1rem; border-radius:10px;
+}
+.quiz-score.perfect { background:#e8f5e9; color:#2E7D32; }
+.quiz-score.good { background:#fff8e1; color:#F57F17; }
+.quiz-score.retry { background:#ffebee; color:#C62828; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Avancé 🔴 · Session 5</span>
+  <div class="kind">❓ Quiz interactif</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/advanced/session-05/quiz/quiz.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Applied AI — Niveau Avancé — Session 5</h1>
+<h1>Quiz de validation : MCP en profondeur</h1>
+<p><strong>Instructeur :</strong> Yann Isola
+<strong>Format :</strong> 10 QCM (questions à choix multiples) — une seule bonne réponse par question.
+<strong>Seuil de réussite recommandé :</strong> 8/10 (niveau certification).
+<strong>Durée :</strong> 15 min.</p>
+<hr>
+<div class="quiz-question" data-q="1" data-answer="B">
+  <h3>Question 1 — Dans l'architecture MCP, quelle est la relation entre clients et serveurs ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q1" value="A" id="q1_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Un client peut se connecter à plusieurs serveurs simultanément</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q1" value="B" id="q1_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Un serveur exige un client dédié : la relation est strictement 1:1, et c’est l’hôte qui instancie un client par serveur</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q1" value="C" id="q1_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Les serveurs communiquent directement entre eux pour partager le contexte</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q1" value="D" id="q1_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Le client et le serveur sont le même processus, séparés logiquement</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> L’isolation 1:1 est un choix de sécurité délibéré : chaque serveur est un processus séparé avec son client dédié ; seul l’hôte a la vue d’ensemble. (A décrit le rôle de l’hôte, pas du client ; C est explicitement interdit par le modèle de sécurité ; D confond stdio-sous-processus et fusion de processus.)</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="2" data-answer="C">
+  <h3>Question 2 — Quel format de message est utilisé par MCP sur tous ses transports ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q2" value="A" id="q2_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Protocol Buffers (protobuf)</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q2" value="B" id="q2_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">XML-RPC</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q2" value="C" id="q2_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">JSON-RPC 2.0</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q2" value="D" id="q2_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">GraphQL</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C.</strong> Tout message MCP est du JSON-RPC 2.0 : requêtes (avec <code>id</code>), réponses (même <code>id</code>, <code>result</code> ou <code>error</code>) et notifications (sans <code>id</code>).</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="3" data-answer="B">
+  <h3>Question 3 — Un développeur ajoute `print(&quot;étape 2 OK&quot;)` dans son serveur MCP en transport stdio, pour déboguer. Conséquence ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q3" value="A" id="q3_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Aucune : le message apparaît dans les logs de l’hôte</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q3" value="B" id="q3_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Le flux JSON-RPC sur stdout est corrompu, le client échoue à analyser les messages ; les logs doivent aller sur stderr</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q3" value="C" id="q3_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Le message est automatiquement converti en notification MCP</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q3" value="D" id="q3_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Le serveur redémarre proprement</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> En stdio, stdout est réservé au flux JSON-RPC (un message JSON par ligne). Toute écriture parasite le corrompt. stderr reste disponible pour la journalisation.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="4" data-answer="C">
+  <h3>Question 4 — Quel transport recommandez-vous pour un serveur MCP d'entreprise mutualisé, servant des centaines d'utilisateurs authentifiés via OAuth 2.1 ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q4" value="A" id="q4_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">stdio, pour la latence minimale</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q4" value="B" id="q4_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">SSE (Server-Sent Events), le standard actuel pour le distant</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q4" value="C" id="q4_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Streamable HTTP, qui remplace SSE pour les serveurs distants</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q4" value="D" id="q4_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">WebSocket brut, seul transport bidirectionnel</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C.</strong> Streamable HTTP est le transport distant courant : POST vers un point de terminaison unique, flux de réponse possible, sessions via <code>Mcp-Session-Id</code>, authentification web standard. SSE seul est déprécié (piège B). stdio (A) est réservé au local mono-utilisateur.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="5" data-answer="B">
+  <h3>Question 5 — Question centrale de certification : qu'est-ce qui distingue fondamentalement les trois primitives MCP ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q5" value="A" id="q5_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Le format des données : texte pour les Prompts, JSON pour les Tools, binaire pour les Resources</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q5" value="B" id="q5_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Le contrôleur de l’invocation : le modèle pour les Tools, l’application pour les Resources, l’utilisateur pour les Prompts</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q5" value="C" id="q5_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Le transport : Tools en stdio, Resources en HTTP, Prompts dans les deux</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q5" value="D" id="q5_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Le sens des données : Tools en écriture, Resources en lecture, Prompts en lecture/écriture</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> C’est LE critère discriminant : <em>model-controlled</em> / <em>application-controlled</em> / <em>user-controlled</em>. D est le piège séduisant : lecture/écriture est une corrélation fréquente, pas le critère — une recherche déclenchée par le modèle est un Tool bien qu’elle soit en lecture.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="6" data-answer="C">
+  <h3>Question 6 — L'agent doit pouvoir chercher un client par nom dans le CRM au moment où la conversation l'exige, à sa propre initiative. Quelle primitive ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q6" value="A" id="q6_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Resource, car c’est une opération de lecture seule</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q6" value="B" id="q6_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Prompt, car la recherche part d’une demande de l’utilisateur</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q6" value="C" id="q6_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Tool, car c’est le modèle qui décide dynamiquement de déclencher la recherche</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q6" value="D" id="q6_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Notification, car le CRM pousse les données</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C.</strong> Piège d’examen classique : « lecture ⇒ Resource » est faux. Le critère est le contrôleur : ici le modèle décide au fil du raisonnement ⇒ Tool, avec un JSON Schema décrivant l’argument <code>nom</code>.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="7" data-answer="B">
+  <h3>Question 7 — À quoi sert la négociation de capacités lors du handshake `initialize` ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q7" value="A" id="q7_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">À chiffrer la connexion entre client et serveur</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q7" value="B" id="q7_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">À permettre à un client et un serveur de versions différentes de coopérer sur l’intersection de ce qu’ils supportent, sans casser la compatibilité</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q7" value="C" id="q7_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">À mesurer la latence du transport avant d’ouvrir la session</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q7" value="D" id="q7_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">À authentifier l’utilisateur auprès du serveur</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Client et serveur déclarent chacun leurs capacités (tools, resources, prompts, subscriptions, sampling…). Le protocole peut ainsi évoluer : chacun n’utilise que ce que l’autre a déclaré. Ni chiffrement (A), ni authentification (D) — ceux-ci relèvent du transport.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="8" data-answer="C">
+  <h3>Question 8 — Un serveur MCP expose `rembourser_commande`. L'exigence métier : bloquer tout remboursement supérieur à 500 $. Où placer ce contrôle pour qu'il résiste à une injection de prompt ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q8" value="A" id="q8_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Dans le prompt système de l’agent : « ne rembourse jamais plus de 500 $ »</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q8" value="B" id="q8_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Dans la description du Tool, pour que le modèle s’autolimite</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q8" value="C" id="q8_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Dans le code du serveur, qui refuse et renvoie un statut d’escalade quel que soit ce que demande le modèle</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q8" value="D" id="q8_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Dans l’interface utilisateur, en masquant le champ montant</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C.</strong> Défense en profondeur : un contrôle dans le prompt ou la description (A, B) n’est qu’une suggestion, contournable si le modèle est manipulé. Le garde-fou côté serveur s’applique mécaniquement. (A et B restent utiles en complément, jamais seuls.)</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="9" data-answer="B">
+  <h3>Question 9 — Un tableau de bord doit se rafraîchir automatiquement quand un fichier de configuration change côté serveur. Quel mécanisme MCP ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q9" value="A" id="q9_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Interroger <code>resources/read</code> en boucle toutes les secondes (polling)</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q9" value="B" id="q9_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">S’abonner via <code>resources/subscribe</code> ; le serveur émet <code>notifications/resources/updated</code> et l’hôte relit la ressource</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q9" value="C" id="q9_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Exposer le fichier comme un Tool que le modèle appelle régulièrement</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q9" value="D" id="q9_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Utiliser <code>notifications/tools/list_changed</code></span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> C’est le patron d’abonnement aux ressources — à condition que le client ait déclaré la capacité correspondante au handshake. A (polling) gaspille ; C confie au modèle une responsabilité d’infrastructure ; D concerne l’enregistrement dynamique d’outils, pas les ressources.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="10" data-answer="B">
+  <h3>Question 10 — Votre client agrège deux serveurs MCP : l'un renvoie des dates au format `15/03/2026`, l'autre `27 Mar 2026`. Quelle est la bonne pratique d'architecture ?</h3>
+  <h2>Barème et remédiation</h2>
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Lecture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9–10</td>
+<td>Niveau certification atteint sur ce module</td>
+</tr>
+<tr>
+<td>7–8</td>
+<td>Revoir les questions manquées ; relire le Bloc 3 (primitives) si Q5/Q6 échouées</td>
+</tr>
+<tr>
+<td>≤ 6</td>
+<td>Reprendre le guide complet + refaire l’Exercice 3 avant de poursuivre</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Questions les plus discriminantes pour l’examen :</strong> Q5, Q6 (contrôleur des primitives) et Q4 (transports). Toute erreur sur ces trois-là doit déclencher une révision ciblée.</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q10" value="A" id="q10_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Laisser le modèle interpréter les formats : les LLM comprennent les dates</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q10" value="B" id="q10_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Normaliser à la frontière d’intégration vers un format canonique (ISO 8601) dans le serveur ou le client, jamais compter sur le modèle pour deviner</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q10" value="C" id="q10_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Rejeter le serveur tiers tant qu’il n’adopte pas votre format</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q10" value="D" id="q10_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Convertir toutes les dates en horodatage Unix dans les prompts</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> La normalisation des données hétérogènes (dates, devises, unités) se fait en code, à la frontière — le serveur MCP joue le rôle de couche anti-corruption. Compter sur le modèle (A) introduit des erreurs silencieuses (ambiguïté 03/04 : 3 avril ou 4 mars ?) ; C est irréaliste avec des serveurs tiers ; D dégrade la lisibilité sans traiter le fond.</p>
+
+  </div>
+</div>
+
+<div class="quiz-controls">
+  <button id="checkBtn" onclick="checkQuiz()">✅ Vérifier mes réponses</button>
+  <button id="resetBtn" onclick="resetQuiz()" style="display:none">🔄 Recommencer</button>
+  <div id="scoreBoard" class="quiz-score" style="display:none"></div>
+</div>
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+
+<script>
+// Select choice on click
+document.querySelectorAll('.quiz-choice').forEach(label => {
+  label.addEventListener('click', () => {
+    const radio = label.querySelector('input[type="radio"]');
+    if (radio.disabled) return;
+    radio.checked = true;
+    label.closest('.quiz-choices').querySelectorAll('.quiz-choice').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+  });
+});
+
+function checkQuiz() {
+  const questions = document.querySelectorAll('.quiz-question');
+  let correct = 0, total = 0;
+  questions.forEach(q => {
+    const answer = q.dataset.answer;
+    if (!answer) return;
+    total++;
+    const selected = q.querySelector('input[type="radio"]:checked');
+    const choices = q.querySelectorAll('.quiz-choice');
+
+    // Lock all radios
+    q.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    choices.forEach(c => c.classList.add('locked'));
+
+    // Highlight correct answer
+    choices.forEach(c => {
+      if (c.dataset.letter === answer) c.classList.add('reveal-correct');
+    });
+
+    if (selected && selected.value === answer) {
+      correct++;
+      q.classList.add('correct');
+      selected.closest('.quiz-choice').classList.add('chosen-correct');
+    } else {
+      q.classList.add('incorrect');
+      if (selected) selected.closest('.quiz-choice').classList.add('chosen-incorrect');
+    }
+
+    // Show explanation
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'block';
+  });
+
+  const pct = total ? Math.round(100 * correct / total) : 0;
+  const board = document.getElementById('scoreBoard');
+  board.style.display = 'block';
+  board.className = 'quiz-score ' + (pct >= 90 ? 'perfect' : pct >= 60 ? 'good' : 'retry');
+
+  let emoji = pct >= 90 ? '🏆' : pct >= 70 ? '👍' : pct >= 50 ? '💪' : '📚';
+  board.innerHTML = emoji + ' ' + correct + ' / ' + total + ' — ' + pct + '%';
+
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'inline-block';
+}
+
+function resetQuiz() {
+  document.querySelectorAll('.quiz-question').forEach(q => {
+    q.classList.remove('correct', 'incorrect');
+    q.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+    q.querySelectorAll('.quiz-choice').forEach(c => {
+      c.classList.remove('selected', 'chosen-correct', 'chosen-incorrect', 'reveal-correct', 'locked');
+    });
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'none';
+  });
+  document.getElementById('scoreBoard').style.display = 'none';
+  document.getElementById('checkBtn').style.display = 'inline-block';
+  document.getElementById('resetBtn').style.display = 'none';
+}
+</script>
+</body>
+</html>

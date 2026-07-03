@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❓ Quiz — advanced/session-03</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a, .toolbar button { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; border:none; cursor:pointer; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+
+/* ── Quiz-specific styles ── */
+.quiz-question {
+  background:#fff; border-radius:12px; padding:1.2rem 1.4rem; margin:1.4rem 0;
+  box-shadow:0 2px 8px rgba(26,34,48,.06); border-left:4px solid var(--teal);
+  transition: border-color .3s;
+}
+.quiz-question.correct { border-left-color:#2E7D32; background:#f0faf0; }
+.quiz-question.incorrect { border-left-color:#C62828; background:#fdf2f2; }
+.quiz-question h3 { margin-top:0; }
+
+.quiz-choices { display:flex; flex-direction:column; gap:6px; margin:.8rem 0; }
+.quiz-choice {
+  display:flex; align-items:center; gap:10px; padding:.55rem .9rem;
+  border:2px solid #e2e8e6; border-radius:8px; cursor:pointer;
+  transition: all .15s; background:#fff;
+}
+.quiz-choice:hover { border-color:var(--teal); background:var(--mint); }
+.quiz-choice input[type="radio"] { display:none; }
+.quiz-choice input[type="radio"]:checked ~ .quiz-letter {
+  background:var(--teal); color:#fff; border-color:var(--teal);
+}
+.quiz-choice input[type="radio"]:checked ~ .quiz-text { font-weight:600; }
+.quiz-choice.selected { border-color:var(--teal); background:var(--mint); }
+.quiz-choice.chosen-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.chosen-incorrect { border-color:#C62828; background:#ffebee; }
+.quiz-choice.reveal-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.locked { pointer-events:none; }
+.quiz-letter {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:2rem; height:2rem; border-radius:50%; border:2px solid #cfdcd9;
+  font-weight:700; font-size:.85rem; flex-shrink:0; transition:all .15s;
+  color:var(--ink); background:#fff;
+}
+.quiz-text { flex:1; }
+
+.quiz-explanation {
+  margin-top:.8rem; padding:.8rem 1rem; background:var(--mint);
+  border-radius:8px; border-left:4px solid var(--copper);
+  font-size:.92rem;
+}
+.quiz-explanation p:first-child { margin-top:0; }
+
+.quiz-controls { text-align:center; margin:2rem 0; }
+.quiz-controls button {
+  padding:.7rem 2rem; border:none; border-radius:10px;
+  font-size:1rem; font-weight:700; cursor:pointer; margin:.3rem;
+  transition: all .15s;
+}
+#checkBtn { background:var(--teal); color:#fff; }
+#checkBtn:hover { background:#0c6357; transform:translateY(-1px); }
+#resetBtn { background:var(--copper); color:#fff; }
+#resetBtn:hover { background:#8f4d1f; }
+.quiz-score {
+  margin-top:1rem; font-size:1.2rem; font-weight:700;
+  padding:1rem; border-radius:10px;
+}
+.quiz-score.perfect { background:#e8f5e9; color:#2E7D32; }
+.quiz-score.good { background:#fff8e1; color:#F57F17; }
+.quiz-score.retry { background:#ffebee; color:#C62828; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Avancé 🔴 · Session 3</span>
+  <div class="kind">❓ Quiz interactif</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/advanced/session-03/quiz/quiz.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Quiz — Session 3 (Avancé) : Claude Agent SDK</h1>
+<blockquote>
+<p><strong>Programme :</strong> Applied AI — Yann Isola
+10 QCM (Questions à Choix Multiples) — une seule bonne réponse par question, sauf mention contraire.
+Niveau : préparation <em>Claude Certified Architect</em>. Corrigé commenté en fin de document.</p>
+</blockquote>
+<hr>
+<div class="quiz-question" data-q="1" data-answer="C">
+  <h3>Question 1 — Dans le Claude Agent SDK (Software Development Kit — kit de développement logiciel), quel composant exécute la boucle agentique (envoi des messages, exécution des appels d'outils, itération jusqu'à la réponse finale) ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q1" value="A" id="q1_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">La classe <code>Agent</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q1" value="B" id="q1_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Le décorateur <code>@tool</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q1" value="C" id="q1_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Le <code>Runner</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q1" value="D" id="q1_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Le hook <code>on_agent_start</code></span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C</strong></p>
+  </div>
+</div>
+<div class="quiz-question" data-q="2" data-answer="B">
+  <h3>Question 2 — Lors de la définition d'un outil avec `@tool`, d'où provient la **description** transmise au modèle ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q2" value="A" id="q2_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Du nom de la fonction uniquement</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q2" value="B" id="q2_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">De la docstring de la fonction</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q2" value="C" id="q2_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">D’un paramètre <code>description=</code> obligatoire du décorateur</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q2" value="D" id="q2_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Elle est générée automatiquement par le modèle à la première utilisation</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B</strong></p>
+  </div>
+</div>
+<div class="quiz-question" data-q="3" data-answer="A">
+  <h3>Question 3 — Comment le SDK construit-il le **schéma des paramètres** d'un outil ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q3" value="A" id="q3_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">À partir des annotations de type (type hints) de la signature Python</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q3" value="B" id="q3_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">En analysant le corps de la fonction à l’exécution</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q3" value="C" id="q3_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Il faut écrire le schéma JSON (JavaScript Object Notation) à la main</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q3" value="D" id="q3_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Les paramètres sont toujours passés en chaîne unique</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : A</strong></p>
+  </div>
+</div>
+<div class="quiz-question" data-q="4" data-answer="C">
+  <h3>Question 4 — Quelle est la différence fondamentale entre un **handoff** et un **appel d'outil** ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q4" value="A" id="q4_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Le handoff est plus rapide car il évite un appel au modèle</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q4" value="B" id="q4_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">L’appel d’outil transfère l’historique complet, le handoff seulement les arguments</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q4" value="C" id="q4_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Après un handoff, l’agent cible garde le contrôle de la conversation ; après un appel d’outil, l’agent appelant reprend la main</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q4" value="D" id="q4_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Il n’y a pas de différence : le handoff est un alias d’appel d’outil</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C</strong></p>
+  </div>
+</div>
+<div class="quiz-question" data-q="5" data-answer="B">
+  <h3>Question 5 — Un **input guardrail** déclenche son tripwire. Que se passe-t-il ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q5" value="A" id="q5_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Le message est reformulé automatiquement puis renvoyé au modèle</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q5" value="B" id="q5_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Le run est interrompu et une exception dédiée (<code>InputGuardrailTripwireTriggered</code>) est levée, à intercepter par l’application</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q5" value="C" id="q5_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">L’agent bascule automatiquement sur un modèle plus sûr</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q5" value="D" id="q5_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Le guardrail est désactivé pour le reste du run</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B</strong></p>
+  </div>
+</div>
+<div class="quiz-question" data-q="6" data-answer="C">
+  <h3>Question 6 — Un coordinateur doit pouvoir déléguer du travail à des sous-agents dans l'environnement d'exécution Claude. Quelle configuration est **indispensable** ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q6" value="A" id="q6_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text"><code>max_turns</code> supérieur à 50</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q6" value="B" id="q6_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Un output guardrail sur chaque sous-agent</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q6" value="C" id="q6_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">L’outil <code>&quot;Task&quot;</code> présent dans les <code>allowedTools</code> du coordinateur</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q6" value="D" id="q6_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Le même modèle pour le coordinateur et les sous-agents</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C</strong></p>
+  </div>
+</div>
+<div class="quiz-question" data-q="7" data-answer="B">
+  <h3>Question 7 — Quel est le rôle des **variables de contexte** (paramètre générique `Agent[MonContexte]`) ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q7" value="A" id="q7_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Injecter du texte supplémentaire dans le system prompt</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q7" value="B" id="q7_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Partager un état typé entre agents, outils, guardrails et hooks, <strong>sans</strong> l’exposer au modèle</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q7" value="C" id="q7_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Mettre en cache les réponses du modèle entre deux runs</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q7" value="D" id="q7_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Stocker l’historique de conversation de façon persistante</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B</strong></p>
+  </div>
+</div>
+<div class="quiz-question" data-q="8" data-answer="B">
+  <h3>Question 8 — Vous lancez cinq analyses indépendantes en parallèle avec `asyncio.gather(...)`. Quelle option évite qu'un échec unique annule les quatre succès ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q8" value="A" id="q8_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text"><code>timeout=None</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q8" value="B" id="q8_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text"><code>return_exceptions=True</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q8" value="C" id="q8_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text"><code>max_turns=1</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q8" value="D" id="q8_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Envelopper chaque tâche dans un output guardrail</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B</strong></p>
+  </div>
+</div>
+<div class="quiz-question" data-q="9" data-answer="B">
+  <h3>Question 9 — Un formateur montre ce code de délégation : `Runner.run(agent_redacteur, &quot;Rédige la section 2.&quot;)`. Pourquoi est-ce un anti-pattern ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q9" value="A" id="q9_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text"><code>Runner.run</code> ne peut pas être appelé sur un sous-agent</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q9" value="B" id="q9_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Le sous-agent ne partage pas la mémoire de travail du coordinateur : sans plan, ton, contexte et livrable attendu dans le prompt, la sortie sera hors-sujet</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q9" value="C" id="q9_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Il faut toujours utiliser <code>run_async</code> pour les sous-agents</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q9" value="D" id="q9_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">La chaîne de prompt est trop courte pour être facturée</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B</strong></p>
+  </div>
+</div>
+<div class="quiz-question" data-q="10" data-answer="C">
+  <h3>Question 10 — Un outil `initier_remboursement` peut être retenté après un timeout. Quelle précaution d'architecture est prioritaire ?</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q10" value="A" id="q10_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Augmenter le timeout à 10 minutes</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q10" value="B" id="q10_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Retirer l’outil de la liste et le remplacer par des instructions</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q10" value="C" id="q10_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Rendre l’outil idempotent (clé d’idempotence) pour qu’un retry ne déclenche pas deux remboursements</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q10" value="D" id="q10_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Confier l’outil à un modèle plus puissant</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C</strong></p>
+  </div>
+</div>
+
+<div class="quiz-controls">
+  <button id="checkBtn" onclick="checkQuiz()">✅ Vérifier mes réponses</button>
+  <button id="resetBtn" onclick="resetQuiz()" style="display:none">🔄 Recommencer</button>
+  <div id="scoreBoard" class="quiz-score" style="display:none"></div>
+</div>
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+
+<script>
+// Select choice on click
+document.querySelectorAll('.quiz-choice').forEach(label => {
+  label.addEventListener('click', () => {
+    const radio = label.querySelector('input[type="radio"]');
+    if (radio.disabled) return;
+    radio.checked = true;
+    label.closest('.quiz-choices').querySelectorAll('.quiz-choice').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+  });
+});
+
+function checkQuiz() {
+  const questions = document.querySelectorAll('.quiz-question');
+  let correct = 0, total = 0;
+  questions.forEach(q => {
+    const answer = q.dataset.answer;
+    if (!answer) return;
+    total++;
+    const selected = q.querySelector('input[type="radio"]:checked');
+    const choices = q.querySelectorAll('.quiz-choice');
+
+    // Lock all radios
+    q.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    choices.forEach(c => c.classList.add('locked'));
+
+    // Highlight correct answer
+    choices.forEach(c => {
+      if (c.dataset.letter === answer) c.classList.add('reveal-correct');
+    });
+
+    if (selected && selected.value === answer) {
+      correct++;
+      q.classList.add('correct');
+      selected.closest('.quiz-choice').classList.add('chosen-correct');
+    } else {
+      q.classList.add('incorrect');
+      if (selected) selected.closest('.quiz-choice').classList.add('chosen-incorrect');
+    }
+
+    // Show explanation
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'block';
+  });
+
+  const pct = total ? Math.round(100 * correct / total) : 0;
+  const board = document.getElementById('scoreBoard');
+  board.style.display = 'block';
+  board.className = 'quiz-score ' + (pct >= 90 ? 'perfect' : pct >= 60 ? 'good' : 'retry');
+
+  let emoji = pct >= 90 ? '🏆' : pct >= 70 ? '👍' : pct >= 50 ? '💪' : '📚';
+  board.innerHTML = emoji + ' ' + correct + ' / ' + total + ' — ' + pct + '%';
+
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'inline-block';
+}
+
+function resetQuiz() {
+  document.querySelectorAll('.quiz-question').forEach(q => {
+    q.classList.remove('correct', 'incorrect');
+    q.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+    q.querySelectorAll('.quiz-choice').forEach(c => {
+      c.classList.remove('selected', 'chosen-correct', 'chosen-incorrect', 'reveal-correct', 'locked');
+    });
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'none';
+  });
+  document.getElementById('scoreBoard').style.display = 'none';
+  document.getElementById('checkBtn').style.display = 'inline-block';
+  document.getElementById('resetBtn').style.display = 'none';
+}
+</script>
+</body>
+</html>

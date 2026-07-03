@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❓ Quiz — intermediate/session-01</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a, .toolbar button { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; border:none; cursor:pointer; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+
+/* ── Quiz-specific styles ── */
+.quiz-question {
+  background:#fff; border-radius:12px; padding:1.2rem 1.4rem; margin:1.4rem 0;
+  box-shadow:0 2px 8px rgba(26,34,48,.06); border-left:4px solid var(--teal);
+  transition: border-color .3s;
+}
+.quiz-question.correct { border-left-color:#2E7D32; background:#f0faf0; }
+.quiz-question.incorrect { border-left-color:#C62828; background:#fdf2f2; }
+.quiz-question h3 { margin-top:0; }
+
+.quiz-choices { display:flex; flex-direction:column; gap:6px; margin:.8rem 0; }
+.quiz-choice {
+  display:flex; align-items:center; gap:10px; padding:.55rem .9rem;
+  border:2px solid #e2e8e6; border-radius:8px; cursor:pointer;
+  transition: all .15s; background:#fff;
+}
+.quiz-choice:hover { border-color:var(--teal); background:var(--mint); }
+.quiz-choice input[type="radio"] { display:none; }
+.quiz-choice input[type="radio"]:checked ~ .quiz-letter {
+  background:var(--teal); color:#fff; border-color:var(--teal);
+}
+.quiz-choice input[type="radio"]:checked ~ .quiz-text { font-weight:600; }
+.quiz-choice.selected { border-color:var(--teal); background:var(--mint); }
+.quiz-choice.chosen-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.chosen-incorrect { border-color:#C62828; background:#ffebee; }
+.quiz-choice.reveal-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.locked { pointer-events:none; }
+.quiz-letter {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:2rem; height:2rem; border-radius:50%; border:2px solid #cfdcd9;
+  font-weight:700; font-size:.85rem; flex-shrink:0; transition:all .15s;
+  color:var(--ink); background:#fff;
+}
+.quiz-text { flex:1; }
+
+.quiz-explanation {
+  margin-top:.8rem; padding:.8rem 1rem; background:var(--mint);
+  border-radius:8px; border-left:4px solid var(--copper);
+  font-size:.92rem;
+}
+.quiz-explanation p:first-child { margin-top:0; }
+
+.quiz-controls { text-align:center; margin:2rem 0; }
+.quiz-controls button {
+  padding:.7rem 2rem; border:none; border-radius:10px;
+  font-size:1rem; font-weight:700; cursor:pointer; margin:.3rem;
+  transition: all .15s;
+}
+#checkBtn { background:var(--teal); color:#fff; }
+#checkBtn:hover { background:#0c6357; transform:translateY(-1px); }
+#resetBtn { background:var(--copper); color:#fff; }
+#resetBtn:hover { background:#8f4d1f; }
+.quiz-score {
+  margin-top:1rem; font-size:1.2rem; font-weight:700;
+  padding:1rem; border-radius:10px;
+}
+.quiz-score.perfect { background:#e8f5e9; color:#2E7D32; }
+.quiz-score.good { background:#fff8e1; color:#F57F17; }
+.quiz-score.retry { background:#ffebee; color:#C62828; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Intermédiaire 🟡 · Session 1</span>
+  <div class="kind">❓ Quiz interactif</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/intermediate/session-01/quiz/quiz.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Quiz — Session 1 : Fondements : Transformers &amp; Tokenisation</h1>
+<p><strong>Programme :</strong> Applied AI — Niveau Intermédiaire
+<strong>Instructeur :</strong> Yann Isola
+<strong>Format :</strong> 10 questions à choix multiples — une seule bonne réponse par question.
+<strong>Durée conseillée :</strong> 15 minutes en autonomie, ou 4–5 questions sélectionnées à main levée en fin de session.
+<strong>Seuil de réussite conseillé :</strong> 7/10.</p>
+<hr>
+<div class="quiz-question" data-q="1" data-answer="B">
+  <h3>Question 1 — (Mémorisation) L'innovation de 2017</h3>
+  <p>Quelle publication de 2017 a introduit l’architecture « transformer » ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q1" value="A" id="q1_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text"><em>ImageNet Classification with Deep Convolutional Neural Networks</em></span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q1" value="B" id="q1_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text"><em>Attention Is All You Need</em></span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q1" value="C" id="q1_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text"><em>Playing Atari with Deep Reinforcement Learning</em></span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q1" value="D" id="q1_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text"><em>Language Models are Few-Shot Learners</em></span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : B.</strong>
+<strong>Explication :</strong> L’article <em>Attention Is All You Need</em> (Google, 2017) a introduit le transformer, architecture fondée entièrement sur le mécanisme d’attention et entièrement parallélisable. A est l’article d’AlexNet (2012, vision par ordinateur) ; C concerne l’apprentissage par renforcement ; D est l’article de GPT-3 (2020), postérieur.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="2" data-answer="C">
+  <h3>Question 2 — (Compréhension) Ce que « lit » réellement le modèle</h3>
+  <p>Quand vous envoyez la phrase « Bonjour, comment allez-vous ? » à un modèle de langage, que traite-t-il en réalité ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q2" value="A" id="q2_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Chaque lettre, une par une</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q2" value="B" id="q2_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Chaque mot entier, comme dans un dictionnaire</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q2" value="C" id="q2_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Des tokens : des fragments de texte d’environ 3–4 caractères en moyenne ⚠</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q2" value="D" id="q2_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Une image de la phrase, analysée par reconnaissance optique</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : C.</strong>
+<strong>Explication :</strong> Le texte est découpé par un tokeniseur en fragments (tokens) issus d’un vocabulaire fixe (~100 000 entrées, ordre de grandeur variable selon les modèles ⚠). Les mots fréquents tiennent en un token, les mots rares sont assemblés à partir de plusieurs fragments. Ni lettres individuelles, ni mots entiers systématiques.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="3" data-answer="B">
+  <h3>Question 3 — (Application) L'énigme du comptage de lettres</h3>
+  <p>Un modèle se trompe en comptant le nombre de « r » dans « strawberry ». Quelle est l’explication la PLUS juste ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q3" value="A" id="q3_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Le modèle n’a jamais rencontré ce mot pendant son entraînement</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q3" value="B" id="q3_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Le mot est découpé en tokens opaques : le modèle n’a pas d’accès direct aux caractères individuels</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q3" value="C" id="q3_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Le modèle ne comprend pas l’anglais</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q3" value="D" id="q3_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">La mémoire du modèle est saturée par la conversation</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : B.</strong>
+<strong>Explication :</strong> « strawberry » est un mot courant que le modèle « connaît » très bien statistiquement (A est faux). Mais il le voit comme quelques blocs (ex. [str][aw][berry]), pas comme 10 lettres : compter les caractères exige une granularité que la tokenisation masque. C’est une limite structurelle — que les modèles récents contournent parfois en épelant d’abord le mot ⚠.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="4" data-answer="B">
+  <h3>Question 4 — (Compréhension) Les embeddings</h3>
+  <p>Que signifie l’équation célèbre « roi − homme + femme ≈ reine » ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q4" value="A" id="q4_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Le modèle stocke une base de données de relations familiales royales</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q4" value="B" id="q4_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Les mots sont des vecteurs, et les relations de sens correspondent à des directions cohérentes dans l’espace vectoriel</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q4" value="C" id="q4_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Le modèle applique une règle de grammaire codée à la main pour le genre</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q4" value="D" id="q4_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">C’est une coïncidence sans signification, souvent citée à tort</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : B.</strong>
+<strong>Explication :</strong> Chaque token est converti en vecteur (liste de nombres) ; les sens proches occupent des positions proches. L’arithmétique vectorielle révèle que des relations comme masculin→féminin ou pays→capitale forment des directions régulières de l’espace. Rien n’est codé à la main : ces régularités émergent de l’entraînement.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="5" data-answer="B">
+  <h3>Question 5 — (Compréhension) Le rôle de l'attention</h3>
+  <p>À quoi sert le mécanisme d’attention dans un transformer ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q5" value="A" id="q5_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">À filtrer les contenus inappropriés avant la réponse</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q5" value="B" id="q5_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">À permettre à chaque token d’évaluer dynamiquement la pertinence de tous les autres tokens du contexte</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q5" value="C" id="q5_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">À mémoriser définitivement les conversations des utilisateurs</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q5" value="D" id="q5_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">À compresser le texte pour économiser de la mémoire</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : B.</strong>
+<strong>Explication :</strong> L’attention attribue à chaque paire de tokens un poids de pertinence, recalculé dynamiquement selon le contexte : dans « L’avocat mange un avocat », le second « avocat » est tiré vers le sens « fruit » par « mange ». C’est ce mécanisme qui résout les dépendances à longue distance (ex. rattacher un pronom à son antécédent lointain).</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="6" data-answer="C">
+  <h3>Question 6 — (Application) L'analogie du pipeline</h3>
+  <p>Votre entreprise veut qu’un modèle existant apprenne le format exact de vos rapports d’audit internes. Dans l’analogie du cours, cette étape correspond à :</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q6" value="A" id="q6_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">L’université (pré-entraînement)</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q6" value="B" id="q6_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">L’école de finition (post-entraînement / RLHF)</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q6" value="C" id="q6_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">L’onboarding en entreprise (fine-tuning)</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q6" value="D" id="q6_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">L’examen final (évaluation / benchmark)</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : C.</strong>
+<strong>Explication :</strong> Le fine-tuning spécialise un modèle déjà entraîné sur un domaine, un ton ou un format précis — comme un nouvel embauché déjà diplômé qu’on forme aux procédures maison. Le pré-entraînement (A) construit les connaissances générales ; le post-entraînement/RLHF (B, Reinforcement Learning from Human Feedback : apprentissage par renforcement à partir de retours humains) façonne le comportement d’assistant.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="7" data-answer="C">
+  <h3>Question 7 — (Mémorisation) La tâche du pré-entraînement</h3>
+  <p>Quelle est la tâche unique sur laquelle repose le pré-entraînement d’un grand modèle de langage ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q7" value="A" id="q7_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Répondre correctement à des questions posées par des humains</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q7" value="B" id="q7_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Traduire des textes entre plusieurs langues</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q7" value="C" id="q7_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Prédire le token suivant dans un texte</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q7" value="D" id="q7_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Classer les textes en catégories (spam, sentiment, sujet…)</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : C.</strong>
+<strong>Explication :</strong> Tout le savoir du modèle provient d’une tâche d’apparence triviale : deviner le token suivant sur des milliers de milliards de tokens de texte ⚠. Pour bien prédire, le modèle est contraint d’absorber grammaire, faits, styles et rudiments de raisonnement. Les comportements de « réponse aux questions » (A) viennent ensuite, au post-entraînement.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="8" data-answer="A">
+  <h3>Question 8 — (Application) Le goulot d'étranglement de l'inférence</h3>
+  <p>Un chatbot en production répond trop lentement. Le prestataire propose de doubler la puissance de calcul brute des serveurs. Pourquoi cette proposition est-elle probablement inefficace ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q8" value="A" id="q8_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Parce que la vitesse d’inférence est surtout limitée par la bande passante mémoire : chaque token généré exige de faire transiter tous les paramètres du modèle depuis la mémoire</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q8" value="B" id="q8_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Parce que les modèles ont une vitesse fixe définie par leur licence d’utilisation</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q8" value="C" id="q8_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Parce que doubler le calcul double aussi le temps de réponse</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q8" value="D" id="q8_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Parce que la lenteur vient toujours du réseau internet</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : A.</strong>
+<strong>Explication :</strong> À chaque token produit, l’ensemble des paramètres (des dizaines à des centaines de gigaoctets ⚠) doit circuler de la mémoire vers les unités de calcul. Le calcul attend la mémoire — analogie du cours : le chef étoilé (calcul) attend la navette de l’entrepôt (mémoire). Leviers réels : mémoire plus rapide (HBM — High Bandwidth Memory, mémoire à haute bande passante), modèle plus petit, optimisations d’inférence.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="9" data-answer="B">
+  <h3>Question 9 — (Compréhension) Les lois d'échelle</h3>
+  <p>Que décrivent les « lois d’échelle » (scaling laws) ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q9" value="A" id="q9_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">La réglementation européenne encadrant la taille maximale des modèles d’IA</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q9" value="B" id="q9_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">L’amélioration régulière et prévisible des performances quand on augmente ensemble données, calcul et paramètres</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q9" value="C" id="q9_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">La croissance des tarifs des fournisseurs d’IA d’une année sur l’autre</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q9" value="D" id="q9_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">La vitesse à laquelle un modèle oublie les informations anciennes</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : B.</strong>
+<strong>Explication :</strong> Les lois d’échelle sont des régularités empiriques : la qualité de prédiction s’améliore selon des courbes régulières quand on accroît les trois ingrédients de façon équilibrée. C’est ce qui permet aux laboratoires de prédire la performance d’un futur modèle avant de l’entraîner — et justifie leurs investissements massifs. Nuance : elles prédisent une métrique statistique, pas l’apparition de capacités précises.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="10" data-answer="C">
+  <h3>Question 10 — (Application/synthèse) Le double apport des transformers</h3>
+  <p>Avant 2017, les réseaux récurrents (RNN — Recurrent Neural Networks, réseaux de neurones récurrents) traitaient le texte mot après mot. Quels DEUX problèmes les transformers ont-ils résolus simultanément ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q10" value="A" id="q10_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Le coût de l’électricité et la taille des centres de données</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q10" value="B" id="q10_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">La traduction automatique et la reconnaissance vocale</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q10" value="C" id="q10_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">L’oubli des dépendances lointaines dans le texte (résolu par l’attention) et l’impossibilité de paralléliser l’entraînement (résolu par une architecture parallèle exploitant les GPU)</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q10" value="D" id="q10_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Les hallucinations et les biais des modèles</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : C.</strong>
+<strong>Explication :</strong> C’est le résumé structurel de la session : attention = chaque token accède à tout le contexte, même lointain (mémoire longue) ; parallélisme = tous les tokens se calculent en même temps, permettant d’exploiter des milliers de GPU (Graphics Processing Unit, processeur graphique) et d’atteindre les tailles de modèles actuelles. Les hallucinations et les biais (D), eux, n’ont PAS été résolus par les transformers — on en reparlera dans les sessions suivantes.</p>
+
+  </div>
+</div>
+
+<div class="quiz-controls">
+  <button id="checkBtn" onclick="checkQuiz()">✅ Vérifier mes réponses</button>
+  <button id="resetBtn" onclick="resetQuiz()" style="display:none">🔄 Recommencer</button>
+  <div id="scoreBoard" class="quiz-score" style="display:none"></div>
+</div>
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+
+<script>
+// Select choice on click
+document.querySelectorAll('.quiz-choice').forEach(label => {
+  label.addEventListener('click', () => {
+    const radio = label.querySelector('input[type="radio"]');
+    if (radio.disabled) return;
+    radio.checked = true;
+    label.closest('.quiz-choices').querySelectorAll('.quiz-choice').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+  });
+});
+
+function checkQuiz() {
+  const questions = document.querySelectorAll('.quiz-question');
+  let correct = 0, total = 0;
+  questions.forEach(q => {
+    const answer = q.dataset.answer;
+    if (!answer) return;
+    total++;
+    const selected = q.querySelector('input[type="radio"]:checked');
+    const choices = q.querySelectorAll('.quiz-choice');
+
+    // Lock all radios
+    q.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    choices.forEach(c => c.classList.add('locked'));
+
+    // Highlight correct answer
+    choices.forEach(c => {
+      if (c.dataset.letter === answer) c.classList.add('reveal-correct');
+    });
+
+    if (selected && selected.value === answer) {
+      correct++;
+      q.classList.add('correct');
+      selected.closest('.quiz-choice').classList.add('chosen-correct');
+    } else {
+      q.classList.add('incorrect');
+      if (selected) selected.closest('.quiz-choice').classList.add('chosen-incorrect');
+    }
+
+    // Show explanation
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'block';
+  });
+
+  const pct = total ? Math.round(100 * correct / total) : 0;
+  const board = document.getElementById('scoreBoard');
+  board.style.display = 'block';
+  board.className = 'quiz-score ' + (pct >= 90 ? 'perfect' : pct >= 60 ? 'good' : 'retry');
+
+  let emoji = pct >= 90 ? '🏆' : pct >= 70 ? '👍' : pct >= 50 ? '💪' : '📚';
+  board.innerHTML = emoji + ' ' + correct + ' / ' + total + ' — ' + pct + '%';
+
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'inline-block';
+}
+
+function resetQuiz() {
+  document.querySelectorAll('.quiz-question').forEach(q => {
+    q.classList.remove('correct', 'incorrect');
+    q.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+    q.querySelectorAll('.quiz-choice').forEach(c => {
+      c.classList.remove('selected', 'chosen-correct', 'chosen-incorrect', 'reveal-correct', 'locked');
+    });
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'none';
+  });
+  document.getElementById('scoreBoard').style.display = 'none';
+  document.getElementById('checkBtn').style.display = 'inline-block';
+  document.getElementById('resetBtn').style.display = 'none';
+}
+</script>
+</body>
+</html>

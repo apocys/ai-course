@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❓ Quiz — advanced/session-01</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a, .toolbar button { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; border:none; cursor:pointer; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+
+/* ── Quiz-specific styles ── */
+.quiz-question {
+  background:#fff; border-radius:12px; padding:1.2rem 1.4rem; margin:1.4rem 0;
+  box-shadow:0 2px 8px rgba(26,34,48,.06); border-left:4px solid var(--teal);
+  transition: border-color .3s;
+}
+.quiz-question.correct { border-left-color:#2E7D32; background:#f0faf0; }
+.quiz-question.incorrect { border-left-color:#C62828; background:#fdf2f2; }
+.quiz-question h3 { margin-top:0; }
+
+.quiz-choices { display:flex; flex-direction:column; gap:6px; margin:.8rem 0; }
+.quiz-choice {
+  display:flex; align-items:center; gap:10px; padding:.55rem .9rem;
+  border:2px solid #e2e8e6; border-radius:8px; cursor:pointer;
+  transition: all .15s; background:#fff;
+}
+.quiz-choice:hover { border-color:var(--teal); background:var(--mint); }
+.quiz-choice input[type="radio"] { display:none; }
+.quiz-choice input[type="radio"]:checked ~ .quiz-letter {
+  background:var(--teal); color:#fff; border-color:var(--teal);
+}
+.quiz-choice input[type="radio"]:checked ~ .quiz-text { font-weight:600; }
+.quiz-choice.selected { border-color:var(--teal); background:var(--mint); }
+.quiz-choice.chosen-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.chosen-incorrect { border-color:#C62828; background:#ffebee; }
+.quiz-choice.reveal-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.locked { pointer-events:none; }
+.quiz-letter {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:2rem; height:2rem; border-radius:50%; border:2px solid #cfdcd9;
+  font-weight:700; font-size:.85rem; flex-shrink:0; transition:all .15s;
+  color:var(--ink); background:#fff;
+}
+.quiz-text { flex:1; }
+
+.quiz-explanation {
+  margin-top:.8rem; padding:.8rem 1rem; background:var(--mint);
+  border-radius:8px; border-left:4px solid var(--copper);
+  font-size:.92rem;
+}
+.quiz-explanation p:first-child { margin-top:0; }
+
+.quiz-controls { text-align:center; margin:2rem 0; }
+.quiz-controls button {
+  padding:.7rem 2rem; border:none; border-radius:10px;
+  font-size:1rem; font-weight:700; cursor:pointer; margin:.3rem;
+  transition: all .15s;
+}
+#checkBtn { background:var(--teal); color:#fff; }
+#checkBtn:hover { background:#0c6357; transform:translateY(-1px); }
+#resetBtn { background:var(--copper); color:#fff; }
+#resetBtn:hover { background:#8f4d1f; }
+.quiz-score {
+  margin-top:1rem; font-size:1.2rem; font-weight:700;
+  padding:1rem; border-radius:10px;
+}
+.quiz-score.perfect { background:#e8f5e9; color:#2E7D32; }
+.quiz-score.good { background:#fff8e1; color:#F57F17; }
+.quiz-score.retry { background:#ffebee; color:#C62828; }
+</style>
+</head>
+<body>
+<div class="doc-header">
+  <span class="badge">Applied AI · Avancé 🔴 · Session 1</span>
+  <div class="kind">❓ Quiz interactif</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/">← Retour au programme</a>
+  <a class="src" href="/advanced/session-01/quiz/quiz.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Quiz — Niveau Avancé, Session 1</h1>
+<h1>« Claude API : plongée en profondeur »</h1>
+<p><strong>Programme :</strong> Applied AI — Yann Isola
+<strong>Format :</strong> 10 QCM (QCM = Questionnaire à Choix Multiples), niveau certification <em>Claude Certified Architect</em>
+<strong>Durée :</strong> 20 minutes — une seule réponse correcte par question sauf mention contraire
+<strong>Seuil :</strong> 7/10</p>
+<blockquote>
+<p>⚠ Les valeurs chiffrées (tarifs, limites, TTL) reflètent la documentation au moment de la rédaction et sont volatiles.</p>
+</blockquote>
+<hr>
+<div class="quiz-question" data-q="1" data-answer="B">
+  <h3>Q1 — Champs obligatoires</h3>
+  <p>Quels champs sont <strong>strictement obligatoires</strong> dans une requête <code>POST /v1/messages</code> ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q1" value="A" id="q1_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text"><code>model</code>, <code>messages</code>, <code>system</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q1" value="B" id="q1_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text"><code>model</code>, <code>max_tokens</code>, <code>messages</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q1" value="C" id="q1_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text"><code>model</code>, <code>max_tokens</code>, <code>messages</code>, <code>temperature</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q1" value="D" id="q1_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text"><code>model</code>, <code>messages</code> — <code>max_tokens</code> a une valeur par défaut</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> <code>system</code>, <code>temperature</code> et les autres paramètres d’échantillonnage sont optionnels. <code>max_tokens</code> n’a <strong>pas</strong> de valeur par défaut : son omission provoque une erreur 400. Piège en D : contrairement à d’autres API du marché, il est obligatoire chez Anthropic.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="2" data-answer="B">
+  <h3>Q2 — stop_reason et code HTTP</h3>
+  <p>Une extraction JSON retourne un document tronqué à mi-chemin. Le code HTTP était 200. Quelle est l’explication la plus probable et où fallait-il la détecter ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q2" value="A" id="q2_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Erreur 500 masquée par le SDK ; détecter via les logs du SDK</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q2" value="B" id="q2_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text"><code>stop_reason: &quot;max_tokens&quot;</code> ; détecter en inspectant le champ <code>stop_reason</code> de la réponse</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q2" value="C" id="q2_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text"><code>stop_reason: &quot;stop_sequence&quot;</code> ; détecter via l’en-tête <code>anthropic-stop</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q2" value="D" id="q2_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Le modèle a jugé la tâche terminée (<code>end_turn</code>) ; c’est un problème de prompt</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Atteindre le plafond <code>max_tokens</code> n’est pas une erreur HTTP : la requête réussit (200) mais la génération est coupée. La seule détection fiable est applicative : tester <code>stop_reason == &quot;max_tokens&quot;</code> sur chaque réponse. L’en-tête de C n’existe pas.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="3" data-answer="A">
+  <h3>Q3 — Prefilling</h3>
+  <p>Vous terminez le tableau <code>messages</code> par <code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;{&quot;}</code>. Quelles affirmations sont exactes ? <strong>(deux réponses)</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q3" value="A" id="q3_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Le modèle continuera sa génération à partir de <code>{</code>, favorisant une sortie JSON directe</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q3" value="B" id="q3_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Le caractère <code>{</code> sera inclus au début du texte retourné par l’API</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q3" value="C" id="q3_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Le caractère <code>{</code> ne sera PAS inclus dans la réponse ; le client doit le re-préfixer</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q3" value="D" id="q3_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Cette requête est invalide : <code>messages</code> doit se terminer par un rôle <code>user</code></span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponses : A et C.</strong> Le prefilling est une technique officielle : le dernier message peut être un tour <code>assistant</code> partiel que le modèle prolonge. Le texte préfixé appartient à l’entrée, pas à la sortie — l’oublier produit des JSON invalides (sans accolade ouvrante). D est faux : seul le <strong>premier</strong> message doit être <code>user</code>.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="4" data-answer="B">
+  <h3>Q4 — System prompt</h3>
+  <p>Pourquoi qualifie-t-on le system prompt de « canal privilégié » plutôt que de « premier message » ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q4" value="A" id="q4_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Il est gratuit : les tokens du system prompt ne sont pas facturés</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q4" value="B" id="q4_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Il est transmis hors du tableau <code>messages</code> et traité par le modèle avec une priorité particulière pour les personas, règles et politiques de sortie</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q4" value="C" id="q4_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Il est chiffré de bout en bout, contrairement aux messages</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q4" value="D" id="q4_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Il persiste automatiquement entre les requêtes sans être renvoyé</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Le paramètre <code>system</code> est structurellement séparé de <code>messages</code> et le modèle est entraîné à lui accorder un poids particulier (instructions durables, résistance accrue aux tentatives de contournement dans les tours <code>user</code>). A est faux (facturé comme tout token d’entrée), C est fantaisiste, D est faux — l’API est <strong>sans état</strong> : tout doit être renvoyé à chaque appel.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="5" data-answer="B">
+  <h3>Q5 — Fenêtre de contexte et coûts</h3>
+  <p>Une conversation assistant accumule en moyenne 40 000 tokens d’historique renvoyés à chaque tour, sur 25 tours. Quelle affirmation d’architecte est correcte ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q5" value="A" id="q5_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Seuls les nouveaux tokens de chaque tour sont facturés ; le coût total est marginal</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q5" value="B" id="q5_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Chaque tour refacture l’intégralité de l’entrée : le coût cumulé de la conversation croît approximativement de façon quadratique avec sa longueur, d’où l’intérêt du résumé, de la troncature ou du caching</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q5" value="C" id="q5_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">La fenêtre de contexte se vide automatiquement des tokens du milieu (« lost in the middle »)</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q5" value="D" id="q5_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Le coût est constant par tour car l’API compresse l’historique</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> L’API étant sans état, l’historique complet est renvoyé — et facturé — à chaque tour. La somme des préfixes croît quadratiquement. « Lost in the middle » © est un effet de <strong>rappel dégradé</strong> de l’information au milieu du contexte, pas une suppression de tokens.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="6" data-answer="B">
+  <h3>Q6 — Prompt caching : économie</h3>
+  <p>Avec le prompt caching : quelle paire (coût d’écriture, coût de lecture) est correcte, en pourcentage du tarif d’entrée normal ? ⚠</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q6" value="A" id="q6_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Écriture 100 %, lecture 50 %</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q6" value="B" id="q6_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Écriture 125 %, lecture 10 %</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q6" value="C" id="q6_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Écriture 90 %, lecture 25 %</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q6" value="D" id="q6_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Écriture 110 %, lecture 0 % (lecture gratuite)</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> ⚠ L’écriture au cache coûte un surcoût de ~25 % (donc 125 % du tarif) ; la lecture d’un hit coûte ~10 % du tarif (soit ~90 % d’économie). Conséquence : le cache est rentable dès la <strong>deuxième</strong> requête dans la fenêtre TTL (1,25 + 0,10 &lt; 2,00) — et un cache jamais relu (préfixe instable) coûte <em>plus cher</em> que pas de cache du tout.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="7" data-answer="C">
+  <h3>Q7 — Prompt caching : invalidation</h3>
+  <p>Quel changement N’invalide PAS le cache d’un préfixe posé sur le system prompt via <code>cache_control</code> ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q7" value="A" id="q7_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Modifier un caractère du system prompt en amont du breakpoint</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q7" value="B" id="q7_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Modifier la définition d’un outil (<code>tools</code>)</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q7" value="C" id="q7_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Modifier le contenu du dernier message <code>user</code> (après le breakpoint)</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q7" value="D" id="q7_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Changer de modèle entre deux appels</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C.</strong> Le cache porte sur le <strong>préfixe exact</strong> jusqu’au breakpoint, dans l’ordre <code>tools → system → messages</code>. Tout ce qui se situe <strong>après</strong> le breakpoint peut varier librement — c’est précisément le design cible : contenu stable en tête, question variable en queue. A et B modifient le préfixe ; D : le cache est propre à chaque modèle.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="8" data-answer="C">
+  <h3>Q8 — Comptage de tokens</h3>
+  <p>Quelle affirmation sur le comptage de tokens est correcte ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q8" value="A" id="q8_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Le nombre de tokens d’un texte est identique pour tous les modèles Claude et GPT (GPT = Generative Pre-trained Transformer), le tokenizer étant standardisé</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q8" value="B" id="q8_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">L’endpoint <code>count_tokens</code> génère une réponse d’un token pour estimer le total</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q8" value="C" id="q8_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Chaque famille de modèles possède son propre tokenizer ; l’endpoint dédié <code>count_tokens</code> permet de compter une requête complète (system + messages + tools) sans lancer de génération</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q8" value="D" id="q8_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">On ne peut compter les tokens qu’après l’appel, via le champ <code>usage</code></span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C.</strong> Les tokenizers diffèrent entre familles et éditeurs — réutiliser un comptage tiktoken (OpenAI) pour Claude est une erreur classique. L’endpoint de comptage est distinct de la génération et permet de valider la fenêtre de contexte et d’estimer le coût <strong>avant</strong> de payer un appel. D décrit le comptage <em>a posteriori</em>, qui existe mais n’est pas le seul.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="9" data-answer="C">
+  <h3>Q9 — Streaming SSE</h3>
+  <p>Dans un flux SSE (SSE = Server-Sent Events), dans quel événement le client trouve-t-il le <code>stop_reason</code> final et le décompte définitif des tokens de sortie ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q9" value="A" id="q9_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text"><code>message_start</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q9" value="B" id="q9_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text"><code>content_block_stop</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q9" value="C" id="q9_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text"><code>message_delta</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q9" value="D" id="q9_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text"><code>message_stop</code></span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C.</strong> La séquence canonique est <code>message_start → content_block_start → content_block_delta* → content_block_stop → message_delta → message_stop</code>. Les métadonnées finales (<code>stop_reason</code>, <code>usage.output_tokens</code>) arrivent dans <strong><code>message_delta</code></strong>. <code>message_stop</code> (D) est le piège classique : il clôt le flux mais ne porte pas ces champs ; un client qui ne parse pas <code>message_delta</code> ne détectera jamais une troncature en streaming.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="10" data-answer="B">
+  <h3>Q10 — Batches API</h3>
+  <p>Pour la classification non urgente de 80 000 documents, quelle combinaison (remise, SLA, limite, corrélation) décrit correctement la Batches API ? ⚠</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q10" value="A" id="q10_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">−25 % ; résultats en 1 h garantis ; 10 000 requêtes max ; résultats retournés dans l’ordre de soumission</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q10" value="B" id="q10_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">−50 % ; SLA de 24 h (souvent bien plus rapide en pratique) ; jusqu’à 100 000 requêtes par batch ; corrélation obligatoire par <code>custom_id</code> car l’ordre n’est pas garanti</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q10" value="C" id="q10_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">−50 % ; temps réel ; 100 000 requêtes ; corrélation par index de tableau</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q10" value="D" id="q10_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">−90 % ; SLA de 24 h ; requêtes illimitées ; le batch partage la mémoire conversationnelle entre requêtes</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> ⚠ Remise de 50 % sur entrée et sortie, engagement de traitement sous 24 h (la majorité des batches terminent en moins d’une heure), plafond de 100 000 requêtes (~256 Mo). Les requêtes sont indépendantes (pas d’état partagé — D faux) et les résultats arrivent dans un ordre quelconque : le <code>custom_id</code> est la seule clé de corrélation fiable. Bonus certification : batch et prompt caching se cumulent (hits non garantis).</p>
+
+  </div>
+</div>
+
+<div class="quiz-controls">
+  <button id="checkBtn" onclick="checkQuiz()">✅ Vérifier mes réponses</button>
+  <button id="resetBtn" onclick="resetQuiz()" style="display:none">🔄 Recommencer</button>
+  <div id="scoreBoard" class="quiz-score" style="display:none"></div>
+</div>
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+
+<script>
+// Select choice on click
+document.querySelectorAll('.quiz-choice').forEach(label => {
+  label.addEventListener('click', () => {
+    const radio = label.querySelector('input[type="radio"]');
+    if (radio.disabled) return;
+    radio.checked = true;
+    label.closest('.quiz-choices').querySelectorAll('.quiz-choice').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+  });
+});
+
+function checkQuiz() {
+  const questions = document.querySelectorAll('.quiz-question');
+  let correct = 0, total = 0;
+  questions.forEach(q => {
+    const answer = q.dataset.answer;
+    if (!answer) return;
+    total++;
+    const selected = q.querySelector('input[type="radio"]:checked');
+    const choices = q.querySelectorAll('.quiz-choice');
+
+    // Lock all radios
+    q.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    choices.forEach(c => c.classList.add('locked'));
+
+    // Highlight correct answer
+    choices.forEach(c => {
+      if (c.dataset.letter === answer) c.classList.add('reveal-correct');
+    });
+
+    if (selected && selected.value === answer) {
+      correct++;
+      q.classList.add('correct');
+      selected.closest('.quiz-choice').classList.add('chosen-correct');
+    } else {
+      q.classList.add('incorrect');
+      if (selected) selected.closest('.quiz-choice').classList.add('chosen-incorrect');
+    }
+
+    // Show explanation
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'block';
+  });
+
+  const pct = total ? Math.round(100 * correct / total) : 0;
+  const board = document.getElementById('scoreBoard');
+  board.style.display = 'block';
+  board.className = 'quiz-score ' + (pct >= 90 ? 'perfect' : pct >= 60 ? 'good' : 'retry');
+
+  let emoji = pct >= 90 ? '🏆' : pct >= 70 ? '👍' : pct >= 50 ? '💪' : '📚';
+  board.innerHTML = emoji + ' ' + correct + ' / ' + total + ' — ' + pct + '%';
+
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'inline-block';
+}
+
+function resetQuiz() {
+  document.querySelectorAll('.quiz-question').forEach(q => {
+    q.classList.remove('correct', 'incorrect');
+    q.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+    q.querySelectorAll('.quiz-choice').forEach(c => {
+      c.classList.remove('selected', 'chosen-correct', 'chosen-incorrect', 'reveal-correct', 'locked');
+    });
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'none';
+  });
+  document.getElementById('scoreBoard').style.display = 'none';
+  document.getElementById('checkBtn').style.display = 'inline-block';
+  document.getElementById('resetBtn').style.display = 'none';
+}
+</script>
+</body>
+</html>
