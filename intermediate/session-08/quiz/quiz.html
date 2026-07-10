@@ -124,7 +124,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Quiz — Session 8 : Infrastructure &amp; Déploiement</h1>
 <p><strong>Programme :</strong> Applied AI — Niveau Intermédiaire — Instructeur : Yann Isola
-<strong>Format :</strong> 10 QCM (questionnaire à choix multiples) — une seule bonne réponse par question — durée conseillée : 8 minutes.</p>
+<strong>Format :</strong> 12 QCM (questionnaire à choix multiples) — une seule bonne réponse par question — durée conseillée : 10 minutes.</p>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="B">
   <h3>Question 1 — Quelle est la différence essentielle entre un prototype en notebook et un service en production ?**</h3>
@@ -410,6 +410,64 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
       <input type="radio" name="q10" value="D" id="q10_D">
       <span class="quiz-letter">D</span>
       <span class="quiz-text">Le streaming SSE, pour que les résumés arrivent plus vite</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : C</strong></p>
+  </div>
+</div>
+<div class="quiz-question" data-q="11" data-answer="B">
+  <h3>Question 11 — Qu'est-ce que la *quantization* d'un modèle, et à quoi sert-elle ?**</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q11" value="A" id="q11_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Limiter le nombre de requêtes par minute pour rester sous le rate limit</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q11" value="B" id="q11_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Réduire le <strong>nombre de bits par poids</strong> (ex. FP16 → INT8 → INT4) : le modèle occupe moins de mémoire et se lit plus vite, au prix d’une légère perte de qualité — c’est « le JPEG des modèles »</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q11" value="C" id="q11_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Compresser les tokens du prompt pour qu’ils coûtent moins cher à l’API</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q11" value="D" id="q11_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Entraîner un petit modèle pour qu’il devienne aussi bon qu’un grand</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B</strong></p>
+  </div>
+</div>
+<div class="quiz-question" data-q="12" data-answer="C">
+  <h3>Question 12 — Vous devez auto-héberger un modèle open-weights de 70 milliards de paramètres (souveraineté des données) sur deux cartes de 24 Go de VRAM. En FP16 il pèse ≈ 140 Go. Quelle approche est la plus raisonnable ?**</h3>
+  
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q12" value="A" id="q12_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Impossible : il faut obligatoirement passer par l’API d’un fournisseur</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q12" value="B" id="q12_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Le charger tel quel en FP16 : les 140 Go tiendront sur 48 Go de VRAM</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q12" value="C" id="q12_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Le quantifier en <strong>INT4 (Q4, format GGUF)</strong> : il tombe à ~40 Go, tient sur les deux cartes, avec une perte de qualité généralement minime (1–3 points ⚠)</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q12" value="D" id="q12_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Le découper en 70 petits modèles d’un milliard de paramètres exécutés l’un après l’autre</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">

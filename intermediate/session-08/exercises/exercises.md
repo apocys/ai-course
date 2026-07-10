@@ -164,3 +164,44 @@ Exemple de règle d'alerte bien formée :
 > SI `taux d'erreur` `> 2 %` PENDANT `5 minutes` ALORS `l'ingénieur d'astreinte reçoit une notification` FAIT `vérifier le statut du fournisseur LLM, activer le mode dégradé si panne confirmée`.
 
 Réponse à la question piège : non — les métriques techniques ne voient pas la qualité. Ajouter : (1) un bouton 👍/👎 dans l'interface, agrégé quotidiennement ; (2) une éval automatique sur un échantillon de X % des réponses en production (juge LLM ou règles) ; (3) une revue humaine hebdomadaire d'un échantillon aléatoire. C'est le pont vers la Session 9.
+
+---
+
+## Exercice 4 — Auto-hébergement : dimensionner une quantization (10 min, en binôme)
+
+### Contexte
+
+Une clinique refuse d'envoyer les données de ses patients à un fournisseur externe (**souveraineté des données** — les données ne doivent jamais sortir du bâtiment). Vous devez donc **auto-héberger** un assistant sur un serveur équipé de **2 cartes GPU de 24 Go** de mémoire vidéo (VRAM), soit **48 Go** au total. Le modèle open-weights retenu compte **70 milliards de paramètres**.
+
+**Rappel du cours (formule d'empreinte) :**
+```
+Taille mémoire des poids ≈ nombre_de_paramètres × (bits_par_poids / 8)  [en octets]
+```
+(On néglige ici la mémoire de contexte/KV-cache ; l'ordre de grandeur suffit pour décider.)
+
+### Votre travail
+
+**Étape 1 — Calculez l'empreinte** du modèle 70B à chaque précision et remplissez le tableau. Indiquez si ça **tient** dans les 48 Go disponibles.
+
+| Précision | Bits/poids | Empreinte ≈ | Tient dans 48 Go ? |
+|---|---|---|---|
+| FP32 | 32 | | |
+| FP16 | 16 | | |
+| INT8 (Q8) | 8 | | |
+| INT4 (Q4) | 4 | | |
+
+**Étape 2 — Choisissez** la précision que vous déploieriez et justifiez en 2 phrases (empreinte **et** qualité).
+
+**Étape 3 — Traduisez** votre choix en une commande concrète : quel outil (Ollama / llama.cpp), quel format de fichier, quel suffixe de quantization ? Écrivez la ligne `ollama pull ...` correspondante.
+
+**Étape 4 — Question de jugement.** Un collègue propose « prenons plutôt un petit modèle de 8B en FP16, comme ça pas besoin de quantifier ». Que répondez-vous ? (Indice : comparez la **qualité** attendue d'un 70B-Q4 face à un 8B-FP16.)
+
+**Question bonus 🏆 :** pourquoi la quantization **accélère-t-elle** l'inférence, et pas seulement la réduction d'empreinte ? (Indice : Session 1, le goulot d'étranglement de l'inférence.)
+
+### Corrigé indicatif (pour le formateur)
+
+- **Étape 1 :** FP32 = 70 × 4 = **280 Go** (ne tient pas) ; FP16 = 70 × 2 = **140 Go** (ne tient pas) ; INT8 = 70 × 1 = **70 Go** (ne tient pas dans 48 Go) ; INT4 = 70 × 0,5 = **~35–40 Go** (✅ tient, avec une marge pour le contexte).
+- **Étape 2 :** **INT4 (Q4)** — seule précision qui rentre dans 48 Go, et la perte de qualité face à FP16 est généralement de l'ordre de 1–3 points ⚠, acceptable pour un assistant interne. (Q5_K_M ≈ 45–48 Go peut aussi être tenté si la qualité mesurée le justifie, mais la marge est mince.)
+- **Étape 3 :** `ollama pull <modele>:70b-q4_K_M` (format **GGUF**, 4 bits, blocs « K », taille « M » medium), puis `ollama run`.
+- **Étape 4 :** un **70B-Q4 reste nettement meilleur** qu'un 8B-FP16 pour une empreinte comparable. La quantization ne rend pas un petit modèle « aussi bon » qu'un grand — elle rend un **grand modèle exécutable** sur du matériel modeste. Le réflexe « petit modèle » ne se justifie que si les tâches sont réellement simples (cf. routage, Exercice 1).
+- **Bonus :** l'inférence est limitée par la **bande passante mémoire** — il faut relire tous les poids depuis la mémoire à chaque token généré. Moins de bits par poids = moins d'octets à relire par token = plus de tokens par seconde. La quantization allège **et** accélère pour la même raison.
