@@ -42,7 +42,7 @@
 | Pensée technique | Pensée produit |
 |---|---|
 | « Quel modèle utiliser ? » | « Quel problème est-ce que je résous ? » |
-| « GPT-4 ou Claude ? RAG ou fine-tuning ? » | « Pour qui ? Quelle douleur ? Quelle fréquence ? » |
+| « Grok 4.5 ou Claude ? RAG ou fine-tuning ? » | « Pour qui ? Quelle douleur ? Quelle fréquence ? » |
 | Part de la solution | Part du problème |
 | Succès = ça marche techniquement | Succès = l'utilisateur revient |
 

@@ -96,7 +96,7 @@ Répétez cette idée sous différentes formes tout au long de la session. C'est
 Réponse : le nom vient de l'article de 2017 — l'architecture "transforme" une séquence d'entrée en séquence de sortie. Pas de lien avec les robots du film. Anecdote qui détend la salle.
 
 **Question fréquente n°2 :** *« ChatGPT, c'est un transformer ? »*
-Réponse : oui. GPT signifie Generative Pre-trained Transformer (transformeur génératif pré-entraîné). Le "T" est dans le nom. Claude, Gemini, Llama, Mistral : tous des transformers, avec des variantes.
+Réponse : oui. GPT signifie Generative Pre-trained Transformer (transformeur génératif pré-entraîné). Le "T" est dans le nom. Claude, Gemini, Grok, Muse Spark (ex-Llama) : tous des transformers, avec des variantes. ⚠ Les noms de modèles changent vite (à la mi-2026 : GPT-5.6, Grok 4.5, Muse Spark 1.1…) — ce qui ne change pas, c'est l'architecture transformer sous le capot.
 
 **Transition vers la Partie B :**
 > « Très bien, on sait maintenant *quand* et *pourquoi* les transformers sont arrivés. Mais concrètement, quand vous tapez une phrase dans ChatGPT, quelle est la toute première chose qui se passe ? Le modèle ne lit pas vos mots. Il ne lit même pas vos lettres. Il lit autre chose. C'est parti pour la tokenisation. »

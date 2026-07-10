@@ -236,6 +236,8 @@ print(f"{total:.2f} $")   # ≈ 1.95 $ pour UNE conversation
 
 Multiplier par 10 000 utilisateurs/jour → l'économie du contexte devient un sujet de **direction technique**, pas un détail.
 
+> 📌 **Panorama des modèles de frontière (mi-2026, ⚠ volatil — revalider les grilles officielles) :** le marché s'organise en familles, chacune déclinant un modèle haut de gamme coûteux et des variantes allégées. À titre de repère : **OpenAI GPT-5.6** (famille *Sol / Terra / Luna*, variante *Sol Ultra*, nouvel effort de raisonnement « max » ; *Terra* visé comme compétitif avec la génération précédente à environ moitié prix), **xAI Grok 4.5** (positionné « classe Opus », effort de raisonnement configurable *low/med/high*, API annoncée autour de **2 $/million en entrée et 6 $/million en sortie** ⚠), **Meta Muse Spark 1.1** (multimodal, orienté codage agentique, successeur de la famille Llama). À retenir pour un architecte : ne codez **jamais** un nom de modèle en dur dans votre raisonnement de coût — paramétrez le prix par million de tokens, et rendez le choix du modèle remplaçable (cf. Session 8, *quantization* et routage ; principe « agnostique au modèle » de la Session 10).
+
 ---
 
 ## Bloc 5 — Prompt caching (20 min)
