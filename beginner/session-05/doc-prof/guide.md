@@ -135,6 +135,37 @@ Section **très volatile** — à re-vérifier systématiquement.
 
 **Message clé :** ce qui est « impossible » aujourd'hui sera peut-être banal dans un an. D'où l'importance d'apprendre à **vérifier** ce qu'on voit — transition parfaite vers les deepfakes.
 
+### 3.6-bis Les modèles du monde (world models) — la prochaine frontière (7 min) ⚠
+
+> 🎯 **Pourquoi cette séquence ?** Les participants viennent de voir une IA écrire, dessiner, parler, filmer. Question naturelle : « est-ce qu'elle *comprend* vraiment le monde ? » C'est le sujet des **modèles du monde** (en anglais *world models*), l'un des grands chantiers de la recherche en 2026. Section volatile mais l'idée de fond, elle, est durable.
+
+**Le point de départ à poser à la salle :** un modèle de texte, aussi impressionnant soit-il, vit dans un **univers de mots**. Il a lu des milliards de phrases, mais il n'a jamais **habité** un monde. Petite énigme à lire à voix haute pour le montrer :
+
+> « Je vais laver ma voiture ; la station de lavage est à 1 km. Combien de kilomètres est-ce que je parcours **à pied** ? »
+
+Beaucoup d'IA (et d'humains distraits !) répondent « 1 km » en associant les mots. La bonne réponse est **zéro** : pour laver sa voiture, on y va **en voiture**. Pour répondre juste, il ne suffit pas de manipuler des mots — il faut **reconstruire la scène** : ce qu'est une voiture, une station, le fait de conduire, le but de l'action. C'est exactement ce qui manque à un pur modèle de langage.
+
+**La définition simple (à faire noter) :** un **modèle du monde**, c'est une **représentation interne de la façon dont le monde fonctionne**, qui permet d'**anticiper les conséquences d'une action**. *Si je pousse ce verre, va-t-il glisser, rouler ou tomber ? Si je tourne le volant, où va la voiture ?*
+
+**L'analogie qui marche à tous les âges — le bébé et le chat :**
+- Un **bébé** n'apprend pas les équations de la gravité. Il fait tomber des objets, recommence, et découvre tout seul que les choses tombent, que certaines sont solides, d'autres molles. **Avant même de parler**, il habite déjà un monde physique.
+- Un **chat** ne connaît pas les mots « inertie » ou « trajectoire », mais il sait sauter sur une table, viser une surface, anticiper la chute d'un objet poussé au bord. Il a un modèle du monde **sans langage**.
+
+→ Faire dire aux participants : *notre compréhension du monde est plus ancienne que nos mots.* Quand vous descendez un escalier, vous ne calculez pas la gravité : votre corps **simule** l'équilibre et le mouvement.
+
+**Pourquoi ça compte (le message central) :** tant qu'on reste dans le **texte**, l'erreur est tolérable — une phrase floue se corrige, une source inventée se vérifie. Mais dès qu'on passe au **monde physique**, la tolérance à l'erreur s'effondre. Exemple frappant à raconter : un **robot** qui doit attraper un verre ne peut pas produire une réponse « plausible » — il doit connaître la position exacte du verre, la force à appliquer, la fragilité de l'objet. S'il se trompe, il ne fait pas une faute de grammaire : **il casse le verre**.
+
+**Le lien image → vidéo → robotique (à dessiner comme un escalier) :**
+1. Une **image** donne déjà une structure de l'espace : des objets, des positions, des profondeurs.
+2. Une **vidéo** ajoute le **temps** : les choses bougent, tombent, rebondissent, disparaissent puis réapparaissent.
+3. La **robotique** ajoute l'**action** : le modèle ne se contente plus d'observer, il doit **essayer, se tromper, corriger** et vivre les conséquences.
+
+C'est dans cette rencontre entre **langage + vision + vidéo + action** que beaucoup de chercheurs situent la prochaine génération d'IA : non plus seulement « quel mot vient après ? », mais « **si je fais ceci, qu'est-ce qui va se passer ?** » On parle aussi d'**intelligence spatiale**.
+
+**Message final de la séquence (à marteler, sans jargon) :** les IA d'aujourd'hui savent décrire le monde ; les modèles du monde cherchent à le faire **anticiper**. C'est peut-être la « pièce manquante » entre un chatbot brillant et une IA qui agit dans le réel (voitures, robots domestiques, assistants physiques).
+
+> ⚠ **Garde-fou pour le formateur :** rester grand public. Aucun formalisme. Si un participant demande « est-ce que ça existe déjà ? » : oui, sous forme de prototypes de recherche et de modèles de génération de vidéo qui commencent à respecter (imparfaitement) la physique — d'où les « objets qui apparaissent/disparaissent » vus à la séquence 3.6. Le sujet est **jeune** : présentez-le comme une direction, pas comme un produit fini.
+
 ### 3.7 Les deepfakes (8 min) — moment critique de la session
 
 **Définition :** un **deepfake** (de *deep learning*, « apprentissage profond », + *fake*, « faux ») est un contenu — image, voix ou vidéo — créé ou modifié par IA pour faire croire à quelque chose de faux : faire dire à une personne des mots qu'elle n'a jamais prononcés, la placer dans une scène qui n'a jamais existé.
@@ -174,14 +205,15 @@ Voir **exercices.md, exercice 3** (mini-projet créatif). En résumé : chaque p
 
 ### 3.10 Synthèse et quiz (5 min)
 
-Les 5 idées à retenir (les faire reformuler par les participants) :
+Les 6 idées à retenir (les faire reformuler par les participants) :
 1. L'IA multimodale voit, écoute, parle et crée — pas seulement du texte.
 2. Pour l'IA, tout est nombres : pixels, ondes sonores. Elle détecte des motifs, elle ne « ressent » rien.
 3. Vision par ordinateur : pixels → indices visuels → reconnaissance.
 4. Génération d'images/musique/vidéo : une description texte suffit — les outils évoluent à toute vitesse. ⚠
 5. Deepfakes : vérifier la source, garder son esprit critique, ne pas partager sous le coup de l'émotion.
+6. Modèles du monde : décrire le monde (texte) ≠ l'anticiper (agir). La prochaine frontière relie image, vidéo et action — comme un bébé qui comprend l'espace avant de parler. ⚠
 
-Quiz : 10 QCM (voir quiz.md) — en classe ou à la maison.
+Quiz : 12 QCM (voir quiz.md) — en classe ou à la maison.
 
 ---
 

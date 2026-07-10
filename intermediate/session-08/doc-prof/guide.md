@@ -20,7 +20,8 @@
 5. **Mettre en place l'observabilité** : journaliser chaque requête/réponse, suivre la consommation de tokens, les percentiles de latence (p50, p95, p99), les taux d'erreur.
 6. **Traiter les prompts comme du code** : versionnage, tests, revue — et intégrer une suite d'évaluations dans la CI/CD (Intégration Continue / Déploiement Continu).
 7. **Choisir un patron de déploiement** : serverless (sans serveur — Lambda, Cloud Functions), conteneur (Docker), instance GPU (Graphics Processing Unit, processeur graphique) dédiée — et justifier le choix selon le cas d'usage.
-8. **Sécuriser la production** : jamais de clé API côté client, assainissement des entrées (input sanitization), filtrage des sorties (output filtering).
+8. **Comprendre la quantization** : réduire la précision des poids (FP32 → FP16 → INT8 → INT4), savoir quand elle rend l'auto-hébergement possible, et en connaître les compromis qualité / coût / matériel.
+9. **Sécuriser la production** : jamais de clé API côté client, assainissement des entrées (input sanitization), filtrage des sorties (output filtering).
 
 ### Prérequis
 
@@ -50,6 +51,7 @@ Toute la session suit **une seule application fil rouge** : « SupportBot », un
 - 🔑 Partie B : SupportBot se fait couper par les rate limits.
 - ⏱️ Partie C : les utilisateurs trouvent SupportBot « lent ».
 - 💸 Partie D : la facture mensuelle explose.
+- 🧊 Partie D-bis : SupportBot doit tourner en local pour des données sensibles.
 - 🔭 Partie E : « ça marche pas » — mais personne ne sait pourquoi.
 - 🚀 Partie F : où et comment déployer, sécuriser, monter en charge.
 
@@ -67,9 +69,10 @@ La continuité narrative est votre meilleur outil pédagogique : chaque concept 
 | 0:33 – 0:45 | 12 min | **Partie C — Budget de latence & streaming (SSE)** | Slides 12–14 + démo web (dashboard, courbe latence) |
 | 0:45 – 1:00 | 15 min | **Exercice 1 : Calculateur de coûts** (sur la page web) | Feuille d'exercices + webpage |
 | 1:00 – 1:05 | 5 min | ☕ Pause courte | — |
-| 1:05 – 1:20 | 15 min | **Partie D — Gestion des coûts : tokens, caching, routage de modèles** | Slides 15–18 + calculateur web |
-| 1:20 – 1:32 | 12 min | **Partie E — Observabilité, versionnage des prompts, CI/CD** | Slides 19–22 + maquette dashboard web |
-| 1:32 – 1:45 | 13 min | **Exercice 2 : Concevoir une architecture de déploiement** | Feuille d'exercices + constructeur web |
+| 1:05 – 1:18 | 13 min | **Partie D — Gestion des coûts : tokens, caching, routage de modèles** | Slides 15–18 + calculateur web |
+| 1:18 – 1:27 | 9 min | **Partie D-bis — La quantization : faire tenir un grand modèle sur une petite machine** | Slides 18a–18c |
+| 1:27 – 1:34 | 7 min | **Partie E — Observabilité, versionnage des prompts, CI/CD** | Slides 19–22 + maquette dashboard web |
+| 1:34 – 1:45 | 11 min | **Exercice 2 : Concevoir une architecture de déploiement** | Feuille d'exercices + constructeur web |
 | 1:45 – 1:53 | 8 min | **Partie F — Patrons de déploiement, sécurité, montée en charge** | Slides 23–27 |
 | 1:53 – 2:00 | 7 min | Quiz éclair + Exit Tickets + annonce Session 9 | Slides 28–30 |
 
@@ -180,7 +183,7 @@ Pendant la pause, laissez projetée la maquette du dashboard de monitoring (mét
 
 ---
 
-### 1:15 – 1:20 | Partie D-bis — Quantization : faire tenir un grand modèle sur une petite machine (5 min)
+### 1:18 – 1:27 | Partie D-bis — La quantization : faire tenir un grand modèle sur une petite machine (9 min)
 
 > 🎯 **À insérer entre la gestion des coûts et l'observabilité.** Cette partie répond à la question qui revient toujours : « Et si je veux héberger le modèle moi-même ? » Elle boucle avec le message de la **Session 1** : la **bande passante mémoire** (la vitesse à laquelle on déplace les poids du modèle depuis la mémoire) est le vrai goulot d'étranglement de l'inférence, pas seulement le nombre de calculs.
 
@@ -203,8 +206,8 @@ Pendant la pause, laissez projetée la maquette du dashboard de monitoring (mét
 
 ```bash
 # Installer Ollama puis récupérer un modèle open-weights quantifié en Q4
-ollama pull llama-equivalent:70b-q4_K_M   # ~40 Go, tourne en local
-ollama run  llama-equivalent:70b-q4_K_M   "Explique la quantization en 2 phrases."
+ollama run llama3:8b-instruct-q4_K_M "Explique la quantization en 2 phrases."
+# Pour un 70B open-weights : ollama pull <modele>:70b-q4_K_M  # ~40 Go
 ```
 
 Le suffixe `q4_K_M` se lit : **4 bits**, variante « K » (quantization par blocs, plus fine), taille « M » (medium, bon compromis). Vous verrez aussi `q5_K_M`, `q8_0`, etc. : plus le chiffre est élevé, plus c'est fidèle et lourd.
@@ -219,7 +222,7 @@ Le suffixe `q4_K_M` se lit : **4 bits**, variante « K » (quantization par bloc
 
 ---
 
-### 1:20 – 1:32 | Partie E — Observabilité, versionnage des prompts, CI/CD
+### 1:27 – 1:34 | Partie E — Observabilité, versionnage des prompts, CI/CD
 
 **Concepts :**
 
@@ -234,7 +237,7 @@ Le suffixe `q4_K_M` se lit : **4 bits**, variante « K » (quantization par bloc
 
 ---
 
-### 1:32 – 1:45 | Exercice 2 — Architecture de déploiement (13 min)
+### 1:34 – 1:45 | Exercice 2 — Architecture de déploiement (11 min)
 
 **Organisation :** mêmes binômes. Cahier des charges dans la feuille d'exercices (trois scénarios au choix : chatbot RH interne, API de résumé de documents à fort volume, assistant temps réel côté client). Le constructeur d'architecture de la page web sert de support visuel : glisser les composants (passerelle API, fournisseur LLM, cache, file d'attente, base de données) et lire l'estimation de latence.
 
@@ -265,7 +268,7 @@ Cette partie est volontairement dense et rapide — l'Exercice 2 a déjà fait m
 
 ### 1:53 – 2:00 | Quiz, Exit Tickets, clôture
 
-- Quiz : 10 QCM (questionnaire à choix multiples), 5–6 minutes, auto-correction collective rapide si le temps le permet (sinon corrigé en ligne).
+- Quiz : 12 QCM (questionnaire à choix multiples), 5–6 minutes, auto-correction collective rapide si le temps le permet (sinon corrigé en ligne).
 - Exit tickets (ci-dessous) : 1 minute, un post-it ou formulaire par participant.
 - Teaser Session 9 : « Vous savez maintenant déployer. La prochaine fois : comment savoir si ce que vous avez déployé est **bon** — évaluation avancée et amélioration continue. »
 
@@ -289,6 +292,9 @@ Cette partie est volontairement dense et rapide — l'Exercice 2 a déjà fait m
 
 5. **« Pourquoi dit-on que "les prompts sont du code" ? Citez une pratique concrète qui en découle. »**
    *Attendu : un changement de prompt change le comportement du système comme un changement de code → versionnage Git, revue de pairs, tests de régression (suite d'évals) exécutés en CI/CD à chaque modification.*
+
+6. **« À quoi sert la quantization quand on auto-héberge un modèle ? »**
+   *Attendu : elle réduit le nombre de bits par poids (FP16 → INT8 → INT4), donc l'empreinte mémoire et la bande passante à relire par token. Q4 permet par exemple de faire tenir un 70B autour de 40 Go, avec une perte de qualité limitée.*
 
 **Exploitation :** lisez les tickets avant la Session 9. Si plus de 30 % des réponses au ticket 2 confondent 429 et panne serveur, prévoyez 5 minutes de rappel en ouverture de la session suivante.
 

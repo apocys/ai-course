@@ -400,6 +400,10 @@ Coût mensuel ≈ coût journalier × 30
 </table>
 <p><strong>Étape 2 — Choisissez</strong> la précision que vous déploieriez et justifiez en 2 phrases (empreinte <strong>et</strong> qualité).</p>
 <p><strong>Étape 3 — Traduisez</strong> votre choix en une commande concrète : quel outil (Ollama / llama.cpp), quel format de fichier, quel suffixe de quantization ? Écrivez la ligne <code>ollama pull ...</code> correspondante.</p>
+<p><strong>Étape 3-bis — Test local si possible.</strong> Si votre machine dispose d’Ollama, lancez un petit modèle déjà quantifié et notez : (1) la commande, (2) le temps avant le premier token, (3) votre impression qualitative sur une réponse courte. Exemple copiable :</p>
+<pre><code class="language-bash">ollama run llama3:8b-instruct-q4_K_M &quot;Explique la quantization en 2 phrases.&quot;
+</code></pre>
+<p>Si Ollama n’est pas installé, écrivez simplement ce que vous testeriez et pourquoi ce modèle Q4 est moins risqué qu’un 70B pour un poste de formation.</p>
 <p><strong>Étape 4 — Question de jugement.</strong> Un collègue propose « prenons plutôt un petit modèle de 8B en FP16, comme ça pas besoin de quantifier ». Que répondez-vous ? (Indice : comparez la <strong>qualité</strong> attendue d’un 70B-Q4 face à un 8B-FP16.)</p>
 <p><strong>Question bonus 🏆 :</strong> pourquoi la quantization <strong>accélère-t-elle</strong> l’inférence, et pas seulement la réduction d’empreinte ? (Indice : Session 1, le goulot d’étranglement de l’inférence.)</p>
 <h3>Corrigé indicatif (pour le formateur)</h3>
@@ -407,6 +411,7 @@ Coût mensuel ≈ coût journalier × 30
 <li><strong>Étape 1 :</strong> FP32 = 70 × 4 = <strong>280 Go</strong> (ne tient pas) ; FP16 = 70 × 2 = <strong>140 Go</strong> (ne tient pas) ; INT8 = 70 × 1 = <strong>70 Go</strong> (ne tient pas dans 48 Go) ; INT4 = 70 × 0,5 = <strong>~35–40 Go</strong> (<input type="checkbox" id="cb2" checked> tient, avec une marge pour le contexte).</li>
 <li><strong>Étape 2 :</strong> <strong>INT4 (Q4)</strong> — seule précision qui rentre dans 48 Go, et la perte de qualité face à FP16 est généralement de l’ordre de 1–3 points ⚠, acceptable pour un assistant interne. (Q5_K_M ≈ 45–48 Go peut aussi être tenté si la qualité mesurée le justifie, mais la marge est mince.)</li>
 <li><strong>Étape 3 :</strong> <code>ollama pull &lt;modele&gt;:70b-q4_K_M</code> (format <strong>GGUF</strong>, 4 bits, blocs « K », taille « M » medium), puis <code>ollama run</code>.</li>
+<li><strong>Étape 3-bis :</strong> attendu : un test court du type <code>ollama run llama3:8b-instruct-q4_K_M &quot;Explique la quantization en 2 phrases.&quot;</code>, avec observation du temps avant le premier token et de la fluidité. Si non testé, l’apprenant doit justifier : contrainte d’installation / matériel / temps, et préciser que l’exercice vérifie surtout le raisonnement de dimensionnement.</li>
 <li><strong>Étape 4 :</strong> un <strong>70B-Q4 reste nettement meilleur</strong> qu’un 8B-FP16 pour une empreinte comparable. La quantization ne rend pas un petit modèle « aussi bon » qu’un grand — elle rend un <strong>grand modèle exécutable</strong> sur du matériel modeste. Le réflexe « petit modèle » ne se justifie que si les tâches sont réellement simples (cf. routage, Exercice 1).</li>
 <li><strong>Bonus :</strong> l’inférence est limitée par la <strong>bande passante mémoire</strong> — il faut relire tous les poids depuis la mémoire à chaque token généré. Moins de bits par poids = moins d’octets à relire par token = plus de tokens par seconde. La quantization allège <strong>et</strong> accélère pour la même raison.</li>
 </ul>

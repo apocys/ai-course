@@ -87,7 +87,7 @@ Avec une fenêtre de 200 000 tokens ⚠, combien de tours avant saturation ?
 
 Une investigation de conformité sérieuse en demande facilement 150. **Conclusion en une phrase : sans stratégie de gestion de contexte, l'agent meurt avant la fin de sa mission.** Et bien avant la saturation dure, la **qualité se dégrade** : c'est le sujet du bloc 3.
 
-**Deuxième conséquence, économique :** le contexte est refacturé à chaque tour. Un contexte de 100 000 tokens relu à chaque tour pendant 50 tours = 5 millions de tokens d'entrée facturés. La gestion de contexte est autant une question de **coût** que de capacité. (Le cache de prompts, vu en session précédente, atténue le coût mais pas la limite de la fenêtre.)
+**Deuxième conséquence, économique :** le contexte est refacturé à chaque tour. Un contexte de 100 000 tokens relu à chaque tour pendant 50 tours = 5 millions de tokens d'entrée facturés. La gestion de contexte est autant une question de **coût** que de capacité. (Le cache de prompts, vu en session précédente, atténue le coût mais pas la limite de la fenêtre.) Même logique d'infrastructure que la **quantization** vue en Intermédiaire Session 8 : pour l'inférence locale, réduire le nombre de bits par poids (Q8/Q4 en GGUF) diminue la mémoire à relire par token ; ici, réduire le contexte diminue les tokens à relire à chaque appel API.
 
 **Démo interactive :** ouvrir `webpage/index.html`, onglet « Visualiseur de contexte ». Simuler une conversation : les participants voient la jauge se remplir tour après tour, poste par poste (système / outils / historique / résultats). Laisser la jauge atteindre le rouge avant de passer au bloc 2 — l'effet dramatique est volontaire.
 

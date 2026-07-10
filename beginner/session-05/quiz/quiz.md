@@ -2,7 +2,7 @@
 # « L'IA qui voit, entend et crée »
 
 **Programme :** Applied AI — Niveau Débutant · Instructeur : Yann Isola
-**10 questions · Une seule bonne réponse par question · Corrigé commenté à la fin**
+**12 questions · Une seule bonne réponse par question · Corrigé commenté à la fin**
 
 ---
 
@@ -86,6 +86,22 @@ Laquelle de ces utilisations de l'IA multimodale est un exemple d'**application 
 - C) Décrire à voix haute ce que « voit » la caméra du téléphone pour une personne aveugle
 - D) Générer des devoirs à la place des élèves
 
+### Question 11
+Qu'est-ce qu'un **modèle du monde** (*world model*) en intelligence artificielle ?
+
+- A) Un modèle d'IA entraîné dans tous les pays du monde
+- B) Une représentation interne de la façon dont le monde fonctionne, qui permet d'anticiper ce qui se passe si on agit (si je pousse ce verre, va-t-il tomber ?)
+- C) Une carte du monde générée par IA
+- D) Le plus grand modèle d'IA jamais construit
+
+### Question 12
+Pourquoi dit-on qu'un bébé ou un chat possède déjà une forme de modèle du monde ?
+
+- A) Parce qu'ils savent parler plusieurs langues
+- B) Parce qu'ils ont lu beaucoup de livres
+- C) Parce qu'ils anticipent l'espace, les distances et la chute des objets **avant même** de savoir parler ou nommer les choses
+- D) Parce qu'ils calculent les équations de la gravité dans leur tête
+
 ---
 ---
 
@@ -110,6 +126,10 @@ Laquelle de ces utilisations de l'IA multimodale est un exemple d'**application 
 **9 — B.** Le réflexe du détective : vérifier la **source**, recouper avec des médias fiables, et se méfier des contenus qui provoquent une émotion forte. On ne partage jamais sous le coup de l'émotion. La qualité de l'image (réponse C) ne prouve rien : les deepfakes sont justement de plus en plus parfaits. ⚠
 
 **10 — C.** L'audiodescription par IA aide les personnes aveugles ou malvoyantes à lire un menu, reconnaître un objet, comprendre une scène. Les réponses A et B sont des usages nuisibles ; la D est un mauvais usage scolaire (et l'IA doit aider à apprendre, pas apprendre à ta place !).
+
+**11 — B.** Un modèle du monde va au-delà des mots : c'est une représentation de **comment le monde fonctionne**, qui permet d'**anticiper les conséquences d'une action**. C'est ce qui manque à un modèle qui se contente de manipuler du texte (rappelez l'énigme de la voiture à laver : la réponse était zéro km à pied !).
+
+**12 — C.** Notre compréhension du monde est **plus ancienne que le langage**. Un bébé comprend les distances et la chute des objets avant de parler ; un chat vise une table sans connaître le mot « trajectoire ». C'est justement cette intelligence « physique » que les chercheurs tentent de donner aux IA (image → vidéo → action).
 
 ---
 

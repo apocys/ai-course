@@ -51,7 +51,8 @@ Aujourd'hui, on découvre ses yeux, ses oreilles… et son pinceau.*
 2. 👁 Comment l'IA **voit** (pixels → reconnaissance)
 3. 🎨 L'IA qui **dessine**, 🎙 qui **écoute**, 🗣 qui **parle**
 4. 🎵🎬 Musique et vidéo : les frontières actuelles ⚠
-5. 🕵 Les **deepfakes** : repérer le faux
+5. 🌍 Les **modèles du monde** : décrire vs anticiper ⚠
+6. 🕵 Les **deepfakes** : repérer le faux
 6. 💚 Les applications qui changent des vies
 7. 🛠 **Activité :** créer avec l'IA !
 
@@ -244,6 +245,34 @@ Encore imparfait : physique bizarre, objets qui apparaissent/disparaissent…
 
 > ⏩ Ce qui est « impossible » aujourd'hui sera peut-être **banal dans un an**.
 > D'où la question qui suit : *peut-on encore croire ce qu'on voit ?*
+
+---
+
+# Les modèles du monde 🌍 — la prochaine frontière ⚠
+
+Énigme : *« Je vais laver ma voiture, la station est à 1 km. Combien de km à **pied** ? »*
+
+→ Réponse : **zéro** ! On y va **en voiture** 🚗
+
+Un modèle de texte manipule des **mots** ; il n'a jamais **habité** un monde.
+
+> Un **modèle du monde** = savoir *comment le monde fonctionne* pour **anticiper** :
+> *si je pousse ce verre, va-t-il tomber ?*
+
+---
+
+# Le bébé, le chat… et le robot 🤖
+
+👶 Un **bébé** comprend que les objets tombent **avant** de savoir parler.
+🐱 Un **chat** vise une table sans connaître le mot « trajectoire ».
+
+> Notre compréhension du monde est **plus ancienne que le langage**.
+
+**Texte : l'erreur se corrige. Le monde physique : l'erreur casse le verre.**
+
+🖼 Image (l'espace) → 🎬 Vidéo (le temps) → 🤖 Robotique (l'action)
+
+→ Décrire le monde ≠ l'**anticiper**. C'est peut-être la pièce manquante de l'IA.
 
 ---
 

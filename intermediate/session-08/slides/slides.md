@@ -1,7 +1,7 @@
 # Slides — Session 8 : Infrastructure & Déploiement
 
 **Programme :** Applied AI — Niveau Intermédiaire — Instructeur : Yann Isola
-**Format :** 30 slides. Chaque slide comporte le contenu projeté puis les **notes orateur**.
+**Format :** 33 slides. Chaque slide comporte le contenu projeté puis les **notes orateur**.
 **Palette :** encre `#1A2230`, sarcelle `#0F7A6C`, cuivre `#B4612A`, sarcelle claire `#E9F6F3`, fond `#F4F7F6`.
 
 ---
@@ -270,8 +270,8 @@ Un modèle = des milliards de **poids** (des nombres). Combien de bits par poids
 ## Slide 18c — En pratique : GGUF + Ollama, et QUAND s'en servir
 
 ```bash
-ollama pull llama-equivalent:70b-q4_K_M   # ~40 Go, format GGUF
-ollama run  llama-equivalent:70b-q4_K_M   "Bonjour !"
+ollama run llama3:8b-instruct-q4_K_M "Bonjour !"
+# 70B : ollama pull <modele>:70b-q4_K_M  # ~40 Go, GGUF
 ```
 
 - **API fournisseur** (défaut) → la quantization **ne vous concerne pas**
@@ -413,9 +413,10 @@ Employé → Passerelle API → Backend (serverless)
 2. 429 → **backoff exponentiel + jitter** ; jamais de retry sur 400/401/403
 3. Streaming SSE : la latence **perçue** s'effondre, pas la latence totale
 4. Coûts : **caching** (stable au début) + **routage** (bon modèle, bonne tâche) + **plafonds**
-5. Observabilité : journaux exhaustifs, **percentiles**, alertes actionnables
-6. **Les prompts sont du code** : versionnés, relus, testés en CI/CD
-7. Clé API **jamais** côté client
+5. Auto-hébergement : **quantization Q4/GGUF** pour faire tenir un grand modèle localement
+6. Observabilité : journaux exhaustifs, **percentiles**, alertes actionnables
+7. **Les prompts sont du code** : versionnés, relus, testés en CI/CD
+8. Clé API **jamais** côté client
 
 > **Notes orateur :** Lisez lentement. Chaque ligne correspond à un chantier de la slide 6. Si un participant ne retient qu'une phrase : « la production est une discipline, pas un détail ».
 
@@ -423,7 +424,7 @@ Employé → Passerelle API → Backend (serverless)
 
 ## Slide 29 — Quiz & Exit Tickets
 
-- 📝 Quiz : 10 QCM — 6 minutes
+- 📝 Quiz : 12 QCM — 6 minutes
 - 🎫 Exit ticket : 1 question, 1 minute, avant de sortir
 
 > **Notes orateur :** Distribuez les 5 exit tickets en alternance dans la salle. Relevez-les : ils calibrent l'ouverture de la Session 9.

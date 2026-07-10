@@ -194,6 +194,12 @@ Taille mémoire des poids ≈ nombre_de_paramètres × (bits_par_poids / 8)  [en
 
 **Étape 3 — Traduisez** votre choix en une commande concrète : quel outil (Ollama / llama.cpp), quel format de fichier, quel suffixe de quantization ? Écrivez la ligne `ollama pull ...` correspondante.
 
+**Étape 3-bis — Test local si possible.** Si votre machine dispose d'Ollama, lancez un petit modèle déjà quantifié et notez : (1) la commande, (2) le temps avant le premier token, (3) votre impression qualitative sur une réponse courte. Exemple copiable :
+```bash
+ollama run llama3:8b-instruct-q4_K_M "Explique la quantization en 2 phrases."
+```
+Si Ollama n'est pas installé, écrivez simplement ce que vous testeriez et pourquoi ce modèle Q4 est moins risqué qu'un 70B pour un poste de formation.
+
 **Étape 4 — Question de jugement.** Un collègue propose « prenons plutôt un petit modèle de 8B en FP16, comme ça pas besoin de quantifier ». Que répondez-vous ? (Indice : comparez la **qualité** attendue d'un 70B-Q4 face à un 8B-FP16.)
 
 **Question bonus 🏆 :** pourquoi la quantization **accélère-t-elle** l'inférence, et pas seulement la réduction d'empreinte ? (Indice : Session 1, le goulot d'étranglement de l'inférence.)
@@ -203,5 +209,6 @@ Taille mémoire des poids ≈ nombre_de_paramètres × (bits_par_poids / 8)  [en
 - **Étape 1 :** FP32 = 70 × 4 = **280 Go** (ne tient pas) ; FP16 = 70 × 2 = **140 Go** (ne tient pas) ; INT8 = 70 × 1 = **70 Go** (ne tient pas dans 48 Go) ; INT4 = 70 × 0,5 = **~35–40 Go** (✅ tient, avec une marge pour le contexte).
 - **Étape 2 :** **INT4 (Q4)** — seule précision qui rentre dans 48 Go, et la perte de qualité face à FP16 est généralement de l'ordre de 1–3 points ⚠, acceptable pour un assistant interne. (Q5_K_M ≈ 45–48 Go peut aussi être tenté si la qualité mesurée le justifie, mais la marge est mince.)
 - **Étape 3 :** `ollama pull <modele>:70b-q4_K_M` (format **GGUF**, 4 bits, blocs « K », taille « M » medium), puis `ollama run`.
+- **Étape 3-bis :** attendu : un test court du type `ollama run llama3:8b-instruct-q4_K_M "Explique la quantization en 2 phrases."`, avec observation du temps avant le premier token et de la fluidité. Si non testé, l'apprenant doit justifier : contrainte d'installation / matériel / temps, et préciser que l'exercice vérifie surtout le raisonnement de dimensionnement.
 - **Étape 4 :** un **70B-Q4 reste nettement meilleur** qu'un 8B-FP16 pour une empreinte comparable. La quantization ne rend pas un petit modèle « aussi bon » qu'un grand — elle rend un **grand modèle exécutable** sur du matériel modeste. Le réflexe « petit modèle » ne se justifie que si les tâches sont réellement simples (cf. routage, Exercice 1).
 - **Bonus :** l'inférence est limitée par la **bande passante mémoire** — il faut relire tous les poids depuis la mémoire à chaque token généré. Moins de bits par poids = moins d'octets à relire par token = plus de tokens par seconde. La quantization allège **et** accélère pour la même raison.
