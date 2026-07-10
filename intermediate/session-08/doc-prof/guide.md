@@ -171,12 +171,51 @@ Pendant la pause, laissez projetée la maquette du dashboard de monitoring (mét
 
 **Concepts, appuyés sur ce que l'Exercice 1 vient de faire vivre :**
 
-1. **Compter les tokens** (slide 15) : un token ≈ ¾ de mot en anglais, un peu moins en français (≈ 1,3–2 tokens par mot ⚠ selon le tokeniseur). La facture = tokens d'entrée × prix d'entrée + tokens de sortie × prix de sortie. Ordres de grandeur ⚠ (mi-2026, à vérifier avant chaque session) : de ~0,1–1 $ par million de tokens d'entrée pour les petits modèles à ~3–15 $ pour les grands ; la sortie coûte typiquement 3–5× l'entrée.
+1. **Compter les tokens** (slide 15) : un token ≈ ¾ de mot en anglais, un peu moins en français (≈ 1,3–2 tokens par mot ⚠ selon le tokeniseur). La facture = tokens d'entrée × prix d'entrée + tokens de sortie × prix de sortie. Ordres de grandeur ⚠ (juillet 2026, à vérifier avant chaque session) : de ~0,1–1 $ par million de tokens d'entrée pour les petits modèles à ~2–15 $ pour les grands ; la sortie coûte typiquement 3–5× l'entrée.
 2. **Prompt caching** (slide 16) : si le début du prompt est identique d'une requête à l'autre (prompt système, documents de référence, définitions d'outils), le fournisseur peut le mettre en cache et facturer les tokens en cache à une fraction du prix — **jusqu'à 90 % d'économie sur la partie cachée ⚠**. Règle pratique : mettre tout le contenu stable **au début** du prompt, le contenu variable (question de l'utilisateur) **à la fin**.
 3. **Routage de modèles** (slide 17) : toutes les requêtes ne se valent pas. « Quels sont les horaires du support ? » n'a pas besoin du même modèle que « Analyse ce contrat de 40 pages ». Architecture : un classifieur (ou un petit modèle, ou des règles simples) route chaque requête vers le modèle le moins cher capable de la traiter. En pratique, 70–90 % ⚠ du trafic d'un assistant de support relève du modèle économique.
 4. **Plafonds et alertes** (slide 18) : budget mensuel de tokens, alerte à 50 %/80 %/100 %, coupure ou dégradation gracieuse (bascule vers le petit modèle) en cas de dépassement. « Une facture surprise de 20 000 € tue plus de projets IA qu'un bug. »
 
 **Piège pédagogique :** ne transformez pas cette partie en cours de tarification — les prix changent tous les trimestres. Enseignez la **méthode de calcul** et le réflexe « je vérifie la grille tarifaire du jour », pas les chiffres.
+
+---
+
+### 1:15 – 1:20 | Partie D-bis — Quantization : faire tenir un grand modèle sur une petite machine (5 min)
+
+> 🎯 **À insérer entre la gestion des coûts et l'observabilité.** Cette partie répond à la question qui revient toujours : « Et si je veux héberger le modèle moi-même ? » Elle boucle avec le message de la **Session 1** : la **bande passante mémoire** (la vitesse à laquelle on déplace les poids du modèle depuis la mémoire) est le vrai goulot d'étranglement de l'inférence, pas seulement le nombre de calculs.
+
+**Le problème en une phrase.** Un modèle, ce sont des milliards de **poids** (des nombres). En précision standard d'entraînement, chaque poids occupe **32 bits** (FP32, virgule flottante sur 32 bits) ou **16 bits** (FP16). Un modèle de **70 milliards de paramètres** en FP16 pèse donc ≈ **140 Go** — impossible à charger sur une carte grand public (24 Go de VRAM), et lent à servir même sur du matériel de centre de données, car il faut relire ces 140 Go à chaque token généré.
+
+**La quantization, c'est quoi ?** Réduire le **nombre de bits par poids**. On passe de 16 bits à 8 bits (INT8, entier sur 8 bits), voire 4 bits (INT4). À chaque division par deux du nombre de bits, on divise (approximativement) par deux la taille du modèle **et** la quantité de mémoire à relire par token — donc on gagne à la fois en empreinte et en vitesse.
+
+| Précision | Bits/poids | Taille d'un modèle 70B ≈ | Analogie |
+|---|---|---|---|
+| FP32 | 32 | ≈ 280 Go | Photo RAW non compressée |
+| FP16 | 16 | ≈ 140 Go | Photo haute définition |
+| INT8 (Q8) | 8 | ≈ 70 Go | JPEG qualité 90 % |
+| INT4 (Q4) | 4 | ≈ 40 Go | JPEG qualité 70 % |
+
+**L'analogie à marteler :** la quantization, **c'est le JPEG des modèles**. On accepte une légère perte de qualité (à l'œil, souvent invisible) en échange d'un fichier bien plus petit et rapide à manipuler. Comme pour le JPEG, il y a un curseur : trop compresser (au-delà d'INT4, ex. 2 bits) dégrade visiblement les réponses (le modèle devient « flou » : plus d'erreurs, moins de nuance).
+
+**Le compromis qualité / taille (chiffre-clé à donner) :** en pratique, **INT8 est quasi indiscernable** de FP16 sur la plupart des tâches ; **INT4 (Q4) perd très peu** (souvent 1–3 points sur les bancs d'essai ⚠) pour **~4× moins de mémoire** que FP16. C'est le réglage par défaut de l'auto-hébergement grand public : un 70B en Q4 (≈ 40 Go) tient sur deux cartes 24 Go, ou sur un Mac à mémoire unifiée.
+
+**Comment on fait, concrètement.** On ne re-quantifie pas soi-même : on télécharge un modèle **déjà quantifié**, distribué au format **GGUF** (le format de fichier des modèles quantifiés pour exécution locale), via un outil comme **Ollama** ou **llama.cpp**. Exemple copiable à montrer :
+
+```bash
+# Installer Ollama puis récupérer un modèle open-weights quantifié en Q4
+ollama pull llama-equivalent:70b-q4_K_M   # ~40 Go, tourne en local
+ollama run  llama-equivalent:70b-q4_K_M   "Explique la quantization en 2 phrases."
+```
+
+Le suffixe `q4_K_M` se lit : **4 bits**, variante « K » (quantization par blocs, plus fine), taille « M » (medium, bon compromis). Vous verrez aussi `q5_K_M`, `q8_0`, etc. : plus le chiffre est élevé, plus c'est fidèle et lourd.
+
+**Quand l'utiliser (arbre de décision à dessiner) :**
+- **API d'un fournisseur** (défaut) → vous ne gérez **pas** la quantization, c'est son problème. 80 % des projets s'arrêtent ici.
+- **Auto-hébergement** (souveraineté des données, données qui ne doivent pas sortir, volume énorme, coût à grande échelle) → la quantization devient **incontournable** : c'est elle qui rend l'auto-hébergement économiquement viable. Choisissez **Q4** par défaut, montez en Q5/Q8 si la qualité mesurée ne suffit pas, descendez rarement en dessous de Q4.
+
+**Piège pédagogique :** la quantization ne rend pas un petit modèle « aussi bon » qu'un grand — elle rend un **grand modèle exécutable** sur du matériel modeste. Un 70B en Q4 reste bien meilleur qu'un 8B en FP16, pour une empreinte comparable. Le vrai levier reste : **le bon modèle pour la bonne tâche** (Partie D, routage).
+
+**Lien Session 1 à verbaliser :** « On avait dit que l'inférence est limitée par la **bande passante mémoire**. La quantization attaque exactement ce goulot : moins de bits à relire par token = plus de tokens par seconde. C'est pour ça qu'elle accélère **et** allège. »
 
 ---
 

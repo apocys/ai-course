@@ -1,7 +1,7 @@
 # Quiz — Session 8 : Infrastructure & Déploiement
 
 **Programme :** Applied AI — Niveau Intermédiaire — Instructeur : Yann Isola
-**Format :** 10 QCM (questionnaire à choix multiples) — une seule bonne réponse par question — durée conseillée : 8 minutes.
+**Format :** 12 QCM (questionnaire à choix multiples) — une seule bonne réponse par question — durée conseillée : 10 minutes.
 
 ---
 
@@ -75,6 +75,20 @@
 - C. Une architecture à file d'attente (queue) : les documents sont déposés dans la file, des workers les consomment au rythme du rate limit, les résultats sont stockés pour le matin
 - D. Le streaming SSE, pour que les résumés arrivent plus vite
 
+**Q11. Qu'est-ce que la *quantization* d'un modèle, et à quoi sert-elle ?**
+
+- A. Limiter le nombre de requêtes par minute pour rester sous le rate limit
+- B. Réduire le **nombre de bits par poids** (ex. FP16 → INT8 → INT4) : le modèle occupe moins de mémoire et se lit plus vite, au prix d'une légère perte de qualité — c'est « le JPEG des modèles »
+- C. Compresser les tokens du prompt pour qu'ils coûtent moins cher à l'API
+- D. Entraîner un petit modèle pour qu'il devienne aussi bon qu'un grand
+
+**Q12. Vous devez auto-héberger un modèle open-weights de 70 milliards de paramètres (souveraineté des données) sur deux cartes de 24 Go de VRAM. En FP16 il pèse ≈ 140 Go. Quelle approche est la plus raisonnable ?**
+
+- A. Impossible : il faut obligatoirement passer par l'API d'un fournisseur
+- B. Le charger tel quel en FP16 : les 140 Go tiendront sur 48 Go de VRAM
+- C. Le quantifier en **INT4 (Q4, format GGUF)** : il tombe à ~40 Go, tient sur les deux cartes, avec une perte de qualité généralement minime (1–3 points ⚠)
+- D. Le découper en 70 petits modèles d'un milliard de paramètres exécutés l'un après l'autre
+
 ---
 
 ## Grille de correction
@@ -91,5 +105,7 @@
 | Q8 | **C** | La moyenne ment ; les percentiles révèlent l'expérience réelle des pires cas. |
 | Q9 | **B** | Versionnage, revue, évals en CI : les régressions de prompt se détectent avant la production. |
 | Q10 | **C** | Charge massive asynchrone = file d'attente + workers. Ni streaming ni GPU n'ont de sens ici. |
+| Q11 | **B** | Quantization = moins de bits/poids (FP16→INT8→INT4). Plus léger + plus rapide, légère perte de qualité : le « JPEG des modèles ». |
+| Q12 | **C** | Q4 (GGUF) divise l'empreinte par ~4 (140→40 Go) pour une perte minime — c'est ce qui rend l'auto-hébergement viable. |
 
 **Barème conseillé :** 1 point par question. ≥ 8/10 : production-ready 🚀 · 6–7 : solide, revoir les points manqués · ≤ 5 : relire le guide et refaire l'Exercice 1 avant la Session 9.

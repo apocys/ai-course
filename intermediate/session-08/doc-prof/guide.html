@@ -293,12 +293,70 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <h3>1:05 – 1:20 | Partie D — Gestion des coûts</h3>
 <p><strong>Concepts, appuyés sur ce que l’Exercice 1 vient de faire vivre :</strong></p>
 <ol>
-<li><strong>Compter les tokens</strong> (slide 15) : un token ≈ ¾ de mot en anglais, un peu moins en français (≈ 1,3–2 tokens par mot ⚠ selon le tokeniseur). La facture = tokens d’entrée × prix d’entrée + tokens de sortie × prix de sortie. Ordres de grandeur ⚠ (mi-2026, à vérifier avant chaque session) : de ~0,1–1 $ par million de tokens d’entrée pour les petits modèles à ~3–15 $ pour les grands ; la sortie coûte typiquement 3–5× l’entrée.</li>
+<li><strong>Compter les tokens</strong> (slide 15) : un token ≈ ¾ de mot en anglais, un peu moins en français (≈ 1,3–2 tokens par mot ⚠ selon le tokeniseur). La facture = tokens d’entrée × prix d’entrée + tokens de sortie × prix de sortie. Ordres de grandeur ⚠ (juillet 2026, à vérifier avant chaque session) : de ~0,1–1 $ par million de tokens d’entrée pour les petits modèles à ~2–15 $ pour les grands ; la sortie coûte typiquement 3–5× l’entrée.</li>
 <li><strong>Prompt caching</strong> (slide 16) : si le début du prompt est identique d’une requête à l’autre (prompt système, documents de référence, définitions d’outils), le fournisseur peut le mettre en cache et facturer les tokens en cache à une fraction du prix — <strong>jusqu’à 90 % d’économie sur la partie cachée ⚠</strong>. Règle pratique : mettre tout le contenu stable <strong>au début</strong> du prompt, le contenu variable (question de l’utilisateur) <strong>à la fin</strong>.</li>
 <li><strong>Routage de modèles</strong> (slide 17) : toutes les requêtes ne se valent pas. « Quels sont les horaires du support ? » n’a pas besoin du même modèle que « Analyse ce contrat de 40 pages ». Architecture : un classifieur (ou un petit modèle, ou des règles simples) route chaque requête vers le modèle le moins cher capable de la traiter. En pratique, 70–90 % ⚠ du trafic d’un assistant de support relève du modèle économique.</li>
 <li><strong>Plafonds et alertes</strong> (slide 18) : budget mensuel de tokens, alerte à 50 %/80 %/100 %, coupure ou dégradation gracieuse (bascule vers le petit modèle) en cas de dépassement. « Une facture surprise de 20 000 € tue plus de projets IA qu’un bug. »</li>
 </ol>
 <p><strong>Piège pédagogique :</strong> ne transformez pas cette partie en cours de tarification — les prix changent tous les trimestres. Enseignez la <strong>méthode de calcul</strong> et le réflexe « je vérifie la grille tarifaire du jour », pas les chiffres.</p>
+<hr>
+<h3>1:15 – 1:20 | Partie D-bis — Quantization : faire tenir un grand modèle sur une petite machine (5 min)</h3>
+<blockquote>
+<p>🎯 <strong>À insérer entre la gestion des coûts et l’observabilité.</strong> Cette partie répond à la question qui revient toujours : « Et si je veux héberger le modèle moi-même ? » Elle boucle avec le message de la <strong>Session 1</strong> : la <strong>bande passante mémoire</strong> (la vitesse à laquelle on déplace les poids du modèle depuis la mémoire) est le vrai goulot d’étranglement de l’inférence, pas seulement le nombre de calculs.</p>
+</blockquote>
+<p><strong>Le problème en une phrase.</strong> Un modèle, ce sont des milliards de <strong>poids</strong> (des nombres). En précision standard d’entraînement, chaque poids occupe <strong>32 bits</strong> (FP32, virgule flottante sur 32 bits) ou <strong>16 bits</strong> (FP16). Un modèle de <strong>70 milliards de paramètres</strong> en FP16 pèse donc ≈ <strong>140 Go</strong> — impossible à charger sur une carte grand public (24 Go de VRAM), et lent à servir même sur du matériel de centre de données, car il faut relire ces 140 Go à chaque token généré.</p>
+<p><strong>La quantization, c’est quoi ?</strong> Réduire le <strong>nombre de bits par poids</strong>. On passe de 16 bits à 8 bits (INT8, entier sur 8 bits), voire 4 bits (INT4). À chaque division par deux du nombre de bits, on divise (approximativement) par deux la taille du modèle <strong>et</strong> la quantité de mémoire à relire par token — donc on gagne à la fois en empreinte et en vitesse.</p>
+<table>
+<thead>
+<tr>
+<th>Précision</th>
+<th>Bits/poids</th>
+<th>Taille d’un modèle 70B ≈</th>
+<th>Analogie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP32</td>
+<td>32</td>
+<td>≈ 280 Go</td>
+<td>Photo RAW non compressée</td>
+</tr>
+<tr>
+<td>FP16</td>
+<td>16</td>
+<td>≈ 140 Go</td>
+<td>Photo haute définition</td>
+</tr>
+<tr>
+<td>INT8 (Q8)</td>
+<td>8</td>
+<td>≈ 70 Go</td>
+<td>JPEG qualité 90 %</td>
+</tr>
+<tr>
+<td>INT4 (Q4)</td>
+<td>4</td>
+<td>≈ 40 Go</td>
+<td>JPEG qualité 70 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>L’analogie à marteler :</strong> la quantization, <strong>c’est le JPEG des modèles</strong>. On accepte une légère perte de qualité (à l’œil, souvent invisible) en échange d’un fichier bien plus petit et rapide à manipuler. Comme pour le JPEG, il y a un curseur : trop compresser (au-delà d’INT4, ex. 2 bits) dégrade visiblement les réponses (le modèle devient « flou » : plus d’erreurs, moins de nuance).</p>
+<p><strong>Le compromis qualité / taille (chiffre-clé à donner) :</strong> en pratique, <strong>INT8 est quasi indiscernable</strong> de FP16 sur la plupart des tâches ; <strong>INT4 (Q4) perd très peu</strong> (souvent 1–3 points sur les bancs d’essai ⚠) pour <strong>~4× moins de mémoire</strong> que FP16. C’est le réglage par défaut de l’auto-hébergement grand public : un 70B en Q4 (≈ 40 Go) tient sur deux cartes 24 Go, ou sur un Mac à mémoire unifiée.</p>
+<p><strong>Comment on fait, concrètement.</strong> On ne re-quantifie pas soi-même : on télécharge un modèle <strong>déjà quantifié</strong>, distribué au format <strong>GGUF</strong> (le format de fichier des modèles quantifiés pour exécution locale), via un outil comme <strong>Ollama</strong> ou <strong>llama.cpp</strong>. Exemple copiable à montrer :</p>
+<pre><code class="language-bash"># Installer Ollama puis récupérer un modèle open-weights quantifié en Q4
+ollama pull llama-equivalent:70b-q4_K_M   # ~40 Go, tourne en local
+ollama run  llama-equivalent:70b-q4_K_M   &quot;Explique la quantization en 2 phrases.&quot;
+</code></pre>
+<p>Le suffixe <code>q4_K_M</code> se lit : <strong>4 bits</strong>, variante « K » (quantization par blocs, plus fine), taille « M » (medium, bon compromis). Vous verrez aussi <code>q5_K_M</code>, <code>q8_0</code>, etc. : plus le chiffre est élevé, plus c’est fidèle et lourd.</p>
+<p><strong>Quand l’utiliser (arbre de décision à dessiner) :</strong></p>
+<ul>
+<li><strong>API d’un fournisseur</strong> (défaut) → vous ne gérez <strong>pas</strong> la quantization, c’est son problème. 80 % des projets s’arrêtent ici.</li>
+<li><strong>Auto-hébergement</strong> (souveraineté des données, données qui ne doivent pas sortir, volume énorme, coût à grande échelle) → la quantization devient <strong>incontournable</strong> : c’est elle qui rend l’auto-hébergement économiquement viable. Choisissez <strong>Q4</strong> par défaut, montez en Q5/Q8 si la qualité mesurée ne suffit pas, descendez rarement en dessous de Q4.</li>
+</ul>
+<p><strong>Piège pédagogique :</strong> la quantization ne rend pas un petit modèle « aussi bon » qu’un grand — elle rend un <strong>grand modèle exécutable</strong> sur du matériel modeste. Un 70B en Q4 reste bien meilleur qu’un 8B en FP16, pour une empreinte comparable. Le vrai levier reste : <strong>le bon modèle pour la bonne tâche</strong> (Partie D, routage).</p>
+<p><strong>Lien Session 1 à verbaliser :</strong> « On avait dit que l’inférence est limitée par la <strong>bande passante mémoire</strong>. La quantization attaque exactement ce goulot : moins de bits à relire par token = plus de tokens par seconde. C’est pour ça qu’elle accélère <strong>et</strong> allège. »</p>
 <hr>
 <h3>1:20 – 1:32 | Partie E — Observabilité, versionnage des prompts, CI/CD</h3>
 <p><strong>Concepts :</strong></p>

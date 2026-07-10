@@ -199,7 +199,7 @@ Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
 
 - 1 token ≈ ¾ de mot en anglais ; en français ≈ 1,3–2 tokens/mot ⚠
 - La **sortie coûte 3 à 5× plus cher** que l'entrée ⚠
-- Ordres de grandeur ⚠ (mi-2026) : ~0,1–1 $/M tokens d'entrée (petits modèles) à ~3–15 $/M (grands) — **vérifiez la grille du jour**
+- Ordres de grandeur ⚠ (juillet 2026) : ~0,1–1 $/M tokens d'entrée (petits modèles) à ~2–15 $/M (grands) — **vérifiez la grille du jour**
 
 > **Notes orateur :** N'enseignez pas les prix (ils changent chaque trimestre), enseignez la MÉTHODE et le réflexe « je vérifie la grille tarifaire avant de projeter un budget ». Transition : « Voyons les trois leviers pour faire fondre cette facture. » L'Exercice 1 vient de le faire vivre — appuyez-vous sur leurs chiffres.
 
@@ -237,6 +237,47 @@ Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
 > « Une facture surprise de 20 000 € tue plus de projets IA qu'un bug. »
 
 > **Notes orateur :** Histoire vraie générique : la boucle d'agent qui tourne toute la nuit, ou le script de test lancé sur la mauvaise boucle. Sans plafond, on le découvre sur la facture. Avec plafond + alerte, on le découvre à 50 %. La dégradation gracieuse vaut mieux que la coupure sèche : le service continue, en mode économique.
+
+---
+
+## Slide 18a — Levier 4 : la quantization — le JPEG des modèles
+
+Un modèle = des milliards de **poids** (des nombres). Combien de bits par poids ?
+
+- **FP16** (16 bits) : précision d'origine
+- **INT8 / INT4** : on réduit les bits → on réduit la taille **et** on accélère
+
+> La quantization, c'est le **JPEG des modèles** : un peu de qualité en moins, beaucoup de poids en moins.
+
+> **Notes orateur :** Reliez à la Session 1 : l'inférence est limitée par la **bande passante mémoire**. Moins de bits à relire par token = plus vite ET plus léger. L'analogie JPEG est la clé de voûte : tout le monde a déjà compressé une photo.
+
+---
+
+## Slide 18b — Le compromis en chiffres
+
+| Précision | Bits | Modèle 70B ≈ | Qualité |
+|---|---|---|---|
+| FP16 | 16 | **140 Go** | référence |
+| INT8 (Q8) | 8 | **70 Go** | quasi identique |
+| INT4 (Q4) | 4 | **~40 Go** | −1 à −3 pts ⚠ |
+
+**Q4 = ~4× plus léger que FP16**, pour une perte minime → un 70B tient sur du matériel grand public.
+
+> **Notes orateur :** Faites vivre le chiffre : 140 Go = impossible sur une carte 24 Go. 40 Go = deux cartes 24 Go, ou un Mac à mémoire unifiée. Curseur : au-delà d'INT4 (ex. 2 bits), la qualité décroche visiblement — le modèle devient « flou ».
+
+---
+
+## Slide 18c — En pratique : GGUF + Ollama, et QUAND s'en servir
+
+```bash
+ollama pull llama-equivalent:70b-q4_K_M   # ~40 Go, format GGUF
+ollama run  llama-equivalent:70b-q4_K_M   "Bonjour !"
+```
+
+- **API fournisseur** (défaut) → la quantization **ne vous concerne pas**
+- **Auto-hébergement** (souveraineté, données sensibles, gros volume) → **Q4 par défaut**, montez si besoin
+
+> **Notes orateur :** `q4_K_M` = 4 bits, blocs « K », taille medium. Insistez : la quantization ne rend pas un petit modèle aussi bon qu'un grand — elle rend un **grand modèle exécutable** localement. Un 70B-Q4 > un 8B-FP16 à empreinte comparable. Transition vers l'observabilité.
 
 ---
 

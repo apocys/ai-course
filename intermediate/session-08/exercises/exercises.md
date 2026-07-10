@@ -20,7 +20,7 @@ Vous reprenez « SupportBot », l'assistant de support interne de la session. Il
 | Question de l'utilisateur + contexte RAG variable | 1 500 tokens |
 | Réponse générée (moyenne) | 500 tokens |
 
-**Grille tarifaire fictive** (⚠ inspirée des ordres de grandeur réels mi-2026 — en production, vérifiez toujours la grille du jour) :
+**Grille tarifaire fictive** (⚠ inspirée des ordres de grandeur réels de juillet 2026 — en production, vérifiez toujours la grille du jour) :
 
 | Modèle | Entrée ($/million de tokens) | Sortie ($/million de tokens) | Entrée en cache ($/million) |
 |---|---|---|---|
