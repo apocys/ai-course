@@ -1,7 +1,7 @@
 # Quiz final — Session 10 : évaluation complète du programme
 
 **Programme :** Applied AI — Niveau Intermédiaire — Instructeur : Yann Isola
-**Format :** 10 QCM (questionnaire à choix multiples) — une seule bonne réponse par question — durée conseillée : 10 minutes.
+**Format :** 12 QCM (questionnaire à choix multiples) — une seule bonne réponse par question — durée conseillée : 12 minutes.
 **Particularité :** ce quiz final couvre **l'ensemble des 10 sessions** du programme. Une question par session, dans l'ordre du parcours.
 
 ---
@@ -76,6 +76,21 @@
 - C. **Haut risque** : le recrutement figure dans les domaines sensibles — obligations renforcées (gestion des risques, qualité des données, documentation, supervision humaine)
 - D. Risque inacceptable : tout usage de l'IA en recrutement est interdit dans l'UE (Union européenne)
 
+
+**Q11. [Souveraineté institutionnelle] Pourquoi la liquidité de modèle (model liquidity) est-elle un objectif de gouvernance ?**
+
+- A. Parce qu'elle permet de changer de modèle ou de fournisseur sans réécrire l'application, si les prix, les règles ou la performance changent
+- B. Parce qu'elle garantit que tous les modèles donnent exactement la même réponse
+- C. Parce qu'elle supprime le besoin d'évaluations
+- D. Parce qu'elle impose d'utiliser uniquement des modèles open-weights
+
+**Q12. [Souveraineté institutionnelle] Quel actif devient le vrai avantage défendable de l'entreprise dans un système IA mature ?**
+
+- A. Le nom commercial du modèle utilisé
+- B. Le nombre total de tokens consommés chaque mois
+- C. L'ontologie et le contexte métier : objets, permissions, workflows, décisions, évaluations et corrections humaines
+- D. Le fait de ne jamais journaliser les interactions pour protéger la vie privée
+
 ---
 
 ## Corrigé & explications
@@ -100,11 +115,16 @@
 
 **Q10 → C.** Le recrutement est explicitement dans les domaines à **haut risque** de l'AI Act ⚠ : autorisé, mais sous obligations lourdes, dont la supervision humaine. Ni interdit (D), ni anodin (A, B). Les montants de sanctions et le calendrier d'application évoluent ⚠ : vérifier l'état du droit au moment du projet. (Session 10.)
 
+
+**Q11 → A.** La liquidité de modèle est une assurance stratégique : elle transforme le fournisseur en composant remplaçable. Elle exige des contrats d'entrée/sortie stables, des évals comparables et une couche applicative model-agnostic.
+
+**Q12 → C.** Les modèles se banalisent ; le contexte métier s'accumule. L'ontologie, les permissions, les workflows, les traces d'audit et les corrections humaines forment le flywheel que l'entreprise doit posséder.
+
 ---
 
 ### Barème indicatif
 
-- **9–10 :** maîtrise complète du parcours — le projet final devrait le confirmer.
-- **7–8 :** solide ; revoir les corrigés des questions manquées, ce sont probablement des sessions à re-parcourir en diagonale.
-- **5–6 :** les fondamentaux sont là ; reprendre les guides des sessions concernées avant d'appliquer en contexte professionnel.
-- **< 5 :** re-parcourir les supports ; proposer un entretien individuel avec le formateur pour cibler les révisions.
+- **11–12 :** maîtrise complète du parcours — le projet final devrait le confirmer.
+- **8–10 :** solide ; revoir les corrigés des questions manquées, ce sont probablement des sessions à re-parcourir en diagonale.
+- **6–7 :** les fondamentaux sont là ; reprendre les guides des sessions concernées avant d'appliquer en contexte professionnel.
+- **< 6 :** re-parcourir les supports ; proposer un entretien individuel avec le formateur pour cibler les révisions.

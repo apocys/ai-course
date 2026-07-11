@@ -71,9 +71,10 @@ La continuité narrative est votre meilleur outil pédagogique : chaque concept 
 | 1:00 – 1:05 | 5 min | ☕ Pause courte | — |
 | 1:05 – 1:18 | 13 min | **Partie D — Gestion des coûts : tokens, caching, routage de modèles** | Slides 15–18 + calculateur web |
 | 1:18 – 1:27 | 9 min | **Partie D-bis — La quantization : faire tenir un grand modèle sur une petite machine** | Slides 18a–18c |
-| 1:27 – 1:34 | 7 min | **Partie E — Observabilité, versionnage des prompts, CI/CD** | Slides 19–22 + maquette dashboard web |
-| 1:34 – 1:45 | 11 min | **Exercice 2 : Concevoir une architecture de déploiement** | Feuille d'exercices + constructeur web |
-| 1:45 – 1:53 | 8 min | **Partie F — Patrons de déploiement, sécurité, montée en charge** | Slides 23–27 |
+| 1:27 – 1:34 | 7 min | **Partie D-ter — Souveraineté & architecture d'entreprise** | Diagrammes Palantir + tableau d'assurance |
+| 1:34 – 1:41 | 7 min | **Partie E — Observabilité, versionnage des prompts, CI/CD** | Slides 19–22 + maquette dashboard web |
+| 1:41 – 1:49 | 8 min | **Exercice 2 : Concevoir une architecture de déploiement** | Feuille d'exercices + constructeur web |
+| 1:49 – 1:53 | 4 min | **Partie F — Patrons de déploiement, sécurité, montée en charge** | Slides 23–27 |
 | 1:53 – 2:00 | 7 min | Quiz éclair + Exit Tickets + annonce Session 9 | Slides 28–30 |
 
 **Note de flexibilité :** l'Exercice 3 (conception d'un tableau de bord de monitoring) est prévu comme **devoir à la maison** ou activité bonus. Si vous prenez du retard, compressez la Partie F à 5 minutes en projetant seulement le tableau comparatif serverless / conteneur / GPU dédié — mais ne sacrifiez **jamais** la Partie D (coûts) ni le passage sécurité « jamais de clé API côté client » : ce sont les deux protections les plus rentables pour vos participants.
@@ -222,7 +223,39 @@ Le suffixe `q4_K_M` se lit : **4 bits**, variante « K » (quantization par bloc
 
 ---
 
-### 1:27 – 1:34 | Partie E — Observabilité, versionnage des prompts, CI/CD
+### 1:27 – 1:34 | Partie D-ter — Souveraineté & architecture d'entreprise (7 min)
+
+**Pourquoi l'ajouter ici.** La quantization répond à la question « puis-je héberger ? ». La souveraineté répond à la question suivante : « **qu'est-ce que je dois maîtriser pour que l'entreprise accepte de dépendre de cette IA ?** » Le bon cadrage vient de Palantir (2026) : la souveraineté institutionnelle ne se résume pas à un contrat de confidentialité. Elle se conçoit en couches — données, modèles, calcul, contrôle — et chaque couche doit être choisie selon la sensibilité réelle du workload.
+
+**1. ZDR n'est pas un slogan marketing.** Zero Data Retention (ZDR, absence de rétention des données) signifie : le fournisseur ne conserve pas les prompts, réponses, pièces jointes, ni idéalement les **métadonnées** exploitables (identifiants, horaires, volumes, traces fines). C'est mieux qu'une API standard, mais ce n'est pas équivalent à un environnement possédé. Formule à donner : « ZDR réduit l'exposition ; il ne vous donne pas la souveraineté complète. »
+
+<img src="/assets/palantir/diagram-p06.png" alt="Comparaison Zero Data Retention et API standard">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+**2. Décider par sensibilité de workload.** Faites dessiner un arbre simple : données publiques → API standard possible ; données internes non critiques → cloud entreprise avec ZDR ; données clients sensibles / réglementées → ZDR strict ou confidential computing ; secret industriel, défense, santé critique → environnement possédé ou isolé. Le réflexe professionnel n'est pas « tout on-prem » ni « tout cloud » : c'est la **classification par charge de travail**.
+
+<img src="/assets/palantir/diagram-p07.png" alt="Arbre de décision IA par sensibilité de workload">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+**3. L'assurance structurelle vaut mieux que l'assurance contractuelle.** Présentez l'échelle de confiance, du plus souverain au moins souverain : **owned / air-gapped** (matériel possédé, isolé), puis **attested TEE** (Trusted Execution Environment, environnement d'exécution de confiance avec attestation cryptographique), puis **cloud ZDR**, puis **API standard**. Un contrat promet ; une architecture limite techniquement ce qui peut arriver. Le confidential computing est le compromis moderne : si vous louez du calcul, vous exigez une attestation prouvant que le code et l'environnement exécutés sont bien ceux prévus.
+
+<img src="/assets/palantir/diagram-p15.png" alt="Échelle d'assurance structurelle pour le calcul IA">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+**4. Lien direct avec la quantization.** L'auto-hébergement n'est viable que si le modèle tient sur le matériel que vous contrôlez. La quantization (Q4/Q5/Q8) transforme donc une contrainte de souveraineté en architecture possible : un modèle open-weights fine-tuné, quantifié, servi sur GPU possédé ou Mac à mémoire unifiée, avec logs et permissions internes. Ce n'est pas toujours le bon choix — coût fixe, expertise, opérations — mais pour certains workloads, c'est la seule réponse défendable.
+
+<img src="/assets/palantir/diagram-p08.png" alt="Architecture IA souveraine en trois couches">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+**Phrase de synthèse :** « Plus le risque métier est élevé, plus vous devez remplacer la confiance déclarative par du contrôle technique : rétention nulle, calcul attesté, matériel possédé, et capacité à changer de modèle. »
+
+---
+
+### 1:34 – 1:41 | Partie E — Observabilité, versionnage des prompts, CI/CD
 
 **Concepts :**
 
@@ -237,7 +270,7 @@ Le suffixe `q4_K_M` se lit : **4 bits**, variante « K » (quantization par bloc
 
 ---
 
-### 1:34 – 1:45 | Exercice 2 — Architecture de déploiement (11 min)
+### 1:41 – 1:49 | Exercice 2 — Architecture de déploiement (8 min)
 
 **Organisation :** mêmes binômes. Cahier des charges dans la feuille d'exercices (trois scénarios au choix : chatbot RH interne, API de résumé de documents à fort volume, assistant temps réel côté client). Le constructeur d'architecture de la page web sert de support visuel : glisser les composants (passerelle API, fournisseur LLM, cache, file d'attente, base de données) et lire l'estimation de latence.
 
@@ -251,7 +284,7 @@ Le suffixe `q4_K_M` se lit : **4 bits**, variante « K » (quantization par bloc
 
 ---
 
-### 1:45 – 1:53 | Partie F — Patrons de déploiement, sécurité, montée en charge
+### 1:49 – 1:53 | Partie F — Patrons de déploiement, sécurité, montée en charge
 
 Cette partie est volontairement dense et rapide — l'Exercice 2 a déjà fait manipuler les concepts.
 

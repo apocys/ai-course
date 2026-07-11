@@ -424,6 +424,22 @@ class CircuitBreaker:
 
 **Spécificité multi-agents :** placer un disjoncteur *par dépendance* (un par outil externe, un par sous-agent), jamais un disjoncteur global. Quand un disjoncteur s'ouvre, l'orchestrateur doit le savoir pour activer la dégradation gracieuse (§3.4) plutôt que de laisser les tâches s'écraser contre lui.
 
+### 3.3-bis Architecture model-agnostic et build by branching
+
+Dans une architecture multi-agents d'entreprise, le modèle ne doit jamais être le centre de gravité. Le centre de gravité est la **couche de contrôle** : orchestration, permissions, outils, évaluations, journaux, et représentation métier commune. Une architecture **model-agnostic** encapsule chaque fournisseur derrière un contrat stable : même format de message, mêmes schémas de sortie, mêmes métriques d'évaluation, mêmes règles de sécurité. Cela permet de router une tâche vers le meilleur modèle du moment, de basculer en cas de panne, ou d'introduire un modèle open-weights fine-tuné sans réécrire les agents.
+
+<img src="/assets/palantir/diagram-p19.png" alt="Architecture de control layer model-agnostic">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+Le même principe vaut pour l'évolution du système : évitez de modifier directement le flux de production. Le patron **build by branching** consiste à créer une branche sandbox d'un agent, d'un prompt ou d'un outil, la tester sur les évals et les traces historiques, puis la promouvoir seulement si elle améliore les métriques sans casser les garde-fous. Pour les systèmes agentiques, c'est l'équivalent d'une CI/CD comportementale : sandbox → validation → promotion. L'orchestrateur ne fait pas confiance à une nouveauté parce qu'elle est prometteuse ; il la promeut parce qu'elle a passé la preuve.
+
+<img src="/assets/palantir/diagram-p24.png" alt="Build by branching : sandbox, validation, promotion">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+**Règle d'architecte :** le choix du modèle doit être une variable d'exploitation, pas une dépendance structurelle. Si changer de modèle demande de réécrire les permissions, les logs ou les outils, l'architecture est verrouillée au mauvais endroit.
+
 ## 3.4 Dégradation gracieuse
 
 **Principe :** face à une panne partielle, **réduire la capacité plutôt qu'échouer complètement**. Le système livre un service diminué mais honnête.

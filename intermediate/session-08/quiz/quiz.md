@@ -1,7 +1,7 @@
 # Quiz — Session 8 : Infrastructure & Déploiement
 
 **Programme :** Applied AI — Niveau Intermédiaire — Instructeur : Yann Isola
-**Format :** 12 QCM (questionnaire à choix multiples) — une seule bonne réponse par question — durée conseillée : 10 minutes.
+**Format :** 14 QCM (questionnaire à choix multiples) — une seule bonne réponse par question — durée conseillée : 12 minutes.
 
 ---
 
@@ -89,6 +89,21 @@
 - C. Le quantifier en **INT4 (Q4, format GGUF)** : il tombe à ~40 Go, tient sur les deux cartes, avec une perte de qualité généralement minime (1–3 points ⚠)
 - D. Le découper en 70 petits modèles d'un milliard de paramètres exécutés l'un après l'autre
 
+
+**Q13. Dans une architecture IA d'entreprise, que signifie réellement Zero Data Retention (ZDR) ?**
+
+- A. Le fournisseur ne facture pas les tokens d'entrée
+- B. Le fournisseur ne conserve pas les prompts/réponses, et idéalement pas les métadonnées exploitables ; cela réduit l'exposition mais ne remplace pas un environnement possédé
+- C. Le modèle oublie automatiquement ses poids après chaque requête
+- D. L'application n'a plus besoin de logs internes
+
+**Q14. Pour une charge de travail contenant des secrets industriels critiques, quelle option offre l'assurance structurelle la plus forte ?**
+
+- A. API standard avec une clause contractuelle de confidentialité
+- B. Cloud avec ZDR, sans autre contrôle technique
+- C. Environnement possédé et isolé (owned / air-gapped), éventuellement avec modèle open-weights quantifié si l'auto-hébergement est requis
+- D. Changer régulièrement de fournisseur pour réduire la dépendance
+
 ---
 
 ## Grille de correction
@@ -107,5 +122,7 @@
 | Q10 | **C** | Charge massive asynchrone = file d'attente + workers. Ni streaming ni GPU n'ont de sens ici. |
 | Q11 | **B** | Quantization = moins de bits/poids (FP16→INT8→INT4). Plus léger + plus rapide, légère perte de qualité : le « JPEG des modèles ». |
 | Q12 | **C** | Q4 (GGUF) divise l'empreinte par ~4 (140→40 Go) pour une perte minime — c'est ce qui rend l'auto-hébergement viable. |
+| Q13 | **B** | ZDR = absence de rétention des prompts/réponses, idéalement métadonnées incluses. C'est une réduction d'exposition, pas une souveraineté complète. |
+| Q14 | **C** | Plus le workload est sensible, plus l'assurance doit être structurelle : matériel possédé/isolé > TEE attesté > cloud ZDR > API standard. |
 
-**Barème conseillé :** 1 point par question. ≥ 8/10 : production-ready 🚀 · 6–7 : solide, revoir les points manqués · ≤ 5 : relire le guide et refaire l'Exercice 1 avant la Session 9.
+**Barème conseillé :** 1 point par question. ≥ 11/14 : production-ready 🚀 · 8–10 : solide, revoir les points manqués · ≤ 7 : relire le guide et refaire l'Exercice 1 avant la Session 9.

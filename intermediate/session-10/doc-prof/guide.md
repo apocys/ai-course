@@ -71,7 +71,8 @@ Chaque concept arrive comme la **réponse à un problème vécu** par RecrutIA. 
 | 0:51 – 1:00 | 9 min | **Partie F — AI Act, RGPD, réglementations sectorielles** + démo arbre de décision web | Slides 16–18 + webpage |
 | 1:00 – 1:04 | 4 min | ☕ Micro-pause (courte : la 2e heure est dense) | — |
 | 1:04 – 1:10 | 6 min | **Partie G — Gérer un projet IA : sprints, documentation, rôles** | Slides 19–21 |
-| 1:10 – 1:40 | 30 min | **🎓 Présentations du projet final** (format éclair, voir §4) | Grille d'évaluation |
+| 1:10 – 1:18 | 8 min | **Partie H — Le point de vue entreprise : souveraineté institutionnelle** | Diagrammes Palantir |
+| 1:18 – 1:40 | 22 min | **🎓 Présentations du projet final** (format éclair, voir §4) | Grille d'évaluation |
 | 1:40 – 1:48 | 8 min | **Rétrospective du cours** : carte interactive des 10 sessions | Slides 22–25 + webpage |
 | 1:48 – 1:56 | 8 min | **Quiz final** (10 QCM sur l'ensemble du programme) | Quiz |
 | 1:56 – 2:00 | 4 min | Clôture : « et maintenant ? », remerciements, rituel de fin | Slides 26–28 |
@@ -191,6 +192,32 @@ Séquence rapide, très outillée :
    - **Journal de décision (decision log)** : qui a décidé quoi, quand, pourquoi. C'est ce qui rend la « responsabilité » (Partie B) auditable.
    - **Rapport d'incident** : quand ça a mal tourné — quoi, impact, cause, correctif. Sans culpabilisation : un incident documenté vaut dix incidents cachés.
 3. **Les rôles de l'équipe IA :** ingénieur ML (Machine Learning, apprentissage automatique), ingénieur prompt/IA applicative, product manager IA (traduit le besoin métier en cas d'usage et en évals), référent éthique/conformité. Dans une petite structure, une même personne cumule — l'important est que chaque **chapeau** existe.
+
+### Partie H — Le point de vue entreprise : souveraineté institutionnelle (8 min)
+
+**Transition.** Après la gouvernance juridique, donnez la couche stratégique : une entreprise ne gouverne pas seulement les usages de l'IA, elle gouverne sa **dépendance** à l'IA. Palantir appelle cela la souveraineté institutionnelle : garder la capacité de décider, auditer, déplacer et améliorer le système, même quand les modèles viennent de fournisseurs externes.
+
+**1. Les incitations des fournisseurs ne sont pas les vôtres.** Un fournisseur de modèle gagne à centraliser l'usage, capter les retours, augmenter le volume et rendre le changement coûteux. Ce n'est pas « malveillant » ; c'est son modèle économique. Pour l'entreprise, le risque est le modèle *extraction-prone* : toute l'intelligence métier — prompts, exemples, corrections, traces d'usage, décisions d'experts — part vers une couche qu'elle ne contrôle pas. À long terme, ce savoir-faire vaut parfois plus que le modèle lui-même.
+
+<img src="/assets/palantir/diagram-p10.png" alt="Capture du savoir-faire versus modèle possédé">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+**2. La liquidité de modèle est un objectif de gouvernance.** Le bon système doit pouvoir remplacer Claude par OpenAI, Mistral, Gemini ou un modèle open-weights sans réécrire toute l'application. Cela suppose une couche applicative **model-agnostic** : contrats d'entrée/sortie stables, évaluations comparables, registre de prompts, abstraction des connecteurs. La question à poser en comité : « Si notre fournisseur double ses prix ou change ses règles demain, combien de jours pour basculer ? »
+
+**3. Le flywheel à posséder est celui du contexte.** Les modèles de base se banalisent. Le vrai moat (avantage défendable) d'une entreprise devient son ontologie : objets métier, permissions, workflows, historiques de décisions, évaluations, corrections humaines. Chaque interaction doit enrichir ce contexte — pas seulement consommer des tokens. C'est le **context flywheel** : plus le système travaille, mieux l'entreprise formalise son propre savoir.
+
+<img src="/assets/palantir/diagram-p25.png" alt="Context flywheel : le contexte comme avantage compétitif">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+**4. Audit complet ou gouvernance fictive.** La gouvernance de la Session 10 devient réelle seulement si l'on peut répondre à ces questions : qui a demandé quoi ? quel modèle a répondu ? avec quel contexte ? quelles données ont quitté l'entreprise ? quel humain a validé ? quelle règle de permission a été appliquée ? Les logs ne sont donc pas un détail DevOps : ce sont les preuves de responsabilité.
+
+<img src="/assets/palantir/diagram-p22.png" alt="Flux d'audit et de journalisation complet pour IA d'entreprise">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+**À faire noter :** « Le modèle est remplaçable ; le contexte métier, les permissions et l'audit sont l'actif stratégique. » C'est la jonction entre souveraineté, gouvernance et produit.
 
 ### 🎓 Présentations du projet final (30 min) — voir §4 pour l'organisation
 

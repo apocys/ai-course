@@ -196,18 +196,24 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <td>1:27 – 1:34</td>
 <td>7 min</td>
+<td><strong>Partie D-ter — Souveraineté &amp; architecture d’entreprise</strong></td>
+<td>Diagrammes Palantir + tableau d’assurance</td>
+</tr>
+<tr>
+<td>1:34 – 1:41</td>
+<td>7 min</td>
 <td><strong>Partie E — Observabilité, versionnage des prompts, CI/CD</strong></td>
 <td>Slides 19–22 + maquette dashboard web</td>
 </tr>
 <tr>
-<td>1:34 – 1:45</td>
-<td>11 min</td>
+<td>1:41 – 1:49</td>
+<td>8 min</td>
 <td><strong>Exercice 2 : Concevoir une architecture de déploiement</strong></td>
 <td>Feuille d’exercices + constructeur web</td>
 </tr>
 <tr>
-<td>1:45 – 1:53</td>
-<td>8 min</td>
+<td>1:49 – 1:53</td>
+<td>4 min</td>
 <td><strong>Partie F — Patrons de déploiement, sécurité, montée en charge</strong></td>
 <td>Slides 23–27</td>
 </tr>
@@ -366,7 +372,23 @@ ollama run llama3:8b-instruct-q4_K_M &quot;Explique la quantization en 2 phrases
 <p><strong>Piège pédagogique :</strong> la quantization ne rend pas un petit modèle « aussi bon » qu’un grand — elle rend un <strong>grand modèle exécutable</strong> sur du matériel modeste. Un 70B en Q4 reste bien meilleur qu’un 8B en FP16, pour une empreinte comparable. Le vrai levier reste : <strong>le bon modèle pour la bonne tâche</strong> (Partie D, routage).</p>
 <p><strong>Lien Session 1 à verbaliser :</strong> « On avait dit que l’inférence est limitée par la <strong>bande passante mémoire</strong>. La quantization attaque exactement ce goulot : moins de bits à relire par token = plus de tokens par seconde. C’est pour ça qu’elle accélère <strong>et</strong> allège. »</p>
 <hr>
-<h3>1:27 – 1:34 | Partie E — Observabilité, versionnage des prompts, CI/CD</h3>
+<h3>1:27 – 1:34 | Partie D-ter — Souveraineté &amp; architecture d’entreprise (7 min)</h3>
+<p><strong>Pourquoi l’ajouter ici.</strong> La quantization répond à la question « puis-je héberger ? ». La souveraineté répond à la question suivante : « <strong>qu’est-ce que je dois maîtriser pour que l’entreprise accepte de dépendre de cette IA ?</strong> » Le bon cadrage vient de Palantir (2026) : la souveraineté institutionnelle ne se résume pas à un contrat de confidentialité. Elle se conçoit en couches — données, modèles, calcul, contrôle — et chaque couche doit être choisie selon la sensibilité réelle du workload.</p>
+<p><strong>1. ZDR n’est pas un slogan marketing.</strong> Zero Data Retention (ZDR, absence de rétention des données) signifie : le fournisseur ne conserve pas les prompts, réponses, pièces jointes, ni idéalement les <strong>métadonnées</strong> exploitables (identifiants, horaires, volumes, traces fines). C’est mieux qu’une API standard, mais ce n’est pas équivalent à un environnement possédé. Formule à donner : « ZDR réduit l’exposition ; il ne vous donne pas la souveraineté complète. »</p>
+<img src="/assets/palantir/diagram-p06.png" alt="Comparaison Zero Data Retention et API standard">
+<p><em>Source : Palantir — Institutional Sovereignty in the Age of AI (2026)</em></p>
+<p><strong>2. Décider par sensibilité de workload.</strong> Faites dessiner un arbre simple : données publiques → API standard possible ; données internes non critiques → cloud entreprise avec ZDR ; données clients sensibles / réglementées → ZDR strict ou confidential computing ; secret industriel, défense, santé critique → environnement possédé ou isolé. Le réflexe professionnel n’est pas « tout on-prem » ni « tout cloud » : c’est la <strong>classification par charge de travail</strong>.</p>
+<img src="/assets/palantir/diagram-p07.png" alt="Arbre de décision IA par sensibilité de workload">
+<p><em>Source : Palantir — Institutional Sovereignty in the Age of AI (2026)</em></p>
+<p><strong>3. L’assurance structurelle vaut mieux que l’assurance contractuelle.</strong> Présentez l’échelle de confiance, du plus souverain au moins souverain : <strong>owned / air-gapped</strong> (matériel possédé, isolé), puis <strong>attested TEE</strong> (Trusted Execution Environment, environnement d’exécution de confiance avec attestation cryptographique), puis <strong>cloud ZDR</strong>, puis <strong>API standard</strong>. Un contrat promet ; une architecture limite techniquement ce qui peut arriver. Le confidential computing est le compromis moderne : si vous louez du calcul, vous exigez une attestation prouvant que le code et l’environnement exécutés sont bien ceux prévus.</p>
+<img src="/assets/palantir/diagram-p15.png" alt="Échelle d'assurance structurelle pour le calcul IA">
+<p><em>Source : Palantir — Institutional Sovereignty in the Age of AI (2026)</em></p>
+<p><strong>4. Lien direct avec la quantization.</strong> L’auto-hébergement n’est viable que si le modèle tient sur le matériel que vous contrôlez. La quantization (Q4/Q5/Q8) transforme donc une contrainte de souveraineté en architecture possible : un modèle open-weights fine-tuné, quantifié, servi sur GPU possédé ou Mac à mémoire unifiée, avec logs et permissions internes. Ce n’est pas toujours le bon choix — coût fixe, expertise, opérations — mais pour certains workloads, c’est la seule réponse défendable.</p>
+<img src="/assets/palantir/diagram-p08.png" alt="Architecture IA souveraine en trois couches">
+<p><em>Source : Palantir — Institutional Sovereignty in the Age of AI (2026)</em></p>
+<p><strong>Phrase de synthèse :</strong> « Plus le risque métier est élevé, plus vous devez remplacer la confiance déclarative par du contrôle technique : rétention nulle, calcul attesté, matériel possédé, et capacité à changer de modèle. »</p>
+<hr>
+<h3>1:34 – 1:41 | Partie E — Observabilité, versionnage des prompts, CI/CD</h3>
 <p><strong>Concepts :</strong></p>
 <ol>
 <li><strong>Journaliser chaque requête/réponse</strong> (slide 19) : horodatage, identifiant de requête, version du prompt, modèle utilisé, tokens entrée/sortie, latence, statut. Sans journal, le premier « ça ne marche pas » d’un utilisateur est indiagnosticable. Attention RGPD (Règlement Général sur la Protection des Données) : définir la durée de rétention et anonymiser/pseudonymiser si les prompts contiennent des données personnelles.</li>
@@ -377,7 +399,7 @@ ollama run llama3:8b-instruct-q4_K_M &quot;Explique la quantization en 2 phrases
 <p><strong>Démo web :</strong> maquette du dashboard — montrez les métriques qui bougent, le p95 qui décroche, l’alerte budget qui passe à l’orange. Demandez : « Quelle métrique regarderiez-vous en premier lundi matin ? »</p>
 <p><strong>Lien avec les sessions précédentes :</strong> rappelez que la suite d’évaluations a été construite conceptuellement dans les sessions consacrées à la qualité des prompts — ici, on l’<strong>automatise</strong>.</p>
 <hr>
-<h3>1:34 – 1:45 | Exercice 2 — Architecture de déploiement (11 min)</h3>
+<h3>1:41 – 1:49 | Exercice 2 — Architecture de déploiement (8 min)</h3>
 <p><strong>Organisation :</strong> mêmes binômes. Cahier des charges dans la feuille d’exercices (trois scénarios au choix : chatbot RH interne, API de résumé de documents à fort volume, assistant temps réel côté client). Le constructeur d’architecture de la page web sert de support visuel : glisser les composants (passerelle API, fournisseur LLM, cache, file d’attente, base de données) et lire l’estimation de latence.</p>
 <p><strong>Ce que vous évaluez en circulant :</strong></p>
 <ul>
@@ -388,7 +410,7 @@ ollama run llama3:8b-instruct-q4_K_M &quot;Explique la quantization en 2 phrases
 </ul>
 <p><strong>Restitution (3 min) :</strong> un binôme présente son architecture ; la salle challenge. Vous jouez l’avocat du diable : « Que se passe-t-il si le fournisseur LLM tombe 10 minutes ? » (Réponses attendues : retry, message dégradé, file d’attente qui absorbe, éventuellement fournisseur de secours.)</p>
 <hr>
-<h3>1:45 – 1:53 | Partie F — Patrons de déploiement, sécurité, montée en charge</h3>
+<h3>1:49 – 1:53 | Partie F — Patrons de déploiement, sécurité, montée en charge</h3>
 <p>Cette partie est volontairement dense et rapide — l’Exercice 2 a déjà fait manipuler les concepts.</p>
 <ol>
 <li><strong>Trois patrons de déploiement</strong> (slide 24) :
