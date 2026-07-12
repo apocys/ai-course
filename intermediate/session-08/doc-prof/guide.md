@@ -229,25 +229,37 @@ Le suffixe `q4_K_M` se lit : **4 bits**, variante « K » (quantization par bloc
 
 **1. ZDR n'est pas un slogan marketing.** Zero Data Retention (ZDR, absence de rétention des données) signifie : le fournisseur ne conserve pas les prompts, réponses, pièces jointes, ni idéalement les **métadonnées** exploitables (identifiants, horaires, volumes, traces fines). C'est mieux qu'une API standard, mais ce n'est pas équivalent à un environnement possédé. Formule à donner : « ZDR réduit l'exposition ; il ne vous donne pas la souveraineté complète. »
 
-<img src="/assets/palantir/diagram-p06.png" alt="Comparaison Zero Data Retention et API standard">
+<img src="../../../assets/palantir/diagram-p06.png" alt="Comparaison Zero Data Retention et API standard">
 
 _Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
 
 **2. Décider par sensibilité de workload.** Faites dessiner un arbre simple : données publiques → API standard possible ; données internes non critiques → cloud entreprise avec ZDR ; données clients sensibles / réglementées → ZDR strict ou confidential computing ; secret industriel, défense, santé critique → environnement possédé ou isolé. Le réflexe professionnel n'est pas « tout on-prem » ni « tout cloud » : c'est la **classification par charge de travail**.
 
-<img src="/assets/palantir/diagram-p07.png" alt="Arbre de décision IA par sensibilité de workload">
+<img src="../../../assets/palantir/diagram-p07.png" alt="Arbre de décision IA par sensibilité de workload">
 
 _Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
 
 **3. L'assurance structurelle vaut mieux que l'assurance contractuelle.** Présentez l'échelle de confiance, du plus souverain au moins souverain : **owned / air-gapped** (matériel possédé, isolé), puis **attested TEE** (Trusted Execution Environment, environnement d'exécution de confiance avec attestation cryptographique), puis **cloud ZDR**, puis **API standard**. Un contrat promet ; une architecture limite techniquement ce qui peut arriver. Le confidential computing est le compromis moderne : si vous louez du calcul, vous exigez une attestation prouvant que le code et l'environnement exécutés sont bien ceux prévus.
 
-<img src="/assets/palantir/diagram-p15.png" alt="Échelle d'assurance structurelle pour le calcul IA">
+<img src="../../../assets/palantir/diagram-p15.png" alt="Échelle d'assurance structurelle pour le calcul IA">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+Concrètement, le workflow d'attestation se déroule en quatre temps : soumission chiffrée du workload, exécution dans le TEE, signature de l'attestation par le matériel, puis vérification de la preuve avant d'accepter le résultat. Montrez le schéma : c'est ce circuit qui remplace la confiance contractuelle par une preuve cryptographique.
+
+<img src="../../../assets/palantir/diagram-p17.png" alt="Workflow d'attestation matérielle : soumission chiffrée, exécution TEE, signature, vérification">
 
 _Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
 
 **4. Lien direct avec la quantization.** L'auto-hébergement n'est viable que si le modèle tient sur le matériel que vous contrôlez. La quantization (Q4/Q5/Q8) transforme donc une contrainte de souveraineté en architecture possible : un modèle open-weights fine-tuné, quantifié, servi sur GPU possédé ou Mac à mémoire unifiée, avec logs et permissions internes. Ce n'est pas toujours le bon choix — coût fixe, expertise, opérations — mais pour certains workloads, c'est la seule réponse défendable.
 
-<img src="/assets/palantir/diagram-p08.png" alt="Architecture IA souveraine en trois couches">
+<img src="../../../assets/palantir/diagram-p08.png" alt="Architecture IA souveraine en trois couches">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+Pour les participants qui veulent la vue complète, montrez la pile on-prem de bout en bout : GPUs possédés → modèles auto-hébergés → couche de contrôle (permissions, logs) → ontologie métier → utilisateurs et agents. Chaque couche répond à une question de souveraineté différente.
+
+<img src="../../../assets/palantir/diagram-p16.png" alt="Pile d'architecture on-prem : du matériel possédé aux utilisateurs et agents">
 
 _Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
 

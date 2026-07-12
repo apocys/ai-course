@@ -199,7 +199,7 @@ Séquence rapide, très outillée :
 
 **1. Les incitations des fournisseurs ne sont pas les vôtres.** Un fournisseur de modèle gagne à centraliser l'usage, capter les retours, augmenter le volume et rendre le changement coûteux. Ce n'est pas « malveillant » ; c'est son modèle économique. Pour l'entreprise, le risque est le modèle *extraction-prone* : toute l'intelligence métier — prompts, exemples, corrections, traces d'usage, décisions d'experts — part vers une couche qu'elle ne contrôle pas. À long terme, ce savoir-faire vaut parfois plus que le modèle lui-même.
 
-<img src="/assets/palantir/diagram-p10.png" alt="Capture du savoir-faire versus modèle possédé">
+<img src="../../../assets/palantir/diagram-p10.png" alt="Capture du savoir-faire versus modèle possédé">
 
 _Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
 
@@ -207,13 +207,25 @@ _Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
 
 **3. Le flywheel à posséder est celui du contexte.** Les modèles de base se banalisent. Le vrai moat (avantage défendable) d'une entreprise devient son ontologie : objets métier, permissions, workflows, historiques de décisions, évaluations, corrections humaines. Chaque interaction doit enrichir ce contexte — pas seulement consommer des tokens. C'est le **context flywheel** : plus le système travaille, mieux l'entreprise formalise son propre savoir.
 
-<img src="/assets/palantir/diagram-p25.png" alt="Context flywheel : le contexte comme avantage compétitif">
+<img src="../../../assets/palantir/diagram-p25.png" alt="Context flywheel : le contexte comme avantage compétitif">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+Le mécanisme sous-jacent est un cercle vertueux : l'usage produit du signal (corrections, choix, traces), le signal devient du savoir-faire formalisé, et ce savoir-faire améliore le système — ce qui génère plus d'usage. La question de gouvernance : « ce flywheel tourne-t-il chez nous, ou chez notre fournisseur ? »
+
+<img src="../../../assets/palantir/diagram-p12.png" alt="Model flywheel : usage, signal, savoir-faire, amélioration">
 
 _Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
 
 **4. Audit complet ou gouvernance fictive.** La gouvernance de la Session 10 devient réelle seulement si l'on peut répondre à ces questions : qui a demandé quoi ? quel modèle a répondu ? avec quel contexte ? quelles données ont quitté l'entreprise ? quel humain a validé ? quelle règle de permission a été appliquée ? Les logs ne sont donc pas un détail DevOps : ce sont les preuves de responsabilité.
 
-<img src="/assets/palantir/diagram-p22.png" alt="Flux d'audit et de journalisation complet pour IA d'entreprise">
+<img src="../../../assets/palantir/diagram-p22.png" alt="Flux d'audit et de journalisation complet pour IA d'entreprise">
+
+_Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
+
+**5. Des permissions granulaires, pour les humains ET pour les agents.** L'audit répond à « que s'est-il passé ? » ; les permissions répondent à « qu'est-ce qui a le droit de se passer ? ». Dans un système d'entreprise mature, un agent IA reçoit des droits d'accès aussi fins qu'un employé : ligne par ligne, colonne par colonne sur les données sensibles. Un agent RH ne voit pas les salaires s'il n'en a pas besoin — exactement comme un humain.
+
+<img src="../../../assets/palantir/diagram-p11.png" alt="Matrice de permissions granulaires : humains et agents sur un même jeu de données">
 
 _Source : Palantir — Institutional Sovereignty in the Age of AI (2026)_
 
