@@ -4,7 +4,7 @@
 **Instructeur :** Yann Isola
 **Session :** 1 / Module 1
 
-Trois exercices de difficulté croissante. Les corrigés détaillés figurent après chaque exercice — ne les consultez qu'après avoir cherché !
+Quatre exercices de difficulté croissante. Les corrigés détaillés figurent après chaque exercice — ne les consultez qu'après avoir cherché !
 
 ---
 
@@ -179,6 +179,48 @@ Vous êtes consultant·e IA. Six clients vous exposent leur situation. Pour chac
 *Recommandation :* mesurer le ratio tokens/mot réel par langue, compresser les instructions système (voire les garder en anglais si acceptable), comparer les fournisseurs — certains tokeniseurs récents sont plus efficaces sur les langues européennes (⚠ évolutif).
 
 **Barème indicatif (pour correction en groupe) :** 1 point par notion correctement identifiée, 1 point par diagnostic exact, 1 point par recommandation actionnable — 18 points au total. À partir de 13/18 : très bonne maîtrise du module.
+
+---
+
+## Exercice 4 — Le tri du web 🍷 (application · Partie E-bis)
+
+**Difficulté :** ★★☆
+**Durée :** 8 minutes (5 min de tri + 3 min de mise en commun) — peut se faire en devoir maison.
+**Format :** en binôme.
+
+### Contexte
+
+Vous êtes data curator chez un laboratoire d'IA. Le pipeline de type FineWeb vu en Partie E-bis vient de crawler les 5 documents ci-dessous. Pour chacun, décidez : **GARDER**, **FILTRER** (en précisant quel filtre le rejette), ou **DÉDUPLIQUER**. Justifiez en une phrase.
+
+**Document 1**
+> Accueil | Produits | À propos | Contact | Connexion | Panier (0) | Mentions légales | Politique cookies | Accepter | Refuser | Paramétrer
+
+**Document 2**
+> La photosynthèse est le processus par lequel les plantes convertissent l'énergie lumineuse en énergie chimique. Dans les chloroplastes, la chlorophylle absorbe la lumière, ce qui déclenche une chaîne de réactions transformant l'eau et le dioxyde de carbone en glucose et en oxygène.
+
+**Document 3**
+> La photosynthèse est le processus par lequel les plantes convertissent l'énergie lumineuse en énergie chimique. Dans les chloroplastes, la chlorophylle absorbe la lumière, ce qui declenche une chaine de réactions transformant l'eau et le CO2 en glucose et en oxygène.
+> *(publié sur un agrégateur, source différente du Document 2)*
+
+**Document 4**
+> meilleur vpn 2024 vpn pas cher vpn gratuit vpn rapide vpn streaming vpn netflix vpn france vpn comparatif vpn promo vpn test vpn avis vpn top 10 vpn
+
+**Document 5**
+> Lorem ipsum dolor sit amet, consectetur adipiscing elit. { padding: 0; margin: 0; } function initCarousel() { return true; }
+
+### ✅ Corrigé — Exercice 4
+
+**Document 1 — FILTRER (filtre qualité / heuristiques).** Pur boilerplate de navigation : lignes très courtes, aucune ponctuation terminale, aucun contenu informatif. C'est exactement ce que l'extraction WARC + trafilatura et les filtres type « fraction de lignes courtes » éliminent — et ce que les fichiers WET laissaient passer (d'où leurs 25 % de tokens en trop).
+
+**Document 2 — GARDER.** Texte informatif, bien formé, autonome — et à forte valeur éducative : un classifieur type FineWeb-Edu le noterait ≥ 3/5. C'est le profil de page qui fait monter MMLU et ARC.
+
+**Document 3 — DÉDUPLIQUER.** Quasi-copie du Document 2 (quelques accents et « CO2 » changés) : similarité largement au-dessus du seuil ~75 % visé par MinHash, qui compare des empreintes floues de 5-grammes — précisément pour attraper les copies *imparfaites* qu'une comparaison exacte raterait. On garde UN exemplaire (le 2), on retire l'autre.
+
+**Document 4 — FILTRER (filtre qualité / répétition).** Spam SEO : liste de mots-clés sans phrases, répétition massive du même terme, pas de ponctuation. Rejeté par les filtres de répétition et de ponctuation terminale — le type même de contenu que l'inspection visuelle des données de mauvaise qualité révèle (« ads, lists of keywords »).
+
+**Document 5 — FILTRER (filtres type C4).** « Lorem ipsum » et accolades `{` sont deux filtres explicites hérités de C4 : texte de remplissage et code/CSS n'apprennent rien d'utile à un modèle de LANGUE dans un corpus généraliste (le code s'entraîne à part, sur des corpus dédiés).
+
+**Question bonus pour la mise en commun :** « Pourquoi ne pas simplement demander à des humains de trier ? » → À 15 000 milliards de tokens, c'est matériellement impossible : d'où les heuristiques, puis l'étape suivante — des classifieurs IA entraînés sur un petit échantillon annoté (500 000 pages pour FineWeb-Edu) et appliqués à tout le corpus.
 
 ---
 

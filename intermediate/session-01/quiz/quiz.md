@@ -2,9 +2,9 @@
 
 **Programme :** Applied AI — Niveau Intermédiaire
 **Instructeur :** Yann Isola
-**Format :** 10 questions à choix multiples — une seule bonne réponse par question.
-**Durée conseillée :** 15 minutes en autonomie, ou 4–5 questions sélectionnées à main levée en fin de session.
-**Seuil de réussite conseillé :** 7/10.
+**Format :** 12 questions à choix multiples — une seule bonne réponse par question.
+**Durée conseillée :** 18 minutes en autonomie, ou 4–5 questions sélectionnées à main levée en fin de session.
+**Seuil de réussite conseillé :** 8/12.
 
 ---
 
@@ -148,17 +148,45 @@ Avant 2017, les réseaux récurrents (RNN — Recurrent Neural Networks, réseau
 
 ---
 
+### Question 11 — (Compréhension) La matière première des LLM
+
+Dans le pipeline de données de type FineWeb présenté en session (celui que reprend Andrej Karpathy dans sa vidéo de référence), quel est l'ordre correct des étapes pour passer du web brut au dataset de pré-entraînement ?
+
+- A. Tokenisation → crawl → filtrage → entraînement
+- B. Crawl (CommonCrawl) → extraction du texte du HTML → filtrage (langue, qualité) → déduplication
+- C. Déduplication → crawl → annotation humaine de chaque page → extraction
+- D. Filtrage → tokenisation → crawl → déduplication
+
+**✅ Réponse : B.**
+**Explication :** On part de crawls du web (CommonCrawl : 200–400 TiB de HTML par crawl ⚠), on extrait le texte utile du HTML, on filtre (blocklist d'URL, langue, heuristiques de qualité), puis on déduplique (MinHash). Résultat pour FineWeb : 15 000 milliards de tokens, 44 To. La tokenisation intervient après, au moment de préparer l'entraînement ; et aucune annotation humaine page par page n'est possible à cette échelle.
+
+---
+
+### Question 12 — (Analyse) Le paradoxe de la déduplication
+
+Les auteurs de FineWeb ont comparé deux stratégies : dédupliquer l'ensemble des 96 crawls globalement, ou dédupliquer chaque crawl indépendamment. Qu'ont-ils constaté ?
+
+- A. La déduplication globale donne de meilleurs modèles, car elle supprime plus de doublons
+- B. Les deux stratégies donnent des résultats identiques, la déduplication ne sert à rien
+- C. La déduplication crawl par crawl donne de meilleurs modèles : la version globale sur-représentait les vieilles données de mauvaise qualité
+- D. La déduplication globale est meilleure mais trop chère, ils ont donc choisi la version par crawl par économie
+
+**✅ Réponse : C.**
+**Explication :** Résultat contre-intuitif vérifié par ablations (petits modèles jumeaux comparés sur les mêmes benchmarks) : la dédup globale (4 000 Mds de tokens) produisait des modèles moins bons que la dédup par crawl (20 000 Mds), car sur les vieux crawls elle conservait surtout du contenu de piètre qualité — les 10 % « gardés » y étaient pires que les 90 % supprimés. Leçon de la Partie E-bis : en curation de données, on ne se fie pas à l'intuition, on mesure.
+
+---
+
 ## Grille de correction rapide
 
-| Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 |
-|----|----|----|----|----|----|----|----|----|-----|
-| B  | C  | B  | B  | B  | C  | C  | A  | B  | C   |
+| Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Q12 |
+|----|----|----|----|----|----|----|----|----|-----|-----|-----|
+| B  | C  | B  | B  | B  | C  | C  | A  | B  | C   | B   | C   |
 
 **Interprétation des scores :**
-- **9–10 :** maîtrise complète — prêt·e pour la Session 2.
-- **7–8 :** acquis solides — relire les explications des questions ratées.
-- **5–6 :** revoir les sections correspondantes du support ; refaire les exercices 1 et 3.
-- **< 5 :** reprendre la page interactive et le support de session avant la Session 2 ; ne pas hésiter à contacter l'instructeur.
+- **11–12 :** maîtrise complète — prêt·e pour la Session 2.
+- **8–10 :** acquis solides — relire les explications des questions ratées.
+- **6–7 :** revoir les sections correspondantes du support ; refaire les exercices 1 et 3.
+- **< 6 :** reprendre la page interactive et le support de session avant la Session 2 ; ne pas hésiter à contacter l'instructeur.
 
 ---
 

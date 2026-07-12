@@ -48,18 +48,19 @@ Répétez cette idée sous différentes formes tout au long de la session. C'est
 | Horaire | Durée | Séquence | Support |
 |---|---|---|---|
 | 0:00 – 0:05 | 5 min | Accueil, objectifs, plan de la session | Slides 1–2 |
-| 0:05 – 0:20 | 15 min | **Partie A — Histoire : des règles aux transformers** | Slides 3–7 |
-| 0:20 – 0:40 | 20 min | **Partie B — Tokenisation** | Slides 8–12 + démo web |
-| 0:40 – 0:50 | 10 min | **Exercice 1 : Exploration de la tokenisation** | Feuille d'exercices |
-| 0:50 – 1:05 | 15 min | **Partie C — Embeddings** | Slides 13–16 + démo web |
-| 1:05 – 1:10 | 5 min | ☕ Pause courte | — |
-| 1:10 – 1:25 | 15 min | **Partie D — Attention** | Slides 17–20 + démo web |
-| 1:25 – 1:33 | 8 min | **Exercice 2 : Le jeu des analogies** | Feuille d'exercices |
-| 1:33 – 1:48 | 15 min | **Partie E — Pipeline d'entraînement & inférence** | Slides 21–25 |
-| 1:48 – 1:53 | 5 min | **Partie F — Lois d'échelle** | Slides 26–27 |
+| 0:05 – 0:18 | 13 min | **Partie A — Histoire : des règles aux transformers** | Slides 3–7 |
+| 0:18 – 0:38 | 20 min | **Partie B — Tokenisation** | Slides 8–12 + démo web |
+| 0:38 – 0:47 | 9 min | **Exercice 1 : Exploration de la tokenisation** | Feuille d'exercices |
+| 0:47 – 1:00 | 13 min | **Partie C — Embeddings** | Slides 13–16 + démo web |
+| 1:00 – 1:05 | 5 min | ☕ Pause courte | — |
+| 1:05 – 1:19 | 14 min | **Partie D — Attention** | Slides 17–20 + démo web |
+| 1:19 – 1:25 | 6 min | **Exercice 2 : Le jeu des analogies** | Feuille d'exercices |
+| 1:25 – 1:39 | 14 min | **Partie E — Pipeline d'entraînement & inférence** | Slides 21–25 |
+| 1:39 – 1:49 | 10 min | **Partie E-bis — Dans les coulisses : le pipeline de données (Karpathy)** | Slides 25a–25c |
+| 1:49 – 1:53 | 4 min | **Partie F — Lois d'échelle** | Slides 26–27 |
 | 1:53 – 2:00 | 7 min | Quiz éclair + Exit Tickets + annonce Session 2 | Slides 28–30 |
 
-**Note de flexibilité :** si vous prenez du retard, l'Exercice 2 peut être raccourci à 5 minutes (faire seulement 2 analogies en collectif) et l'Exercice 3 devient un devoir à la maison. Ne sacrifiez JAMAIS la Partie E (pipeline d'entraînement) : c'est la partie la plus réutilisée dans les sessions suivantes.
+**Note de flexibilité :** si vous prenez du retard, l'Exercice 2 peut être raccourci à 5 minutes (faire seulement 2 analogies en collectif) et l'Exercice 3 devient un devoir à la maison. La Partie E-bis peut être compressée à 6 minutes (points 1, 4, 7 et 8 seulement). Ne sacrifiez JAMAIS la Partie E (pipeline d'entraînement) : c'est la partie la plus réutilisée dans les sessions suivantes.
 
 ---
 
@@ -75,7 +76,7 @@ Répétez cette idée sous différentes formes tout au long de la session. C'est
 
 ---
 
-### 0:05 – 0:20 | Partie A — Histoire : des règles aux transformers
+### 0:05 – 0:18 | Partie A — Histoire : des règles aux transformers
 
 **Concepts clés :** systèmes à règles → ML (Machine Learning, apprentissage automatique) classique → deep learning (apprentissage profond) → transformers (2017).
 
@@ -103,7 +104,7 @@ Réponse : oui. GPT signifie Generative Pre-trained Transformer (transformeur g�
 
 ---
 
-### 0:20 – 0:40 | Partie B — Tokenisation
+### 0:18 – 0:38 | Partie B — Tokenisation
 
 **Concept clé :** le modèle découpe le texte en *tokens* — des fragments d'environ 3 à 4 caractères en moyenne (⚠ moyenne indicative pour l'anglais ; en français, souvent un peu plus de tokens par mot). Ce ne sont ni des mots, ni des lettres.
 
@@ -130,7 +131,7 @@ Réponse : oui, généralement — les tokeniseurs sont majoritairement optimis�
 
 ---
 
-### 0:40 – 0:50 | Exercice 1 — Exploration de la tokenisation
+### 0:38 – 0:47 | Exercice 1 — Exploration de la tokenisation
 
 Voir la feuille d'exercices (`exercises/exercises.md`, Exercice 1). Les participants utilisent la démo web (onglet « Tokeniseur ») ou un tokeniseur en ligne.
 
@@ -142,7 +143,7 @@ Voir la feuille d'exercices (`exercises/exercises.md`, Exercice 1). Les particip
 
 ---
 
-### 0:50 – 1:05 | Partie C — Embeddings
+### 0:47 – 1:00 | Partie C — Embeddings
 
 **Concept clé :** chaque token est converti en un vecteur (une liste de nombres). Les tokens de sens proche occupent des positions proches dans cet espace. Le sens devient de la géométrie.
 
@@ -168,7 +169,7 @@ Réponse : plus puissant. Un dictionnaire de synonymes est binaire (synonyme ou 
 
 ---
 
-### 1:10 – 1:25 | Partie D — Attention
+### 1:05 – 1:19 | Partie D — Attention
 
 **Concept clé :** chaque token évalue dynamiquement la pertinence de tous les autres tokens du contexte, et ajuste sa représentation en conséquence.
 
@@ -194,7 +195,7 @@ Réponse honnête à donner : « C'est du calcul — des multiplications de matr
 
 ---
 
-### 1:25 – 1:33 | Exercice 2 — Le jeu des analogies
+### 1:19 – 1:25 | Exercice 2 — Le jeu des analogies
 
 Voir feuille d'exercices, Exercice 2. En binômes, 6 minutes + 2 minutes de correction collective.
 
@@ -202,7 +203,7 @@ Voir feuille d'exercices, Exercice 2. En binômes, 6 minutes + 2 minutes de corr
 
 ---
 
-### 1:33 – 1:48 | Partie E — Pipeline d'entraînement & inférence
+### 1:25 – 1:39 | Partie E — Pipeline d'entraînement & inférence
 
 **Concepts clés :** pré-entraînement → post-entraînement (dont RLHF) → fine-tuning ; puis distinction entraînement/inférence ; l'inférence est limitée par la bande passante mémoire.
 
@@ -227,12 +228,48 @@ Voir feuille d'exercices, Exercice 2. En binômes, 6 minutes + 2 minutes de corr
 **Question fréquente n°7 :** *« Le modèle apprend-il de mes conversations ? »*
 Réponse : « Pas pendant l'inférence — les paramètres sont figés. Votre conversation tient dans la fenêtre de contexte, une mémoire de travail temporaire. Selon les fournisseurs et vos réglages, vos conversations peuvent en revanche être collectées pour de FUTURS entraînements (⚠ politiques variables selon fournisseurs et offres — point important en entreprise, on y reviendra dans la session gouvernance/sécurité). »
 
+**Transition vers la Partie E-bis :**
+> « On vient de voir COMMENT on entraîne. Question que personne ne pose et qui décide pourtant de tout : on l'entraîne sur QUOI, exactement ? Descendons dans la cave. »
+
+---
+
+### 1:39 – 1:49 | Partie E-bis — Dans les coulisses : le pipeline de données (d'après Karpathy)
+
+**Concepts clés :** d'où viennent réellement les données de pré-entraînement ; le pipeline CommonCrawl → extraction → filtrage → déduplication ; « bonne donnée » se mesure par ablations, pas à l'œil ; la qualité du dataset est le plafond de qualité du modèle.
+
+**Pourquoi cette partie.** Dans sa vidéo de référence *Deep Dive into LLMs like ChatGPT* (environ 6 heures, 2025), Andrej Karpathy — cofondateur d'OpenAI, ex-directeur IA de Tesla — commence non pas par l'architecture, mais par les **données**. Toute sa partie « pré-entraînement » s'appuie sur un travail public de HuggingFace : le dataset FineWeb et son rapport technique. C'est l'une des rares fenêtres ouvertes sur ce que les laboratoires gardent secret : la recette des données. Cette partie donne à vos participants ce que 99 % des utilisateurs de ChatGPT ignorent.
+
+**Quoi dire — le voyage d'une page web jusqu'au modèle :**
+
+1. **La source : CommonCrawl.** « D'où vient le texte ? Presque tout le monde part de la même source : CommonCrawl, une organisation à but non lucratif qui parcourt le web depuis 2007 et publie un nouveau crawl tous les 1 à 2 mois — environ 200 à 400 TiB de HTML brut par crawl, soit de l'ordre de 2,7 milliards de pages web pour un crawl récent (⚠ chiffres 2024, en croissance). FineWeb est bâti sur 96 crawls. Analogie : CommonCrawl est la vendange — tout ce que la vigne a donné, grappes magnifiques et raisins pourris mélangés. Le travail qui suit, c'est la vinification. » (Le rapport s'appelle d'ailleurs *decanting the web* — décanter le web.)
+
+2. **Extraire le texte du HTML.** « Une page web, c'est 90 % de bruit : menus, bandeaux cookies, publicités. Première étape : extraire le texte utile du HTML brut (format WARC) avec un outil dédié. Découverte de FineWeb : la version texte “toute prête” fournie par CommonCrawl (fichiers WET) donne un dataset 25 % plus GROS… et nettement PIRE : le surplus, c'est du boilerplate de navigation. Première leçon contre-intuitive : **plus de données ≠ mieux**. »
+
+3. **Filtrer.** « Ensuite, on jette — massivement : blocklist d'URL (contenus adultes), classifieur de langue (on ne garde que les pages détectées anglaises avec un score ≥ 0,65 pour FineWeb v1), filtres de qualité heuristiques : trop de lignes répétées, lignes trop courtes, pages sans ponctuation, listes de mots-clés SEO… Après ce premier tri : environ 36 000 milliards de tokens. »
+
+4. **Dédupliquer — et la surprise.** « Le web est plein de copies : miroirs, agrégateurs, pages modèles. On déduplique avec MinHash, une technique d'empreintes floues qui repère les documents similaires à ~75 % ou plus. Et là, résultat qui a surpris les auteurs eux-mêmes : dédupliquer TOUT le corpus globalement (résultat : 4 000 milliards de tokens) donne un modèle PIRE que dédupliquer chaque crawl indépendamment (20 000 milliards de tokens). Pourquoi ? La déduplication globale supprimait surtout du bon contenu récurrent et sur-représentait mécaniquement les vieilles données de mauvaise qualité — sur le plus vieux crawl testé, les 10 % “conservés” étaient pires que les 90 % supprimés ! Deuxième leçon : **en données, l'intuition ne suffit pas — il faut mesurer**. »
+
+5. **Mesurer : la méthode des ablations.** « Justement, comment sait-on qu'une version du dataset est “meilleure” ? On ne le voit pas à l'œil. La méthode : entraîner des petits modèles jumeaux (1,8 milliard de paramètres, ~28 milliards de tokens chacun) sur chaque variante du dataset — seule la donnée change — puis les comparer sur des benchmarks à signal précoce (HellaSwag, MMLU, ARC, PIQA…). Chaque choix du pipeline a été validé ainsi. C'est de la science expérimentale appliquée à la donnée : hypothèse → ablation → mesure. »
+
+6. **Le résultat : FineWeb.** « Au bout du pipeline : **15 000 milliards de tokens, 44 To de texte** — l'un des meilleurs datasets ouverts de pré-entraînement. Ordre de grandeur à faire sentir : c'est des dizaines de millions de fois *Guerre et Paix*. »
+
+7. **FineWeb-Edu — l'IA qui trie pour l'IA.** « Dernière astuce, la plus moderne : et si on ne gardait que les pages *éducatives* ? On demande à un grand modèle (Llama-3-70B) de noter 500 000 pages de 0 à 5 sur leur valeur pédagogique, puis on entraîne un petit classifieur rapide sur ces annotations, et on l'applique aux 15 000 milliards de tokens (coût : ~6 000 heures de GPU H100). En gardant les notes ≥ 3 : FineWeb-Edu, 1 300 milliards de tokens “très éducatifs”, qui surpasse tous les datasets web ouverts sur les benchmarks de connaissance (MMLU, ARC, OpenBookQA). C'est exactement la technique — jusque-là secrète — utilisée pour Llama 3 et Phi-3 : **une IA filtre les données de la suivante**. »
+
+8. **Le message de Karpathy.** « Retenez sa formule : un LLM, c'est une **compression avec perte d'Internet**. Quand ChatGPT vous répond, il restitue statistiquement ce web décanté. Conséquence directe pour vous : la qualité du dataset EST le plafond de qualité du modèle — aucune architecture ne rattrape des données médiocres. Et c'est aussi vrai à VOTRE échelle : vos projets RAG et fine-tuning obéiront à la même loi. Garbage in, garbage out — à l'échelle du web. »
+
+**Point de vigilance à mentionner si le temps le permet :** les crawls récents contiennent de plus en plus de texte généré par IA (les auteurs le mesurent par la fréquence de mots fétiches de ChatGPT comme *delve* ou *rich tapestry*, en forte hausse depuis 2023). À petite échelle cela ne dégrade pas les performances, mais la question de l'auto-contamination du web reste ouverte (⚠ sujet en évolution).
+
+**Question fréquente n°7-bis :** *« Mes pages web / mes posts sont donc dans ChatGPT ? »*
+Réponse : « Si vos pages sont publiques et crawlables, très probablement oui, dans une certaine mesure — c'est tout l'enjeu des débats juridiques en cours sur le droit d'auteur et des fichiers robots.txt qui bloquent désormais les crawlers d'IA (⚠ paysage juridique mouvant). Nous y reviendrons dans la session gouvernance. »
+
+**Sources :** Andrej Karpathy — *Deep Dive into LLMs like ChatGPT* (2025) ; Penedo et al., *FineWeb: decanting the web for the finest text data at scale* (HuggingFace, NeurIPS 2024) — <https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1>
+
 **Transition vers la Partie F :**
 > « Dernière pièce du puzzle : pourquoi les modèles deviennent-ils meilleurs d'année en année ? Est-ce de la chance ? Non — c'est prévisible. Littéralement. »
 
 ---
 
-### 1:48 – 1:53 | Partie F — Lois d'échelle (scaling laws)
+### 1:49 – 1:53 | Partie F — Lois d'échelle (scaling laws)
 
 **Concept clé :** la performance des modèles s'améliore de façon régulière et *prévisible* quand on augmente trois ingrédients : les données, le calcul, les paramètres.
 

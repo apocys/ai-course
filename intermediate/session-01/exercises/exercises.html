@@ -86,7 +86,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <p><strong>Programme :</strong> Applied AI — Niveau Intermédiaire
 <strong>Instructeur :</strong> Yann Isola
 <strong>Session :</strong> 1 / Module 1</p>
-<p>Trois exercices de difficulté croissante. Les corrigés détaillés figurent après chaque exercice — ne les consultez qu’après avoir cherché !</p>
+<p>Quatre exercices de difficulté croissante. Les corrigés détaillés figurent après chaque exercice — ne les consultez qu’après avoir cherché !</p>
 <hr>
 <h2>Exercice 1 — Safari tokens 🔍 (pratique)</h2>
 <p><strong>Difficulté :</strong> ★☆☆
@@ -250,6 +250,41 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <em>Diagnostic :</em> aucune facturation cachée : les tokeniseurs, optimisés sur des corpus majoritairement anglophones, découpent le français et surtout le polonais en davantage de tokens à contenu égal (⚠ ratio variable selon les tokeniseurs). Facturé au token, le même volume coûte donc plus cher.
 <em>Recommandation :</em> mesurer le ratio tokens/mot réel par langue, compresser les instructions système (voire les garder en anglais si acceptable), comparer les fournisseurs — certains tokeniseurs récents sont plus efficaces sur les langues européennes (⚠ évolutif).</p>
 <p><strong>Barème indicatif (pour correction en groupe) :</strong> 1 point par notion correctement identifiée, 1 point par diagnostic exact, 1 point par recommandation actionnable — 18 points au total. À partir de 13/18 : très bonne maîtrise du module.</p>
+<hr>
+<h2>Exercice 4 — Le tri du web 🍷 (application · Partie E-bis)</h2>
+<p><strong>Difficulté :</strong> ★★☆
+<strong>Durée :</strong> 8 minutes (5 min de tri + 3 min de mise en commun) — peut se faire en devoir maison.
+<strong>Format :</strong> en binôme.</p>
+<h3>Contexte</h3>
+<p>Vous êtes data curator chez un laboratoire d’IA. Le pipeline de type FineWeb vu en Partie E-bis vient de crawler les 5 documents ci-dessous. Pour chacun, décidez : <strong>GARDER</strong>, <strong>FILTRER</strong> (en précisant quel filtre le rejette), ou <strong>DÉDUPLIQUER</strong>. Justifiez en une phrase.</p>
+<p><strong>Document 1</strong></p>
+<blockquote>
+<p>Accueil | Produits | À propos | Contact | Connexion | Panier (0) | Mentions légales | Politique cookies | Accepter | Refuser | Paramétrer</p>
+</blockquote>
+<p><strong>Document 2</strong></p>
+<blockquote>
+<p>La photosynthèse est le processus par lequel les plantes convertissent l’énergie lumineuse en énergie chimique. Dans les chloroplastes, la chlorophylle absorbe la lumière, ce qui déclenche une chaîne de réactions transformant l’eau et le dioxyde de carbone en glucose et en oxygène.</p>
+</blockquote>
+<p><strong>Document 3</strong></p>
+<blockquote>
+<p>La photosynthèse est le processus par lequel les plantes convertissent l’énergie lumineuse en énergie chimique. Dans les chloroplastes, la chlorophylle absorbe la lumière, ce qui declenche une chaine de réactions transformant l’eau et le CO2 en glucose et en oxygène.
+<em>(publié sur un agrégateur, source différente du Document 2)</em></p>
+</blockquote>
+<p><strong>Document 4</strong></p>
+<blockquote>
+<p>meilleur vpn 2024 vpn pas cher vpn gratuit vpn rapide vpn streaming vpn netflix vpn france vpn comparatif vpn promo vpn test vpn avis vpn top 10 vpn</p>
+</blockquote>
+<p><strong>Document 5</strong></p>
+<blockquote>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. { padding: 0; margin: 0; } function initCarousel() { return true; }</p>
+</blockquote>
+<h3><input type="checkbox" id="cb4" checked> Corrigé — Exercice 4</h3>
+<p><strong>Document 1 — FILTRER (filtre qualité / heuristiques).</strong> Pur boilerplate de navigation : lignes très courtes, aucune ponctuation terminale, aucun contenu informatif. C’est exactement ce que l’extraction WARC + trafilatura et les filtres type « fraction de lignes courtes » éliminent — et ce que les fichiers WET laissaient passer (d’où leurs 25 % de tokens en trop).</p>
+<p><strong>Document 2 — GARDER.</strong> Texte informatif, bien formé, autonome — et à forte valeur éducative : un classifieur type FineWeb-Edu le noterait ≥ 3/5. C’est le profil de page qui fait monter MMLU et ARC.</p>
+<p><strong>Document 3 — DÉDUPLIQUER.</strong> Quasi-copie du Document 2 (quelques accents et « CO2 » changés) : similarité largement au-dessus du seuil ~75 % visé par MinHash, qui compare des empreintes floues de 5-grammes — précisément pour attraper les copies <em>imparfaites</em> qu’une comparaison exacte raterait. On garde UN exemplaire (le 2), on retire l’autre.</p>
+<p><strong>Document 4 — FILTRER (filtre qualité / répétition).</strong> Spam SEO : liste de mots-clés sans phrases, répétition massive du même terme, pas de ponctuation. Rejeté par les filtres de répétition et de ponctuation terminale — le type même de contenu que l’inspection visuelle des données de mauvaise qualité révèle (« ads, lists of keywords »).</p>
+<p><strong>Document 5 — FILTRER (filtres type C4).</strong> « Lorem ipsum » et accolades <code>{</code> sont deux filtres explicites hérités de C4 : texte de remplissage et code/CSS n’apprennent rien d’utile à un modèle de LANGUE dans un corpus généraliste (le code s’entraîne à part, sur des corpus dédiés).</p>
+<p><strong>Question bonus pour la mise en commun :</strong> « Pourquoi ne pas simplement demander à des humains de trier ? » → À 15 000 milliards de tokens, c’est matériellement impossible : d’où les heuristiques, puis l’étape suivante — des classifieurs IA entraînés sur un petit échantillon annoté (500 000 pages pour FineWeb-Edu) et appliqués à tout le corpus.</p>
 <hr>
 <p><em>Exercices — Applied AI, Niveau Intermédiaire, Session 1. © Yann Isola. Version 1.0.</em></p>
 

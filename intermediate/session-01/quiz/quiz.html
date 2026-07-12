@@ -125,9 +125,9 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <h1>Quiz — Session 1 : Fondements : Transformers &amp; Tokenisation</h1>
 <p><strong>Programme :</strong> Applied AI — Niveau Intermédiaire
 <strong>Instructeur :</strong> Yann Isola
-<strong>Format :</strong> 10 questions à choix multiples — une seule bonne réponse par question.
-<strong>Durée conseillée :</strong> 15 minutes en autonomie, ou 4–5 questions sélectionnées à main levée en fin de session.
-<strong>Seuil de réussite conseillé :</strong> 7/10.</p>
+<strong>Format :</strong> 12 questions à choix multiples — une seule bonne réponse par question.
+<strong>Durée conseillée :</strong> 18 minutes en autonomie, ou 4–5 questions sélectionnées à main levée en fin de session.
+<strong>Seuil de réussite conseillé :</strong> 8/12.</p>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="B">
   <h3>Question 1 — (Mémorisation) L'innovation de 2017</h3>
@@ -446,6 +446,70 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Réponse : C.</strong>
 <strong>Explication :</strong> C’est le résumé structurel de la session : attention = chaque token accède à tout le contexte, même lointain (mémoire longue) ; parallélisme = tous les tokens se calculent en même temps, permettant d’exploiter des milliers de GPU (Graphics Processing Unit, processeur graphique) et d’atteindre les tailles de modèles actuelles. Les hallucinations et les biais (D), eux, n’ont PAS été résolus par les transformers — on en reparlera dans les sessions suivantes.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="11" data-answer="B">
+  <h3>Question 11 — (Compréhension) La matière première des LLM</h3>
+  <p>Dans le pipeline de données de type FineWeb présenté en session (celui que reprend Andrej Karpathy dans sa vidéo de référence), quel est l’ordre correct des étapes pour passer du web brut au dataset de pré-entraînement ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q11" value="A" id="q11_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Tokenisation → crawl → filtrage → entraînement</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q11" value="B" id="q11_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Crawl (CommonCrawl) → extraction du texte du HTML → filtrage (langue, qualité) → déduplication</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q11" value="C" id="q11_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Déduplication → crawl → annotation humaine de chaque page → extraction</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q11" value="D" id="q11_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Filtrage → tokenisation → crawl → déduplication</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : B.</strong>
+<strong>Explication :</strong> On part de crawls du web (CommonCrawl : 200–400 TiB de HTML par crawl ⚠), on extrait le texte utile du HTML, on filtre (blocklist d’URL, langue, heuristiques de qualité), puis on déduplique (MinHash). Résultat pour FineWeb : 15 000 milliards de tokens, 44 To. La tokenisation intervient après, au moment de préparer l’entraînement ; et aucune annotation humaine page par page n’est possible à cette échelle.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="12" data-answer="C">
+  <h3>Question 12 — (Analyse) Le paradoxe de la déduplication</h3>
+  <p>Les auteurs de FineWeb ont comparé deux stratégies : dédupliquer l’ensemble des 96 crawls globalement, ou dédupliquer chaque crawl indépendamment. Qu’ont-ils constaté ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q12" value="A" id="q12_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">La déduplication globale donne de meilleurs modèles, car elle supprime plus de doublons</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q12" value="B" id="q12_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Les deux stratégies donnent des résultats identiques, la déduplication ne sert à rien</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q12" value="C" id="q12_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">La déduplication crawl par crawl donne de meilleurs modèles : la version globale sur-représentait les vieilles données de mauvaise qualité</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q12" value="D" id="q12_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">La déduplication globale est meilleure mais trop chère, ils ont donc choisi la version par crawl par économie</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>✅ Réponse : C.</strong>
+<strong>Explication :</strong> Résultat contre-intuitif vérifié par ablations (petits modèles jumeaux comparés sur les mêmes benchmarks) : la dédup globale (4 000 Mds de tokens) produisait des modèles moins bons que la dédup par crawl (20 000 Mds), car sur les vieux crawls elle conservait surtout du contenu de piètre qualité — les 10 % « gardés » y étaient pires que les 90 % supprimés. Leçon de la Partie E-bis : en curation de données, on ne se fie pas à l’intuition, on mesure.</p>
 
   </div>
 </div>
