@@ -12,20 +12,21 @@
 4. [x] Canonical English corpus, index, server, audit, and full local QA
 5. [ ] Commit, push, deploy, and public parity proof
 
-## ACTIVE PHASE — phase 5, 1/5 exit gates closed (20%)
+## ACTIVE PHASE — phase 5, 3/5 exit gates closed (60%)
 
 - [x] logical implementation commit created: `19424a7`
-- [ ] branch pushed with the approved GitHub SSH identity
-- [ ] production checkout fast-forwarded to the exact pushed SHA
+- [x] branch and `master` pushed at `ca5d9224ead02d375d8dff78e0f1d850c8a72cae`
+- [x] production checkout fast-forwarded to `ca5d9224ead02d375d8dff78e0f1d850c8a72cae`
 - [ ] on-host verify, PM2 restart, revision parity, and route sweeps green
 - [ ] live desktop + 390 px browser QA green
 
 ## CURRENT STEP
 
-Record the implementation commit in the durable tracker, push the branch, then deploy the exact resulting SHA by fast-forward only.
+Close the Playwright advisory found by the first on-host install, verify the dependency patch, publish the final SHA, then restart PM2.
 
 ## DONE WITH PROOF
 
+- On-host pre-restart gate at `ca5d922`: 17/17 tests, build, audit, and 300 French hashes passed. The install exposed `GHSA-7mvr-c777-76hp` in Playwright 1.55.0; Playwright is being pinned to patched 1.55.1 before restart.
 - Implementation commit: `19424a7` (`feat(course): rebuild canonical bilingual systems curriculum`).
 - Reuse search: current repo, workspace translation utilities, Kira GitHub, npm registry, and open-source options were reviewed; existing French Markdown/Marp assets, Node server, `google-translate-api-x`, and Playwright were reused.
 - RED/GREEN: canonical acceptance tests replaced the retired 129-topic academy assumptions; the reciprocal French/English route test failed before runtime link injection and passed after it.
@@ -40,9 +41,9 @@ Record the implementation commit in the durable tracker, push the branch, then d
 
 ## REMAINING IN PHASE
 
-1. Commit this tracker transition and rerun the canonical gate on the final committed tree.
-2. Push with `/root/.ssh/id_ed25519_lycos_github` and verify remote branch SHA.
-3. Fast-forward the production checkout and run on-host verification.
+1. Verify and commit the Playwright 1.55.1 advisory fix.
+2. Push the final SHA to the branch and `master`; fast-forward production once more.
+3. Run the final on-host install, verify, audit, and French hash gate.
 4. Restart PM2 with `APP_REVISION=<exact SHA> --update-env`; verify loopback/public health and SHA parity.
 5. Sweep routes and repeat browser QA against `https://cours.spawnkit.ai`.
 
