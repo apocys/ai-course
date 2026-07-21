@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied AI — Session 5: MCP in depth</title>
+<style>
+  :root {
+    --bleu-nuit: #1A2230;
+    --teal: #0F7A6C;
+    --cuivre: #B4612A;
+    --menthe: #E9F6F3;
+    --gris-clair: #F4F7F6;
+    --blanc: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--gris-clair);
+    color: var(--bleu-nuit);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--bleu-nuit);
+    color: var(--menthe);
+    padding: 40px 24px 32px;
+    text-align: center;
+  }
+  header h1 { font-size: 1.9rem; margin-bottom: 8px; }
+  header .sub { color: #9fb8b3; font-size: 1rem; }
+  header .badge {
+    display: inline-block; margin-top: 14px; padding: 5px 14px;
+    background: var(--cuivre); color: #fff; border-radius: 999px;
+    font-size: .85rem; font-weight: 600;
+  }
+  nav {
+    background: var(--teal); position: sticky; top: 0; z-index: 50;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; padding: 8px;
+  }
+  nav a {
+    color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 6px;
+    font-weight: 600; font-size: .95rem; transition: background .2s;
+  }
+  nav a:hover { background: rgba(255,255,255,.18); }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 80px; }
+  section { margin-bottom: 56px; }
+  h2 {
+    font-size: 1.5rem; margin-bottom: 6px;
+    border-bottom: 3px solid var(--teal); padding-bottom: 6px;
+  }
+  .intro { color: #4a5568; margin-bottom: 20px; font-size: .98rem; }
+  .card {
+    background: var(--blanc); border-radius: 12px; padding: 24px;
+    box-shadow: 0 2px 10px rgba(26,34,48,.08); margin-bottom: 20px;
+  }
+  .btn {
+    background: var(--teal); color: #fff; border: none; border-radius: 8px;
+    padding: 10px 22px; font-size: .95rem; font-weight: 600; cursor: pointer;
+    transition: filter .15s, transform .1s;
+  }
+  .btn:hover { filter: brightness(1.12); }
+  .btn:active { transform: scale(.97); }
+  .btn.secondary { background: var(--cuivre); }
+  .btn.ghost { background: transparent; color: var(--teal); border: 2px solid var(--teal); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .pill {
+    display: inline-block; padding: 3px 12px; border-radius: 999px;
+    font-size: .78rem; font-weight: 700; letter-spacing: .03em;
+  }
+  .pill.tool { background: var(--teal); color: #fff; }
+  .pill.resource { background: var(--cuivre); color: #fff; }
+  .pill.prompt { background: var(--bleu-nuit); color: var(--menthe); }
+
+  /* ===== Architecture animée ===== */
+  .archi-wrap { display: flex; flex-direction: column; gap: 16px; }
+  .archi-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .archi-stage {
+    position: relative; background: var(--bleu-nuit); border-radius: 12px;
+    padding: 20px; min-height: 340px; overflow: hidden;
+  }
+  .archi-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; align-items: start;
+  }
+  .box {
+    border-radius: 10px; padding: 14px; text-align: center;
+    border: 2px solid transparent; transition: border-color .25s, box-shadow .25s;
+  }
+  .box h3 { font-size: 1rem; margin-bottom: 4px; }
+  .box .role { font-size: .78rem; opacity: .85; }
+  .box-host { background: #232f45; color: var(--menthe); }
+  .box-client { background: var(--teal); color: #fff; }
+  .box-server { background: var(--cuivre); color: #fff; }
+  .box.active { border-color: #fff; box-shadow: 0 0 18px rgba(233,246,243,.55); }
+  .lane {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .wire {
+    height: 46px; width: 4px; background: rgba(233,246,243,.25); border-radius: 2px;
+    position: relative;
+  }
+  .packet {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--menthe); box-shadow: 0 0 12px var(--menthe);
+    opacity: 0; top: 0;
+  }
+  .packet.down { animation: pk-down 0.9s ease-in-out forwards; }
+  .packet.up { animation: pk-up 0.9s ease-in-out forwards; background: #f2c48d; box-shadow: 0 0 12px #f2c48d; }
+  @keyframes pk-down { 0% { top: -4px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 38px; opacity: 0; } }
+  @keyframes pk-up { 0% { top: 38px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: -4px; opacity: 0; } }
+  .console {
+    background: #0d1420; border-radius: 10px; padding: 14px; margin-top: 16px;
+    font-family: 'Consolas', 'Monaco', monospace; font-size: .78rem;
+    color: var(--menthe); max-height: 240px; overflow-y: auto;
+    border: 1px solid rgba(15,122,108,.4);
+  }
+  .console .line { margin-bottom: 8px; white-space: pre-wrap; word-break: break-word; opacity: 0; animation: fadein .4s forwards; }
+  @keyframes fadein { to { opacity: 1; } }
+  .console .dir-req { color: #7fd8cb; }
+  .console .dir-resp { color: #f2c48d; }
+  .console .dir-notif { color: #b8c4d8; font-style: italic; }
+  .console .comment { color: #6b7a90; }
+  .step-label {
+    color: var(--menthe); font-size: .88rem; min-height: 1.4em; margin-top: 10px;
+    font-weight: 600; text-align: center;
+  }
+
+  /* ===== Sélecteur de primitive ===== */
+  .selector-q { margin-bottom: 18px; }
+  .selector-q p.qtext { font-weight: 600; margin-bottom: 10px; }
+  .choice-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .choice {
+    background: var(--menthe); border: 2px solid transparent; border-radius: 8px;
+    padding: 10px 16px; cursor: pointer; font-size: .92rem; transition: all .15s;
+  }
+  .choice:hover { border-color: var(--teal); }
+  .choice.selected { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .verdict {
+    border-radius: 10px; padding: 20px; margin-top: 16px; display: none;
+  }
+  .verdict.show { display: block; animation: fadein .35s forwards; }
+  .verdict h3 { margin-bottom: 8px; }
+  .verdict.v-tool { background: var(--menthe); border-left: 6px solid var(--teal); }
+  .verdict.v-resource { background: #f9efe6; border-left: 6px solid var(--cuivre); }
+  .verdict.v-prompt { background: #e8ebf2; border-left: 6px solid var(--bleu-nuit); }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .preset {
+    font-size: .82rem; background: var(--blanc); border: 1.5px solid var(--teal);
+    color: var(--teal); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+    font-weight: 600; transition: all .15s;
+  }
+  .preset:hover { background: var(--teal); color: #fff; }
+
+  /* ===== Comparateur de transport ===== */
+  .matrix { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .matrix th, .matrix td { padding: 10px 12px; border-bottom: 1px solid #dde5e3; text-align: left; }
+  .matrix th { background: var(--bleu-nuit); color: var(--menthe); }
+  .matrix tr.hl-stdio td { background: var(--menthe); }
+  .matrix tr.hl-http td { background: #f9efe6; }
+  .score-bar {
+    display: flex; gap: 16px; margin: 18px 0; flex-wrap: wrap;
+  }
+  .score-card {
+    flex: 1; min-width: 220px; border-radius: 10px; padding: 16px; text-align: center;
+    border: 3px solid transparent; transition: all .3s;
+  }
+  .score-card.stdio { background: var(--menthe); }
+  .score-card.http { background: #f9efe6; }
+  .score-card.winner { border-color: var(--teal); box-shadow: 0 4px 14px rgba(15,122,108,.25); }
+  .score-card.winner.http-w { border-color: var(--cuivre); box-shadow: 0 4px 14px rgba(180,97,42,.25); }
+  .score-num { font-size: 2.2rem; font-weight: 800; }
+  .q-block { margin-bottom: 14px; padding: 12px 14px; background: var(--gris-clair); border-radius: 8px; }
+  .q-block .qq { font-weight: 600; margin-bottom: 8px; font-size: .93rem; }
+  .verdict-transport {
+    border-radius: 10px; padding: 18px; margin-top: 10px; font-size: .95rem;
+    background: var(--menthe); border-left: 6px solid var(--teal); display: none;
+  }
+  .verdict-transport.show { display: block; animation: fadein .35s forwards; }
+  .warn { color: var(--cuivre); font-weight: 700; }
+  footer {
+    text-align: center; padding: 24px; color: #7a8699; font-size: .85rem;
+    border-top: 1px solid #dde5e3;
+  }
+  .keyrule {
+    background: var(--bleu-nuit); color: var(--menthe); border-radius: 10px;
+    padding: 16px 20px; margin-top: 18px; font-size: .95rem;
+  }
+  .keyrule strong { color: #f2c48d; }
+  @media (max-width: 720px) {
+    .archi-grid { grid-template-columns: 1fr; }
+    .wire { height: 30px; }
+    .matrix { display: block; overflow-x: auto; white-space: nowrap; }
+    .console { font-size: .7rem; }
+    .archi-stage { overflow-x: hidden; }
+  }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-05/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+
+<header>
+  <h1>🔌 MCP in depth</h1>
+  <div class="sub">Applied AI — Advanced Level · Session 5 · Yann Isola</div>
+  <div class="badge">Preparation Claude Certified Architect</div>
+</header>
+
+<nav>
+  <a href="#archi">1 · Animated architecture</a>
+  <a href="#primitives">2 · Primitive selector</a>
+  <a href="#transport">3 · Transport comparator</a>
+</nav>
+
+<main>
+
+<!-- ============ SECTION 1 : ARCHITECTURE ANIMÉE ============ -->
+<section id="archi">
+  <h2>1 Host ↔ Client ↔ Server architecture — animated JSON-RPC flow</h2>
+  <p class="intro">MCP (<em>Model Context Protocol</em>— model context protocol) circulates messages<strong>JSON-RPC 2.0</strong>between a<strong>Host</strong>(the application),<strong>Customers</strong>(one per server — strict 1:1 relationship) and<strong>Servers</strong>(tool suppliers).
+Run a scenario and watch each real message pass through the wire.</p>
+  <div class="card archi-wrap">
+    <div class="archi-controls">
+      <button class="btn" id="btn-handshake">▶ Scenario 1: Handshake&amp;negotiation</button>
+      <button class="btn secondary" id="btn-toolcall">▶ Scenario 2: Tool call ($500 safeguard)</button>
+      <button class="btn secondary" id="btn-subscribe">▶ Scenario 3: Subscription to a resource</button>
+      <button class="btn ghost" id="btn-reset">↺ Reset</button>
+    </div>
+    <div class="archi-stage">
+      <div class="archi-grid">
+        <div class="lane">
+          <div class="box box-host" id="box-host" style="width:100%">
+            <h3>🖥️ HOST</h3>
+            <div class="role">Application (IDE, chat) — consent&amp;policies</div>
+          </div>
+          <div class="wire" id="wire-hc"><div class="packet" id="pk-hc"></div></div>
+          <div class="box box-client" id="box-client" style="width:100%">
+            <h3>🔗 CUSTOMER</h3>
+            <div class="role">Managed by SDK — 1 client per server</div>
+          </div>
+        </div>
+        <div class="lane" style="justify-content:center; padding-top:90px;">
+          <div class="wire" style="transform:rotate(90deg); width:4px; height:80px;" id="wire-cs">
+            <div class="packet" id="pk-cs"></div>
+          </div>
+          <div style="color:var(--menthe); font-size:.75rem; text-align:center; margin-top:30px;">Transportation<br><strong id="transport-label">stdio (JSON-RPC / stdin-stdout)</strong>
+          </div>
+        </div>
+        <div class="lane" style="justify-content:center; padding-top:60px;">
+          <div class="box box-server" id="box-server" style="width:100%">
+            <h3>⚙️ SERVER</h3>
+            <div class="role">Isolated process — Tools · Resources · Prompts</div>
+          </div>
+        </div>
+      </div>
+      <div class="step-label" id="step-label">Choose a scenario above.</div>
+      <div class="console" id="console"><div class="line comment">— JSON-RPC console: messages will appear here —</div></div>
+    </div>
+    <div class="keyrule">
+      🎓 <strong>Certification reflexes:</strong>Client:Server relationship =<strong>1:1</strong>·
+query =<code>id</code>+ expected response · notification =<strong>without</strong> <code>id</code>·
+the negotiation of capacities in the handshake guarantees the<strong>scalable compatibility</strong>.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 : SÉLECTEUR DE PRIMITIVE ============ -->
+<section id="primitives">
+  <h2>2 · Tool, Resource or Prompt? The primitive selector</h2>
+  <p class="intro">Exam Question #1: The correct primitive does not depend on "reading or writing",
+but of<strong>who controls the summon</strong>. Describe your use case by responding
+to the questions — or load a pre-filled case — and get the justified recommendation.</p>
+  <div class="card">
+    <div class="preset-row">
+      <span style="font-weight:700; font-size:.85rem; align-self:center;">Pre-filled cases:</span>
+      <button class="preset" data-preset="jira">Create a Jira ticket</button>
+      <button class="preset" data-preset="conventions">Inject CONVENTIONS.md</button>
+      <button class="preset" data-preset="revue">On-demand contract review</button>
+      <button class="preset" data-preset="crm">CRM search by model</button>
+      <button class="preset" data-preset="config">Continuously monitored configuration</button>
+    </div>
+
+    <div class="selector-q" id="q1">
+      <p class="qtext">1. Does the operation modify a state or trigger a side effect (write, send, refund, etc.)?</p>
+      <div class="choice-row" data-q="effet">
+        <button class="choice" data-v="oui">Yes, it acts on the world</button>
+        <button class="choice" data-v="non">No, read/gen only</button>
+      </div>
+    </div>
+
+    <div class="selector-q" id="q2">
+      <p class="qtext">2. Who should decide the time of invocation?</p>
+      <div class="choice-row" data-q="controleur">
+        <button class="choice" data-v="modele">🤖 The model, dynamically, throughout its reasoning</button>
+        <button class="choice" data-v="application">🖥️ The application, which chooses what to put in the context</button>
+        <button class="choice" data-v="utilisateur">👤 The user, explicitly (menu, slash command)</button>
+      </div>
+    </div>
+
+    <div class="selector-q" id="q3">
+      <p class="qtext">3. Should the data notify its changes continuously?</p>
+      <div class="choice-row" data-q="notif">
+        <button class="choice" data-v="oui">Yes, auto refresh expected</button>
+        <button class="choice" data-v="non">No, one-time summon</button>
+      </div>
+    </div>
+
+    <button class="btn" id="btn-recommander" disabled>Get recommendation</button>
+
+    <div class="verdict" id="verdict-prim"></div>
+
+    <div class="keyrule">
+      🎓 <strong>Pocket rule:</strong>Tool =<strong>the model</strong>decide ·
+Resource =<strong>the app</strong>decides · Prompt =<strong>the user</strong>decided.
+⚠ Trap: one<em>reading</em>triggered by the model remains a<strong>Tool</strong>.
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3 : COMPARATEUR DE TRANSPORT ============ -->
+<section id="transport">
+  <h2>3 · stdio vs Streamable HTTP — the transport comparison</h2>
+  <p class="intro">Answer the five architectural questions: each answer tips the scales.
+Reminder :<span class="warn">SSE alone is depreciated</span>— replaced by Streamable HTTP.</p>
+  <div class="card">
+    <div class="q-block">
+      <div class="qq">1. Where is the MCP server running in relation to the host?</div>
+      <div class="choice-row" data-tq="localisation">
+        <button class="choice" data-side="stdio">On the same machine</button>
+        <button class="choice" data-side="http">On a remote machine / in the cloud</button>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="qq">2. How many users should the server serve?</div>
+      <div class="choice-row" data-tq="utilisateurs">
+        <button class="choice" data-side="stdio">Only one (the local user)</button>
+        <button class="choice" data-side="http">Several, shared</button>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="qq">3. What authentication mechanism is required?</div>
+      <div class="choice-row" data-tq="auth">
+        <button class="choice" data-side="stdio">Operating system permissions are enough</button>
+        <button class="choice" data-side="http">OAuth 2.1 / web access tokens</button>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="qq">4. Should the server directly access the user's local files or devices?</div>
+      <div class="choice-row" data-tq="local">
+        <button class="choice" data-side="stdio">Yes, direct local access essential</button>
+        <button class="choice" data-side="http">No, it consumes remote APIs/bases</button>
+      </div>
+    </div>
+    <div class="q-block">
+      <div class="qq">5. How will the server be deployed and operated?</div>
+      <div class="choice-row" data-tq="deploiement">
+        <button class="choice" data-side="stdio">Distributed with host application, linked lifecycle</button>
+        <button class="choice" data-side="http">Web service operated (supervision, ramp-up)</button>
+      </div>
+    </div>
+
+    <div class="score-bar">
+      <div class="score-card stdio" id="card-stdio">
+        <div class="score-num" id="score-stdio">0</div>
+        <strong>stdio</strong><br><span style="font-size:.82rem;">local subprocess · JSON-RPC on stdin/stdout</span>
+      </div>
+      <div class="score-card http" id="card-http">
+        <div class="score-num" id="score-http">0</div>
+        <strong>HTTP streamable</strong><br><span style="font-size:.82rem;">remote · POST + stream · sessions · OAuth 2.1</span>
+      </div>
+    </div>
+    <div class="verdict-transport" id="verdict-transport"></div>
+
+    <h3 style="margin-top:28px; margin-bottom:10px;">Reference matrix (to know for the exam)</h3>
+    <table class="matrix" id="matrix">
+      <thead>
+        <tr><th>Criteria</th><th>stdio</th><th>HTTP streamable</th></tr>
+      </thead>
+      <tbody>
+        <tr data-crit="localisation"><td>Location</td><td>Same machine as host</td><td>Remote/cloud machine</td></tr>
+        <tr data-crit="utilisateurs"><td>Users</td><td>1 (local)</td><td>N (shared)</td></tr>
+        <tr data-crit="auth"><td>Authentication</td><td>Legacy from the operating system</td><td>OAuth 2.1 / tokens<em>bearer</em></td></tr>
+        <tr data-crit="local"><td>Local resources</td><td>Direct access</td><td>Impossible (or via tunnel)</td></tr>
+        <tr data-crit="deploiement"><td>Deployment</td><td>With the host application</td><td>Web service operated</td></tr>
+        <tr><td>Latency</td><td>Minimal (no network)</td><td>Network dependent</td></tr>
+        <tr><td>Logging</td><td><strong>stderr only</strong>(stdout = JSON-RPC stream!)</td><td>Standard application logs</td></tr>
+      </tbody>
+    </table>
+    <div class="keyrule">
+      🎓 <strong>Pocket rule:</strong>local files&amp;single user →<strong>stdio</strong>·
+shared, authenticated, scalable service →<strong>HTTP streamable</strong>·
+“SSE” as common transport →<strong>wrong answer to the exam</strong>(deprecated).</div>
+  </div>
+</section>
+
+</main>
+
+<footer>Applied AI — Session 5 “MCP in depth” · Yann Isola · Standalone page, no login required.<br>⚠ Ecosystem figures (“50+ community servers”) are evolving quickly — check before release.</footer>
+
+<script>
+/* ================== SECTION 1 : animation architecture ================== */
+(function () {
+  const consoleEl = document.getElementById('console');
+  const stepLabel = document.getElementById('step-label');
+  const boxes = {
+    host: document.getElementById('box-host'),
+    client: document.getElementById('box-client'),
+    server: document.getElementById('box-server')
+  };
+  const buttons = ['btn-handshake', 'btn-toolcall', 'btn-subscribe', 'btn-reset']
+    .map(id => document.getElementById(id));
+  let running = false;
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  function clearConsole() {
+    consoleEl.innerHTML = '';
+  }
+  function log(text, cls) {
+    const d = document.createElement('div');
+    d.className = 'line ' + (cls || '');
+    d.textContent = text;
+    consoleEl.appendChild(d);
+    consoleEl.scrollTop = consoleEl.scrollHeight;
+  }
+  function highlight(name) {
+    Object.values(boxes).forEach(b => b.classList.remove('active'));
+    if (name) boxes[name].classList.add('active');
+  }
+  async function packet(wireId, dir) {
+    const pk = document.getElementById(wireId);
+    pk.classList.remove('down', 'up');
+    void pk.offsetWidth; /* reflow pour relancer l'animation */
+    pk.classList.add(dir);
+    await sleep(950);
+    pk.classList.remove('down', 'up');
+  }
+  async function hostToClient() { highlight('host'); await packet('pk-hc', 'down'); highlight('client'); }
+  async function clientToHost() { highlight('client'); await packet('pk-hc', 'up'); highlight('host'); }
+  async function clientToServer() { highlight('client'); await packet('pk-cs', 'down'); highlight('server'); }
+  async function serverToClient() { highlight('server'); await packet('pk-cs', 'up'); highlight('client'); }
+
+  function setBusy(b) {
+    running = b;
+    buttons.slice(0, 3).forEach(btn => btn.disabled = b);
+  }
+
+  async function scenarioHandshake() {
+    if (running) return; setBusy(true); clearConsole();
+    stepLabel.textContent = 'Étape 1/5 — L\'hôte demande l\'ouverture de session';
+    log('— Scénario : handshake & négociation de capacités —', 'comment');
+    await hostToClient();
+    stepLabel.textContent = 'Étape 2/5 — Le client envoie initialize (requête, id=1) avec SES capacités';
+    log('→ REQUÊTE  {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{"sampling":{},"roots":{"listChanged":true}},"clientInfo":{"name":"hote-demo","version":"1.0"}}}', 'dir-req');
+    await clientToServer();
+    stepLabel.textContent = 'Étape 3/5 — Le serveur répond (même id) avec SES capacités : tools, resources+subscribe, prompts';
+    log('← RÉPONSE  {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":true},"resources":{"subscribe":true},"prompts":{}},"serverInfo":{"name":"commandes","version":"1.0"}}}', 'dir-resp');
+    await serverToClient();
+    stepLabel.textContent = 'Étape 4/5 — Le client confirme : notification (SANS id, aucune réponse attendue)';
+    log('→ NOTIFICATION  {"jsonrpc":"2.0","method":"notifications/initialized"}', 'dir-notif');
+    await clientToServer();
+    stepLabel.textContent = 'Étape 5/5 — Découverte : tools/list';
+    log('→ REQUÊTE  {"jsonrpc":"2.0","id":2,"method":"tools/list"}', 'dir-req');
+    await clientToServer();
+    log('← RÉPONSE  {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"rechercher_commande",...},{"name":"rembourser_commande",...}]}}', 'dir-resp');
+    await serverToClient();
+    await clientToHost();
+    highlight(null);
+    stepLabel.textContent = '✅ Session ouverte. Les deux parties n\'utiliseront que l\'INTERSECTION des capacités déclarées.';
+    log('— Session établie. Compatibilité évolutive garantie par la négociation. —', 'comment');
+    setBusy(false);
+  }
+
+  async function scenarioToolCall() {
+    if (running) return; setBusy(true); clearConsole();
+    stepLabel.textContent = 'Étape 1/6 — Le modèle décide d\'appeler rembourser_commande (750 $)';
+    log('— Scénario : appel d\'outil avec garde-fou serveur (750 $ > plafond 500 $) —', 'comment');
+    log('  Le modèle (dans l\'hôte) choisit d\'invoquer l\'outil : primitive « model-controlled ».', 'comment');
+    await hostToClient();
+    stepLabel.textContent = 'Étape 2/6 — CONSENTEMENT : l\'hôte affiche l\'appel à l\'utilisateur, qui approuve';
+    log('  [HÔTE] Consentement utilisateur : « rembourser_commande(CMD-2026-0193, 750 $) — Autoriser ? » → Approuvé', 'comment');
+    await sleep(700);
+    stepLabel.textContent = 'Étape 3/6 — Le client transmet tools/call (requête, id=7)';
+    log('→ REQUÊTE  {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"rembourser_commande","arguments":{"numero":"CMD-2026-0193","montant":750.0}}}', 'dir-req');
+    await clientToServer();
+    stepLabel.textContent = 'Étape 4/6 — GARDE-FOU CÔTÉ SERVEUR : 750 $ > 500 $ ⇒ refus + escalade';
+    log('  [SERVEUR] if montant > 500: refuser — le contrôle vit dans le CODE, pas dans le prompt.', 'comment');
+    await sleep(800);
+    stepLabel.textContent = 'Étape 5/6 — Réponse structurée (même id=7) : statut refusé, escalade humaine';
+    log('← RÉPONSE  {"jsonrpc":"2.0","id":7,"result":{"content":[{"type":"text","text":"{\\"statut\\":\\"refuse\\",\\"raison\\":\\"750 $ > plafond 500 $\\",\\"escalade\\":true}"}]}}', 'dir-resp');
+    await serverToClient();
+    stepLabel.textContent = 'Étape 6/6 — L\'hôte reçoit le refus et déclenche l\'escalade vers un opérateur humain';
+    await clientToHost();
+    highlight(null);
+    stepLabel.textContent = '🛡️ Défense en profondeur : même un modèle manipulé par injection ne peut pas franchir le garde-fou serveur.';
+    log('— Le garde-fou serveur a tenu : c\'est une LOI, pas une suggestion. —', 'comment');
+    setBusy(false);
+  }
+
+  async function scenarioSubscribe() {
+    if (running) return; setBusy(true); clearConsole();
+    stepLabel.textContent = 'Étape 1/5 — L\'application (pas le modèle !) décide de suivre une ressource';
+    log('— Scénario : abonnement à une ressource (primitive « application-controlled ») —', 'comment');
+    await hostToClient();
+    stepLabel.textContent = 'Étape 2/5 — resources/subscribe sur db://commandes/CMD-2026-0193';
+    log('→ REQUÊTE  {"jsonrpc":"2.0","id":11,"method":"resources/subscribe","params":{"uri":"db://commandes/CMD-2026-0193"}}', 'dir-req');
+    await clientToServer();
+    log('← RÉPONSE  {"jsonrpc":"2.0","id":11,"result":{}}', 'dir-resp');
+    await serverToClient();
+    stepLabel.textContent = 'Étape 3/5 — Plus tard : la commande change de statut côté serveur…';
+    log('  [SERVEUR] La commande passe à « livrée ». Émission d\'une notification (sans id).', 'comment');
+    await sleep(900);
+    stepLabel.textContent = 'Étape 4/5 — Notification poussée : resources/updated';
+    log('← NOTIFICATION  {"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"db://commandes/CMD-2026-0193"}}', 'dir-notif');
+    await serverToClient();
+    stepLabel.textContent = 'Étape 5/5 — L\'hôte relit la ressource pour rafraîchir le contexte';
+    log('→ REQUÊTE  {"jsonrpc":"2.0","id":12,"method":"resources/read","params":{"uri":"db://commandes/CMD-2026-0193"}}', 'dir-req');
+    await clientToServer();
+    log('← RÉPONSE  {"jsonrpc":"2.0","id":12,"result":{"contents":[{"uri":"db://commandes/CMD-2026-0193","mimeType":"application/json","text":"{\\"statut\\":\\"livrée\\",\\"date_livraison\\":\\"2026-03-15\\"}"}]}}', 'dir-resp');
+    await serverToClient();
+    await clientToHost();
+    highlight(null);
+    stepLabel.textContent = '✅ Pas de polling : le serveur notifie, l\'hôte relit. Capacité « subscribe » négociée au handshake.';
+    log('— Dates renvoyées en ISO 8601 : normalisation à la frontière. —', 'comment');
+    setBusy(false);
+  }
+
+  document.getElementById('btn-handshake').addEventListener('click', scenarioHandshake);
+  document.getElementById('btn-toolcall').addEventListener('click', scenarioToolCall);
+  document.getElementById('btn-subscribe').addEventListener('click', scenarioSubscribe);
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    if (running) return;
+    clearConsole(); highlight(null);
+    log('— Console JSON-RPC : les messages apparaîtront ici —', 'comment');
+    stepLabel.textContent = 'Choisissez un scénario ci-dessus.';
+  });
+})();
+
+/* ================== SECTION 2 : sélecteur de primitive ================== */
+(function () {
+  const answers = { effet: null, controleur: null, notif: null };
+  const btnReco = document.getElementById('btn-recommander');
+  const verdict = document.getElementById('verdict-prim');
+
+  document.querySelectorAll('#primitives .choice-row[data-q]').forEach(row => {
+    row.querySelectorAll('.choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        row.querySelectorAll('.choice').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        answers[row.dataset.q] = btn.dataset.v;
+        btnReco.disabled = !(answers.effet && answers.controleur && answers.notif);
+        verdict.classList.remove('show');
+      });
+    });
+  });
+
+  const presets = {
+    jira:        { effet: 'oui', controleur: 'modele', notif: 'non' },
+    conventions: { effet: 'non', controleur: 'application', notif: 'non' },
+    revue:       { effet: 'non', controleur: 'utilisateur', notif: 'non' },
+    crm:         { effet: 'non', controleur: 'modele', notif: 'non' },
+    config:      { effet: 'non', controleur: 'application', notif: 'oui' }
+  };
+  document.querySelectorAll('.preset').forEach(p => {
+    p.addEventListener('click', () => {
+      const conf = presets[p.dataset.preset];
+      document.querySelectorAll('#primitives .choice-row[data-q]').forEach(row => {
+        row.querySelectorAll('.choice').forEach(b => {
+          b.classList.toggle('selected', b.dataset.v === conf[row.dataset.q]);
+        });
+        answers[row.dataset.q] = conf[row.dataset.q];
+      });
+      btnReco.disabled = false;
+      recommander();
+    });
+  });
+
+  function recommander() {
+    let prim, cls, pill, titre, justif, notes = [];
+
+    if (answers.effet === 'oui') {
+      prim = 'Tool'; cls = 'v-tool'; pill = 'tool';
+      titre = '🛠️ Recommandation : TOOL';
+      justif = 'L\'opération produit un <strong>effet de bord</strong> (modification d\'état). Seule la primitive Tool est prévue pour agir sur le monde — avec <strong>consentement utilisateur</strong> obligatoire côté hôte.';
+      if (answers.controleur === 'utilisateur') {
+        notes.push('L\'utilisateur déclenche le flux ? Combinez : un <span class="pill prompt">PROMPT</span> peut structurer la demande, mais l\'action elle-même reste un Tool (chaînage de prompts).');
+      }
+      if (answers.controleur === 'application') {
+        notes.push('⚠ Attention : une action à effet de bord déclenchée par l\'application sans passage par le modèle sort du cadre des primitives MCP côté modèle — vérifiez si un simple appel d\'API applicatif ne suffit pas.');
+      }
+      notes.push('Pensez garde-fou côté serveur : ex. blocage des remboursements > 500 $ dans le code du Tool, jamais uniquement dans le prompt.');
+    } else if (answers.controleur === 'modele') {
+      prim = 'Tool'; cls = 'v-tool'; pill = 'tool';
+      titre = '🛠️ Recommandation : TOOL (le piège classique déjoué !)';
+      justif = 'C\'est une <strong>lecture</strong>, mais c\'est <strong>le modèle</strong> qui décide dynamiquement de l\'invoquer pendant son raisonnement : primitive <em>model-controlled</em> ⇒ <strong>Tool</strong>. « Lecture ⇒ Resource » est le piège d\'examen n° 1 — le critère est le <strong>contrôleur</strong>, pas le sens des données.';
+      notes.push('Décrivez l\'entrée en JSON Schema et soignez la description : c\'est elle qui permet au modèle de savoir QUAND appeler.');
+    } else if (answers.controleur === 'application') {
+      prim = 'Resource'; cls = 'v-resource'; pill = 'resource';
+      titre = '📄 Recommandation : RESOURCE';
+      justif = 'Donnée en <strong>lecture seule</strong> dont l\'injection dans le contexte est décidée par <strong>l\'application</strong> (<em>application-controlled</em>). Exposez-la via une <strong>URI</strong> (<code>file://</code>, <code>db://</code>, <code>api://</code>), éventuellement en template paramétré (<code>db://commandes/{numero}</code>).';
+      if (answers.notif === 'oui') {
+        notes.push('Changements fréquents ⇒ ajoutez l\'<strong>abonnement</strong> : <code>resources/subscribe</code> puis <code>notifications/resources/updated</code> — à condition que la capacité ait été négociée au handshake.');
+      }
+      notes.push('Avantage : l\'hôte filtre ce qui entre dans le contexte → protection de la fenêtre de contexte et de la confidentialité.');
+    } else {
+      prim = 'Prompt'; cls = 'v-prompt'; pill = 'prompt';
+      titre = '📋 Recommandation : PROMPT';
+      justif = 'Flux déclenché <strong>explicitement par l\'utilisateur</strong> (<em>user-controlled</em>) : exposez un modèle d\'invite paramétré (nom, description, arguments) que l\'hôte présentera en menu ou commande slash. Idéal pour les flux répétables : revue de contrat, rapport d\'incident, analyse de litige.';
+      notes.push('Pour un flux complexe : le <strong>chaînage de prompts</strong> peut orchestrer plusieurs appels de Tools successifs.');
+      if (answers.notif === 'oui') {
+        notes.push('⚠ Un Prompt ne « notifie » pas : si la donnée sous-jacente doit se rafraîchir en continu, combinez avec une Resource + abonnement.');
+      }
+    }
+
+    verdict.className = 'verdict show ' + cls;
+    verdict.innerHTML =
+      '<span class="pill ' + pill + '">' + prim.toUpperCase() + '</span>' +
+      '<h3 style="margin-top:10px;">' + titre + '</h3>' +
+      '<p>' + justif + '</p>' +
+      (notes.length ? '<ul style="margin-top:10px; padding-left:20px;">' + notes.map(n => '<li>' + n + '</li>').join('') + '</ul>' : '');
+    verdict.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  btnReco.addEventListener('click', recommander);
+})();
+
+/* ================== SECTION 3 : comparateur de transport ================== */
+(function () {
+  const answers = {};
+  const scoreStdio = document.getElementById('score-stdio');
+  const scoreHttp = document.getElementById('score-http');
+  const cardStdio = document.getElementById('card-stdio');
+  const cardHttp = document.getElementById('card-http');
+  const verdictT = document.getElementById('verdict-transport');
+  const totalQ = 5;
+
+  document.querySelectorAll('#transport .choice-row[data-tq]').forEach(row => {
+    row.querySelectorAll('.choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        row.querySelectorAll('.choice').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        answers[row.dataset.tq] = btn.dataset.side;
+        // surligner la ligne correspondante de la matrice
+        const tr = document.querySelector('#matrix tr[data-crit="' + row.dataset.tq + '"]');
+        if (tr) {
+          tr.classList.remove('hl-stdio', 'hl-http');
+          tr.classList.add(btn.dataset.side === 'stdio' ? 'hl-stdio' : 'hl-http');
+        }
+        update();
+      });
+    });
+  });
+
+  function update() {
+    const vals = Object.values(answers);
+    const s = vals.filter(v => v === 'stdio').length;
+    const h = vals.filter(v => v === 'http').length;
+    scoreStdio.textContent = s;
+    scoreHttp.textContent = h;
+    cardStdio.classList.toggle('winner', vals.length === totalQ && s > h);
+    cardHttp.classList.toggle('winner', vals.length === totalQ && h > s);
+    cardHttp.classList.toggle('http-w', vals.length === totalQ && h > s);
+
+    if (vals.length === totalQ) {
+      let html;
+      if (s > h) {
+        html = '<strong>🏆 Verdict : transport stdio.</strong> Serveur local mono-utilisateur, ' +
+          'lancé en sous-processus de l\'hôte : latence minimale, aucun port réseau ouvert, permissions héritées ' +
+          'du système. <br>📓 <span class="warn">Rappel critique :</span> en stdio, stdout est réservé au flux JSON-RPC — ' +
+          'les journaux vont sur <strong>stderr</strong>, sinon le flux est corrompu.';
+      } else if (h > s) {
+        html = '<strong>🏆 Verdict : Streamable HTTP.</strong> Serveur distant mutualisé : un point de terminaison ' +
+          'unique en POST, flux de réponse pour les résultats progressifs, sessions via <code>Mcp-Session-Id</code>, ' +
+          'authentification <strong>OAuth 2.1</strong>. <br>⚠ Ne répondez jamais « SSE » à l\'examen : ' +
+          'ce transport est <span class="warn">déprécié</span>, remplacé par Streamable HTTP.';
+      } else {
+        html = '<strong>⚖️ Égalité : profil hybride.</strong> Cas réel fréquent — découpez : les accès locaux ' +
+          '(fichiers, périphériques) restent en <strong>stdio</strong> ; les services partagés et authentifiés ' +
+          'passent en <strong>Streamable HTTP</strong>. Un hôte peut connecter les deux simultanément — ' +
+          'un client par serveur, comme toujours.';
+      }
+      verdictT.innerHTML = html;
+      verdictT.classList.add('show');
+    } else {
+      verdictT.classList.remove('show');
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

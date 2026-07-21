@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❓ Quiz — advanced/session-09</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a, .toolbar button { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; border:none; cursor:pointer; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+
+/* ── Quiz-specific styles ── */
+.quiz-question {
+  background:#fff; border-radius:12px; padding:1.2rem 1.4rem; margin:1.4rem 0;
+  box-shadow:0 2px 8px rgba(26,34,48,.06); border-left:4px solid var(--teal);
+  transition: border-color .3s;
+}
+.quiz-question.correct { border-left-color:#2E7D32; background:#f0faf0; }
+.quiz-question.incorrect { border-left-color:#C62828; background:#fdf2f2; }
+.quiz-question h3 { margin-top:0; }
+
+.quiz-choices { display:flex; flex-direction:column; gap:6px; margin:.8rem 0; }
+.quiz-choice {
+  display:flex; align-items:center; gap:10px; padding:.55rem .9rem;
+  border:2px solid #e2e8e6; border-radius:8px; cursor:pointer;
+  transition: all .15s; background:#fff;
+}
+.quiz-choice:hover { border-color:var(--teal); background:var(--mint); }
+.quiz-choice input[type="radio"] { display:none; }
+.quiz-choice input[type="radio"]:checked ~ .quiz-letter {
+  background:var(--teal); color:#fff; border-color:var(--teal);
+}
+.quiz-choice input[type="radio"]:checked ~ .quiz-text { font-weight:600; }
+.quiz-choice.selected { border-color:var(--teal); background:var(--mint); }
+.quiz-choice.chosen-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.chosen-incorrect { border-color:#C62828; background:#ffebee; }
+.quiz-choice.reveal-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.locked { pointer-events:none; }
+.quiz-letter {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:2rem; height:2rem; border-radius:50%; border:2px solid #cfdcd9;
+  font-weight:700; font-size:.85rem; flex-shrink:0; transition:all .15s;
+  color:var(--ink); background:#fff;
+}
+.quiz-text { flex:1; }
+
+.quiz-explanation {
+  margin-top:.8rem; padding:.8rem 1rem; background:var(--mint);
+  border-radius:8px; border-left:4px solid var(--copper);
+  font-size:.92rem;
+}
+.quiz-explanation p:first-child { margin-top:0; }
+
+.quiz-controls { text-align:center; margin:2rem 0; }
+.quiz-controls button {
+  padding:.7rem 2rem; border:none; border-radius:10px;
+  font-size:1rem; font-weight:700; cursor:pointer; margin:.3rem;
+  transition: all .15s;
+}
+#checkBtn { background:var(--teal); color:#fff; }
+#checkBtn:hover { background:#0c6357; transform:translateY(-1px); }
+#resetBtn { background:var(--copper); color:#fff; }
+#resetBtn:hover { background:#8f4d1f; }
+.quiz-score {
+  margin-top:1rem; font-size:1.2rem; font-weight:700;
+  padding:1rem; border-radius:10px;
+}
+.quiz-score.perfect { background:#e8f5e9; color:#2E7D32; }
+.quiz-score.good { background:#fff8e1; color:#F57F17; }
+.quiz-score.retry { background:#ffebee; color:#C62828; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-09/quiz/quiz.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Advanced 🔴 · Session 9</span>
+  <div class="kind">❓ Interactive quiz</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/advanced/session-09/quiz/quiz.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Quiz — Advanced Level, Session 9</h1>
+<h1>“Certification scenarios”</h1>
+<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Format:</strong>15 MCQs (MCQ = Multiple Choice Questionnaire) in the exact format of the exam<em>Claude Certified Architect</em>— situation, question, 4 options, only 1 correct answer<strong>Duration :</strong>22 minutes (exam pace: ~90 s/question)<strong>Threshold :</strong>11/15 (≈ 72%, aligned with the certification threshold ⚠)<strong>Distribution by domain (proportional to exam weightings):</strong>D1 Architecture&amp;orchestration ×4 · D2 Tools&amp;MCP ×3 · D3 Claude Code ×3 · D4 Prompts&amp;structured output ×3 · D5 Context&amp;reliability ×2</p>
+<blockquote>
+<p>⚠ The API behaviors, CLI flags, configuration paths, and Batch API settings described reflect the documentation at the time of writing and are<strong>volatile</strong>: check the official Anthropic documentation.</p>
+</blockquote>
+<hr>
+<h2>Domain 1 — Architecture&amp;agent orchestration (4 questions)</h2>
+<div class="quiz-question" data-q="1" data-answer="B">
+  <h3>Q1 — Stopping the agentic loop (Scenario 8)</h3>
+  <p><strong>Situation :</strong>An autonomous file processing agent loop: API call → execution of the requested tools → return of results. The developer implemented the stopping condition as follows: the loop ends when the helper text contains "task completed", with a guardrail of 10 iterations maximum as the main stopping mechanism.</p>
+<p><strong>What is the main problem with this design?</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q1" value="A" id="q1_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">The guardrail of 10 iterations is too low; it would take 50 iterations</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q1" value="B" id="q1_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">The stopping condition must be based on<code>stop_reason</code> (<code>&quot;end_turn&quot;</code>vs.<code>&quot;tool_use&quot;</code>), not on text analysis or an arbitrary iteration limit as the main mechanism</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q1" value="C" id="q1_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">The text should be parsed with a more robust regex than substring searching</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q1" value="D" id="q1_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">The loop should end on the first successful tool call</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>The agentic loop contract is managed by<code>stop_reason</code> : <code>&quot;tool_use&quot;</code>→ execute and continue;<code>&quot;end_turn&quot;</code>→ the model is finished. Parse helper text to detect completion and use an iteration limit as a stopping mechanism<strong>main</strong>are the two canonical anti-patterns (the limit remains useful as a secondary safeguard). A and C refine the anti-pattern instead of correcting it; D breaks the loop.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="2" data-answer="C">
+  <h3>Q2 — Partial coverage of a multi-agent report (Scenario 3)</h3>
+  <p><strong>Situation :</strong>A coordinator + sub-agent system researches “the impact of AI on the health sector”. The final report only covers medical imaging and diagnostic assistance. The logs show that the coordinator created three subtasks: “AI in radiology”, “AI in pathology image analysis”, “AI and assisted diagnosis”. Each sub-agent produced complete and correctly sourced work on its sub-task.</p>
+<p><strong>What is the root cause?</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q2" value="A" id="q2_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Sub-research agents did not search widely enough in their fields</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q2" value="B" id="q2_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Synthesis agent did not detect coverage gaps before drafting</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q2" value="C" id="q2_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">The coordinator broke the subject down too narrowly: all subtasks relate to diagnosis, ignoring administration, clinical research, telemedicine</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q2" value="D" id="q2_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">The coordinator's context window has been saturated with the results of the subagents</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>Logs show subagents who executed<strong>correctly</strong>what was asked of them — the problem is upstream: decomposition. “Health” has been reduced to just diagnosis. B is a desirable safety net but not the cause; Contradicted the newspapers; D is not supported by the situation. Examination reflex: partial coverage + correct subagents = suspect the<strong>contractor</strong>.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="3" data-answer="B">
+  <h3>Q3 — Passing context to subagents (Scenario 3)</h3>
+  <p><strong>Situation :</strong>In a research pipeline, the coordinator conducted a phase 1 analysis that produced key findings. It then generates a sub-editorial agent via the tool<code>Task</code>with the prompt: “Write the final report based on the conclusions of phase 1”. The subagent produces a generic report unrelated to the findings.</p>
+<p><strong>For what ?</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q3" value="A" id="q3_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">The tool<code>Task</code>has a known context transmission bug that must be worked around with<code>fork_session</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q3" value="B" id="q3_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">The subagents operate with an isolated context: they do not inherit the history of the coordinator; the conclusions of phase 1 had to be included explicitly in the subagent prompt</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q3" value="C" id="q3_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">The sub-agent did not have the web search tool in its<code>allowedTools</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q3" value="D" id="q3_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">The subagent prompt was too long and was truncated</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>This is the most tested invariant of Domain 1: context isolation of subagents. “Based on the conclusions of phase 1” conveys nothing — the subagent has never seen these conclusions. The correction: include the complete outputs (or a structured summary) of the previous phases in the prompt, ideally with a structured format separating data and instructions. Invents a bug; C and D do not correspond to the symptom (generic report = lack of material, no tool or truncation).</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="4" data-answer="C">
+  <h3>Q4 — Guaranteed execution order (Scenario 1)</h3>
+  <p><strong>Situation :</strong>A banking support agent must verify the identity (<code>get_customer</code>) before any financial transaction (<code>process_refund</code>). The audit shows that in 7% of cases, the agent processes the reimbursement without prior verification, despite an instruction in capital letters in the prompt system: “ALWAYS CHECK IDENTITY FIRST”.</p>
+<p><strong>What correction provides a guarantee?</strong></p>
+<h2>Domain 2 — Tool design&amp;MCP integration (3 questions)</h2>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q4" value="A" id="q4_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Repeat the instruction at the beginning AND at the end of the system prompt to counter the “lost in the middle” effect</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q4" value="B" id="q4_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Add 4 few-shot examples showing the correct sequence</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q4" value="C" id="q4_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Implement a programmatic hook/precondition that blocks<code>process_refund</code>as long as no verified client ID is present in session state</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q4" value="D" id="q4_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Upgrade to a more capable model that follows instructions better</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>The key word in the question is “<strong>guarantee</strong>". The prompt (A, B) and model choice (D) improve the<strong>probability</strong>compliance — they can reduce 7% to 1%, never to 0%. A critical business rule (financial operations) requires enforcement<strong>determinist</strong>: the software blocks the call, regardless of what the model “decides”. This is the structuring distinction of the entire examination: deterministic guarantees (hooks, preconditions) vs probabilistic conformity (prompts).</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="5" data-answer="C">
+  <h3>Q5 — Poor routing between similar tools (Scenario 1)</h3>
+  <p><strong>Situation :</strong>An agent has<code>get_customer</code>(“Gets customer info”) and<code>lookup_order</code>(“Looks up orders”). For questions about orders, call<code>get_customer</code>in 30% of cases. The team hesitates between four corrections.</p>
+<p><strong>Which one to apply first?</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q5" value="A" id="q5_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Add an upstream classification layer that routes the request to the right tool</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q5" value="B" id="q5_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Merge both tools into one tool<code>customer_and_orders</code>with a mode setting</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q5" value="C" id="q5_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Enrich each description: input formats with examples, what the tool returns, when to use one and when to use the other, borderline cases</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q5" value="D" id="q5_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Add few-shot examples of tool selection in the system prompt</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>Tool descriptions are<strong>main mechanism</strong>model selection; here they are minimal and almost identical — this is the root cause. Enriching it is the correction with the least effort and the greatest impact. D can help<strong>Next</strong>(few-shots cost tokens and do not correct empty descriptions); A is over-engineering that adds a component to maintain; B degrades the design (catch-all tool with unclear contract).</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="6" data-answer="A">
+  <h3>Q6 — Taxonomy of tool errors (Scenario 8)</h3>
+  <p><strong>Situation :</strong>The MCP tool<code>process_refund</code>fails in three ways: (1) payment gateway timeout, (2) amount exceeding the limit allowed by internal policy, (3) invalid transaction ID format. Currently, all three return<code>{&quot;isError&quot;: true, &quot;message&quot;: &quot;Operation failed&quot;}</code>. The agent systematically retries the three cases in a loop.</p>
+<p><strong>Which error response recast is correct?</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q6" value="A" id="q6_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">(1) <code>transient</code>/<code>isRetryable: true</code> ; (2) <code>business</code>/<code>retryable: false</code>+ explanation of the policy to be transmitted to the user; (3)<code>validation</code>/ retryable after correction, with the expected format in the message</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q6" value="B" id="q6_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Return the same message for all three but add a numeric HTTP code that the agent will learn to interpret</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q6" value="C" id="q6_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">(1), (2) and (3):<code>isRetryable: true</code>with exponential backoff — the retry always ends up being successful or exhausting the budget</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q6" value="D" id="q6_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">DELETE<code>isError</code>and return an empty result: the agent will conclude by itself that it has failed</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: A.</strong>The transient / business / validation taxonomy (+ permission) with<code>isRetryable</code>explicit is what allows the agent to<strong>decide intelligently</strong>: retry timeout, never retry a policy violation (it will always fail — need to notify or escalate), correct input then retry validation. B leaves the interpretation to chance; C causes the agent to loop on non-retryable errors — exactly the symptom observed; D hides the failure, worst anti-pattern: an empty “valid” result and a failure must be<strong>distinguishable</strong>.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="7" data-answer="B">
+  <h3>Q7 — Sharing an MCP server as a team (Scenario 4)</h3>
+  <p><strong>Situation :</strong>A team of 12 developers wants the internal MCP “product catalog” server to be available to everyone from the repository clone, with authentication by individual token. A developer suggests adding the server with its token in<code>~/.claude.json</code>and share this file on the wiki.</p>
+<p><strong>What is the correct configuration?</strong></p>
+<h2>Domain 3 — Configuration&amp;Claude Code workflows (3 questions)</h2>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q7" value="A" id="q7_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Each developer manually adds the server in<code>~/.claude.json</code>with its token in plain text</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q7" value="B" id="q7_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Declare the server in the file<code>.mcp.json</code>of the project (versioned), with the token referenced by environment variable (<code>${CATALOG_TOKEN}</code>) that each developer defines locally</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q7" value="C" id="q7_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Declare the server in the<a href="http://CLAUDE.md">CLAUDE.md</a>root with the token, since<a href="http://CLAUDE.md">CLAUDE.md</a>is versioned</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q7" value="D" id="q7_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Declare the server in<code>.mcp.json</code>with a team token shared in plain text in the file</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>Two rules combine: scope<strong>project</strong> = <code>.mcp.json</code>versioned (available to clone for the whole team, unlike<code>~/.claude.json</code>which is individual and not shared);<strong>secrets</strong>= substitution of environment variables, never a clear token in a versioned file. A does not satisfy “available to clone” and duplicates the effort; C confuses instructions (<a href="http://CLAUDE.md">CLAUDE.md</a>) and server configuration; D versions a secret — eliminatory security fault.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="8" data-answer="C">
+  <h3>Q8 — Conventions by file type (Scenario 2)</h3>
+  <p><strong>Situation :</strong>A monorepo contains strict testing conventions that apply to all files<code>**/*.test.ts</code>, which are co-located with the source code in dozens of directories. Developers want Claude Code to load these conventions<strong>uniquely</strong>when it edits test files, to save context.</p>
+<p><strong>Which configuration to choose?</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q8" value="A" id="q8_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">put everything in the<a href="http://CLAUDE.md">CLAUDE.md</a>root: this is the only file always loaded</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q8" value="B" id="q8_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">A<a href="http://CLAUDE.md">CLAUDE.md</a>in each directory containing tests</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q8" value="C" id="q8_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">A file<code>.claude/rules/testing.md</code>with a YAML frontmatter<code>paths: [&quot;**/*.test.ts&quot;]</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q8" value="D" id="q8_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">A skill<code>.claude/skills/testing/</code>that developers invoke before writing tests</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>Path-scoped rules (<code>.claude/rules/</code>+ glob patterns) load<strong>uniquely</strong>when editing matching files — exactly what is needed (conditional + context saving). Permanently dependent on conventions, quite the opposite; B is unmaintainable when the tests are co-located in dozens of directories (and this is the switching criterion: conventions by<strong>file type</strong>scattered → glob ; agreements by<strong>subtree</strong> → <a href="http://CLAUDE.md">CLAUDE.md</a>directory); D is manual and on demand — the situation calls for automatic.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="9" data-answer="B">
+  <h3>Q9 — Claude Code blocked in CI (Scenario 5)</h3>
+  <p><strong>Situation :</strong>A GitLab CI job executes<code>claude &quot;Génère les tests manquants pour ce module&quot;</code>and remains suspended until the runner timeout. The same prompt works perfectly on the developer's workstation.</p>
+<p><strong>What is the documented fix?</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q9" value="A" id="q9_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Set environment variable<code>CLAUDE_HEADLESS=true</code>in the job</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q9" value="B" id="q9_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">To use<code>claude -p &quot;Génère les tests manquants pour ce module&quot;</code>(non-interactive mode: processes the prompt, writes to stdout, exits)</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q9" value="C" id="q9_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Use the flag<code>--batch</code>for execution without terminal</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q9" value="D" id="q9_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Redirect standard input:<code>claude &quot;...&quot; &lt; /dev/null</code></span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong> <code>-p</code>(Or<code>--print</code>) is the documented headless mode of Claude Code ⚠: non-interactive, suitable for pipelines, combinable with<code>--output-format json</code>And<code>--json-schema</code>for a structured output usable by the job. A and C are<strong>invented features</strong>— the most frequent family of distractors in this scenario; D is a Unix workaround that does not match the documented execution mode.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="10" data-answer="B">
+  <h3>Q10 — Architectural restructuring (Scenario 2)</h3>
+  <p><strong>Situation :</strong>You entrust Claude Code with the extraction of a billing service from a monolith: ~45 files affected, several possible divisions, choices of service boundaries to arbitrate. A colleague suggests: “launch it in direct execution with very detailed instructions, you will switch to plan mode if it goes badly”.</p>
+<p><strong>Which approach to recommend?</strong></p>
+<h2>Domain 4 — Prompt engineering&amp;structured output (3 questions)</h2>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q10" value="A" id="q10_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Follow the suggestion: direct execution with detailed instructions is faster, plan mode as a backup</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q10" value="B" id="q10_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Planning mode from the start: explore the code base and dependencies, design the approach and service boundaries, validate the plan, then execute</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q10" value="C" id="q10_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Incremental direct execution, one file at a time, to limit damage</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q10" value="D" id="q10_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Divide the work yourself into 45 independent prompts, one per file</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>The three plan mode markers are combined: significant change (45 files),<strong>several viable approaches</strong>, <strong>architectural decisions</strong>(service boundaries). Plan mode allows safe exploration before any modification. A is the classic “reactive” distractor: when “things go wrong”, recovery is already costly; C avoids local disasters but does not solve the central problem (service boundaries are a decision<strong>global</strong>) ; D destroys the inter-file consistency of the extraction.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="11" data-answer="B">
+  <h3>Q11 — Strict schema, persistent errors (Scenario 6)</h3>
+  <p><strong>Situation :</strong>An invoice extraction pipeline uses<code>tool_use</code>with a strict JSON schema and<code>tool_choice</code>strength. The JSON produced is always syntactically valid and conforms to the schema. However, 4% of extractions contain errors: amount excluding tax placed in the including tax field, sum of lines different from the total extracted.</p>
+<p><strong>Which analysis is correct?</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q11" value="A" id="q11_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">The schema is poorly written: a correctly constrained JSON schema (types, formats, bounds) also eliminates these errors</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q11" value="B" id="q11_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Schema guarantees syntax and form, not semantics; add a programmatic reconciliation validation (Σ lines = total, excluding tax + VAT = including tax) and a retest loop with precise validation errors as feedback</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q11" value="C" id="q11_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Replace<code>tool_use</code>by an instruction “answer in valid JSON” with an example, more flexible for borderline cases</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q11" value="D" id="q11_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Increase the temperature so the model explores other readings of the document</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>This is THE distinction of Domain 4: strict JSON schemas eliminate errors of<strong>syntax</strong>, not the errors<strong>semantics</strong>(bad field, unreconciled totals). The solution is programmatic: consistency validations + retest with concrete error feedback (document + faulty extraction + specific errors). A is false — no type constraint prevents putting the right number in the wrong field; C regresses (reintroduces the syntax errors that<code>tool_use</code>eliminated); D increases variability, making the problem worse.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="12" data-answer="A">
+  <h3>Q12 — Missing fields and hallucination (Scenario 6)</h3>
+  <p><strong>Situation :</strong>The contract extraction scheme imposes<code>date_resiliation</code>in the field<strong>required</strong>of string type. On contracts of indefinite duration – which do not have a termination date – the model produces plausible but invented dates. The team adds to the prompt: “never invent a date”, without any notable improvement.</p>
+<p><strong>What fundamental correction?</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q12" value="A" id="q12_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Make the field nullable/optional so that the absence of information has a legitimate representation in the schema, and document in the field description when to return<code>null</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q12" value="B" id="q12_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Reinforce the instruction: “INTERDICTION ABSOLUTE to invent dates” at the top of the prompt</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q12" value="C" id="q12_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Add a retry step: if the extracted date seems suspicious, request the extraction again</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q12" value="D" id="q12_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Post-process: remove dates whose format is improbable</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: A.</strong>A field<strong>required</strong>on information that is sometimes missing<strong>structurally strong</strong>the model to produce something — the contrary instruction creates a contradictory injunction that the model wins. The fix is ​​in the schema design: nullable/optional gives "information does not exist" a legitimate output. Same family: enums with<code>&quot;other&quot;</code>/<code>&quot;unclear&quot;</code>+ detail field. B has already shown its inefficiency (the diagram takes precedence); C tries again without changing the constraint that causes the invention; D does not detect invented dates<strong>plausible</strong>— that’s precisely the problem.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="13" data-answer="B">
+  <h3>Q13 — False positives in automated code review (Scenario 5)</h3>
+  <p><strong>Situation :</strong>An automated PR review flags too many false positives, focused on style and naming remarks, which means developers also ignore security alerts — even though they are reliable. The current prompt asks: “do a thorough review and be thorough.”</p>
+<p><strong>Which prompt redesign is the most effective?</strong></p>
+<h2>Domain 5 — Context management&amp;reliability (2 questions)</h2>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q13" value="A" id="q13_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Add “be more conservative in your reporting and avoid false positives”</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q13" value="B" id="q13_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Define explicit categorical criteria — report: bugs, vulnerabilities, logic errors; ignore: style, naming, preferences — with one example per category and illustrated severity levels; temporarily disable the loudest categories</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q13" value="C" id="q13_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Run the review three times and only keep issues reported at least twice</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q13" value="D" id="q13_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Lower the temperature to 0 for more deterministic reviews</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>Two examination knowledge combines: (1) the<strong>explicit and categorical criteria</strong>surpass generic guidance — “be more conservative” (A) is precisely the documented anti-example; (2) false positives from a noisy category<strong>undermine confidence in reliable categories</strong>— hence the temporary deactivation of categories with a high rate of false positives. C (consensus by repetition) treats the noise without treating the cause and triples the cost; D reduces the variance between runs, not the over-reporting bias.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="14" data-answer="B">
+  <h3>Q14 — Progressive summary and transactional facts (Scenario 7)</h3>
+  <p><strong>Situation :</strong>A claims assistant conducts 100+ round conversations. To contain the context, ancient tricks are gradually summarized. Customers complain: in the 60th round, the assistant gets the deductible amount announced in the 5th round and the file number wrong – successive summaries have transformed them into “the conditions have been discussed”.</p>
+<p><strong>What architectural correction?</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q14" value="A" id="q14_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Summarize less aggressively: keep 30 verbatim turns instead of 10</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q14" value="B" id="q14_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Extract the transactional facts (amounts, numbers, dates, commitments) in a persistent “case facts” block, never summarized, injected at each round — the summary only applies to the rest</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q14" value="C" id="q14_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Replace the summary with a strict sliding window of the last 20 rounds</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q14" value="D" id="q14_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Ask the model to “preserve important numbers” in its summaries</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>The documented risk of progressive summarization is exactly this:<strong>numeric values, dates and identifiers</strong>are diluted into vague formulations over successive summaries. The structural parade: a persistent block of facts<strong>out</strong>of the summary cycle. A and D only delay or attenuate the dilution (D remains probabilistic, and each summary recompresses); It's worse: the sliding window<strong>delete</strong>purely the 5th round, franchise included.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="15" data-answer="C">
+  <h3>Q15 — Automate based on a global metric (Scenario 6)</h3>
+  <p><strong>Situation :</strong>An extraction pipeline shows 97% overall accuracy on the validation set. Management wants to eliminate the human magazine. An audit by segments reveals: 99% on native invoices (85% of the volume), but 71% on degraded scans and 64% on the IBAN field (IBAN = International Bank Account Number) of delivery notes — field used for transfers.</p>
+<p><strong>What architectural decision?</strong></p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q15" value="A" id="q15_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Automate: 97% exceeds the 95% threshold set by management</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q15" value="B" id="q15_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Maintain human review on 100% of documents until each segment reaches 97%</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q15" value="C" id="q15_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Automate by segment: native invoices go automatic with continuous stratified sampling; degraded scans and low critical fields (IBAN) remain under human review with field-level trust routing</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q15" value="D" id="q15_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Retrain the prompt on more degraded scans, then automate globally as soon as overall accuracy reaches 98%</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>The aggregate metric<strong>mask</strong>weak segments — 97% overall is here compatible with 64% in a critical field for transfers. The architect's response is segmented: automate where performance is demonstrated<strong>by document type and field</strong>, keeping the human where it is not, with continuous stratified random sampling to detect deviations (new supplier formats). Exactly reproduced the trap; B over-corrects and destroys the value on 85% of the volume without justification; D perhaps improves a segment but renews the faulty criterion (global metric).</p>
+
+  </div>
+</div>
+
+<div class="quiz-controls">
+  <button id="checkBtn" onclick="checkQuiz()">✅ Check my answers</button>
+  <button id="resetBtn" onclick="resetQuiz()" style="display:none">🔄 Start again</button>
+  <div id="scoreBoard" class="quiz-score" style="display:none"></div>
+</div>
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+
+<script>
+// Select choice on click
+document.querySelectorAll('.quiz-choice').forEach(label => {
+  label.addEventListener('click', () => {
+    const radio = label.querySelector('input[type="radio"]');
+    if (radio.disabled) return;
+    radio.checked = true;
+    label.closest('.quiz-choices').querySelectorAll('.quiz-choice').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+  });
+});
+
+function checkQuiz() {
+  const questions = document.querySelectorAll('.quiz-question');
+  let correct = 0, total = 0;
+  questions.forEach(q => {
+    const answer = q.dataset.answer;
+    if (!answer) return;
+    total++;
+    const selected = q.querySelector('input[type="radio"]:checked');
+    const choices = q.querySelectorAll('.quiz-choice');
+
+    // Lock all radios
+    q.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    choices.forEach(c => c.classList.add('locked'));
+
+    // Highlight correct answer
+    choices.forEach(c => {
+      if (c.dataset.letter === answer) c.classList.add('reveal-correct');
+    });
+
+    if (selected && selected.value === answer) {
+      correct++;
+      q.classList.add('correct');
+      selected.closest('.quiz-choice').classList.add('chosen-correct');
+    } else {
+      q.classList.add('incorrect');
+      if (selected) selected.closest('.quiz-choice').classList.add('chosen-incorrect');
+    }
+
+    // Show explanation
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'block';
+  });
+
+  const pct = total ? Math.round(100 * correct / total) : 0;
+  const board = document.getElementById('scoreBoard');
+  board.style.display = 'block';
+  board.className = 'quiz-score ' + (pct >= 90 ? 'perfect' : pct >= 60 ? 'good' : 'retry');
+
+  let emoji = pct >= 90 ? '🏆' : pct >= 70 ? '👍' : pct >= 50 ? '💪' : '📚';
+  board.innerHTML = emoji + ' ' + correct + ' / ' + total + ' — ' + pct + '%';
+
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'inline-block';
+}
+
+function resetQuiz() {
+  document.querySelectorAll('.quiz-question').forEach(q => {
+    q.classList.remove('correct', 'incorrect');
+    q.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+    q.querySelectorAll('.quiz-choice').forEach(c => {
+      c.classList.remove('selected', 'chosen-correct', 'chosen-incorrect', 'reveal-correct', 'locked');
+    });
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'none';
+  });
+  document.getElementById('scoreBoard').style.display = 'none';
+  document.getElementById('checkBtn').style.display = 'inline-block';
+  document.getElementById('resetBtn').style.display = 'none';
+}
+</script>
+</body>
+</html>

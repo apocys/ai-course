@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 8 — Infrastructure&amp;Deployment | Applied AI</title>
+<style>
+:root{
+  --ink:#1A2230;
+  --teal:#0F7A6C;
+  --copper:#B4612A;
+  --teal-light:#E9F6F3;
+  --bg:#F4F7F6;
+  --white:#FFFFFF;
+  --radius:12px;
+  --shadow:0 2px 10px rgba(26,34,48,.08);
+  --ok:#2E8B57;
+  --warn:#D89614;
+  --bad:#C0392B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--ink);color:var(--white);padding:28px 24px;text-align:center}
+header h1{font-size:1.7rem;margin-bottom:6px}
+header p{color:#B9C4CE;font-size:.95rem}
+header .badge{display:inline-block;background:var(--teal);color:#fff;font-size:.75rem;padding:3px 12px;border-radius:20px;margin-bottom:10px;letter-spacing:.5px}
+nav.tabs{display:flex;justify-content:center;gap:8px;background:var(--white);padding:12px;box-shadow:var(--shadow);position:sticky;top:0;z-index:50;flex-wrap:wrap}
+nav.tabs button{border:2px solid transparent;background:var(--teal-light);color:var(--ink);padding:10px 20px;border-radius:26px;cursor:pointer;font-size:.95rem;font-weight:600;transition:.2s}
+nav.tabs button:hover{border-color:var(--teal)}
+nav.tabs button.active{background:var(--teal);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 80px}
+section.tab-panel{display:none}
+section.tab-panel.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{color:var(--teal);margin-bottom:8px;font-size:1.4rem}
+h3{margin:18px 0 8px;font-size:1.05rem}
+.intro{background:var(--teal-light);border-left:4px solid var(--teal);padding:14px 16px;border-radius:0 var(--radius) var(--radius) 0;margin-bottom:22px;font-size:.95rem}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.85rem;margin:10px 0 4px}
+select,input[type=number]{width:100%;padding:9px 10px;border:1.5px solid #C7D2CF;border-radius:8px;font-size:.95rem;background:#fff;color:var(--ink)}
+select:focus,input:focus{outline:none;border-color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.toggle-row{display:flex;align-items:center;gap:10px;margin:12px 0}
+.toggle-row input{accent-color:var(--teal);width:18px;height:18px}
+.toggle-row label{margin:0;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #E2E8E6}
+th{background:var(--teal-light);color:var(--ink)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.big-cost{font-size:2rem;font-weight:800;color:var(--copper)}
+.savings{font-size:1.05rem;font-weight:700;color:var(--ok)}
+.warn-note{font-size:.8rem;color:#6B7680;margin-top:10px}
+.bar-wrap{background:#E2E8E6;border-radius:8px;height:26px;overflow:hidden;margin:4px 0 12px;position:relative}
+.bar{height:100%;border-radius:8px;transition:width .5s ease;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:.78rem;font-weight:700;white-space:nowrap}
+.bar.naive{background:var(--copper)}
+.bar.opt{background:var(--teal)}
+/* ---- Architecture builder ---- */
+.palette{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.comp{border:2px solid var(--teal);background:var(--teal-light);border-radius:10px;padding:8px 12px;font-size:.88rem;font-weight:600;cursor:grab;user-select:none;transition:.15s}
+.comp:hover{background:var(--teal);color:#fff}
+.comp.used{opacity:.35;pointer-events:none}
+#pipeline{min-height:110px;border:2.5px dashed #A8BDB8;border-radius:var(--radius);padding:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#FBFDFC}
+#pipeline.dragover{border-color:var(--teal);background:var(--teal-light)}
+.slot{background:var(--white);border:2px solid var(--copper);border-radius:10px;padding:8px 10px;font-size:.88rem;font-weight:600;display:flex;align-items:center;gap:8px;animation:fadeIn .25s}
+.slot .lat{font-size:.72rem;color:var(--copper);font-weight:700}
+.slot button{border:none;background:none;color:var(--bad);cursor:pointer;font-size:1rem;font-weight:700;line-height:1}
+.arrow{color:var(--teal);font-weight:800;font-size:1.1rem}
+.verdict{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.92rem}
+.verdict.good{background:#E6F4EC;border-left:4px solid var(--ok)}
+.verdict.warn{background:#FBF3E0;border-left:4px solid var(--warn)}
+.verdict.bad{background:#F9E9E6;border-left:4px solid var(--bad)}
+.lat-total{font-size:1.4rem;font-weight:800;color:var(--teal);margin-top:8px}
+/* ---- Dashboard ---- */
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.metric{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;position:relative;overflow:hidden}
+.metric h4{font-size:.8rem;color:#6B7680;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.metric .val{font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums}
+.metric .sub{font-size:.78rem;color:#6B7680;margin-top:2px}
+.metric .status-dot{position:absolute;top:14px;right:14px;width:12px;height:12px;border-radius:50%}
+.dot-ok{background:var(--ok)}
+.dot-warn{background:var(--warn)}
+.dot-bad{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sparkline{display:flex;align-items:flex-end;gap:2px;height:38px;margin-top:10px}
+.sparkline span{flex:1;background:var(--teal);border-radius:2px 2px 0 0;min-height:3px;transition:height .5s}
+.sparkline span.hot{background:var(--copper)}
+.budget-wrap{background:#E2E8E6;border-radius:8px;height:20px;overflow:hidden;margin-top:10px}
+.budget-bar{height:100%;transition:width .6s,background .6s}
+.alert-log{background:var(--ink);color:#CFE8E3;border-radius:var(--radius);padding:14px 16px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;max-height:170px;overflow-y:auto;margin-top:18px}
+.alert-log .t-warn{color:#F2C14E}
+.alert-log .t-bad{color:#F08A7A}
+.alert-log .t-ok{color:#7FD8C5}
+.controls-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.btn{border:none;background:var(--teal);color:#fff;padding:10px 18px;border-radius:24px;font-size:.9rem;font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{filter:brightness(1.12)}
+.btn.copper{background:var(--copper)}
+.btn.ghost{background:var(--teal-light);color:var(--ink)}
+footer{text-align:center;padding:26px;color:#8A94A0;font-size:.82rem}
+.hint{font-size:.82rem;color:#6B7680;font-style:italic}
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/intermediate/session-08/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+
+<header>
+  <span class="badge">APPLIED AI — LEVEL INTERMEDIATE</span>
+  <h1>Session 8 — Infrastructure&amp;Deployment</h1>
+  <p>From notebook to 10,000 users · Yann Isola · Works 100% offline</p>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-tab="cout" onclick="showTab('cout',this)">💸 Cost calculator</button>
+  <button data-tab="archi" onclick="showTab('archi',this)">🏗️ Architecture builder</button>
+  <button data-tab="monitoring" onclick="showTab('monitoring',this)">🔭 Dashboard monitoring</button>
+</nav>
+
+<main>
+
+<!-- ==================== TAB 1 : COST CALCULATOR ==================== -->
+<section id="cout" class="tab-panel active">
+  <h2>💸 Token cost calculator</h2>
+  <div class="intro">The cost of an LLM (Large Language Model) application is calculated as follows:<strong>entry tokens × entry price + exit tokens × exit price</strong>.
+Play with the pattern, volume,<strong>prompt caching</strong>(prompt caching) and the<strong>template routing</strong>to see the bill melt away.<br><span class="warn-note">⚠ Price list<em>fictional</em>, inspired by orders of magnitude by mid-2026. In production, always check your supplier's daily schedule.</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>⚙️ Settings</h3>
+      <label for="model">Main model</label>
+      <select id="model" onchange="calc()">
+        <option value="big">Large model — 3.00 $ / 15,00 $ per M tokens (input/output)</option>
+        <option value="mid">Intermediate model — 1.00 $ / 5,00 $ per M tokens</option>
+        <option value="small">Small model — 0.25 $ / 1,25 $ per M tokens</option>
+      </select>
+
+      <label for="reqs">Requests per day:<strong id="reqsVal">10 000</strong></label>
+      <input type="range" id="reqs" min="100" max="100000" step="100" value="10000" oninput="calc()">
+
+      <label for="tinStable">Entry tokens<em>stable</em>per request (system prompt, tools, docs):<strong id="tinStableVal">6 000</strong></label>
+      <input type="range" id="tinStable" min="0" max="50000" step="500" value="6000" oninput="calc()">
+
+      <label for="tinVar">Entry tokens<em>variables</em>per request (question, RAG context):<strong id="tinVarVal">1 500</strong></label>
+      <input type="range" id="tinVar" min="100" max="20000" step="100" value="1500" oninput="calc()">
+
+      <label for="tout">Output tokens per request:<strong id="toutVal">500</strong></label>
+      <input type="range" id="tout" min="50" max="4000" step="50" value="500" oninput="calc()">
+
+      <div class="toggle-row">
+        <input type="checkbox" id="cache" onchange="calc()">
+        <label for="cache">Activate the<strong>prompt caching</strong>(stable tokens move to the “cache” rate — up to 90% savings ⚠ on this portion)</label>
+      </div>
+      <div class="toggle-row">
+        <input type="checkbox" id="routing" onchange="calc()">
+        <label for="routing">Activate the<strong>template routing</strong>(share of simple traffic served by the small model)</label>
+      </div>
+      <div id="routingSlider" style="display:none">
+        <label for="routePct">Share of traffic routed to the small model:<strong id="routePctVal">80 %</strong></label>
+        <input type="range" id="routePct" min="0" max="100" step="5" value="80" oninput="calc()">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📊 Result</h3>
+      <table>
+        <tr><th>Job</th><th class="num">$ / day</th></tr>
+        <tr><td>Entry — stable tokens<span id="cacheTag"></span></td><td class="num" id="cStable">—</td></tr>
+        <tr><td>Input — variable tokens</td><td class="num" id="cVar">—</td></tr>
+        <tr><td>Exit</td><td class="num" id="cOut">—</td></tr>
+        <tr><th>Daily total</th><th class="num" id="cDay">—</th></tr>
+      </table>
+      <p>Estimated monthly cost (×30):</p>
+      <p class="big-cost" id="cMonth">—</p>
+      <div id="compareBlock" style="display:none">
+        <h3>Comparison with the naive scenario (large model, without caching or routing)</h3>
+        <div class="bar-wrap"><div class="bar naive" id="barNaive" style="width:100%">naive :<span id="naiveLabel"></span></div></div>
+        <div class="bar-wrap"><div class="bar opt" id="barOpt" style="width:100%">your config:<span id="optLabel"></span></div></div>
+        <p class="savings" id="savingsLabel"></p>
+      </div>
+      <p class="hint" id="costHint">💡 Tip: activate caching then routing, and observe the invoice. This is Exercise 1 of the session.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧠 What this calculator teaches</h3>
+    <ul style="padding-left:22px;font-size:.93rem">
+      <li><strong>The exit costs 3 to 5× the entrance ⚠</strong>— shortening responses is a cost AND latency lever.</li>
+      <li><strong>Caching only works if the prompt is well structured</strong>: stable content at the beginning, variable at the end. A dynamic timestamp at the head of the prompt = cache invalidated.</li>
+      <li><strong>Routing is often the biggest lever</strong>: the majority of requests from a support assistant are simple.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== TAB 2 : ARCHITECTURE BUILDER ==================== -->
+<section id="archi" class="tab-panel">
+  <h2>🏗️ Deployment Architecture Builder</h2>
+  <div class="intro">Drag and drop (or click) components to assemble a request's path from client to response.
+The latency estimate adjusts, and the checker reports dangerous omissions (exposed API key, absence of logging, etc.).<br><span class="warn-note">⚠ Indicative latencies, for educational purposes.</span>
+  </div>
+
+  <div class="card">
+    <h3>🧰 Available components (click or drag to pipeline)</h3>
+    <div class="palette" id="palette"></div>
+
+    <h3>🔗 Your pipeline (order = request path)</h3>
+    <div id="pipeline" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="dropComp(event)">
+      <span class="hint" id="pipelineHint">Drop your first component here… (start with the Client 😉)</span>
+    </div>
+
+    <div class="controls-row" style="margin-top:14px">
+      <button class="btn ghost" onclick="resetPipeline()">🗑️ Reset</button>
+      <button class="btn" onclick="loadPreset('chat')">Preset: real-time chatbot</button>
+      <button class="btn copper" onclick="loadPreset('batch')">Preset: batch processing</button>
+    </div>
+
+    <div class="lat-total" id="latTotal"></div>
+    <div id="verdicts"></div>
+  </div>
+
+  <div class="card">
+    <h3>🧠 Reminders for proper assembly</h3>
+    <ul style="padding-left:22px;font-size:.93rem">
+      <li>There<strong>API key</strong>lives in the backend, never in the client → a backend is mandatory between client and LLM provider.</li>
+      <li>There<strong>logging</strong>costs almost nothing in latency and saves every diagnosis.</li>
+      <li>THE<strong>answer cache</strong>serves frequently asked questions without calling the model: latency ~10 ms instead of several seconds.</li>
+      <li>There<strong>queue</strong>(queue) is the pattern of massive asynchronous loads — it “breaks” the synchronous path: the user does not receive the response immediately.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== TAB 3 : MONITORING DASHBOARD ==================== -->
+<section id="monitoring" class="tab-panel">
+  <h2>🔭 Monitoring dashboard — SupportBot in production</h2>
+  <div class="intro">Mock-up of a production dashboard with animated metrics: latency in percentiles
+(p50 / p95 / p99), TTFT (Time To First Token), error rate, token budget,
+cache rate. Use the button<strong>“Simulate an incident”</strong>to see the alerts trigger.</div>
+
+  <div class="controls-row">
+    <button class="btn copper" id="incidentBtn" onclick="toggleIncident()">🔥 Simulate an incident (peak 429)</button>
+    <button class="btn ghost" onclick="resetDash()">↺ Reset day</button>
+  </div>
+
+  <div class="dash-grid">
+    <div class="metric">
+      <div class="status-dot dot-ok" id="dotAvail"></div>
+      <h4>Availability (24 hours)</h4>
+      <div class="val" id="mAvail">99,95 %</div>
+      <div class="sub">SLA objective: ≥ 99.9%</div>
+    </div>
+    <div class="metric">
+      <div class="status-dot dot-ok" id="dotErr"></div>
+      <h4>Error rate (5 min)</h4>
+      <div class="val" id="mErr">0,4 %</div>
+      <div class="sub">alert if&gt;2% for 5 min</div>
+      <div class="sparkline" id="sparkErr"></div>
+    </div>
+    <div class="metric">
+      <div class="status-dot dot-ok" id="dotLat"></div>
+      <h4>Latency</h4>
+      <div class="val" id="mP95">2.1s</div>
+      <div class="sub">p50<strong id="mP50">1.1 sec</strong>· p95 above · p99<strong id="mP99">4.2 sec</strong>— ALS: p95&lt;3 sec</div>
+      <div class="sparkline" id="sparkLat"></div>
+    </div>
+    <div class="metric">
+      <div class="status-dot dot-ok" id="dotTtft"></div>
+      <h4>TTFT p95 (streaming)</h4>
+      <div class="val" id="mTtft">640ms</div>
+      <div class="sub">first token — objective&lt;1000ms</div>
+    </div>
+    <div class="metric">
+      <div class="status-dot dot-ok" id="dotBudget"></div>
+      <h4>Token budget (months)</h4>
+      <div class="val" id="mBudget">42 %</div>
+      <div class="sub">alerts at 50 / 80 / 100%</div>
+      <div class="budget-wrap"><div class="budget-bar" id="budgetBar" style="width:42%;background:var(--teal)"></div></div>
+    </div>
+    <div class="metric">
+      <div class="status-dot dot-ok" id="dotCache"></div>
+      <h4>Cache rate (prompt caching)</h4>
+      <div class="val" id="mCache">91 %</div>
+      <div class="sub">share of stable tokens served from the cache</div>
+    </div>
+    <div class="metric">
+      <div class="status-dot dot-ok" id="dotRoute"></div>
+      <h4>Model routing</h4>
+      <div class="val" id="mRoute">81 %</div>
+      <div class="sub">share of traffic served by the small model</div>
+    </div>
+    <div class="metric">
+      <div class="status-dot dot-ok" id="dot429"></div>
+      <h4>429 errors (rate limit)</h4>
+      <div class="val" id="m429">2 / hour</div>
+      <div class="sub">all solved by exponential backoff</div>
+    </div>
+  </div>
+
+  <div class="alert-log" id="alertLog">
+    <div class="t-ok">[08:00:12] ✅ Service started — all nominal metrics</div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>🧠 How to read this dashboard</h3>
+    <ul style="padding-left:22px;font-size:.93rem">
+      <li><strong>The average lies</strong>: look at the p95 and the p99, not the average. SLAs (Service Level Agreement) are written in percentiles.</li>
+      <li><strong>Each alert has a documented action</strong>: “IF error rate&gt;2% FOR 5 min THEN penalty notified DOES check supplier status, activate degraded mode”.</li>
+      <li><strong>This dashboard does not see the quality of the responses</strong>— this requires continuous evaluations and user feedback 👍/👎 (Session 9!).</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>Applied AI — Session 8 · Yann Isola · Standalone page, no login required · Palette #1A2230 / #0F7A6C / #B4612A</footer>
+
+<script>
+/* ============ TABS ============ */
+function showTab(id, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ============ TAB 1 : COST CALCULATOR ============ */
+const PRICES = { // ⚠ grille fictive, $ par million de tokens
+  big:  {in:3.00, out:15.00, cached:0.30, label:"Grand modèle"},
+  mid:  {in:1.00, out:5.00,  cached:0.10, label:"Modèle intermediate"},
+  small:{in:0.25, out:1.25,  cached:0.025,label:"Petit modèle"}
+};
+const fmtN = n => n.toLocaleString('fr-FR');
+const fmt$ = n => n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' $';
+
+function costFor(modelKey, reqs, tStable, tVar, tOut, useCache){
+  const p = PRICES[modelKey];
+  const stable = reqs * tStable/1e6 * (useCache ? p.cached : p.in);
+  const vari   = reqs * tVar/1e6 * p.in;
+  const out    = reqs * tOut/1e6 * p.out;
+  return {stable, vari, out, total: stable+vari+out};
+}
+
+function calc(){
+  const reqs = +document.getElementById('reqs').value;
+  const tStable = +document.getElementById('tinStable').value;
+  const tVar = +document.getElementById('tinVar').value;
+  const tOut = +document.getElementById('tout').value;
+  const model = document.getElementById('model').value;
+  const useCache = document.getElementById('cache').checked;
+  const useRoute = document.getElementById('routing').checked;
+  const routePct = +document.getElementById('routePct').value;
+
+  document.getElementById('reqsVal').textContent = fmtN(reqs);
+  document.getElementById('tinStableVal').textContent = fmtN(tStable);
+  document.getElementById('tinVarVal').textContent = fmtN(tVar);
+  document.getElementById('toutVal').textContent = fmtN(tOut);
+  document.getElementById('routePctVal').textContent = routePct + ' %';
+  document.getElementById('routingSlider').style.display = useRoute ? 'block' : 'none';
+  document.getElementById('cacheTag').innerHTML = useCache ? '<span style="color:var(--ok);font-weight:700">(tarif cache ✓)</span>' : '';
+
+  let c;
+  if(useRoute){
+    const easy = costFor('small', reqs*routePct/100, tStable, tVar, tOut, useCache);
+    const hard = costFor(model, reqs*(100-routePct)/100, tStable, tVar, tOut, useCache);
+    c = {stable:easy.stable+hard.stable, vari:easy.vari+hard.vari, out:easy.out+hard.out, total:easy.total+hard.total};
+  } else {
+    c = costFor(model, reqs, tStable, tVar, tOut, useCache);
+  }
+
+  document.getElementById('cStable').textContent = fmt$(c.stable);
+  document.getElementById('cVar').textContent = fmt$(c.vari);
+  document.getElementById('cOut').textContent = fmt$(c.out);
+  document.getElementById('cDay').textContent = fmt$(c.total);
+  document.getElementById('cMonth').textContent = fmt$(c.total*30) + ' / mois';
+
+  // comparison vs naive (big model, no cache, no routing) with same volumes
+  const naive = costFor('big', reqs, tStable, tVar, tOut, false);
+  const showCmp = useCache || useRoute || model!=='big';
+  document.getElementById('compareBlock').style.display = showCmp ? 'block' : 'none';
+  if(showCmp){
+    const nM = naive.total*30, oM = c.total*30;
+    document.getElementById('naiveLabel').textContent = fmt$(nM)+'/mois';
+    document.getElementById('optLabel').textContent = fmt$(oM)+'/mois';
+    document.getElementById('barOpt').style.width = Math.max(6, oM/nM*100) + '%';
+    const sav = nM>0 ? (1 - oM/nM)*100 : 0;
+    document.getElementById('savingsLabel').textContent =
+      sav > 0.5 ? '💰 Économie : ' + sav.toFixed(0) + ' % vs scénario naïf ('+fmt$(nM-oM)+'/mois économisés)'
+                : 'Configuration équivalente ou plus coûteuse que le scénario naïf.';
+  }
+}
+calc();
+
+/* ============ TAB 2 : ARCHITECTURE BUILDER ============ */
+const COMPONENTS = [
+  {id:'client',  name:'👤 Client (navigateur/mobile)', lat:0,    desc:'point de départ'},
+  {id:'gateway', name:'🚪 Passerelle API',            lat:15,   desc:'auth, limitation de débit'},
+  {id:'backend', name:'⚙️ Backend applicatif',        lat:30,   desc:'clé API, retry, routage'},
+  {id:'cache',   name:'⚡ Cache de réponses',          lat:10,   desc:'questions fréquentes sans LLM'},
+  {id:'queue',   name:'📥 File d\u2019attente + workers', lat:0, desc:'asynchrone — casse le chemin direct'},
+  {id:'db',      name:'🗄️ Base de données',           lat:20,   desc:'contexte, historique, résultats'},
+  {id:'llm',     name:'🧠 Fournisseur LLM (API)',      lat:1800, desc:'la génération domine la latence'},
+  {id:'log',     name:'📝 Journalisation / monitoring',lat:5,    desc:'chaque requête tracée'}
+];
+let pipeline = [];
+
+function renderPalette(){
+  const pal = document.getElementById('palette');
+  pal.innerHTML = '';
+  COMPONENTS.forEach(c=>{
+    const el = document.createElement('div');
+    el.className = 'comp' + (pipeline.find(p=>p.id===c.id)?' used':'');
+    el.draggable = true;
+    el.textContent = c.name;
+    el.title = c.desc + ' — latence indicative : ' + (c.id==='llm' ? '~1,8 s ⚠ (génération)' : '+'+c.lat+' ms');
+    el.ondragstart = e => e.dataTransfer.setData('text/plain', c.id);
+    el.onclick = () => addComp(c.id);
+    pal.appendChild(el);
+  });
+}
+function dropComp(e){
+  e.preventDefault();
+  document.getElementById('pipeline').classList.remove('dragover');
+  addComp(e.dataTransfer.getData('text/plain'));
+}
+function addComp(id){
+  const c = COMPONENTS.find(x=>x.id===id);
+  if(!c || pipeline.find(p=>p.id===id)) return;
+  pipeline.push(c);
+  renderPipeline();
+}
+function removeComp(idx){
+  pipeline.splice(idx,1);
+  renderPipeline();
+}
+function resetPipeline(){ pipeline = []; renderPipeline(); }
+function loadPreset(kind){
+  const ids = kind==='chat'
+    ? ['client','gateway','backend','cache','llm','log']
+    : ['client','gateway','backend','queue','llm','db','log'];
+  pipeline = ids.map(id=>COMPONENTS.find(c=>c.id===id));
+  renderPipeline();
+}
+function renderPipeline(){
+  const pl = document.getElementById('pipeline');
+  pl.innerHTML = '';
+  if(pipeline.length===0){
+    pl.innerHTML = '<span class="hint">Déposez ici votre premier composant… (commencez par le Client 😉)</span>';
+  } else {
+    pipeline.forEach((c,i)=>{
+      if(i>0){ const a=document.createElement('span'); a.className='arrow'; a.textContent='→'; pl.appendChild(a); }
+      const s = document.createElement('div');
+      s.className='slot';
+      s.innerHTML = c.name + ' <span class="lat">' + (c.id==='llm'?'~1,8 s ⚠':(c.lat?'+'+c.lat+' ms':'')) + '</span>' +
+                    ' <button onclick="removeComp('+i+')" title="Retirer">✕</button>';
+      pl.appendChild(s);
+    });
+  }
+  renderPalette();
+  analyse();
+}
+function analyse(){
+  const V = document.getElementById('verdicts');
+  const L = document.getElementById('latTotal');
+  V.innerHTML=''; L.textContent='';
+  if(pipeline.length===0) return;
+  const has = id => pipeline.some(p=>p.id===id);
+  const idx = id => pipeline.findIndex(p=>p.id===id);
+  const async = has('queue');
+
+  // latency
+  const total = pipeline.reduce((s,c)=>s+c.lat,0);
+  if(async){
+    L.textContent = '⏱️ Mode asynchrone : réponse immédiate « tâche acceptée » (~60 ms) — résultat livré plus tard par les workers';
+  } else if(has('llm')){
+    L.textContent = '⏱️ Latence totale estimée : ~' + (total/1000).toFixed(1) + ' s — avec streaming SSE, premier token perçu à ~0,8 s';
+  } else {
+    L.textContent = '⏱️ Latence estimée : ~' + total + ' ms (aucun appel LLM dans le pipeline)';
+  }
+
+  const verdicts = [];
+  // security check: client -> llm directly without backend/gateway between
+  if(has('client') && has('llm')){
+    const between = pipeline.slice(idx('client')+1, idx('llm')).some(c=>['backend','gateway','queue'].includes(c.id));
+    if(idx('client') < idx('llm') && !between){
+      verdicts.push(['bad','🚨 <strong>Clé API exposée !</strong> Le client appelle le fournisseur LLM directement : la clé serait visible dans le navigateur (F12 → Réseau). Insérez un backend ou une passerelle entre les deux.']);
+    }
+  }
+  if(!has('client')) verdicts.push(['warn','🤔 Pas de client : qui envoie les requêtes ? Ajoutez le point de départ.']);
+  if(!has('llm')) verdicts.push(['warn','🧠 Pas de fournisseur LLM : votre pipeline ne génère aucune réponse IA.']);
+  if(has('llm') && !has('log')) verdicts.push(['warn','🔭 <strong>Aucune journalisation</strong> : au premier « ça marche pas », vous serez aveugle. Ajoutez le monitoring (+5 ms seulement).']);
+  if(has('client') && has('llm') && idx('client')>0) verdicts.push(['warn','↩️ Le client devrait être le premier composant du chemin.']);
+  if(has('cache') && has('llm') && idx('cache') > idx('llm')) verdicts.push(['warn','⚡ Le cache de réponses placé APRÈS le LLM ne court-circuite rien : placez-le avant pour servir les questions fréquentes sans appel modèle.']);
+  if(async) verdicts.push(['good','📥 Architecture asynchrone : la file absorbe les pics et lisse la consommation face aux rate limits. Parfait pour le traitement par lots — mais l\u2019utilisateur ne reçoit pas la réponse en direct.']);
+  if(has('gateway')) verdicts.push(['good','🚪 Passerelle API présente : authentification et limitation de débit par utilisateur au bon endroit.']);
+  if(has('cache') && has('llm') && idx('cache') < idx('llm') && idx('cache') > 0) verdicts.push(['good','⚡ Cache bien placé : les questions fréquentes répondent en ~10 ms sans consommer un seul token.']);
+  if(has('client') && has('llm') && has('backend') && has('log') && !verdicts.some(v=>v[0]==='bad')){
+    verdicts.push(['good','✅ Architecture saine : clé API côté serveur, observabilité en place. Prêt pour l\u2019Exercice 2 !']);
+  }
+  verdicts.forEach(([cls,txt])=>{
+    const d=document.createElement('div'); d.className='verdict '+cls; d.innerHTML=txt; V.appendChild(d);
+  });
+}
+renderPipeline();
+
+/* ============ TAB 3 : MONITORING DASHBOARD ============ */
+let incident = false, tick = 0;
+let errHist = Array.from({length:24},()=>Math.random()*0.8+0.1);
+let latHist = Array.from({length:24},()=>1.8+Math.random()*0.7);
+let budget = 42;
+const logEl = document.getElementById('alertLog');
+let lastAlerts = {};
+
+function rnd(a,b){ return a + Math.random()*(b-a); }
+function fmtTime(){
+  const d=new Date();
+  return '['+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')+']';
+}
+function logMsg(cls, txt, key, cooldown=8){
+  if(key){ if(lastAlerts[key] && tick - lastAlerts[key] < cooldown) return; lastAlerts[key]=tick; }
+  const d=document.createElement('div'); d.className=cls; d.textContent=fmtTime()+' '+txt;
+  logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight;
+  while(logEl.children.length>40) logEl.removeChild(logEl.firstChild);
+}
+function setDot(id, level){ // level: ok|warn|bad
+  const el=document.getElementById(id);
+  el.className='status-dot dot-'+level;
+}
+function renderSpark(id, data, threshold){
+  const el=document.getElementById(id);
+  el.innerHTML='';
+  const max=Math.max(...data)*1.15;
+  data.forEach(v=>{
+    const s=document.createElement('span');
+    s.style.height=Math.max(6,(v/max)*100)+'%';
+    if(threshold && v>threshold) s.classList.add('hot');
+    el.appendChild(s);
+  });
+}
+function toggleIncident(){
+  incident = !incident;
+  const btn=document.getElementById('incidentBtn');
+  btn.textContent = incident ? '🧯 Résoudre l\u2019incident' : '🔥 Simuler un incident (pic de 429)';
+  logMsg(incident?'t-bad':'t-ok', incident
+    ? '🔥 INCIDENT : pic de trafic — rafale d\u2019erreurs 429 chez le fournisseur LLM'
+    : '🧯 Incident résolu — backoff exponentiel + lissage : métriques en retour à la normale');
+}
+function resetDash(){
+  incident=false; budget=42; tick=0; lastAlerts={};
+  errHist = Array.from({length:24},()=>Math.random()*0.8+0.1);
+  latHist = Array.from({length:24},()=>1.8+Math.random()*0.7);
+  document.getElementById('incidentBtn').textContent='🔥 Simuler un incident (pic de 429)';
+  logEl.innerHTML='<div class="t-ok">'+fmtTime()+' ✅ Journée réinitialisée — toutes métriques nominales</div>';
+}
+function tickDash(){
+  tick++;
+  // generate values
+  const err = incident ? rnd(3.5,7.5) : rnd(0.1,0.9);
+  const p95 = incident ? rnd(4.5,7.0) : rnd(1.8,2.5);
+  const p50 = p95*rnd(0.45,0.55);
+  const p99 = p95*rnd(1.7,2.1);
+  const ttft = incident ? rnd(1400,2600) : rnd(520,820);
+  const avail = incident ? rnd(98.2,99.3) : rnd(99.90,99.99);
+  const cacheRate = incident ? rnd(78,86) : rnd(88,94);
+  const route = rnd(78,84);
+  const r429 = incident ? Math.round(rnd(40,120)) : Math.round(rnd(0,4));
+  budget = Math.min(100, budget + (incident?0.25:0.05));
+
+  errHist.push(err); errHist.shift();
+  latHist.push(p95); latHist.shift();
+
+  // paint
+  document.getElementById('mErr').textContent = err.toFixed(1).replace('.',',')+' %';
+  document.getElementById('mP95').textContent = p95.toFixed(1).replace('.',',')+' s';
+  document.getElementById('mP50').textContent = p50.toFixed(1).replace('.',',')+' s';
+  document.getElementById('mP99').textContent = p99.toFixed(1).replace('.',',')+' s';
+  document.getElementById('mTtft').textContent = Math.round(ttft)+' ms';
+  document.getElementById('mAvail').textContent = avail.toFixed(2).replace('.',',')+' %';
+  document.getElementById('mCache').textContent = Math.round(cacheRate)+' %';
+  document.getElementById('mRoute').textContent = Math.round(route)+' %';
+  document.getElementById('m429').textContent = r429+' / h';
+  document.getElementById('mBudget').textContent = Math.round(budget)+' %';
+  const bb=document.getElementById('budgetBar');
+  bb.style.width=budget+'%';
+  bb.style.background = budget>=80 ? 'var(--bad)' : budget>=50 ? 'var(--warn)' : 'var(--teal)';
+
+  setDot('dotErr', err>2?'bad':err>1?'warn':'ok');
+  setDot('dotLat', p95>3?'bad':p95>2.5?'warn':'ok');
+  setDot('dotTtft', ttft>1000?'bad':ttft>850?'warn':'ok');
+  setDot('dotAvail', avail<99.9?'bad':'ok');
+  setDot('dotBudget', budget>=80?'bad':budget>=50?'warn':'ok');
+  setDot('dotCache', cacheRate<85?'warn':'ok');
+  setDot('dot429', r429>20?'bad':r429>8?'warn':'ok');
+  setDot('dotRoute','ok');
+
+  renderSpark('sparkErr', errHist, 2);
+  renderSpark('sparkLat', latHist, 3);
+
+  // alerts
+  if(err>2) logMsg('t-bad','🚨 ALERTE : taux d\u2019erreur '+err.toFixed(1)+' % > 2 % — action : vérifier statut fournisseur, activer mode dégradé','err');
+  if(p95>3) logMsg('t-bad','🚨 ALERTE SLA : latence p95 '+p95.toFixed(1)+' s > 3 s — action : vérifier TTFT et longueur des sorties','lat');
+  if(r429>20) logMsg('t-warn','⚠️ Rafale de 429 ('+r429+'/h) — backoff exponentiel actif, envisager lissage / hausse de quota','429');
+  if(budget>=80 && budget<100) logMsg('t-warn','⚠️ Budget tokens à '+Math.round(budget)+' % — préparer la bascule vers le petit modèle','b80',60);
+  if(budget>=50 && budget<80) logMsg('t-warn','ℹ️ Budget tokens : seuil 50 % franchi','b50',9999);
+  if(budget>=100) logMsg('t-bad','🚨 Budget tokens épuisé — dégradation gracieuse : 100 % du trafic sur le petit modèle','b100',60);
+  if(!incident && tick%15===0) logMsg('t-ok','✅ Toutes métriques nominales — p95 '+p95.toFixed(1)+' s · erreurs '+err.toFixed(1)+' %','nom',14);
+}
+setInterval(tickDash, 2000);
+tickDash();
+</script>
+</body>
+</html>

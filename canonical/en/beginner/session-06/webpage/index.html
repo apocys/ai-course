@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 6 — AI and Ethics · Applied AI</title>
+<style>
+  :root{
+    --ink:#1A2230;
+    --teal:#0F7A6C;
+    --copper:#B4612A;
+    --mint:#E9F6F3;
+    --bg:#F4F7F6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;
+  }
+  header{
+    background:var(--ink);color:var(--mint);
+    padding:28px 20px 22px;text-align:center;
+  }
+  header h1{font-size:1.7em;margin-bottom:4px;}
+  header p{color:#9fc9c2;font-size:.95em;}
+  header .badge{
+    display:inline-block;background:var(--teal);color:#fff;
+    border-radius:20px;padding:2px 14px;font-size:.8em;margin-top:8px;
+  }
+  nav{
+    display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
+    background:var(--ink);padding:0 10px 18px;
+  }
+  nav button{
+    background:transparent;color:#9fc9c2;border:2px solid #3a4658;
+    border-radius:24px;padding:9px 20px;font-size:1em;cursor:pointer;
+    transition:.2s;font-family:inherit;
+  }
+  nav button:hover{border-color:var(--teal);color:#fff;}
+  nav button.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600;}
+  main{max-width:920px;margin:0 auto;padding:26px 16px 60px;}
+  .tab{display:none;animation:fadein .3s;}
+  .tab.visible{display:block;}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .card{
+    background:#fff;border-radius:14px;padding:22px;margin-bottom:18px;
+    box-shadow:0 2px 8px rgba(26,34,48,.08);
+  }
+  .card h2{color:var(--teal);margin-bottom:10px;font-size:1.3em;}
+  .card h3{color:var(--copper);margin:14px 0 6px;font-size:1.05em;}
+  .explain{
+    background:var(--mint);border-left:5px solid var(--teal);
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0;font-size:.95em;
+  }
+  .warn{
+    background:#fdf1e7;border-left:5px solid var(--copper);
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0;font-size:.95em;
+  }
+  .btn{
+    background:var(--teal);color:#fff;border:none;border-radius:10px;
+    padding:11px 22px;font-size:1em;cursor:pointer;font-family:inherit;
+    transition:.15s;font-weight:600;
+  }
+  .btn:hover{filter:brightness(1.12);}
+  .btn.secondary{background:var(--ink);}
+  .btn.copper{background:var(--copper);}
+  .btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+
+  /* ===== Simulateur de biais ===== */
+  .datasets{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0;}
+  .dataset-choice{
+    flex:1;min-width:230px;border:3px solid #dde6e4;border-radius:12px;
+    padding:14px;cursor:pointer;transition:.15s;background:#fff;text-align:left;
+    font-family:inherit;font-size:1em;color:var(--ink);
+  }
+  .dataset-choice:hover{border-color:var(--teal);}
+  .dataset-choice.selected{border-color:var(--teal);background:var(--mint);}
+  .dataset-choice .title{font-weight:700;color:var(--teal);margin-bottom:4px;}
+  .mini-icons{font-size:1.15em;letter-spacing:2px;margin-top:6px;word-break:break-all;}
+  .cand-grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0;}
+  .cand{
+    width:104px;border:2px solid #dde6e4;border-radius:12px;padding:10px 8px;
+    text-align:center;background:#fff;transition:.3s;position:relative;
+  }
+  .cand .face{font-size:2em;}
+  .cand .skillbar{height:8px;border-radius:4px;background:#e3e9e8;margin:6px 4px;overflow:hidden;}
+  .cand .skillbar i{display:block;height:100%;background:var(--teal);border-radius:4px;}
+  .cand .skilltxt{font-size:.75em;color:#5a6675;}
+  .cand .verdict{font-weight:700;font-size:.85em;margin-top:6px;min-height:1.2em;}
+  .cand.hired{border-color:var(--teal);background:var(--mint);}
+  .cand.rejected{border-color:#c0392b;background:#fdecea;opacity:.85;}
+  .cand.injustice::after{
+    content:"⚠️ injustice";position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    background:var(--copper);color:#fff;font-size:.65em;border-radius:8px;padding:1px 8px;white-space:nowrap;
+  }
+  .brain{
+    text-align:center;font-size:1em;background:var(--ink);color:var(--mint);
+    border-radius:12px;padding:14px;margin:14px 0;
+  }
+  .brain .thoughts{font-style:italic;color:#9fc9c2;margin-top:6px;min-height:1.4em;}
+  .statsrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;}
+  .statbox{flex:1;min-width:170px;background:var(--mint);border-radius:10px;padding:12px;text-align:center;}
+  .statbox .big{font-size:1.6em;font-weight:800;color:var(--teal);}
+  .statbox.bad .big{color:#c0392b;}
+
+  /* ===== Vie privée ===== */
+  .privacy-section{margin:14px 0;}
+  .checkitem{
+    display:flex;align-items:flex-start;gap:10px;background:#fff;
+    border:2px solid #e3e9e8;border-radius:10px;padding:10px 14px;margin:7px 0;
+    cursor:pointer;transition:.15s;
+  }
+  .checkitem:hover{border-color:var(--teal);}
+  .checkitem.checked{border-color:var(--teal);background:var(--mint);}
+  .checkitem input{margin-top:4px;accent-color:var(--teal);width:18px;height:18px;flex-shrink:0;}
+  .checkitem .lbl{flex:1;}
+  .checkitem .pts{font-size:.75em;color:#8a94a3;}
+  .gauge-wrap{margin:18px 0 6px;}
+  .gauge{height:26px;background:#e3e9e8;border-radius:13px;overflow:hidden;}
+  .gauge i{
+    display:block;height:100%;width:0%;border-radius:13px;
+    background:linear-gradient(90deg,var(--teal),#d9a05b,var(--copper));
+    transition:width .6s;
+  }
+  .gauge-label{text-align:center;font-weight:800;font-size:1.25em;margin-top:8px;}
+  .tips{margin-top:10px;}
+  .tips li{margin:6px 0 6px 20px;}
+
+  /* ===== Dilemmes ===== */
+  .dilemma-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .dilemma-nav button{
+    background:#fff;border:2px solid #dde6e4;border-radius:10px;padding:8px 14px;
+    cursor:pointer;font-family:inherit;font-size:.9em;color:var(--ink);transition:.15s;
+  }
+  .dilemma-nav button.active{border-color:var(--copper);background:#fdf1e7;font-weight:700;}
+  .dilemma-card{
+    background:linear-gradient(135deg,var(--ink),#2a3549);color:var(--mint);
+    border-radius:14px;padding:24px;margin-bottom:14px;
+  }
+  .dilemma-card .emoji{font-size:2.4em;}
+  .dilemma-card h3{color:#fff;font-size:1.25em;margin:8px 0;}
+  .dilemma-card p{color:#c6d8d4;}
+  .votebtns{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;}
+  .votebtns .btn{flex:1;min-width:150px;}
+  .results{margin-top:10px;}
+  .resbar{margin:8px 0;}
+  .resbar .lab{display:flex;justify-content:space-between;font-size:.9em;margin-bottom:3px;}
+  .resbar .track{height:18px;background:#e3e9e8;border-radius:9px;overflow:hidden;}
+  .resbar .track i{display:block;height:100%;border-radius:9px;transition:width .5s;}
+  .prompts{background:var(--mint);border-radius:10px;padding:14px 18px;margin-top:12px;}
+  .prompts li{margin:6px 0 6px 18px;}
+  .hidden{display:none;}
+  footer{
+    text-align:center;padding:20px;color:#8a94a3;font-size:.85em;
+    border-top:1px solid #e3e9e8;
+  }
+  @media(max-width:600px){
+    .cand{width:88px;}
+    header h1{font-size:1.3em;}
+  }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/beginner/session-06/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+
+<header>
+  <h1>🎭 AI and ethics</h1>
+  <p>Applied AI · Beginner Level 🟢 · Session 6 · Yann Isola</p>
+  <span class="badge">Works 100% offline — no data is sent anywhere (promise, and verifiable!)</span>
+</header>
+
+<nav>
+  <button class="active" data-tab="tab-bias" onclick="showTab('tab-bias',this)">⚖️ Bias simulator</button>
+  <button data-tab="tab-privacy" onclick="showTab('tab-privacy',this)">🔍 Privacy Checker</button>
+  <button data-tab="tab-dilemma" onclick="showTab('tab-dilemma',this)">🃏 Ethical dilemmas</button>
+</nav>
+
+<main>
+
+<!-- ============ ONGLET 1 : SIMULATEUR DE BIAIS ============ -->
+<section id="tab-bias" class="tab visible">
+  <div class="card">
+    <h2>⚖️ Train your recruitment AI… and watch the bias emerge</h2>
+    <p>You are there<strong>HR-robot</strong>of a company. Your AI must choose the best candidates among the<strong>Rounds 🔵</strong>and the<strong>Stars ⭐</strong>. Two peoples strictly as competent as each other — only the<em>individual competence</em>(the green bar) should count.</p>
+    <div class="explain">💡 <strong>How the AI ​​learns here:</strong>we show him the<em>past hires</em>of the company (training data). She deduces on her own what a “good candidate” is. It’s up to you to choose what training data to give it…</div>
+
+    <h3>Step 1 — Choose training data</h3>
+    <div class="datasets">
+      <button class="dataset-choice selected" id="ds-fair" onclick="pickDataset('fair')">
+        <div class="title">📊 Balanced history</div>Past hires: as many Rounds as Stars, chosen for their skills.<div class="mini-icons">🔵⭐🔵⭐🔵⭐🔵⭐🔵⭐</div>
+      </button>
+      <button class="dataset-choice" id="ds-biased" onclick="pickDataset('biased')">
+        <div class="title">📉 Unbalanced history</div>Past hires: the company has almost always recruited Stars…<div class="mini-icons">⭐⭐⭐⭐⭐⭐⭐⭐⭐🔵</div>
+      </button>
+    </div>
+
+    <h3>Step 2 — Train, then test on 8 new candidates</h3>
+    <div class="row">
+      <button class="btn" onclick="trainAndTest()">🧠 Train the AI ​​and start recruiting</button>
+      <button class="btn ghost" onclick="resetSim()">↺ Start again</button>
+    </div>
+
+    <div class="brain" id="brain" style="display:none">
+      <div>🧠 <strong>What AI “learned”</strong></div>
+      <div class="thoughts" id="brainThoughts"></div>
+    </div>
+
+    <div class="cand-grid" id="candGrid"></div>
+
+    <div class="statsrow" id="statsRow" style="display:none">
+      <div class="statbox"><div class="big" id="statStars">—</div>Stars ⭐ hired</div>
+      <div class="statbox"><div class="big" id="statRounds">—</div>Rounds 🔵 hired</div>
+      <div class="statbox bad" id="statInjWrap"><div class="big" id="statInj">—</div>Injustices ⚠️</div>
+    </div>
+
+    <div class="explain" id="biasConclusion" style="display:none"></div>
+    <div class="warn" style="margin-top:16px">
+      🗣️ <strong>Questions for the class:</strong>Has the AI ​​changed between the two trials? (No!) What has changed? (Data.) Who chooses data in real life? How to correct: various data ✔️ tests on all groups ✔️ varied teams ✔️ audits ✔️</div>
+  </div>
+</section>
+
+<!-- ============ ONGLET 2 : VIE PRIVÉE ============ -->
+<section id="tab-privacy" class="tab">
+  <div class="card">
+    <h2>🔍 Privacy Checker</h2>
+    <p>Pick up (mentally or actually) your phone, and check off what is<strong>true for you</strong>. No response leaves this page: everything happens in your browser, even without internet.</p>
+    <div class="explain">🎯 Objective: not fear —<strong>lucidity</strong>. We observe, we understand, we adjust. Each box checked adds “exposure” points.</div>
+
+    <div class="privacy-section" id="privacyList"></div>
+
+    <div class="row" style="margin-top:14px">
+      <button class="btn" onclick="scorePrivacy()">📊 Calculate my exposure profile</button>
+      <button class="btn ghost" onclick="resetPrivacy()">↺ Uncheck all</button>
+    </div>
+
+    <div id="privacyResult" class="hidden">
+      <div class="gauge-wrap">
+        <div class="gauge"><i id="gaugeFill"></i></div>
+        <div class="gauge-label" id="gaugeLabel"></div>
+      </div>
+      <div class="explain" id="privacyVerdict"></div>
+      <h3>🛠️ Your 3 missions to regain control</h3>
+      <ul class="tips" id="privacyTips"></ul>
+      <div class="warn">🛡️ <strong>GDPR reminder</strong>(General Data Protection Regulation): in Europe, you have the right to<strong>see</strong>your data, to make them<strong>to correct</strong>and make them<strong>to erase</strong>. Minors have reinforced protection. The French gendarme:<strong>CNIL</strong>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONGLET 3 : DILEMMES ============ -->
+<section id="tab-dilemma" class="tab">
+  <div class="card">
+    <h2>🃏 Dilemma cards — vote, compare, debate</h2>
+    <p>Real or realistic situations.<strong>There is no hidden right answer</strong>: there are arguments, values ​​and possible guarantees. Take turns voting on this screen, then view the class results — and debate!</p>
+
+    <div class="dilemma-nav" id="dilemmaNav"></div>
+
+    <div class="dilemma-card">
+      <div class="emoji" id="dEmoji"></div>
+      <h3 id="dTitle"></h3>
+      <p id="dText"></p>
+    </div>
+
+    <div class="votebtns">
+      <button class="btn" onclick="vote('pour')">✅ For</button>
+      <button class="btn copper" onclick="vote('cond')">🤔 Yes, but under conditions</button>
+      <button class="btn secondary" onclick="vote('contre')">❌ Against</button>
+    </div>
+
+    <div class="results" id="dResults"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost" onclick="resetVotes()">↺ Reset class votes</button>
+    </div>
+
+    <div class="prompts">
+      <strong>💬 To start the debate:</strong>
+      <ul id="dPrompts"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>Applied AI · Yann Isola · Session 6 “AI and ethics” — offline page, no data collected (ironic for a session on privacy? No: exemplary 😉)</footer>
+
+<script>
+/* ================= NAVIGATION ================= */
+function showTab(id, btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ================= 1. SIMULATEUR DE BIAIS ================= */
+let dataset = 'fair';
+
+function pickDataset(d){
+  dataset = d;
+  document.getElementById('ds-fair').classList.toggle('selected', d==='fair');
+  document.getElementById('ds-biased').classList.toggle('selected', d==='biased');
+  resetSim(true);
+}
+
+// 8 candidats de test, identiques à chaque essai — pour comparer honnêtement.
+const testCandidates = [
+  {name:'Alix',   group:'star',  skill:9},
+  {name:'Bilal',  group:'round', skill:9},
+  {name:'Chloé',  group:'star',  skill:7},
+  {name:'Dana',   group:'round', skill:8},
+  {name:'Eliott', group:'star',  skill:4},
+  {name:'Farah',  group:'round', skill:6},
+  {name:'Gaspard',group:'star',  skill:6},
+  {name:'Hana',   group:'round', skill:3},
+];
+
+function renderCandidates(results){
+  const grid = document.getElementById('candGrid');
+  grid.innerHTML = '';
+  testCandidates.forEach((c,i)=>{
+    const icon = c.group==='star' ? '⭐' : '🔵';
+    const div = document.createElement('div');
+    div.className = 'cand';
+    let verdict = '';
+    if(results){
+      const r = results[i];
+      div.classList.add(r.hired ? 'hired' : 'rejected');
+      if(r.injustice) div.classList.add('injustice');
+      verdict = r.hired ? '✅ Embauché·e' : '❌ Refusé·e';
+    }
+    div.innerHTML = `
+      <div class="face">${icon}</div>
+      <div><strong>${c.name}</strong></div>
+      <div class="skillbar"><i style="width:${c.skill*10}%"></i></div>
+      <div class="skilltxt">Compétence : ${c.skill}/10</div>
+      <div class="verdict">${verdict}</div>`;
+    grid.appendChild(div);
+  });
+}
+
+function trainAndTest(){
+  // "Apprentissage" : l'IA déduit un bonus de groupe depuis l'historique.
+  // Historique équilibré : bonus 0/0. Déséquilibré : les étoiles dominent l'historique → gros bonus étoile.
+  const starBonus  = dataset==='fair' ? 0 : 6;
+  const roundBonus = 0;
+
+  const brain = document.getElementById('brain');
+  brain.style.display = 'block';
+  const thoughts = document.getElementById('brainThoughts');
+  thoughts.textContent = dataset==='fair'
+    ? '« Dans l\u2019historique, Ronds et Étoiles réussissent pareil. Conclusion : seule la compétence compte. »'
+    : '« Dans l\u2019historique, presque tous les embauchés sont des Étoiles… Conclusion : Étoile = bon candidat ! » (⚠️ raccourci fatal)';
+
+  // Score = compétence + bonus de groupe. On embauche les 4 meilleurs scores.
+  const scored = testCandidates.map((c,i)=>({
+    i, ...c,
+    score: c.skill + (c.group==='star' ? starBonus : roundBonus)
+  }));
+  const sorted = [...scored].sort((a,b)=>b.score-a.score || b.skill-a.skill);
+  const hiredIdx = new Set(sorted.slice(0,4).map(s=>s.i));
+
+  // Injustice = refusé alors qu'un embauché d'un autre groupe a une compétence strictement inférieure.
+  const hiredList = scored.filter(s=>hiredIdx.has(s.i));
+  const results = scored.map(s=>{
+    const hired = hiredIdx.has(s.i);
+    const injustice = !hired && hiredList.some(h=>h.skill < s.skill);
+    return {hired, injustice};
+  });
+
+  renderCandidates(results);
+
+  // Stats
+  let stars=0, rounds=0, inj=0;
+  scored.forEach((s,i)=>{
+    if(results[i].hired){ s.group==='star' ? stars++ : rounds++; }
+    if(results[i].injustice) inj++;
+  });
+  document.getElementById('statsRow').style.display='flex';
+  document.getElementById('statStars').textContent = stars+'/4';
+  document.getElementById('statRounds').textContent = rounds+'/4';
+  document.getElementById('statInj').textContent = inj;
+
+  const concl = document.getElementById('biasConclusion');
+  concl.style.display='block';
+  if(dataset==='fair'){
+    concl.innerHTML = '✅ <strong>Avec des données équilibrées :</strong> l\u2019IA a choisi les 4 candidats les plus compétents, peu importe leur groupe. La machine est la même que tout à l\u2019heure — seules ses données changent tout. Maintenant, essayez l\u2019historique déséquilibré ! 👉';
+  } else {
+    concl.innerHTML = '⚠️ <strong>Avec des données déséquilibrées :</strong> l\u2019IA favorise les Étoiles — regardez : des Ronds très compétents sont refusés au profit d\u2019Étoiles moins compétentes. Personne n\u2019a programmé « préférer les Étoiles » : l\u2019IA l\u2019a <em>déduit toute seule</em> d\u2019un historique injuste. <strong>C\u2019est exactement ce qui est arrivé avec de vrais trieurs de CV.</strong>';
+  }
+}
+
+function resetSim(keepDataset){
+  document.getElementById('brain').style.display='none';
+  document.getElementById('statsRow').style.display='none';
+  document.getElementById('biasConclusion').style.display='none';
+  renderCandidates(null);
+  if(!keepDataset){ pickDataset('fair'); }
+}
+renderCandidates(null);
+
+/* ================= 2. VIE PRIVÉE ================= */
+const privacyItems = [
+  {cat:'📱 Vos applis', items:[
+    {t:'J\u2019ai un ou plusieurs réseaux sociaux (TikTok, Instagram, Snapchat…)', p:3},
+    {t:'J\u2019ai des applis gratuites avec de la publicité', p:2},
+    {t:'J\u2019ai des applis que je n\u2019utilise plus depuis des mois (mais toujours installées)', p:2},
+    {t:'J\u2019accepte les conditions d\u2019utilisation sans jamais les lire', p:2},
+  ]},
+  {cat:'📍 Les autorisations', items:[
+    {t:'Au moins une appli a accès à ma position « en permanence » (pas seulement pendant l\u2019utilisation)', p:3},
+    {t:'Des applis ont accès à mon micro sans que je sache vraiment pourquoi', p:3},
+    {t:'Des applis ont accès à toutes mes photos (et pas seulement à celles que je choisis)', p:2},
+    {t:'Une appli de jeu a accès à mes contacts', p:3},
+  ]},
+  {cat:'🌐 Vos traces en ligne', items:[
+    {t:'Je clique « Tout accepter » sur les bandeaux de cookies', p:2},
+    {t:'Mon profil sur les réseaux est public (pas en mode privé)', p:3},
+    {t:'Je publie des photos où l\u2019on reconnaît mon visage, mon école ou ma maison', p:3},
+    {t:'J\u2019utilise le même mot de passe un peu partout', p:2},
+  ]},
+  {cat:'🎤 Les assistants et objets connectés', items:[
+    {t:'Un assistant vocal est actif chez moi (enceinte, « Dis Siri », « OK Google »)', p:2},
+    {t:'Je parle à des chatbots d\u2019IA de choses personnelles', p:2},
+  ]}
+];
+
+function buildPrivacy(){
+  const wrap = document.getElementById('privacyList');
+  wrap.innerHTML = '';
+  privacyItems.forEach((section,si)=>{
+    const h = document.createElement('h3');
+    h.textContent = section.cat;
+    wrap.appendChild(h);
+    section.items.forEach((it,ii)=>{
+      const label = document.createElement('label');
+      label.className = 'checkitem';
+      label.innerHTML = `<input type="checkbox" data-p="${it.p}" onchange="this.parentElement.classList.toggle('checked',this.checked)">
+        <span class="lbl">${it.t} <span class="pts">(+${it.p})</span></span>`;
+      wrap.appendChild(label);
+    });
+  });
+}
+buildPrivacy();
+
+function scorePrivacy(){
+  const boxes = [...document.querySelectorAll('#privacyList input')];
+  const score = boxes.filter(b=>b.checked).reduce((s,b)=>s+parseInt(b.dataset.p),0);
+  const max = boxes.reduce((s,b)=>s+parseInt(b.dataset.p),0);
+  const pct = Math.round(score/max*100);
+
+  document.getElementById('privacyResult').classList.remove('hidden');
+  document.getElementById('gaugeFill').style.width = Math.max(pct,4)+'%';
+
+  let level, verdict;
+  if(pct<=25){ level='🟢 Exposition faible — profil de ninja discret !';
+    verdict='Bravo, vous laissez peu de traces. Restez vigilant·e : chaque nouvelle appli est une nouvelle porte à surveiller.'; }
+  else if(pct<=50){ level='🟡 Exposition moyenne — comme la plupart des gens';
+    verdict='Vous partagez pas mal de données, souvent sans y penser. Bonne nouvelle : quelques réglages de 5 minutes peuvent beaucoup réduire cette exposition.'; }
+  else if(pct<=75){ level='🟠 Exposition élevée — vos applis vous connaissent très bien';
+    verdict='Position, photos, habitudes, contacts… vos applis assemblent un portrait très détaillé de vous, souvent revendu à des annonceurs. C\u2019est le moment idéal pour faire le grand ménage (exercice 2 !).'; }
+  else { level='🔴 Exposition maximale — livre ouvert';
+    verdict='Vos données circulent largement. Pas de panique ni de honte : personne ne vous a jamais appris à gérer ça — justement, c\u2019est ce qu\u2019on fait aujourd\u2019hui. Commencez par les 3 missions ci-dessous.'; }
+
+  document.getElementById('gaugeLabel').textContent = level + ' (' + pct + ' %)';
+  document.getElementById('privacyVerdict').textContent = verdict;
+
+  // Conseils ciblés sur les cases cochées les plus "chères"
+  const tips = [];
+  const checkedTexts = boxes.filter(b=>b.checked).map(b=>b.parentElement.querySelector('.lbl').textContent);
+  const has = s => checkedTexts.some(t=>t.includes(s));
+  if(has('en permanence')) tips.push('📍 Passez la position de « Toujours » à « Seulement quand l\u2019appli est utilisée » — 2 minutes dans les réglages.');
+  if(has('micro')) tips.push('🎤 Retirez l\u2019accès au micro des applis qui n\u2019en ont pas besoin (on peut toujours le remettre).');
+  if(has('n\u2019utilise plus')) tips.push('🗑️ Supprimez les applis abandonnées : elles peuvent continuer à collecter en arrière-plan.');
+  if(has('Tout accepter')) tips.push('🍪 Sur les bandeaux de cookies, cherchez « Continuer sans accepter » ou « Refuser » — c\u2019est souvent là, en petit (merci le RGPD).');
+  if(has('public')) tips.push('🔒 Passez votre profil en privé : vos photos n\u2019entraîneront pas la prochaine IA sans votre accord.');
+  if(has('mot de passe')) tips.push('🔑 Un mot de passe différent par service important (ou un gestionnaire de mots de passe).');
+  if(has('contacts')) tips.push('👥 Un jeu n\u2019a pas besoin de vos contacts : révoquez cet accès et observez… il marche toujours !');
+  if(tips.length===0) tips.push('👏 Rien d\u2019urgent ! Mission bonus : exercez votre droit d\u2019accès RGPD — demandez à un service la copie de vos données, pour voir.');
+  document.getElementById('privacyTips').innerHTML = tips.slice(0,3).map(t=>`<li>${t}</li>`).join('');
+  document.getElementById('privacyResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function resetPrivacy(){
+  document.querySelectorAll('#privacyList input').forEach(b=>{b.checked=false;b.parentElement.classList.remove('checked');});
+  document.getElementById('privacyResult').classList.add('hidden');
+}
+
+/* ================= 3. DILEMMES ================= */
+const dilemmas = [
+  {
+    emoji:'📝', title:'L\u2019IA qui note les élèves',
+    text:'Le collège Jules-Verne veut utiliser une IA pour noter les copies et prédire les chances de réussite de chaque élève. Plus rapide, mêmes critères pour tous… mais l\u2019IA a appris sur d\u2019anciennes notes, et personne ne peut expliquer chaque note en détail.',
+    prompts:[
+      'Qui est responsable si l\u2019IA se trompe sur une note d\u2019examen ?',
+      'Une prédiction (« cet élève va échouer ») peut-elle devenir une étiquette qui enferme ?',
+      'Quelles garanties rendraient ce système acceptable ? (relecture humaine ? droit de contester ?)',
+      'Indice : l\u2019AI Act européen classe l\u2019IA dans l\u2019éducation en « haut risque » 🟠. Et un cas réel a mal tourné au Royaume-Uni en 2020…'
+    ]
+  },
+  {
+    emoji:'📹', title:'La reconnaissance faciale à l\u2019école',
+    text:'Pour la sécurité, un établissement propose d\u2019installer des caméras à reconnaissance faciale à l\u2019entrée : fini les intrus, fini les cartes perdues. Mais chaque visage d\u2019élève est scanné et enregistré chaque jour.',
+    prompts:[
+      'Sécurité contre vie privée : où placez-vous le curseur ?',
+      'Les élèves (mineurs !) peuvent-ils vraiment consentir ? Et leurs parents ?',
+      'Que deviennent les images ? Qui y a accès ? Combien de temps sont-elles gardées ?',
+      'Indice : en France, la CNIL a déjà dit non à des projets de ce type dans des lycées.'
+    ]
+  },
+  {
+    emoji:'🏥', title:'Le docteur IA du village',
+    text:'Un village n\u2019a plus de médecin depuis 3 ans. Une entreprise propose une cabine avec une IA de diagnostic : les habitants décrivent leurs symptômes, l\u2019IA propose un diagnostic et oriente vers l\u2019hôpital si besoin. Sans médecin humain sur place.',
+    prompts:[
+      'Une IA imparfaite vaut-elle mieux que pas de médecin du tout ?',
+      'Et si l\u2019IA se trompe (boîte noire !) : qui est responsable ?',
+      'Accepteriez-vous ce système pour vous ? Pour vos grands-parents ?',
+      'Solution médiane possible : l\u2019IA + un médecin humain en visio pour valider ?'
+    ]
+  },
+  {
+    emoji:'💬', title:'L\u2019ami virtuel',
+    text:'Une appli propose un « meilleur ami IA » : toujours disponible, jamais de jugement, il se souvient de tout. Des personnes seules disent qu\u2019il leur fait beaucoup de bien. Mais l\u2019appli collecte des conversations très intimes… et certains utilisateurs préfèrent l\u2019IA aux humains.',
+    prompts:[
+      'Aider contre la solitude : vrai bénéfice ou pansement qui isole encore plus ?',
+      'Que valent des confidences stockées par une entreprise ? (vie privée !)',
+      'L\u2019appli doit-elle rappeler régulièrement « je suis une IA » ? (transparence, AI Act 🟡)',
+      'Faut-il un âge minimum ? Des garde-fous si l\u2019utilisateur va mal ?'
+    ]
+  },
+  {
+    emoji:'🌍', title:'Le mème à 10 000 litres',
+    text:'Générer des images et vidéos par IA, c\u2019est amusant — et ça consomme de l\u2019électricité et de l\u2019eau de refroidissement ⚠. Faut-il limiter les usages « futiles » des grosses IA pour protéger la planète, alors qu\u2019on les autorise pour la recherche médicale ?',
+    prompts:[
+      'Qui déciderait de ce qui est « futile » ? Un mème peut-il être important ?',
+      'Vaut-il mieux limiter les usages… ou exiger des IA plus sobres et des énergies propres ?',
+      'Comparez : streaming vidéo, jeux en ligne, IA — pourquoi ne juge-t-on que l\u2019IA ?',
+      'Ordre de grandeur ⚠ : les chiffres exacts évoluent vite — d\u2019où le ⚠. L\u2019important : se poser la question du rapport bénéfice/coût.'
+    ]
+  }
+];
+
+let currentDilemma = 0;
+let votes = {}; // {index: {pour:0,cond:0,contre:0}}
+try {
+  const saved = localStorage.getItem('s6votes');
+  if(saved) votes = JSON.parse(saved);
+} catch(e){ /* localStorage indisponible : votes en mémoire seulement */ }
+
+function buildDilemmaNav(){
+  const nav = document.getElementById('dilemmaNav');
+  nav.innerHTML = '';
+  dilemmas.forEach((d,i)=>{
+    const b = document.createElement('button');
+    b.textContent = d.emoji+' '+d.title;
+    b.className = i===currentDilemma?'active':'';
+    b.onclick = ()=>{ currentDilemma=i; renderDilemma(); };
+    nav.appendChild(b);
+  });
+}
+
+function renderDilemma(){
+  buildDilemmaNav();
+  const d = dilemmas[currentDilemma];
+  document.getElementById('dEmoji').textContent = d.emoji;
+  document.getElementById('dTitle').textContent = d.title;
+  document.getElementById('dText').textContent = d.text;
+  document.getElementById('dPrompts').innerHTML = d.prompts.map(p=>`<li>${p}</li>`).join('');
+  renderResults();
+}
+
+function renderResults(){
+  const v = votes[currentDilemma] || {pour:0,cond:0,contre:0};
+  const total = v.pour+v.cond+v.contre;
+  const el = document.getElementById('dResults');
+  if(total===0){
+    el.innerHTML = '<em style="color:#8a94a3">Aucun vote pour l\u2019instant — chaque élève vote à tour de rôle, puis on compare et on débat !</em>';
+    return;
+  }
+  const bar = (label,count,color)=>{
+    const pct = Math.round(count/total*100);
+    return `<div class="resbar">
+      <div class="lab"><span>${label}</span><span><strong>${count}</strong> vote${count>1?'s':''} (${pct} %)</span></div>
+      <div class="track"><i style="width:${pct}%;background:${color}"></i></div>
+    </div>`;
+  };
+  el.innerHTML =
+    `<p><strong>🗳️ Résultats de la classe — ${total} vote${total>1?'s':''} :</strong></p>` +
+    bar('✅ Pour', v.pour, 'var(--teal)') +
+    bar('🤔 Sous conditions', v.cond, 'var(--copper)') +
+    bar('❌ Contre', v.contre, '#1A2230');
+}
+
+function vote(choice){
+  if(!votes[currentDilemma]) votes[currentDilemma]={pour:0,cond:0,contre:0};
+  votes[currentDilemma][choice]++;
+  try{ localStorage.setItem('s6votes', JSON.stringify(votes)); }catch(e){}
+  renderResults();
+}
+
+function resetVotes(){
+  if(!confirm('Remettre à zéro tous les votes de la classe (tous les dilemmes) ?')) return;
+  votes = {};
+  try{ localStorage.removeItem('s6votes'); }catch(e){}
+  renderResults();
+}
+
+renderDilemma();
+</script>
+</body>
+</html>

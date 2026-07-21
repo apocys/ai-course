@@ -4,7 +4,8 @@ const path = require('node:path');
 
 const DEFAULT_PORT = 3480;
 const COURSE_ROOT = path.resolve(__dirname, '..');
-const ENGLISH_ROOT = path.join(COURSE_ROOT, 'english');
+const CANONICAL_ROOT = path.join(COURSE_ROOT, 'canonical');
+const ENGLISH_ROOT = path.join(CANONICAL_ROOT, 'en');
 const LEVELS = [
   { id: 'beginner', name: 'Débutant', emoji: '🟢', description: 'Comprendre et pratiquer sans prérequis', systems: '/core/fr/beginner.html' },
   { id: 'intermediate', name: 'Intermédiaire', emoji: '🟡', description: 'Construire, évaluer et déployer des produits IA', systems: '/core/fr/intermediate.html' },
@@ -56,14 +57,27 @@ function safeFile(root, relativePath) {
   return candidate;
 }
 
-function sendFile(res, root, relativePath) {
+function sendFile(res, root, relativePath, htmlTransform) {
   const filePath = safeFile(root, relativePath);
   if (!filePath || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Not found'); return;
   }
   const type = MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream';
-  res.writeHead(200, { 'Content-Type': type, 'Cache-Control': type.startsWith('text/html') ? 'no-cache' : 'public, max-age=300', 'X-Content-Type-Options': 'nosniff' });
+  const headers = { 'Content-Type': type, 'Cache-Control': type.startsWith('text/html') ? 'no-cache' : 'public, max-age=300', 'X-Content-Type-Options': 'nosniff' };
+  if (type.startsWith('text/html') && htmlTransform) {
+    const html = htmlTransform(fs.readFileSync(filePath, 'utf8'));
+    res.writeHead(200, headers); res.end(html); return;
+  }
+  res.writeHead(200, headers);
   fs.createReadStream(filePath).pipe(res);
+}
+
+function sendFrenchMaterial(res, relativePath) {
+  const englishPath = `/en/${relativePath}`;
+  sendFile(res, COURSE_ROOT, relativePath, html => {
+    const switcher = `<a class="locale-switch" hreflang="en" href="${escapeHtml(englishPath)}" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">English</a>`;
+    return /<body\b[^>]*>/i.test(html) ? html.replace(/<body\b[^>]*>/i, match => `${match}${switcher}`) : html;
+  });
 }
 
 function createServer() {
@@ -82,15 +96,14 @@ function createServer() {
     }
     if (pathname === '/en') { res.writeHead(308, { Location: '/en/' }); res.end(); return; }
     if (pathname === '/fr') { res.writeHead(308, { Location: '/fr/' }); res.end(); return; }
-    if (pathname === '/' || pathname === '/fr/' || pathname === '/fr/index.html') {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
-      res.end(generateFrenchIndex()); return;
-    }
+    if (pathname === '/' || pathname === '/fr/' || pathname === '/fr/index.html') { sendFile(res, path.join(CANONICAL_ROOT, 'fr'), 'index.html'); return; }
     if (pathname === '/en/' || pathname === '/en/index.html') { sendFile(res, ENGLISH_ROOT, 'index.html'); return; }
     if (pathname.startsWith('/en/')) { sendFile(res, ENGLISH_ROOT, pathname.slice(4)); return; }
-    if (pathname.startsWith('/fr/')) { sendFile(res, COURSE_ROOT, pathname.slice(4)); return; }
+    if (pathname.startsWith('/fr/')) { sendFrenchMaterial(res, pathname.slice(4)); return; }
+    if (pathname.startsWith('/systems/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
+    if (pathname.startsWith('/interactives/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (pathname.startsWith('/core/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
-    if (/^\/(beginner|intermediate|advanced)\//.test(pathname)) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
+    if (/^\/(beginner|intermediate|advanced)\//.test(pathname)) { sendFrenchMaterial(res, pathname.slice(1)); return; }
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Not found');
   });
 }

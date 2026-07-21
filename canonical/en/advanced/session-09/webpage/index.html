@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied AI — Advanced S9: Certification Scenarios</title>
+<style>
+  :root{
+    --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A;
+    --light-teal:#E9F6F3; --bg:#F4F7F6;
+    --mono:'SF Mono','Cascadia Code',Consolas,'Courier New',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:var(--ink);color:#fff;padding:28px 24px;text-align:center}
+  header h1{font-size:1.6rem;letter-spacing:.3px}
+  header p{color:#9fb3ae;margin-top:6px;font-size:.95rem}
+  header .badge{display:inline-block;background:var(--copper);color:#fff;border-radius:20px;padding:3px 14px;font-size:.78rem;margin-top:10px;letter-spacing:.5px}
+  nav{display:flex;justify-content:center;gap:8px;background:#fff;border-bottom:2px solid var(--light-teal);padding:10px;position:sticky;top:0;z-index:50;flex-wrap:wrap}
+  nav button{border:2px solid var(--teal);background:#fff;color:var(--teal);padding:9px 20px;border-radius:24px;font-size:.92rem;font-weight:600;cursor:pointer;transition:.18s}
+  nav button:hover{background:var(--light-teal)}
+  nav button.active{background:var(--teal);color:#fff}
+  main{max-width:1150px;margin:0 auto;padding:28px 18px 60px}
+  section.panel{display:none}
+  section.panel.visible{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{color:var(--teal);margin-bottom:6px;font-size:1.35rem}
+  h3{color:var(--ink);font-size:1.05rem;margin-bottom:8px}
+  .intro{color:#4a5568;margin-bottom:20px;font-size:.95rem;max-width:900px}
+  .card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(26,34,48,.08);padding:20px;margin-bottom:20px}
+  .btn{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:11px 22px;font-size:.95rem;font-weight:700;cursor:pointer;transition:.15s}
+  .btn:hover{filter:brightness(1.12)}
+  .btn.copper{background:var(--copper)}
+  .btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .pill{display:inline-block;background:var(--light-teal);color:var(--teal);border-radius:14px;padding:2px 12px;font-size:.76rem;font-weight:700;margin-right:6px}
+  .pill.copper{background:#f7e8dc;color:var(--copper)}
+  .scGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:20px}
+  .scCard{background:#fff;border:2px solid var(--light-teal);border-radius:12px;padding:16px;cursor:pointer;transition:.15s}
+  .scCard:hover{border-color:var(--teal);transform:translateY(-2px)}
+  .scCard.sel{border-color:var(--copper);background:#fdf8f4}
+  .scCard h4{font-size:.95rem;margin-bottom:6px;color:var(--ink)}
+  .scCard p{font-size:.8rem;color:#5a6a66}
+  .diagram{background:var(--ink);color:#dce8e5;border-radius:10px;padding:18px;font-family:var(--mono);font-size:.78rem;white-space:pre;overflow-x:auto;line-height:1.5;margin:14px 0}
+  .decision{border-left:4px solid var(--copper);background:#fdf8f4;border-radius:0 10px 10px 0;padding:16px;margin:14px 0}
+  .decision h4{color:var(--copper);font-size:.95rem;margin-bottom:10px}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8e4e1;border-radius:9px;padding:11px 14px;margin:7px 0;font-size:.88rem;cursor:pointer;transition:.15s;color:var(--ink)}
+  .opt:hover{border-color:var(--teal);background:var(--light-teal)}
+  .opt.good{border-color:var(--teal);background:var(--light-teal);font-weight:600}
+  .opt.bad{border-color:#c0533a;background:#fbeeea}
+  .feedback{border-radius:9px;padding:13px 15px;margin-top:10px;font-size:.87rem;display:none}
+  .feedback.ok{display:block;background:var(--light-teal);border-left:4px solid var(--teal)}
+  .feedback.ko{display:block;background:#fbeeea;border-left:4px solid #c0533a}
+  table{width:100%;border-collapse:collapse;font-size:.86rem;margin:10px 0}
+  th{background:var(--ink);color:#fff;padding:8px 10px;text-align:left;font-size:.8rem}
+  td{padding:8px 10px;border-bottom:1px solid var(--light-teal)}
+  tr:nth-child(even) td{background:#fafcfb}
+  .domHead{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:4px 0}
+  .domHead h3{margin:0}
+  .domBar{height:10px;background:var(--light-teal);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+  .domBar > div{height:100%;background:var(--teal);border-radius:6px;transition:width .3s}
+  .skillRow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed #e0eae7;font-size:.86rem}
+  .skillRow span.txt{flex:1}
+  .confBtns{display:flex;gap:5px}
+  .confBtns button{border:1.5px solid #d8e4e1;background:#fff;border-radius:7px;padding:4px 9px;cursor:pointer;font-size:.85rem;transition:.12s}
+  .confBtns button.on-g{background:var(--light-teal);border-color:var(--teal)}
+  .confBtns button.on-y{background:#fdf3e3;border-color:#d9a441}
+  .confBtns button.on-r{background:#fbeeea;border-color:#c0533a}
+  .scoreBox{background:var(--ink);color:#fff;border-radius:12px;padding:20px;text-align:center;margin-bottom:20px}
+  .scoreBox .big{font-size:2.2rem;font-weight:800;color:var(--light-teal)}
+  .timer{font-family:var(--mono);font-size:1.5rem;font-weight:700;color:var(--copper)}
+  .timer.low{color:#c0533a;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.4}}
+  .examQ{font-size:.92rem;margin-bottom:6px}
+  .examMeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+  .progress{height:8px;background:var(--light-teal);border-radius:5px;overflow:hidden;margin-bottom:16px}
+  .progress > div{height:100%;background:var(--copper);transition:width .3s}
+  .note{font-size:.8rem;color:#6b7a76;margin-top:8px}
+  .warn{background:#fdf3e3;border-left:4px solid #d9a441;border-radius:0 8px 8px 0;padding:10px 14px;font-size:.84rem;margin:12px 0}
+  .resRow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--light-teal);font-size:.86rem}
+  .resRow .ic{font-size:1.1rem}
+  footer{background:var(--ink);color:#9fb3ae;text-align:center;padding:18px;font-size:.82rem}
+  @media(max-width:700px){.examMeta{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-09/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<header>
+  <h1>🎓 Certification scenarios</h1>
+  <p>Applied AI — Advanced Level · Session 9 · Yann Isola</p>
+  <span class="badge">Preparation Claude Certified Architect</span>
+</header>
+<nav>
+  <button class="active" data-panel="analyzer">🔍 Scenario analyzer</button>
+  <button data-panel="tracker">📊 Domain Tracker</button>
+  <button data-panel="exam">⏱️ Exam simulator</button>
+</nav>
+<main>
+
+<!-- ============ PANEL 1 : ANALYSEUR ============ -->
+<section class="panel visible" id="analyzer">
+  <h2>Scenario analyzer</h2>
+  <p class="intro">Choose an exam scenario. Study its reference architecture, then make design decisions at bifurcation points — every choice receives certification-level feedback. ⚠ The described scan settings and behaviors are volatile: check the official Anthropic documentation.</p>
+  <div class="scGrid" id="scGrid"></div>
+  <div id="scDetail"></div>
+</section>
+
+<!-- ============ PANEL 2 : TRACKER ============ -->
+<section class="panel" id="tracker">
+  <h2>Domain Coverage Tracker</h2>
+  <p class="intro">Self-assess each skill: 🟢 mastered · 🟡 needs review · 🔴 gap. The readiness score is<strong>weighted by exam weights</strong>(D1 27% · D2 18% · D3 20% · D4 20% · D5 15%). Your input is stored locally in the browser.</p>
+  <div class="scoreBox">
+    <div>Weighted Readiness Score</div>
+    <div class="big" id="readyScore">—</div>
+    <div id="readyAdvice" style="font-size:.88rem;margin-top:6px;color:#c8d8d4"></div>
+  </div>
+  <div id="domains"></div>
+  <div style="margin-top:14px"><button class="btn ghost" onclick="resetTracker()">Reset Self-Assessment</button></div>
+</section>
+
+<!-- ============ PANEL 3 : SIMULATEUR ============ -->
+<section class="panel" id="exam">
+  <h2>Exam simulator</h2>
+  <p class="intro">12 questions · 18 minutes (actual pace: ~90 s/question ⚠). Only one correct answer per question. No penalty for a wrong answer — just like on the real exam, don't leave anything blank. The simulated threshold is 72% (9/12).</p>
+  <div class="card" id="examIntro">
+    <h3>Exam requirements</h3>
+    <ul style="margin:10px 0 14px 20px;font-size:.9rem">
+      <li>18 minute timer — exam automatically ends at zero</li>
+      <li>Free navigation: you can mark a question and come back to it</li>
+      <li>No documentation, no going back once the exam is submitted</li>
+      <li>Proportional coverage: D1 ×3 · D2 ×2 · D3 ×3 · D4 ×2 · D5 ×2</li>
+    </ul>
+    <button class="btn copper" onclick="startExam()">Start the timed exam</button>
+  </div>
+  <div id="examRun" style="display:none">
+    <div class="examMeta">
+      <div><span class="pill" id="examQNum"></span><span class="pill copper" id="examQDom"></span></div>
+      <div class="timer" id="examTimer">18:00</div>
+    </div>
+    <div class="progress"><div id="examProg" style="width:0%"></div></div>
+    <div class="card">
+      <div class="examQ" id="examSit"></div>
+      <h3 id="examQTxt" style="margin-top:10px"></h3>
+      <div id="examOpts"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn ghost" onclick="prevQ()" id="btnPrev">← Previous</button>
+        <button class="btn ghost" onclick="toggleMark()" id="btnMark">🚩 Mark</button>
+        <button class="btn" onclick="nextQ()" id="btnNext">Next →</button>
+        <button class="btn copper" onclick="submitExam()" id="btnSubmit" style="margin-left:auto">Submit Review</button>
+      </div>
+      <div class="note" id="markedList"></div>
+    </div>
+  </div>
+  <div id="examResult" style="display:none"></div>
+</section>
+
+</main>
+<footer>Applied AI — Yann Isola · Session 9 “Certification Scenarios” · Offline Content · ⚠ Volatile exam settings: check the official Anthropic page</footer>
+<script>
+/* ===================== NAVIGATION ===================== */
+document.querySelectorAll('nav button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('visible'));
+    document.getElementById(b.dataset.panel).classList.add('visible');
+  });
+});
+
+/* ===================== DONNÉES : SCÉNARIOS ===================== */
+const SCENARIOS=[
+{id:1,icon:"🎧",title:"S1 — Agent de support client",doms:"D1 · D2 · D5",
+ desc:"Agent SDK + outils MCP (get_customer, lookup_order, process_refund, escalate_to_human). Résolution premier contact > 80 %.",
+ diagram:
+`  Client ──▶ [Agent (boucle agentique)]
+                 │  stop_reason="tool_use" ?
+                 ▼
+        ┌── Hook PreToolUse ──────────────────┐
+        │  process_refund BLOQUÉ tant que      │
+        │  get_customer n'a pas vérifié l'ID   │
+        │  + montant > 200 € → escalade        │
+        └──────────────────────────────────────┘
+                 │
+    ┌────────────┼─────────────┬──────────────┐
+    ▼            ▼             ▼              ▼
+get_customer  lookup_order  process_refund  escalate_to_human
+ (identité)   (commandes)   (garanti par     (résumé structuré :
+                             précondition)    ID, motif, tenté,
+                                              recommandé)`,
+ points:[
+  {q:"Décision 1 — L'audit montre que dans 12 % des cas l'agent traite un remboursement sans avoir vérifié l'identité. Quelle correction ?",
+   opts:[
+    {t:"Renforcer le prompt système : « TOUJOURS vérifier l'identité avant tout remboursement »",ok:false,
+     fb:"❌ Famille « prompt magique ». Le prompt fournit une conformité probabiliste : 12 % peut devenir 2 %, jamais 0 %. Une règle métier financière exige une garantie déterministe."},
+    {t:"Précondition programmatique (hook) qui bloque process_refund tant qu'aucun ID vérifié n'existe en session",ok:true,
+     fb:"✅ Exact. Garantie déterministe : le logiciel bloque l'appel quoi que le modèle « décide ». C'est LA distinction structurante de l'examen : hooks = garanties, prompts = probabilités."},
+    {t:"Ajouter 4 exemples few-shot de la séquence correcte",ok:false,
+     fb:"❌ Le few-shot améliore la probabilité de conformité — utile pour le ton ou le format, insuffisant pour une règle non négociable de l'équipe fraude."},
+    {t:"Entraîner un classificateur qui détecte les demandes de remboursement en amont",ok:false,
+     fb:"❌ Sur-ingénierie : un composant ML à maintenir, qui traite le routage — pas l'ordre d'exécution des outils, qui est le vrai problème."}]},
+  {q:"Décision 2 — L'agent escalade des cas triviaux et garde des exceptions de politique complexes (55 % de résolution vs objectif 80 %). Comment recalibrer ?",
+   opts:[
+    {t:"Ajouter une analyse de sentiment : escalader quand le client est en colère",ok:false,
+     fb:"❌ Le distracteur signature du S1 : sentiment ≠ complexité. Un client furieux peut avoir un cas trivial ; un client calme, un cas inextricable. Le sentiment module le ton, jamais la décision d'escalade."},
+    {t:"Demander au modèle d'auto-évaluer sa confiance (1-10) et escalader sous 6",ok:false,
+     fb:"❌ La confiance auto-évaluée est peu fiable : le modèle se trompe avec assurance. Point de connaissance explicite du Domaine 5."},
+    {t:"Critères d'escalade explicites dans le prompt système + exemples few-shot, dont un cas « mécontent mais à NE PAS escalader »",ok:true,
+     fb:"✅ Exact. La cause racine est une frontière de décision floue — on la corrige par des critères explicites illustrés. Le contre-exemple (mécontent ≠ escalade) définit la frontière."},
+    {t:"Escalader systématiquement tous les litiges de facturation",ok:false,
+     fb:"❌ Sur-correction : détruit le taux de résolution au premier contact sur une catégorie que l'agent peut largement traiter."}]},
+  {q:"Décision 3 — lookup_order renvoie parfois zéro commande. Comment l'outil doit-il répondre pour distinguer les situations ?",
+   opts:[
+    {t:"Renvoyer {\"isError\": true, \"message\": \"Operation failed\"} dans tous les cas d'absence de résultat",ok:false,
+     fb:"❌ Un résultat vide VALIDE (le client n'a pas de commande) n'est pas une erreur. Le marquer en erreur pousse l'agent à réessayer inutilement ou à escalader à tort."},
+    {t:"Résultat vide valide → succès avec liste vide + note explicite ; timeout/accès → erreur structurée (errorCategory: transient, isRetryable: true)",ok:true,
+     fb:"✅ Exact. Le piège d'or du Domaine 2 : échec d'accès ≠ résultat vide valide. L'agent peut alors informer le client (vide) ou décider d'un réessai (transient)."},
+    {t:"Renvoyer une liste vide dans tous les cas, y compris les timeouts",ok:false,
+     fb:"❌ Anti-modèle certain à l'examen : masquer un échec en succès. L'agent conclura faussement que le client n'a pas de commande alors que la base était injoignable."},
+    {t:"Lever une exception qui interrompt la conversation",ok:false,
+     fb:"❌ Abandon du workflow entier pour un incident récupérable — l'autre extrême de l'anti-modèle."}]}
+ ]},
+{id:2,icon:"⌨️",title:"S2 — Génération de code avec Claude Code",doms:"D3 dominant",
+ desc:"CLAUDE.md, commandes slash, Skills, mode planification. Conventions d'équipe appliquées automatiquement.",
+ diagram:
+`  ~/.claude/CLAUDE.md          ← utilisateur (NON versionné)
+  CLAUDE.md (racine projet)    ← équipe (versionné, VCS)
+    │  @./standards/style.md   ← modularisation @path
+  .claude/
+    ├─ rules/testing.md        ← paths: ["**/*.test.ts"]
+    │                            (chargement CONDITIONNEL)
+    ├─ commands/review.md      ← commande /review d'équipe
+    └─ skills/audit/SKILL.md   ← context: fork (isolé)
+                                 allowed-tools, argument-hint`,
+ points:[
+  {q:"Décision 1 — Un nouveau membre de l'équipe clone le dépôt : Claude Code ignore les conventions de nommage que tout le monde « avait ». Diagnostic ?",
+   opts:[
+    {t:"Le nouveau doit exécuter une commande d'initialisation pour télécharger les conventions",ok:false,
+     fb:"❌ Fonctionnalité inventée. Aucune « synchronisation » de conventions n'existe : tout passe par les fichiers du dépôt."},
+    {t:"Les conventions sont dans ~/.claude/CLAUDE.md des anciens — niveau utilisateur, non partagé via le VCS. Les migrer dans le CLAUDE.md du projet",ok:true,
+     fb:"✅ Exact. Diagnostic de hiérarchie classique : utilisateur = personnel et non versionné ; projet = versionné et disponible au clone. C'est LA question type du S2."},
+    {t:"Le CLAUDE.md du projet est trop long et le modèle l'ignore",ok:false,
+     fb:"❌ Rien dans la situation n'indique un problème de longueur — le symptôme (nouveau membre uniquement) pointe la portée, pas la taille."},
+    {t:"Il faut définir la variable CLAUDE_TEAM_CONFIG dans le CI",ok:false,
+     fb:"❌ Fonctionnalité inventée — la famille de distracteurs la plus fréquente sur Claude Code."}]},
+  {q:"Décision 2 — Les conventions de test s'appliquent aux fichiers **/*.test.ts co-localisés dans des dizaines de répertoires, et ne doivent charger le contexte QUE lors de l'édition de tests. Configuration ?",
+   opts:[
+    {t:"Tout dans le CLAUDE.md racine",ok:false,
+     fb:"❌ Chargé en permanence — exactement l'inverse du besoin d'économie de contexte."},
+    {t:"Un CLAUDE.md par répertoire contenant des tests",ok:false,
+     fb:"❌ Inmaintenable avec des tests co-localisés dans des dizaines de répertoires. Critère de bascule : conventions par TYPE de fichier dispersé → glob ; par SOUS-ARBRE → CLAUDE.md de répertoire."},
+    {t:".claude/rules/testing.md avec frontmatter paths: [\"**/*.test.ts\"]",ok:true,
+     fb:"✅ Exact. Les règles à portée de chemin se chargent uniquement à l'édition de fichiers correspondants : conditionnel + économie de tokens."},
+    {t:"Un skill que les développeurs invoquent avant d'écrire des tests",ok:false,
+     fb:"❌ Manuel et à la demande : la situation exige un chargement automatique."}]},
+  {q:"Décision 3 — Extraire un service de facturation d'un monolithe : ~45 fichiers, plusieurs découpages viables, frontières de service à arbitrer. Mode d'exécution ?",
+   opts:[
+    {t:"Exécution directe avec instructions très détaillées, mode plan si ça se passe mal",ok:false,
+     fb:"❌ Le distracteur « réactif » : quand ça se passe mal, la reprise est déjà coûteuse. Et « instructions détaillées » suppose que vous connaissez déjà la bonne architecture."},
+    {t:"Mode planification : explorer la base, cartographier les dépendances, arbitrer les frontières, valider le plan, puis exécuter",ok:true,
+     fb:"✅ Exact. Les trois marqueurs du mode plan sont réunis : changement important + approches multiples + décisions architecturales. Exploration sûre avant modification."},
+    {t:"Exécution directe fichier par fichier pour limiter les dégâts",ok:false,
+     fb:"❌ Les frontières de service sont une décision GLOBALE : le fichier-par-fichier produit une extraction incohérente."},
+    {t:"Déléguer chaque fichier à un sous-agent parallèle",ok:false,
+     fb:"❌ Sur-ingénierie qui aggrave le problème de cohérence inter-fichiers — le parallélisme sans plan commun est un anti-modèle ici."}]}
+ ]},
+{id:3,icon:"🕸️",title:"S3 — Recherche multi-agents",doms:"D1 dominant · D5",
+ desc:"Coordinateur + sous-agents spécialisés (recherche, analyse, synthèse). Rapports complets avec citations.",
+ diagram:
+`              [ COORDINATEUR ]
+    décompose · délègue · agrège · gère les erreurs
+    (allowedTools inclut "Task" — prompts en objectifs)
+        │ Task ×N dans UN tour = parallélisme
+   ┌────┼──────────┬──────────────┐
+   ▼    ▼          ▼              ▼
+[Recherche] [Recherche]   [Analyse docs]   [Synthèse]
+  web A       web B                          + verify_fact
+   │            │              │             (outil limité)
+   └── contexte ISOLÉ : rien n'est hérité ──┘
+       sortie structurée : affirmation → source
+       (URL, document, citation, DATE)`,
+ points:[
+  {q:"Décision 1 — Le rapport « IA dans la santé » ne couvre que le diagnostic. Les logs : sous-tâches créées = radiologie, pathologie, diagnostic assisté ; sous-agents corrects et sourcés. Cause racine ?",
+   opts:[
+    {t:"Les sous-agents de recherche n'ont pas cherché assez largement",ok:false,
+     fb:"❌ Les logs montrent qu'ils ont correctement couvert LEURS sous-tâches. Le problème est en amont."},
+    {t:"Le coordinateur a décomposé trop étroitement : tout relève du diagnostic — administration, recherche clinique, télémédecine ignorées",ok:true,
+     fb:"✅ Exact. Réflexe d'examen : couverture partielle + sous-agents corrects = suspecter le donneur d'ordre. Corriger le prompt de décomposition du coordinateur."},
+    {t:"L'agent de synthèse a filtré les sections hors diagnostic",ok:false,
+     fb:"❌ La synthèse ne peut pas couvrir ce qui n'a jamais été recherché — les sous-tâches elles-mêmes étaient trop étroites."},
+    {t:"La fenêtre de contexte du coordinateur a saturé",ok:false,
+     fb:"❌ Rien dans la situation ne l'étaye — distracteur « symptôme d'un autre problème »."}]},
+  {q:"Décision 2 — Un sous-agent de recherche subit un timeout après avoir collecté 80 % de ses sources. Que doit-il renvoyer au coordinateur ?",
+   opts:[
+    {t:"Un statut générique « recherche indisponible » après réessais internes",ok:false,
+     fb:"❌ Le statut générique cache au coordinateur le contexte dont il a besoin pour décider (réessayer autrement ? continuer avec le partiel ?)."},
+    {t:"Un ensemble vide marqué comme succès, pour ne pas bloquer le pipeline",ok:false,
+     fb:"❌ Masquer un échec en succès : le rapport final présentera des lacunes silencieuses — l'anti-modèle le plus grave."},
+    {t:"Un contexte d'erreur structuré : type d'échec, requête tentée, les 80 % de résultats partiels, alternatives possibles",ok:true,
+     fb:"✅ Exact. Le coordinateur peut alors décider : réessayer avec une requête modifiée, approche alternative, ou continuer avec le partiel en annotant la couverture dans la synthèse."},
+    {t:"Propager l'exception à un gestionnaire global qui interrompt tout le workflow",ok:false,
+     fb:"❌ Abandonner 100 % du travail pour un incident partiel et récupérable — l'autre extrême."}]},
+  {q:"Décision 3 — Deux sources crédibles se contredisent : 40 % (rapport gouvernemental 2025) vs 12 % (étude sectorielle 2023). Que fait l'agent d'analyse ?",
+   opts:[
+    {t:"Choisir la valeur la plus probable par heuristique de crédibilité, avec une note de bas de page",ok:false,
+     fb:"❌ Un choix arbitraire en aval de la chaîne détruit l'information du conflit. Ce n'est pas le rôle de l'agent d'analyse."},
+    {t:"Conserver les deux valeurs, annoter explicitement le conflit avec attribution des sources ET dates, transmettre au coordinateur pour réconciliation",ok:true,
+     fb:"✅ Exact. Le patron complet : préservation + attribution + dates (souvent la « contradiction » est temporelle : 2023 vs 2025) + décision au niveau qui a la vue d'ensemble."},
+    {t:"Faire voter 3 sous-agents et prendre la majorité",ok:false,
+     fb:"❌ Faux consensus : pour des FAITS documentaires, 3 agents peuvent lire la même mauvaise source. Le vote vaut pour les jugements, pas les faits sourcés."},
+    {t:"Bloquer l'analyse et escalader immédiatement vers un humain",ok:false,
+     fb:"❌ Sur-escalade : le système peut porter le conflit annoté jusqu'au rapport (« conclusions contestées » vs « conclusions stables ») sans bloquer."}]}
+ ]},
+{id:4,icon:"🧰",title:"S4 — Outils de productivité développeurs",doms:"D2 · D3",
+ desc:"Exploration de bases de code inconnues avec Read/Write/Bash/Grep/Glob + serveurs MCP.",
+ diagram:
+`  Base de code inconnue
+        │
+   [Glob]  *.config.ts, **/routes/**   ← fichiers par NOM
+   [Grep]  "handlePayment", imports    ← dans le CONTENU
+   [Read]  tracer les flux appelants   ← compréhension
+   [Edit]  correspondance UNIQUE       ← sinon Read+Write
+   [Bash]  tests, build, git
+        │
+  MCP : .mcp.json (projet, versionné, \${TOKEN} env)
+        ~/.claude.json (personnel, expériences)
+  Ressources MCP = catalogues (schémas DB, résumés)`,
+ points:[
+  {q:"Décision 1 — L'agent doit trouver tous les usages de la fonction handlePayment, y compris via des modules wrappers. Premier outil ?",
+   opts:[
+    {t:"Glob avec le motif **/*payment*.ts",ok:false,
+     fb:"❌ Glob trouve des fichiers par NOM — les usages d'une fonction sont dans le CONTENU de fichiers aux noms quelconques."},
+    {t:"Grep sur « handlePayment » puis Read des sites d'appel pour tracer à travers les wrappers",ok:true,
+     fb:"✅ Exact. Grep = contenu, Glob = noms de fichiers — la distinction la plus testée du S4. Puis construction incrémentale : Grep les points d'entrée → Read pour tracer."},
+    {t:"Read de tous les fichiers du répertoire src/",ok:false,
+     fb:"❌ Saturation de contexte garantie sur une base réelle — c'est ce que Grep évite précisément."},
+    {t:"Bash avec find -name handlePayment",ok:false,
+     fb:"❌ find cherche des NOMS de fichiers, pas du contenu ; et l'outil dédié Grep existe pour cela."}]},
+  {q:"Décision 2 — L'équipe veut le serveur MCP « base-produits » disponible pour les 12 développeurs dès le clone, avec tokens individuels. Configuration ?",
+   opts:[
+    {t:".mcp.json du projet (versionné) avec le token en clair d'un compte de service partagé",ok:false,
+     fb:"❌ Secret versionné = faute de sécurité éliminatoire, quel que soit le reste."},
+    {t:".mcp.json du projet avec ${PRODUCTS_TOKEN} en variable d'environnement, chaque développeur la définit localement",ok:true,
+     fb:"✅ Exact. Portée projet = versionné = disponible au clone ; substitution de variables d'environnement = secrets hors du dépôt. Les deux règles se combinent."},
+    {t:"Chaque développeur configure ~/.claude.json individuellement",ok:false,
+     fb:"❌ Ne satisfait pas « disponible au clone » : ~/.claude.json est personnel, non partagé — c'est la portée des expériences individuelles."},
+    {t:"Déclarer le serveur dans le CLAUDE.md racine",ok:false,
+     fb:"❌ CLAUDE.md porte des instructions, pas la configuration des serveurs MCP — confusion des mécanismes."}]},
+  {q:"Décision 3 — L'agent fait 6 appels d'outils exploratoires à chaque session pour redécouvrir le schéma de la base de données. Optimisation ?",
+   opts:[
+    {t:"Exposer le schéma comme ressource MCP — un « catalogue de contenu » consultable sans appels exploratoires",ok:true,
+     fb:"✅ Exact. Les ressources MCP servent exactement à cela : publier des contenus stables (schémas, résumés de tâches) pour éviter les appels d'outils répétitifs de découverte."},
+    {t:"Augmenter le nombre d'outils de requête SQL spécialisés",ok:false,
+     fb:"❌ Plus d'outils = sélection MOINS fiable (la règle des 18 vs 4-5), et cela ne supprime pas la redécouverte."},
+    {t:"Coller le schéma complet dans le prompt système de chaque session",ok:false,
+     fb:"❌ Fonctionne mais charge le contexte en permanence, même pour les sessions qui ne touchent pas la base — la ressource MCP est consultée à la demande."},
+    {t:"Demander à l'agent de mémoriser le schéma entre les sessions",ok:false,
+     fb:"❌ L'API est sans état : rien n'est « mémorisé » entre sessions sans mécanisme applicatif explicite."}]}
+ ]},
+{id:5,icon:"🔁",title:"S5 — Claude Code pour la CI/CD",doms:"D3 · D4",
+ desc:"Revue de PR automatisée, génération de tests, headless. Minimiser les faux positifs.",
+ diagram:
+`  PR ouverte ──▶ Pipeline CI
+        │
+  claude -p "Revue sécurité du diff"      ← -p/--print = headless
+    --output-format json                   ← sortie machine
+    --json-schema review.json              ← structure garantie
+        │
+  ┌─ Instance INDÉPENDANTE de revue ─┐    ← jamais la session
+  │  CLAUDE.md : critères, normes,   │      qui a généré le code
+  │  fixtures de test                │
+  └───────────────────────────────────┘
+  Grande PR : passes PAR FICHIER + passe d'intégration
+  Nuit : Batch API (−50 % ⚠, ≤24 h ⚠, custom_id)`,
+ points:[
+  {q:"Décision 1 — Le job CI exécute claude \"Analyse cette PR\" et reste suspendu jusqu'au timeout. Correction documentée ?",
+   opts:[
+    {t:"Exporter CLAUDE_HEADLESS=true dans l'environnement du job",ok:false,
+     fb:"❌ Fonctionnalité inventée — le distracteur le plus fréquent sur ce scénario. ⚠ Vérifiez toujours qu'un drapeau existe dans la documentation."},
+    {t:"claude -p \"Analyse cette PR\" — le mode non interactif documenté",ok:true,
+     fb:"✅ Exact. -p (--print) traite le prompt, écrit sur stdout et quitte. Combinable avec --output-format json + --json-schema pour une sortie exploitable par le pipeline. ⚠"},
+    {t:"Utiliser le drapeau --batch",ok:false,
+     fb:"❌ Fonctionnalité inventée. Ne pas confondre avec la Message Batches API, qui est une API HTTP, pas un drapeau CLI."},
+    {t:"Rediriger stdin depuis /dev/null",ok:false,
+     fb:"❌ Contournement Unix, pas le mode d'exécution documenté — à l'examen, la réponse « officielle » prime sur le hack."}]},
+  {q:"Décision 2 — La revue automatisée noie les développeurs sous les remarques de style ; ils ignorent désormais aussi les alertes de sécurité pourtant fiables. Refonte ?",
+   opts:[
+    {t:"Ajouter « sois plus conservateur et évite les faux positifs » au prompt",ok:false,
+     fb:"❌ Le guidage générique est l'anti-exemple documenté : il ne dit pas QUOI signaler ni QUOI ignorer."},
+    {t:"Critères catégoriels explicites (signaler : bugs, sécurité, logique / ignorer : style, préférences) + gravités illustrées + désactiver temporairement les catégories bruyantes",ok:true,
+     fb:"✅ Exact. Double connaissance : (1) critères explicites ≫ guidage vague ; (2) les faux positifs d'une catégorie sapent la confiance dans TOUTES — d'où la désactivation temporaire du bruit."},
+    {t:"Exécuter 3 revues et ne garder que les problèmes signalés 2 fois",ok:false,
+     fb:"❌ Triple le coût, traite le bruit sans traiter la cause (critères absents), et peut supprimer de vrais problèmes détectés une seule fois."},
+    {t:"Température 0 pour des revues déterministes",ok:false,
+     fb:"❌ Réduit la variance entre exécutions — pas le biais de sur-signalement, qui vient du prompt."}]},
+  {q:"Décision 3 — Deux workflows : (a) vérification bloquante avant fusion, (b) rapport de dette technique nocturne. Un manager veut tout passer en Batch API pour économiser 50 %. Verdict ?",
+   opts:[
+    {t:"Accepter : 50 % d'économie sur les deux workflows",ok:false,
+     fb:"❌ La Batch API n'a pas de SLA de latence et peut prendre jusqu'à 24 h ⚠ — les développeurs ne peuvent pas attendre une fusion pendant des heures."},
+    {t:"Refuser : le batch pose des problèmes d'ordre des résultats",ok:false,
+     fb:"❌ Faux problème : custom_id corrèle requêtes et réponses — l'ordre n'est pas l'enjeu, la latence l'est."},
+    {t:"Batch pour le rapport nocturne uniquement ; synchrone pour la vérification bloquante",ok:true,
+     fb:"✅ Exact. Le critère de décision : bloquant → synchrone ; différable (nuit, hebdo) → batch (−50 % ⚠). En cas d'échec partiel, ne re-soumettre que les custom_id échoués."},
+    {t:"Batch pour les deux, avec repli synchrone si le lot dépasse un délai",ok:false,
+     fb:"❌ Le repli signifie payer deux fois dans le pire cas et introduit une complexité de course — le workflow bloquant n'a rien à faire en batch."}]}
+ ]},
+{id:6,icon:"📄",title:"S6 — Extraction de données structurées",doms:"D4 dominant · D5",
+ desc:"Factures, contrats, documents semi-structurés. Schémas JSON, validation, cas limites, haute précision.",
+ diagram:
+`  Document ──▶ [tool_use + schéma JSON, tool_choice forcé]
+                    │  syntaxe GARANTIE
+                    ▼
+        ┌─ Validation programmatique ─────────┐
+        │ syntaxique : regex IBAN, dates       │
+        │ sémantique : Σ lignes = total,       │
+        │   HT + TVA = TTC                     │
+        │ calculated_total vs stated_total     │
+        └───────────────┬──────────────────────┘
+          échec corrigeable │        info ABSENTE de la source
+          ▼                 │              ▼
+   Réessai + erreurs        │        Revue humaine
+   précises en feedback     ▼        (réessai INUTILE)
+              Confiance PAR CHAMP calibrée
+              → routage humain si faible`,
+ points:[
+  {q:"Décision 1 — Schéma strict + tool_choice forcé : JSON toujours valide, mais 4 % d'extractions avec le HT dans le champ TTC ou des totaux incohérents. Analyse ?",
+   opts:[
+    {t:"Le schéma est mal contraint : ajouter des bornes et formats l'aurait empêché",ok:false,
+     fb:"❌ Aucune contrainte de type n'empêche de mettre le bon nombre dans le mauvais champ. Le schéma valide la FORME."},
+    {t:"Le schéma garantit la syntaxe, pas la sémantique : ajouter une validation de réconciliation programmatique + réessai avec les erreurs précises en feedback",ok:true,
+     fb:"✅ Exact. LA distinction du Domaine 4. La validation sémantique (Σ lignes = total, HT + TVA = TTC) est programmatique, et le feedback d'erreur concret guide le réessai."},
+    {t:"Revenir à « réponds en JSON valide » avec un exemple, plus flexible",ok:false,
+     fb:"❌ Régression : réintroduit les erreurs de syntaxe que tool_use éliminait, sans traiter la sémantique."},
+    {t:"Augmenter la température pour explorer d'autres lectures",ok:false,
+     fb:"❌ Plus de variabilité = plus d'erreurs sur une tâche d'extraction qui exige la reproductibilité."}]},
+  {q:"Décision 2 — Le champ requis date_resiliation force le modèle à inventer des dates sur les contrats à durée indéterminée, malgré « n'invente jamais de date » dans le prompt. Correction de fond ?",
+   opts:[
+    {t:"Renforcer : « INTERDICTION ABSOLUE d'inventer des dates » en tête de prompt",ok:false,
+     fb:"❌ Injonction contradictoire : le schéma EXIGE une valeur, le prompt l'interdit — le schéma gagne. Déjà démontré inefficace dans la situation."},
+    {t:"Rendre le champ nullable/optionnel : l'absence d'information obtient une représentation légitime, documentée dans la description du champ",ok:true,
+     fb:"✅ Exact. Un champ requis sur une info parfois absente force STRUCTURELLEMENT l'hallucination. Même famille : enums avec \"other\"/\"unclear\" + champ de détail."},
+    {t:"Post-traiter en supprimant les dates au format improbable",ok:false,
+     fb:"❌ Les dates inventées sont PLAUSIBLES — c'est précisément le problème : indétectables par le format."},
+    {t:"Réessayer l'extraction quand la date semble suspecte",ok:false,
+     fb:"❌ Le réessai ne change pas la contrainte du schéma qui cause l'invention — il reproduira le problème."}]},
+  {q:"Décision 3 — 97 % de précision globale ; la direction veut supprimer la revue humaine. L'audit segmenté : 99 % factures natives (85 % du volume), 71 % scans dégradés, 64 % sur l'IBAN des bons de livraison. Décision ?",
+   opts:[
+    {t:"Automatiser : 97 % dépasse le seuil de 95 % fixé",ok:false,
+     fb:"❌ Le piège exact du Domaine 5 : la métrique agrégée masque 64 % sur un champ utilisé pour des VIREMENTS."},
+    {t:"Garder la revue humaine à 100 % tant que chaque segment n'atteint pas 97 %",ok:false,
+     fb:"❌ Sur-correction : détruit la valeur sur 85 % du volume dont la performance est démontrée."},
+    {t:"Automatiser par segment : natives en auto + échantillonnage stratifié continu ; scans et champs critiques faibles en revue humaine avec confiance par champ",ok:true,
+     fb:"✅ Exact. Décision segmentée type × champ, confiance au niveau du champ calibrée, échantillonnage continu pour détecter les dérives (nouveaux formats fournisseurs)."},
+    {t:"Améliorer le prompt sur les scans puis automatiser globalement à 98 %",ok:false,
+     fb:"❌ Reconduit le critère fautif : une métrique GLOBALE, même à 98 %, peut encore masquer un segment critique faible."}]}
+ ]},
+{id:7,icon:"💬",title:"S7 — IA conversationnelle",doms:"D5 dominant · D1",
+ desc:"Sessions multi-tours avec état, fenêtre de contexte, stratégies de mémoire, instructions persistantes.",
+ diagram:
+`  L'API est SANS ÉTAT ── l'historique = votre responsabilité
+        │
+  Tour N : [ prompt système (balises XML) ]
+           [ CASE FACTS — persistant,     ]  ← montants, n° dossier,
+           [ JAMAIS résumé                ]     dates, engagements
+           [ résumé des tours anciens     ]  ← compression
+           [ K derniers tours VERBATIM    ]  ← fidélité récente
+           [ rappel contraintes critiques ]  ← anti « perdu
+           [ message utilisateur          ]     au milieu »
+        │
+  Sessions nommées : --resume · branches : fork_session`,
+ points:[
+  {q:"Décision 1 — Au 60ᵉ tour, l'assistant sinistres se trompe sur la franchise annoncée au 5ᵉ tour : les résumés successifs l'ont réduite à « les conditions ont été discutées ». Correction architecturale ?",
+   opts:[
+    {t:"Conserver 30 tours verbatim au lieu de 10 avant de résumer",ok:false,
+     fb:"❌ Retarde la dilution sans la supprimer : au 90ᵉ tour, le problème revient. Et le coût par tour explose."},
+    {t:"Bloc « case facts » persistant (montants, numéros, dates, engagements), jamais résumé, injecté à chaque tour — le résumé ne s'applique qu'au reste",ok:true,
+     fb:"✅ Exact. Le risque documenté du résumé progressif est la dilution des valeurs numériques. La parade est STRUCTURELLE : les faits transactionnels sortent du cycle de résumé."},
+    {t:"Fenêtre glissante stricte des 20 derniers tours",ok:false,
+     fb:"❌ Pire : la fenêtre glissante SUPPRIME purement le 5ᵉ tour — la franchise disparaît au lieu de se diluer."},
+    {t:"Instruire le modèle de « préserver les chiffres importants » dans ses résumés",ok:false,
+     fb:"❌ Probabiliste, et chaque résumé de résumé recompresse : la dégradation est cumulative."}]},
+  {q:"Décision 2 — Dans les conversations de 80+ tours, l'assistant « oublie » des contraintes du prompt système (ne jamais promettre de délai de remboursement). Parade ?",
+   opts:[
+    {t:"Mettre les contraintes en MAJUSCULES dans le prompt système",ok:false,
+     fb:"❌ L'emphase typographique ne compense pas l'effet « perdu au milieu » : dans un très long contexte, le début se dilue."},
+    {t:"Réinjecter les contraintes critiques près de la FIN du contexte (dernier message ou rappel structuré) + structurer en balises XML système/données/instructions",ok:true,
+     fb:"✅ Exact. Le modèle traite le mieux le début et la FIN des longues entrées. La réinjection en fin de contexte + la séparation XML sont les parades documentées."},
+    {t:"Augmenter max_tokens pour laisser plus de place au raisonnement",ok:false,
+     fb:"❌ max_tokens gouverne la SORTIE — aucun lien avec la persistance des instructions dans l'entrée."},
+    {t:"Répéter le prompt système complet à chaque tour dans le message utilisateur",ok:false,
+     fb:"❌ Duplication massive de tokens qui accélère la saturation ; seules les contraintes CRITIQUES méritent réinjection."}]},
+  {q:"Décision 3 — Un utilisateur demande en un seul message : clôturer le dossier A, contester la facture B et « au fait, ma fille peut-elle reprendre mon contrat ? ». L'agent ne traite que le dossier A. Correction ?",
+   opts:[
+    {t:"Décomposer explicitement les demandes multi-aspects en éléments distincts, traiter chacun et confirmer la couverture des trois",ok:true,
+     fb:"✅ Exact. Le patron documenté : décomposition explicite des demandes multi-aspects. La confirmation de couverture évite la perte silencieuse d'un item."},
+    {t:"Demander à l'utilisateur de poser une question à la fois",ok:false,
+     fb:"❌ Reporte la charge sur l'utilisateur — pénalise l'expérience pour un problème que l'architecture sait traiter."},
+    {t:"Augmenter la fenêtre de contexte du modèle",ok:false,
+     fb:"❌ Hors sujet : le message tient largement dans le contexte — c'est un problème d'attention à la décomposition, pas de capacité."},
+    {t:"Traiter la demande la plus urgente et ignorer le reste",ok:false,
+     fb:"❌ C'est le comportement défaillant constaté, érigé en politique."}]}
+ ]},
+{id:8,icon:"🤖",title:"S8 — Outils d'IA agentique",doms:"D2 · D1",
+ desc:"Sélection d'outils, chaînage, récupération d'erreurs. ⚠ Scénario moins documenté — recombinaison de D1/D2.",
+ diagram:
+`  Sélection : descriptions = mécanisme n°1
+    4-5 outils/agent ≫ 18 (fiabilité de sélection)
+    tool_choice : "auto" │ "any" │ {"type":"tool","name":…}
+                 texte OK │ outil │ outil précis forcé
+                          │ obligé│
+  Chaînage :
+    règle métier    → préconditions/hooks (déterministe)
+    préférence      → guidage par prompt (probabiliste)
+  Erreurs :
+    transient → réessai │ validation → corriger l'entrée
+    business  → JAMAIS réessayer │ permission → escalade
+    vide valide ≠ échec d'accès`,
+ points:[
+  {q:"Décision 1 — Un agent dispose de 18 outils ; la télémétrie montre 22 % d'appels au mauvais outil, surtout hors de sa spécialité. Correction prioritaire ?",
+   opts:[
+    {t:"Ajouter des exemples few-shot de sélection pour les 18 outils",ok:false,
+     fb:"❌ Coût en tokens massif qui ne traite pas la cause : trop d'outils dégrade la sélection quelle que soit la démonstration."},
+    {t:"Restreindre l'ensemble aux 4-5 outils du rôle + un ensemble limité d'utilitaires transverses ; retirer les outils hors spécialisation",ok:true,
+     fb:"✅ Exact. La règle documentée : trop d'outils par agent RÉDUIT la fiabilité de sélection, et les agents dotés d'outils hors rôle tendent à les mal utiliser. Périmètre par rôle d'abord."},
+    {t:"Ajouter une couche de routage ML en amont des outils",ok:false,
+     fb:"❌ Sur-ingénierie : un composant à entraîner et maintenir alors que la réduction du périmètre règle la cause."},
+    {t:"Renommer tous les outils avec des préfixes de catégorie",ok:false,
+     fb:"❌ Le renommage aide quand deux outils se CHEVAUCHENT — ici le problème est le nombre et le hors-périmètre."}]},
+  {q:"Décision 2 — Vous devez garantir que la réponse du modèle soit TOUJOURS un appel d'outil structuré (jamais du texte libre), en le laissant choisir parmi 3 schémas d'extraction. Réglage ?",
+   opts:[
+    {t:"tool_choice: \"auto\" avec une instruction « réponds toujours via un outil »",ok:false,
+     fb:"❌ Avec \"auto\", le modèle PEUT répondre en texte — l'instruction est probabiliste, le paramètre est la garantie."},
+    {t:"tool_choice: \"any\" — le modèle doit appeler un outil, celui de son choix parmi les 3",ok:true,
+     fb:"✅ Exact. \"any\" = appel d'outil obligatoire, choix libre parmi les outils fournis. La sélection forcée ({\"type\":\"tool\",\"name\":…}) irait trop loin : elle impose UN schéma."},
+    {t:"tool_choice: {\"type\": \"tool\", \"name\": \"extract_a\"}",ok:false,
+     fb:"❌ Force UN outil précis — or la situation exige que le modèle choisisse le schéma adapté parmi 3."},
+    {t:"Prefilling de la réponse avec un début de JSON",ok:false,
+     fb:"❌ Technique d'extraction textuelle — moins fiable que tool_use pour du structuré, et ne contraint pas le schéma."}]},
+  {q:"Décision 3 — Une chaîne d'outils exige : valider le panier AVANT de réserver le stock AVANT de débiter. L'ordre est une règle métier absolue. Mécanisme ?",
+   opts:[
+    {t:"Décrire l'ordre dans le prompt système avec un diagramme des étapes",ok:false,
+     fb:"❌ Guidage probabiliste pour une règle absolue : l'agent finira par débiter avant de réserver dans un pourcentage non nul de cas."},
+    {t:"Préconditions programmatiques : chaque outil vérifie que l'étape précédente est validée dans l'état de session, sinon il refuse avec une erreur structurée",ok:true,
+     fb:"✅ Exact. Chaînage imposé par le logiciel quand l'ordre est une règle métier ; guidage par prompt quand c'est une préférence. Le refus renvoie une erreur de validation exploitable."},
+    {t:"tool_choice forcé successivement sur chaque outil de la chaîne",ok:false,
+     fb:"❌ Fonctionne pour UN appel imposé, mais rigidifie tout le flux : l'agent ne peut plus gérer les cas où une étape échoue et exige une autre action."},
+    {t:"Fusionner les trois outils en un seul outil transactionnel",ok:false,
+     fb:"❌ Envisageable côté backend, mais fait disparaître les points de décision intermediates de l'agent (rupture de stock → proposer une alternative) — et ce n'est pas la réponse « conception d'outils » attendue."}]}
+ ]}
+];
+
+/* ===================== RENDU ANALYSEUR ===================== */
+const scGrid=document.getElementById('scGrid'), scDetail=document.getElementById('scDetail');
+SCENARIOS.forEach((s,i)=>{
+  const c=document.createElement('div');c.className='scCard';c.innerHTML=`<h4>${s.icon} ${s.title}</h4><p>${s.desc}</p><div style="margin-top:8px"><span class="pill">${s.doms}</span></div>`;
+  c.addEventListener('click',()=>selectScenario(i));
+  scGrid.appendChild(c);
+});
+function selectScenario(i){
+  document.querySelectorAll('.scCard').forEach((c,j)=>c.classList.toggle('sel',j===i));
+  const s=SCENARIOS[i];
+  let html=`<div class="card"><h3>${s.icon} ${s.title}</h3><p style="font-size:.88rem;color:#5a6a66;margin:6px 0 4px">${s.desc}</p>
+  <div class="diagram">${escapeHtml(s.diagram)}</div>
+  <p class="note">Architecture de référence. Prenez maintenant les ${s.points.length} décisions de conception ci-dessous.</p></div>`;
+  s.points.forEach((p,pi)=>{
+    html+=`<div class="decision"><h4>⚖️ ${escapeHtml(p.q)}</h4>`;
+    p.opts.forEach((o,oi)=>{
+      html+=`<button class="opt" data-s="${i}" data-p="${pi}" data-o="${oi}">${escapeHtml(o.t)}</button>`;
+    });
+    html+=`<div class="feedback" id="fb-${i}-${pi}"></div></div>`;
+  });
+  scDetail.innerHTML=html;
+  scDetail.querySelectorAll('.opt').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const si=+btn.dataset.s,pi=+btn.dataset.p,oi=+btn.dataset.o;
+      const opt=SCENARIOS[si].points[pi].opts[oi];
+      const group=scDetail.querySelectorAll(`.opt[data-s="${si}"][data-p="${pi}"]`);
+      group.forEach(b=>{b.classList.remove('good','bad');b.disabled=false});
+      btn.classList.add(opt.ok?'good':'bad');
+      if(!opt.ok){
+        SCENARIOS[si].points[pi].opts.forEach((o2,oj)=>{if(o2.ok)group[oj].classList.add('good')});
+      }
+      const fb=document.getElementById(`fb-${si}-${pi}`);
+      fb.className='feedback '+(opt.ok?'ok':'ko');
+      fb.innerHTML=escapeHtml(opt.fb);
+      fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+  scDetail.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+/* ===================== TRACKER DE DOMAINES ===================== */
+const DOMAINS=[
+ {id:"d1",name:"Domaine 1 — Architecture & orchestration d'agents",w:27,skills:[
+  "Boucle agentique : contrôle par stop_reason (tool_use / end_turn), anti-modèles d'arrêt",
+  "Hub-and-spoke : le coordinateur possède la communication, décompose, agrège",
+  "Isolation de contexte des sous-agents : tout passer explicitement dans le prompt (Task, allowedTools)",
+  "Déterministe (hooks, préconditions) vs probabiliste (prompt) — savoir choisir",
+  "Hooks PostToolUse : normalisation des données, interception de conformité",
+  "Chaînage de prompts (pipeline fixe) vs décomposition dynamique adaptative",
+  "Sessions : --resume, fork_session, reprendre vs redémarrer avec résumé"]},
+ {id:"d2",name:"Domaine 2 — Conception d'outils & intégration MCP",w:18,skills:[
+  "Descriptions d'outils = mécanisme n°1 de sélection : formats, exemples, limites, différenciation",
+  "Erreurs structurées : errorCategory (transient/validation/business/permission), isRetryable",
+  "Échec d'accès ≠ résultat vide valide — ne jamais masquer un échec en succès",
+  "Périmètre d'outils par rôle (4-5 ≫ 18) ; tool_choice auto/any/forcé",
+  ".mcp.json projet vs ~/.claude.json utilisateur ; secrets en ${VARIABLES}",
+  "Ressources MCP comme catalogues ; outils intégrés : Grep (contenu) vs Glob (noms), Edit vs Read+Write"]},
+ {id:"d3",name:"Domaine 3 — Configuration & workflows Claude Code",w:20,skills:[
+  "Hiérarchie CLAUDE.md : utilisateur (non partagé) / projet (versionné) / répertoire",
+  "Modularisation : @path, .claude/rules/ thématiques",
+  "Règles à portée de chemin : frontmatter paths + motifs glob (chargement conditionnel)",
+  "Commandes slash projet (.claude/commands/) vs personnelles ; Skills : context: fork, allowed-tools",
+  "Mode planification vs exécution directe ; sous-agent Explore",
+  "CI/CD headless : -p/--print, --output-format json, --json-schema",
+  "Revue de PR : instance indépendante, passes par fichier + intégration, re-run incrémental"]},
+ {id:"d4",name:"Domaine 4 — Prompt engineering & sortie structurée",w:20,skills:[
+  "Critères explicites catégoriels ≫ guidage générique ; gestion des faux positifs par catégorie",
+  "Few-shot : 2-4 exemples ciblés sur les cas ambigus, avec justification",
+  "tool_use + schéma JSON : syntaxe garantie, sémantique non garantie",
+  "Champs nullable/optionnels anti-hallucination ; enums avec other/unclear",
+  "Validation + réessai avec feedback d'erreurs précises ; limite : info absente de la source",
+  "Batch API : −50 %, ≤24 h, pas de SLA, custom_id, pas de multi-tours ⚠",
+  "Revue multi-instances : limites de l'auto-revue, passes de vérification"]},
+ {id:"d5",name:"Domaine 5 — Gestion du contexte & fiabilité",w:15,skills:[
+  "Résumé progressif : dilution des chiffres → bloc « case facts » persistant",
+  "Effet « perdu au milieu » : réinjection en fin de contexte, structuration XML",
+  "Escalade : critères explicites ; sentiment et auto-confiance = indicateurs non fiables",
+  "Propagation d'erreurs multi-agents : contexte structuré, résultats partiels",
+  "Scratchpad / fichiers bloc-notes ; sous-agents pour isoler la découverte ; /compact",
+  "Métriques stratifiées type × champ ; confiance par champ calibrée ; échantillonnage continu",
+  "Provenance : affirmation → source, dates, conflits annotés"]}
+];
+const CONF_VALS={g:1,y:.5,r:0};
+let trackerState={};
+try{trackerState=JSON.parse(localStorage.getItem('s9tracker')||'{}')}catch(e){trackerState={}}
+
+function renderTracker(){
+  const wrap=document.getElementById('domains');wrap.innerHTML='';
+  DOMAINS.forEach(d=>{
+    const card=document.createElement('div');card.className='card';
+    let inner=`<div class="domHead"><h3>${d.name} <span class="pill copper">${d.w} %</span></h3></div>
+    <div class="domBar"><div id="bar-${d.id}" style="width:0%"></div></div>
+    <div class="note" id="pct-${d.id}"></div><div style="margin-top:8px">`;
+    d.skills.forEach((sk,si)=>{
+      const key=d.id+'-'+si, v=trackerState[key]||'';
+      inner+=`<div class="skillRow"><span class="txt">${sk}</span>
+        <div class="confBtns">
+          <button data-k="${key}" data-v="g" class="${v==='g'?'on-g':''}" title="Maîtrisé">🟢</button>
+          <button data-k="${key}" data-v="y" class="${v==='y'?'on-y':''}" title="À revoir">🟡</button>
+          <button data-k="${key}" data-v="r" class="${v==='r'?'on-r':''}" title="Lacune">🔴</button>
+        </div></div>`;
+    });
+    inner+=`</div>`;card.innerHTML=inner;wrap.appendChild(card);
+  });
+  wrap.querySelectorAll('.confBtns button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const k=b.dataset.k;
+      trackerState[k]=trackerState[k]===b.dataset.v?'':b.dataset.v;
+      localStorage.setItem('s9tracker',JSON.stringify(trackerState));
+      renderTracker();
+    });
+  });
+  updateScore();
+}
+function updateScore(){
+  let totW=0,acc=0,answered=0,total=0;
+  DOMAINS.forEach(d=>{
+    let dAcc=0,dAns=0;
+    d.skills.forEach((_,si)=>{
+      total++;
+      const v=trackerState[d.id+'-'+si];
+      if(v){answered++;dAns++;dAcc+=CONF_VALS[v]}
+    });
+    const dPct=dAns?Math.round(dAcc/d.skills.length*100):0;
+    const bar=document.getElementById('bar-'+d.id);if(bar)bar.style.width=dPct+'%';
+    const pctEl=document.getElementById('pct-'+d.id);
+    if(pctEl)pctEl.textContent=dAns?`${dPct} % de maîtrise auto-évaluée (${dAns}/${d.skills.length} compétences évaluées)`:'Non évalué';
+    totW+=d.w;acc+=(dAcc/d.skills.length)*d.w;
+  });
+  const el=document.getElementById('readyScore'),adv=document.getElementById('readyAdvice');
+  if(!answered){el.textContent='—';adv.textContent='Évaluez vos compétences pour obtenir votre score pondéré.';return}
+  const score=Math.round(acc/totW*100);
+  el.textContent=score+' %';
+  adv.textContent= score>=80?'🟢 Prêt à réserver l\'examen — consolidez les derniers 🟡 des domaines lourds (D1/D3/D4).'
+    : score>=60?'🟡 En bonne voie — priorisez les 🔴 des domaines à fort poids : un 🔴 en D1 ≈ 4 questions perdues.'
+    : '🔴 Révision structurée nécessaire — reprenez les sessions correspondant aux domaines les plus faibles avant l\'entraînement chronométré.';
+}
+function resetTracker(){trackerState={};localStorage.removeItem('s9tracker');renderTracker()}
+renderTracker();
+
+/* ===================== SIMULATEUR D'EXAMEN ===================== */
+const EXAM=[
+ {dom:"D1",sit:"Un agent autonome termine sa boucle quand le texte de l'assistant contient « tâche terminée », avec 10 itérations maximum comme mécanisme d'arrêt principal. Des tâches valides sont interrompues à mi-course.",
+  q:"Quel est le défaut de conception principal ?",
+  opts:["Le seuil de 10 itérations est trop bas, passer à 50",
+        "La condition d'arrêt doit reposer sur stop_reason (end_turn vs tool_use), pas sur l'analyse du texte ni une limite arbitraire en mécanisme principal",
+        "Il faut une regex plus robuste pour détecter la fin",
+        "La boucle doit s'arrêter au premier appel d'outil réussi"],a:1,
+  exp:"Le contrat de la boucle agentique est piloté par stop_reason. Analyser le texte et compter les itérations comme mécanisme principal sont les deux anti-modèles canoniques (la limite reste un garde-fou secondaire)."},
+ {dom:"D1",sit:"Un coordinateur engendre un sous-agent de rédaction avec le prompt « Rédige le rapport en t'appuyant sur les conclusions de la phase 1 ». Le rapport produit est générique, sans lien avec ces conclusions.",
+  q:"Quelle est la cause ?",
+  opts:["Un bug de l'outil Task à contourner par fork_session",
+        "Les sous-agents ont un contexte isolé : les conclusions devaient être incluses explicitement dans le prompt du sous-agent",
+        "Le sous-agent manquait d'outils de recherche",
+        "Le prompt a été tronqué par max_tokens"],a:1,
+  exp:"Invariant le plus testé du D1 : rien n'est hérité du coordinateur. « En t'appuyant sur la phase 1 » ne transmet aucune donnée — inclure les sorties complètes ou un résumé structuré dans le prompt."},
+ {dom:"D1",sit:"Un agent de support bancaire doit vérifier l'identité avant toute opération financière. Malgré une instruction en majuscules, 7 % des remboursements partent sans vérification.",
+  q:"Quelle correction apporte une garantie ?",
+  opts:["Répéter l'instruction au début et à la fin du prompt",
+        "Ajouter des exemples few-shot de la séquence",
+        "Hook/précondition programmatique bloquant process_refund sans ID vérifié en session",
+        "Passer à un modèle plus capable"],a:2,
+  exp:"Le mot-clé est « garantie » : le prompt et le modèle améliorent la probabilité, jamais à 100 %. Une règle métier financière exige une application déterministe par le logiciel."},
+ {dom:"D2",sit:"Un agent confond get_customer et lookup_order (30 % de mauvais routage). Les deux descriptions font une ligne et se ressemblent.",
+  q:"Quelle est la première correction ?",
+  opts:["Couche de classification en amont",
+        "Fusionner les deux outils avec un paramètre de mode",
+        "Enrichir chaque description : formats d'entrée, exemples, quand utiliser l'un vs l'autre, cas limites",
+        "Exemples few-shot de sélection dans le prompt système"],a:2,
+  exp:"Les descriptions sont le mécanisme n°1 de sélection — les enrichir est la correction au moindre effort et plus fort impact. Le few-shot vient éventuellement après ; la couche de routage est de la sur-ingénierie."},
+ {dom:"D2",sit:"L'outil process_refund renvoie « Operation failed » pour : timeout de passerelle, plafond de politique dépassé, format d'ID invalide. L'agent réessaie les trois en boucle.",
+  q:"Quelle refonte est correcte ?",
+  opts:["Taxonomie structurée : transient/isRetryable:true ; business/retryable:false + explication ; validation/réessayable après correction avec format attendu",
+        "Le même message plus un code HTTP numérique",
+        "isRetryable: true partout avec backoff exponentiel",
+        "Supprimer isError et renvoyer un résultat vide"],a:0,
+  exp:"La taxonomie transient/validation/business/permission avec isRetryable explicite permet à l'agent de décider : réessayer, corriger l'entrée, ou informer/escalader. Un vide « valide » masquerait l'échec en succès."},
+ {dom:"D3",sit:"Un job CI exécute claude \"Analyse cette PR\" et reste suspendu jusqu'au timeout du runner. Le même prompt fonctionne sur le poste du développeur.",
+  q:"Quelle est la correction documentée ? ⚠",
+  opts:["CLAUDE_HEADLESS=true dans l'environnement",
+        "claude -p \"Analyse cette PR\" (mode non interactif)",
+        "Le drapeau --batch",
+        "Rediriger stdin depuis /dev/null"],a:1,
+  exp:"-p (--print) est le mode headless documenté : traite le prompt, écrit sur stdout, quitte. CLAUDE_HEADLESS et --batch sont des fonctionnalités inventées — famille de distracteurs classique."},
+ {dom:"D3",sit:"Des conventions de test s'appliquent à tous les **/*.test.ts, co-localisés dans des dizaines de répertoires. Elles ne doivent charger le contexte que lors de l'édition de tests.",
+  q:"Quelle configuration ?",
+  opts:["Tout dans le CLAUDE.md racine",
+        "Un CLAUDE.md par répertoire de tests",
+        ".claude/rules/testing.md avec frontmatter paths: [\"**/*.test.ts\"]",
+        "Un skill invoqué manuellement avant d'écrire des tests"],a:2,
+  exp:"Règles à portée de chemin = chargement conditionnel par motif glob. Le CLAUDE.md racine charge en permanence ; le CLAUDE.md par répertoire est inmaintenable pour des fichiers dispersés ; le skill est manuel."},
+ {dom:"D3",sit:"Vous devez extraire un service d'un monolithe : ~45 fichiers, plusieurs découpages viables, frontières de service à arbitrer.",
+  q:"Quelle approche ?",
+  opts:["Exécution directe avec instructions détaillées, plan en secours",
+        "Mode planification : exploration, dépendances, arbitrage des frontières, validation, puis exécution",
+        "Exécution directe fichier par fichier",
+        "Un sous-agent parallèle par fichier"],a:1,
+  exp:"Trois marqueurs du mode plan réunis : changement important, approches multiples, décisions architecturales. « Directe puis plan si ça coince » est le distracteur réactif : la reprise est déjà payée."},
+ {dom:"D4",sit:"Extraction avec tool_use + schéma strict + tool_choice forcé : JSON toujours valide, mais 4 % des extractions placent le HT dans le champ TTC ou ont des totaux incohérents.",
+  q:"Quelle analyse est correcte ?",
+  opts:["Mieux contraindre le schéma (types, bornes) éliminerait ces erreurs",
+        "Le schéma garantit la syntaxe, pas la sémantique : validation de réconciliation programmatique + réessai avec erreurs précises en feedback",
+        "Revenir à « réponds en JSON valide » avec un exemple",
+        "Augmenter la température"],a:1,
+  exp:"LA distinction du D4 : syntaxe garantie ≠ sémantique garantie. Aucune contrainte de type n'empêche le bon nombre dans le mauvais champ — la parade est la validation programmatique (Σ lignes = total) + feedback."},
+ {dom:"D4",sit:"Le champ requis date_resiliation force des dates inventées plausibles sur les contrats à durée indéterminée, malgré l'instruction « n'invente jamais de date ».",
+  q:"Quelle correction de fond ?",
+  opts:["Rendre le champ nullable/optionnel : l'absence d'information obtient une représentation légitime",
+        "Durcir l'interdiction en tête de prompt",
+        "Réessayer quand la date semble suspecte",
+        "Post-traiter les dates au format improbable"],a:0,
+  exp:"Un champ requis sur une information parfois absente force structurellement l'hallucination — le schéma gagne contre l'instruction. Nullable + description du cas null = la correction de conception. Les dates inventées plausibles sont indétectables au format."},
+ {dom:"D5",sit:"Assistant sinistres, 100+ tours, résumé progressif : au 60ᵉ tour, la franchise annoncée au 5ᵉ tour est devenue « les conditions ont été discutées ».",
+  q:"Quelle correction architecturale ?",
+  opts:["Conserver 30 tours verbatim au lieu de 10",
+        "Bloc « case facts » persistant (montants, numéros, engagements), jamais résumé, injecté à chaque tour",
+        "Fenêtre glissante stricte de 20 tours",
+        "Instruire le modèle de préserver les chiffres dans ses résumés"],a:1,
+  exp:"Le résumé progressif dilue les valeurs numériques — la parade structurelle sort les faits transactionnels du cycle de résumé. La fenêtre glissante SUPPRIMERAIT le 5ᵉ tour ; les autres options retardent ou espèrent."},
+ {dom:"D5",sit:"Un pipeline affiche 97 % de précision globale. Audit segmenté : 99 % sur les factures natives (85 % du volume), 71 % sur les scans, 64 % sur l'IBAN des bons de livraison (champ de virement). La direction veut supprimer la revue humaine.",
+  q:"Quelle décision ?",
+  opts:["Automatiser : 97 % > seuil de 95 %",
+        "Revue humaine à 100 % tant que chaque segment n'atteint pas 97 %",
+        "Automatiser par segment : natives en auto + échantillonnage stratifié continu ; scans et champs critiques en revue humaine avec confiance par champ",
+        "Améliorer le prompt sur les scans puis automatiser globalement à 98 %"],a:2,
+  exp:"La métrique agrégée masque les segments faibles — ici 64 % sur un champ de virement. Décision segmentée type × champ + confiance par champ calibrée + échantillonnage continu. Le tout-humain détruit la valeur démontrée sur 85 % du volume."}
+];
+let examIdx=0,examAnswers=Array(EXAM.length).fill(null),examMarked=new Set(),examTimerId=null,examRemain=18*60,examDone=false;
+
+function startExam(){
+  examIdx=0;examAnswers=Array(EXAM.length).fill(null);examMarked=new Set();examRemain=18*60;examDone=false;
+  document.getElementById('examIntro').style.display='none';
+  document.getElementById('examResult').style.display='none';
+  document.getElementById('examRun').style.display='block';
+  renderExamQ();
+  examTimerId=setInterval(()=>{
+    examRemain--;
+    const t=document.getElementById('examTimer');
+    t.textContent=fmtTime(examRemain);
+    t.classList.toggle('low',examRemain<=120);
+    if(examRemain<=0)submitExam();
+  },1000);
+}
+function fmtTime(s){const m=Math.floor(s/60),ss=s%60;return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0')}
+function renderExamQ(){
+  const q=EXAM[examIdx];
+  document.getElementById('examQNum').textContent=`Question ${examIdx+1} / ${EXAM.length}`;
+  document.getElementById('examQDom').textContent=q.dom;
+  document.getElementById('examTimer').textContent=fmtTime(examRemain);
+  document.getElementById('examProg').style.width=((examAnswers.filter(a=>a!==null).length)/EXAM.length*100)+'%';
+  document.getElementById('examSit').innerHTML='<strong>Situation :</strong> '+escapeHtml(q.sit);
+  document.getElementById('examQTxt').textContent=q.q;
+  const box=document.getElementById('examOpts');box.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=String.fromCharCode(65+i)+'. '+o;
+    if(examAnswers[examIdx]===i){b.style.borderColor='var(--copper)';b.style.background='#fdf8f4';b.style.fontWeight='600'}
+    b.addEventListener('click',()=>{examAnswers[examIdx]=i;renderExamQ()});
+    box.appendChild(b);
+  });
+  document.getElementById('btnPrev').disabled=examIdx===0;
+  document.getElementById('btnNext').disabled=examIdx===EXAM.length-1;
+  document.getElementById('btnMark').textContent=examMarked.has(examIdx)?'🚩 Marquée':'🚩 Marquer';
+  const ml=document.getElementById('markedList');
+  ml.textContent=examMarked.size?('Questions marquées : '+[...examMarked].map(i=>i+1).sort((a,b)=>a-b).join(', ')):'';
+}
+function prevQ(){if(examIdx>0){examIdx--;renderExamQ()}}
+function nextQ(){if(examIdx<EXAM.length-1){examIdx++;renderExamQ()}}
+function toggleMark(){examMarked.has(examIdx)?examMarked.delete(examIdx):examMarked.add(examIdx);renderExamQ()}
+function submitExam(){
+  if(examDone)return;examDone=true;clearInterval(examTimerId);
+  const unanswered=examAnswers.filter(a=>a===null).length;
+  let score=0;EXAM.forEach((q,i)=>{if(examAnswers[i]===q.a)score++});
+  const pct=Math.round(score/EXAM.length*100),pass=pct>=72;
+  document.getElementById('examRun').style.display='none';
+  const res=document.getElementById('examResult');res.style.display='block';
+  let html=`<div class="scoreBox"><div>Résultat</div><div class="big">${score} / ${EXAM.length} — ${pct} %</div>
+  <div style="font-size:1rem;margin-top:6px">${pass?'✅ Au-dessus du seuil de 72 % — vous auriez validé ce mini-examen':'❌ Sous le seuil de 72 % — analysez vos familles de distracteurs ci-dessous'}</div>
+  ${unanswered?`<div style="font-size:.85rem;margin-top:8px;color:#f0c9a8">⚠ ${unanswered} question(s) sans réponse — au vrai examen, sans pénalité, il faut TOUJOURS répondre.</div>`:''}</div>`;
+  const domStats={};
+  EXAM.forEach((q,i)=>{
+    domStats[q.dom]=domStats[q.dom]||{ok:0,n:0};domStats[q.dom].n++;
+    if(examAnswers[i]===q.a)domStats[q.dom].ok++;
+  });
+  html+='<div class="card"><h3>Score par domaine</h3><table><tr><th>Domaine</th><th>Score</th></tr>';
+  Object.keys(domStats).sort().forEach(d=>{html+=`<tr><td>${d}</td><td>${domStats[d].ok} / ${domStats[d].n}</td></tr>`});
+  html+='</table><p class="note">Un domaine faible ici = axe de révision prioritaire, pondéré par son poids d\'examen (D1 27 % · D3 20 % · D4 20 % · D2 18 % · D5 15 %).</p></div>';
+  html+='<div class="card"><h3>Correction détaillée</h3>';
+  EXAM.forEach((q,i)=>{
+    const ok=examAnswers[i]===q.a;
+    html+=`<div class="resRow"><span class="ic">${ok?'✅':(examAnswers[i]===null?'⬜':'❌')}</span><div>
+      <strong>Q${i+1} (${q.dom})</strong> — ${escapeHtml(q.q)}<br>
+      ${ok?'':(examAnswers[i]!==null?`Votre réponse : <em>${String.fromCharCode(65+examAnswers[i])}. ${escapeHtml(q.opts[examAnswers[i]])}</em><br>`:'<em>Sans réponse</em><br>')}
+      Bonne réponse : <strong>${String.fromCharCode(65+q.a)}. ${escapeHtml(q.opts[q.a])}</strong><br>
+      <span style="color:#5a6a66">${escapeHtml(q.exp)}</span></div></div>`;
+  });
+  html+='</div><div style="display:flex;gap:10px"><button class="btn copper" onclick="startExam()">Recommencer l\'examen</button><button class="btn ghost" onclick="document.getElementById(\'examResult\').style.display=\'none\';document.getElementById(\'examIntro\').style.display=\'block\'">Retour</button></div>';
+  res.innerHTML=html;
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>

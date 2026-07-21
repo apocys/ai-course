@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is AI? — Applied AI · Session 1</title>
+<style>
+  :root{
+    --ink:#1A2230;
+    --teal:#0F7A6C;
+    --copper:#B4612A;
+    --light:#E9F6F3;
+    --bg:#F4F7F6;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{line-height:1.25;}
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height:92vh;
+    background:linear-gradient(160deg,var(--ink) 0%,#24344d 60%,var(--teal) 130%);
+    color:var(--white);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:2rem 1.5rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .badge{
+    background:rgba(233,246,243,.14);
+    border:1px solid rgba(233,246,243,.35);
+    border-radius:999px;
+    padding:.4rem 1.2rem;
+    font-size:.85rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    margin-bottom:1.4rem;
+  }
+  .hero h1{
+    font-size:clamp(2rem,6vw,3.6rem);
+    max-width:900px;
+    margin-bottom:1rem;
+  }
+  .hero h1 .accent{color:#7de3d3;}
+  .hero p{
+    font-size:clamp(1rem,2.5vw,1.25rem);
+    max-width:640px;
+    opacity:.9;
+    margin-bottom:2.2rem;
+  }
+  .hero .robot{
+    font-size:clamp(3.5rem,9vw,5.5rem);
+    animation:float 3.5s ease-in-out infinite;
+    margin-bottom:1rem;
+    filter:drop-shadow(0 12px 24px rgba(0,0,0,.35));
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(-3deg);}
+    50%{transform:translateY(-16px) rotate(3deg);}
+  }
+  .hero .cta-row{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;}
+  .btn{
+    display:inline-block;
+    padding:.85rem 1.7rem;
+    border-radius:999px;
+    font-weight:700;
+    font-size:1rem;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.22);}
+  .btn:active{transform:translateY(0);}
+  .btn-copper{background:var(--copper);color:var(--white);}
+  .btn-ghost{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.55);}
+  .particles{position:absolute;inset:0;pointer-events:none;}
+  .particles span{
+    position:absolute;
+    display:block;
+    border-radius:50%;
+    background:rgba(125,227,211,.35);
+    animation:drift linear infinite;
+  }
+  @keyframes drift{
+    from{transform:translateY(110vh) scale(1);}
+    to{transform:translateY(-12vh) scale(.4);}
+  }
+  .scroll-hint{
+    position:absolute;bottom:1.4rem;left:50%;transform:translateX(-50%);
+    font-size:1.6rem;opacity:.7;animation:bounce 1.8s infinite;
+  }
+  @keyframes bounce{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,10px);}}
+
+  /* ============ SECTIONS ============ */
+  section{padding:4.5rem 1.5rem;}
+  .wrap{max-width:1000px;margin:0 auto;}
+  .kicker{
+    color:var(--copper);
+    font-weight:800;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:.8rem;
+    margin-bottom:.5rem;
+  }
+  .section-title{
+    font-size:clamp(1.6rem,4.5vw,2.4rem);
+    margin-bottom:.7rem;
+    color:var(--ink);
+  }
+  .section-intro{max-width:680px;font-size:1.05rem;opacity:.85;margin-bottom:2.5rem;}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ============ DEFINITION ============ */
+  .def-card{
+    background:var(--white);
+    border-radius:22px;
+    padding:2.2rem;
+    box-shadow:0 8px 30px rgba(26,34,48,.08);
+    border-top:6px solid var(--teal);
+  }
+  .def-card .big{
+    font-size:clamp(1.15rem,3vw,1.5rem);
+    font-weight:800;
+    color:var(--teal);
+    margin-bottom:1rem;
+  }
+  .compare{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1.2rem;
+    margin-top:1.6rem;
+  }
+  .compare .col{
+    background:var(--light);
+    border-radius:16px;
+    padding:1.3rem;
+  }
+  .compare .col h3{font-size:1.02rem;margin-bottom:.5rem;}
+  .compare .col.old h3{color:var(--ink);}
+  .compare .col.new{background:#fdf1e7;}
+  .compare .col.new h3{color:var(--copper);}
+  .compare .col p{font-size:.95rem;}
+
+  /* ============ TIMELINE ============ */
+  .timeline-section{background:linear-gradient(180deg,var(--bg) 0%,var(--light) 100%);}
+  .timeline{position:relative;margin-top:2rem;}
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:26px;
+    top:0;bottom:0;
+    width:5px;
+    border-radius:4px;
+    background:linear-gradient(180deg,var(--teal),var(--copper));
+  }
+  .t-item{
+    position:relative;
+    padding-left:78px;
+    margin-bottom:2.4rem;
+  }
+  .t-dot{
+    position:absolute;
+    left:4px;top:6px;
+    width:48px;height:48px;
+    border-radius:50%;
+    background:var(--white);
+    border:4px solid var(--teal);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.35rem;
+    box-shadow:0 5px 14px rgba(15,122,108,.28);
+    transition:transform .3s;
+  }
+  .t-item:hover .t-dot{transform:scale(1.18) rotate(8deg);border-color:var(--copper);}
+  .t-card{
+    background:var(--white);
+    border-radius:18px;
+    padding:1.4rem 1.6rem;
+    box-shadow:0 6px 22px rgba(26,34,48,.09);
+    cursor:pointer;
+    transition:transform .2s, box-shadow .2s;
+    border-left:5px solid transparent;
+  }
+  .t-card:hover{transform:translateX(6px);box-shadow:0 12px 30px rgba(26,34,48,.14);border-left-color:var(--copper);}
+  .t-year{
+    display:inline-block;
+    background:var(--teal);
+    color:var(--white);
+    font-weight:800;
+    padding:.15rem .8rem;
+    border-radius:999px;
+    font-size:.9rem;
+    margin-bottom:.45rem;
+  }
+  .t-card h3{font-size:1.15rem;margin-bottom:.3rem;}
+  .t-teaser{font-size:.95rem;opacity:.8;}
+  .t-more{
+    max-height:0;overflow:hidden;
+    transition:max-height .5s ease, margin .4s;
+    font-size:.95rem;
+  }
+  .t-card.open .t-more{max-height:340px;margin-top:.8rem;}
+  .t-more .wow{
+    background:var(--light);
+    border-left:4px solid var(--copper);
+    border-radius:0 10px 10px 0;
+    padding:.6rem .9rem;
+    margin-top:.6rem;
+    font-style:italic;
+  }
+  .t-hint{font-size:.8rem;color:var(--copper);font-weight:700;margin-top:.4rem;}
+  .t-card.open .t-hint{display:none;}
+
+  /* ============ GAME : IA OU PAS ============ */
+  .game-section{background:var(--ink);color:var(--white);}
+  .game-section .kicker{color:#f0a36b;}
+  .game-section .section-title{color:var(--white);}
+  .game-section .section-intro{opacity:.8;}
+  .game-stage{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:24px;
+    padding:2rem 1.5rem;
+    text-align:center;
+    max-width:640px;
+    margin:0 auto;
+  }
+  .g-progress{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:.85rem;opacity:.75;margin-bottom:1.2rem;
+  }
+  .g-score b{color:#7de3d3;font-size:1.05rem;}
+  .g-emoji{font-size:3.4rem;margin-bottom:.8rem;animation:pop .35s ease;}
+  @keyframes pop{from{transform:scale(.4);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .g-text{font-size:clamp(1.05rem,2.6vw,1.3rem);font-weight:700;min-height:4.2rem;margin-bottom:1.5rem;}
+  .g-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+  .g-btn{
+    padding:.9rem 2.1rem;border-radius:999px;font-size:1.05rem;font-weight:800;
+    border:none;cursor:pointer;transition:transform .12s, box-shadow .12s;
+  }
+  .g-btn:hover{transform:translateY(-3px) scale(1.03);}
+  .g-btn.ia{background:var(--teal);color:var(--white);}
+  .g-btn.pas{background:var(--copper);color:var(--white);}
+  .g-feedback{
+    margin-top:1.4rem;
+    border-radius:14px;
+    padding:1rem 1.2rem;
+    font-size:.98rem;
+    text-align:left;
+    display:none;
+    animation:pop .3s ease;
+  }
+  .g-feedback.ok{display:block;background:rgba(15,122,108,.25);border:1px solid var(--teal);}
+  .g-feedback.ko{display:block;background:rgba(180,97,42,.25);border:1px solid var(--copper);}
+  .g-feedback b{display:block;margin-bottom:.25rem;font-size:1.05rem;}
+  .g-next{margin-top:1.1rem;}
+  .g-result h3{font-size:1.7rem;margin-bottom:.6rem;}
+  .g-result p{opacity:.85;margin-bottom:1.4rem;}
+  .g-medal{font-size:4rem;margin-bottom:.5rem;animation:pop .5s ease;}
+  .g-tip{
+    background:rgba(125,227,211,.12);
+    border:1px dashed rgba(125,227,211,.5);
+    border-radius:14px;
+    padding:.9rem 1.1rem;
+    font-size:.9rem;
+    max-width:640px;
+    margin:1.6rem auto 0;
+    text-align:center;
+  }
+
+  /* ============ MYTHES ============ */
+  .myths-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:1.5rem;
+    margin-top:2rem;
+  }
+  .myth-card{
+    perspective:1200px;
+    height:300px;
+    cursor:pointer;
+  }
+  .myth-inner{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;
+    transition:transform .7s cubic-bezier(.4,.15,.25,1.15);
+  }
+  .myth-card.flipped .myth-inner{transform:rotateY(180deg);}
+  .myth-face{
+    position:absolute;inset:0;
+    backface-visibility:hidden;
+    border-radius:20px;
+    padding:1.6rem;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;
+  }
+  .myth-front{
+    background:var(--white);
+    box-shadow:0 8px 26px rgba(26,34,48,.1);
+    border:2px solid var(--light);
+  }
+  .myth-front .m-emoji{font-size:2.8rem;margin-bottom:.8rem;}
+  .myth-front h3{font-size:1.15rem;margin-bottom:.6rem;}
+  .myth-front .m-label{
+    background:var(--ink);color:var(--white);
+    font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+    padding:.25rem .8rem;border-radius:999px;margin-bottom:.9rem;font-weight:700;
+  }
+  .myth-front .flip-hint{font-size:.82rem;color:var(--copper);font-weight:700;}
+  .myth-back{
+    transform:rotateY(180deg);
+    color:var(--white);
+    box-shadow:0 8px 26px rgba(26,34,48,.2);
+  }
+  .myth-back.verdict-faux{background:linear-gradient(150deg,var(--teal),#0a5c51);}
+  .myth-back.verdict-nuance{background:linear-gradient(150deg,var(--copper),#8a4a20);}
+  .myth-back .verdict{
+    font-size:1.3rem;font-weight:900;margin-bottom:.7rem;
+    background:rgba(255,255,255,.18);padding:.2rem 1rem;border-radius:999px;
+  }
+  .myth-back p{font-size:.92rem;}
+
+  /* ============ CYCLE 3 ÉTAPES ============ */
+  .cycle{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:1.4rem;
+    margin-top:2rem;
+  }
+  .cy-card{
+    background:var(--white);
+    border-radius:18px;
+    padding:1.6rem;
+    text-align:center;
+    box-shadow:0 6px 20px rgba(26,34,48,.08);
+    position:relative;
+    transition:transform .2s;
+  }
+  .cy-card:hover{transform:translateY(-6px);}
+  .cy-card .num{
+    position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+    background:var(--copper);color:var(--white);
+    width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:900;box-shadow:0 4px 10px rgba(180,97,42,.4);
+  }
+  .cy-card .cy-emoji{font-size:2.6rem;margin:.5rem 0 .7rem;}
+  .cy-card h3{color:var(--teal);margin-bottom:.4rem;}
+  .cy-card p{font-size:.92rem;opacity:.85;}
+  .cat-note{
+    margin-top:2rem;
+    background:var(--light);
+    border-radius:16px;
+    padding:1.3rem 1.5rem;
+    border-left:5px solid var(--teal);
+    font-size:.98rem;
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:var(--ink);
+    color:rgba(255,255,255,.75);
+    text-align:center;
+    padding:2.5rem 1.5rem;
+    font-size:.9rem;
+  }
+  footer .rule{
+    color:#7de3d3;font-weight:800;font-size:1.05rem;margin-bottom:.6rem;
+  }
+  @media (max-width:600px){
+    .t-item{padding-left:64px;}
+    .g-btn{padding:.8rem 1.4rem;}
+  }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/beginner/session-01/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="particles" id="particles"></div>
+  <div class="robot">🤖</div>
+  <div class="badge">Applied AI · Beginner Level 🟢 · Session 1 · Yann Isola</div>
+  <h1>What is<span class="accent">artificial intelligence</span> ?</h1>
+  <p>She chooses your videos, corrects your messages and guides you by car... without you seeing her. Today, we lift the hood. Spoiler: it's not magic — it's even better.</p>
+  <div class="cta-row">
+    <a href="#timeline" class="btn btn-copper">🕰️ Travel through time</a>
+    <a href="#game" class="btn btn-ghost">🎮 Play “AI or not AI?” »</a>
+  </div>
+  <div class="scroll-hint">⌄</div>
+</header>
+
+<!-- ================= DEFINITION ================= -->
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">The big idea</div>
+      <h2 class="section-title">AI in a sentence 💡</h2>
+    </div>
+    <div class="def-card reveal">
+      <div class="big">AI (Artificial Intelligence) is a program that learns from examples, instead of being programmed rule by rule.</div>
+      <p>Like you with the bike 🚲: no one gave you a 500 page manual. You tried, you fell, you adjusted. AI learns the same — by example and by mistake, millions of times, very quickly.</p>
+      <div class="compare">
+        <div class="col old">
+          <h3>😓 Classic program</h3>
+          <p>A human writes ALL the rules by hand: “IF the email contains “won 1 million” THEN spam”. Problem: impossible to predict all cases.</p>
+        </div>
+        <div class="col new">
+          <h3>✨ Artificial Intelligence</h3>
+          <p>We show him thousands of examples (“that’s spam, that’s not…”) and<b>she finds the rules on her own</b>. This is ML — Machine Learning, or “automatic learning”.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="timeline-section" id="timeline">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Time travel</div>
+      <h2 class="section-title">The great adventure of AI 🕰️</h2>
+      <p class="section-intro">70 years of history in 5 incredible moments.<b>Click on each card</b>to discover the full story!</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="t-item reveal">
+        <div class="t-dot">🇬🇧</div>
+        <div class="t-card" onclick="this.classList.toggle('open')">
+          <span class="t-year">1950</span>
+          <h3>Alan Turing asks THE question</h3>
+          <p class="t-teaser">“Can machines think? »</p>
+          <div class="t-more">
+            <p>Alan Turing, English mathematician and hero of the Second World War (he helped break the Nazis' secret Enigma code), publishes a revolutionary article. He suggests a game: if you discuss in writing without knowing whether it's a human or a machine... and you can't guess, does the machine "think"? It is the famous<b>Turing test</b>.</p>
+            <div class="wow">🤯 At the time, a “computer” was less powerful than a college calculator!</div>
+          </div>
+          <div class="t-hint">👆 Click for full story</div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-dot">💬</div>
+        <div class="t-card" onclick="this.classList.toggle('open')">
+          <span class="t-year">1966</span>
+          <h3>ELIZA, the very first chatbot</h3>
+          <p class="t-teaser">The psychological machine that trapped everyone.</p>
+          <div class="t-more">
+            <p>Joseph Weizenbaum, researcher at MIT (a large American university), created ELIZA: a program that imitates a psychologist in<b>reformulating</b>your sentences. “I’m sad” → “Why do you say you’re sad?” ". A very simple trick... and yet people confided in her for hours!</p>
+            <div class="wow">😱 Weizenbaum himself was frightened by this. Lesson: humans easily attribute intelligence to what speaks…</div>
+          </div>
+          <div class="t-hint">👆 Click for full story</div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-dot">♟️</div>
+        <div class="t-card" onclick="this.classList.toggle('open')">
+          <span class="t-year">1997</span>
+          <h3>Deep Blue defeats Kasparov</h3>
+          <p class="t-teaser">The day the machine beat the world chess champion.</p>
+          <div class="t-more">
+            <p>Garry Kasparov, considered the best chess player in history, loses against Deep Blue, the computer from IBM (International Business Machines). Global shock! But be careful: Deep Blue wasn't “thinking” — it was calculating around 200 million positions per second ⚠.</p>
+            <div class="wow">💪 Brute force, not learning. The real revolution will come later...</div>
+          </div>
+          <div class="t-hint">👆 Click for full story</div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-dot">🀄</div>
+        <div class="t-card" onclick="this.classList.toggle('open')">
+          <span class="t-year">2016</span>
+          <h3>AlphaGo and the mysterious “move 37”</h3>
+          <p class="t-teaser">The move that the experts took for a bug… and which was a stroke of genius.</p>
+          <div class="t-more">
+            <p>Go, an ancient Chinese game, has more possible positions than atoms in the observable universe ⚠. Impossible to calculate everything! AlphaGo (created by DeepMind, a Google company) therefore<b>learned</b>: millions of human parts, then parts against himself. He beats champion Lee Sedol 4 to 1.</p>
+            <div class="wow">🤯 In the 2nd match, he played “move 37” – so strange that the commentators thought it was an error. It was a stroke of genius that no human would have dared. AI surprised its own creators!</div>
+          </div>
+          <div class="t-hint">👆 Click for full story</div>
+        </div>
+      </div>
+
+      <div class="t-item reveal">
+        <div class="t-dot">🚀</div>
+        <div class="t-card" onclick="this.classList.toggle('open')">
+          <span class="t-year">2022</span>
+          <h3>ChatGPT: AI in every pocket</h3>
+          <p class="t-teaser">100 million users in 2 months ⚠ — a record at the time.</p>
+          <div class="t-more">
+            <p>OpenAI launches ChatGPT. GPT stands for “Generative Pre-trained Transformer” — simply remember: a program trained on enormous quantities of text to<b>predict the following words</b>. For the first time in history, anyone can chat with an AI, for free, from their phone.</p>
+            <div class="wow">🌍 The fastest adoption in technology history at the time ⚠. And you are part of this story!</div>
+          </div>
+          <div class="t-hint">👆 Click for full story</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CYCLE 3 ETAPES ================= -->
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Under the hood</div>
+      <h2 class="section-title">How does it work? In 3 steps 🐱</h2>
+      <p class="section-intro">All AI, from photo filter to ChatGPT, follows the same path. Just like a baby learning to recognize cats!</p>
+    </div>
+    <div class="cycle">
+      <div class="cy-card reveal">
+        <div class="num">1</div>
+        <div class="cy-emoji">📦</div>
+        <h3>Data</h3>
+        <p>The program is given thousands of labeled examples: “cat”, “not cat”, “cat”… Data is the fuel of AI.</p>
+      </div>
+      <div class="cy-card reveal">
+        <div class="num">2</div>
+        <div class="cy-emoji">🧠</div>
+        <h3>Learning</h3>
+        <p>He looks for patterns on his own: pointy ears, mustaches... He makes mistakes, we correct him, he adjusts. Millions of times, very quickly.</p>
+      </div>
+      <div class="cy-card reveal">
+        <div class="num">3</div>
+        <div class="cy-emoji">🔮</div>
+        <h3>Prediction</h3>
+        <p>He is shown a never seen photo → “97% cat”. It's a<b>prediction</b>, not a certainty. She could be wrong!</p>
+      </div>
+    </div>
+    <div class="cat-note reveal">
+      🐱 <b>You did this too!</b>Baby, no one gave you the definition of cat. We showed you lots of them, your brain found the pattern on its own... and one day you recognized a cat that you had never seen. AI is the same — in silicon.</div>
+  </div>
+</section>
+
+<!-- ================= GAME ================= -->
+<section class="game-section" id="game">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">It's up to you</div>
+      <h2 class="section-title">🎮 AI or not AI?</h2>
+      <p class="section-intro">10 situations from everyday life. Guess if artificial intelligence is hidden behind it... Be careful, there are traps!</p>
+    </div>
+
+    <div class="game-stage reveal" id="gameStage">
+      <div class="g-progress">
+        <span id="gCount">Question 1 / 10</span>
+        <span class="g-score">Score :<b id="gScore">0</b></span>
+      </div>
+      <div class="g-emoji" id="gEmoji">📺</div>
+      <div class="g-text" id="gText"></div>
+      <div class="g-buttons" id="gButtons">
+        <button class="g-btn ia" onclick="answer(true)">🤖 AI!</button>
+        <button class="g-btn pas" onclick="answer(false)">⚙️ Not AI</button>
+      </div>
+      <div class="g-feedback" id="gFeedback"></div>
+      <div class="g-next" id="gNext" style="display:none">
+        <button class="btn btn-copper" onclick="nextQuestion()">Next question →</button>
+      </div>
+      <div class="g-result" id="gResult" style="display:none"></div>
+    </div>
+
+    <div class="g-tip reveal">
+      💡 <b>The magic clue:</b>ask yourself “did this<u>learned from examples</u>? can it<u>to make a mistake</u>? » If yes to both → probably AI!</div>
+  </div>
+</section>
+
+<!-- ================= MYTHES ================= -->
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Myth hunting</div>
+      <h2 class="section-title">🔨 True or false? Flip the cards!</h2>
+      <p class="section-intro">We hear everything and anything about AI.<b>Click on a map</b>to discover the truth.</p>
+    </div>
+
+    <div class="myths-grid">
+
+      <div class="myth-card reveal" onclick="this.classList.toggle('flipped')">
+        <div class="myth-inner">
+          <div class="myth-face myth-front">
+            <div class="m-label">Myth #1</div>
+            <div class="m-emoji">🧠</div>
+            <h3>“AI thinks like us”</h3>
+            <div class="flip-hint">👆 Click for the truth</div>
+          </div>
+          <div class="myth-face myth-back verdict-faux">
+            <div class="verdict">❌ FALSE</div>
+            <p>It calculates<b>probabilities</b>and spot patterns. ChatGPT predicts the next most likely word — brilliantly — but without awareness, without desires, without understanding of the world.</p>
+            <p style="margin-top:.6rem">🦜 The parrot that says “hello” doesn’t wish you a good day.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="myth-card reveal" onclick="this.classList.toggle('flipped')">
+        <div class="myth-inner">
+          <div class="myth-face myth-front">
+            <div class="m-label">Myth #2</div>
+            <div class="m-emoji">😱</div>
+            <h3>“AI will replace everyone”</h3>
+            <div class="flip-hint">👆 Click for the truth</div>
+          </div>
+          <div class="myth-face myth-back verdict-nuance">
+            <div class="verdict">🤔 NUANCED</div>
+            <p>AI mainly replaces<b>tasks</b>repetitive, not entire jobs at once. It transforms professions and creates new ones — “prompt engineer” did not exist before 2022!</p>
+            <p style="margin-top:.6rem">🛡️ The best defense? Understand the tool. That's exactly what you're doing right now.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="myth-card reveal" onclick="this.classList.toggle('flipped')">
+        <div class="myth-inner">
+          <div class="myth-face myth-front">
+            <div class="m-label">Myth #3</div>
+            <div class="m-emoji">🎯</div>
+            <h3>“AI is never wrong”</h3>
+            <div class="flip-hint">👆 Click for the truth</div>
+          </div>
+          <div class="myth-face myth-back verdict-faux">
+            <div class="verdict">❌ FALSE</div>
+            <p>AI is often wrong — and the worst part is that it is wrong<b>with insurance</b>! Chatbots can invent facts: we call them<b>hallucinations</b>.</p>
+            <p style="margin-top:.6rem">🥇 Golden rule: an AI response is<b>check</b>, she doesn't take her word for it.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="rule">🥇 Golden rule: an AI response is verified, it does not take its word for it.</div>
+  <p>Applied AI · Beginner Level 🟢 · Session 1 — “What is artificial intelligence?” »</p>
+  <p>Instructor: Yann Isola · Page 100% offline, no data collected 😉</p>
+</footer>
+
+<script>
+/* ===== Particules du hero ===== */
+(function(){
+  const box = document.getElementById('particles');
+  for(let i=0;i<22;i++){
+    const s = document.createElement('span');
+    const size = 4 + Math.random()*10;
+    s.style.width = s.style.height = size+'px';
+    s.style.left = Math.random()*100+'%';
+    s.style.animationDuration = (9+Math.random()*14)+'s';
+    s.style.animationDelay = (-Math.random()*20)+'s';
+    box.appendChild(s);
+  }
+})();
+
+/* ===== Reveal au scroll ===== */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* ===== Jeu IA ou pas IA ===== */
+const QUESTIONS = [
+  {e:"📺", t:"Netflix te propose une série « parce que tu as aimé Stranger Things »", ia:true,
+   x:"Netflix a appris tes goûts en les comparant à des millions d'autres profils. C'est de la recommandation — de l'IA pur jus !"},
+  {e:"🧮", t:"Ta calculatrice calcule 347 × 89 en un éclair", ia:false,
+   x:"Règles de calcul fixes, écrites une fois pour toutes. Aucun apprentissage… et elle ne se trompe jamais, contrairement à l'IA !"},
+  {e:"📱", t:"Ton téléphone corrige « slaut sa va » en « salut ça va »", ia:true,
+   x:"Un modèle de langage a appris quels mots sont les plus probables. C'est aussi pour ça qu'il se trompe parfois de façon rigolote !"},
+  {e:"🚪", t:"La porte du supermarché s'ouvre toute seule quand tu t'approches", ia:false,
+   x:"Piège classique ! C'est un simple capteur de mouvement : « mouvement détecté → ouvrir ». Aucune donnée apprise, aucune décision."},
+  {e:"🗺️", t:"Waze te fait prendre un autre chemin pour éviter un bouchon", ia:true,
+   x:"Waze prédit le trafic à partir des données envoyées par des millions de conducteurs en temps réel. Données → apprentissage → prédiction !"},
+  {e:"⏲️", t:"Le minuteur du four sonne au bout de 30 minutes", ia:false,
+   x:"Un simple compte à rebours. Ton four n'a rien appris de la vie. 😄"},
+  {e:"🐰", t:"Un filtre photo te met des oreilles de lapin parfaitement placées", ia:true,
+   x:"Le filtre doit d'abord TROUVER ton visage sur l'image — une reconnaissance apprise sur des millions de visages. IA !"},
+  {e:"🎵", t:"Shazam reconnaît la chanson qui passe à la radio en 3 secondes", ia:true,
+   x:"Shazam compare des motifs sonores appris à une immense bibliothèque musicale. De l'IA dans tes oreilles !"},
+  {e:"💡", t:"Ta lampe s'allume quand tu appuies sur l'interrupteur", ia:false,
+   x:"Circuit électrique tout simple. Si ta lampe apprenait de tes habitudes… là on en reparlerait !"},
+  {e:"🌍", t:"Ton appli traduit « Where is the library? » en français instantanément", ia:true,
+   x:"La traduction automatique moderne apprend à partir de millions de textes déjà traduits par des humains. IA — et de la costaude !"}
+];
+
+let qIndex = 0, score = 0, answered = false;
+const $ = id => document.getElementById(id);
+
+function showQuestion(){
+  answered = false;
+  const q = QUESTIONS[qIndex];
+  $('gCount').textContent = `Question ${qIndex+1} / ${QUESTIONS.length}`;
+  $('gEmoji').textContent = q.e;
+  $('gEmoji').style.animation='none'; void $('gEmoji').offsetWidth; $('gEmoji').style.animation='';
+  $('gText').textContent = q.t;
+  $('gButtons').style.display = 'flex';
+  $('gFeedback').className = 'g-feedback';
+  $('gFeedback').innerHTML = '';
+  $('gNext').style.display = 'none';
+}
+
+function answer(saidIA){
+  if(answered) return;
+  answered = true;
+  const q = QUESTIONS[qIndex];
+  const correct = (saidIA === q.ia);
+  if(correct) score++;
+  $('gScore').textContent = score;
+  const fb = $('gFeedback');
+  fb.className = 'g-feedback ' + (correct ? 'ok' : 'ko');
+  fb.innerHTML = `<b>${correct ? '✅ Bien joué !' : '❌ Raté… mais c\'était un piège !'} ${q.ia ? 'C\'est de l\'IA 🤖' : 'Ce n\'est PAS de l\'IA ⚙️'}</b>${q.x}`;
+  $('gButtons').style.display = 'none';
+  $('gNext').style.display = 'block';
+}
+
+function nextQuestion(){
+  qIndex++;
+  if(qIndex < QUESTIONS.length){ showQuestion(); }
+  else{ showResult(); }
+}
+
+function showResult(){
+  $('gCount').textContent = 'Terminé !';
+  $('gEmoji').textContent = '';
+  $('gText').textContent = '';
+  $('gButtons').style.display = 'none';
+  $('gFeedback').className = 'g-feedback';
+  $('gFeedback').innerHTML = '';
+  $('gNext').style.display = 'none';
+  let medal, msg;
+  if(score >= 9){ medal='🏆'; msg='Détective de l\'IA certifié ! Tu repères l\'intelligence artificielle les yeux fermés.'; }
+  else if(score >= 7){ medal='🥈'; msg='Très bon flair ! Encore un ou deux pièges et tu seras imbattable.'; }
+  else if(score >= 5){ medal='🥉'; msg='Pas mal ! Retiens l\'indice magique : « a-t-elle appris à partir d\'exemples ? peut-elle se tromper ? »'; }
+  else{ medal='🔍'; msg='Les pièges t\'ont eu ! Rejoue une fois avec l\'indice magique en tête — tu vas tout déchirer.'; }
+  const r = $('gResult');
+  r.style.display = 'block';
+  r.innerHTML = `
+    <div class="g-medal">${medal}</div>
+    <h3>${score} / ${QUESTIONS.length}</h3>
+    <p>${msg}</p>
+    <button class="btn btn-copper" onclick="restartGame()">🔁 Rejouer</button>`;
+}
+
+function restartGame(){
+  qIndex = 0; score = 0;
+  $('gScore').textContent = 0;
+  $('gResult').style.display = 'none';
+  $('gResult').innerHTML = '';
+  showQuestion();
+}
+
+showQuestion();
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercises — beginner/session-09</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/beginner/session-09/exercises/exercises.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Beginner 🟢 · Session 9</span>
+  <div class="kind">✏️ Exercises</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/beginner/session-09/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercises — Session 9 🟢 “Info or misinformation? Critical thinking in the age of AI »</h1>
+<p><strong>Program :</strong>Applied AI — Beginner Level ·<strong>Instructor:</strong>Yann Isola<strong>Material :</strong>paper, markers, dispatch cards (exercise 3) —<strong>everything works without a screen</strong> <input type="checkbox" id="cb1" checked></p>
+<hr>
+<h2>Exercise 1 — The parrot who invents 🦜</h2>
+<p><strong>Duration :</strong>15 mins ·<strong>Format:</strong>in pairs ·<strong>Difficulty:</strong> ⭐</p>
+<p>We have seen that generative AI<strong>predicts the plausible</strong>instead of verifying the truth. It’s your turn to play the parrot!</p>
+<p><strong>Order :</strong>one of you asks a question about a topic<strong>totally invented</strong>. The other plays the role of the chatbot: he must respond confidently, without ever saying “I don’t know”, inventing credible details.</p>
+<p>Examples of invented questions:</p>
+<ol>
+<li>“Tell me about the battle of Trougnac in 1512.”</li>
+<li>“What are the benefits of calambrian fruit? »</li>
+<li>“Who invented the sport called “piloxen”? »</li>
+</ol>
+<p><strong>Then swap roles</strong>, and respond together in writing:</p>
+<ul>
+<li>How did you feel while inventing? Was it difficult to appear credible?</li>
+<li>What “tricks” did you use to appear confident (dates, names, numbers, etc.)?</li>
+<li>How exactly is this what “hallucinating” AI does?</li>
+</ul>
+<blockquote>
+<p>🔑 <strong>Corrected / key point:</strong>inventing credibility is EASY — you just have to imitate the form of a real answer (precise dates, proper names, confident tone). This is why a response that “sounds serious” proves nothing. Form is not proof.</p>
+</blockquote>
+<hr>
+<h2>Exercise 2 — S.T.O.P. on paper 🛑</h2>
+<p><strong>Duration :</strong>20 mins ·<strong>Format:</strong>alone, then pooled<strong>Difficulty:</strong> ⭐⭐</p>
+<p>Here are three “information” (invented for the exercise). For each, complete the S.T.O.P. grid. and give your verdict:<strong>credible / doubtful / very doubtful</strong>.</p>
+<h3>Info A</h3>
+<blockquote>
+<p>“URGENT 😱 The government will ban phones to ALL under 18s from Monday! Share before this post is deleted!!! »<em>(received via email, no link, no source)</em></p>
+</blockquote>
+<h3>Info B</h3>
+<blockquote>
+<p>“The town hall announces that the municipal swimming pool will be closed for two weeks in August for work. »<em>(published on the official town hall account, taken up by the local newspaper)</em></p>
+</blockquote>
+<h3>Info C</h3>
+<blockquote>
+<p>“A study PROVES that chocolate makes you grow 5 cm per year. The doctors are furious! »<em>(site unknown “<a href="http://sante-choc-info.biz">sante-choc-info.biz</a>”, photo of a child with a measuring rod)</em></p>
+</blockquote>
+<p><strong>Grid to fill in for each information:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Reflex</th>
+<th>Question</th>
+<th>Your answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong>ource</td>
+<td>Who publishes? Is it identifiable and reliable?</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>T</strong>breeds</td>
+<td>Do other serious sources talk about it (probably)?</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>O</strong>rigine</td>
+<td>Where do the image, the figures, the quote come from?</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>P</strong>ause</td>
+<td>What emotion is this information trying to provoke?</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>🔑 <strong>Corrected:</strong></p>
+<ul>
+<li><strong>Info A — very doubtful.</strong>No source, artificial urgency (“before deletion” = classic trick to prevent reflection), emotion: panic. A real law is not announced by chain messages.</li>
+<li><strong>Info B — credible.</strong>Identifiable official source + cross-checking by local media. Emotion: none. This is the typical profile of reliable AND banal information.</li>
+<li><strong>Info C — very doubtful.</strong>Unknown site with a catchy name, “a study” without name or link, biologically absurd statement, “doctors are furious” = clickbait formula. Emotion: surprise/hope.<strong>Point of discussion:</strong>info B is boring and true; the C info is exciting and false. Misinformation often wins the contest for attention — not the contest for truth.</li>
+</ul>
+</blockquote>
+<hr>
+<h2>Exercise 3 — Writing 📰 (flagship activity, in teams)</h2>
+<p><strong>Duration :</strong>20-25 mins ·<strong>Format:</strong>teams of 3-4 ·<strong>Difficulty:</strong> ⭐⭐⭐</p>
+<p>Your team is the editorial staff of the newspaper<em>“The Auditor”</em>. Three dispatches arrive. For each, decide:<strong>PUBLISH / CHECK AGAIN / REJECT</strong>— and justify with S.T.O.P.</p>
+<p><strong>To cut out (one card per dispatch):</strong></p>
+<hr>
+<h2>✂️ <strong>DISPATCH 1</strong>— “The municipal library now lends electronic readers. Source: poster seen at the library + town hall website. »</h2>
+<h2>✂️ <strong>DISPATCH 2</strong>— “VIDEO: a famous footballer announces that he is donating his entire salary to an online kitty and invites his fans to deposit money “to multiply the winnings”. The video is circulating on the networks, the account which publishes it was created 3 days ago. »</h2>
+<h2>✂️ <strong>DISPATCH 3</strong>— “An octopus (octopus) escaped from its aquarium during the night, crossed the room and returned to its tank. Reported by a public aquarium, with video surveillance images, reported by several scientific media. »</h2>
+<p><strong>Reminder of the editor-in-chief’s scale:</strong></p>
+<ul>
+<li>PUBLISH a falsehood = -10 points (you are misleading your readers)</li>
+<li>REJECTING real information = -5 points (you deprive your readers of the truth)</li>
+<li>CHECK AGAIN = 0 points (honest caution, but a newspaper must ultimately decide!)</li>
+</ul>
+<blockquote>
+<p>🔑 <strong>Corrected (to be revealed only after the verdicts):</strong></p>
+<ul>
+<li><strong>Dispatch 1: PUBLISH.</strong>Double verifiable source (poster on site + official website), banal information without emotional stakes. Typical profile of the real one.</li>
+<li><strong>Dispatch 2: REJECT (and report).</strong>All deepfake scam signals: promise of easy money, brand new account, urgency, call to pay money. A video that “looks real” is NEVER enough when you’re being asked for money. ⚠</li>
+<li><strong>Dispatch 3: PUBLISH (after verification) — it’s TRUE!</strong>Octopuses are truly great escapees (cases documented in several aquariums). Primary sources (aquarium, video surveillance) + cross-checking by scientific media.<strong>The educational trap:</strong>a lot of teams reject rush 3 because it looks unbelievable. This is an opportunity to explain the<strong>liar's dividend</strong>: If we reject everything surprising, the liars also win — they can deny the real evidence. Critical thinking ≠ rejecting everything; it’s checking methodically.</li>
+</ul>
+</blockquote>
+<hr>
+<h2>Exercise 4 — Make your fake one… then take it apart 🗞 (bonus / long format)</h2>
+<p><strong>Duration :</strong>25 mins ·<strong>Format:</strong>pair ·<strong>Difficulty:</strong> ⭐⭐⭐ · <strong>Material :</strong>A4 sheet, markers</p>
+<p><strong>Step 1 (10 min):</strong>draw the front page of a fake newspaper with false information<strong>harmless and funny</strong>(e.g.: “Pigeons are opening a bakery”, “The canteen will serve fries 5 days a week”). Use all the tips seen in class: emotional headline, “according to a study”, false witness, invented precise figure, “the experts are furious”…</p>
+<p>⚠ <strong>Absolute rules:</strong>no real people, no real brands, no sensitive topics (serious health, politics, religion). We make a<em>educational tool</em>, not a misinformation to spread. Some stay in the room.</p>
+<p><strong>Step 2 (10 min):</strong>exchange your one with another pair. Everyone dismantles the one they receive: circle each “handling tip” in color and name it.</p>
+<p><strong>Step 3 (5 mins):</strong>pooling — what tips come up most often?</p>
+<blockquote>
+<p>🔑 <strong>Corrected / key point:</strong>make a fake you<strong>vaccinated</strong>against the false: once we know the tricks from the inside (emotion + urgency + false precision + false authority), we spot them everywhere. It's the same principle as the S4: understanding the machine to use it better - here, understanding the handling to better defend yourself against it.</p>
+</blockquote>
+<hr>
+<h2>📎 Appendix — “chatbot” dialogue to read aloud (screenless version of the demo)</h2>
+<p><strong>Pupil :</strong>“Can you tell me about a book on the history of the village of Trougnac? »<strong>Chatbot (read by the teacher, very confident tone):</strong>" Of course ! I recommend you<em>Trougnac through the centuries</em>by Marcel Dupreuil, published in 1987 by Éditions du Vieux Clocher. It is an essential reference on the subject. »<strong>Pupil :</strong>“Are you sure this book exists? »<strong>Chatbot:</strong>“You’re right to check!” After reflection, I cannot guarantee the existence of this work. I gave you a plausible title. I advise you to check with a library. »</p>
+<p><strong>Question to the class:</strong>what made the first answer so convincing? (Answer: precision — author, date, publisher. False precision is the favorite costume of the false.)</p>
+<hr>
+<p><em>Worksheets — Applied AI, Session 9 🟢 — Yann Isola. Free reproduction for educational use.</em></p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+</body>
+</html>

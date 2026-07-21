@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercises — beginner/session-05</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/beginner/session-05/exercises/exercises.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Beginner 🟢 · Session 5</span>
+  <div class="kind">✏️ Exercises</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/beginner/session-05/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercises — Session 5 🟢</h1>
+<h1>“AI that sees, hears and creates”</h1>
+<p><strong>Program :</strong>Applied AI — Beginner Level · Instructor: Yann Isola<strong>Material :</strong>paper + pencil. Access to a generative AI tool for exercise 3 (“screenless” version provided).</p>
+<hr>
+<h2>Exercise 1 — Describe the image for a blind AI 👁</h2>
+<p><strong>Duration: 15 min · In pairs</strong></p>
+<h3>The idea</h3>
+<p>An image generation AI does not “see” what you have in mind: it only knows the<strong>words</strong>of your description (the<em>prompt</em>). This exercise puts you in his shoes…and teaches you how to write good descriptions.</p>
+<h3>Unrolled</h3>
+<p><strong>Step 1 (5 mins):</strong>Player A secretly chooses a simple image (provided by the instructor, or an image of his choice: a landscape, a scene, an animal in a setting). Player B does not see it.</p>
+<p><strong>Step 2 (5 mins):</strong>Player A describes the image<strong>only with words</strong>, as if he were writing a prompt for an AI. Player B draws what he understands (a quick, ugly drawing is perfect!). Forbidden to look at B's drawing along the way — an AI doesn't get a second chance either.</p>
+<p><strong>Step 3 (5 mins):</strong>Compare the drawing and the original image. Discuss:</p>
+<ul>
+<li>What was missing from the description? (colors? positions? sizes? atmosphere?)</li>
+<li>Rewrite together a “version 2” description that would have given a better result.</li>
+</ul>
+<h3>What to remember</h3>
+<p>A good description for precise AI:<strong>the subject</strong>(What ?),<strong>the action</strong>(what does he do?),<strong>the decor</strong>(Or ?),<strong>style and atmosphere</strong>(realistic? cartoon? day? night?). The more precise it is, the more the result corresponds to what you imagine. This is exactly the job of “prompting well”.</p>
+<h3>Prompt self-assessment grid (to be checked)</h3>
+<ul>
+<li class="task-list-item"><input type="checkbox" id="cb3">I named the main subject</li>
+<li class="task-list-item"><input type="checkbox" id="cb4">I described what he does</li>
+<li class="task-list-item"><input type="checkbox" id="cb5">I described the setting/background</li>
+<li class="task-list-item"><input type="checkbox" id="cb6">I gave the colors or the atmosphere</li>
+<li class="task-list-item"><input type="checkbox" id="cb7">I specified the style (photo, drawing, painting, etc.)</li>
+</ul>
+<hr>
+<h2>Exercise 2 — The deepfake detective challenge 🕵</h2>
+<p><strong>Duration: 15 min · In small groups (3-4)</strong></p>
+<h3>The idea</h3>
+<p>Learn to spot content created by AI — and above all, adopt the right reflexes<strong>even when the image is perfect</strong>.</p>
+<h3>Part A — The hunt for clues (5 min)</h3>
+<p>The instructor projects a series of images (or use the<strong>detective game</strong>of the session web page). For each image, your group votes:<strong>REAL</strong>Or<strong>AI</strong> ?</p>
+<p>Note for each image the clue that made your decision:</p>
+<table>
+<thead>
+<tr>
+<th>Picture</th>
+<th>Voting (Real / AI)</th>
+<th>Decisive clue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Part B — The detective’s checklist (5 min)</h3>
+<p>As a group, classify these clues into two families: 👁<strong>visual cues</strong>(in the picture) and 🧠<strong>context clues</strong>(around the image):</p>
+<p>strange hands · anonymous account publishing · illegible text in the background · no other source mentions it · inconsistent reflections in the glasses · the image provokes a very strong emotion · strange teeth or ears · publication that is “too good” (election, scandal, etc.) · blurred and distorted background · known and reliable media</p>
+<p><strong>Trick question:</strong>In a year, will visual cues still work as well? Which ones will remain valid forever? ⚠</p>
+<h3>Part C — The scenario (5 min)</h3>
+<p>Your group receives this scenario:</p>
+<blockquote>
+<p><em>You receive a video on your phone where a celebrity announces something incredible. A friend urges you: “Share, quickly!! »</em></p>
+</blockquote>
+<p>Write in 3 lines what you are doing, in order,<strong>Before</strong>to share (or not).</p>
+<h3>What to remember</h3>
+<p>The visual defects of deepfakes disappear as AI advances ⚠. Reflexes that remain valid forever:<strong>check the source, cross-check information, be wary of strong emotions</strong>. A modern detective checks<em>around</em>of the image as much as<em>In</em>the image.</p>
+<hr>
+<h2>Exercise 3 — My mini AI studio 🎨🎵</h2>
+<p><strong>Duration: 25-30 min · Alone or in pairs · Creative project</strong></p>
+<h3>The idea</h3>
+<p>You become a mini-creation studio: you will produce a small work by combining<strong>at least two contents</strong>created (or designed) with AI, then present it.</p>
+<h3>Assignment</h3>
+<p>Choose a theme from (or invent your own, validated by the instructor):</p>
+<ul>
+<li>🚀 “A postcard from the year 3000”</li>
+<li>🐉 “The fantastic animal of our class”</li>
+<li>🌍 “A poster to protect the planet”</li>
+<li>🎬 “The trailer for a film that doesn’t exist”</li>
+</ul>
+<h3>Version A — With access to AI tools ⚠</h3>
+<ol>
+<li><strong>Picture :</strong>write a neat prompt (use the grid from exercise 1) and generate an image with the tool indicated by the instructor. You have the right to<strong>3 attempts maximum</strong>— improve your prompt between each test and keep track of your 3 versions.</li>
+<li><strong>Text :</strong>ask a text AI for a slogan, mini-poem or 3-sentence synopsis to accompany your image.</li>
+<li><strong>Bonus sound:</strong>if a music tool is available ⚠, describe the background music of your work (style, instruments, tempo) and generate 30 seconds.</li>
+<li><strong>Assemble</strong>the whole thing (one page, one slide or simply side by side).</li>
+</ol>
+<h3>Version B — Without screen (just as valid!)</h3>
+<ol>
+<li><strong>Picture :</strong>write the perfect prompt for your image (5 lines max) and<strong>draw</strong>quickly what you think the AI ​​would produce — including its likely errors (hands? text? details?).</li>
+<li><strong>Text :</strong>write the slogan yourself, then write the prompt you would have given the AI ​​to get it.</li>
+<li><strong>Her :</strong>describe in 3 lines the music you would ask of a musical AI (style, instruments, atmosphere, tempo).</li>
+</ol>
+<h3>Presentation (1 minute per studio)</h3>
+<p>Imposed structure:</p>
+<ol>
+<li><strong>What I asked</strong>(my prompt)</li>
+<li><strong>What I got</strong>(to show)</li>
+<li><strong>What I had to correct</strong>(the gap between the idea and the result)</li>
+</ol>
+<h3>Golden rules of the studio 📜</h3>
+<ul>
+<li>❌ Never the face, name or voice of a person<strong>real person</strong>without their consent (classmates, teachers, celebrities: prohibited).</li>
+<li><input type="checkbox" id="cb1" checked>We always say it's done with AI — an honest creator doesn't pass off AI as his own hand.</li>
+<li><input type="checkbox" id="cb2" checked>AI offers,<strong>YOU</strong>decide: the choice, sorting and corrections are your job as a creator.</li>
+</ul>
+<h3>What to remember</h3>
+<p>Creating with AI is not about pressing a button: it’s<strong>describe precisely, evaluate the result, correct, start again</strong>. The idea, the taste and the responsibility remain human.</p>
+<hr>
+<h2>To go further (at home, optional)</h2>
+<ul>
+<li>Activate them<strong>automatic subtitles</strong>on a YouTube video and count the errors over 2 minutes: voice recognition is good, but not perfect. What words is she wrong? (proper names, technical words, when speaking quickly, etc.)</li>
+<li>Ask a loved one if they know about scams<strong>cloned voice</strong>— explain to them how to protect themselves (call the person back on their real number, agree on a code word as a family).</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+</body>
+</html>

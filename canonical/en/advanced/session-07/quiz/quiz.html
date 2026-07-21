@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❓ Quiz — advanced/session-07</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a, .toolbar button { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; border:none; cursor:pointer; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+
+/* ── Quiz-specific styles ── */
+.quiz-question {
+  background:#fff; border-radius:12px; padding:1.2rem 1.4rem; margin:1.4rem 0;
+  box-shadow:0 2px 8px rgba(26,34,48,.06); border-left:4px solid var(--teal);
+  transition: border-color .3s;
+}
+.quiz-question.correct { border-left-color:#2E7D32; background:#f0faf0; }
+.quiz-question.incorrect { border-left-color:#C62828; background:#fdf2f2; }
+.quiz-question h3 { margin-top:0; }
+
+.quiz-choices { display:flex; flex-direction:column; gap:6px; margin:.8rem 0; }
+.quiz-choice {
+  display:flex; align-items:center; gap:10px; padding:.55rem .9rem;
+  border:2px solid #e2e8e6; border-radius:8px; cursor:pointer;
+  transition: all .15s; background:#fff;
+}
+.quiz-choice:hover { border-color:var(--teal); background:var(--mint); }
+.quiz-choice input[type="radio"] { display:none; }
+.quiz-choice input[type="radio"]:checked ~ .quiz-letter {
+  background:var(--teal); color:#fff; border-color:var(--teal);
+}
+.quiz-choice input[type="radio"]:checked ~ .quiz-text { font-weight:600; }
+.quiz-choice.selected { border-color:var(--teal); background:var(--mint); }
+.quiz-choice.chosen-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.chosen-incorrect { border-color:#C62828; background:#ffebee; }
+.quiz-choice.reveal-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.locked { pointer-events:none; }
+.quiz-letter {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:2rem; height:2rem; border-radius:50%; border:2px solid #cfdcd9;
+  font-weight:700; font-size:.85rem; flex-shrink:0; transition:all .15s;
+  color:var(--ink); background:#fff;
+}
+.quiz-text { flex:1; }
+
+.quiz-explanation {
+  margin-top:.8rem; padding:.8rem 1rem; background:var(--mint);
+  border-radius:8px; border-left:4px solid var(--copper);
+  font-size:.92rem;
+}
+.quiz-explanation p:first-child { margin-top:0; }
+
+.quiz-controls { text-align:center; margin:2rem 0; }
+.quiz-controls button {
+  padding:.7rem 2rem; border:none; border-radius:10px;
+  font-size:1rem; font-weight:700; cursor:pointer; margin:.3rem;
+  transition: all .15s;
+}
+#checkBtn { background:var(--teal); color:#fff; }
+#checkBtn:hover { background:#0c6357; transform:translateY(-1px); }
+#resetBtn { background:var(--copper); color:#fff; }
+#resetBtn:hover { background:#8f4d1f; }
+.quiz-score {
+  margin-top:1rem; font-size:1.2rem; font-weight:700;
+  padding:1rem; border-radius:10px;
+}
+.quiz-score.perfect { background:#e8f5e9; color:#2E7D32; }
+.quiz-score.good { background:#fff8e1; color:#F57F17; }
+.quiz-score.retry { background:#ffebee; color:#C62828; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-07/quiz/quiz.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Advanced 🔴 · Session 7</span>
+  <div class="kind">❓ Interactive quiz</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/advanced/session-07/quiz/quiz.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Quiz — Advanced Level, Session 7</h1>
+<h1>“Advanced prompt engineering”</h1>
+<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Format:</strong>10 MCQs (MCQ = Multiple Choice Questionnaire), certification level<em>Claude Certified Architect</em>
+<strong>Duration :</strong>20 minutes — only one correct answer per question unless otherwise stated<strong>Threshold :</strong> 7/10</p>
+<blockquote>
+<p>⚠ The API behaviors described (prefilling, extended thinking, stop_sequences) reflect the documentation at the time of writing and are volatile: check the official Anthropic documentation.</p>
+</blockquote>
+<hr>
+<div class="quiz-question" data-q="1" data-answer="B">
+  <h3>Q1 — When the Chain of Thought harms</h3>
+  <p>One team adds “Think step by step” to a prompt that<strong>verbatim copy</strong>an IBAN number (IBAN = International Bank Account Number) from a document. Accuracy drops. What is the most likely explanation?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q1" value="A" id="q1_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">CoT increases the effective temperature of the model</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q1" value="B" id="q1_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">The model “over-reasons” and paraphrases instead of copying; the CoT is counterproductive on verbatim extraction</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q1" value="C" id="q1_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">The CoT has no possible effect on accuracy, the problem lies elsewhere</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q1" value="D" id="q1_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">CoT exceeds budget<code>max_tokens</code>, systematically truncating the IBAN</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>The CoT helps with multi-step reasoning tasks; on a verbatim copy, the reasoning stage introduces reformulations and errors. A is false: CoT does not modify the temperature. D is possible but not “most likely” without indication of truncation. Architect's reflex: the CoT is measured, it cannot be assumed.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="2" data-answer="C">
+  <h3>Q2 — Design of a few-shot game</h3>
+  <p>You have a budget of 6 few-shot examples for a classification. What composition maximizes reliability?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q2" value="A" id="q2_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">6 examples of the most common case in production, to stick to real distribution</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q2" value="B" id="q2_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">6 examples each covering a different class, all perfectly nominal</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q2" value="C" id="q2_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">1-2 nominal cases, 2-3 ambiguous borderline cases, 1 out-of-scope/refusal case, varying the surface attributes</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q2" value="D" id="q2_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">The maximum number of examples possible: reliability increases linearly with their number</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>The model already handles nominal cases well; it is on the borderline cases that he needs to be guided, and the case of refusal defines the border of the perimeter. Varying the surface attributes avoids spurious biases (e.g. “transfer → P1”). Overlearns the easy case; B ignores ambiguities; D is false — redundancy adds nothing and inflates the cost of prompt.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="3" data-answer="B">
+  <h3>Q3 — Prefilling: exact API behavior</h3>
+  <p>You send<code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;&lt;resultat&gt;&quot;}</code>in last message with<code>stop_sequences: [&quot;&lt;/resultat&gt;&quot;]</code>. The model generates<code>42&lt;/resultat&gt;…</code>. What does it contain<code>response.content</code>and what is worth<code>stop_reason</code> ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q3" value="A" id="q3_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text"><code>&lt;resultat&gt;42&lt;/resultat&gt;</code> — <code>stop_reason: &quot;end_turn&quot;</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q3" value="B" id="q3_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text"><code>42</code> — <code>stop_reason: &quot;stop_sequence&quot;</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q3" value="C" id="q3_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text"><code>&lt;resultat&gt;42</code> — <code>stop_reason: &quot;stop_sequence&quot;</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q3" value="D" id="q3_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text"><code>42&lt;/resultat&gt;</code> — <code>stop_reason: &quot;stop_sequence&quot;</code></span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>The prefill text<strong>is not repeated</strong>in the output (the response starts after it), and the stop_sequence triggered<strong>is not included</strong>in the returned text;<code>stop_reason</code>worth<code>&quot;stop_sequence&quot;</code>and the field<code>stop_sequence</code>of the response indicates which one triggered. This is the canonical extraction pattern: the output contains only the useful value.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="4" data-answer="B">
+  <h3>Q4 — Prefill trap</h3>
+  <p>Which of these prefills causes a<strong>API error</strong> ?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q4" value="A" id="q4_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text"><code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;{&quot;}</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q4" value="B" id="q4_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text"><code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;Voici l'analyse : &quot;}</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q4" value="C" id="q4_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text"><code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;[ANALYSTE]&quot;}</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q4" value="D" id="q4_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text"><code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;&lt;reponse&gt;&quot;}</code></span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>A prefill cannot end with a<strong>final space</strong>(trailing whitespace): the API rejects the request. The other three are valid. Recurring certification pitfall — and a sneaky bug in production, because the space is invisible on proofreading.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="5" data-answer="C">
+  <h3>Q5 — Long context: placement of instructions</h3>
+  <p>Prompt of 80,000 tokens: three contracts attached and a critical analysis instruction. What placement maximizes compliance with the instructions?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q5" value="A" id="q5_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Directions at beginning only — model reads in order</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q5" value="B" id="q5_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Instructions in the middle, between the documents, as close as possible to the data</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q5" value="C" id="q5_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Documents tagged in XML at the beginning; critical instruction stated at the beginning<strong>And</strong>repeated at the end</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q5" value="D" id="q5_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">It doesn't matter: attention is uniform across the entire context window</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>Attention favors the beginning (primacy) and the end (recency) of the prompt; the middle is the weak zone (“lost in the middle”). Placing large documents at the top (bonus: maximizes prompt caching hits on stable blocks) and doubling the start + end critical setpoint is the recommended practice. B places the setpoint in the weakest zone; D is factually false.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="6" data-answer="C">
+  <h3>Q6 — Examples vs instructions</h3>
+  <p>A system prompt requires "reply in JSON only", but two of the five few-shot examples contain an explanation sentence before the JSON. In production, the model often adds a phrase before its JSON. What diagnosis?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q6" value="A" id="q6_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Model bug: system instructions always take precedence over examples</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q6" value="B" id="q6_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Temperature too high: lowering it to 0 will be enough</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q6" value="C" id="q6_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Examples/instructions conflict: the model imitates the examples, which often override the opposite instruction — correct the examples</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q6" value="D" id="q6_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">You must add “VERY IMPORTANT” in front of the JSON instruction</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>Examples show, instructions describe — and in cases of conflict, demonstration frequently trumps description. First reflex when auditing a faulty prompt: check the consistency of examples/instructions. A is false; B will reduce the variance but not the bias learned from the examples; D is the anti-patron of “incantation”.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="7" data-answer="B">
+  <h3>Q7 — Canonical production pattern</h3>
+  <p>In the boss<code>classification → routage → génération spécialisée → validation</code>, which statement is correct?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q7" value="A" id="q7_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Routing should be handled by a dedicated LLM call for flexibility</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q7" value="B" id="q7_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">The routing is deterministic code (switch on the structured output of the classification); you don't pay a model for one<code>if</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q7" value="C" id="q7_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Validation should always be a judge LLM, never programmatic rules</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q7" value="D" id="q7_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Classification and generation must use the same model to ensure consistency</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>The classification produces a structured output; the routing that consumes it is a simple software connection — deterministic, free, testable. This is false: validation combines programmatic rules (JSON schema, regex) for the mechanically verifiable and LLM judges for the qualitative (tone, contractual commitment). D is false: adapting the model by link (fast to classify, capable of generating) is precisely an advantage of chaining. ⚠ Volatile model names.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="8" data-answer="B">
+  <h3>Q8 — Negative prompting</h3>
+  <p>Why is “If information is missing, use the value “unknown”” more reliable than “Never invent information” alone?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q8" value="A" id="q8_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Models do not understand French grammatical negation</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q8" value="B" id="q8_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">The negative statement describes a void without defining the replacement behavior; the positive instruction specifies exactly what to do in the problem case</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q8" value="C" id="q8_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Negative instructions are ignored by the system prompt, they only work as a user message</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q8" value="D" id="q8_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">No measurable difference: it’s a stylistic preference</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>Negative prompting is not useless, but it is renowned<strong>less reliable</strong>than the positive equivalent: prohibiting without proposing an alternative lets the model choose the fallback behavior itself. Practical rule: every “don’t do X” is accompanied by a “do Y instead”. A and C are false; D contradicts the evaluation observations.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="9" data-answer="B">
+  <h3>Q9 — Temperature and Chain of Thought</h3>
+  <p>For an extraction pipeline with structured CoT, what temperature setting and why? And in what case would we voluntarily do the opposite?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q9" value="A" id="q9_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">High temperature still: the CoT needs creativity to explore</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q9" value="B" id="q9_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Low temperature (often 0) for reproducible reasoning paths; the opposite — sampling several CoTs at higher temperatures then majority vote (self-consistency) — is reserved for critical decisions because they are costly</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q9" value="C" id="q9_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Temperature has no effect when a CoT is present in the prompt</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q9" value="D" id="q9_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Temperature 0 makes the CoT useless since the model becomes deterministic</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>The temperature also diversifies the reasoning paths: in extraction/classification we want it low for reproducibility. Self-consistency deliberately exploits this diversity (N samples, vote), at the cost of N times the cost. C and D confuse sampling determinism and utility of the reasoning space. Classic certification trap.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="10" data-answer="B">
+  <h3>Q10 — The “contract” prompt system</h3>
+  <p>A prompt production system for a ticket sorting agent should, at a minimum, contain four clauses. Which ones?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q10" value="A" id="q10_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Detailed persona, company history, sample tickets, signature</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q10" value="B" id="q10_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Explicit rules (scope, sources), exact output format, refusal policy with imposed wording, triggers for escalation towards humans</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q10" value="C" id="q10_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Temperature, max_tokens, stop_sequences, model name</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q10" value="D" id="q10_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Positive instructions only — any mention of refusal degrades performance</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>The “system prompt as contract” specifies the behavior as you specify an API: what the component does (rules), what it produces (format), what it refuses (with the exact wording — an improvised refusal is a legal and brand risk), and when it hands over (escalation). C confuses prompt and API parameters. D is false: the explicit refusal policy is precisely a mandatory clause in the contract.</p>
+
+  </div>
+</div>
+
+<div class="quiz-controls">
+  <button id="checkBtn" onclick="checkQuiz()">✅ Check my answers</button>
+  <button id="resetBtn" onclick="resetQuiz()" style="display:none">🔄 Start again</button>
+  <div id="scoreBoard" class="quiz-score" style="display:none"></div>
+</div>
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+
+<script>
+// Select choice on click
+document.querySelectorAll('.quiz-choice').forEach(label => {
+  label.addEventListener('click', () => {
+    const radio = label.querySelector('input[type="radio"]');
+    if (radio.disabled) return;
+    radio.checked = true;
+    label.closest('.quiz-choices').querySelectorAll('.quiz-choice').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+  });
+});
+
+function checkQuiz() {
+  const questions = document.querySelectorAll('.quiz-question');
+  let correct = 0, total = 0;
+  questions.forEach(q => {
+    const answer = q.dataset.answer;
+    if (!answer) return;
+    total++;
+    const selected = q.querySelector('input[type="radio"]:checked');
+    const choices = q.querySelectorAll('.quiz-choice');
+
+    // Lock all radios
+    q.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    choices.forEach(c => c.classList.add('locked'));
+
+    // Highlight correct answer
+    choices.forEach(c => {
+      if (c.dataset.letter === answer) c.classList.add('reveal-correct');
+    });
+
+    if (selected && selected.value === answer) {
+      correct++;
+      q.classList.add('correct');
+      selected.closest('.quiz-choice').classList.add('chosen-correct');
+    } else {
+      q.classList.add('incorrect');
+      if (selected) selected.closest('.quiz-choice').classList.add('chosen-incorrect');
+    }
+
+    // Show explanation
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'block';
+  });
+
+  const pct = total ? Math.round(100 * correct / total) : 0;
+  const board = document.getElementById('scoreBoard');
+  board.style.display = 'block';
+  board.className = 'quiz-score ' + (pct >= 90 ? 'perfect' : pct >= 60 ? 'good' : 'retry');
+
+  let emoji = pct >= 90 ? '🏆' : pct >= 70 ? '👍' : pct >= 50 ? '💪' : '📚';
+  board.innerHTML = emoji + ' ' + correct + ' / ' + total + ' — ' + pct + '%';
+
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'inline-block';
+}
+
+function resetQuiz() {
+  document.querySelectorAll('.quiz-question').forEach(q => {
+    q.classList.remove('correct', 'incorrect');
+    q.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+    q.querySelectorAll('.quiz-choice').forEach(c => {
+      c.classList.remove('selected', 'chosen-correct', 'chosen-incorrect', 'reveal-correct', 'locked');
+    });
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'none';
+  });
+  document.getElementById('scoreBoard').style.display = 'none';
+  document.getElementById('checkBtn').style.display = 'inline-block';
+  document.getElementById('resetBtn').style.display = 'none';
+}
+</script>
+</body>
+</html>

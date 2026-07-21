@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied AI — Session 1: Transformers&Tokenization</title>
+<style>
+  :root{
+    --ink:#1A2230;
+    --teal:#0F7A6C;
+    --copper:#B4612A;
+    --teal-light:#E9F6F3;
+    --bg:#F4F7F6;
+    --white:#FFFFFF;
+    --radius:14px;
+    --shadow:0 4px 18px rgba(26,34,48,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  header{
+    background:var(--ink);
+    color:var(--white);
+    padding:2.5rem 1.5rem 2rem;
+    text-align:center;
+  }
+  header .kicker{
+    display:inline-block;
+    background:var(--teal);
+    color:var(--white);
+    font-size:.75rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    padding:.3rem .9rem;
+    border-radius:999px;
+    margin-bottom:1rem;
+    font-weight:600;
+  }
+  header h1{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:700;margin-bottom:.4rem;}
+  header p{opacity:.75;font-size:1rem;max-width:640px;margin:0 auto;}
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--white);
+    box-shadow:0 2px 10px rgba(26,34,48,.1);
+    display:flex;justify-content:center;gap:.25rem;
+    padding:.5rem;flex-wrap:wrap;
+  }
+  nav a{
+    text-decoration:none;color:var(--ink);
+    padding:.5rem 1rem;border-radius:999px;
+    font-size:.9rem;font-weight:600;
+    transition:background .25s,color .25s;
+  }
+  nav a:hover{background:var(--teal-light);color:var(--teal);}
+  main{max-width:960px;margin:0 auto;padding:1.5rem 1rem 4rem;}
+  section{
+    background:var(--white);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:2rem 1.5rem;
+    margin-top:2rem;
+    overflow:hidden;
+  }
+  section h2{
+    color:var(--teal);
+    font-size:1.5rem;
+    margin-bottom:.3rem;
+    display:flex;align-items:center;gap:.5rem;
+  }
+  section .lead{color:#4a5568;margin-bottom:1.4rem;font-size:.98rem;}
+  .badge{
+    display:inline-block;background:var(--teal-light);color:var(--teal);
+    font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:.2rem .7rem;border-radius:999px;margin-bottom:.6rem;
+  }
+  /* ---------- Tokenizer ---------- */
+  #tokInput{
+    width:100%;
+    padding:.9rem 1rem;
+    font-size:1.05rem;
+    border:2px solid var(--teal-light);
+    border-radius:10px;
+    outline:none;
+    transition:border-color .25s;
+    font-family:inherit;
+    color:var(--ink);
+    background:var(--bg);
+  }
+  #tokInput:focus{border-color:var(--teal);}
+  #tokOutput{
+    margin-top:1.1rem;
+    min-height:3.2rem;
+    display:flex;flex-wrap:wrap;gap:.35rem;
+    align-items:flex-start;
+  }
+  .token{
+    padding:.32rem .55rem;
+    border-radius:8px;
+    font-family:'Consolas','Menlo',monospace;
+    font-size:.95rem;
+    white-space:pre;
+    animation:pop .3s ease both;
+    border:1px solid rgba(26,34,48,.08);
+    cursor:default;
+    transition:transform .15s;
+  }
+  .token:hover{transform:translateY(-3px);}
+  @keyframes pop{
+    from{opacity:0;transform:scale(.6);}
+    to{opacity:1;transform:scale(1);}
+  }
+  .tok-stats{
+    margin-top:1rem;display:flex;gap:1rem;flex-wrap:wrap;
+  }
+  .stat{
+    background:var(--teal-light);
+    border-radius:10px;
+    padding:.6rem 1.1rem;
+    text-align:center;flex:1;min-width:120px;
+  }
+  .stat .num{font-size:1.5rem;font-weight:700;color:var(--teal);}
+  .stat .lbl{font-size:.78rem;color:var(--ink);opacity:.75;}
+  .presets{margin-top:1rem;display:flex;gap:.5rem;flex-wrap:wrap;}
+  .presets button{
+    background:var(--white);border:1.5px solid var(--teal);
+    color:var(--teal);border-radius:999px;
+    padding:.35rem .85rem;font-size:.83rem;font-weight:600;
+    cursor:pointer;transition:background .2s,color .2s;
+    font-family:inherit;
+  }
+  .presets button:hover{background:var(--teal);color:var(--white);}
+  .hint{
+    margin-top:1.1rem;background:#FBF3EC;border-left:4px solid var(--copper);
+    padding:.8rem 1rem;border-radius:0 10px 10px 0;font-size:.9rem;
+  }
+  .hint strong{color:var(--copper);}
+  /* ---------- Embeddings ---------- */
+  .canvas-wrap{
+    position:relative;
+    background:var(--teal-light);
+    border-radius:12px;
+    overflow:hidden;
+    touch-action:none;
+  }
+  #embCanvas{display:block;width:100%;cursor:grab;}
+  #embCanvas.dragging{cursor:grabbing;}
+  #embTooltip{
+    position:absolute;pointer-events:none;
+    background:var(--ink);color:var(--white);
+    padding:.3rem .7rem;border-radius:8px;
+    font-size:.85rem;opacity:0;transition:opacity .15s;
+    transform:translate(-50%,-140%);white-space:nowrap;
+  }
+  .legend{display:flex;gap:1.2rem;flex-wrap:wrap;margin-top:.9rem;font-size:.88rem;}
+  .legend span{display:flex;align-items:center;gap:.4rem;}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block;}
+  .emb-controls{margin-top:.9rem;display:flex;gap:.5rem;flex-wrap:wrap;}
+  .emb-controls button{
+    background:var(--teal);color:var(--white);border:none;
+    border-radius:999px;padding:.45rem 1rem;font-size:.85rem;font-weight:600;
+    cursor:pointer;transition:opacity .2s;font-family:inherit;
+  }
+  .emb-controls button:hover{opacity:.85;}
+  .emb-controls button.secondary{background:var(--copper);}
+  /* ---------- Attention ---------- */
+  .sentence{
+    display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem;
+  }
+  .word{
+    padding:.4rem .75rem;border-radius:10px;
+    background:var(--teal-light);color:var(--ink);
+    font-weight:600;cursor:pointer;font-size:.98rem;
+    transition:background .25s,color .25s,transform .15s;
+    border:2px solid transparent;
+    user-select:none;
+  }
+  .word:hover{transform:translateY(-2px);}
+  .word.active{background:var(--teal);color:var(--white);border-color:var(--teal);}
+  .heat-wrap{overflow-x:auto;padding-bottom:.5rem;}
+  table.heat{border-collapse:separate;border-spacing:3px;margin:0 auto;}
+  table.heat th{
+    font-size:.72rem;font-weight:600;color:var(--ink);
+    padding:.15rem .3rem;max-width:60px;
+  }
+  table.heat th.rowh{text-align:right;white-space:nowrap;}
+  table.heat th.colh{
+    writing-mode:vertical-rl;transform:rotate(180deg);
+    height:70px;vertical-align:bottom;white-space:nowrap;
+  }
+  table.heat td{
+    width:34px;height:34px;border-radius:6px;
+    transition:transform .15s,outline .15s;
+    cursor:pointer;
+  }
+  table.heat td:hover{transform:scale(1.15);outline:2px solid var(--copper);}
+  table.heat tr.hl td{outline:2px solid var(--copper);}
+  #attnExplain{
+    margin-top:1.1rem;background:var(--teal-light);
+    border-radius:10px;padding:1rem 1.2rem;font-size:.93rem;
+    min-height:3.4rem;transition:opacity .3s;
+  }
+  #attnExplain strong{color:var(--teal);}
+  .sent-select{margin-bottom:1rem;display:flex;gap:.5rem;flex-wrap:wrap;}
+  .sent-select button{
+    background:var(--white);border:1.5px solid var(--teal);color:var(--teal);
+    border-radius:999px;padding:.35rem .85rem;font-size:.83rem;font-weight:600;
+    cursor:pointer;font-family:inherit;transition:background .2s,color .2s;
+  }
+  .sent-select button.on,.sent-select button:hover{background:var(--teal);color:var(--white);}
+  /* ---------- Recap ---------- */
+  .chain{
+    display:flex;align-items:center;justify-content:center;
+    flex-wrap:wrap;gap:.5rem;margin-top:1rem;
+  }
+  .chain .step{
+    background:var(--teal-light);border-radius:12px;
+    padding:.8rem 1.1rem;text-align:center;font-weight:700;color:var(--teal);
+    font-size:.9rem;min-width:110px;
+    animation:fadeUp .6s ease both;
+  }
+  .chain .step small{display:block;font-weight:400;color:var(--ink);opacity:.7;font-size:.75rem;margin-top:.2rem;}
+  .chain .arrow{color:var(--copper);font-size:1.4rem;font-weight:700;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  footer{
+    text-align:center;padding:2rem 1rem;color:var(--ink);opacity:.6;font-size:.85rem;
+  }
+  @media(max-width:600px){
+    section{padding:1.4rem 1rem;}
+    table.heat td{width:24px;height:24px;}
+    table.heat th{font-size:.62rem;}
+  }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/intermediate/session-01/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+
+<header>
+  <span class="kicker">Applied AI · Intermediate level · Session 1</span>
+  <h1>Foundations: Transformers&amp;Tokenization</h1>
+  <p>Three interactive demonstrations to see with your own eyes how a language model reads, represents and connects text.</p>
+</header>
+
+<nav>
+  <a href="#tokeniseur">1 Tokenizer</a>
+  <a href="#embeddings">2 · Embedding space</a>
+  <a href="#attention">3 · Caution</a>
+  <a href="#recap">Summary</a>
+</nav>
+
+<main>
+
+<!-- ============ SECTION 1 : TOKENIZER ============ -->
+<section id="tokeniseur">
+  <span class="badge">Demo 1</span>
+  <h2>🧩 The tokenizer: how the model cuts your text</h2>
+  <p class="lead">Type any text: it is cut into<strong>tokens</strong>— fragments, not words. Frequent words fit into a token; rare words, mistakes and numbers are fragmented.<em>(Simplified educational tokenizer: real tokenizers follow the same logic with a learned vocabulary of ~100,000 fragments ⚠.)</em></p>
+
+  <input id="tokInput" type="text" value="L'intelligence artificielle transforme nos métiers." autocomplete="off"
+         placeholder="Type your text here…">
+
+  <div id="tokOutput" aria-live="polite"></div>
+
+  <div class="tok-stats">
+    <div class="stat"><div class="num" id="statTokens">0</div><div class="lbl">tokens</div></div>
+    <div class="stat"><div class="num" id="statChars">0</div><div class="lbl">characters</div></div>
+    <div class="stat"><div class="num" id="statRatio">0</div><div class="lbl">characters / token</div></div>
+  </div>
+
+  <div class="presets">
+    <button data-txt="le chat dort">Frequent words</button>
+    <button data-txt="anticonstitutionnellement">Very long word</button>
+    <button data-txt="bonjuor (avec une faute)">Typo</button>
+    <button data-txt="REF-88472-XL-2024">Product reference</button>
+    <button data-txt="strawberry">strawberry 🍓</button>
+  </div>
+
+  <div class="hint">
+    <strong>To remember:</strong>the model never sees individual letters — only these blocks.
+This is why counting the “r”s in “strawberry” or inverting a word is structurally difficult for him,
+whereas writing or summarizing (tasks at the token level) is easy for him.</div>
+</section>
+
+<!-- ============ SECTION 2 : EMBEDDINGS ============ -->
+<section id="embeddings">
+  <span class="badge">Demo 2</span>
+  <h2>🗺️ The space of embeddings: meaning becomes geometry</h2>
+  <p class="lead">Each token becomes a vector — a position in a space of meaning. Words close in meaning are neighbors in space.<strong>Drag</strong>to explore,<strong>hover</strong>a point for reading the word.<em>(Educational 2D projection: real spaces have hundreds of dimensions ⚠.)</em></p>
+
+  <div class="canvas-wrap">
+    <canvas id="embCanvas" height="440"></canvas>
+    <div id="embTooltip"></div>
+  </div>
+
+  <div class="legend">
+    <span><span class="dot" style="background:#0F7A6C"></span>Animals</span>
+    <span><span class="dot" style="background:#B4612A"></span>Colors</span>
+    <span><span class="dot" style="background:#1A2230"></span>Professions</span>
+  </div>
+
+  <div class="emb-controls">
+    <button id="btnAnalogy">▶ Animate: king − man + woman ≈ queen</button>
+    <button id="btnResetView" class="secondary">Refocus the view</button>
+  </div>
+
+  <div class="hint">
+    <strong>Observe:</strong>“veterinarian” is placed between the cloud of professions and that of animals — embeddings
+capture multiple memberships. And the animation shows that the “masculine → feminine” relationship
+is a<em>direction</em>of space: the same arrow connects<em>man→woman</em>And<em>king→queen</em>.
+  </div>
+</section>
+
+<!-- ============ SECTION 3 : ATTENTION ============ -->
+<section id="attention">
+  <span class="badge">Demo 3</span>
+  <h2>🔦 Attention: each word “looks” at the others</h2>
+  <p class="lead">To clarify its meaning, each token assigns a<strong>importance weight</strong>to all other tokens in the context. Click on a word in the sentence, or read the heat map: the darker a box, the stronger the attention.<em>(Illustrative weights, simplified for educational purposes.)</em></p>
+
+  <div class="sent-select">
+    <button class="on" data-s="0">Sentence 1: the ambiguous pronoun</button>
+    <button data-s="1">Sentence 2: the lawyer</button>
+  </div>
+
+  <div class="sentence" id="attnSentence"></div>
+  <div class="heat-wrap"><table class="heat" id="heatTable"></table></div>
+  <div id="attnExplain">Click on a word to see where their attention is focused.</div>
+
+  <div class="hint">
+    <strong>The key point:</strong>the weights are recalculated<em>dynamically</em>for each sentence.
+It is this mechanism — introduced by transformers in 2017 — that resolves long-distance dependencies
+(connect “he” to “trophy” despite the distance) where previous architectures “forgot”.</div>
+</section>
+
+<!-- ============ RECAP ============ -->
+<section id="recap">
+  <span class="badge">Synthesis</span>
+  <h2>🎯 The complete channel</h2>
+  <p class="lead">The common thread of the session — what happens with each message you send:</p>
+  <div class="chain">
+    <div class="step" style="animation-delay:.0s">Text<small>your message</small></div>
+    <div class="arrow">→</div>
+    <div class="step" style="animation-delay:.15s">Tokens<small>cutting into fragments</small></div>
+    <div class="arrow">→</div>
+    <div class="step" style="animation-delay:.3s">Vectors<small>embeddings: meaning in numbers</small></div>
+    <div class="arrow">→</div>
+    <div class="step" style="animation-delay:.45s">Attention<small>each token weighs the context</small></div>
+    <div class="arrow">→</div>
+    <div class="step" style="animation-delay:.6s">Prediction<small>the next token, again and again</small></div>
+  </div>
+</section>
+
+</main>
+
+<footer>Applied AI — Yann Isola · Session 1: Foundations: Transformers&amp;Tokenization · 100% offline demos</footer>
+
+<script>
+"use strict";
+/* ================================================================
+   DÉMO 1 — TOKENISEUR PÉDAGOGIQUE
+   Simule un tokeniseur de type BPE : vocabulaire de mots/fragments
+   fréquents en français ; le reste est découpé en fragments de 2-4
+   caractères. But : montrer la LOGIQUE, pas reproduire GPT.
+================================================================ */
+(function(){
+  const VOCAB = [
+    // mots français très fréquents (avec espace de tête, comme les vrais tokeniseurs)
+    " le"," la"," les"," de"," des"," du"," un"," une"," et"," est"," en"," que"," qui",
+    " ne"," pas"," pour"," dans"," sur"," avec"," nos"," vos"," son"," ses"," ce"," se",
+    " au"," aux"," par"," plus"," mais"," ou"," il"," elle"," nous"," vous"," je"," tu",
+    " chat"," chien"," dort"," mange"," bonjour"," monde"," temps"," jour"," faire"," dit",
+    " grand"," petit"," bien"," tout"," comme"," aussi"," être"," avoir"," deux"," très",
+    " intelligence"," artificielle"," transforme"," modèle"," texte"," mots"," travail",
+    " métier"," entreprise"," donnée"," machine",
+    "le","la","les","de","des","un","une","et","est","en",
+    "chat","chien","dort","bonjour","monde",
+    // fragments fréquents
+    " l'"," d'"," c'"," qu'"," s'"," n'",
+    "tion","ment","elle","ique","aire","eur","euse","ette","age","isme","iste",
+    "anti","con","com","pré","pro","para","trans","inter","sous","sur",
+    "er","ez","ai","ou","on","an","en","in","re","es","é","ée","és","ées",
+    " straw","straw","berry"," berry",
+    " 19"," 20","19","20","2024","2025",
+    ".",",","!","?",":",";","-","(",")","'","…"," "
+  ].sort((a,b)=>b.length-a.length); // plus long d'abord (greedy)
+
+  const COLORS = ["#0F7A6C","#B4612A","#1A2230","#2A9D8F","#C97B4A","#3D5A80","#0B5D52","#8A4A21"];
+  const BGCOLS = ["#E9F6F3","#FBF0E7","#E8EAEE","#E6F4F2","#FAF1EA","#E9EEF5","#E2F1EE","#F7EDE4"];
+
+  function tokenize(text){
+    const tokens=[];
+    let i=0;
+    while(i<text.length){
+      let matched=null;
+      for(const v of VOCAB){
+        if(text.startsWith(v,i) && v.length>1){ matched=v; break; }
+      }
+      if(matched){ tokens.push(matched); i+=matched.length; }
+      else{
+        // fragment de repli : 3 caractères max, coupe aux frontières espace/lettre
+        let len=1;
+        const isWordChar=c=>/[\p{L}\p{N}]/u.test(c);
+        if(isWordChar(text[i])){
+          while(len<3 && i+len<text.length && isWordChar(text[i+len])) len++;
+        }
+        tokens.push(text.slice(i,i+len)); i+=len;
+      }
+    }
+    return tokens;
+  }
+
+  const input=document.getElementById("tokInput");
+  const out=document.getElementById("tokOutput");
+  const sT=document.getElementById("statTokens"),
+        sC=document.getElementById("statChars"),
+        sR=document.getElementById("statRatio");
+
+  function render(){
+    const text=input.value;
+    const toks=text.length?tokenize(text):[];
+    out.innerHTML="";
+    toks.forEach((t,idx)=>{
+      const span=document.createElement("span");
+      span.className="token";
+      span.style.background=BGCOLS[idx%BGCOLS.length];
+      span.style.color=COLORS[idx%COLORS.length];
+      span.style.animationDelay=(idx*0.03)+"s";
+      span.textContent=t.replace(/ /g,"␣"); // visualiser l'espace inclus dans le token
+      span.title="Token n°"+(idx+1)+" — "+t.length+" caractère(s)";
+      out.appendChild(span);
+    });
+    sT.textContent=toks.length;
+    sC.textContent=text.length;
+    sR.textContent=toks.length?(text.length/toks.length).toFixed(1):"0";
+  }
+  input.addEventListener("input",render);
+  document.querySelectorAll(".presets button").forEach(b=>{
+    b.addEventListener("click",()=>{ input.value=b.dataset.txt; render(); input.focus(); });
+  });
+  render();
+})();
+
+/* ================================================================
+   DÉMO 2 — ESPACE D'EMBEDDINGS (canvas, pan + zoom + tooltip)
+================================================================ */
+(function(){
+  const canvas=document.getElementById("embCanvas");
+  const tooltip=document.getElementById("embTooltip");
+  const ctx=canvas.getContext("2d");
+
+  // Nuages sémantiques (coordonnées "monde", unités arbitraires)
+  const CLUSTERS={
+    animaux:{color:"#0F7A6C", words:[
+      ["chat",-6.0,-3.2],["chien",-5.2,-2.6],["lapin",-6.6,-2.2],["cheval",-4.6,-3.6],
+      ["oiseau",-6.9,-3.8],["poisson",-5.7,-4.3],["vache",-4.9,-1.9],["souris",-6.3,-1.5]
+    ]},
+    couleurs:{color:"#B4612A", words:[
+      ["rouge",5.4,-3.4],["bleu",6.2,-2.8],["vert",5.0,-2.4],["jaune",6.8,-3.7],
+      ["violet",5.9,-4.2],["orange",6.5,-1.9],["rose",5.2,-1.6],["noir",7.1,-2.9]
+    ]},
+    metiers:{color:"#1A2230", words:[
+      ["médecin",0.4,3.6],["avocat",1.4,4.2],["ingénieur",-0.6,4.0],["professeur",0.9,2.9],
+      ["boulanger",-0.2,5.0],["architecte",1.8,3.3],["infirmier",-1.1,3.1],
+      ["vétérinaire",-2.6,0.4] // volontairement entre métiers et animaux
+    ]},
+    royaux:{color:"#0F7A6C", words:[ // pour l'analogie animée
+      ["roi",-1.6,-5.2],["reine",1.2,-5.2],["homme",-1.6,-7.0],["femme",1.2,-7.0]
+    ]}
+  };
+
+  let view={x:0,y:0,scale:34}; // caméra
+  let dpr=window.devicePixelRatio||1;
+  let dragging=false,lastX=0,lastY=0;
+  let hovered=null;
+  let anim={t:-1}; // animation analogie
+
+  function resize(){
+    const w=canvas.parentElement.clientWidth;
+    canvas.width=w*dpr; canvas.height=440*dpr;
+    canvas.style.height="440px";
+    draw();
+  }
+  function worldToScreen(wx,wy){
+    return [ canvas.width/2/dpr + (wx-view.x)*view.scale,
+             canvas.height/2/dpr + (wy-view.y)*view.scale ];
+  }
+  function draw(){
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,canvas.width/dpr,canvas.height/dpr);
+    // grille légère
+    ctx.strokeStyle="rgba(15,122,108,.12)"; ctx.lineWidth=1;
+    const step=view.scale*2;
+    const ox=((canvas.width/2/dpr)-view.x*view.scale)%step;
+    const oy=((canvas.height/2/dpr)-view.y*view.scale)%step;
+    for(let x=ox;x<canvas.width/dpr;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height/dpr);ctx.stroke();}
+    for(let y=oy;y<canvas.height/dpr;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width/dpr,y);ctx.stroke();}
+
+    // flèches de l'analogie si animée
+    if(anim.t>=0){
+      const t=Math.min(anim.t,1);
+      const pts={};
+      CLUSTERS.royaux.words.forEach(w=>pts[w[0]]=worldToScreen(w[1],w[2]));
+      drawArrow(pts["homme"],pts["femme"],"#B4612A",t,"homme → femme");
+      if(anim.t>0.5){
+        const t2=Math.min((anim.t-0.5)*2,1);
+        drawArrow(pts["roi"],pts["reine"],"#B4612A",t2,"roi → reine (même direction !)");
+      }
+    }
+
+    // points
+    for(const key in CLUSTERS){
+      const c=CLUSTERS[key];
+      c.words.forEach(w=>{
+        const [sx,sy]=worldToScreen(w[1],w[2]);
+        const isH=hovered===w;
+        ctx.beginPath();
+        ctx.arc(sx,sy,isH?9:6.5,0,Math.PI*2);
+        ctx.fillStyle=c.color;
+        ctx.globalAlpha=isH?1:.88;
+        ctx.fill();
+        ctx.globalAlpha=1;
+        if(isH){ctx.lineWidth=3;ctx.strokeStyle="#B4612A";ctx.stroke();}
+        // étiquette
+        ctx.font=(isH?"700 ":"600 ")+"12px Segoe UI, sans-serif";
+        ctx.fillStyle="#1A2230";
+        ctx.fillText(w[0],sx+10,sy+4);
+      });
+    }
+  }
+  function drawArrow(a,b,color,t,label){
+    const bx=a[0]+(b[0]-a[0])*t, by=a[1]+(b[1]-a[1])*t;
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(bx,by);
+    ctx.strokeStyle=color;ctx.lineWidth=3;ctx.stroke();
+    // pointe
+    const ang=Math.atan2(by-a[1],bx-a[0]);
+    ctx.beginPath();
+    ctx.moveTo(bx,by);
+    ctx.lineTo(bx-11*Math.cos(ang-0.4),by-11*Math.sin(ang-0.4));
+    ctx.lineTo(bx-11*Math.cos(ang+0.4),by-11*Math.sin(ang+0.4));
+    ctx.closePath();ctx.fillStyle=color;ctx.fill();
+    if(t>=1){
+      ctx.font="700 12px Segoe UI, sans-serif";ctx.fillStyle=color;
+      ctx.fillText(label,(a[0]+b[0])/2-40,(a[1]+b[1])/2-10);
+    }
+  }
+  function pick(mx,my){
+    for(const key in CLUSTERS){
+      for(const w of CLUSTERS[key].words){
+        const [sx,sy]=worldToScreen(w[1],w[2]);
+        if((mx-sx)**2+(my-sy)**2<144) return w;
+      }
+    }
+    return null;
+  }
+  // interactions souris
+  canvas.addEventListener("pointerdown",e=>{
+    dragging=true;lastX=e.clientX;lastY=e.clientY;
+    canvas.classList.add("dragging");canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove",e=>{
+    const r=canvas.getBoundingClientRect();
+    const mx=e.clientX-r.left,my=e.clientY-r.top;
+    if(dragging){
+      view.x-=(e.clientX-lastX)/view.scale;
+      view.y-=(e.clientY-lastY)/view.scale;
+      lastX=e.clientX;lastY=e.clientY;
+      draw();
+    }else{
+      const p=pick(mx,my);
+      if(p!==hovered){
+        hovered=p;draw();
+        if(p){
+          tooltip.style.opacity=1;
+          tooltip.style.left=mx+"px";tooltip.style.top=my+"px";
+          tooltip.textContent="« "+p[0]+" » — vecteur ("+p[1].toFixed(1)+", "+p[2].toFixed(1)+", …)";
+        }else tooltip.style.opacity=0;
+      }else if(p){
+        tooltip.style.left=mx+"px";tooltip.style.top=my+"px";
+      }
+    }
+  });
+  canvas.addEventListener("pointerup",()=>{dragging=false;canvas.classList.remove("dragging");});
+  canvas.addEventListener("wheel",e=>{
+    e.preventDefault();
+    const f=e.deltaY<0?1.1:0.9;
+    view.scale=Math.max(12,Math.min(90,view.scale*f));
+    draw();
+  },{passive:false});
+
+  document.getElementById("btnResetView").addEventListener("click",()=>{
+    view={x:0,y:0,scale:34};draw();
+  });
+  document.getElementById("btnAnalogy").addEventListener("click",()=>{
+    view={x:-0.2,y:-6.1,scale:40};
+    anim.t=0;
+    const start=performance.now();
+    (function step(now){
+      anim.t=(now-start)/1800;
+      draw();
+      if(anim.t<1) requestAnimationFrame(step);
+      else{anim.t=1;draw();}
+    })(start);
+  });
+
+  window.addEventListener("resize",resize);
+  resize();
+})();
+
+/* ================================================================
+   DÉMO 3 — CARTE DE CHALEUR D'ATTENTION
+   Poids illustratifs conçus à la main pour être pédagogiquement justes.
+================================================================ */
+(function(){
+  const SENTENCES=[
+    {
+      words:["Le","trophée","ne","rentre","pas","dans","la","valise","car","il","est","trop","grand"],
+      // matrice attention[i][j] = combien le mot i regarde le mot j (0..1)
+      focus:{
+        9:{targets:{1:.62,7:.10,12:.18},text:"« <strong>il</strong> » porte une attention forte vers « <strong>trophée</strong> » (0,62) — bien plus que vers « valise » (0,10). L'adjectif « grand » (masculin, accordé) renforce ce choix. Remplacez « grand » par « petite » : l'attention basculerait vers « valise »."},
+        12:{targets:{9:.35,1:.40,3:.10},text:"« <strong>grand</strong> » se lie à « il » et remonte jusqu'à « trophée » : l'accord et le sens circulent à travers les poids d'attention."},
+        3:{targets:{1:.45,7:.30,4:.12},text:"« <strong>rentre</strong> » relie son sujet (« trophée ») et son complément de lieu (« valise ») : le verbe distribue son attention sur ses arguments."},
+        1:{targets:{0:.25,3:.35,9:.22},text:"« <strong>trophée</strong> » regarde son déterminant, son verbe, et le pronom qui le reprendra plus loin."}
+      },
+      base:.05
+    },
+    {
+      words:["L'","avocat","mange","un","avocat","bien","mûr"],
+      focus:{
+        1:{targets:{2:.50,0:.20},text:"Le premier « <strong>avocat</strong> » regarde « <strong>mange</strong> » en position de sujet : le contexte le tire vers le sens <em>personne / métier</em>."},
+        4:{targets:{2:.45,6:.35},text:"Le second « <strong>avocat</strong> » regarde « <strong>mange</strong> » (objet du verbe) et « <strong>mûr</strong> » : le contexte le tire vers le sens <em>fruit</em>. Même token, représentations contextuelles différentes — c'est tout l'apport de l'attention."},
+        6:{targets:{4:.65,5:.20},text:"« <strong>mûr</strong> » s'accroche massivement au second « avocat » : l'adjectif cherche le nom qu'il qualifie."},
+        2:{targets:{1:.40,4:.40},text:"« <strong>mange</strong> » distribue son attention sur son sujet (le premier avocat) et son objet (le second) : le verbe est le pivot de la phrase."}
+      },
+      base:.06
+    }
+  ];
+
+  let current=0, activeWord=null;
+  const sentDiv=document.getElementById("attnSentence");
+  const table=document.getElementById("heatTable");
+  const explain=document.getElementById("attnExplain");
+
+  function weight(i,j){
+    const s=SENTENCES[current];
+    if(i===j) return .85; // diagonale : chaque token se regarde
+    const f=s.focus[i];
+    if(f && f.targets[j]!==undefined) return f.targets[j];
+    // léger biais vers voisins immédiats
+    if(Math.abs(i-j)===1) return s.base+.08;
+    return s.base;
+  }
+  function color(w){
+    // interpolation E9F6F3 (clair) -> 0F7A6C (teal) -> 1A2230 (ink) pour w élevé
+    const stops=[[233,246,243],[15,122,108],[26,34,48]];
+    let a,b,t;
+    if(w<.5){a=stops[0];b=stops[1];t=w/.5;}
+    else{a=stops[1];b=stops[2];t=(w-.5)/.5;}
+    const c=a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+    return "rgb("+c.join(",")+")";
+  }
+  function render(){
+    const s=SENTENCES[current];
+    // phrase cliquable
+    sentDiv.innerHTML="";
+    s.words.forEach((w,i)=>{
+      const el=document.createElement("span");
+      el.className="word"+(i===activeWord?" active":"");
+      el.textContent=w;
+      el.addEventListener("click",()=>{activeWord=(activeWord===i?null:i);render();});
+      sentDiv.appendChild(el);
+    });
+    // heatmap
+    let html="<tr><th></th>"+s.words.map(w=>'<th class="colh">'+w+"</th>").join("")+"</tr>";
+    s.words.forEach((wi,i)=>{
+      html+='<tr'+(i===activeWord?' class="hl"':'')+'><th class="rowh">'+wi+"</th>";
+      s.words.forEach((wj,j)=>{
+        const w=weight(i,j);
+        html+='<td style="background:'+color(w)+'" title="« '+wi+' » → « '+wj+' » : '+w.toFixed(2)+'" data-i="'+i+'"></td>';
+      });
+      html+="</tr>";
+    });
+    table.innerHTML=html;
+    table.querySelectorAll("td").forEach(td=>{
+      td.addEventListener("click",()=>{activeWord=parseInt(td.dataset.i,10);render();});
+    });
+    // explication
+    if(activeWord!==null && s.focus[activeWord]){
+      explain.innerHTML=s.focus[activeWord].text;
+    }else if(activeWord!==null){
+      explain.innerHTML="« <strong>"+s.words[activeWord]+"</strong> » distribue une attention diffuse — les mots-outils regardent surtout leurs voisins immédiats. Essayez « il », « avocat », « grand » ou « mûr » pour voir des liaisons fortes.";
+    }else{
+      explain.innerHTML="Cliquez sur un mot de la phrase (ou une ligne de la carte) pour voir où se porte son attention. Lecture : la ligne = le mot qui regarde ; la colonne = le mot regardé ; case foncée = attention forte.";
+    }
+  }
+  document.querySelectorAll(".sent-select button").forEach(b=>{
+    b.addEventListener("click",()=>{
+      document.querySelectorAll(".sent-select button").forEach(x=>x.classList.remove("on"));
+      b.classList.add("on");
+      current=parseInt(b.dataset.s,10);
+      activeWord=null;
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

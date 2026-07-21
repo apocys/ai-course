@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercises — beginner/session-07</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/beginner/session-07/exercises/exercises.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Beginner 🟢 · Session 7</span>
+  <div class="kind">✏️ Exercises</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/beginner/session-07/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercises — Session 7 🟢</h1>
+<h1>“AI in real life”</h1>
+<p><strong>Program :</strong>Applied AI — Beginner Level · Instructor: Yann Isola<strong>Material :</strong>paper + markers. Internet access useful for exercise 1 (“screenless” version provided).</p>
+<hr>
+<h2>Exercise 1 — The sector investigation 🔎</h2>
+<p><strong>Duration: 20 min · In small groups (2-3) · Feedback: 1 min per group</strong></p>
+<h3>The idea</h3>
+<p>You become<strong>specialized journalists</strong>. Each group receives (or chooses) a sector and conducts the investigation: how is AI used there TODAY, concretely? No science fiction – only reality.</p>
+<h3>The sectors to be distributed</h3>
+<p>🏥 Health · 🚗 Transport · 🎓 Education · 🌾 Agriculture · 🎬 Entertainment · 🔬 Science · 💰 Finance · 🌍 Environment</p>
+<h3>Unrolled</h3>
+<p><strong>Step 1 (12 min) — The investigation.</strong>Complete the survey form below. With the internet: look for real examples (cross at least 2 sources — reflex from session 6!). Without internet: use the interactive map on the session web page + your memories of the course.</p>
+<p><strong>Step 2 (3 min) — The synthesis.</strong>Choose the most surprising example from your investigation: the one you would tell your family this evening.</p>
+<p><strong>Step 3 (1 min per group) — The news flash.</strong>Each group presents its sector in 1 minute, TV news style:<em>“In the healthcare sector, AI now knows…”</em></p>
+<h3>Survey form (to be completed)</h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Your answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Our sector:</td>
+<td></td>
+</tr>
+<tr>
+<td>3 real uses of AI in this sector:</td>
+<td>1. / 2. / 3.</td>
+</tr>
+<tr>
+<td>The most surprising example:</td>
+<td></td>
+</tr>
+<tr>
+<td>Who the AI<strong>help</strong>in this sector? (job, person)</td>
+<td></td>
+</tr>
+<tr>
+<td>What does the AI ​​do, and what does the human keep?</td>
+<td>AI: / Human:</td>
+</tr>
+<tr>
+<td>A limit or risk in this sector:</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>What to remember</h3>
+<p>In each sector, the same pattern recurs:<strong>the AI ​​processes the massive and the repetitive, the human retains the judgment and the relationship</strong>. If your investigation doesn't reveal this duo, dig some more!</p>
+<hr>
+<h2>Exercise 2 — “Invent your AI”: the pitch workshop 🚀</h2>
+<p><strong>Duration: 25 min (10 min preparation + 2 min pitches) · Alone or in pairs</strong></p>
+<h3>The idea</h3>
+<p>The inventors of the applications we saw today all started the same: a<strong>real problem</strong>+ an idea. Your turn. You will design a useful AI application and present it in<strong>2 minutes flat</strong>— like a start-up creator in front of investors.</p>
+<h3>Golden rule</h3>
+<p>Your AI must<strong>to assist</strong>a human, not replace him. A pitch where AI does everything and humans disappear will be gently but firmly challenged. 😉</p>
+<h3>Unrolled</h3>
+<p><strong>Step 1 (2 min) — Choose a playing field.</strong>One of the 8 sectors of the course, or another: sport, cooking, music, games, animals, justice, fashion, travel…</p>
+<p><strong>Step 2 (8 min) — Complete the pitch canvas.</strong></p>
+<pre><code>┌─────────────────────────────────────────────────┐
+│           CANEVAS DE PITCH — MON IA             │
+├─────────────────────────────────────────────────┤
+│ 1. LE PROBLÈME                                  │
+│    Quel problème réel et concret ?              │
+│    Qui en souffre aujourd'hui ?                 │
+│                                                 │
+│ 2. MA SOLUTION IA                               │
+│    Que fait mon application, en une phrase ?    │
+│                                                 │
+│ 3. LES DONNÉES                                  │
+│    De quoi mon IA a-t-elle besoin pour          │
+│    apprendre ? (images ? sons ? historiques ?)  │
+│    Où les trouver ? Y a-t-il un souci de vie    │
+│    privée ?                                     │
+│                                                 │
+│ 4. CE QUE L'HUMAIN GARDE                        │
+│    Quelle décision reste humaine ?              │
+│    Qui vérifie l'IA ?                           │
+│                                                 │
+│ 5. LE NOM + LE SLOGAN                           │
+│    Un nom qui claque + une phrase choc          │
+└─────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>Step 3 (2 min per pitch) — Present.</strong>Recommended structure: 20 s of problem → 40 s of solution → 30 s of data → 20 s on the role of humans → 10 s of name + slogan. The instructor keeps a timer. At 2 minutes sharp: applause, even in full sentence!</p>
+<p><strong>Step 4 — Voting.</strong>The public votes for their favorite pitch (not the most technical — the most<strong>useful and clear</strong>).</p>
+<h3>Examples to unlock inspiration breakdowns</h3>
+<ul>
+<li>🐕 “WoofCare”: the app that analyzes your dog’s gait on video and alerts if lameness appears. (The veterinarian diagnoses.)</li>
+<li>⚽ “CoachEye”: the AI ​​that analyzes training videos and suggests personalized exercises. (The coach decides the program.)</li>
+<li>🍎 “FrigoZéro”: photo of the inside of the fridge → anti-waste recipes with what will soon expire. (You cook… or not!)</li>
+</ul>
+<h3>Self-assessment grid before pitching</h3>
+<ul>
+<li class="task-list-item"><input type="checkbox" id="cb1">My problem is real and I can tell WHO is suffering from it</li>
+<li class="task-list-item"><input type="checkbox" id="cb2">My solution is contained in a sentence understandable by my grandmother</li>
+<li class="task-list-item"><input type="checkbox" id="cb3">I know what data my AI needs to learn</li>
+<li class="task-list-item"><input type="checkbox" id="cb4">I thought about the privacy of this data</li>
+<li class="task-list-item"><input type="checkbox" id="cb5">A human keeps a real decision in my system</li>
+<li class="task-list-item"><input type="checkbox" id="cb6">My pitch takes 2 minutes (I rehearsed it once!)</li>
+</ul>
+<hr>
+<h2>Exercise 3 — “Is it AI or not?” »: real cases 🕵</h2>
+<p><strong>Duration: 15 min · In whole group or small groups · Commented correction together</strong></p>
+<h3>The idea</h3>
+<p>AI is everywhere… but not EVERYTHING is AI! For each real-world situation below, decide:<strong>AI</strong>(the system learns from data) or<strong>NO AI</strong>(fixed rule, classic program, or simply a human). Then justify in one sentence.</p>
+<h3>The 10 cases</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Situation</th>
+<th>AI or not?</th>
+<th>For what ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Netflix offers you a series “because you watched…”</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Your calculator displays 7 × 8 = 56</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Your bank blocks your card after a bizarre payment at 3 a.m. in a faraway country</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>The pedestrian crossing turns green every 90 seconds, right on time</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>An app identifies a plant’s disease from a photo of a leaf</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>The oven stops when the timer reaches zero</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Subtitles automatically appear on a YouTube video</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>A vending machine gives exact change</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Waze announces “traffic jam in 2 km” and suggests a detour</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Your phone unlocks by recognizing your face</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Answer key (for the instructor — comment out loud)</h3>
+<ol>
+<li><strong>AI</strong>— recommendation learned from millions of viewing histories.</li>
+<li><strong>No AI</strong>— fixed calculation rule, no learning. The result is always the same.</li>
+<li><strong>AI</strong>— fraud detection: the system has learned YOUR habits and identifies the anomaly.</li>
+<li><strong>No AI</strong>— fixed timer. (Bonus nuance: some modern “adaptive” lights use AI — the question to ask is:<em>does the system adapt by learning?</em>)</li>
+<li><strong>AI</strong>— computer vision trained on thousands of photos of diseased leaves.</li>
+<li><strong>No AI</strong>— simple countdown.</li>
+<li><strong>AI</strong>— voice recognition (speech → text), learned on huge audio corpora.</li>
+<li><strong>No AI</strong>— calculation and mechanics. Returning €3.40 requires no learning.</li>
+<li><strong>AI</strong>— traffic prediction based on data sent in real time by millions of phones.</li>
+<li><strong>AI</strong>— facial recognition: the phone has learned YOUR facial features.</li>
+</ol>
+<h3>The magic question to remember</h3>
+<p>To decide, always ask yourself:<em><strong>“Did this system LEARN from data, or does it apply a rule written once and for all? »</strong></em>Learning → AI. Fixed rule → classic program. This is THE border (rewatch session 2 if necessary!).</p>
+<h3>To go further (at home)</h3>
+<p>For 24 hours, note<strong>3 moments</strong>where you come across AI in your day without having thought about it before this course. Bring your list to the next session — the most unexpected finds earn the group's undying respect. 🏆</p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+</body>
+</html>

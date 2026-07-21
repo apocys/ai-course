@@ -37,31 +37,39 @@ test('French home exposes English and all systems levels', async () => {
   assert.equal(response.status, 200);
   assert.match(html, /<html lang="fr">/);
   assert.match(html, /href="\/en\/"/);
-  for (const level of ['beginner', 'intermediate', 'advanced']) {
-    assert.match(html, new RegExp(`/core/fr/${level}\\.html`));
+  for (let index = 1; index <= 3; index += 1) {
+    assert.match(html, new RegExp(`/systems/fr/session-0${index}/course\\.html`));
   }
 });
 
-test('English app and dynamically loaded section data are served under /en', async () => {
+test('canonical English index and translated learner route are served under /en', async () => {
   const indexResponse = await fetch(`${baseUrl}/en/`);
   const index = await indexResponse.text();
   assert.equal(indexResponse.status, 200);
   assert.match(index, /<html lang="en">/);
-  assert.match(index, /systems-map\.js/);
+  assert.equal((index.match(/class="session"/g) || []).length, 30);
+  assert.equal((index.match(/class="support-link/g) || []).length, 150);
 
-  const dataResponse = await fetch(`${baseUrl}/en/data/llms.js`);
-  assert.equal(dataResponse.status, 200);
-  assert.match(await dataResponse.text(), /COURSE_SECTIONS/);
+  const lessonResponse = await fetch(`${baseUrl}/en/beginner/session-01/webpage/index.html`);
+  assert.equal(lessonResponse.status, 200);
+  assert.match(await lessonResponse.text(), /<html\b[^>]*lang="en"/i);
+
+  const retiredAcademyData = await fetch(`${baseUrl}/en/data/llms.js`);
+  assert.equal(retiredAcademyData.status, 404, 'the former 129-topic academy must not remain the English product');
 });
 
-test('systems core is rendered in both languages with reciprocal language links', async () => {
+test('three systems sessions and all four interactives are served', async () => {
   for (const locale of ['fr', 'en']) {
-    const response = await fetch(`${baseUrl}/core/${locale}/advanced.html`);
-    const html = await response.text();
-    assert.equal(response.status, 200);
-    assert.match(html, new RegExp(`<html lang="${locale}">`));
-    assert.match(html, /id="coverage-quantization"/);
-    assert.match(html, /id="coverage-kv-cache"/);
+    for (let index = 1; index <= 3; index += 1) {
+      const response = await fetch(`${baseUrl}/systems/${locale}/session-0${index}/course.html`);
+      const html = await response.text();
+      assert.equal(response.status, 200);
+      assert.match(html, new RegExp(`<html lang="${locale}">`));
+      assert.match(html, /<details class="answer">/);
+    }
+  }
+  for (const slug of ['tokenizer', 'cpu-gpu', 'quantization', 'kv-cache']) {
+    assert.equal((await fetch(`${baseUrl}/interactives/${slug}.html`)).status, 200);
   }
 });
 
@@ -83,10 +91,36 @@ test('all 150 French material routes return rendered content', async () => {
   assert.deepEqual(results.filter(item => item.status !== 200), []);
 });
 
-test('legacy French lesson URLs remain available', async () => {
-  const response = await fetch(`${baseUrl}/beginner/session-01/webpage/index.html`);
-  assert.equal(response.status, 200);
-  assert.match(await response.text(), /<!DOCTYPE html>/i);
+test('all 150 canonical English material routes return rendered content', async () => {
+  const routes = [];
+  for (const level of ['beginner', 'intermediate', 'advanced']) {
+    for (let index = 1; index <= 10; index += 1) {
+      const session = `session-${String(index).padStart(2, '0')}`;
+      routes.push(
+        `/en/${level}/${session}/webpage/index.html`,
+        `/en/${level}/${session}/doc-prof/guide.html`,
+        `/en/${level}/${session}/exercises/exercises.html`,
+        `/en/${level}/${session}/quiz/quiz.html`,
+        `/en/${level}/${session}/slides/slides.html`,
+      );
+    }
+  }
+  const results = await Promise.all(routes.map(async route => ({ route, status: (await fetch(baseUrl + route)).status })));
+  assert.deepEqual(results.filter(item => item.status !== 200), []);
+});
+
+test('French lesson routes remain available with reciprocal English links', async () => {
+  for (const route of [
+    '/fr/beginner/session-01/webpage/index.html',
+    '/beginner/session-01/webpage/index.html',
+  ]) {
+    const response = await fetch(`${baseUrl}${route}`);
+    const html = await response.text();
+    assert.equal(response.status, 200);
+    assert.match(html, /<!DOCTYPE html>/i);
+    assert.match(html, /hreflang="en"/i);
+    assert.match(html, /href="\/en\/beginner\/session-01\/webpage\/index\.html"/i);
+  }
 });
 
 test('file resolver blocks traversal outside a route root', () => {

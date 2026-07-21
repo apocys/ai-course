@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercises — intermediate/session-08</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/intermediate/session-08/exercises/exercises.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Intermediate 🟡 · Session 8</span>
+  <div class="kind">✏️ Exercises</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/intermediate/session-08/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercises — Session 8: Infrastructure&amp;Deployment</h1>
+<p><strong>Program :</strong>Applied AI — Intermediate Level — Instructor: Yann Isola<strong>Reminder of the central message:</strong> <em>a working prototype is 20% of the work. The remaining 80% is called production: authentication, latency, costs, observability, security, scalability.</em></p>
+<hr>
+<h2>Exercise 1 — The cost calculator (15 min, in pairs)</h2>
+<h3>Context</h3>
+<p>You resume “SupportBot”, the internal support assistant of the session. It has been running as a pilot for a month and management is requesting a<strong>cost projection</strong>before deployment to the entire company (5,000 employees).</p>
+<p><strong>Usage profile measured during the pilot:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Queries per day (full scale projection)</td>
+<td>10 000</td>
+</tr>
+<tr>
+<td>System prompt + tool definitions + reference documents (identical for each request)</td>
+<td>6,000 tokens</td>
+</tr>
+<tr>
+<td>User question + variable RAG context</td>
+<td>1,500 tokens</td>
+</tr>
+<tr>
+<td>Response generated (average)</td>
+<td>500 tokens</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fictitious price list</strong>(⚠ inspired by the actual orders of magnitude of July 2026 — in production, always check the daily grid):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Entry ($/million tokens)</th>
+<th>Output ($/million tokens)</th>
+<th>Cache entry ($/million)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Large model</strong>(complex reasoning)</td>
+<td>3,00</td>
+<td>15,00</td>
+<td>0,30</td>
+</tr>
+<tr>
+<td><strong>Intermediate model</strong></td>
+<td>1,00</td>
+<td>5,00</td>
+<td>0,10</td>
+</tr>
+<tr>
+<td><strong>Small model</strong>(simple tasks)</td>
+<td>0,25</td>
+<td>1,25</td>
+<td>0,025</td>
+</tr>
+</tbody>
+</table>
+<h3>Your work</h3>
+<p>Use the<strong>web page calculator</strong>(“Cost Calculator” tab) or do the calculations by hand using the formulas below.</p>
+<p><strong>Basic formula:</strong></p>
+<pre><code>Coût journalier = requêtes/jour × [ (tokens_entrée / 1 000 000) × prix_entrée
+                                  + (tokens_sortie / 1 000 000) × prix_sortie ]
+Coût mensuel ≈ coût journalier × 30
+</code></pre>
+<p><strong>Step 1 — The Naive Scenario.</strong>All traffic passes on the<strong>large model</strong>, without caching. Input tokens per request = 6000 + 1500 = 7500.
+→ Calculate the daily then monthly cost.</p>
+<p><strong>Step 2 — Enable prompt caching.</strong>The 6,000 stable tokens are billed at the “cache” rate (we neglect the first request which writes the cache). Only the 1,500 variable tokens remain at the full entry price.
+→ Recalculate. What percentage of savings on the total bill?</p>
+<p><strong>Step 3 — Add Model Routing.</strong>Analysis of the pilot shows that<strong>80% of questions are simple</strong>(schedules, standard procedures) and can be served by the<strong>small model</strong>; 20% require<strong>large model</strong>. Caching remains active on both.
+→ Recalculate the total monthly bill.</p>
+<p><strong>Step 4 — Summary for management.</strong>Complete the table:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Monthly cost</th>
+<th>Economy vs. naive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naive (large model, without cover)</td>
+<td></td>
+<td>—</td>
+</tr>
+<tr>
+<td>+ Prompt caching</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>+ 80/20 routing</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bonus question 🏆:</strong>without changing the volume of requests or the price list, what additional lever could further reduce the bill? (Hint: look at the “output” column of the grid and the average length of responses.)</p>
+<h3>Indicative answer key (for the trainer)</h3>
+<ul>
+<li><strong>Step 1:</strong>input: 10,000 × 7,500 / 1M × 3.00 $ = 225 $/d; output: 10,000 × 500 / 1M × 15.00 $ = 75 $/d.<strong>Total: 300 $/j ≈ 9 000 $/month.</strong></li>
+<li><strong>Step 2:</strong>hidden entry: 10,000 × 6,000 / 1M × 0.30 $ = 18 $/d; live input: 10,000 × 1,500 / 1M × 3.00 $ = 45 $/d; output unchanged $75/d.<strong>Total: 138 $/j ≈ 4 140 $/month</strong> (−54 %).</li>
+<li><strong>Step 3:</strong>8,000 req/d on the small model: cache 8,000 × 6,000/1M × 0.025 = 1.20 $ ; entrée vive 8 000 × 1 500/1M × 0,25 = 3,00 $; output 8,000 × 500/1M × 1.25 = 5.00 $ → 9,20 $/d. 2,000 req/d on the large model: cache 3.60 $ ; entrée vive 9,00 $; exit 15.00 $ → 27,60 $/d.<strong>Total: 36.80 $/j ≈ 1 104 $/month</strong>(−88% vs. naive).</li>
+<li><strong>Bonuses:</strong>reduce the length of outputs (brevity instructions in the prompt,<code>max_tokens</code>capped) — the output is the most expensive token; going from 500 to 300 output tokens further reduces the dominant position. Other acceptable answers: reduce the injected RAG context (1500 → 800 tokens), use the intermediate model instead of the large one for part of the 20%.</li>
+</ul>
+<hr>
+<h2>Exercise 2 — Design a deployment architecture (13 min, in pairs)</h2>
+<h3>Context</h3>
+<p>Choose<strong>A</strong>of the three scenarios (or the one that the trainer assigns to you). For each, you must design the deployment architecture by assembling the available components, then justify your choices. THE<strong>architectural builder</strong>of the web page (“Architecture” tab) allows you to visualize the assembly and latency estimation.</p>
+<p><strong>Available components:</strong>client (browser/mobile) · API gateway · application backend · response cache · queue + workers · database · LLM provider (external API) · logging/monitoring.</p>
+<h3>Scenario A — Internal HR Chatbot</h3>
+<ul>
+<li>2,000 employees, ~1,500 requests/day, peaks at 9 a.m. and 2 p.m.</li>
+<li>Users expect a quick conversational response.</li>
+<li>Sensitive HR data in context.</li>
+</ul>
+<h3>Scenario B — High Volume Document Summarization API</h3>
+<ul>
+<li>An internal service submits 50,000 documents every night to be summarized.</li>
+<li>No human waits in front of the screen: the result must be ready the next morning.</li>
+<li>The LLM provider imposes a rate limit of 500 requests/minute ⚠.</li>
+</ul>
+<h3>Scenario C — Real-time assistant integrated into a public site</h3>
+<ul>
+<li>Chat widget on an e-commerce site, unpredictable public traffic (10× on sales days).</li>
+<li>Critical perceived latency: first token&lt;1 sec expected.</li>
+<li>High risk of malicious input (prompt injection, spam).</li>
+</ul>
+<h3>Your work</h3>
+<ol>
+<li><strong>Draw the architecture</strong>(on the web page or on paper): which components, in what order, who speaks to whom.</li>
+<li><strong>Choose the deployment pattern</strong>of the backend — serverless, container, or dedicated GPU instance — and justify in 2 sentences.</li>
+<li><strong>Answer the three robustness questions:</strong>
+<ul>
+<li>Where is the LLM provider API key stored? (Any response involving the customer is eliminatory.)</li>
+<li>What happens if the LLM provider returns 429 errors for 5 minutes?</li>
+<li>What is the first metric you put on alert?</li>
+</ul>
+</li>
+<li><strong>Streaming or not?</strong>State whether your scenario benefits from Server-Sent Events (SSE) streaming, and why.</li>
+</ol>
+<h3>Self-assessment grid</h3>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th><input type="checkbox" id="cb1" checked>/❌</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The API key is server side, never in the client</td>
+<td></td>
+</tr>
+<tr>
+<td>A logging/monitoring component is present</td>
+<td></td>
+</tr>
+<tr>
+<td>The strategy for 429 errors is explicit (backoff, file, degraded message)</td>
+<td></td>
+</tr>
+<tr>
+<td>The serverless/container/GPU choice is justified by the traffic profile</td>
+<td></td>
+</tr>
+<tr>
+<td>Scenario B uses a queue (if scenario B chosen)</td>
+<td></td>
+</tr>
+<tr>
+<td>The streaming decision is consistent with the use case</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Indicative answer key (for the trainer)</h3>
+<ul>
+<li><strong>Scenario A:</strong>client → API gateway → backend (serverless is suitable: moderate traffic with peaks, automatic rise) → LLM provider, + logging + possible cache on frequently asked questions. Streaming:<strong>Yes</strong>(conversational). Please note HR data: pseudonymized logging, limited retention.</li>
+<li><strong>Scenario B:</strong>submission of documents →<strong>queue</strong>→ workers in containers which consume at the rate limit (500 req/min → ~100 minutes for 50,000 documents, comfortable margin over one night) → results database. Streaming:<strong>No</strong>(no humans are waiting). Pattern: containers (regular load, long execution time — serverless is limited in duration). Key metric: queue depth + error rate.</li>
+<li><strong>Scenario C:</strong>client → API gateway (with IP rate limiting against spam) → serverless backend (unpredictable traffic ×10 → automatic scaling) → LLM provider in<strong>streaming SSE</strong>. Mandatory sanitation of inputs (max length, injection filtering), filtering of outputs before display. Key metric: TTFT (Time To First Token) p95 and error rate.</li>
+<li><strong>Dedicated GPU:</strong>none of the three scenarios justifies it – a point to emphasize in restitution. The GPU is only justified for the self-hosting of an open-weights model (sovereignty, extreme volume).</li>
+</ul>
+<hr>
+<h2>Exercise 3 — Design a monitoring dashboard (homework or bonus, ~30 min)</h2>
+<h3>Context</h3>
+<p>SupportBot has been in production for two weeks. Yesterday, a user reported "it's slow and sometimes it responds nonsense." You currently do not have<strong>none</strong>dashboard. Your mission: design (on paper or with the tool of your choice) the monitoring dashboard that the team will consult every morning, taking inspiration from the model of the web page (“Monitoring” tab).</p>
+<h3>Your work</h3>
+<ol>
+<li>
+<p><strong>Choose 6 to 8 metrics</strong>, no more. For each, specify:</p>
+<ul>
+<li>name and unit;</li>
+<li>the source (request log, provider API, user feedback, etc.);</li>
+<li>the observation window (real time, hourly, daily);</li>
+<li>THE<strong>alert threshold</strong>and the associated action (an alert without documented action is prohibited).</li>
+</ul>
+</li>
+<li>
+<p><strong>Organize them into three areas</strong>on your model:</p>
+<ul>
+<li>🟢 <strong>Health</strong>— is the service working? (availability, error rate, etc.)</li>
+<li>⏱️ <strong>Performance</strong>— is it fast enough? (latency p50/p95/p99, TTFT…)</li>
+<li>💰 <strong>Costs</strong>— how much do we burn? (tokens/day, cumulative cost vs budget, cache hit rate, etc.)</li>
+</ul>
+</li>
+<li>
+<p><strong>Write the 3 priority alert rules</strong>in format:</p>
+<blockquote>
+<p>IF<code>&lt;métrique&gt;</code> <code>&lt;condition&gt;</code>DURING<code>&lt;durée&gt;</code>SO<code>&lt;qui est prévenu&gt;</code>DO<code>&lt;quoi&gt;</code>.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Trick question:</strong>Does your dashboard detect the “sometimes it responds anything” problem? If no (probable), what should be added? (Hint: Response quality isn't measured in milliseconds or tokens — think about continuous evaluations and user feedback 👍/👎.)</p>
+</li>
+</ol>
+<h3>Evaluation grid (for the trainer)</h3>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6–8 relevant metrics, with unit and source</td>
+<td>/4</td>
+</tr>
+<tr>
+<td>Latency expressed in percentiles (not just average)</td>
+<td>/2</td>
+</tr>
+<tr>
+<td>Each alert has a threshold, duration AND documented action</td>
+<td>/3</td>
+</tr>
+<tr>
+<td>Cost zone: token budget + present cache rate</td>
+<td>/2</td>
+</tr>
+<tr>
+<td>Trick question: identifies the limit (quality ≠ technical metrics) and offers a quality signal (continuous evaluations, user feedback, manual sampling)</td>
+<td>/4</td>
+</tr>
+<tr>
+<td>General clarity of the model</td>
+<td>/1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>/16</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Answer keys (for the trainer)</h3>
+<p>Expected metrics (any consistent selection is acceptable): availability (%), error rate (% over 5 min), 429 error rate specifically, p50/p95/p99 latency (s), p95 TTFT (ms), tokens consumed/day vs. budget (%), monthly cumulative cost ($), cache hit rate (%), small/large model routing distribution (%), queue depth (if queue), average score of continuous evaluations, rate of 👍 user.</p>
+<p>Example of a well-formed alert rule:</p>
+<blockquote>
+<p>IF<code>taux d'erreur</code> <code>&gt; 2 %</code>DURING<code>5 minutes</code>SO<code>l'ingénieur d'astreinte reçoit une notification</code>DO<code>vérifier le statut du fournisseur LLM, activer le mode dégradé si panne confirmée</code>.</p>
+</blockquote>
+<p>Answer to trick question: no — technical metrics don't see quality. Add: (1) a 👍/👎 ​​button in the interface, aggregated daily; (2) an automatic evaluation on a sample of X% of responses in production (LLM judge or rules); (3) a weekly human review of a random sample. This is the bridge to Session 9.</p>
+<hr>
+<h2>Exercise 4 — Self-hosting: sizing a quantization (10 min, in pairs)</h2>
+<h3>Context</h3>
+<p>A clinic refuses to send its patient data to an external provider (<strong>data sovereignty</strong>— the data must never leave the building). You must therefore<strong>self-host</strong>an assistant on a server equipped with<strong>2 x 24 GB GPU cards</strong>of video memory (VRAM), or<strong>48 GB</strong>in total. The open-weights model chosen takes into account<strong>70 billion parameters</strong>.</p>
+<p><strong>Course reminder (footprint formula):</strong></p>
+<pre><code>Taille mémoire des poids ≈ nombre_de_paramètres × (bits_par_poids / 8)  [en octets]
+</code></pre>
+<p>(We neglect the context memory/KV-cache here; the order of magnitude is enough to decide.)</p>
+<h3>Your work</h3>
+<p><strong>Step 1 — Calculate the footprint</strong>of model 70B to each precision and complete the table. Indicate if this<strong>holds</strong>within the 48 GB available.</p>
+<table>
+<thead>
+<tr>
+<th>Precision</th>
+<th>Bits/weight</th>
+<th>Footprint ≈</th>
+<th>Fits in 48 GB?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP32</td>
+<td>32</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FP16</td>
+<td>16</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>INT8 (Q8)</td>
+<td>8</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>INT4 (Q4)</td>
+<td>4</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2 — Choose</strong>the precision that you would deploy and justify in 2 sentences (imprint<strong>And</strong>quality).</p>
+<p><strong>Step 3 — Translate</strong>your choice in a concrete command: which tool (Ollama / llama.cpp), which file format, which quantization suffix? Write the line<code>ollama pull ...</code>corresponding.</p>
+<p><strong>Step 3-bis — Local test if possible.</strong>If your machine has Ollama, run a small model already quantified and note: (1) the order, (2) the time before the first token, (3) your qualitative impression on a short answer. Copyable example:</p>
+<pre><code class="language-bash">ollama run llama3:8b-instruct-q4_K_M &quot;Explique la quantization en 2 phrases.&quot;
+</code></pre>
+<p>If Ollama is not installed, just write down what you would test and why this Q4 model is less risky than a 70B for a training position.</p>
+<p><strong>Step 4 — Judgment question.</strong>A colleague suggests “let’s instead take a small 8B model in FP16, so there’s no need to quantify”. What do you answer? (Hint: compare the<strong>quality</strong>expected of a 70B-Q4 compared to an 8B-FP16.)</p>
+<p><strong>Bonus question 🏆:</strong>why quantization<strong>does she accelerate</strong>inference, not just footprint reduction? (Hint: Session 1, the inference bottleneck.)</p>
+<h3>Indicative answer key (for the trainer)</h3>
+<ul>
+<li><strong>Step 1:</strong>FP32 = 70 × 4 =<strong>280 GB</strong>(does not hold); FP16 = 70 × 2 =<strong>140 GB</strong>(does not hold); INT8 = 70 × 1 =<strong>70 GB</strong>(does not fit in 48 GB); INT4 = 70 × 0.5 =<strong>~35–40 GB</strong> (<input type="checkbox" id="cb2" checked>holds, with a margin for context).</li>
+<li><strong>Step 2:</strong> <strong>INT4 (Q4)</strong>— only precision which fits into 48 GB, and the loss of quality against FP16 is generally of the order of 1–3 points ⚠, acceptable for an internal assistant. (Q5_K_M ≈ 45–48 GB can also be attempted if the measured quality justifies it, but the margin is slim.)</li>
+<li><strong>Step 3:</strong> <code>ollama pull &lt;modele&gt;:70b-q4_K_M</code>(format<strong>GGUF</strong>, 4 bits, “K” blocks, “M” size medium), then<code>ollama run</code>.</li>
+<li><strong>Step 3-bis:</strong>expected: a short test like<code>ollama run llama3:8b-instruct-q4_K_M &quot;Explique la quantization en 2 phrases.&quot;</code>, with observation of the time before the first token and the fluidity. If not tested, the learner must justify: installation / material / time constraints, and specify that the exercise mainly verifies the sizing reasoning.</li>
+<li><strong>Step 4:</strong>A<strong>70B-Q4 remains significantly better</strong>than an 8B-FP16 for a comparable footprint. Quantization does not make a small model “as good” as a large one — it makes a<strong>large executable model</strong>on modest equipment. The “small model” reflex is only justified if the tasks are really simple (see routing, Exercise 1).</li>
+<li><strong>Bonuses:</strong>the inference is limited by the<strong>memory bandwidth</strong>— you must reread all the weights from memory for each generated token. Fewer bits per weight = fewer bytes to reread per token = more tokens per second. Quantization makes it easier<strong>And</strong>accelerates for the same reason.</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+</body>
+</html>

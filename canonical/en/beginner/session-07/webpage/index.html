@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 7 — AI in real life</title>
+<style>
+  :root {
+    --ink: #1A2230;
+    --teal: #0F7A6C;
+    --amber: #B4612A;
+    --mint: #E9F6F3;
+    --paper: #F4F7F6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--ink);
+    color: var(--mint);
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  header h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+  header p.sub { opacity: 0.85; margin-top: 0.5rem; }
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    background: var(--ink);
+    padding: 0 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  nav.tabs button {
+    background: transparent;
+    color: var(--mint);
+    border: 2px solid var(--teal);
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  nav.tabs button:hover { background: rgba(15,122,108,0.35); }
+  nav.tabs button.active { background: var(--teal); color: #fff; }
+  main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+  section.panel { display: none; animation: fadeIn 0.35s ease; }
+  section.panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  h2 { color: var(--teal); margin-bottom: 0.4rem; font-size: 1.6rem; }
+  p.lead { margin-bottom: 1.4rem; color: #3d4757; }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 10px rgba(26,34,48,0.08);
+    margin-bottom: 1.3rem;
+  }
+  .card h3 { color: var(--ink); margin-bottom: 0.6rem; }
+  button.btn {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+    margin-top: 0.8rem;
+  }
+  button.btn:hover { background: #0c6357; transform: translateY(-2px); }
+  button.btn.secondary { background: var(--amber); }
+  button.btn.secondary:hover { background: #96501f; }
+  button.btn:disabled { background: #9db5b1; cursor: not-allowed; transform: none; }
+
+  /* ===== Carte du monde ===== */
+  .map-wrap {
+    position: relative;
+    background: linear-gradient(180deg, #16303f 0%, #1d4457 60%, #1a3d4e 100%);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(26,34,48,0.25);
+    margin-bottom: 1.3rem;
+  }
+  .map-wrap svg { display: block; width: 100%; height: auto; }
+  .sector-pin {
+    cursor: pointer;
+    transition: transform 0.15s;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .sector-pin:hover { transform: scale(1.15); }
+  .sector-pin circle.halo { animation: pulse 2.2s infinite; }
+  @keyframes pulse {
+    0% { opacity: 0.55; r: 26; }
+    70% { opacity: 0; r: 40; }
+    100% { opacity: 0; r: 40; }
+  }
+  .sector-pin.visited circle.dot { fill: var(--amber); }
+  .sector-detail { display: none; }
+  .sector-detail.open { display: block; animation: fadeIn 0.3s ease; }
+  .sector-detail .sector-head {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+  .sector-detail .sector-head .ico {
+    font-size: 2.2rem;
+    background: var(--mint);
+    border-radius: 12px;
+    padding: 0.35rem 0.6rem;
+  }
+  .example {
+    background: var(--mint);
+    border-left: 5px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.7rem;
+  }
+  .example strong { color: var(--teal); }
+  .example .why {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.92rem;
+    color: #3d4757;
+  }
+  .map-progress {
+    text-align: center;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+
+  /* ===== Design ton IA ===== */
+  .steps { display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 1.2rem; flex-wrap: wrap; }
+  .step-dot {
+    display: flex; align-items: center; gap: 0.4rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: #e2e9e7;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #6a7683;
+  }
+  .step-dot.on { background: var(--teal); color: #fff; }
+  .step-dot.done { background: var(--mint); color: var(--teal); }
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+  .choice {
+    background: #fff;
+    border: 3px solid #dde7e5;
+    border-radius: 14px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+  .choice:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .choice.selected { border-color: var(--amber); background: #fdf3ec; }
+  .choice .big { font-size: 2rem; display: block; margin-bottom: 0.3rem; }
+  .choice .t { font-weight: 700; }
+  .choice .d { font-size: 0.85rem; color: #5a6673; }
+  .lab-result {
+    border-radius: 14px;
+    padding: 1.3rem;
+    margin-top: 1.2rem;
+    display: none;
+  }
+  .lab-result.show { display: block; animation: fadeIn 0.4s ease; }
+  .lab-result.win { background: var(--mint); border: 3px solid var(--teal); }
+  .lab-result.fail { background: #fbeee3; border: 3px solid var(--amber); }
+  .lab-result h3 { margin-bottom: 0.5rem; }
+  .recap-line { font-size: 0.95rem; margin: 0.15rem 0; }
+  .recap-line b { color: var(--teal); }
+
+  /* ===== Impact-mètre ===== */
+  .impact-task {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.3rem;
+    box-shadow: 0 2px 10px rgba(26,34,48,0.08);
+    margin-bottom: 1.2rem;
+  }
+  .impact-task h3 { margin-bottom: 0.7rem; font-size: 1.1rem; }
+  .slider-row { display: flex; align-items: center; gap: 0.7rem; }
+  .slider-row .end {
+    font-size: 0.8rem;
+    font-weight: 700;
+    width: 96px;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .slider-row .end.left { color: var(--teal); }
+  .slider-row .end.right { color: var(--amber); }
+  input[type=range] {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--teal), #d8d2c4, var(--amber));
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 4px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    cursor: pointer;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 4px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    cursor: pointer;
+  }
+  .impact-feedback {
+    display: none;
+    margin-top: 0.8rem;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    font-size: 0.93rem;
+  }
+  .impact-feedback.show { display: block; animation: fadeIn 0.3s ease; }
+  .impact-feedback.good { background: var(--mint); border-left: 5px solid var(--teal); }
+  .impact-feedback.far { background: #fbeee3; border-left: 5px solid var(--amber); }
+  .impact-score {
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--teal);
+    margin-top: 0.5rem;
+  }
+  footer {
+    text-align: center;
+    padding: 1.6rem;
+    background: var(--ink);
+    color: var(--mint);
+    font-size: 0.9rem;
+  }
+  footer span { color: var(--teal); font-weight: 700; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/beginner/session-07/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+
+<header>
+  <div class="badge">Applied AI · Beginner Level 🟢 · Session 7</div>
+  <h1>🌍 AI in real life</h1>
+  <p class="sub">Interactive world tour — by Yann Isola</p>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-tab="map">🗺 The AI ​​map</button>
+  <button data-tab="lab">🛠 Design your AI</button>
+  <button data-tab="impact">⚖ The impact meter</button>
+</nav>
+
+<main>
+
+<!-- ============ PANEL 1 : CARTE ============ -->
+<section class="panel active" id="panel-map">
+  <h2>🗺 The AI ​​world map</h2>
+  <p class="lead">AI is already working across the planet.<strong>Click on each point</strong>to discover 3 real examples in this sector. Objective: visit the 8 stops!</p>
+
+  <div class="map-progress" id="mapProgress">Stopovers visited: 0/8</div>
+
+  <div class="map-wrap">
+    <svg viewBox="0 0 1000 520" role="img" aria-label="Stylized world map with AI sectors">
+      <!-- continents stylisés -->
+      <g fill="#2e5d55" opacity="0.9">
+        <!-- Amérique du Nord -->
+        <path d="M95,90 Q160,55 235,75 Q290,90 285,135 Q265,175 225,195 Q195,230 165,255 Q140,235 125,195 Q90,160 85,125 Z"/>
+        <!-- Amérique du Sud -->
+        <path d="M225,275 Q265,260 290,290 Q305,330 290,375 Q270,425 245,450 Q225,420 215,370 Q205,320 225,275 Z"/>
+        <!-- Europe -->
+        <path d="M450,85 Q495,65 540,80 Q560,100 550,125 Q520,150 485,155 Q455,145 445,115 Z"/>
+        <!-- Afrique -->
+        <path d="M460,180 Q515,160 560,185 Q585,225 575,275 Q555,330 520,365 Q490,340 475,290 Q450,230 460,180 Z"/>
+        <!-- Asie -->
+        <path d="M575,75 Q660,45 760,70 Q840,90 855,140 Q835,190 780,205 Q720,225 665,205 Q610,185 585,140 Q570,105 575,75 Z"/>
+        <!-- Asie du Sud-Est / Inde -->
+        <path d="M660,230 Q705,220 730,250 Q740,285 715,310 Q685,300 670,270 Z"/>
+        <!-- Océanie -->
+        <path d="M790,330 Q850,315 890,345 Q900,385 865,405 Q815,410 790,380 Q780,350 790,330 Z"/>
+      </g>
+      <!-- pins secteurs -->
+      <g id="pins"></g>
+    </svg>
+  </div>
+
+  <div id="sectorDetails"></div>
+
+  <div class="card" id="mapDone" style="display:none; border: 3px solid var(--teal); background: var(--mint);">
+    <h3>🏆 Complete world tour!</h3>
+    <p>You have visited all 8 stops. Did you notice?<strong>Everywhere, the same pattern:</strong>the AI ​​processes the repetitive, the massive and the rapid… and the human keeps the context, the emotion and the decision. Now switch to the tab<strong>🛠 Design your AI</strong>to create yours!</p>
+  </div>
+</section>
+
+<!-- ============ PANEL 2 : DESIGN TON IA ============ -->
+<section class="panel" id="panel-lab">
+  <h2>🛠 Design your AI</h2>
+  <p class="lead">AI application creators always follow the same recipe:<strong>a problem → data → a method → ​​a result</strong>. It's your turn: assemble your AI and see if it works!</p>
+
+  <div class="steps">
+    <div class="step-dot" id="sd1">1️⃣ Problem</div>
+    <div class="step-dot" id="sd2">2️⃣ Data</div>
+    <div class="step-dot" id="sd3">3️⃣ Method</div>
+    <div class="step-dot" id="sd4">4️⃣ Result</div>
+  </div>
+
+  <div class="card" id="labStep1">
+    <h3>Step 1 — Choose a problem to solve</h3>
+    <div class="choice-grid" id="probGrid"></div>
+  </div>
+
+  <div class="card" id="labStep2" style="display:none;">
+    <h3>Step 2 — What data to learn from?</h3>
+    <p style="font-size:0.9rem;color:#5a6673;">Reminder: an AI learns from<strong>examples</strong>. Choose the data that is most useful for your problem.</p>
+    <div class="choice-grid" id="dataGrid"></div>
+  </div>
+
+  <div class="card" id="labStep3" style="display:none;">
+    <h3>Step 3 — Which AI method?</h3>
+    <div class="choice-grid" id="methGrid"></div>
+  </div>
+
+  <div class="lab-result" id="labResult"></div>
+
+  <div style="text-align:center;">
+    <button class="btn secondary" id="labReset" style="display:none;">🔄 Create another AI</button>
+  </div>
+</section>
+
+<!-- ============ PANEL 3 : IMPACT-MÈTRE ============ -->
+<section class="panel" id="panel-impact">
+  <h2>⚖ The impact meter</h2>
+  <p class="lead">For each task, place the cursor: is this the kingdom of<strong style="color:var(--teal)">AI</strong>(repetitive, massive, rapid) or that of<strong style="color:var(--amber)">the human</strong>(context, emotion, unpublished)? Then click “Check” and compare with the experts’ opinions.</p>
+  <div id="impactList"></div>
+  <div class="impact-score" id="impactScore"></div>
+</section>
+
+</main>
+
+<footer>Applied AI — Session 7 ·<span>Yann Isola</span>· Works 100% offline 🎭<br>“AI assists. Humans decide. »</footer>
+
+<script>
+/* ================= Onglets ================= */
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+});
+
+/* ================= Carte du monde ================= */
+const SECTORS = [
+  { id:'sante', ico:'🏥', name:'Santé', x:190, y:140,
+    ex:[
+      ['Détection de cancers sur des radios', "L'IA a appris sur des centaines de milliers de radios étiquetées par des médecins. Elle signale les zones suspectes — le médecin décide toujours."],
+      ['AlphaFold et la découverte de médicaments', "Ce système a prédit la forme 3D de plus de 200 millions de protéines — un casse-tête vieux de 50 ans, résolu. Prix Nobel de chimie 2024. Il accélère la recherche de médicaments dans le monde entier."],
+      ['Montres connectées et suivi de patients', "Détection d'anomalies du rythme cardiaque, alerte de l'équipe soignante avant une dégradation, détection de chutes chez les personnes âgées."]
+    ]},
+  { id:'transport', ico:'🚗', name:'Transports', x:495, y:105,
+    ex:[
+      ['Voitures autonomes (niveaux 1 à 5)', "Niveau 1 : simple assistance. Niveau 5 : conduite totale partout — il n'existe pas encore ! Les « autopilotes » actuels sont surtout de niveau 2 : l'humain reste responsable."],
+      ['Waze et les feux intelligents', "Des millions de téléphones envoient leur vitesse en temps réel : l'IA en déduit les bouchons et recalcule les itinéraires. Chaque conducteur est un capteur !"],
+      ['Livraison par drones', "Zipline livre du sang et des vaccins par drone au Rwanda et au Ghana depuis 2016 — dans des zones difficiles d'accès. Encore limité ailleurs (réglementation, sécurité, météo)."]
+    ]},
+  { id:'education', ico:'🎓', name:'Éducation', x:520, y:210,
+    ex:[
+      ['Tutorat personnalisé', "Un « prof particulier » IA disponible 24h/24, qui réexplique sans jamais s'agacer et adapte son niveau à l'élève. Le luxe du cours particulier, pour tous."],
+      ['Correction automatique', "QCM corrigés instantanément, aide à la correction de rédactions. Le professeur gagne du temps sur le répétitif — et le réinvestit dans l'humain."],
+      ["Détection des difficultés d'apprentissage", "En analysant les réponses, l'IA repère TÔT qu'un élève bloque sur une notion précise (ex : les fractions) et alerte l'enseignant avant que le retard s'installe."]
+    ]},
+  { id:'agriculture', ico:'🌾', name:'Agriculture', x:250, y:340,
+    ex:[
+      ['Drones qui surveillent les cultures', "Ils photographient les champs, l'IA analyse : ici il manque d'eau, là une zone jaunit. L'agriculteur agit exactement où il faut — moins d'eau, moins de pesticides."],
+      ['Prédiction des récoltes', "Météo + état des sols + images satellite : l'IA estime la récolte à l'avance. Utile pour planifier, vendre au bon moment et anticiper les pénuries."],
+      ['Détection des maladies des plantes', "Une photo de feuille malade avec un simple téléphone → diagnostic par l'IA. Précieux dans les régions sans agronome à des kilomètres à la ronde."]
+    ]},
+  { id:'divertissement', ico:'🎬', name:'Divertissement', x:700, y:150,
+    ex:[
+      ['Recommandations Netflix / Spotify / TikTok', "L'IA observe ce que vous regardez, aimez, passez… et prédit ce qui vous plaira. Pratique — mais attention aux bulles de filtre (session 6) !"],
+      ['Jeux vidéo', "Personnages non-joueurs plus malins, difficulté qui s'adapte à vous, et même des mondes, textures et dialogues générés par IA."],
+      ['Effets spéciaux au cinéma', "Rajeunissement d'acteurs, foules numériques, doublages où les lèvres suivent la nouvelle langue. Spectaculaire — et parfois proche du deepfake, d'où les débats."]
+    ]},
+  { id:'science', ico:'🔬', name:'Science', x:820, y:255,
+    ex:[
+      ['Nouvelles molécules et matériaux', "L'IA propose des candidats pour de meilleures batteries ou des panneaux solaires plus efficaces — les chercheurs ne testent que les plus prometteurs."],
+      ['Analyse du changement climatique', "L'IA digère des montagnes de données (satellites, océans, atmosphère) pour affiner les modèles climatiques et mieux prévoir les événements extrêmes."],
+      ['Exploration spatiale', "Tri automatique de millions d'images de télescopes (des exoplanètes ont été trouvées dans des données déjà examinées par des humains !), rovers martiens qui choisissent leur trajet."]
+    ]},
+  { id:'finance', ico:'💰', name:'Finance', x:465, y:118,
+    ex:[
+      ['Détection de fraude', "L'IA connaît VOS habitudes de paiement. Une opération inhabituelle (montant, pays, heure) est repérée en quelques millisecondes. L'une des plus anciennes applications de l'IA !"],
+      ['Trading algorithmique', "Une grande partie des ordres en bourse est passée par des programmes, en fractions de seconde. Revers : des « krachs éclair » quand les algos s'emballent. Vitesse ≠ sagesse."],
+      ['Chatbots bancaires', "Réponses 24h/24 aux questions simples (« quel est mon solde ? »). Utile pour le répétitif, frustrant pour le compliqué — d'où le bouton « parler à un conseiller »."]
+    ]},
+  { id:'environnement', ico:'🌍', name:'Environnement', x:600, y:320,
+    ex:[
+      ['Surveillance de la déforestation', "Les satellites photographient les forêts en continu ; l'IA compare les images et alerte quasi en temps réel quand des arbres disparaissent. Avant : des mois de retard."],
+      ['Prévisions météo améliorées', "Les modèles d'IA récents prédisent la météo à 10 jours plus vite — et souvent mieux — que les superordinateurs classiques. Mieux anticiper les cyclones sauve des vies."],
+      ['Optimisation énergétique', "L'IA ajuste le refroidissement des data centers (−40 % d'énergie chez Google), équilibre les réseaux électriques et intègre mieux solaire et éolien. Nuance : l'IA consomme aussi beaucoup d'énergie elle-même !"]
+    ]}
+];
+
+const pinsG = document.getElementById('pins');
+const detailsBox = document.getElementById('sectorDetails');
+const visited = new Set();
+
+SECTORS.forEach(s => {
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('class','sector-pin');
+  g.dataset.id = s.id;
+  g.innerHTML = `
+    <circle class="halo" cx="${s.x}" cy="${s.y}" r="26" fill="#0F7A6C"/>
+    <circle class="dot" cx="${s.x}" cy="${s.y}" r="24" fill="#0F7A6C" stroke="#E9F6F3" stroke-width="3"/>
+    <text x="${s.x}" y="${s.y+8}" text-anchor="middle" font-size="24">${s.ico}</text>
+    <text x="${s.x}" y="${s.y+46}" text-anchor="middle" font-size="14" font-weight="700" fill="#E9F6F3">${s.name}</text>`;
+  g.addEventListener('click', () => openSector(s.id));
+  pinsG.appendChild(g);
+
+  const d = document.createElement('div');
+  d.className = 'card sector-detail';
+  d.id = 'det-' + s.id;
+  d.innerHTML = `
+    <div class="sector-head"><span class="ico">${s.ico}</span><h3>${s.name} — 3 exemples réels</h3></div>
+    ${s.ex.map(e => `<div class="example"><strong>${e[0]}</strong><span class="why">${e[1]}</span></div>`).join('')}`;
+  detailsBox.appendChild(d);
+});
+
+function openSector(id) {
+  document.querySelectorAll('.sector-detail').forEach(d => d.classList.remove('open'));
+  const det = document.getElementById('det-' + id);
+  det.classList.add('open');
+  det.scrollIntoView({behavior:'smooth', block:'nearest'});
+  document.querySelector(`.sector-pin[data-id="${id}"]`).classList.add('visited');
+  visited.add(id);
+  document.getElementById('mapProgress').textContent = `Escales visitées : ${visited.size} / 8`;
+  if (visited.size === 8) document.getElementById('mapDone').style.display = 'block';
+}
+
+/* ================= Design ton IA ================= */
+const PROBLEMS = [
+  { id:'plante', ico:'🍃', t:'Maladies des plantes', d:"Aider les agriculteurs à identifier une maladie à partir d'une feuille", data:'images', meth:'vision',
+    win:"Votre appli « FeuilleDoc » fonctionne ! L'agriculteur photographie une feuille, votre IA (entraînée sur des milliers de photos de feuilles malades) identifie la maladie et suggère un traitement. C'est exactement le principe d'applis réelles utilisées dans le monde entier. 🌾" },
+  { id:'trafic', ico:'🚦', t:'Bouchons en ville', d:"Prévoir les embouteillages et proposer de meilleurs itinéraires", data:'capteurs', meth:'prediction',
+    win:"Votre appli « FluidVille » fonctionne ! Les positions et vitesses de milliers de véhicules alimentent votre IA, qui apprend les motifs du trafic et prédit les bouchons avant qu'ils se forment. C'est le principe de Waze et Google Maps. 🚗" },
+  { id:'soustitres', ico:'💬', t:'Sous-titres automatiques', d:"Sous-titrer les vidéos pour les personnes sourdes et malentendantes", data:'audio', meth:'vocal',
+    win:"Votre appli « SousTitrePro » fonctionne ! Entraînée sur d'énormes quantités d'enregistrements audio accompagnés de leur transcription, votre IA convertit la parole en texte en direct. C'est le principe des sous-titres YouTube — et un vrai outil d'accessibilité. 💚" },
+  { id:'fraude', ico:'🛡', t:'Fraude bancaire', d:"Repérer les paiements suspects avant qu'il soit trop tard", data:'historique', meth:'prediction',
+    win:"Votre appli « GardeFou » fonctionne ! En apprenant les habitudes de paiement de chaque client (montants, lieux, horaires), votre IA repère en quelques millisecondes l'opération qui « ne ressemble pas » au client. C'est ce que font les banques depuis des années. 💰" }
+];
+const DATAS = [
+  { id:'images', ico:'📸', t:'Des photos étiquetées', d:'Des milliers d\'images avec leur description (ex : « feuille malade / saine »)' },
+  { id:'audio', ico:'🎙', t:'Des enregistrements audio', d:'Des heures de parole accompagnées de leur texte exact' },
+  { id:'capteurs', ico:'📡', t:'Des données de capteurs en temps réel', d:'Positions, vitesses, mesures envoyées par des milliers d\'appareils' },
+  { id:'historique', ico:'📊', t:'Des historiques de comportement', d:'Des millions d\'opérations passées, normales et anormales' }
+];
+const METHS = [
+  { id:'vision', ico:'👁', t:'Vision par ordinateur', d:'L\'IA apprend à reconnaître des motifs dans des images' },
+  { id:'vocal', ico:'👂', t:'Reconnaissance vocale', d:'L\'IA transforme la parole en texte' },
+  { id:'prediction', ico:'🔮', t:'Prédiction sur données', d:'L\'IA apprend les motifs du passé pour prévoir ou détecter des anomalies' },
+  { id:'generation', ico:'✍', t:'Génération de texte', d:'L\'IA rédige des réponses (type chatbot)' }
+];
+
+let labState = { prob:null, data:null, meth:null };
+
+function renderChoices(gridId, items, key, nextFn) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  items.forEach(it => {
+    const el = document.createElement('div');
+    el.className = 'choice';
+    el.innerHTML = `<span class="big">${it.ico}</span><div class="t">${it.t}</div><div class="d">${it.d}</div>`;
+    el.addEventListener('click', () => {
+      grid.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      labState[key] = it.id;
+      nextFn();
+    });
+    grid.appendChild(el);
+  });
+}
+
+function setStep(n) {
+  for (let i = 1; i <= 4; i++) {
+    const d = document.getElementById('sd' + i);
+    d.classList.toggle('on', i === n);
+    d.classList.toggle('done', i < n);
+  }
+}
+
+function labInit() {
+  labState = { prob:null, data:null, meth:null };
+  setStep(1);
+  document.getElementById('labStep1').style.display = 'block';
+  document.getElementById('labStep2').style.display = 'none';
+  document.getElementById('labStep3').style.display = 'none';
+  document.getElementById('labResult').className = 'lab-result';
+  document.getElementById('labReset').style.display = 'none';
+  renderChoices('probGrid', PROBLEMS, 'prob', () => {
+    setStep(2);
+    document.getElementById('labStep2').style.display = 'block';
+    document.getElementById('labStep2').scrollIntoView({behavior:'smooth', block:'nearest'});
+    renderChoices('dataGrid', DATAS, 'data', () => {
+      setStep(3);
+      document.getElementById('labStep3').style.display = 'block';
+      document.getElementById('labStep3').scrollIntoView({behavior:'smooth', block:'nearest'});
+      renderChoices('methGrid', METHS, 'meth', showLabResult);
+    });
+  });
+}
+
+function showLabResult() {
+  setStep(4);
+  const p = PROBLEMS.find(x => x.id === labState.prob);
+  const dOk = labState.data === p.data;
+  const mOk = labState.meth === p.meth;
+  const res = document.getElementById('labResult');
+  const dName = DATAS.find(x => x.id === labState.data).t;
+  const mName = METHS.find(x => x.id === labState.meth).t;
+  const recap = `
+    <p class="recap-line">🎯 Problème : <b>${p.t}</b></p>
+    <p class="recap-line">📦 Données choisies : <b>${dName}</b></p>
+    <p class="recap-line">⚙ Méthode choisie : <b>${mName}</b></p><br>`;
+  if (dOk && mOk) {
+    res.className = 'lab-result show win';
+    res.innerHTML = `<h3>🎉 Ça marche ! Votre IA est née !</h3>${recap}<p>${p.win}</p>
+      <p style="margin-top:0.6rem;"><strong>Et n'oubliez pas :</strong> dans la vraie vie, un humain garde toujours la décision finale. 😉</p>`;
+  } else {
+    let why = '';
+    if (!dOk) why += `<p>❌ <strong>Problème de données :</strong> pour « ${p.t} », il fallait <strong>${DATAS.find(x=>x.id===p.data).t.toLowerCase()}</strong>. Une IA n'apprend QUE ce que ses données lui montrent — avec les mauvais exemples, elle n'apprend rien d'utile. C'est la règle « données d'abord » de la session 3 !</p>`;
+    if (!mOk) why += `<p>❌ <strong>Problème de méthode :</strong> « ${mName} » n'est pas adaptée ici. Pour « ${p.t} », la bonne approche est <strong>${METHS.find(x=>x.id===p.meth).t.toLowerCase()}</strong>.</p>`;
+    res.className = 'lab-result show fail';
+    res.innerHTML = `<h3>💥 Oups… votre IA ne fonctionne pas (encore) !</h3>${recap}${why}
+      <p style="margin-top:0.6rem;">Pas grave — les vrais ingénieurs se trompent aussi, puis recommencent. Cliquez sur « Créer une autre IA » ! 💪</p>`;
+  }
+  document.getElementById('labReset').style.display = 'inline-block';
+  res.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+document.getElementById('labReset').addEventListener('click', labInit);
+labInit();
+
+/* ================= Impact-mètre ================= */
+const IMPACT_TASKS = [
+  { t:'📸 Analyser 10 000 radios en une journée sans fatiguer', expert:8,
+    exp:"Royaume de l'IA : massif, répétitif, rapide. Elle garde la même attention à la 10 000ᵉ image. (Le médecin valide ensuite les cas signalés !)" },
+  { t:'🤝 Consoler un patient qui vient d\'apprendre une mauvaise nouvelle', expert:95,
+    exp:"Royaume de l'humain : empathie réelle, présence, histoire personnelle. Une IA peut aligner des mots gentils — elle ne ressent rien." },
+  { t:'⛅ Prévoir la météo à 10 jours', expert:15,
+    exp:"L'IA excelle : montagnes de données, motifs à repérer. Les modèles d'IA récents rivalisent avec les superordinateurs. L'humain météorologue garde l'interprétation des cas ambigus." },
+  { t:'🚧 Conduire dans une rue en travaux où un agent fait des gestes', expert:85,
+    exp:"L'imprévu et le contexte : le point faible de l'IA. Comprendre un geste humain improvisé dans une situation jamais vue — l'humain gagne haut la main." },
+  { t:'🛡 Repérer 1 paiement frauduleux parmi 10 millions', expert:10,
+    exp:"Massif + rapide = IA. Aucun humain ne peut vérifier des millions d'opérations en temps réel. (Le conseiller humain gère ensuite le client, avec tact.)" },
+  { t:'✍ Écrire un poème sincère sur sa propre grand-mère', expert:88,
+    exp:"L'IA peut produire un poème correct… mais « sincère » suppose des souvenirs vécus et des émotions réelles. La sincérité ne se calcule pas." },
+  { t:'🌳 Surveiller toutes les forêts du monde en continu', expert:12,
+    exp:"Échelle planétaire, images satellite en continu : seule une IA peut suivre. L'humain décide ensuite quoi faire des alertes (protection, sanctions, politiques)." },
+  { t:'🎨 Inventer un genre artistique totalement nouveau', expert:90,
+    exp:"L'IA recombine brillamment ce qui existe déjà dans ses données. Créer un genre que personne n'a jamais vu — l'étincelle de l'inédit — reste humaine." },
+  { t:'🎓 Corriger 500 QCM en une minute', expert:5,
+    exp:"Répétitif et mécanique : l'IA (ou même un simple programme) est imbattable. Le professeur réinvestit ce temps dans l'accompagnement des élèves." },
+  { t:'⚖ Décider seule d\'un traitement médical', expert:92,
+    exp:"Piège ! L'IA peut aider au diagnostic, mais la DÉCISION médicale doit rester humaine : responsabilité, cas rares, dialogue avec le patient. L'IA assiste — le médecin décide." }
+];
+
+const impactList = document.getElementById('impactList');
+let impactChecked = 0, impactGood = 0;
+
+IMPACT_TASKS.forEach((task, i) => {
+  const div = document.createElement('div');
+  div.className = 'impact-task';
+  div.innerHTML = `
+    <h3>${task.t}</h3>
+    <div class="slider-row">
+      <span class="end left">🤖 L'IA<br>excelle</span>
+      <input type="range" min="0" max="100" value="50" id="sl${i}">
+      <span class="end right">🧑 L'humain<br>irremplaçable</span>
+    </div>
+    <div style="text-align:center;"><button class="btn" id="ck${i}" style="margin-top:0.6rem;padding:0.45rem 1.2rem;font-size:0.9rem;">Vérifier</button></div>
+    <div class="impact-feedback" id="fb${i}"></div>`;
+  impactList.appendChild(div);
+
+  div.querySelector('#ck' + i).addEventListener('click', () => {
+    const val = parseInt(div.querySelector('#sl' + i).value, 10);
+    const diff = Math.abs(val - task.expert);
+    const fb = div.querySelector('#fb' + i);
+    const btn = div.querySelector('#ck' + i);
+    if (btn.disabled) return;
+    btn.disabled = true;
+    div.querySelector('#sl' + i).disabled = true;
+    impactChecked++;
+    if (diff <= 25) {
+      impactGood++;
+      fb.className = 'impact-feedback show good';
+      fb.innerHTML = `✅ <strong>Bien vu !</strong> (les experts placent le curseur vers ${task.expert}/100 côté humain)<br>${task.exp}`;
+    } else {
+      fb.className = 'impact-feedback show far';
+      fb.innerHTML = `🤔 <strong>Pas tout à fait…</strong> les experts placent le curseur vers ${task.expert}/100 côté humain.<br>${task.exp}`;
+    }
+    if (impactChecked === IMPACT_TASKS.length) {
+      const msg = impactGood >= 8 ? '🏆 Excellent ! Vous savez exactement où l\'IA aide et où l\'humain reste roi.'
+                : impactGood >= 5 ? '💪 Bon sens du placement ! Relisez les cas ratés — souvent, ce sont les pièges « émotion » ou « décision ».'
+                : '📚 Refaites un tour de la carte de l\'IA, puis retentez : le motif « répétitif → IA, émotion/inédit → humain » va s\'installer.';
+      document.getElementById('impactScore').innerHTML = `Score : ${impactGood} / ${IMPACT_TASKS.length} — ${msg}`;
+    }
+  });
+});
+</script>
+</body>
+</html>

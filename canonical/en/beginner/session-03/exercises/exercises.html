@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercises — beginner/session-03</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/beginner/session-03/exercises/exercises.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Beginner 🟢 · Session 3</span>
+  <div class="kind">✏️ Exercises</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/beginner/session-03/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercises — Session 3: The language of machines 🟢</h1>
+<p><strong>Program :</strong>Applied AI — Beginner Level · Instructor: Yann Isola<strong>Material :</strong>paper + pencil. For exercise 3: the interactive page of the session or a chatbot.</p>
+<hr>
+<h2>Exercise 1 — The human tokenizer ✂️ (15 min)</h2>
+<p>The AI ​​cuts the text into<strong>tokens</strong>: pieces of words. Today, YOU are the tokenizer!</p>
+<h3>Part A — Cut like a machine</h3>
+<p>Cut each word into “logical” pieces, like an AI would do. Rules of the game: frequent pieces (prefixes, suffixes, small common words) remain intact; rare words get cut out.</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Your cutting</th>
+<th>Number of tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cat</td>
+<td>______________________</td>
+<td>____</td>
+</tr>
+<tr>
+<td>chatbot</td>
+<td>______________________</td>
+<td>____</td>
+</tr>
+<tr>
+<td>intelligence</td>
+<td>______________________</td>
+<td>____</td>
+</tr>
+<tr>
+<td>Today</td>
+<td>______________________</td>
+<td>____</td>
+</tr>
+<tr>
+<td>incredibly</td>
+<td>______________________</td>
+<td>____</td>
+</tr>
+<tr>
+<td>unconstitutionally</td>
+<td>______________________</td>
+<td>____</td>
+</tr>
+<tr>
+<td>smurfology</td>
+<td>______________________</td>
+<td>____</td>
+</tr>
+</tbody>
+</table>
+<h3>Part B — Questions for reflection</h3>
+<ol>
+<li>Which word cost you the most tokens? Why, in your opinion?</li>
+<li>Why doesn't the AI ​​just give EVERY word in the dictionary a number? (Hint: How many forms does the verb “to be” have? What about invented words?)</li>
+<li>Did your neighbor cut out the same as you? What does this tell us about different AI models?</li>
+</ol>
+<h3>Part C — LEGO Challenge 🧱</h3>
+<p>With these 6 tokens:<code>re</code> + <code>faire</code> + <code>dé</code> + <code>mont</code> + <code>er</code> + <code>able</code>How many French words can you make by combining them? (Examples to get started:<em>redo</em>, <em>disassemble</em>…)</p>
+<blockquote>
+<p>💡 <strong>To remember:</strong>tokens are reusable bricks. This is what allows AI to process even words it has never seen.</p>
+</blockquote>
+<h3><input type="checkbox" id="cb1" checked>Answer key (for the teacher)</h3>
+<p><strong>Part A</strong>— cutouts<em>plausible</em>(⚠ each model has its own, accept any consistent answer):</p>
+<ul>
+<li>cat →<code>chat</code> (1)</li>
+<li>chatbot →<code>chat</code> + <code>bot</code> (2)</li>
+<li>intelligence →<code>intelli</code> + <code>gence</code>Or<code>intel</code> + <code>ligence</code> (2)</li>
+<li>today →<code>aujourd</code> + <code>'</code> + <code>hui</code> (3)</li>
+<li>incredibly →<code>in</code> + <code>croyable</code> + <code>ment</code> (3)</li>
+<li>unconstitutionally →<code>anti</code> + <code>constitution</code> + <code>nelle</code> + <code>ment</code>(4, between 3 and 6 acceptable)</li>
+<li>smurfology → invented word, very cut up:<code>sch</code> + <code>troumpf</code> + <code>ologie</code> (3–6)</li>
+</ul>
+<p><strong>Part B</strong>: 1. Rare/invented words cost more. 2. Too many possible forms (conjugations, plurals, new words): the vocabulary would explode; the pieces recombine. 3. Different cuts = normal, each model learns its own cut.</p>
+<p><strong>Part C</strong>: redo, dismantle, reassemble, assemble, dismantle, reassemble, make, assemble… (accept any valid word).</p>
+<hr>
+<h2>Exercise 2 — Hallucination hunter 🕵️ (15 min)</h2>
+<p>An AI answered the questions below.<strong>Each answer contains at least one hallucination</strong>(invented or false information) slipped among true information. It's up to you to flush them out!</p>
+<h3>Answer #1 — History</h3>
+<blockquote>
+<p>“The Eiffel Tower was built for the 1889 Universal Exhibition by Gustave Eiffel. It measures approximately 330 meters and was painted blue-white-red for the 1924 Olympic Games. It was to be dismantled after 20 years. »</p>
+</blockquote>
+<p><strong>TRUE<input type="checkbox" id="cb2" checked>or invented ❌?</strong>Underline the suspicious passage(s): ____________________</p>
+<h3>Answer #2 — Sciences</h3>
+<blockquote>
+<p>“The Moon is the natural satellite of the Earth. It is approximately 384,000 km from us. Its hidden side is home to the Poincaré-Dumas crater, discovered in 1897 by the French astronomer Élise Chantereine using the first liquid mirror telescope. »</p>
+</blockquote>
+<p><strong>Suspicious passage(s):</strong> ____________________</p>
+<h3>Answer #3 — Literature</h3>
+<blockquote>
+<p>“Antoine de Saint-Exupéry wrote<em>The Little Prince</em>, published in 1943. He also wrote<em>Night flight</em>and the famous novel<em>Desert Stars</em>, who received the Goncourt prize in 1938.</p>
+</blockquote>
+<p><strong>Suspicious passage(s):</strong> ____________________</p>
+<h3>Questions for reflection</h3>
+<ol>
+<li>What made these hallucinations difficult to spot? (Hint: look at the level of detail, the tone…)</li>
+<li>Name 2 reflexes to check an AI response.</li>
+<li>Why does AI invent instead of saying “I don’t know”?</li>
+</ol>
+<h3><input type="checkbox" id="cb3" checked>Answer key (for the teacher)</h3>
+<ul>
+<li><strong>No. 1:</strong>❌ “painted blue-white-red for the 1924 Olympic Games” — invented. The rest is true (1889, Gustave Eiffel, ~330 m, dismantling planned after 20 years).</li>
+<li><strong>No. 2:</strong>❌ The “Poincaré-Dumas crater”, “Élise Chantereine” and the “liquid mirror telescope of 1897” are invented. The hidden side was only observed in 1959 (Soviet Luna 3 probe) — impossible to discover a crater there in 1897! Distance ~384,000 km: true.</li>
+<li><strong>#3:</strong> ❌ <em>Desert Stars</em>does not exist and Saint-Exupéry did not receive the Goncourt in 1938 ⚠ (he received other prizes, including the Grand Prix du roman from the Académie française for<em>Land of men</em>in 1939).<em>The Little Prince</em>(1943) and<em>Night flight</em>: true.</li>
+</ul>
+<p><strong>Reflection :</strong>1. The true/false mix + the precise details (names, dates) + the assured tone. 2. Check elsewhere, ask for sources and check them, be wary of being too precise, cross-reference several sources. 3. It calculates the most text<em>plausible</em>, not the most<em>TRUE</em>; “I don’t know” is rarely the most likely outcome.</p>
+<hr>
+<h2>Exercise 3 — The temperature experiment 🌡️ (20 min)</h2>
+<p>There<strong>temperature</strong>regulates the randomness of the answers: low = wise and predictable, high = creative and surprising.</p>
+<h3>Material</h3>
+<p>The interactive session page (“Temperature Lab” tab), or a real chatbot giving it style instructions.</p>
+<h3>Protocol</h3>
+<p><strong>Step 1.</strong>Choose ONE starting question:</p>
+<ul>
+<li>“Tell me a story that begins: Once upon a time there was a robot…”</li>
+<li>“Give me an idea for a name for a science club.” »</li>
+<li>“Describe the ideal breakfast. »</li>
+</ul>
+<p><strong>Step 2.</strong>Get 3 answers to the same question:</p>
+<table>
+<thead>
+<tr>
+<th>Fashion</th>
+<th>On the interactive page</th>
+<th>With a real chatbot, ask…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🧊 Cold (T ≈ 0)</td>
+<td>Cursor left</td>
+<td>“Answer in the most classic and predictable way possible. »</td>
+</tr>
+<tr>
+<td>🌤️ Medium (T ≈ 1)</td>
+<td>Slider in the middle</td>
+<td>“Answer normally. »</td>
+</tr>
+<tr>
+<td>🔥 Hot (T ≈ 2)</td>
+<td>Cursor right</td>
+<td>“Answer in a very original, surprising, daring way. »</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 3.</strong>Complete the observation table:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>🧊 Cold</th>
+<th>🌤️ Average</th>
+<th>🔥 Hot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Was the response predictable? (0–10)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Are there any surprising ideas?</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Does the answer remain consistent?</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>My pleasure rating (0–10)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 4.</strong>Questions for reflection:</p>
+<ol>
+<li>For<strong>translate a text</strong>, what temperature would you choose? For what ?</li>
+<li>For<strong>invent birthday party ideas</strong>, what temperature? For what ?</li>
+<li>What did you notice in very hot 🔥 mode? When does creativity become nonsense?</li>
+<li>Bonus: repeat the same question twice in 🧊 cold mode. Are the answers identical or almost identical? And in 🔥 fashion?</li>
+</ol>
+<h3><input type="checkbox" id="cb4" checked>Answer key (for the teacher)</h3>
+<ol>
+<li>Low: for a translation we want fidelity, not fantasy.</li>
+<li>High (or medium-high): we are looking for varied and original ideas.</li>
+<li>In very hot mode, the answers go in all directions and can lose all coherence: too much chance breaks the logical thread.</li>
+<li>In cold: almost identical answers (the most likely token almost always wins). Hot: very different answers each time.</li>
+</ol>
+<blockquote>
+<p>💡 <strong>To remember:</strong>there is no absolute “good” temperature — there is the right temperature<strong>for a given task</strong>. ⚠ Most consumer chatbots don't allow you to adjust the temperature directly, but the style guidelines produce a comparable effect.</p>
+</blockquote>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+</body>
+</html>

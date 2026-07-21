@@ -1,41 +1,36 @@
 # Applied AI Course
 
-Bilingual course served at `cours.spawnkit.ai`.
+Canonical bilingual course served at `cours.spawnkit.ai`.
 
-## Editions
+## Product routes
 
-- `/fr/`: 30-session French curriculum with course page, instructor guide, exercises, quiz, and slides for every session.
-- `/en/`: 129-lesson English academy across nine categories.
-- `/core/{fr,en}/{beginner,intermediate,advanced}.html`: shared inference-systems path covering tokenization, CPU vs GPU, quantization, and KV-cache optimization.
+- `/fr/` — canonical French path: 3 levels × 10 sessions × 5 supports.
+- `/en/` — structurally matched, checked-in English translation: 3 levels × 10 sessions × 5 supports.
+- `/systems/{fr,en}/session-01/course.html` — tokenizers and token budgets.
+- `/systems/{fr,en}/session-02/course.html` — CPU vs GPU and quantization.
+- `/systems/{fr,en}/session-03/course.html` — KV-cache sizing and optimization.
+- `/interactives/{tokenizer,cpu-gpu,quantization,kv-cache}.html` — dependency-free planning tools.
 
-The English categories link to the shared systems core through `english/systems-map.js`. This keeps one technical source of truth while preserving category-specific relevance.
+Legacy French material routes remain available. Existing files under `beginner/`, `intermediate/`, and `advanced/` are immutable and checked against `tests/fixtures/french-baseline.sha256` (300 files).
 
-## Commands
+## Development
 
 ```bash
 npm ci
-npm run build       # French documents, slides, quizzes, and systems core
-npm run audit       # deterministic corpus audit + reports
-npm test            # content, routing, locale, coverage, and 150-route sweep
-npm run verify      # build + audit + tests
-PORT=3480 node site/server.js
+npm run build       # offline; only canonical indexes and new systems artifacts
+npm test
+npm run audit
+npm run verify
 ```
 
-Health check:
+`npm run verify` checks exact course counts, locale links, responsive metadata, systems question/answer disclosures, interactive dependency boundaries, routes, and immutable French SHA-256 values.
 
-```bash
-curl -fsS http://127.0.0.1:3480/health
-```
+## Translation boundary
 
-## Quality evidence
+English HTML and Markdown are checked in. `scripts/generate-english-course.py` is a one-time translation tool with provider-specific persistent caches, retries, throttling, and protected code/URL/formula handling; it is never called by normal build, test, or serve. The default `google-batch` provider uses `translate.googleapis.com` through `google-translate-api-x`. `TRANSLATION_PROVIDER=argos` is an explicit local fallback, stored in a separate cache so fallback output cannot silently contaminate a Google regeneration.
 
-- Human audit: `COURSE_AUDIT.md`
-- Machine report: `reports/course-audit.json`
-- Corpus and curriculum assertions: `tests/course-quality.test.js`
-- HTTP and route assertions: `tests/server.test.js`
+The generated English corpus requires human editorial review. Structural tests and narrow French-marker heuristics do **not** constitute line-by-line translation approval or a full technical fact-check. Formula outputs in the interactives are transparent approximations, not capacity, benchmark, latency, cost, tokenizer, or quality guarantees.
 
-A structural green does not certify volatile model IDs, prices, benchmark numbers, or career claims. Those remain warning records until source-dated against provider or benchmark documentation.
+## Production
 
-## Deployment
-
-Production runs `site/server.js` on port `3480` behind the existing reverse proxy. Deploy an exact Git revision, run `npm ci`, `npm run verify`, restart the supervised `ai-course` process with `APP_REVISION=<git-sha>`, then verify `/health`, `/fr/`, `/en/`, and a systems deep link from the public hostname.
+`site/server.js` listens on `127.0.0.1:3480`. Deploy an exact Git revision, run `npm ci && npm run verify`, restart PM2 with `APP_REVISION=<exact-sha> --update-env`, then verify source, deployed checkout, `/health`, public health, representative FR/EN/systems routes, and browser console/layout at desktop and 390 px independently.

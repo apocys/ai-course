@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Teacher’s Guide — intermediate/session-04</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/intermediate/session-04/doc-prof/guide.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Intermediate 🟡 · Session 4</span>
+  <div class="kind">📝 Teacher's Guide</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/intermediate/session-04/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Trainer's Guide — Session 4 (Intermediate Level)</h1>
+<h2>RAG: give memory to the model</h2>
+<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Duration :</strong>2:00 a.m.<strong>Audience :</strong>professionals who have followed sessions 1 to 3 (embeddings, context window, prompting)<strong>Source module:</strong>Module 3, part 1</p>
+<hr>
+<h2>1. Educational objectives</h2>
+<p>At the end of the session, each participant should be able to:</p>
+<ol>
+<li><strong>Explain</strong>why the knowledge of an LLM (Large Language Model) is limited: frozen at the cut-off date, public only, stored in a compressed manner and with losses in the weights of the model.</li>
+<li><strong>Describe</strong>the principle of RAG (Retrieval-Augmented Generation): transform each question into an “open book exam”.</li>
+<li><strong>Draw</strong>the two pipelines: ingestion (offline) and query (online), with their respective stages.</li>
+<li><strong>Make chunking decisions</strong>: chunk size, overlap, cut on structure, entire tables.</li>
+<li><strong>Diagnose</strong>a RAG failure: distinguish a recovery error (bad chunks, missing document) from a generation error (model hallucination).</li>
+</ol>
+<hr>
+<h2>2. Prerequisites and materials</h2>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Participant prerequisites</td>
+<td>Session 1 (embeddings: meaning becomes geometry), Session 2-3 (context, prompting)</td>
+</tr>
+<tr>
+<td>Training material</td>
+<td>Video projector, session slides, interactive web page<code>webpage/index.html</code>(works offline)</td>
+</tr>
+<tr>
+<td>Participant material</td>
+<td>Laptop recommended for exercises 2 and 3 (paper possible)</td>
+</tr>
+<tr>
+<td>Documents to print</td>
+<td>Worksheet (1 per person), quiz (1 per person), 5 exit tickets</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check before the session:</strong>open<code>webpage/index.html</code>in a browser, test the RAG pipeline simulator and the chunking viewer. No internet connection required.</p>
+<hr>
+<h2>3. Timed course (120 minutes)</h2>
+<h3>Block A — The problem: a frozen memory (0:00 → 0:20, 20 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Slides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–0:05</td>
+<td>Home + express reminder Session 1: “meaning becomes geometry” (embeddings)</td>
+<td>1–3</td>
+</tr>
+<tr>
+<td>0:05–0:15</td>
+<td>The three limits of the memory of an LLM</td>
+<td>4–7</td>
+</tr>
+<tr>
+<td>0:15–0:20</td>
+<td>Mini-demo: question about a fictitious internal fact → the model cannot know</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trainer notes:</strong></p>
+<ul>
+<li>Open with a question to the group:<em>“If I ask a model how much leave you have left, what will they say? »</em>Expected answers: he doesn't know, or worse, he's making it up. Both cases illustrate the problem.</li>
+<li>Hammer them<strong>three limits</strong> :
+<ol>
+<li><strong>Frozen</strong>: knowledge stops on the training cut-off date (<em>knowledge cutoff</em>). Anything later does not exist for the model.</li>
+<li><strong>Public</strong>: the model was trained on public data. Your internal documents, contracts, procedures, tickets — never seen before.</li>
+<li><strong>With losses</strong>: even public knowledge is stored in a way<em>lossy</em>(compressed with losses) in weights. Analogy: the model has “read” Wikipedia but cannot recite it word for word — like you after reading a book ten years ago.</li>
+</ol>
+</li>
+<li>Central analogy to install now:<strong>closed memory exam vs open book exam</strong>. The LLM alone = student who takes the dissertation exam. The RAG = we give him the right to bring the right documents.</li>
+<li>Common pitfall: participants think that the<em>fine-tuning</em>(partial re-training) is the solution to inject knowledge. Note the objection on the board, come back to it at the end of block B: fine-tuning learns<em>behaviors</em>(style, format), not<em>facts</em>reliable and up to date; it is expensive and must be redone for each document update. The RAG updates the index in seconds.</li>
+</ul>
+<hr>
+<h3>Block B — The RAG principle and the two pipelines (0:20 → 0:55, 35 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Slides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:20–0:30</td>
+<td>RAG definition + overview of the two pipelines</td>
+<td>9–11</td>
+</tr>
+<tr>
+<td>0:30–0:40</td>
+<td>Ingestion pipeline (offline): slice → vectorize → index</td>
+<td>12–14</td>
+</tr>
+<tr>
+<td>0:40–0:50</td>
+<td>Query pipeline (inline): vectorize the question → retrieve k chunks → assemble the prompt → generate</td>
+<td>15–17</td>
+</tr>
+<tr>
+<td>0:50–0:55</td>
+<td>Interactive demo: pipeline simulator on web page</td>
+<td>17</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trainer notes:</strong></p>
+<ul>
+<li><strong>Define each term on first use</strong>— course rule:<ul>
+<li>RAG =<em>Retrieval-Augmented Generation</em>, Generation Augmented by Recovery.</li>
+<li>Chunk = document fragment (we will keep the English word, standard in the profession, by translating it once: “piece”).</li>
+<li>Embedding = vector embedding, seen in Session 1: a text becomes a point in a geometric space where proximity = similarity of meaning.</li>
+<li>Top-k = the k closest results (k is a number we choose, often 3 to 10 ⚠).</li>
+</ul>
+</li>
+<li><strong>Insist on the temporal separation of the two pipelines</strong> :
+<ul>
+<li><em>Ingestion</em>: is done<strong>once</strong>(then each time the documents are updated),<strong>offline</strong>, without user. This is the preparation of the library.</li>
+<li><em>Request</em>: is done<strong>to every question</strong>, <strong>online</strong>, in a few hundred milliseconds ⚠. This is the library consultation.</li>
+</ul>
+</li>
+<li>Diagram on the board (do it again by hand, even if it is in the slides — the gesture helps memorize):</li>
+</ul>
+<pre><code>INGESTION (hors ligne, une fois)
+Documents → Découpage en chunks → Embedding de chaque chunk → Index vectoriel
+
+REQUÊTE (en ligne, à chaque question)
+Question → Embedding de la question → Recherche des k chunks les plus proches
+        → Assemblage du prompt (instruction + chunks + question) → Génération
+</code></pre>
+<ul>
+<li><strong>Conceptual key point</strong>: the question and the chunks live in<em>the same geometric space</em>. This is why “search for chunks close to the question” makes sense. Link explicitly to Session 1.</li>
+<li>Concrete example to be carried out orally from start to finish:<em>“What is the teleworking policy for new hires? »</em>
+<ol>
+<li>The question becomes a vector.</li>
+<li>The index returns 4 chunks: two extracts from the internal regulations, an extract from the 2025 teleworking agreement, an extract from the onboarding guide.</li>
+<li>The assembled prompt: “Answer only from the following context. [4 chunks] Question: …”</li>
+<li>The template generates a response citing the telework agreement.</li>
+</ol>
+</li>
+<li><strong>Demo</strong>(5 min): project<code>webpage/index.html</code>, “Pipeline simulator” tab. Type a question, go through the 4 steps one by one. Ask the group to predict which chunks will come out before clicking.</li>
+</ul>
+<hr>
+<h3>Break (0:55 → 1:05, 10 mins)</h3>
+<hr>
+<h3>Block C — Chunking decisions and metadata (1:05 ​​→ 1:30, 25 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Slides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:05–1:15</td>
+<td>Chunking: size, overlap, structure, tables</td>
+<td>18–21</td>
+</tr>
+<tr>
+<td>1:15–1:20</td>
+<td>Metadata: source, section, date, access level</td>
+<td>22</td>
+</tr>
+<tr>
+<td>1:20–1:30</td>
+<td>Exercise 1 in pairs: strategy for cutting up a real document</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trainer notes:</strong></p>
+<ul>
+<li><strong>Chunking is the #1 quality lever of a RAG.</strong>Tell it like it is.</li>
+<li>The four decisions:<ol>
+<li><strong>Size</strong>: typically 300 to 800 tokens ⚠ (reminder: 1 token ≈ 0.75 words in English, a little less in French ⚠). Too small = the chunk loses its context (“he” — who is that, “he”?). Too big = the chunk mixes several subjects and its embedding becomes a fuzzy average.</li>
+<li><strong>Overlap</strong>: make the chunks overlap by 10 to 20% ⚠ so as not to cut information right at the border.</li>
+<li><strong>Cut on the structure</strong>: titles, sections, paragraphs — never in the middle of a sentence. A chunk = ideally a unit of meaning.</li>
+<li><strong>Whole tables</strong>: never cut a painting in two. A table row without its header is unreadable (example: “42 | 15% | yes” — what are we talking about?).</li>
+</ol>
+</li>
+<li>Analogy: divide a book into review cards. A good sheet is self-contained (understandable on its own), neither too short nor too long, and does not cut a conjugation table in two.</li>
+<li><strong>Metadata</strong>: each chunk carries a label —<em>source</em>(what document),<em>section</em>, <em>date</em>, <em>access level</em>. Three uses:<ul>
+<li><strong>Filtering</strong>before searching: “only search in HR documents after 2024”.</li>
+<li><strong>Quotes</strong>: The response can point to the source document — essential for trust and verification.</li>
+<li><strong>Security</strong>: a salesperson must not retrieve chunks from the payroll file. The filter by access level is done<strong>to recovery</strong>, not after generation.</li>
+</ul>
+</li>
+<li><strong>Exercise 1</strong>(10 min, pairs): see exercise sheet. Distribute the document extract provided. Circulate between pairs. Express debrief: 2 pairs present their division, compare the choices on the integrated table.</li>
+</ul>
+<hr>
+<h3>Block D — Hybrid search and failure modes (1:30 → 1:50, 20 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Slides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:30–1:38</td>
+<td>Hybrid search: vectors + keywords</td>
+<td>23–24</td>
+</tr>
+<tr>
+<td>1:38–1:48</td>
+<td>Failure Modes: Blame the recovery, not the model</td>
+<td>25–27</td>
+</tr>
+<tr>
+<td>1:48–1:50</td>
+<td>“Answer only from context” + elegant refusal</td>
+<td>28</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trainer notes:</strong></p>
+<ul>
+<li><strong>Hybrid search</strong>: embeddings capture the<em>sense</em>, but miss the<em>exact strings</em>. Striking example to give: search for “error REF-2024-8812” — semantically, this code “means nothing”, its embedding is close to any other code. A search by keywords (BM25 type, classic lexical search algorithm) finds it instantly. Other cases: rare proper names, product references, legal article numbers.<strong>Solution: combine the two</strong>and merge the results.</li>
+<li><strong>Failure Modes — the most important message of the session:</strong>when a RAG responds poorly, the reflex is to blame the model. In the majority of cases ⚠, this is the<em>recovery</em>which failed:<ol>
+<li><strong>Bad chunks recovered</strong>: the question was ambiguous, or the chunks were poorly cut, or k was too small. The model generates from off-topic context → off-topic response. The model did its job with bad ingredients.</li>
+<li><strong>Missing document</strong>: the information was never ingested. No model can find what is not in the index.</li>
+</ol>
+<ul>
+<li>Analogy: the cook (model) and the clerk (recovery). If the dish is a failure because the clerk brought salt instead of sugar, changing the cook will not solve anything.</li>
+<li>Practical consequence:<strong>always inspect the retrieved chunks before indicting the model.</strong>This is the first reflex for debugging a RAG.</li>
+</ul>
+</li>
+<li><strong>The framing instruction</strong>: “Answer only from the context provided. If the answer isn't there, say so. » Two effects:<ul>
+<li>Significantly reduces hallucinations (the model no longer fills with its internal memory).</li>
+<li>Allow it<strong>elegant refusal</strong>: “I cannot find this information in the documents provided” is a<em>Good</em>answer — infinitely better than a plausible invention. Say it explicitly: in a corporate RAG, an honest refusal is a success, not a failure.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3>Block E — Quiz, summary, exit tickets (1:50 → 2:00, 10 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:50–1:56</td>
+<td>Quiz (10 multiple choice questions, quick collective correction or independently)</td>
+</tr>
+<tr>
+<td>1:56–1:59</td>
+<td>Summary: the 5 ideas to remember</td>
+</tr>
+<tr>
+<td>1:59–2:00</td>
+<td>Exit tickets</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The 5 ideas to remember (to project or dictate):</strong></p>
+<ol>
+<li>The memory of an LLM is fixed, public and with losses → the RAG makes the exam “open book”.</li>
+<li>Two pipelines: ingestion (offline) and query (online).</li>
+<li>Chunking is lever #1: 300–800 tokens ⚠, overlap, structural cutting, entire tables.</li>
+<li>Hybrid = vectors (meaning) + keywords (exact codes).</li>
+<li>When RAG fails, suspect recovery first — inspect chunks before blaming the model.</li>
+</ol>
+<hr>
+<h2>4. Exit tickets (5 questions)</h2>
+<p>Distribute one ticket per participant (only one question each, rotating), answer in 1–2 sentences, pick up at exit. Objective: measure actual understanding, not grade.</p>
+<p><strong>Ticket 1.</strong>Name the three limits of knowing a language model alone, without RAG.<em>Expected: frozen on the cut-off date; only public; stored with losses in weight.</em></p>
+<p><strong>Ticket 2.</strong>What is the difference between ingestion pipeline and query pipeline? When does everyone execute?<em>Expected: ingestion = offline, preparation (slicing, embedding, indexing), once / with each update; query = inline, for each question (question embedding, retrieval, prompt assembly, generation).</em></p>
+<p><strong>Ticket 3.</strong>Why should you never cut an array in half when chunking? Give an example of what would happen.<em>Expected: a line separated from its header becomes unintelligible; ex. « 42 | 15%” without knowing what the columns represent.</em></p>
+<p><strong>Ticket 4.</strong>Your RAG gives a wrong answer. What is your first diagnostic reflex, and why?<em>Expected: inspect the recovered chunks; the most common cause is faulty retrieval (bad chunks or document missing from the index), not the model.</em></p>
+<p><strong>Ticket 5.</strong>Why do we combine vector search and keyword search (hybrid search)? Give an example of a query that vectors alone would miss.<em>Expected: vectors capture meaning but miss exact strings; ex. a product code “REF-2024-8812”, a rare proper name, an article number.</em></p>
+<hr>
+<h2>5. Anticipated difficulties and solutions</h2>
+<table>
+<thead>
+<tr>
+<th>Difficulty</th>
+<th>Parade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Why not just put all the documents in the prompt?” »</td>
+<td>Limited and expensive context window; quality which deteriorates with a very long context; cost per request. The RAG selects the relevant one.</td>
+</tr>
+<tr>
+<td>Confusing chunk embedding / question embedding</td>
+<td>Remember: same embedding model, same space. This is the condition for proximity to have meaning.</td>
+</tr>
+<tr>
+<td>“Fine-tuning would do the same”</td>
+<td>Fine-tuning = behavior, not actions; expensive; obsolete with each documentary update; no citations; no access control.</td>
+</tr>
+<tr>
+<td>Participants lost on “losy”</td>
+<td>Analogy of the book read ten years ago: we retain the idea, not the exact text.</td>
+</tr>
+<tr>
+<td>Over-optimism (“RAG solves hallucinations”)</td>
+<td>No: it reduces them with good framing, but poor recovery produces bad responses. The RAG shifts the problem to the quality of recovery.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>6. Extensions (if the group is fast)</h2>
+<ul>
+<li>Discuss the choice of k: small k = risk of missing the information; large k = noise in context and cost. Common values ​​3–10 ⚠.</li>
+<li>Evoke the<em>reranking</em>(re-ordering of chunks recovered by a second model) as a classic improvement — will be explored in depth in the following session.</li>
+<li>Open question: “Which documents from your company would you put in a RAG first, and what metadata would be critical?” »</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 8 — Create with AI: your creative studio</title>
+<style>
+  :root {
+    --ink: #1A2230;
+    --teal: #0F7A6C;
+    --amber: #B4612A;
+    --mint: #E9F6F3;
+    --paper: #F4F7F6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  header {
+    background: var(--ink);
+    color: var(--mint);
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  header h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); }
+  header p.sub { opacity: 0.85; margin-top: 0.5rem; }
+
+  nav.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    background: var(--ink);
+    padding: 0 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  nav.tabs button {
+    background: transparent;
+    color: var(--mint);
+    border: 2px solid var(--teal);
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  nav.tabs button:hover { background: rgba(15,122,108,0.35); }
+  nav.tabs button.active { background: var(--teal); color: #fff; }
+
+  main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+  section.panel { display: none; animation: fadeIn 0.35s ease; }
+  section.panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  h2 { color: var(--teal); margin-bottom: 0.4rem; font-size: 1.6rem; }
+  p.lead { margin-bottom: 1.4rem; color: #3d4757; }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 10px rgba(26,34,48,0.08);
+    margin-bottom: 1.3rem;
+  }
+  .card h3 { color: var(--ink); margin-bottom: 0.6rem; }
+
+  button.btn {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+    margin-top: 0.8rem;
+  }
+  button.btn:hover { background: #0c6357; transform: translateY(-2px); }
+  button.btn.secondary { background: var(--amber); }
+  button.btn.secondary:hover { background: #96501f; }
+
+  /* ===== Comparaison utiliser vs créer ===== */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+  .col-box {
+    border-radius: 14px;
+    padding: 1.3rem;
+  }
+  .col-use { background: var(--mint); border: 2px solid var(--teal); }
+  .col-create { background: #fdf0e6; border: 2px solid var(--amber); }
+  .col-box h3 { margin-bottom: 0.6rem; }
+  .col-box ul { list-style: none; }
+  .col-box li { padding: 0.35rem 0; padding-left: 1.5rem; position: relative; }
+  .col-box li::before { content: "→"; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  .col-create li::before { color: var(--amber); }
+
+  /* ===== Boucle I-P-C-I ===== */
+  .loop {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 0;
+  }
+  .loop-step {
+    background: var(--teal);
+    color: #fff;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+    min-width: 130px;
+    box-shadow: 0 2px 8px rgba(15,122,108,0.35);
+  }
+  .loop-step .num { font-size: 1.6rem; font-weight: 800; display: block; }
+  .loop-step small { opacity: 0.9; }
+  .loop-arrow { font-size: 1.8rem; color: var(--amber); font-weight: 800; }
+  .loop-step:nth-child(3) { background: var(--amber); box-shadow: 0 2px 8px rgba(180,97,42,0.35); }
+
+  /* ===== 5 ingrédients ===== */
+  .ingredients {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+  .ingredient {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1rem;
+    border-top: 5px solid var(--teal);
+    box-shadow: 0 2px 8px rgba(26,34,48,0.07);
+  }
+  .ingredient .emoji { font-size: 1.8rem; }
+  .ingredient h4 { color: var(--teal); margin: 0.3rem 0; }
+  .ingredient p { font-size: 0.9rem; color: #4a5563; }
+
+  /* ===== Callouts ===== */
+  .callout {
+    border-radius: 12px;
+    padding: 1.1rem 1.3rem;
+    margin: 0.8rem 0;
+    border-left: 6px solid var(--teal);
+    background: var(--mint);
+  }
+  .callout.warn { border-left-color: var(--amber); background: #fdf0e6; }
+  .callout strong { color: var(--ink); }
+
+  /* ===== Débat ===== */
+  .debate {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 640px) { .debate { grid-template-columns: 1fr; } }
+  .debate-side {
+    border-radius: 14px;
+    padding: 1.2rem;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(26,34,48,0.08);
+  }
+  .debate-side.pro { border-top: 6px solid var(--teal); }
+  .debate-side.con { border-top: 6px solid var(--amber); }
+  .debate-side h4 { margin-bottom: 0.5rem; }
+  .debate-side ul { margin-left: 1.1rem; }
+  .debate-side li { margin: 0.35rem 0; }
+
+  /* ===== Générateur de prompt ===== */
+  .promptbox {
+    background: var(--ink);
+    color: var(--mint);
+    border-radius: 12px;
+    padding: 1.2rem;
+    font-family: 'Courier New', monospace;
+    margin-top: 1rem;
+    min-height: 70px;
+    white-space: pre-wrap;
+  }
+  .field-row { margin: 0.6rem 0; }
+  .field-row label { display: block; font-weight: 600; margin-bottom: 0.2rem; }
+  .field-row input, .field-row select {
+    width: 100%;
+    padding: 0.55rem;
+    border: 2px solid #cfdcd9;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+
+  /* ===== Projet ===== */
+  .project {
+    background: linear-gradient(135deg, #16303f, #1d4457);
+    color: var(--mint);
+    border-radius: 16px;
+    padding: 1.6rem;
+  }
+  .project h3 { color: #fff; margin-bottom: 0.6rem; }
+  .project ol { margin-left: 1.2rem; margin-top: 0.5rem; }
+  .project li { margin: 0.4rem 0; }
+
+  footer {
+    text-align: center;
+    padding: 1.6rem;
+    color: #6b7684;
+    font-size: 0.9rem;
+    border-top: 1px solid #dde4e2;
+  }
+  .rule-chip {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-right: 0.4rem;
+  }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/beginner/session-08/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<header>
+  <span class="badge">Applied AI · Beginner Level 🟢</span>
+  <h1>Session 8 — Create with AI: your creative studio</h1>
+  <p class="sub">by Yann Isola · you are no longer a spectator, you become an artistic director 🎨</p>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-tab="intro">The studio</button>
+  <button data-tab="loop">The I-P-C-I loop</button>
+  <button data-tab="prompt">The creative prompt</button>
+  <button data-tab="debat">Who is the author?</button>
+  <button data-tab="regles">Honesty</button>
+  <button data-tab="projet">Mini-project</button>
+</nav>
+
+<main>
+  <!-- INTRO -->
+  <section class="panel active" id="intro">
+    <h2>Use AI ≠ create with AI</h2>
+    <p class="lead">In session 5, you saw that the AI ​​can draw, compose, write. Today we are changing roles: AI becomes your<strong>studio</strong>— but the artist is<strong>You</strong>.</p>
+    <div class="two-col">
+      <div class="col-box col-use">
+        <h3>🙂 Use</h3>
+        <ul>
+          <li>I ask, I take what comes out</li>
+          <li>Only one attempt</li>
+          <li>AI decides the outcome</li>
+          <li>“It’s nice” or “it’s a failure”</li>
+        </ul>
+      </div>
+      <div class="col-box col-create">
+        <h3>🎨 Create with</h3>
+        <ul>
+          <li>I give a<strong>direction</strong></li>
+          <li>I<strong>iterate</strong>several times</li>
+          <li>I make<strong>choice</strong>volunteers</li>
+          <li>I keep, I throw away, I start again</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>The studio rule:</strong>AI proposes, humans dispose. Your value is<em>taste</em>, there<em>direction</em>and the<em>sorting</em>. 🟢
+    </div>
+  </section>
+
+  <!-- LOOP -->
+  <section class="panel" id="loop">
+    <h2>The 4-stroke loop: I-P-C-I</h2>
+    <p class="lead">Creating with AI means looping until the result suits you.</p>
+    <div class="loop">
+      <div class="loop-step"><span class="num">1</span>Idea<br><small>What I mean</small></div>
+      <span class="loop-arrow">→</span>
+      <div class="loop-step"><span class="num">2</span>Prompt<br><small>My specific order</small></div>
+      <span class="loop-arrow">→</span>
+      <div class="loop-step"><span class="num">3</span>Critical<br><small>What is missing?</small></div>
+      <span class="loop-arrow">→</span>
+      <div class="loop-step"><span class="num">4</span>Iteration<br><small>I restart, improved</small></div>
+      <span class="loop-arrow">↺</span>
+    </div>
+    <div class="card">
+      <h3>Concrete example 🟢</h3>
+      <p><strong>Idea :</strong>a poster for the school concert.<br>
+      <strong>Prompt:</strong>“concert poster, retro 80s style, pink and blue neon, stylized guitar”.<br>
+      <strong>Critical :</strong>too busy, the title is unreadable.<br>
+      <strong>Iteration:</strong>“…darker background, leaves room at the top for the title.” → better!</p>
+    </div>
+    <div class="callout warn">
+      ⚠ <strong>Never stop at the first image.</strong>The first draft is a draft, not a work.</div>
+  </section>
+
+  <!-- PROMPT -->
+  <section class="panel" id="prompt">
+    <h2>Writing a creative prompt: the 5 ingredients</h2>
+    <p class="lead">A good prompt is like a recipe: you need the right ingredients.</p>
+    <div class="ingredients">
+      <div class="ingredient"><div class="emoji">🎯</div><h4>1. Subject</h4><p>What is it about? “a fox”</p></div>
+      <div class="ingredient"><div class="emoji">🖌️</div><h4>2. Style</h4><p>Watercolor, pixel art, photography…</p></div>
+      <div class="ingredient"><div class="emoji">🌙</div><h4>3. Atmosphere</h4><p>Joyful, mysterious, calm…</p></div>
+      <div class="ingredient"><div class="emoji">🔍</div><h4>4. Details</h4><p>Colors, decor, light…</p></div>
+      <div class="ingredient"><div class="emoji">⛓️</div><h4>5. Constraints</h4><p>Format, what we DO NOT want</p></div>
+    </div>
+
+    <div class="card" style="margin-top:1.4rem;">
+      <h3>🧪 Build your prompt</h3>
+      <div class="field-row"><label>Subject</label><input id="p-sujet" placeholder="a fox" oninput="buildPrompt()"></div>
+      <div class="field-row"><label>Style</label>
+        <select id="p-style" onchange="buildPrompt()">
+          <option value="">- choose -</option>
+          <option>watercolor</option><option>pixel art</option><option>comic</option><option>photo realistic</option>
+        </select>
+      </div>
+      <div class="field-row"><label>Atmosphere</label>
+        <select id="p-amb" onchange="buildPrompt()">
+          <option value="">- choose -</option>
+          <option>joyful</option><option>mysterious</option><option>calm</option><option>energetic</option>
+        </select>
+      </div>
+      <div class="field-row"><label>Details</label><input id="p-det" placeholder="in an autumn forest, golden light" oninput="buildPrompt()"></div>
+      <div class="field-row"><label>Constraints</label><input id="p-con" placeholder="square format, without text" oninput="buildPrompt()"></div>
+      <div class="promptbox" id="promptOut">Your prompt will appear here…</div>
+    </div>
+  </section>
+
+  <!-- DEBAT -->
+  <section class="panel" id="debat">
+    <h2>⚠ Who is the author of a work created with AI?</h2>
+    <p class="lead">It’s a real social debate — and the law is still changing. Listen to both sides before forming an opinion.</p>
+    <div class="debate">
+      <div class="debate-side pro">
+        <h4>🙋 “It’s the human being the author”</h4>
+        <ul>
+          <li>He’s the one who has the idea and the direction.</li>
+          <li>He chooses, sorts, retouches: he makes choices.</li>
+          <li>A camera does not make the photo “authorless.”</li>
+          <li>Without its taste, AI would not produce anything precise.</li>
+        </ul>
+      </div>
+      <div class="debate-side con">
+        <h4>🤖 “It’s not that simple”</h4>
+        <ul>
+          <li>The AI ​​learned from works by other artists.</li>
+          <li>Two people can get almost the same image.</li>
+          <li>Where does the idea end, where does the machine begin?</li>
+          <li>Many countries do not yet have clear laws.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout warn">
+      ⚠ <strong>Volatile content:</strong>copyright laws for AI works are evolving. What is true today may change tomorrow.</div>
+  </section>
+
+  <!-- REGLES -->
+  <section class="panel" id="regles">
+    <h2>The 3 rules of creative honesty</h2>
+    <p class="lead">Creating with AI is powerful. But with power comes responsibility. 🟢</p>
+    <div class="callout">
+      <span class="rule-chip">Rule 1</span> <strong>Say it.</strong>When you have used AI, mention it. It's not cheating if you're transparent.</div>
+    <div class="callout">
+      <span class="rule-chip">Rule 2</span> <strong>Respect the artists.</strong>Do not copy the style of a living artist without quoting him, or to pass yourself off as him.</div>
+    <div class="callout warn">
+      <span class="rule-chip" style="background:var(--amber)">Rule 3</span> <strong>Check before publishing.</strong>An AI image or text may contain errors, distorted faces, false information. Look before you share. ⚠</div>
+  </section>
+
+  <!-- PROJET -->
+  <section class="panel" id="projet">
+    <h2>Mini-project: “the customer’s order”</h2>
+    <div class="project">
+      <h3>🎬 Your mission (as a team)</h3>
+      <p>A “client” (another team, or the teacher) gives you a<strong>creative order</strong>: a poster, a song, a logo, a poem... It's up to you to create it by applying the loop<strong>I-P-C-I</strong>.</p>
+      <ol>
+        <li><strong>Idea</strong>— rephrase the command in your own words.</li>
+        <li><strong>Prompt</strong>— write it with the 5 ingredients.</li>
+        <li><strong>Critical</strong>— the customer gives 1 return.</li>
+        <li><strong>Iteration</strong>— improve, then present (2 min).</li>
+      </ol>
+      <p style="margin-top:0.8rem;">🏆 The best project is not the “prettiest” — it’s the one with the best<em>listened to the customer</em>And<em>iterated</em>.</p>
+    </div>
+    <div class="callout" style="margin-top:1rem;">
+      <strong>Version without screen:</strong>describe the result orally or draw it by hand. The method matters more than the tool. 🟢</div>
+  </section>
+</main>
+
+<footer>Applied AI — Session 8 · “Create with AI: your creative studio” · by Yann Isola 🎭</footer>
+
+<script>
+  document.querySelectorAll('nav.tabs button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+
+  function buildPrompt(){
+    var s = document.getElementById('p-sujet').value.trim();
+    var st = document.getElementById('p-style').value;
+    var a = document.getElementById('p-amb').value;
+    var d = document.getElementById('p-det').value.trim();
+    var c = document.getElementById('p-con').value.trim();
+    if(!s && !st && !a && !d && !c){
+      document.getElementById('promptOut').textContent = "Ton prompt apparaîtra ici…";
+      return;
+    }
+    var parts = [];
+    if(s) parts.push(s);
+    if(st) parts.push("style " + st);
+    if(a) parts.push("ambiance " + a);
+    if(d) parts.push(d);
+    if(c) parts.push(c);
+    document.getElementById('promptOut').textContent = "🎨 " + parts.join(", ");
+  }
+</script>
+</body>
+</html>

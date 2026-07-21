@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 7 — Multi-agents&amp;MCP | Applied AI</title>
+<style>
+:root{
+  --ink:#1A2230;
+  --teal:#0F7A6C;
+  --copper:#B4612A;
+  --teal-light:#E9F6F3;
+  --bg:#F4F7F6;
+  --white:#FFFFFF;
+  --radius:12px;
+  --shadow:0 2px 10px rgba(26,34,48,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--ink);color:var(--white);padding:28px 24px;text-align:center}
+header h1{font-size:1.7rem;margin-bottom:6px}
+header p{color:#B9C4CE;font-size:.95rem}
+header .badge{display:inline-block;background:var(--teal);color:#fff;font-size:.75rem;padding:3px 12px;border-radius:20px;margin-bottom:10px;letter-spacing:.5px}
+nav.tabs{display:flex;justify-content:center;gap:8px;background:var(--white);padding:12px;box-shadow:var(--shadow);position:sticky;top:0;z-index:50;flex-wrap:wrap}
+nav.tabs button{border:2px solid transparent;background:var(--teal-light);color:var(--ink);padding:10px 20px;border-radius:26px;cursor:pointer;font-size:.95rem;font-weight:600;transition:.2s}
+nav.tabs button:hover{border-color:var(--teal)}
+nav.tabs button.active{background:var(--teal);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 80px}
+section.tab-panel{display:none}
+section.tab-panel.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{color:var(--teal);margin-bottom:8px;font-size:1.35rem}
+h3{color:var(--ink);margin:18px 0 8px;font-size:1.05rem}
+.intro{background:var(--teal-light);border-left:5px solid var(--teal);padding:14px 18px;border-radius:0 var(--radius) var(--radius) 0;margin-bottom:22px;font-size:.95rem}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:20px}
+.principle{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px 22px;margin-bottom:22px;text-align:center;font-size:1.02rem}
+.principle strong{color:#7FD6C8}
+.btn{background:var(--teal);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{background:#9db7b3;cursor:not-allowed}
+.btn.copper{background:var(--copper)}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.pattern-picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pattern-picker button{border:2px solid #D7E2DF;background:#fff;color:var(--ink);padding:10px 18px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.9rem;transition:.2s}
+.pattern-picker button:hover{border-color:var(--teal)}
+.pattern-picker button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+/* Agent palette */
+.palette{display:flex;gap:10px;flex-wrap:wrap;padding:14px;background:var(--teal-light);border-radius:var(--radius);margin-bottom:18px;min-height:74px}
+.palette-label{width:100%;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--teal)}
+.agent-chip{display:flex;align-items:center;gap:7px;background:#fff;border:2px solid var(--teal);border-radius:26px;padding:8px 16px;font-weight:600;font-size:.88rem;cursor:grab;user-select:none;transition:.15s;box-shadow:var(--shadow)}
+.agent-chip:active{cursor:grabbing}
+.agent-chip.dragging{opacity:.4}
+.agent-chip .ico{font-size:1.15rem}
+.agent-chip.placed{cursor:default;border-color:#B9C4CE;opacity:.35;pointer-events:none}
+/* Board */
+.board-wrap{overflow-x:auto;margin-bottom:16px}
+.board{position:relative;background:#fff;border:2px dashed #C8D6D2;border-radius:var(--radius);padding:24px;min-height:340px;min-width:640px}
+.slot{position:absolute;width:150px;height:88px;border:2px dashed var(--copper);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:.72rem;color:var(--copper);font-weight:700;background:#FBF4EE;transition:.2s;padding:6px}
+.slot .role{text-transform:uppercase;letter-spacing:.5px}
+.slot .hint{font-weight:400;color:#B4612A;opacity:.75;margin-top:3px}
+.slot.over{background:#F5E3D3;border-style:solid;transform:scale(1.04)}
+.slot.filled{border-style:solid;border-color:var(--teal);background:var(--teal-light);color:var(--ink)}
+.slot.filled .hint{display:none}
+.slot .placed-agent{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.82rem;color:var(--ink)}
+.slot .placed-agent .ico{font-size:1.6rem}
+.slot.active-node{box-shadow:0 0 0 4px rgba(15,122,108,.35);transform:scale(1.06)}
+.slot.error-node{box-shadow:0 0 0 4px rgba(180,97,42,.4);border-color:var(--copper);background:#FBEFE6}
+svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+svg.wires path{stroke:#C8D6D2;stroke-width:2.5;fill:none}
+svg.wires path.lit{stroke:var(--teal);stroke-width:3.5}
+svg.wires path.err{stroke:var(--copper);stroke-width:3.5;stroke-dasharray:6 5}
+.packet{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;box-shadow:0 2px 8px rgba(15,122,108,.45);z-index:10;transition:none}
+.packet.err{background:var(--copper)}
+/* Journal */
+.journal{background:var(--ink);border-radius:var(--radius);padding:16px;max-height:240px;overflow-y:auto;font-family:"Consolas","Monaco",monospace;font-size:.82rem;color:#D8E4E1}
+.journal .line{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06);animation:fadeIn .3s ease}
+.journal .line .from{color:#7FD6C8;font-weight:700}
+.journal .line .arrow{color:#8899AA}
+.journal .line.errline{color:#F0B98D}
+.journal .line.sysline{color:#8899AA;font-style:italic}
+.journal:empty::before{content:"Le journal des messages s'affichera ici. Placez les agents puis lancez l'animation.";color:#66788A;font-style:italic}
+.status-msg{font-size:.88rem;font-weight:600;margin-bottom:10px;min-height:22px}
+.status-msg.ok{color:var(--teal)}
+.status-msg.warn{color:var(--copper)}
+/* Pattern info */
+.pattern-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.pattern-info .pi{background:var(--teal-light);border-radius:var(--radius);padding:12px 14px;font-size:.85rem}
+.pattern-info .pi b{color:var(--teal);display:block;margin-bottom:4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px}
+/* ===== MCP explorer ===== */
+.mcp-stage{position:relative;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 18px;margin-bottom:18px}
+.mcp-diagram{display:flex;align-items:stretch;justify-content:center;gap:0;flex-wrap:wrap}
+.mcp-box{border:3px solid #C8D6D2;border-radius:var(--radius);padding:18px 16px;text-align:center;cursor:pointer;transition:.2s;background:#fff;position:relative}
+.mcp-box:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 6px 16px rgba(15,122,108,.18)}
+.mcp-box.selected{border-color:var(--teal);background:var(--teal-light)}
+.mcp-box h4{font-size:1rem;margin-bottom:4px}
+.mcp-box .sub{font-size:.75rem;color:#5A6B7A}
+.mcp-box .ico{font-size:2rem;display:block;margin-bottom:6px}
+.mcp-host{flex:1.4;min-width:280px;border-color:var(--ink);padding:18px;display:flex;flex-direction:column;gap:12px}
+.mcp-host-label{text-align:center}
+.mcp-client-wrap{border:2px dashed var(--teal);border-radius:10px;padding:12px;background:var(--teal-light)}
+.mcp-link{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;min-width:120px}
+.mcp-link .wire{width:100%;height:4px;background:linear-gradient(90deg,var(--teal),var(--copper));border-radius:2px;position:relative;overflow:visible}
+.mcp-link .pulse{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;background:var(--teal);transform:translate(-50%,-50%);animation:slide 2.2s linear infinite;box-shadow:0 0 8px rgba(15,122,108,.6)}
+@keyframes slide{0%{left:0;background:var(--teal)}49%{left:100%;background:var(--teal)}50%{left:100%;background:var(--copper)}99%{left:0;background:var(--copper)}100%{left:0;background:var(--teal)}}
+.mcp-link .lbl{font-size:.7rem;color:#5A6B7A;margin-top:8px;text-align:center;font-weight:600}
+.mcp-server{flex:1;min-width:230px;border-color:var(--copper)}
+.mcp-detail{background:var(--teal-light);border-left:5px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0;padding:16px 18px;font-size:.92rem;min-height:90px;margin-bottom:18px;animation:fadeIn .3s ease}
+.mcp-detail h4{color:var(--teal);margin-bottom:6px}
+.mcp-detail ul{margin:8px 0 0 18px}
+.mcp-detail li{margin-bottom:4px}
+/* primitives */
+.prim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:18px}
+.prim-card{background:#fff;border:2px solid #D7E2DF;border-radius:var(--radius);padding:16px;cursor:pointer;transition:.2s;box-shadow:var(--shadow)}
+.prim-card:hover{border-color:var(--teal);transform:translateY(-3px)}
+.prim-card.open{border-color:var(--teal);background:var(--teal-light)}
+.prim-card h4{display:flex;align-items:center;gap:8px;font-size:1rem;color:var(--ink)}
+.prim-card .who{display:inline-block;background:var(--copper);color:#fff;font-size:.68rem;font-weight:700;padding:2px 10px;border-radius:12px;margin-top:8px;text-transform:uppercase;letter-spacing:.5px}
+.prim-card.open .who{background:var(--teal)}
+.prim-card .body{display:none;font-size:.85rem;margin-top:10px;color:#33414F}
+.prim-card.open .body{display:block;animation:fadeIn .25s ease}
+.prim-card .body code{background:var(--ink);color:#7FD6C8;padding:2px 7px;border-radius:5px;font-size:.8rem}
+.prim-card .clickme{font-size:.72rem;color:#8899AA;margin-top:8px}
+.prim-card.open .clickme{display:none}
+/* transports + catalogue */
+table.simple{width:100%;border-collapse:collapse;font-size:.88rem}
+table.simple th{background:var(--teal);color:#fff;padding:9px 12px;text-align:left}
+table.simple td{padding:9px 12px;border-bottom:1px solid #E2EAE8}
+table.simple tr:nth-child(even) td{background:var(--teal-light)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips span{background:var(--teal-light);border:1px solid var(--teal);color:var(--ink);border-radius:20px;padding:5px 14px;font-size:.82rem;font-weight:600}
+.warn-note{font-size:.8rem;color:var(--copper);margin-top:8px}
+/* quizlet */
+.quizlet .q{margin-bottom:14px}
+.quizlet .q p{font-weight:600;margin-bottom:8px}
+.quizlet .opts{display:flex;flex-direction:column;gap:6px}
+.quizlet .opts button{text-align:left;border:2px solid #D7E2DF;background:#fff;border-radius:8px;padding:9px 13px;cursor:pointer;font-size:.88rem;transition:.15s}
+.quizlet .opts button:hover{border-color:var(--teal)}
+.quizlet .opts button.good{border-color:var(--teal);background:var(--teal-light)}
+.quizlet .opts button.bad{border-color:var(--copper);background:#FBEFE6}
+.quizlet .expl{display:none;font-size:.84rem;background:var(--teal-light);border-radius:8px;padding:10px 12px;margin-top:8px}
+.quizlet .expl.show{display:block;animation:fadeIn .25s ease}
+footer{text-align:center;padding:24px;color:#7A8894;font-size:.82rem}
+@media(max-width:760px){
+  .board{min-height:380px}
+  .mcp-diagram{flex-direction:column}
+  .mcp-link{min-height:70px;min-width:0}
+  .mcp-link .wire{width:4px;height:50px;background:linear-gradient(180deg,var(--teal),var(--copper))}
+  .mcp-link .pulse{animation:slideV 2.2s linear infinite;left:50%;top:0}
+}
+@keyframes slideV{0%{top:0}49%{top:100%}50%{top:100%}99%{top:0}100%{top:0}}
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/intermediate/session-07/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+
+<header>
+  <div class="badge">APPLIED AI — LEVEL INTERMEDIATE — SESSION 7</div>
+  <h1>Multi-agents&amp;MCP</h1>
+  <p>From the lone agent to the team — and the universal socket that connects everything · Yann Isola</p>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-tab="tab-multi">🏗️ Multi-agent architectures</button>
+  <button data-tab="tab-mcp">🔌 MCP Explorer</button>
+  <button data-tab="tab-quiz">✅ Mini-quiz</button>
+</nav>
+
+<main>
+
+<!-- ============ TAB 1 : MULTI-AGENT ============ -->
+<section id="tab-multi" class="tab-panel active">
+  <div class="intro">
+    <strong>Order.</strong>Choose an architectural pattern, then<strong>swipe NewsRoom agents 📰</strong>in the copper dotted locations. When all roles are filled, run the animation to see<strong>messages circulate</strong>. The “💥Inject Error” button shows how each boss handles a Checker rejection.</div>
+
+  <div class="principle">“A single agent is an employee who does everything. A team of specialized agents is a<strong>business</strong>: each one has their role, their tools, their limits. »</div>
+
+  <div class="card">
+    <h2>1. Choose a pattern</h2>
+    <div class="pattern-picker" id="patternPicker">
+      <button data-pattern="pipeline" class="active">➡️ Pipeline (channel)</button>
+      <button data-pattern="orchestrator">🎛️ Orchestrator / performers</button>
+      <button data-pattern="debate">⚖️ Debate / consensus</button>
+    </div>
+    <div class="pattern-info" id="patternInfo"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Place agents</h2>
+    <div class="palette" id="palette">
+      <div class="palette-label">Agents available — drag them onto the board</div>
+    </div>
+    <div class="status-msg" id="boardStatus"></div>
+    <div class="board-wrap"><div class="board" id="board">
+      <svg class="wires" id="wires"></svg>
+    </div></div>
+    <div class="controls">
+      <button class="btn" id="btnRun" disabled>▶ Start animation</button>
+      <button class="btn copper" id="btnErr" disabled>💥 Inject an error</button>
+      <button class="btn ghost" id="btnReset">↺ Reset</button>
+      <button class="btn ghost" id="btnAuto">✨ Automatic placement</button>
+    </div>
+    <h3>Message log</h3>
+    <div class="journal" id="journal"></div>
+  </div>
+
+  <div class="card">
+    <h2>To compare between patterns</h2>
+    <ul style="margin-left:20px;font-size:.92rem">
+      <li><strong>Who decides the path?</strong>Pipeline: the developer (fixed). Orchestrator: the central (dynamic) agent. Debate: the judge decides at the end.</li>
+      <li><strong>Number of messages:</strong>count them in the log — the orchestrator exchanges more (everything goes through the leader).</li>
+      <li><strong>Error handling:</strong>the pipeline must provide a<em>go back</em>; the orchestrator<em>reassigns</em>; the debate restarts a round.</li>
+      <li><strong>The supervisor</strong>(4th pattern, not simulated here) is added<em>over</em>any of the three: he observes, validates, interrupts. Orchestrator = distributes the work; supervisor = quality control&amp;security.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TAB 2 : MCP ============ -->
+<section id="tab-mcp" class="tab-panel">
+  <div class="intro">
+    <strong>MCP = Model Context Protocol</strong>(model context protocol): a universal standard for connecting AI (artificial intelligence) models to their tools and data sources —<strong>“the USB of AI”</strong>. Offered at the end of 2024 ⚠ by Anthropic, published as an open standard. Click on each component of the diagram, then explore the 3 primitives.</div>
+
+  <div class="principle">Without standard: N models × M tools =<strong>N × M integrations</strong>custom made. With MCP:<strong>N+M connectors</strong>. Like USB (Universal Serial Bus): one socket, one protocol, everything connects.</div>
+
+  <div class="card">
+    <h2>1. Architecture: Host ↔ Client ↔ Server<span style="font-size:.75rem;color:#7A8894">(click on each block)</span></h2>
+    <div class="mcp-stage">
+      <div class="mcp-diagram">
+        <div class="mcp-box mcp-host" data-mcp="host">
+          <div class="mcp-host-label">
+            <span class="ico">🖥️</span>
+            <h4>HOST (host)</h4>
+            <div class="sub">Your app — where the model lives</div>
+          </div>
+          <div class="mcp-client-wrap mcp-box" data-mcp="client" style="border-width:2px">
+            <span class="ico" style="font-size:1.5rem">🔌</span>
+            <h4 style="font-size:.9rem">MCP CUSTOMER</h4>
+            <div class="sub">The connector — 1 client ↔ 1 server</div>
+          </div>
+        </div>
+        <div class="mcp-link">
+          <div class="wire"><div class="pulse"></div></div>
+          <div class="lbl">transportation :<br>stdio (local) or HTTP+SSE (remote)</div>
+        </div>
+        <div class="mcp-box mcp-server" data-mcp="server">
+          <span class="ico">🧰</span>
+          <h4>MCP SERVER</h4>
+          <div class="sub">Presentation: Tools · Resources · Prompts<br>(e.g. GitHub server, filesystem…)</div>
+        </div>
+      </div>
+    </div>
+    <div class="mcp-detail" id="mcpDetail">
+      <h4>👆 Click on a block in the diagram</h4>Complete analogy: the host is the<strong>computer</strong>, the customer is the<strong>USB port</strong>, the server is<strong>peripheral</strong>.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. The 3 primitives — who has the hand?<span style="font-size:.75rem;color:#7A8894">(click on each card)</span></h2>
+    <div class="prim-grid" id="primGrid">
+      <div class="prim-card" data-prim="tools">
+        <h4>🔧 Tools</h4>
+        <span class="who">Invoked by THE MODEL</span>
+        <div class="clickme">Click for details…</div>
+        <div class="body">Of the<strong>executable actions</strong>— this is the tool calling of Session 5, standardized. The model decides<em>When</em>call them, during its loop (Session 6).<ul style="margin:8px 0 0 16px">
+            <li>Example (GitHub server):<code>créer_issue(titre, corps)</code></li>
+            <li>Example (database server):<code>exécuter_requête(sql)</code></li>
+            <li>⚠️ Mandatory safeguards for irreversible actions (Sessions 5–6): the standard does not exempt any.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="prim-card" data-prim="resources">
+        <h4>📚 Resources</h4>
+        <span class="who">APP-controlled</span>
+        <div class="clickme">Click for details…</div>
+        <div class="body">Of the<strong>data read</strong>that the host chooses to inject into the context of the model — the spirit of RAG (Retrieval-Augmented Generation, Session 4).<ul style="margin:8px 0 0 16px">
+            <li>Example: the content of<code>README.md</code>of a deposit</li>
+            <li>Example: the list of active CRM (Customer Relationship Management) customers</li>
+            <li>Key difference with a Tool in reading: here, it is<em>the app</em>who decides what to show, not the model.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="prim-card" data-prim="prompts">
+        <h4>📋 Prompts (prompt templates)</h4>
+        <span class="who">Chosen by USER</span>
+        <div class="clickme">Click for details…</div>
+        <div class="body">Of the<strong>ready-to-use prompts</strong>, configurable, which the user selects from a host menu.<ul style="margin:8px 0 0 16px">
+            <li>Example: “Analyze this pull request according to our standards”</li>
+            <li>Example: “Analyze this customer complaint according to our compliance grid”</li>
+            <li>Interest: capitalize on the team's good prompts, instead of everyone reinventing their own.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mcp-detail" style="min-height:0">
+      <strong>The point that differentiates everything: who has the hand.</strong>Tools → the model decides to act · Resources → the application decides what to show · Prompts → the user chooses from a menu. Three primitives, three triggers.</div>
+  </div>
+
+  <div class="card">
+    <h2>3. The two transports</h2>
+    <table class="simple">
+      <tr><th>Transportation</th><th>Or ?</th><th>How ?</th><th>Typical case</th></tr>
+      <tr><td><strong>stdio</strong>(standard input/output, standard input/output)</td><td>Local</td><td>The server is a host-initiated process; dialog via system input/output</td><td>Filesystem server on your workstation</td></tr>
+      <tr><td><strong>HTTP+SSE</strong>(HyperText Transfer Protocol + Server-Sent Events, events sent by the server)</td><td>Remote</td><td>Through the network; the server can push events to the client</td><td>Enterprise MCP server, shared by teams</td></tr>
+    </table>
+    <p class="warn-note">⚠ Remote transport is evolving (“streamable HTTP” variants). Stable mnemonic:<strong>stdio = local · HTTP = remote</strong>.</p>
+  </div>
+
+  <div class="card">
+    <h2>4. The ecosystem: use yourself before coding ⚠</h2>
+    <p style="font-size:.92rem">MCP servers available off the shelf (indicative list — the ecosystem grows every week ⚠):</p>
+    <div class="chips">
+      <span>📁filesystem</span><span>🗄️ PostgreSQL / SQLite</span><span>🔍 web search</span>
+      <span>🐙 GitHub</span><span>💬Slack</span><span>🌐 browser</span><span>📅 calendars</span><span>📧 email</span>
+    </div>
+    <h3>And for YOUR business logic: write your server</h3>
+    <pre style="background:#1A2230;color:#D8E4E1;border-radius:10px;padding:14px;font-size:.8rem;overflow-x:auto"><code>serveur = nouveau ServeurMCP("crm-interne")
+
+serveur.tool("chercher_client",
+  description: "Recherche un client par nom ou e-mail",
+  schéma: { requete: string },
+  exécution: (args) =&gt; crm.chercher(args.requete))
+
+serveur.resource("crm://clients/actifs",
+  description: "Liste des clients actifs",
+  lecture: () =&gt; crm.listeActifs())
+
+serveur.démarrer(transport: stdio)</code></pre>
+    <p style="font-size:.88rem;margin-top:10px">Each<code style="background:#E9F6F3;padding:2px 6px;border-radius:5px">tool</code>= exactly the tool definition from Session 5 (name, description, diagram). Writing<strong>once</strong>→ all your hosts benefit: this is the N+M gain.</p>
+  </div>
+</section>
+
+<!-- ============ TAB 3 : QUIZ ============ -->
+<section id="tab-quiz" class="tab-panel">
+  <div class="intro"><strong>Check your achievements</strong>— 4 quick questions. Click on an answer to see the correction immediately.</div>
+  <div class="card quizlet" id="quizlet"></div>
+</section>
+
+</main>
+
+<footer>Applied AI — Session 7 · Multi-agents&amp;MCP · Yann Isola · Page 100% offline</footer>
+
+<script>
+/* ================= Onglets ================= */
+document.querySelectorAll('nav.tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('section.tab-panel').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.tab).classList.add('active');
+  });
+});
+
+/* ================= Données ================= */
+const AGENTS = {
+  chercheur:   {ico:'🔍', name:'Chercheur',    desc:'recherche web, lecture'},
+  redacteurA:  {ico:'✍️', name:'Rédacteur A',  desc:'aucun outil'},
+  redacteurB:  {ico:'🖋️', name:'Rédacteur B',  desc:'aucun outil'},
+  verificateur:{ico:'🕵️', name:'Vérificateur', desc:'recherche (contre-vérif.)'},
+  publieur:    {ico:'📣', name:'Publieur',     desc:'publication (irréversible !)'},
+  orchestrateur:{ico:'🎛️', name:'Orchestrateur',desc:'décompose · délègue · assemble'},
+  juge:        {ico:'⚖️', name:'Juge',         desc:'compare et tranche'}
+};
+
+/* Emplacements : positions en % du plateau (left, top), rôle attendu */
+const PATTERNS = {
+  pipeline: {
+    label:'➡️ Pipeline (chaîne)',
+    info:[
+      ['Qui décide du flux ?','Le développeur — chemin fixé d\u2019avance (chaîne de montage).'],
+      ['Force','Simple, prévisible, débogable : chaque livrable intermediate est inspectable.'],
+      ['Faiblesse','Rigide : un rejet impose un retour en arrière, que le pipeline pur ne prévoit pas.'],
+      ['Cas type','Traitement de factures : extraction → normalisation → vérification → enregistrement.']
+    ],
+    agents:['chercheur','redacteurA','verificateur','publieur'],
+    slots:[
+      {id:'s0', x:2,  y:38, role:'chercheur',   label:'Étape 1 — cherche'},
+      {id:'s1', x:28, y:38, role:'redacteurA',  label:'Étape 2 — rédige'},
+      {id:'s2', x:54, y:38, role:'verificateur',label:'Étape 3 — vérifie'},
+      {id:'s3', x:80, y:38, role:'publieur',    label:'Étape 4 — publie'}
+    ],
+    wires:[['s0','s1'],['s1','s2'],['s2','s3']],
+    run:[
+      {t:'sys', txt:'Mission : « synthèse stablecoins de 500 mots, sourcée, vérifiée, publiée »'},
+      {from:'s0', to:'s1', txt:'5 sources fiables trouvées + extraits cités'},
+      {from:'s1', to:'s2', txt:'brouillon de 500 mots structuré'},
+      {from:'s2', to:'s3', txt:'✅ vérifié : aucune erreur factuelle'},
+      {t:'sys', txt:'✋ Garde-fou : validation humaine avant publication (action irréversible)…'},
+      {t:'sys', txt:'📣 Publieur : synthèse publiée. Pipeline terminé — 3 messages, chemin fixe.'}
+    ],
+    runErr:[
+      {t:'sys', txt:'Mission lancée — cette fois le Vérificateur va trouver un problème…'},
+      {from:'s0', to:'s1', txt:'5 sources trouvées (dont une douteuse…)'},
+      {from:'s1', to:'s2', txt:'brouillon de 500 mots'},
+      {from:'s2', to:'s1', err:true, txt:'⛔ REJET : le chiffre du paragraphe 2 contredit la source 3 → retour au Rédacteur'},
+      {from:'s1', to:'s2', txt:'brouillon corrigé (chiffre rectifié, source citée)'},
+      {from:'s2', to:'s3', txt:'✅ vérifié après correction'},
+      {t:'sys', txt:'Leçon : le pipeline pur est linéaire — le retour en arrière doit être PRÉVU par le développeur.'}
+    ]
+  },
+  orchestrator: {
+    label:'🎛️ Orchestrateur / exécutants',
+    info:[
+      ['Qui décide du flux ?','L\u2019orchestrateur — décomposition décidée À L\u2019EXÉCUTION (chef de projet).'],
+      ['Force','Flexible ; sous-tâches parallélisables ; s\u2019adapte à chaque mission.'],
+      ['Faiblesse','Goulot d\u2019étranglement et point de défaillance unique : s\u2019il décompose mal, tout rate.'],
+      ['Cas type','« Dossier complet sur l\u2019entreprise X » : la décomposition dépend du cas.']
+    ],
+    agents:['orchestrateur','chercheur','redacteurA','verificateur'],
+    slots:[
+      {id:'o',  x:38, y:6,  role:'orchestrateur', label:'Chef — décompose'},
+      {id:'w1', x:6,  y:58, role:'chercheur',     label:'Exécutant 1'},
+      {id:'w2', x:38, y:58, role:'redacteurA',    label:'Exécutant 2'},
+      {id:'w3', x:70, y:58, role:'verificateur',  label:'Exécutant 3'}
+    ],
+    wires:[['o','w1'],['o','w2'],['o','w3']],
+    run:[
+      {t:'sys', txt:'Mission reçue. L\u2019orchestrateur décompose : (1) sourcer, (2) rédiger, (3) vérifier.'},
+      {from:'o', to:'w1', txt:'sous-tâche : « trouve 5 sources fiables sur les stablecoins »'},
+      {from:'w1', to:'o', txt:'5 sources livrées'},
+      {from:'o', to:'w2', txt:'sous-tâche : « rédige 500 mots à partir de ces sources »'},
+      {from:'w2', to:'o', txt:'brouillon livré'},
+      {from:'o', to:'w3', txt:'sous-tâche : « vérifie ce brouillon contre les sources »'},
+      {from:'w3', to:'o', txt:'✅ conforme'},
+      {t:'sys', txt:'L\u2019orchestrateur assemble et conclut. 6 messages — tout passe par le chef.'}
+    ],
+    runErr:[
+      {t:'sys', txt:'Même mission — le Vérificateur va signaler un problème.'},
+      {from:'o', to:'w1', txt:'sous-tâche : sourcer'},
+      {from:'w1', to:'o', txt:'5 sources livrées'},
+      {from:'o', to:'w2', txt:'sous-tâche : rédiger'},
+      {from:'w2', to:'o', txt:'brouillon livré'},
+      {from:'o', to:'w3', txt:'sous-tâche : vérifier'},
+      {from:'w3', to:'o', err:true, txt:'⛔ erreur factuelle détectée au paragraphe 2'},
+      {t:'sys', txt:'L\u2019orchestrateur DÉCIDE de la reprise : il réassigne la rédaction avec l\u2019objection jointe.'},
+      {from:'o', to:'w2', txt:'reprise : « corrige le §2, voici l\u2019objection du Vérificateur »'},
+      {from:'w2', to:'o', txt:'brouillon corrigé'},
+      {from:'o', to:'w3', txt:'re-vérification'},
+      {from:'w3', to:'o', txt:'✅ conforme'},
+      {t:'sys', txt:'Leçon : ici, personne n\u2019a codé le chemin de reprise — l\u2019orchestrateur l\u2019a décidé à l\u2019exécution.'}
+    ]
+  },
+  debate: {
+    label:'⚖️ Débat / consensus',
+    info:[
+      ['Qui décide du flux ?','Le juge (ou un vote) — après des productions INDÉPENDANTES.'],
+      ['Force','Fiabilité par recoupement : deux agents hallucinent rarement pareil. Les divergences = de l\u2019information.'],
+      ['Faiblesse','Coût multiplié par le nombre de débatteurs — à réserver aux décisions à fort enjeu.'],
+      ['Cas type','Validation d\u2019une analyse réglementaire avant envoi au régulateur.']
+    ],
+    agents:['redacteurA','redacteurB','juge'],
+    slots:[
+      {id:'a', x:4,  y:12, role:'redacteurA', label:'Débatteur A'},
+      {id:'b', x:4,  y:64, role:'redacteurB', label:'Débatteur B'},
+      {id:'j', x:62, y:38, role:'juge',       label:'Juge — tranche'}
+    ],
+    wires:[['a','j'],['b','j']],
+    run:[
+      {t:'sys', txt:'Question à fort enjeu : « cette clause est-elle conforme à notre politique ? » Deux analyses INDÉPENDANTES.'},
+      {from:'a', to:'j', txt:'analyse A : conforme, sous réserve de la durée de préavis'},
+      {from:'b', to:'j', txt:'analyse B : conforme, sous réserve de la durée de préavis'},
+      {t:'sys', txt:'⚖️ Convergence des deux analyses indépendantes → confiance élevée. Le juge valide.'},
+      {t:'sys', txt:'Coût : 2× les appels. Justifié quand le coût d\u2019une erreur dépasse largement celui des appels.'}
+    ],
+    runErr:[
+      {t:'sys', txt:'Même question — cette fois les analyses DIVERGENT.'},
+      {from:'a', to:'j', txt:'analyse A : clause conforme'},
+      {from:'b', to:'j', err:true, txt:'analyse B : ⛔ clause NON conforme (plafond de responsabilité)'},
+      {t:'sys', txt:'⚖️ Divergence détectée. Le juge n\u2019invente pas : il ESCALADE à l\u2019humain avec les deux argumentaires.'},
+      {t:'sys', txt:'Leçon : la divergence n\u2019est pas un échec — c\u2019est un détecteur d\u2019incertitude. C\u2019est exactement ce qu\u2019on achète.'}
+    ]
+  }
+};
+
+/* ================= État ================= */
+let currentPattern = 'pipeline';
+let placements = {};   // slotId -> agentId
+let animating = false;
+
+const board = document.getElementById('board');
+const wiresSvg = document.getElementById('wires');
+const palette = document.getElementById('palette');
+const journal = document.getElementById('journal');
+const boardStatus = document.getElementById('boardStatus');
+const btnRun = document.getElementById('btnRun');
+const btnErr = document.getElementById('btnErr');
+
+/* ================= Rendu ================= */
+function renderPatternInfo(){
+  const p = PATTERNS[currentPattern];
+  document.getElementById('patternInfo').innerHTML =
+    p.info.map(([k,v])=>`<div class="pi"><b>${k}</b>${v}</div>`).join('');
+}
+
+function renderPalette(){
+  const p = PATTERNS[currentPattern];
+  palette.innerHTML = '<div class="palette-label">Agents disponibles — glissez-les sur le plateau</div>';
+  p.agents.forEach(aid=>{
+    const a = AGENTS[aid];
+    const chip = document.createElement('div');
+    chip.className = 'agent-chip';
+    chip.draggable = true;
+    chip.dataset.agent = aid;
+    chip.title = a.desc;
+    chip.innerHTML = `<span class="ico">${a.ico}</span>${a.name}`;
+    if(Object.values(placements).includes(aid)) chip.classList.add('placed');
+    chip.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', aid);
+      chip.classList.add('dragging');
+    });
+    chip.addEventListener('dragend', ()=>chip.classList.remove('dragging'));
+    palette.appendChild(chip);
+  });
+}
+
+function renderBoard(){
+  board.querySelectorAll('.slot').forEach(s=>s.remove());
+  const p = PATTERNS[currentPattern];
+  p.slots.forEach(sl=>{
+    const d = document.createElement('div');
+    d.className = 'slot';
+    d.id = 'slot-'+sl.id;
+    d.style.left = sl.x+'%';
+    d.style.top = sl.y+'%';
+    d.dataset.slot = sl.id;
+    fillSlot(d, sl);
+    d.addEventListener('dragover', e=>{e.preventDefault(); d.classList.add('over');});
+    d.addEventListener('dragleave', ()=>d.classList.remove('over'));
+    d.addEventListener('drop', e=>{
+      e.preventDefault(); d.classList.remove('over');
+      const aid = e.dataTransfer.getData('text/plain');
+      tryPlace(sl, aid);
+    });
+    board.appendChild(d);
+  });
+  drawWires();
+  updateControls();
+}
+
+function fillSlot(d, sl){
+  const aid = placements[sl.id];
+  if(aid){
+    const a = AGENTS[aid];
+    d.classList.add('filled');
+    d.innerHTML = `<div class="placed-agent"><span class="ico">${a.ico}</span><strong>${a.name}</strong><span style="font-size:.62rem;color:#5A6B7A">${sl.label}</span></div>`;
+  } else {
+    d.classList.remove('filled');
+    d.innerHTML = `<span class="role">${sl.label}</span><span class="hint">déposez ici : ${AGENTS[sl.role].name}</span>`;
+  }
+}
+
+function tryPlace(sl, aid){
+  if(animating) return;
+  if(!aid || !AGENTS[aid]) return;
+  if(aid !== sl.role){
+    setStatus(`❌ ${AGENTS[aid].name} n'est pas fait pour ce rôle (« ${sl.label} »). Indice : lisez le pointillé. Rappel : chaque agent a SA mission — séparation des responsabilités !`, 'warn');
+    return;
+  }
+  // retirer l'agent d'un autre slot éventuel
+  Object.keys(placements).forEach(k=>{ if(placements[k]===aid) delete placements[k]; });
+  placements[sl.id] = aid;
+  setStatus(`✅ ${AGENTS[aid].name} placé — ${sl.label}.`, 'ok');
+  renderPalette();
+  renderBoard();
+}
+
+function slotCenter(slotId){
+  const el = document.getElementById('slot-'+slotId);
+  const b = board.getBoundingClientRect();
+  const r = el.getBoundingClientRect();
+  return {x: r.left - b.left + r.width/2, y: r.top - b.top + r.height/2};
+}
+
+function drawWires(litPair, isErr){
+  const p = PATTERNS[currentPattern];
+  wiresSvg.innerHTML = '';
+  wiresSvg.setAttribute('viewBox', `0 0 ${board.clientWidth} ${board.clientHeight}`);
+  p.wires.forEach(([a,b])=>{
+    const ca = slotCenter(a), cb = slotCenter(b);
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const mx = (ca.x+cb.x)/2;
+    path.setAttribute('d', `M ${ca.x} ${ca.y} C ${mx} ${ca.y}, ${mx} ${cb.y}, ${cb.x} ${cb.y}`);
+    if(litPair && ((litPair[0]===a&&litPair[1]===b)||(litPair[0]===b&&litPair[1]===a))){
+      path.classList.add(isErr?'err':'lit');
+    }
+    wiresSvg.appendChild(path);
+  });
+}
+
+function updateControls(){
+  const p = PATTERNS[currentPattern];
+  const complete = p.slots.every(sl=>placements[sl.id]);
+  btnRun.disabled = !complete || animating;
+  btnErr.disabled = !complete || animating;
+  if(complete && !animating) setStatus('🏗️ Équipe au complet — lancez l\u2019animation !', 'ok');
+}
+
+function setStatus(msg, cls){
+  boardStatus.textContent = msg;
+  boardStatus.className = 'status-msg ' + (cls||'');
+}
+
+function log(html, cls){
+  const d = document.createElement('div');
+  d.className = 'line ' + (cls||'');
+  d.innerHTML = html;
+  journal.appendChild(d);
+  journal.scrollTop = journal.scrollHeight;
+}
+
+/* ================= Animation ================= */
+function animatePacket(fromId, toId, isErr){
+  return new Promise(resolve=>{
+    const ca = slotCenter(fromId), cb = slotCenter(toId);
+    const pk = document.createElement('div');
+    pk.className = 'packet' + (isErr?' err':'');
+    pk.textContent = isErr ? '⛔' : '✉️';
+    board.appendChild(pk);
+    drawWires([fromId,toId], isErr);
+    const fromEl = document.getElementById('slot-'+fromId);
+    const toEl = document.getElementById('slot-'+toId);
+    fromEl.classList.add(isErr?'error-node':'active-node');
+    const dur = 1100;
+    const t0 = performance.now();
+    const mx = (ca.x+cb.x)/2;
+    function bez(t){
+      // cubic bezier: P0=ca, P1=(mx,ca.y), P2=(mx,cb.y), P3=cb
+      const u = 1-t;
+      return {
+        x: u*u*u*ca.x + 3*u*u*t*mx + 3*u*t*t*mx + t*t*t*cb.x,
+        y: u*u*u*ca.y + 3*u*u*t*ca.y + 3*u*t*t*cb.y + t*t*t*cb.y
+      };
+    }
+    function step(now){
+      const t = Math.min(1,(now-t0)/dur);
+      const pt = bez(t);
+      pk.style.left = (pt.x-13)+'px';
+      pk.style.top = (pt.y-13)+'px';
+      if(t<1) requestAnimationFrame(step);
+      else {
+        pk.remove();
+        fromEl.classList.remove('active-node','error-node');
+        toEl.classList.add(isErr?'error-node':'active-node');
+        setTimeout(()=>{
+          toEl.classList.remove('active-node','error-node');
+          drawWires();
+          resolve();
+        }, 350);
+      }
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+async function runSequence(seq){
+  animating = true;
+  updateControls();
+  journal.innerHTML = '';
+  for(const step of seq){
+    if(step.t === 'sys'){
+      log(`— ${step.txt}`, 'sysline');
+      await new Promise(r=>setTimeout(r, 900));
+    } else {
+      const fromA = AGENTS[placements[step.from]];
+      const toA = AGENTS[placements[step.to]];
+      log(`<span class="from">${fromA.ico} ${fromA.name}</span> <span class="arrow">→</span> <span class="from">${toA.ico} ${toA.name}</span> : ${step.txt}`, step.err?'errline':'');
+      await animatePacket(step.from, step.to, !!step.err);
+      await new Promise(r=>setTimeout(r, 250));
+    }
+  }
+  log('— ✅ Fin de la simulation.', 'sysline');
+  animating = false;
+  updateControls();
+}
+
+btnRun.addEventListener('click', ()=>runSequence(PATTERNS[currentPattern].run));
+btnErr.addEventListener('click', ()=>runSequence(PATTERNS[currentPattern].runErr));
+
+document.getElementById('btnReset').addEventListener('click', ()=>{
+  if(animating) return;
+  placements = {};
+  journal.innerHTML = '';
+  setStatus('Plateau réinitialisé — replacez les agents.', '');
+  renderPalette(); renderBoard();
+});
+
+document.getElementById('btnAuto').addEventListener('click', ()=>{
+  if(animating) return;
+  const p = PATTERNS[currentPattern];
+  placements = {};
+  p.slots.forEach(sl=>placements[sl.id]=sl.role);
+  setStatus('✨ Placement automatique effectué — observez qui va où, puis lancez.', 'ok');
+  renderPalette(); renderBoard();
+});
+
+document.getElementById('patternPicker').querySelectorAll('button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    if(animating) return;
+    document.getElementById('patternPicker').querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    currentPattern = b.dataset.pattern;
+    placements = {};
+    journal.innerHTML = '';
+    setStatus('Nouveau patron sélectionné — placez les agents.', '');
+    renderPatternInfo(); renderPalette(); renderBoard();
+  });
+});
+
+window.addEventListener('resize', ()=>drawWires());
+
+/* ================= MCP explorer ================= */
+const MCP_DETAILS = {
+  host: `<h4>🖥️ HÔTE (host) — votre application</h4>
+    C'est l'application où <strong>vit le modèle</strong> : Claude Desktop, un IDE (Integrated Development Environment, environnement de développement intégré), votre application NewsRoom…
+    <ul><li>Il <strong>décide quels serveurs brancher</strong> et applique les autorisations.</li>
+    <li>Il contient un client MCP <em>par serveur connecté</em> (3 serveurs = 3 clients).</li>
+    <li>Analogie : l'hôte est <strong>l'ordinateur</strong> dans lequel on branche les périphériques USB.</li></ul>`,
+  client: `<h4>🔌 CLIENT MCP — le connecteur</h4>
+    Composant <strong>à l'intérieur de l'hôte</strong> qui gère la connexion avec <strong>UN</strong> serveur (relation 1 ↔ 1).
+    <ul><li>Il transmet les appels d'outils du modèle vers le serveur et rapporte les résultats.</li>
+    <li>Il découvre les capacités du serveur (liste des tools, resources, prompts).</li>
+    <li>Analogie : le client est <strong>le port USB</strong>.</li></ul>`,
+  server: `<h4>🧰 SERVEUR MCP — le fournisseur de capacités</h4>
+    Le programme qui <strong>expose</strong> des Tools, Resources et Prompts. Exemple : le serveur « GitHub » expose <code style="background:#1A2230;color:#7FD6C8;padding:2px 6px;border-radius:5px">créer_issue</code>, <code style="background:#1A2230;color:#7FD6C8;padding:2px 6px;border-radius:5px">lire_fichier</code>…
+    <ul><li>⚠️ Piège n°1 : « serveur » ≠ datacenter — c'est souvent un <strong>petit programme local</strong> de quelques centaines de lignes. Le mot désigne un <em>rôle</em> (celui qui fournit).</li>
+    <li>⚠️ Piège n°2 : le serveur <strong>ne contient pas de modèle d'IA</strong> — l'intelligence reste côté hôte.</li>
+    <li>Analogie : le serveur est <strong>le périphérique</strong> qu'on branche.</li></ul>`
+};
+document.querySelectorAll('.mcp-box').forEach(box=>{
+  box.addEventListener('click', e=>{
+    e.stopPropagation();
+    document.querySelectorAll('.mcp-box').forEach(x=>x.classList.remove('selected'));
+    box.classList.add('selected');
+    document.getElementById('mcpDetail').innerHTML = MCP_DETAILS[box.dataset.mcp];
+  });
+});
+document.querySelectorAll('.prim-card').forEach(c=>{
+  c.addEventListener('click', ()=>c.classList.toggle('open'));
+});
+
+/* ================= Mini-quiz ================= */
+const QUIZ = [
+  {q:"Dans le patron orchestrateur/exécutants, qui décide de la décomposition de la mission ?",
+   opts:["Le développeur, dans le code, avant l'exécution","L'orchestrateur, à l'exécution","Chaque exécutant, pour sa partie","L'utilisateur final, à chaque étape"],
+   good:1,
+   expl:"C'est LA différence avec le pipeline : pipeline = chemin fixé d'avance par le développeur ; orchestrateur = décomposition décidée dynamiquement par un agent."},
+  {q:"MCP (Model Context Protocol) résout quel problème ?",
+   opts:["La lenteur des modèles de langage","Le coût des appels d'API (Application Programming Interface)","Les N×M intégrations sur mesure entre modèles et outils","L'hallucination des modèles"],
+   good:2,
+   expl:"Sans standard : N modèles × M outils = N×M intégrations à coder et maintenir. Avec MCP : N+M connecteurs. D'où l'analogie « USB de l'IA »."},
+  {q:"Un serveur MCP…",
+   opts:["contient obligatoirement un modèle d'IA","tourne forcément dans un datacenter","expose des Tools, Resources et Prompts — c'est un rôle, souvent un petit programme local","remplace le tool calling de la Session 5"],
+   good:2,
+   expl:"Deux pièges déjoués : « serveur » = rôle de fournisseur (souvent un petit script local, transport stdio), et l'intelligence reste côté hôte. MCP ne remplace pas le tool calling : il le standardise."},
+  {q:"Quelle est la différence entre un Tool et une Resource MCP ?",
+   opts:["Le Tool est payant, la Resource gratuite","Le Tool est invoqué par le modèle (action) ; la Resource est contrôlée par l'application (donnée en lecture)","La Resource fonctionne uniquement à distance","Aucune différence"],
+   good:1,
+   expl:"Tout tient au déclencheur : Tools → le modèle décide · Resources → l'application décide · Prompts → l'utilisateur choisit. Même donnée, contrôle différent — et en production, le contrôle est toute la question."}
+];
+const quizlet = document.getElementById('quizlet');
+QUIZ.forEach((item,i)=>{
+  const div = document.createElement('div');
+  div.className = 'q';
+  div.innerHTML = `<p>${i+1}. ${item.q}</p>`;
+  const opts = document.createElement('div');
+  opts.className = 'opts';
+  item.opts.forEach((o,j)=>{
+    const b = document.createElement('button');
+    b.textContent = String.fromCharCode(65+j)+'. '+o;
+    b.addEventListener('click', ()=>{
+      opts.querySelectorAll('button').forEach((x,k)=>{
+        x.classList.remove('good','bad');
+        if(k===item.good) x.classList.add('good');
+      });
+      if(j!==item.good) b.classList.add('bad');
+      expl.classList.add('show');
+    });
+    opts.appendChild(b);
+  });
+  const expl = document.createElement('div');
+  expl.className = 'expl';
+  expl.innerHTML = '💡 ' + item.expl;
+  div.appendChild(opts);
+  div.appendChild(expl);
+  quizlet.appendChild(div);
+});
+
+/* ================= Init ================= */
+renderPatternInfo();
+renderPalette();
+renderBoard();
+setStatus('Glissez les agents dans les emplacements en pointillés — ou utilisez « ✨ Placement automatique ».', '');
+</script>
+</body>
+</html>

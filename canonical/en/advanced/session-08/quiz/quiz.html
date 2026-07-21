@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❓ Quiz — advanced/session-08</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a, .toolbar button { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; border:none; cursor:pointer; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+
+/* ── Quiz-specific styles ── */
+.quiz-question {
+  background:#fff; border-radius:12px; padding:1.2rem 1.4rem; margin:1.4rem 0;
+  box-shadow:0 2px 8px rgba(26,34,48,.06); border-left:4px solid var(--teal);
+  transition: border-color .3s;
+}
+.quiz-question.correct { border-left-color:#2E7D32; background:#f0faf0; }
+.quiz-question.incorrect { border-left-color:#C62828; background:#fdf2f2; }
+.quiz-question h3 { margin-top:0; }
+
+.quiz-choices { display:flex; flex-direction:column; gap:6px; margin:.8rem 0; }
+.quiz-choice {
+  display:flex; align-items:center; gap:10px; padding:.55rem .9rem;
+  border:2px solid #e2e8e6; border-radius:8px; cursor:pointer;
+  transition: all .15s; background:#fff;
+}
+.quiz-choice:hover { border-color:var(--teal); background:var(--mint); }
+.quiz-choice input[type="radio"] { display:none; }
+.quiz-choice input[type="radio"]:checked ~ .quiz-letter {
+  background:var(--teal); color:#fff; border-color:var(--teal);
+}
+.quiz-choice input[type="radio"]:checked ~ .quiz-text { font-weight:600; }
+.quiz-choice.selected { border-color:var(--teal); background:var(--mint); }
+.quiz-choice.chosen-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.chosen-incorrect { border-color:#C62828; background:#ffebee; }
+.quiz-choice.reveal-correct { border-color:#2E7D32; background:#e8f5e9; }
+.quiz-choice.locked { pointer-events:none; }
+.quiz-letter {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:2rem; height:2rem; border-radius:50%; border:2px solid #cfdcd9;
+  font-weight:700; font-size:.85rem; flex-shrink:0; transition:all .15s;
+  color:var(--ink); background:#fff;
+}
+.quiz-text { flex:1; }
+
+.quiz-explanation {
+  margin-top:.8rem; padding:.8rem 1rem; background:var(--mint);
+  border-radius:8px; border-left:4px solid var(--copper);
+  font-size:.92rem;
+}
+.quiz-explanation p:first-child { margin-top:0; }
+
+.quiz-controls { text-align:center; margin:2rem 0; }
+.quiz-controls button {
+  padding:.7rem 2rem; border:none; border-radius:10px;
+  font-size:1rem; font-weight:700; cursor:pointer; margin:.3rem;
+  transition: all .15s;
+}
+#checkBtn { background:var(--teal); color:#fff; }
+#checkBtn:hover { background:#0c6357; transform:translateY(-1px); }
+#resetBtn { background:var(--copper); color:#fff; }
+#resetBtn:hover { background:#8f4d1f; }
+.quiz-score {
+  margin-top:1rem; font-size:1.2rem; font-weight:700;
+  padding:1rem; border-radius:10px;
+}
+.quiz-score.perfect { background:#e8f5e9; color:#2E7D32; }
+.quiz-score.good { background:#fff8e1; color:#F57F17; }
+.quiz-score.retry { background:#ffebee; color:#C62828; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-08/quiz/quiz.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Advanced 🔴 · Session 8</span>
+  <div class="kind">❓ Interactive quiz</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/advanced/session-08/quiz/quiz.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Quiz — Advanced Level, Session 8</h1>
+<h1>“Context, reliability&amp;provenance »</h1>
+<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Format:</strong>10 MCQs (MCQ = Multiple Choice Questionnaire), certification level<em>Claude Certified Architect</em>
+<strong>Duration :</strong>20 minutes — only one correct answer per question unless otherwise stated<strong>Threshold :</strong> 7/10</p>
+<blockquote>
+<p>⚠ Figures cited (context windows, 50% batch reduction, 100,000 request limit, 24-hour SLA) reflect documentation at the time of writing and are<strong>volatile</strong>: check the official Anthropic documentation. SLA = Service Level Agreement.</p>
+</blockquote>
+<hr>
+<div class="quiz-question" data-q="1" data-answer="B">
+  <h3>Q1 — Nature of the API and memory</h3>
+  <p>A developer is surprised: “I sent the client file to the model three requests ago, why doesn’t it remember it anymore? » What is the right architect’s explanation?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q1" value="A" id="q1_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">The model has a 30 minute memory; beyond that, the data must be returned</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q1" value="B" id="q1_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">The API is stateless: the model only sees what is returned in the current request; history management is entirely the responsibility of the application</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q1" value="C" id="q1_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">You must activate the option<code>memory: true</code>in the query parameters</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q1" value="D" id="q1_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Prompt caching would have preserved the file; it is its absence that causes forgetting</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>The Messages API is stateless: no server-side history. A and C invent non-existent mechanisms. D confuses cache and memory: the cache reduces the<strong>cost</strong>reprocessing of an identical prefix returned by the client — it never exempts from resending it.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="2" data-answer="B">
+  <h3>Q2 — Saturation arithmetic</h3>
+  <p>Window of 200,000 tokens ⚠. Fixed costs (system + tool definitions): 7,000 tokens. Exit reserve: 8,000 tokens. Each full spin (exchange + raw tool result) adds ~3,300 tokens to the history. Order of magnitude of the saturation turn?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q2" value="A" id="q2_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">~25 rounds</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q2" value="B" id="q2_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">~56 rounds</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q2" value="C" id="q2_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">~150 rounds</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q2" value="D" id="q2_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">No saturation: old tours are automatically eliminated by the API</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>(200,000 − 7,000 − 8,000) / 3,300 ≈ 56. D is the central trap: the API does not eliminate anything automatically — if the context exceeds the window, the query fails; any truncation/compression strategy is applicable. Architect’s reflex: this calculation is done<strong>Before</strong>to write the agent.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="3" data-answer="C">
+  <h3>Q3 — Choice of context strategy</h3>
+  <p>A long-term investigation agent must both remember decisions made 100 turns ago and reason carefully about the last 5 exchanges (exact tool results included). What strategy?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q3" value="A" id="q3_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Strict sliding window on the last 20 revolutions: simple and without compression cost</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q3" value="B" id="q3_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Full summary of all history at each turn: maximum compactness</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q3" value="C" id="q3_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Hybrid: cumulative summary of old turns + last N turns kept verbatim</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q3" value="D" id="q3_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Increase<code>max_tokens</code>to enlarge the context window</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>The hybrid preserves the overview (summary) and recent detail (verbatim). A loses old decisions (amnesia). B destroys the accuracy of recent rounds and costs a compression call each round. D is a vocabulary trap:<code>max_tokens</code>cap it<strong>exit</strong>, it does not enlarge the context window.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="4" data-answer="B">
+  <h3>Q4 — Reliability of the context summary</h3>
+  <p>In a digest-compression architecture, which statement is correct?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q4" value="A" id="q4_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">The summary is lossless if we use the same model as the agent</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q4" value="B" id="q4_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">The summary is a model output: lossy compression, possible hallucination; in a regulated context, the full history must be kept out of context (audit log)</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q4" value="C" id="q4_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">At temperature 0, the summary is guaranteed to be faithful to the history</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q4" value="D" id="q4_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">The summary must include all raw tool results to remain usable</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>A generated summary is intrinsically lossy and fallible — it can be controlled (conservation instructions: identifiers, decisions, open leads) but cannot be certified. A and C confuse inference parameters and fidelity guarantees. D is the opposite of the goal: reinjecting the crude cancels the compression.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="5" data-answer="B">
+  <h3>Q5 — PostToolUse hook and context pollution</h3>
+  <p>A tool<code>search_transactions</code>returns 40 fields per transaction and up to 10,000 rows. The agent uses 4 fields and a few flagged lines. What is the best practice?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q5" value="A" id="q5_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Insert everything in context: the more information the model has, the better it reasons</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q5" value="B" id="q5_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">A PostToolUse hook that logs the full raw result (audit), then inserts only relevant fields into context with a row cap</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q5" value="C" id="q5_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Delete the raw result and only log the filtered version, to save storage</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q5" value="D" id="q5_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Ask the model, in the prompt, to ignore irrelevant fields</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong>Double gesture: raw → newspaper (origin), filtered + capped → context (hygiene). A is the definition of context pollution — irrelevant information<strong>degrades</strong>performance (less is more) and is re-invoiced at each turn. C destroys the chain of provenance: the listener must be able to compare raw and ctx. D lets noise consume tokens and attention.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="6" data-answer="C">
+  <h3>Q6 — Scratchpad pattern</h3>
+  <p>What is the decisive advantage of the boss?<a href="http://investigation-scratchpad.md">investigation-scratchpad.md</a>» (persistent external memory) compared to the summary in context alone?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q6" value="A" id="q6_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">It makes the summary in context useless in all cases</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q6" value="B" id="q6_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">It guarantees the accuracy of the facts noted, because the file is not generated by the model</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q6" value="C" id="q6_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">It provides selective memory that survives compressions, restarts and resets, inspectable by a human and transferable to another agent</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q6" value="D" id="q6_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">It is automatically synchronized with the context window by the API</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>Persistence out of context + inspectability + transmissibility: this is what the summary (ephemeral, regenerated, in context) does not give. A is false: the two complement each other (different roles). B is wrong: the scratchpad is written<strong>by</strong>the model – hence the requirement to attach the sources of “established facts” to it. D invents a mechanism: the API does not know this file; proofreading and updating are application-based (tools).</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="7" data-answer="C">
+  <h3>Q7 — Verification of provenance</h3>
+  <p>A generated report cites<code>{&quot;tool&quot;: &quot;check_sanctions&quot;, &quot;call_id&quot;: &quot;call_0042&quot;, &quot;record_id&quot;: &quot;SANC-2211-08&quot;}</code>. What should the application do before considering the assertion as sourced?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q7" value="A" id="q7_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Nothing: a structured quote produced at temperature 0 is reliable</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q7" value="B" id="q7_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Check that the format of the<code>record_id</code>respects the expected regular expression</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q7" value="C" id="q7_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Resolve pointer against audit log: the<code>call_id</code>exists, and the<code>record_id</code>appears well in the raw result of this call</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q7" value="D" id="q7_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Ask the model again to confirm their quote in a second call</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>A model can hallucinate a plausible quote (good format, bad content): the quote is a<strong>pointer to resolve</strong>, not proof. A and B are fooled by surface plausibility. D has the forger check it out himself — a second call can confidently confirm a made-up quote. A provenance chain without mechanical verification of pointers is compliance theater.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="8" data-answer="C">
+  <h3>Q8 — Reproducibility</h3>
+  <p>For a regulatory report, management requests the guarantee of being able to “regenerate exactly the same report” from the same inputs. Correct response from the architect?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q8" value="A" id="q8_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Yes: temperature 0 + pinned model version + seed ⚠ guarantee identical bit-to-bit outputs</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q8" value="B" id="q8_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">No, and this is why generative AI is unusable in a regulated sector</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q8" value="C" id="q8_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Regeneration is quasi-deterministic but not guaranteed bit by bit (inference infrastructure); the guarantee of conformity is based on the exhaustive audit log of the output actually produced and all its context</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q8" value="D" id="q8_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Yes, provided you use the Batches API, which is deterministic by design</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>“Deterministic-ish”: setting temperature, version and seed reduces the variance but the inference infrastructure (parallelism, server batching) introduces residual variations. Compliance is based on what has been<strong>journaled</strong>, not on what we could regenerate. A over-promises (classic contractual error), B over-reacts, D invents a property of the Batches API.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="9" data-answer="B">
+  <h3>Q9 — API batches: analysis</h3>
+  <p>Your batch of 80,000 requests displays<code>processing_status: &quot;ended&quot;</code>. Which statement is correct?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q9" value="A" id="q9_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">All requests were successful; results are in order of submission</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q9" value="B" id="q9_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Each request has an individual status (<code>succeeded</code>, <code>errored</code>, <code>canceled</code>, <code>expired</code>) and the order of the results is not guaranteed: the counting is done query by query, correlated by<code>custom_id</code></span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q9" value="C" id="q9_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Error requests were automatically resubmitted by the API</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q9" value="D" id="q9_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Results are pushed by webhook; no counting is necessary</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong> <code>ended</code>means that batch processing is complete, not that everything was successful. THE<code>custom_id</code>, provided by you at submission, is the only reliable correlation key (non-guaranteed order) — and it also serves the recovery idempotency and audit chain. C and D invent automation: retry and counting are your responsibility.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="10" data-answer="C">
+  <h3>Q10 — Economical batch + cache optimization</h3>
+  <p>Non-interactive nightly reprocessing of 80,000 files sharing a system prompt of 3,200 tokens. Which configuration minimizes the cost, and why?</p>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q10" value="A" id="q10_A">
+      <span class="quiz-letter">HAS</span>
+      <span class="quiz-text">Synchronous calls with cache: cache is incompatible with batches</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q10" value="B" id="q10_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">API batches only: the 50% reduction ⚠ makes the cache irrelevant</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q10" value="C" id="q10_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">API batches with the system block in<code>cache_control</code>: the batch reduction of 50% ⚠ (input and output) combines with the reduced rate of cache reads on the shared prefix</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q10" value="D" id="q10_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Parallelized synchronous calls: batch is more expensive because it includes the 24-hour SLA ⚠</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: C.</strong>The two levers combine: −50% batch overall, plus the cache discount on the common prefix — this is the “batch + cache” pattern of maximum optimization for the non-interactive mass. A is false (the cache can be used in batches ⚠ — check the current doc for the details). B leaves money on the table: out of 80,000 requests, the shared prefix weighs heavily. D reverses reality: the batch is cheaper precisely because it gives up real time.</p>
+
+  </div>
+</div>
+
+<div class="quiz-controls">
+  <button id="checkBtn" onclick="checkQuiz()">✅ Check my answers</button>
+  <button id="resetBtn" onclick="resetQuiz()" style="display:none">🔄 Start again</button>
+  <div id="scoreBoard" class="quiz-score" style="display:none"></div>
+</div>
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+
+<script>
+// Select choice on click
+document.querySelectorAll('.quiz-choice').forEach(label => {
+  label.addEventListener('click', () => {
+    const radio = label.querySelector('input[type="radio"]');
+    if (radio.disabled) return;
+    radio.checked = true;
+    label.closest('.quiz-choices').querySelectorAll('.quiz-choice').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+  });
+});
+
+function checkQuiz() {
+  const questions = document.querySelectorAll('.quiz-question');
+  let correct = 0, total = 0;
+  questions.forEach(q => {
+    const answer = q.dataset.answer;
+    if (!answer) return;
+    total++;
+    const selected = q.querySelector('input[type="radio"]:checked');
+    const choices = q.querySelectorAll('.quiz-choice');
+
+    // Lock all radios
+    q.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    choices.forEach(c => c.classList.add('locked'));
+
+    // Highlight correct answer
+    choices.forEach(c => {
+      if (c.dataset.letter === answer) c.classList.add('reveal-correct');
+    });
+
+    if (selected && selected.value === answer) {
+      correct++;
+      q.classList.add('correct');
+      selected.closest('.quiz-choice').classList.add('chosen-correct');
+    } else {
+      q.classList.add('incorrect');
+      if (selected) selected.closest('.quiz-choice').classList.add('chosen-incorrect');
+    }
+
+    // Show explanation
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'block';
+  });
+
+  const pct = total ? Math.round(100 * correct / total) : 0;
+  const board = document.getElementById('scoreBoard');
+  board.style.display = 'block';
+  board.className = 'quiz-score ' + (pct >= 90 ? 'perfect' : pct >= 60 ? 'good' : 'retry');
+
+  let emoji = pct >= 90 ? '🏆' : pct >= 70 ? '👍' : pct >= 50 ? '💪' : '📚';
+  board.innerHTML = emoji + ' ' + correct + ' / ' + total + ' — ' + pct + '%';
+
+  document.getElementById('checkBtn').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'inline-block';
+}
+
+function resetQuiz() {
+  document.querySelectorAll('.quiz-question').forEach(q => {
+    q.classList.remove('correct', 'incorrect');
+    q.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+    q.querySelectorAll('.quiz-choice').forEach(c => {
+      c.classList.remove('selected', 'chosen-correct', 'chosen-incorrect', 'reveal-correct', 'locked');
+    });
+    const expl = q.querySelector('.quiz-explanation');
+    if (expl) expl.style.display = 'none';
+  });
+  document.getElementById('scoreBoard').style.display = 'none';
+  document.getElementById('checkBtn').style.display = 'inline-block';
+  document.getElementById('resetBtn').style.display = 'none';
+}
+</script>
+</body>
+</html>

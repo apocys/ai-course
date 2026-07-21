@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Teacher’s Guide — beginner/session-02</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/beginner/session-02/doc-prof/guide.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Beginner 🟢 · Session 2</span>
+  <div class="kind">📝 Teacher's Guide</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/beginner/session-02/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>🟢 Applied AI — Beginner Level</h1>
+<h1>Session 2: How does AI learn?</h1>
+<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Audience :</strong>general public, accessible from 12 years old, no technical prerequisites<strong>Recommended duration:</strong>2 hours (adaptable 1h30 – 2h30)<strong>Material :</strong>video projector, the interactive web page of the session (<code>webpage/index.html</code>, works offline), ideally 1 computer or tablet for 2 participants, a webcam if using Teachable Machine.</p>
+<hr>
+<h2>1. Educational objectives</h2>
+<p>At the end of the session, each participant should be able to:</p>
+<ol>
+<li><strong>Explain in your words</strong>the 3 main ways in which an AI learns: supervised, unsupervised, by reinforcement — each with a real-life analogy.</li>
+<li><strong>Understanding the role of data</strong>: the “fuel” of AI, and why quality matters as much as quantity.</li>
+<li><strong>Distinguish training and use</strong>(inference): learning is long and expensive, using is quick.</li>
+<li><strong>Describe an artificial neuron</strong>like a small calculator, and a neural network like layers of connected calculators.</li>
+<li><strong>Recognize overfitting</strong>(overlearning): when the AI ​​learns “by heart” instead of understanding.</li>
+<li><strong>Train a mini-model yourself</strong>(Teachable Machine or simulator integrated into the web page).</li>
+</ol>
+<blockquote>
+<p>🎯 <strong>The central message of the session:</strong>AI is not magically “intelligent” — it learns from examples, like us, but differently. And like a student, she can learn poorly!</p>
+</blockquote>
+<hr>
+<h2>2. Express reminder of Session 1 (5 min)</h2>
+<p>Ask the question:<em>“Last time, we saw what AI was. Who can remind me of that in one sentence? »</em></p>
+<p>Expected response (or to be given):<strong>a program that learns from examples instead of just following hand-written rules.</strong></p>
+<p>Today, we open the hood:<strong>HOW exactly does she learn?</strong></p>
+<hr>
+<h2>3. Timed course</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Sequence</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00 – 0:05</td>
+<td>Home + reminder Session 1</td>
+<td>Discussion</td>
+</tr>
+<tr>
+<td>0:05 – 0:15</td>
+<td>Hook: the game of “teacher and student”</td>
+<td>Collective game</td>
+</tr>
+<tr>
+<td>0:15 – 0:35</td>
+<td>The 3 ways of learning (supervised, unsupervised, reinforcement)</td>
+<td>Presentation + analogies</td>
+</tr>
+<tr>
+<td>0:35 – 0:45</td>
+<td>Data: the fuel of AI</td>
+<td>Presentation + discussion</td>
+</tr>
+<tr>
+<td>0:45 – 0:55</td>
+<td>Training vs. Use</td>
+<td>Presentation + analogy</td>
+</tr>
+<tr>
+<td>0:55 – 1:10</td>
+<td>Artificial neurons + neural network (web page: visualizer)</td>
+<td>Interactive demo</td>
+</tr>
+<tr>
+<td>1:10 – 1:20</td>
+<td>☕ Break</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1:20 – 1:30</td>
+<td>Overfitting: the student who learns by heart (web page: demo)</td>
+<td>Demo + discussion</td>
+</tr>
+<tr>
+<td>1:30 – 1:55</td>
+<td>🖐️ Practical activity: training a mini-model</td>
+<td>Pair workshop</td>
+</tr>
+<tr>
+<td>1:55 – 2:00</td>
+<td>Quiz + summary + teaser Session 3</td>
+<td>Quiz</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Detailed content, sequence by sequence</h2>
+<h3>4.1 Hook: the game of “teacher and student” (10 min)</h3>
+<p><strong>Aim :</strong>bring supervised learning to life BEFORE naming it.</p>
+<p><strong>Unfolded:</strong></p>
+<ol>
+<li>Choose a volunteer: he becomes the “AI”. He leaves the room (or closes his eyes).</li>
+<li>The group chooses a simple secret rule, for example:<em>“round objects are in category A, square objects in category B”</em>.</li>
+<li>The animator shows objects (or drawings) one by one to the “AI” and announces the correct category:<em>“Balloon → A. Book → B. Orange → A…”</em></li>
+<li>After 6-8 examples, we show a NEW object without giving the answer:<em>“Plate →?” »</em></li>
+<li>If “the AI” answers A: it has<strong>generalized</strong>! She learned the rule without being told.</li>
+</ol>
+<p><strong>Debriefing (essential):</strong></p>
+<ul>
+<li><em>“Did I give him the rule?” »</em>→ No!</li>
+<li><em>“How did he/she find it?” »</em>→ By observing the<strong>examples + correct answers</strong>.</li>
+<li><em>“This is EXACTLY how an AI learns. »</em></li>
+</ul>
+<blockquote>
+<p>💡 <strong>Facilitator tip:</strong>If the volunteer doesn’t find it, that’s even better! We can say:<em>“It needs more examples — like an AI!” »</em>and continue. Failure is part of the demonstration.</p>
+</blockquote>
+<hr>
+<h3>4.2 The 3 ways of learning (20 min)</h3>
+<p>This is the heart of the session. An analogy by fashion, to be hammered home.</p>
+<h4>A. Supervised learning 👩‍🏫 — “the teacher who corrects papers”</h4>
+<p><strong>The idea:</strong>we give the AI ​​examples<strong>with the correct answers</strong>(we say that the data is “labeled”). The AI ​​makes a prediction, we compare it to the correct answer, and it corrects itself. Thousands, millions of times.</p>
+<p><strong>The analogy to develop:</strong>imagine a student doing math exercises. He suggests an answer, the teacher corrects:<em>“Wrong, the correct answer was 12.”</em>The student adjusts his method. Through corrections, he ends up knowing how to solve exercises<strong>that he has never seen</strong>.</p>
+<p><strong>The vocabulary to introduce (simply):</strong></p>
+<ul>
+<li><strong>Input</strong>: what we give to the AI ​​(a photo, a text, etc.)</li>
+<li><strong>Label</strong>: the correct associated response (“cat”, “dog”, “spam”…)</li>
+<li><strong>Error</strong>: the gap between what the AI ​​answered and the correct answer. Learn = reduce this error.</li>
+</ul>
+<p><strong>Concrete examples to cite:</strong></p>
+<ul>
+<li>Recognize photos of cats/dogs (photos + “cat”/“dog” labels)</li>
+<li>Filter spam (emails + “spam”/“not spam” labels)</li>
+<li>Predict the price of an apartment (features + real price)</li>
+</ul>
+<h4>B. Unsupervised learning 🍬 — “sort candy without instructions”</h4>
+<p><strong>The idea:</strong>this time, NO correct answers. We just give a bunch of data, and the AI ​​has to find<strong>all alone</strong>groups, resemblances, structures.</p>
+<p><strong>The analogy to develop:</strong>they pour you a huge bag of sweets on the table and they just tell you:<em>“Sort.” »</em>Nobody tells you the categories. You will naturally group by color, or by shape, or by size. You have<strong>discovered categories</strong>that no one had given you.</p>
+<blockquote>
+<p>🎲 <strong>Quick mini-activity (2 min):</strong>ask the group:<em>“If I gave you 1000 songs with no information, how would you sort them? »</em>(rhythm, atmosphere, voice/instrumental…). This is what a streaming platform does to create automatic playlists.</p>
+</blockquote>
+<p><strong>Concrete examples:</strong></p>
+<ul>
+<li>Group a store’s customers by purchasing habits</li>
+<li>Detect “bizarre” behavior (bank fraud: an expense that does not resemble any usual group)</li>
+<li>Suggest “people who like X also like Y”</li>
+</ul>
+<h4>C. Reinforcement learning 🎮 — “learning a video game”</h4>
+<p><strong>The idea:</strong>AI tries actions in an environment. Good deed →<strong>reward</strong>(points). Bad action →<strong>punishment</strong>(loss of points). She starts again millions of times and discovers the strategy that maximizes her points.</p>
+<p><strong>The analogy to develop:</strong>your first playthrough of a video game. Nobody gave you the manual. You press buttons: you fall into a hole → “punishment”, you start again. You grab a coin → “reward”, you do it again. After 50 games you are much better.<strong>Test → result → adjustment.</strong></p>
+<p><strong>Concrete examples:</strong></p>
+<ul>
+<li>AlphaGo (the AI ​​that beat the world Go champion in 2016) has played millions of games against itself</li>
+<li>Robots that learn to walk (they fall thousands of times... in simulation!)</li>
+<li>Self-driving cars train first in simulators</li>
+</ul>
+<p><strong>Summary table to be constructed by the group:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Fashion</th>
+<th>We give him…</th>
+<th>She learns...</th>
+<th>Analogy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supervised 👩‍🏫</td>
+<td>Examples + correct answers</td>
+<td>To predict the correct answer</td>
+<td>The teacher who corrects</td>
+</tr>
+<tr>
+<td>Unsupervised 🍬</td>
+<td>Examples without answers</td>
+<td>To find groups</td>
+<td>Sorting candy</td>
+</tr>
+<tr>
+<td>Reinforcement 🎮</td>
+<td>A playing field + points</td>
+<td>The best strategy</td>
+<td>Learn a video game</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>Frequently asked question:</strong> <em>“And how does ChatGPT learn? »</em>Honest and simple answer:<strong>a mix!</strong>First a form of learning on huge quantities of text (predicting the next word), then fine-tuning with humans noting the answers (which resembles reinforcement). ⚠ The exact methods are evolving quickly — it’s a dynamic field.</p>
+</blockquote>
+<hr>
+<h3>4.3 Data: the fuel of AI (10 min)</h3>
+<p><strong>Message 1 — No data, no AI.</strong>An AI that has never seen cats will never recognize a cat. Data is its fuel: it is from them, and from them alone, that it learns.</p>
+<p><strong>Message 2 — More data = (often) better learning.</strong>A student who has done 1000 exercises is generally better than one who has done 10.</p>
+<p><strong>Message 3 — BUT not just any messages!</strong>This is the most important point. Three traps:</p>
+<ol>
+<li><strong>False data</strong>→ False AI. If the teacher corrects with a wrong answer key, the student learns wrong. (<em>“Garbage in, garbage out”</em>: waste in, waste out.)</li>
+<li><strong>Unvaried data</strong>→ AI with blinders. If the AI ​​has only seen black cats, it risks missing white cats.</li>
+<li><strong>Unbalanced or biased data</strong>→ Unfair AI. Real example to cite: recruitment AI disadvantaged women because they had been trained on predominantly male hiring histories.<strong>AI reproduces flaws in its data.</strong></li>
+</ol>
+<blockquote>
+<p>💬 <strong>Discussion (3 min):</strong> <em>“You want to create an AI that recognizes dogs. You only show him pictures of Labradors. What will happen with a chihuahua? »</em>→ She may not recognize him as a dog. Morality:<strong>diversity</strong>data matters.</p>
+</blockquote>
+<hr>
+<h3>4.4 Training vs use (10 min)</h3>
+<p>Two VERY different moments in the life of an AI:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>🏋️ Workout</th>
+<th>⚡ Usage (inference)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>It's what ?</td>
+<td>AI learns from data</td>
+<td>AI answers a question</td>
+</tr>
+<tr>
+<td>How long ?</td>
+<td>Weeks, months</td>
+<td>Less than a second</td>
+</tr>
+<tr>
+<td>How much does it cost?</td>
+<td>Very expensive (⚠ millions, or more, for the biggest AIs — the numbers change quickly)</td>
+<td>Very few per request</td>
+</tr>
+<tr>
+<td>How many times?</td>
+<td>Once (then updates)</td>
+<td>Billions of times a day</td>
+</tr>
+<tr>
+<td>Analogy</td>
+<td>The years of study of a doctor</td>
+<td>A 20 minute consultation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The doctor's analogy is the most effective:</strong>training a doctor takes 10 years and is very expensive. But once trained, each consultation is quick. We do not re-train the doctor for each patient!</p>
+<p><strong>The learned word to give:</strong>the use is called<strong>the inference</strong>. When you ask ChatGPT a question, it does not “relearn”: it<strong>used</strong>what he has already learned. This is why the response arrives within seconds.</p>
+<blockquote>
+<p>💡 <strong>Trick question to ask the group:</strong> <em>“When I chat with ChatGPT, does it learn from our conversation? »</em>→ No, not during the conversation: his “brain” is frozen after training. He remembers the current conversation (like notes on a draft), but he does not learn a permanent lesson from it. ⚠ Some services may use conversations for FUTURE training - hence the privacy issues (we'll talk about this again in a dedicated session).</p>
+</blockquote>
+<hr>
+<h3>4.5 Artificial neurons and the network (15 min)</h3>
+<p><strong>⚠ Warn from the outset:</strong>the analogy with the brain is<strong>an inspiration, not a copy</strong>. An artificial neuron is infinitely simpler than a real neuron.</p>
+<h4>The artificial neuron = a small calculator</h4>
+<p>An artificial neuron is a tiny box that does 3 things:</p>
+<ol>
+<li><strong>He receives</strong>signals (numbers) coming from other neurons.</li>
+<li><strong>He weighs them</strong>: some signals count a lot (high weight), others little (low weight).</li>
+<li><strong>He decides</strong>: if the total exceeds a threshold, it “lights up” and sends a signal in turn.</li>
+</ol>
+<p><strong>Nightclub bouncer analogy:</strong>the bouncer receives several pieces of information (age, outfit, attitude, etc.), he gives more or less importance to each (the<strong>weight</strong>), and he makes a decision: enter/do not enter. A neuron, that’s it.</p>
+<p><strong>The key point: learn = adjust the weights.</strong>When the AI ​​makes a mistake, it slightly modifies the importance given to each signal, in the right direction. Millions of small adjustments → AI gets better. This is the WHOLE secret of learning.</p>
+<h4>The network = layers of connected neurons</h4>
+<ul>
+<li><strong>Input layer</strong>: receives the raw data (e.g.: the pixels of an image).</li>
+<li><strong>Hidden layers</strong>: each layer detects more and more complex things (features → shapes → ears/whiskers → “it’s a cat!”).</li>
+<li><strong>Output layer</strong>: gives the final answer.</li>
+</ul>
+<p><strong>Impressive figure:</strong>our viewer shows around ten; ⚠ large conversation AIs have the equivalent of<strong>hundreds of billions of weight</strong>(parameters) — orders of magnitude change every year.</p>
+<h4>🖥️ Demo: the network viewer (web page, tab 1)</h4>
+<ol>
+<li>Project the page. Show the signals flowing from left to right, layer by layer.</li>
+<li>Move them<strong>weight sliders</strong>: show that the output changes.<em>“That’s what learning does: adjusts these sliders automatically. Except there are billions of them. »</em></li>
+<li>Use the “Auto Training” button to show self-adjusting weights.</li>
+<li>Allow 2-3 volunteers to handle.</li>
+</ol>
+<hr>
+<h3>4.6 Overfitting: the student who learns by heart (10 min)</h3>
+<p>The most subtle concept of the session — but the analogy makes it crystal clear.</p>
+<p><strong>The story to tell:</strong>two students prepare for a math test with the same book of 50 corrected exercises.</p>
+<ul>
+<li><strong>Student A</strong>seeks to<strong>understand the method</strong>behind each exercise.</li>
+<li><strong>Student B</strong> <strong>learn by heart</strong>the 50 answers: “exercise 12 → answer 42”.</li>
+</ul>
+<p>On the day of the test, the teacher gives exercises<strong>new</strong>(but of the same type).</p>
+<ul>
+<li>Student A: succeeds. He has<strong>generalized</strong>.</li>
+<li>Student B: completely fails. He only knew how to recite.</li>
+</ul>
+<p><strong>Student B is overfitting</strong>(in French:<strong>overfitting</strong>). The AI ​​sticks to its training examples so much that it’s great at them… and terrible at anything new. But an AI is ONLY used for new things!</p>
+<p><strong>How is it detected?</strong>We keep secret exercises (the<strong>test data</strong>) that the AI ​​never sees during training. If she is brilliant at training but bad at the test → she has learned by heart.</p>
+<h4>🖥️ Demo: the overfitting curve (web page, tab 3)</h4>
+<ol>
+<li>Start the animation: two curves rise together at the beginning (the AI ​​progresses on everything).</li>
+<li>Then the “test” curve<strong>stagnates and comes back down</strong>while the “training” curve continues to rise →<strong>the curves diverge: this is the moment when the AI ​​begins to learn by heart.</strong></li>
+<li>Ask :<em>“At what point should we have STOP training? »</em>→ at the top of the test curve. (The pros call it early termination.)</li>
+</ol>
+<blockquote>
+<p>💡 <strong>Bonus discussion:</strong>the opposite also exists — the student who has not worked hard enough and who is bad everywhere (<strong>underfitting</strong>, underfitting). The goal: balance.</p>
+</blockquote>
+<hr>
+<h3>4.7 🖐️ Practical activity: training a mini-model (25 min)</h3>
+<p><strong>Option A — Teachable Machine (recommended if Internet available)</strong>⚠ Free tool from Google, the interface can evolve:<a href="https://teachablemachine.withgoogle.com">teachablemachine.withgoogle.com</a></p>
+<ol>
+<li>In pairs: create an “Image Project”.</li>
+<li>Create 2 classes, e.g. : “open hand ✋” / “fist ✊” (or two objects: pen / eraser).</li>
+<li>Capture ~30 images per class with the webcam (vary the angles! remember the lesson on diversity of data).</li>
+<li>Click “Train” (≈ 30 seconds — note:<em>“you experience a REAL workout, in miniature”</em>).</li>
+<li>Test live: the model recognizes gestures!</li>
+<li><strong>The educational twist:</strong>ask to test with the OTHER hand, or another person, or another light. Often, it works less well →<em>" For what ? »</em>→ data not varied enough.<strong>The entire theory of the session has just been verified before their eyes.</strong></li>
+</ol>
+<p><strong>Option B — Integrated simulator (without Internet)</strong>Use tab 2 of the web page (“Supervised learning simulator”): we train a classifier of labeled shapes, then we test it on shapes never seen before. Follow the instructions on the screen. The twist: the “little varied data” button shows the failure of generalization.</p>
+<p><strong>Joint debriefing (5 min):</strong>verbalize:<em>“What made your model good?” Bad ? »</em>→ number of examples, diversity, quality. Full circle.</p>
+<hr>
+<h3>4.8 Summary + teaser (5 min)</h3>
+<p><strong>The 6 ideas to remember (have the group recite):</strong></p>
+<ol>
+<li>AI learns from<strong>examples</strong>, no magic rules.</li>
+<li><strong>3 modes</strong>: supervised (teacher), unsupervised (candy), reinforcement (video game).</li>
+<li>THE<strong>data</strong>are the fuel: quantity, quality, diversity.</li>
+<li><strong>Train</strong>= long and expensive.<strong>To use</strong>= fast. (The doctor: 10 years of study, 20 minutes of consultation.)</li>
+<li>A neural network = layers of small computers;<strong>learn = adjust the weights</strong>.</li>
+<li><strong>Overfitting</strong>= learn by heart instead of understanding. The test on something never seen before is the justice of the peace.</li>
+</ol>
+<p><strong>Teaser Session 3:</strong> <em>“Now that we know how AI learns… we will meet the star: generative AI. How can a machine WRITE, DRAW, COMPOSE? Answer next time. »</em></p>
+<hr>
+<h2>5. Frequently asked questions from participants (and ready answers)</h2>
+<p><strong>“Does AI have a real brain? »</strong>No. Artificial “neurons” are very simple calculations, just<em>inspired</em>of the brain. A real biological neuron is thousands of times more complex. It’s a useful metaphor, not a copy.</p>
+<p><strong>“If AI learns on its own, can it become uncontrollable? »</strong>It does not learn “alone” in the free sense: it learns what its data and its objective make it learn, within a framework defined by humans. The real current risks are more concrete: errors, data bias, misuse. (Session dedicated to ethics later.)</p>
+<p><strong>“Why does the AI ​​still make mistakes even though it has seen millions of examples? »</strong>Because the real world always contains cases that she has never seen, and that she does not “understand” like us: she spots statistical regularities. Novelty + imperfect regularities = possible errors.</p>
+<p><strong>“What is the difference between AI, machine learning and deep learning? »</strong>Russian dolls 🪆: the<strong>AI</strong>is the big family; THE<strong>machine learning</strong>(machine learning) is the part that learns from data (the topic of the day!); THE<strong>deep learning</strong>(deep learning) is the part that uses BIG neural networks with many layers.</p>
+<p><strong>“Are my photos used to train AI? »</strong>Possibly, depending on the services you use and their terms of use. ⚠ Rules (and laws, like the European AI Act) are evolving — good question to explore in the ethics/privacy session.</p>
+<hr>
+<h2>6. Adaptations according to the audience</h2>
+<ul>
+<li><strong>Middle school students (12-15 years old):</strong>emphasize games (hook + video game + Teachable Machine). Reduce the “biased data” part to a simple example. Quiz in team mode.</li>
+<li><strong>General adults:</strong>develop professional examples (spam, fraud, recruitment) and the discussion on personal data.</li>
+<li><strong>Fast group:</strong>add the notion of underfitting and the IA/ML/DL Russian doll table.</li>
+<li><strong>Without Internet / without webcam:</strong>everything is planned — the web page works 100% offline, option B replaces Teachable Machine.</li>
+</ul>
+<h2>7. Animation pitfalls to avoid</h2>
+<ul>
+<li>❌ Getting into math (activation functions, gradients, etc.): NO formulas in this session.</li>
+<li>❌ Say “AI understands” without quotation marks: prefer “it identifies regularities”.</li>
+<li>❌ Let us believe that brain = neural network.</li>
+<li>❌ Moving on from the practical activity too quickly: it’s the most memorable moment, protecting your 25 minutes.</li>
+<li>❌ Give precise figures on the costs/sizes of the models without the marker ⚠: these figures expire in a few months.</li>
+</ul>
+<hr>
+<p><em>Applied AI — Yann Isola · Beginner Level 🟢 · Session 2/…</em>
+<em>⚠ = volatile information, to be re-checked before each session.</em></p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+</body>
+</html>

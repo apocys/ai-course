@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Teacher’s Guide — intermediate/session-07</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/intermediate/session-07/doc-prof/guide.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Intermediate 🟡 · Session 7</span>
+  <div class="kind">📝 Teacher's Guide</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/intermediate/session-07/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Teacher Guide — Session 7: Multi-agents&amp;MCP</h1>
+<p><strong>Program :</strong>Applied AI — Intermediate Level<strong>Instructor:</strong>Yann Isola<strong>Duration :</strong>2 hours (120 minutes)<strong>Module covered:</strong>Module 5 — Multi-agents&amp;MCP (Model Context Protocol)</p>
+<hr>
+<h2>1. Session overview</h2>
+<h3>Educational objectives</h3>
+<p>At the end of this session, each participant should be able to:</p>
+<ol>
+<li><strong>Explain why split a monolithic agent into several specialized agents</strong>: separation of responsibilities — each agent has<em>her</em>system prompt,<em>his</em>tools,<em>his</em>guardrails.</li>
+<li><strong>Name and recognize the 4 multi-agent patterns</strong>: orchestrator/worker, pipeline, debate/consensus, supervisor.</li>
+<li><strong>Choosing the right boss</strong>for a given business case, and justify this choice in one sentence.</li>
+<li><strong>Describe the 3 modes of communication between agents</strong>: shared memory, message passing, blackboard architecture.</li>
+<li><strong>Define MCP</strong>(Model Context Protocol): a universal standard for connecting AI (artificial intelligence) models to tools and data sources.</li>
+<li><strong>Draw the MCP architecture</strong>: Host (your application) ↔ Client (inside the host) ↔ Server (which provides tools and resources).</li>
+<li><strong>Distinguish the 3 MCP primitives</strong>: Tools (actions invoked by the model), Resources (data controlled by the application), Prompts (reusable models).</li>
+<li><strong>Mention the 2 MCP transports</strong>: stdio (standard input/output, standard input/output — for local) and HTTP+SSE (HyperText Transfer Protocol + Server-Sent Events, events sent by the server — for remote).</li>
+<li><strong>Explain the “USB of AI” analogy</strong>: a single protocol to plug any model into any tool provider, instead of N×M custom integrations.</li>
+<li><strong>Sketch a homemade MCP server</strong>: expose your business logic in the form of standardized tools.</li>
+</ol>
+<h3>Prerequisites</h3>
+<ul>
+<li><strong>Sessions 5 (Tools&amp;Tool Calling) and 6 (Agentic Loop) essential.</strong>This session generalizes: Session 5 = a tool, Session 6 = an agent, Session 7 =<em>several</em>agents and a<em>standard</em>for the tools. If a participant missed 6, have them redraw the perceive → think → act → observe loop in 3 minutes before starting.</li>
+<li>Know how to read JSON (JavaScript Object Notation, data exchange format).</li>
+<li>Concept of API (Application Programming Interface) and client/server.</li>
+</ul>
+<h3>Necessary equipment</h3>
+<ul>
+<li>Video projector + slides (<code>slides/slides.md</code>).</li>
+<li>Interactive web page (<code>webpage/index.html</code>) — <strong>offline</strong>: (1) multi-agent architecture viewer with drag and drop of agents into patterns and animated message flows; (2) MCP protocol explorer with clickable Host ↔ Client ↔ Server diagram and the 3 detailed primitives.</li>
+<li>Worksheets (<code>exercises/exercises.md</code>).</li>
+<li>Quiz (<code>quiz/quiz.md</code>).</li>
+<li>Ideally one laptop for two participants (handling of the viewer in Sequence C and E).</li>
+</ul>
+<h3>Central message of the session</h3>
+<blockquote>
+<p>“A single agent is an employee who does everything. A team of specialized agents is a company: each one has their role, their tools, their limits. And MCP is the USB port that allows any employee to plug in any tool — without rewiring each time. »</p>
+</blockquote>
+<p>Repeat this double idea (team + universal socket) at least three times in different forms.</p>
+<h3>Narrative thread: NewsRoom 📰</h3>
+<p>The entire session is based on<strong>a threaded example: NewsRoom</strong>, a monitoring and writing system for a finance team. The typical mission:</p>
+<blockquote>
+<p>“Every morning, produce a 500-word summary of stablecoin news: sourced, verified, proofread, and published on the internal channel. »</p>
+</blockquote>
+<p>NewsRoom agents:</p>
+<ul>
+<li>🔍 <strong>Researcher</strong>— tools: web search, reading articles. System prompt: “Find reliable sources, cite everything. »</li>
+<li>✍️ <strong>Editor</strong>— no external tools. Prompt system: “Write clear and structured, 500 words. »</li>
+<li>🕵️ <strong>Checker</strong>— tools: web search (cross-reading). System prompt: “Track down factual errors, be ruthless. »</li>
+<li>📣 <strong>Publisher</strong>— tool: publication on the internal channel.<strong>Irreversible action</strong>→ human safeguard.</li>
+</ul>
+<p>NewsRoom illustrates<strong>each</strong>boss: in pipeline (Researcher → Editor → Checker → Publisher), in orchestrator (a chief editor distributes), in debate (two Editors propose, a judge decides), in supervisor (a controller monitors and takes control). Then, in the second hour, MCP answers the question: “how do all these agents access their tools without me coding 12 integrations?” »</p>
+<hr>
+<h2>2. Rolled out minute by minute</h2>
+<table>
+<thead>
+<tr>
+<th>Hourly</th>
+<th>Duration</th>
+<th>Sequence</th>
+<th>Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00 – 0:05</td>
+<td>5 mins</td>
+<td>Welcome, reminder Session 6 (the loop), objectives</td>
+<td>Slides 1–3</td>
+</tr>
+<tr>
+<td>0:05 – 0:20</td>
+<td>15 mins</td>
+<td>Sequence A — Why multiple agents? Separation of responsibilities</td>
+<td>Slides 4–7</td>
+</tr>
+<tr>
+<td>0:20 – 0:40</td>
+<td>20 mins</td>
+<td>Sequence B — The 4 bosses: orchestrator, pipeline, debate, supervisor</td>
+<td>Slides 8–13</td>
+</tr>
+<tr>
+<td>0:40 – 0:55</td>
+<td>15 mins</td>
+<td>Sequence C — Manipulation: architecture viewer (drag and drop + animated flows)</td>
+<td>Webpage (tab 1)</td>
+</tr>
+<tr>
+<td>0:55 – 1:05</td>
+<td>10 mins</td>
+<td>☕ Break</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1:05 – 1:15</td>
+<td>10 mins</td>
+<td>Sequence D — Communication between agents: shared memory, messages, blackboard</td>
+<td>Slides 14–16</td>
+</tr>
+<tr>
+<td>1:15 – 1:35</td>
+<td>20 mins</td>
+<td>Sequence E — MCP: the N×M problem, the Host/Client/Server architecture, the 3 primitives</td>
+<td>Slides 17–24 + webpage (tab 2)</td>
+</tr>
+<tr>
+<td>1:35 – 1:45</td>
+<td>10 mins</td>
+<td>Sequence F — Build your own MCP server + existing ecosystem</td>
+<td>Slides 25–27</td>
+</tr>
+<tr>
+<td>1:45 – 1:55</td>
+<td>10 mins</td>
+<td>Flash exercise in pairs (Exercise 1)</td>
+<td>Exercises</td>
+</tr>
+<tr>
+<td>1:55 – 2:00</td>
+<td>5 mins</td>
+<td>Express oral quiz, exit tickets, announcement Session 8</td>
+<td>Quiz + slides 28–29</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⏱️ <strong>Safety margin:</strong>Sequence F can be compressed to 5 minutes (the MCP server catalog is on the webpage). Don't sacrifice<strong>Never</strong>Sequence E: if the participants leave without understanding Host ↔ Client ↔ Server, the session has missed its second half. In the event of a serious delay, Exercise 1 becomes homework.</p>
+</blockquote>
+<hr>
+<h2>3. Detailed notes by sequence</h2>
+<h3>Sequence A — Why multiple agents? (15 mins)</h3>
+<p><strong>Objective :</strong>bring out the multi-agent need from the limits of a single agent.</p>
+<p><strong>Hook (3 min).</strong>Start from Session 6: “You know how to build an agent. So let's build NewsRoom in ONE agent: a giant prompt system that says “search, write, check, publish”, with the 4 families of tools. What will go wrong? » Let the room search. Expected (or expected) answers:</p>
+<ul>
+<li>THE<strong>prompt system becomes a monster</strong>: research, style, proofing and publication instructions contradict each other (“be comprehensive” vs “be concise”).</li>
+<li><strong>All the tools for everyone</strong>: the writing stage has no need for the publishing tool — but it does have access to it. Unnecessary risk.</li>
+<li><strong>Impossible to debug</strong>: when the synthesis is bad, was it the research, the writing or the verification? Everything is mixed in one execution.</li>
+<li><strong>The context explodes</strong>: searches + drafts + rereads in a single context window → the agent drowns.</li>
+</ul>
+<p><strong>The principle (5 min).</strong>State it<strong>separation of responsibilities</strong>(separation of concerns): each agent has…</p>
+<ol>
+<li><strong>Its prompt system</strong>— a single, clear mission, without contradictions.</li>
+<li><strong>His tools</strong>— only those he needs (reminder Session 5: principle of least privilege).</li>
+<li><strong>Its safeguards</strong>— the Publisher has a human checkpoint; the Editor does not need it.</li>
+</ol>
+<p>Threaded analogy:<strong>the company</strong>. We don’t hire a single person to do accounting + sales + legal + IT. Not because it’s impossible — because it is<em>fragile</em>. One specialist per field, each with their own access (the accountant has the key to the safe, not the marketing intern).</p>
+<p><strong>Important nuance (4 min).</strong>As in Session 6 (“agency is a property of the system”), insist: the 4 agents of NewsRoom can rotate on<strong>the same model</strong>(same Claude, same GPT). What changes between them: the system prompt, the list of tools, the safeguards. Multi-agent ≠ multi-model. (We<em>can</em>mix models — small, quick model for the Researcher, large model for the Editor — it’s a refinement, not the definition.)</p>
+<p><strong>Counterpoint to install early (3 min).</strong>Multi-agent is not free: more calls to the model (cost, latency), more coordination, more points of failure. Golden rule, symmetrical to Session 6:<strong>if one agent is enough, don’t use four.</strong>We'll come back to this at the end of the session.</p>
+<hr>
+<h3>Sequence B — The 4 multi-agent bosses (20 min)</h3>
+<p><strong>Objective :</strong>that each participant knows how to draw the 4 patterns and cite a use case for each.</p>
+<p>For each pattern: drawing on the board (or slide), carried out with NewsRoom, typical use case, main limit. About 5 minutes per boss, debate/consensus and supervisor can be grouped together if time runs out.</p>
+<p><strong>1. Pipeline/chain (simplest).</strong></p>
+<pre><code>Chercheur → Rédacteur → Vérificateur → Publieur
+</code></pre>
+<ul>
+<li>Each agent receives the output of the previous one, transforms it, passes it to the next one. Flow<strong>linear and predictable</strong>.</li>
+<li>Use case: document processing (extraction → normalization → validation), content generation, intelligent ETL (Extract-Transform-Load).</li>
+<li>Limit: rigid. If the Verifier finds an error, it is necessary to provide a<strong>go back</strong>(return to Editor) — and already, the pure pipeline is no longer enough.</li>
+<li>To say: “It’s the assembly line. Effective when the steps are known in advance. »</li>
+</ul>
+<p><strong>2. Orchestrator/worker — the most common.</strong></p>
+<pre><code>            ┌────────────────┐
+            │ ORCHESTRATEUR  │  (décompose, distribue, assemble)
+            └──┬────┬────┬───┘
+               ▼    ▼    ▼
+          Chercheur Rédacteur Vérificateur
+</code></pre>
+<ul>
+<li>A central agent<strong>decomposed</strong>the mission,<strong>delegate</strong>to specialists (in parallel if possible),<strong>assemble</strong>the results. The performers do not talk to each other: everything goes through the boss.</li>
+<li>Use case: complex tasks with variable decomposition — in-depth research, multi-source analysis, report generation with independent sections.</li>
+<li>Limit: the orchestrator is a<strong>bottleneck</strong>and a single point of failure. If it decomposes poorly, everything else fails.</li>
+<li>To say: “He’s the project manager. Powerful when the decomposition is not known in advance — it is the orchestrator who decides it at execution. » Key contrast with pipeline: pipeline = steps set by the developer; orchestrator = steps decided by the model.</li>
+</ul>
+<p><strong>3. Debate/consensus.</strong></p>
+<pre><code>Rédacteur A ──┐
+              ├──▶ JUGE ──▶ meilleure version (ou synthèse)
+Rédacteur B ──┘
+</code></pre>
+<ul>
+<li>Multiple agents produce responses<strong>independent</strong>(or face each other in several rounds of arguments), then a judge decides or a vote results in consensus.</li>
+<li>Use case: high-stakes decisions, reduction of errors (a hallucination is unlikely to be committed identically by two independent agents), critical review (a “devil’s advocate” agent).</li>
+<li>Limit: cost multiplied by the number of debaters. To be reserved for decisions that merit it.</li>
+<li>A telling example for this audience: validation of a regulatory risk analysis — two agents analyze independently, discrepancies are traced back to a human. Convergences give confidence; discrepancies provide information.</li>
+</ul>
+<p><strong>4. Supervisor.</strong></p>
+<pre><code>        ┌──────────────┐
+        │  SUPERVISEUR │  (observe, valide, interrompt, réassigne)
+        └──────┬───────┘
+          surveille
+   ┌───────┼─────────┐
+   ▼       ▼         ▼
+ Agent 1  Agent 2  Agent 3   (qui travaillent, éventuellement en pipeline)
+</code></pre>
+<ul>
+<li>An agent (or component)<strong>monitors</strong>execution of others: checks outputs, detects deviations (infinite loops, off-topic, rule violation), can interrupt or reassign.</li>
+<li>Difference with the orchestrator: the orchestrator<em>distribute the work</em>; the supervisor<em>controls quality and safety</em>. The two are often combined.</li>
+<li>Use case: strong compliance environments (finance, health, legal) — the supervisor is the permanent control layer.</li>
+<li>To say: “The orchestrator is the project manager; the supervisor is quality control + the compliance manager. »</li>
+</ul>
+<p><strong>Summary (2 min).</strong>Summary table (slide 13):</p>
+<table>
+<thead>
+<tr>
+<th>Boss</th>
+<th>Who decides the flow?</th>
+<th>Strength</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pipeline</td>
+<td>The developer (fixed)</td>
+<td>Simple, predictable, debuggable</td>
+<td>Rigid</td>
+</tr>
+<tr>
+<td>Orchestrator</td>
+<td>The orchestrator (dynamic)</td>
+<td>Flexible, parallelizable</td>
+<td>Central neck</td>
+</tr>
+<tr>
+<td>Debate</td>
+<td>The judge / the vote</td>
+<td>Cross-check reliability</td>
+<td>Cost ×N</td>
+</tr>
+<tr>
+<td>Supervisor</td>
+<td>Agents + continuous monitoring</td>
+<td>Security, compliance</td>
+<td>Complexity</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3>Sequence C — Manipulation of the viewer (15 min)</h3>
+<p><strong>Objective :</strong>anchor patterns through manipulation.</p>
+<p>Open<code>webpage/index.html</code>, tab<strong>“Multi-agent architectures”</strong>. Participants (in pairs if mobile phones are available, otherwise you on the video projector with the room guiding):</p>
+<ol>
+<li><strong>Choose a boss</strong>(pipeline, orchestrator, debate) — the board displays the boss's locations.</li>
+<li><strong>The agents slip</strong>of NewsRoom (Researcher, Editor, Reviewer, Publisher, Judge, Orchestrator) in locations.</li>
+<li><strong>Start the animation</strong>: messages flow along the arrows, with the content of each message displayed in the log (“Researcher → Editor: 5 sources found…”).</li>
+<li>Button<strong>“Inject an error”</strong>: The Reviewer rejects the draft — observe how each boss handles the rollback (the pipeline shows this explicitly).</li>
+</ol>
+<p><strong>Instructions to give:</strong>“Place agents for the pipeline boss, launch, then respond: When does the Publisher receive anything? What happens if the Verifier rejects? » Then do it again as an orchestrator and compare the number of messages exchanged.</p>
+<p><strong>Debrief (3 min):</strong>have a participant verbalize the pipeline/orchestrator difference. The correct wording expected: “in the pipeline, the path is fixed in advance; with the orchestrator, it is an agent who decides the path. »</p>
+<hr>
+<h3>Sequence D — Communication between agents (10 min)</h3>
+<p><strong>Objective :</strong>know the 3 mechanisms by which agents exchange, with their compromises.</p>
+<p><strong>1. Message passing.</strong>Each agent explicitly sends messages to other agents (like internal emails). This is the natural mechanism of the pipeline and orchestrator.</p>
+<ul>
+<li><input type="checkbox" id="cb1" checked>Traceable (each message can be logged), decoupled.</li>
+<li>❌ It is necessary to define<em>who speaks to whom</em>— the topology.</li>
+<li>NewsRoom: the orchestrator sends “mission: find 5 sources” to the Researcher, who responds “here are the 5 sources”.</li>
+</ul>
+<p><strong>2. Shared memory.</strong>All agents read and write in a common space (the complete history, a database, a shared document).</p>
+<ul>
+<li><input type="checkbox" id="cb2" checked>Simple: everyone sees everything.</li>
+<li>❌ The context expands quickly; risks of interference (one agent crushes or pollutes what another uses); no compartmentalization — contradictory with the separation of responsibilities if we are not careful.</li>
+<li>NewsRoom: a shared folder where the Researcher places his sources and where the Editor draws.</li>
+</ul>
+<p><strong>3. Blackboard (blackboard).</strong>Structured refinement of shared memory: a common space<strong>organized</strong>(sections, statuses) where each agent submits their contributions and is triggered when information that concerns them appears.</p>
+<ul>
+<li><input type="checkbox" id="cb3" checked>Ideal when the order of contributions is not known in advance; everyone contributes when they can.</li>
+<li>❌ More complex to set up (which is triggered when?).</li>
+<li>Analogy: the<strong>crisis room whiteboard</strong>— everyone comes to write there what they know, and reacts to what others have written there. NewsRoom: a table with the sections “sources”, “draft”, “objections”, “publication status”; the Checker wakes up as soon as a draft appears.</li>
+</ul>
+<p><strong>To say to summarize:</strong>“Messages = company emails. Shared memory = the common network folder. Blackboard = the whiteboard of the crisis room. All three exist in your human organizations — it’s exactly the same for agents. »</p>
+<p><strong>Transition to MCP (1 min, important):</strong>“We know how to do<em>talk the agents to each other</em>. There remains one problem: each agent must also speak to<em>his tools</em>— database, web search, GitHub, Slack. And there, historically, is chaos. Let's see why, and see the standard that puts an end to it. »</p>
+<hr>
+<h3>Sequence E — MCP: the universal standard (20 min) ⭐ heart of the second hour</h3>
+<p><strong>Objective :</strong>Host ↔ Client ↔ Server architecture included and the 3 primitives distinguished.</p>
+<p><strong>1. The N×M problem (4 min).</strong>On the board: on the left, 3 models/applications (Claude, GPT, your internal app); on the right, 4 tools (database, web search, GitHub, Slack). Trace all the arrows:<strong>3 × 4 = 12 integrations</strong>to code, maintain, secure — each with its format, its authentication, its bugs. Add a template: +4 integrations. Add a tool: +3. This is the<strong>N×M problem</strong>.</p>
+<p>A telling historical reminder: before USB (Universal Serial Bus), each peripheral had its own socket — mouse port, printer port, keyboard port. USB imposed<strong>a</strong>socket,<strong>A</strong>protocol: any device on any computer.<strong>MCP (Model Context Protocol) is the USB of AI</strong>: proposed at the end of 2024 ⚠ by Anthropic, since adopted by the main players in the ecosystem ⚠. With MCP: N + M connectors instead of N × M.</p>
+<p><strong>2. The Host ↔ Client ↔ Server architecture (8 min).</strong>The trio to know by heart — project the diagram (slide 20) and open tab 2 of the page:</p>
+<pre><code>┌───────────────────────────────┐      ┌──────────────────────┐
+│  HÔTE (host)                  │      │ SERVEUR MCP          │
+│  = votre application          │      │ = fournit outils,    │
+│  (Claude Desktop, IDE,        │      │   ressources, prompts│
+│   votre app NewsRoom…)        │      │ (ex. serveur GitHub) │
+│   ┌───────────────────┐       │      │                      │
+│   │ CLIENT MCP        │◀─────▶│      │                      │
+│   │ = connecteur dans │ 1 ↔ 1 │      │                      │
+│   │   l'hôte          │       │      │                      │
+│   └───────────────────┘       │      └──────────────────────┘
+└───────────────────────────────┘
+</code></pre>
+<ul>
+<li><strong>Host</strong>: the application where the model lives — Claude Desktop, an IDE (Integrated Development Environment), your NewsRoom application. It is he who decides which servers to connect and applies the authorizations.</li>
+<li><strong>Customer (customer)</strong>: the component<em>inside</em>of the host that manages the connection with<strong>A</strong>server (1↔1 relationship: one client per server). The host that talks to 3 servers contains 3 clients.</li>
+<li><strong>Server</strong>: the program which<strong>exposed</strong>capabilities — tools, resources, prompts. Example: the MCP server “GitHub” exposes<code>créer_issue</code>, <code>lire_fichier</code>…</li>
+</ul>
+<p><strong>Complete analogy to give:</strong>the host is the<strong>computer</strong>, the customer is the<strong>USB port</strong>, the server is<strong>peripheral</strong>. Another wording that helps: the MCP server is a<em>adapter</em>placed in front of an existing service (GitHub, your database, etc.) which translates this service into the standard MCP language.</p>
+<p><strong>Trap No. 1 to defuse:</strong>“server” does NOT mean “large machine in a data center”. An MCP server is often a<strong>small local program</strong>of a few hundred lines, launched on your own computer. The word designates a<em>role</em>in the protocol (the one that provides), not an infrastructure.</p>
+<p><strong>Trap #2:</strong>the MCP server does not contain<strong>not</strong>of AI model. It exhibits capabilities; intelligence remains on the host side.</p>
+<p><strong>3. The two transports (2 min).</strong>How do client and server actually talk to each other?</p>
+<ul>
+<li><strong>stdio</strong>(standard input/output, standard input/output): the server is a process<strong>local</strong>initiated by the host, dialogue through the system input/output channels. Simple, fast, everything stays on the machine. Typical case: filesystem server on your workstation.</li>
+<li><strong>HTTP+SSE</strong>(HyperText Transfer Protocol + Server-Sent Events, events sent by the server): the server is<strong>distant</strong>, accessible via the network; SSE allows the server to push events to the client. Typical case: corporate MCP server shared by all teams. ⚠ Remote transport is evolving (“streamable HTTP” variants) — remember the idea:<em>stdio = local, HTTP = remote</em>.</li>
+</ul>
+<p><strong>4. The three primitives (6 min).</strong>What a server can expose — click the three cards in the page:</p>
+<table>
+<thead>
+<tr>
+<th>Primitive</th>
+<th>Who decides to use it?</th>
+<th>It's what</th>
+<th>Example (GitHub server)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tools</strong>(tools)</td>
+<td><strong>The model</strong>(model-invoked)</td>
+<td>Executable actions — standardized Session 5 tool calling</td>
+<td><code>créer_issue(titre, corps)</code></td>
+</tr>
+<tr>
+<td><strong>Resources</strong>(resources)</td>
+<td><strong>The app</strong>(app-controlled)</td>
+<td>Read data that the host injects into the context</td>
+<td>the content of<code>README.md</code></td>
+</tr>
+<tr>
+<td><strong>Prompts</strong>(prompts)</td>
+<td><strong>The user</strong>(via host)</td>
+<td>Ready-to-use, configurable prompt templates</td>
+<td>“analyze this pull request”</td>
+</tr>
+</tbody>
+</table>
+<p>The point that differentiates everything:<strong>who has the hand</strong>. Tools → the model decides to act (with the safeguards of Sessions 5–6). Resources → the application decides what to show to the model (like the RAG, Session 4: on<em>give to read</em>). Prompts → the user chooses a prompt template from a menu. Three primitives, three different “triggers”.</p>
+<p><strong>Complete loop to unfold orally (with NewsRoom):</strong>the Searcher (in the host) wants to search → the host asks the client for the list of server tools “web search” → the model chooses<code>recherche_web(requête)</code>→ the client forwards the call to the server → the server executes and returns the result → the result returns to the agent loop (the “observe” step of Session 6!).<strong>Nothing new in the loop — only the connection is standardized.</strong></p>
+<hr>
+<h3>Sequence F — Ecosystem&amp;build your server (10 min)</h3>
+<p><strong>Objective :</strong>make MCP concrete and actionable tomorrow.</p>
+<p><strong>The existing ecosystem (4 min).</strong>MCP servers available off the shelf ⚠ (the ecosystem grows every week):<strong>file system</strong>(read/write local files),<strong>databases</strong>(PostgreSQL, SQLite…),<strong>web search</strong>, <strong>GitHub</strong>(issues, PR, code),<strong>Slack</strong>(read/post), browser, calendars… The reflex to install:<strong>Before coding an integration, find out if an MCP server already exists.</strong></p>
+<p><strong>Build your own (5 min).</strong>When your business logic does not exist on the shelf (e.g.: your CRM - Customer Relationship Management, customer relationship management - internal), you write an MCP server which exposes it. Conceptual skeleton (no code to write in session, show the pseudo-code of slide 26):</p>
+<pre><code>serveur = nouveau ServeurMCP(&quot;crm-interne&quot;)
+
+serveur.tool(&quot;chercher_client&quot;,
+  description: &quot;Recherche un client par nom ou e-mail&quot;,
+  schéma: { requete: string },
+  exécution: (args) =&gt; crm.chercher(args.requete))
+
+serveur.resource(&quot;crm://clients/actifs&quot;,
+  description: &quot;Liste des clients actifs&quot;,
+  lecture: () =&gt; crm.listeActifs())
+
+serveur.démarrer(transport: stdio)
+</code></pre>
+<p>Three messages to hammer home:</p>
+<ol>
+<li>Each<code>tool</code>= exactly the tool definition from Session 5 (name, description, input schema) —<strong>you already know how to do</strong>.</li>
+<li>Write server<strong>once</strong>→ all your hosts (Claude Desktop, your NewsRoom agents, the IDE) benefit from it. This is the N+M gain.</li>
+<li>Security does not change: least privilege, human validation for the irreversible — the standard does not exempt from any safeguards.</li>
+</ol>
+<p><strong>Complete the loop (1 min):</strong>“First hour: specialized agents who collaborate. Second hour: a universal socket for their tools. Complete NewsRoom is: 4 agents in a supervised pipeline, each connected to its MCP servers. You now have all the pieces of a professional multi-agent system. »</p>
+<hr>
+<h2>4. Frequently asked questions from participants (and answers)</h2>
+<p><strong>“Multi-agent, is it several different models? »</strong>No — often the same model with different prompt systems, tools and safeguards. We<em>can</em>vary the models (economy: small model for simple tasks), but this is not the definition.</p>
+<p><strong>“Why not put everything in one big prompt?” »</strong>It works...to a point. Conflicting instructions, saturated context, impossible debugging, overexposed tools. Multi-agent is to a giant prompt what functions are to a 3,000-line script.</p>
+<p><strong>“Does MCP replace tool calling? »</strong>No, he<strong>standardize</strong>. Tool calling (Session 5) remains the mechanism; MCP standardizes how to discover and connect tools. Analogy: USB didn't replace keyboards — it standardized the socket.</p>
+<p><strong>“Is an MCP server a cloud service? »</strong>Not necessarily — it’s often even a small local process (stdio transport). “Server” refers to the role (capacity provider), not infrastructure.</p>
+<p><strong>“What is the difference between Resource and Read-only Tool?” »</strong>The trigger. A tool<code>lire_fichier</code>is invoked<em>by the model</em>when he deems it useful. A resource is injected<em>by the application</em>(or chosen by the user). Same data, different control — and control is the whole issue in production.</p>
+<p><strong>“The debate multiplies the costs by two or three – is it worth it? »</strong>Only for high-stakes decisions where the cost of an error far exceeds the cost of appeals. For a daily summary: no. To validate a regulatory analysis before sending it to a regulator: yes.</p>
+<p><strong>“Is MCP unique to Anthropic? »</strong>The protocol was initiated by Anthropic (end of 2024 ⚠) but published as standard<strong>open</strong>; it is adopted beyond Anthropic ⚠. The point of a standard is precisely that it does not belong to anyone in practice.</p>
+<hr>
+<h2>5. Educational pitfalls to avoid</h2>
+<ol>
+<li><strong>Stack the 4 patterns without contrasting them.</strong>What remains in mind is the comparative table “which decides the flow”. Spend time there.</li>
+<li><strong>Present MCP as another technology.</strong>It's a<em>standard</em>— the value is in the sharing (N+M), not in a functionality. Without the N×M problem first, MCP seems free.</li>
+<li><strong>Let “server” conjure up a data center.</strong>Explicitly say: “an MCP server fits in a small local script”. Otherwise half the room imagines the cloud.</li>
+<li><strong>Drown the room in the 3 primitives.</strong>The bottom line: Tools = the model decides, Resources = the app decides, Prompts = the user chooses. The rest is details.</li>
+<li><strong>Sell ​​multi-agent everywhere.</strong>Symmetric of Session 6: an agent (or even a prompt) is often enough. A credible trainer says when NOT to multiply agents.</li>
+<li><strong>Forget the bridge with Sessions 5–6.</strong>Each new feature must be hung up: tool MCP = S5 tool definition; tool result = “observe” S6. Participants should feel continuity, not a new world.</li>
+</ol>
+<hr>
+<h2>6. Exit tickets (5)</h2>
+<p>To be distributed in the last 5 minutes. One sentence response is enough.</p>
+<ol>
+<li>
+<p><strong>Why split a monolithic agent into several specialized agents? (one argument is enough)</strong>
+<em>(Expected, one of: prompt systems without contradictions; tools limited to the needs of each person / least privilege; targeted safeguards; debugging by agent; controlled context.)</em></p>
+</li>
+<li>
+<p><strong>Name the 4 multi-agent patterns seen today.</strong>
+<em>(Expected: pipeline, orchestrator/performers, debate/consensus, supervisor.)</em></p>
+</li>
+<li>
+<p><strong>What does MCP mean and what problem does it solve?</strong>
+<em>(Expected: Model Context Protocol — a universal standard that avoids coding N×M integrations between models and tools: “the USB of AI”.)</em></p>
+</li>
+<li>
+<p><strong>In MCP architecture, who are the Host, Client and Server?</strong>
+<em>(Expected: Host = the application where the model lives; Client = the connector in the host, one per server; Server = the program that exposes tools/resources/prompts.)</em></p>
+</li>
+<li>
+<p><strong>What is the difference between a Tool and an MCP Resource?</strong>
+<em>(Expected: the Tool is invoked by the model (action); the Resource is controlled by the application (data injected for reading).)</em></p>
+</li>
+</ol>
+<hr>
+<h2>7. Bridge to the sequel</h2>
+<ul>
+<li><strong>Acquired after this session:</strong>the agent team architecture (4 bosses + 3 communication modes) and the universal standard for connection to tools (MCP: Host/Client/Server, Tools/Resources/Prompts, stdio/HTTP+SSE).</li>
+<li><strong>Next session (Session 8):</strong>according to the program — production, evaluation and observability of agentic systems. Suggested tagline: “Now you know<em>build</em>a multi-agent system. Next week: how to know if it works<em>Really</em>— measure, monitor, improve. Until then, a challenge: identify a task in your profession that would merit a team of agents rather than just one, and note which boss you would choose. We will open the session with your cases. »</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+</body>
+</html>

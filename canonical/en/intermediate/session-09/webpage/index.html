@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 9 — Building AI Products · Applied AI</title>
+<style>
+  :root{
+    --ink:#1A2230;
+    --teal:#0F7A6C;
+    --copper:#B4612A;
+    --light-teal:#E9F6F3;
+    --bg:#F4F7F6;
+    --white:#FFFFFF;
+    --radius:12px;
+    --shadow:0 2px 12px rgba(26,34,48,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+  }
+  header{
+    background:var(--ink);color:#fff;padding:2.2rem 1.5rem 1.6rem;text-align:center;
+  }
+  header h1{font-size:1.7rem;margin-bottom:.3rem}
+  header p{opacity:.75;font-size:.95rem}
+  header .badge{
+    display:inline-block;background:var(--teal);color:#fff;font-size:.75rem;
+    padding:.2rem .7rem;border-radius:99px;margin-bottom:.7rem;letter-spacing:.05em;
+  }
+  nav{
+    display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;
+    background:var(--white);padding:.8rem;position:sticky;top:0;z-index:50;
+    box-shadow:var(--shadow);
+  }
+  nav button{
+    border:2px solid var(--teal);background:var(--white);color:var(--teal);
+    padding:.55rem 1.2rem;border-radius:99px;font-size:.95rem;font-weight:600;
+    cursor:pointer;transition:all .2s;
+  }
+  nav button:hover{background:var(--light-teal)}
+  nav button.active{background:var(--teal);color:#fff}
+  main{max-width:960px;margin:0 auto;padding:1.5rem}
+  section.tab{display:none;animation:fadein .3s}
+  section.tab.visible{display:block}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .card{
+    background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:1.5rem;margin-bottom:1.3rem;
+  }
+  .card h2{color:var(--teal);font-size:1.3rem;margin-bottom:.4rem}
+  .card h3{color:var(--ink);font-size:1.05rem;margin:.9rem 0 .4rem}
+  .card p.intro{color:#4a5568;font-size:.95rem;margin-bottom:1rem}
+  label{display:block;font-weight:600;font-size:.9rem;margin:.8rem 0 .25rem}
+  label .hint{font-weight:400;color:#6b7280;font-size:.82rem}
+  textarea,input[type=number],input[type=text],select{
+    width:100%;padding:.6rem .8rem;border:1.5px solid #cfd8d6;border-radius:8px;
+    font-size:.95rem;font-family:inherit;background:#fdfefe;color:var(--ink);
+  }
+  textarea:focus,input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,122,108,.15)}
+  textarea{resize:vertical;min-height:64px}
+  .btn{
+    display:inline-block;border:none;border-radius:8px;padding:.7rem 1.4rem;
+    font-size:1rem;font-weight:700;cursor:pointer;transition:transform .1s, box-shadow .2s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-teal{background:var(--teal);color:#fff}
+  .btn-teal:hover{box-shadow:0 4px 14px rgba(15,122,108,.35)}
+  .btn-copper{background:var(--copper);color:#fff}
+  .btn-copper:hover{box-shadow:0 4px 14px rgba(180,97,42,.35)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid #cfd8d6}
+  .btn-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}}
+  .pill{
+    display:inline-block;background:var(--light-teal);color:var(--teal);
+    font-size:.78rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;margin-right:.4rem;
+  }
+  .warn{color:var(--copper);font-weight:700}
+  /* ==== Canvas summary ==== */
+  #canvasSummary{display:none;border-left:6px solid var(--teal)}
+  #canvasSummary.filled{display:block}
+  .summary-block{margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px dashed #d8e2e0}
+  .summary-block:last-child{border-bottom:none}
+  .summary-block h4{color:var(--teal);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem}
+  .summary-block p{white-space:pre-wrap;font-size:.95rem}
+  .empty-note{color:var(--copper);font-style:italic;font-size:.9rem}
+  .progress-wrap{background:var(--light-teal);border-radius:99px;height:10px;overflow:hidden;margin:.5rem 0 .2rem}
+  .progress-bar{height:100%;background:var(--teal);width:0%;transition:width .4s;border-radius:99px}
+  .progress-label{font-size:.82rem;color:#4a5568}
+  /* ==== ROI ==== */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.2rem}
+  .kpi{
+    background:var(--light-teal);border-radius:var(--radius);padding:1rem 1.1rem;
+    border-top:4px solid var(--teal);
+  }
+  .kpi.copper{border-top-color:var(--copper);background:#faf1ea}
+  .kpi .kpi-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#4a5568}
+  .kpi .kpi-value{font-size:1.6rem;font-weight:800;color:var(--ink);margin-top:.15rem}
+  .kpi .kpi-sub{font-size:.8rem;color:#6b7280}
+  #roiVerdict{margin-top:1.2rem;padding:1rem 1.2rem;border-radius:var(--radius);font-weight:600;display:none}
+  #roiVerdict.good{display:block;background:var(--light-teal);border-left:6px solid var(--teal)}
+  #roiVerdict.bad{display:block;background:#faf1ea;border-left:6px solid var(--copper)}
+  .breakdown{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}
+  .breakdown th,.breakdown td{padding:.5rem .7rem;text-align:left;border-bottom:1px solid #e3ebe9}
+  .breakdown th{background:var(--light-teal);color:var(--teal);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+  .breakdown td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .bar-compare{margin-top:1.2rem}
+  .bar-line{display:flex;align-items:center;gap:.7rem;margin:.5rem 0}
+  .bar-line .bar-name{width:130px;font-size:.85rem;font-weight:700;flex-shrink:0}
+  .bar-line .bar-track{flex:1;background:#e6edeb;border-radius:99px;height:26px;overflow:hidden}
+  .bar-line .bar-fill{height:100%;border-radius:99px;display:flex;align-items:center;justify-content:flex-end;padding-right:.6rem;color:#fff;font-size:.8rem;font-weight:700;min-width:2%;transition:width .5s}
+  .bar-fill.manual{background:var(--copper)}
+  .bar-fill.ai{background:var(--teal)}
+  /* ==== Decision tree ==== */
+  .tree-question{
+    background:var(--light-teal);border-radius:var(--radius);padding:1.3rem 1.5rem;
+    border-left:6px solid var(--teal);
+  }
+  .tree-question .step-label{font-size:.78rem;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.08em}
+  .tree-question h3{font-size:1.15rem;margin:.3rem 0 .3rem;color:var(--ink)}
+  .tree-question p.explain{font-size:.9rem;color:#4a5568;margin-bottom:1rem}
+  .tree-result{
+    border-radius:var(--radius);padding:1.4rem 1.6rem;color:#fff;
+  }
+  .tree-result h3{font-size:1.4rem;margin-bottom:.4rem}
+  .tree-result p{font-size:.95rem;opacity:.95}
+  .tree-result ul{margin:.6rem 0 0 1.2rem;font-size:.92rem}
+  .tree-result.buy{background:var(--teal)}
+  .tree-result.finetune{background:var(--copper)}
+  .tree-result.build{background:var(--ink)}
+  .tree-path{margin-top:1rem;font-size:.85rem;color:#4a5568}
+  .tree-path .pathstep{display:inline-block;background:#fff;border:1.5px solid #cfd8d6;border-radius:99px;padding:.15rem .7rem;margin:.15rem .2rem .15rem 0}
+  .tree-path .pathstep b{color:var(--teal)}
+  footer{
+    text-align:center;padding:2rem 1rem;color:#6b7280;font-size:.85rem;
+  }
+  footer b{color:var(--teal)}
+  .print-only{display:none}
+  @media print{
+    nav,header .badge,.btn-row,footer{display:none}
+    body{background:#fff}
+    .card{box-shadow:none;border:1px solid #ddd}
+    section.tab{display:block !important}
+  }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/intermediate/session-09/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+
+<header>
+  <span class="badge">APPLIED AI · SESSION 9 · LEVEL INTERMEDIATE</span>
+  <h1>Building AI products</h1>
+  <p>Product canvas · ROI calculator · Decision tree — Trainer: Yann Isola</p>
+</header>
+
+<nav>
+  <button class="active" data-tab="canvas" onclick="showTab('canvas',this)">📋 Product Canvas</button>
+  <button data-tab="roi" onclick="showTab('roi',this)">💰 ROI Calculator</button>
+  <button data-tab="tree" onclick="showTab('tree',this)">🌳 Decision tree</button>
+</nav>
+
+<main>
+
+<!-- ============ TAB 1 : CANVAS ============ -->
+<section id="tab-canvas" class="tab visible">
+  <div class="card">
+    <h2>📋 Canvas produced for AI functionality</h2>
+    <p class="intro">Complete all 6 sections to turn a vague idea (“let’s have AI!”) into one
+defensible functionality. The summary is generated at the bottom — copy it into your exercise rendering.<br><span class="pill">Trick</span>If you resist a section, it is often a sign that the idea is not mature.</p>
+
+    <div class="progress-wrap"><div class="progress-bar" id="canvasProgress"></div></div>
+    <p class="progress-label" id="canvasProgressLabel">0 / 6 sections filled</p>
+
+    <label for="c-problem">1. Problem<span class="hint">— What specific problem? For whom? What measurable pain today?</span></label>
+    <textarea id="c-problem" placeholder="Ex.: Managers spend 2 hours/day manually sorting 300 invoices received by email, with 5% classification errors."></textarea>
+
+    <label for="c-user">2. User<span class="hint">— Main persona: role, technical level, context and frequency of use.</span></label>
+    <textarea id="c-user" placeholder="Ex.: Accounting assistant, not very technical, uses the tool every morning during the closing period, under deadline pressure."></textarea>
+
+    <label for="c-airole">3. Role of AI<span class="hint">— What exactly does the AI ​​do? Where does it stop?</span></label>
+    <textarea id="c-airole" placeholder="Ex.: The AI ​​suggests a category and extracts the amounts. It never validates an invoice and does not trigger any payment."></textarea>
+
+    <label for="c-humanrole">4. Role of humans<span class="hint">— Position on the “human in the loop” spectrum and justification.</span></label>
+    <select id="c-humanloop">
+      <option value="">— Choose the position on the spectrum —</option>
+      <option value="Entièrement automatisé">🤖 Fully automated — AI acts alone</option>
+      <option value="Approbation humaine">✋ Human approval — nothing runs without prior validation</option>
+      <option value="Contrôle humain (override)">👁️ Human control (override) — AI acts, humans monitor and can override</option>
+      <option value="Entièrement manuel (IA assistante)">👤 Fully manual — human does, AI assists</option>
+    </select>
+    <textarea id="c-humanrole" style="margin-top:.5rem" placeholder="Justification: why this level? What is the cost of a mistake?"></textarea>
+
+    <label for="c-metrics">5. Metrics<span class="hint">— 3 measurable metrics: completion / time saved / confidence / escalation rate.</span></label>
+    <textarea id="c-metrics" placeholder="Ex.: (1) Classification rate accepted without correction ≥ 90%; (2) Sorting time divided by 3 (timestamp); (3) Escalation rate < 12%."></textarea>
+
+    <label for="c-risks">6. Risks<span class="hint">— 3 risks (including ≥ 1 of responsible AI: bias, confidentiality, consent) + mitigation.</span></label>
+    <textarea id="c-risks" placeholder="Ex.: (1) Customer data sent to an external API → contract without reuse for training; (2) Precision drift → weekly monitoring of escalation rate; (3) User overconfidence → visual indicator of low confidence."></textarea>
+
+    <div class="btn-row">
+      <button class="btn btn-teal" onclick="buildSummary()">✨ Generate summary</button>
+      <button class="btn btn-ghost" onclick="resetCanvas()">Reset</button>
+      <button class="btn btn-copper" onclick="window.print()">🖨️ Print / PDF</button>
+    </div>
+  </div>
+
+  <div class="card" id="canvasSummary">
+    <h2>📄 Canvas summary</h2>
+    <div id="summaryContent"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="copySummary()" id="copyBtn">📋 Copy text</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 2 : ROI ============ -->
+<section id="tab-roi" class="tab">
+  <div class="card">
+    <h2>💰 ROI Calculator<span class="hint">(Return On Investment)</span></h2>
+    <p class="intro">Compare the cost of 100% manual treatment to the cost of the same AI-assisted treatment,
+taking into account the<b>precision</b>: cases missed by AI are escalated to humans
+(full manual processing) and successful cases still require quick proofreading.<br><span class="warn">⚠ API prices change quickly — check your provider's current prices.</span>
+    </p>
+
+    <div class="grid2">
+      <div>
+        <h3>Manual processing</h3>
+        <label for="r-minutes">Manual time per unit (minutes)</label>
+        <input type="number" id="r-minutes" value="12" min="0" step="0.5">
+        <label for="r-rate">Loaded hourly cost (€/h)</label>
+        <input type="number" id="r-rate" value="30" min="0" step="1">
+        <label for="r-volume">Monthly volume (units: tickets, emails, documents, etc.)</label>
+        <input type="number" id="r-volume" value="5000" min="0" step="100">
+      </div>
+      <div>
+        <h3>AI solution</h3>
+        <label for="r-apicost">AI cost per unit (€)<span class="hint">— API call ⚠</span></label>
+        <input type="number" id="r-apicost" value="0.08" min="0" step="0.01">
+        <label for="r-infra">Monthly fixed cost (€)<span class="hint">— infrastructure, supervision</span></label>
+        <input type="number" id="r-infra" value="1500" min="0" step="100">
+        <label for="r-accuracy">AI accuracy (%)<span class="hint">— the rest is escalated towards humans</span></label>
+        <input type="number" id="r-accuracy" value="85" min="0" max="100" step="1">
+        <label for="r-review">Human proofreading per successful unit (minutes)<span class="hint">— 0 if no proofreading</span></label>
+        <input type="number" id="r-review" value="2" min="0" step="0.5">
+        <label for="r-setup">Initial integration cost (€)<span class="hint">— only once</span></label>
+        <input type="number" id="r-setup" value="20000" min="0" step="1000">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-teal" onclick="calcROI()">🧮 Calculate</button>
+      <button class="btn btn-ghost" onclick="presetSupport()">Example: customer support</button>
+      <button class="btn btn-ghost" onclick="presetEmail()">Example: emails (exercise 2)</button>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid" style="display:none">
+      <div class="kpi copper">
+        <div class="kpi-label">Manual cost / month</div>
+        <div class="kpi-value" id="k-manual">—</div>
+        <div class="kpi-sub" id="k-manual-sub"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cost with AI / month</div>
+        <div class="kpi-value" id="k-ai">—</div>
+        <div class="kpi-sub" id="k-ai-sub"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Savings / month</div>
+        <div class="kpi-value" id="k-saving">—</div>
+        <div class="kpi-sub" id="k-saving-sub"></div>
+      </div>
+      <div class="kpi copper">
+        <div class="kpi-label">Balance point</div>
+        <div class="kpi-value" id="k-breakeven">—</div>
+        <div class="kpi-sub">amortization of integration cost</div>
+      </div>
+    </div>
+
+    <div class="bar-compare" id="barCompare" style="display:none">
+      <div class="bar-line">
+        <div class="bar-name">Manual</div>
+        <div class="bar-track"><div class="bar-fill manual" id="barManual"></div></div>
+      </div>
+      <div class="bar-line">
+        <div class="bar-name">With AI</div>
+        <div class="bar-track"><div class="bar-fill ai" id="barAI"></div></div>
+      </div>
+    </div>
+
+    <table class="breakdown" id="breakdownTable" style="display:none">
+      <thead><tr><th>Cost item (with AI)</th><th style="text-align:right">€ / month</th></tr></thead>
+      <tbody id="breakdownBody"></tbody>
+    </table>
+
+    <div id="roiVerdict"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔬 To test yourself</h2>
+    <p class="intro" style="margin-bottom:.3rem">Two experiences to understand<b>what really drives profitability</b> :
+    </p>
+    <ul style="margin-left:1.2rem;font-size:.95rem">
+      <li><b>Triple the API cost</b>(€0.08 → €0.24): the economy is barely moving.</li>
+      <li><b>Drop the accuracy</b>(85% → 60%): The economy collapses — each escalation reverts to full manual processing.</li>
+    </ul>
+    <p style="margin-top:.6rem;font-size:.95rem"><b>Lesson :</b>pilot it<b>escalation rate</b>, not price negotiation.</p>
+  </div>
+</section>
+
+<!-- ============ TAB 3 : DECISION TREE ============ -->
+<section id="tab-tree" class="tab">
+  <div class="card">
+    <h2>🌳 Build, Buy or Fine-tune?</h2>
+    <p class="intro">Answer the questions to get a recommendation.<b>Buy</b>= use an off-the-shelf API (Application Programming Interface) ·<b>Fine tune</b>= refine an existing model on your data ·<b>Build</b>= build a model from scratch.</p>
+    <div id="treeContainer"></div>
+    <div class="tree-path" id="treePath"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="resetTree()">↺ Start again</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🧭 Reminder: reading order</h2>
+    <p class="intro" style="margin-bottom:.3rem">We go down the tree floor by floor — we don't skip any steps:</p>
+    <ol style="margin-left:1.3rem;font-size:.95rem">
+      <li><b>Buy first</b>— this is the reasonable default for ≈ 80% of cases: fast, low maintenance, predictable cost.</li>
+      <li><b>Fine-tune on proof</b>— only if accuracy plateaus despite good prompting, AND you have the data, AND the volume justifies the cost.</li>
+      <li><b>Build almost never</b>— total sovereignty required, or the model IS your product, with the budget to match<span class="warn">⚠</span>.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <b>Applied AI</b>— Session 9: Building AI products · Yann Isola<br>100% offline page — no data leaves your browser.</footer>
+
+<script>
+/* ================= NAVIGATION ================= */
+function showTab(id, btn){
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('visible'));
+  document.getElementById('tab-'+id).classList.add('visible');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= CANVAS ================= */
+const canvasFields = [
+  {id:'c-problem',   label:'Problème'},
+  {id:'c-user',      label:'Utilisateur'},
+  {id:'c-airole',    label:'Rôle de l\'IA'},
+  {id:'c-humanrole', label:'Rôle de l\'humain', extra:'c-humanloop'},
+  {id:'c-metrics',   label:'Métriques'},
+  {id:'c-risks',     label:'Risques'}
+];
+
+function canvasFilledCount(){
+  let n=0;
+  canvasFields.forEach(f=>{
+    const v = document.getElementById(f.id).value.trim();
+    const e = f.extra ? document.getElementById(f.extra).value : '';
+    if(v || e) n++;
+  });
+  return n;
+}
+function updateProgress(){
+  const n = canvasFilledCount();
+  document.getElementById('canvasProgress').style.width = (n/6*100)+'%';
+  document.getElementById('canvasProgressLabel').textContent = n+' / 6 sections remplies';
+}
+canvasFields.forEach(f=>{
+  document.getElementById(f.id).addEventListener('input',updateProgress);
+});
+document.getElementById('c-humanloop').addEventListener('change',updateProgress);
+
+function buildSummary(){
+  const box = document.getElementById('summaryContent');
+  box.innerHTML='';
+  let missing=[];
+  canvasFields.forEach(f=>{
+    const txt = document.getElementById(f.id).value.trim();
+    const loop = f.extra ? document.getElementById(f.extra).value : '';
+    const div = document.createElement('div');
+    div.className='summary-block';
+    let body='';
+    if(f.extra && loop) body += '📍 Position : '+loop+(txt?'\n':'');
+    body += txt;
+    if(!body){
+      body='';
+      missing.push(f.label);
+    }
+    div.innerHTML='<h4>'+f.label+'</h4>'+
+      (body ? '<p>'+escapeHtml(body)+'</p>'
+            : '<p class="empty-note">⚠ Section vide — à compléter avant de défendre ce produit.</p>');
+    box.appendChild(div);
+  });
+  // Verdict block
+  const verdict=document.createElement('div');
+  verdict.className='summary-block';
+  if(missing.length===0){
+    verdict.innerHTML='<h4>Verdict</h4><p>✅ Canvas complet — vous êtes prêt·e à présenter cette fonctionnalité. '+
+      'Vérifiez une dernière fois que vos métriques sont <b>mesurables</b> et que le coût d\'une erreur justifie la position choisie sur le spectre.</p>';
+  }else{
+    verdict.innerHTML='<h4>Verdict</h4><p class="empty-note">⏳ Canvas incomplet ('+missing.length+' section·s manquante·s : '+
+      missing.join(', ')+'). Une section qui résiste = souvent une idée pas mûre.</p>';
+  }
+  box.appendChild(verdict);
+  document.getElementById('canvasSummary').classList.add('filled');
+  document.getElementById('canvasSummary').scrollIntoView({behavior:'smooth'});
+}
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function resetCanvas(){
+  if(!confirm('Effacer tout le canvas ?'))return;
+  canvasFields.forEach(f=>{document.getElementById(f.id).value='';});
+  document.getElementById('c-humanloop').value='';
+  document.getElementById('canvasSummary').classList.remove('filled');
+  updateProgress();
+}
+function copySummary(){
+  let out='=== CANVAS PRODUIT IA — Applied AI Session 9 ===\n\n';
+  canvasFields.forEach(f=>{
+    const txt=document.getElementById(f.id).value.trim();
+    const loop=f.extra?document.getElementById(f.extra).value:'';
+    out+='## '+f.label+'\n';
+    if(loop) out+='Position : '+loop+'\n';
+    out+=(txt||'(vide)')+'\n\n';
+  });
+  navigator.clipboard.writeText(out).then(()=>{
+    const b=document.getElementById('copyBtn');
+    b.textContent='✅ Copié !';
+    setTimeout(()=>b.textContent='📋 Copier le texte',2000);
+  }).catch(()=>{
+    alert('Copie automatique indisponible — sélectionnez le texte manuellement.');
+  });
+}
+
+/* ================= ROI ================= */
+function fmt(n){
+  return n.toLocaleString('fr-FR',{maximumFractionDigits:0})+' €';
+}
+function calcROI(){
+  const minutes=+document.getElementById('r-minutes').value||0;
+  const rate=+document.getElementById('r-rate').value||0;
+  const volume=+document.getElementById('r-volume').value||0;
+  const apicost=+document.getElementById('r-apicost').value||0;
+  const infra=+document.getElementById('r-infra').value||0;
+  const acc=Math.min(100,Math.max(0,+document.getElementById('r-accuracy').value||0))/100;
+  const review=+document.getElementById('r-review').value||0;
+  const setup=+document.getElementById('r-setup').value||0;
+
+  const manualCost = volume*minutes/60*rate;
+  const apiTotal   = volume*apicost;
+  const reviewCost = volume*acc*review/60*rate;
+  const escalCost  = volume*(1-acc)*minutes/60*rate;
+  const aiCost     = apiTotal+infra+reviewCost+escalCost;
+  const saving     = manualCost-aiCost;
+
+  document.getElementById('kpiGrid').style.display='grid';
+  document.getElementById('barCompare').style.display='block';
+  document.getElementById('breakdownTable').style.display='table';
+
+  document.getElementById('k-manual').textContent=fmt(manualCost);
+  document.getElementById('k-manual-sub').textContent=
+    volume.toLocaleString('fr-FR')+' unités × '+minutes+' min à '+rate+' €/h';
+  document.getElementById('k-ai').textContent=fmt(aiCost);
+  document.getElementById('k-ai-sub').textContent=
+    'dont '+fmt(escalCost)+' d\'escalades ('+Math.round((1-acc)*100)+' %)';
+  document.getElementById('k-saving').textContent=(saving>=0?'+':'−')+fmt(Math.abs(saving)).replace('€','€');
+  document.getElementById('k-saving-sub').textContent=
+    manualCost>0 ? Math.round(saving/manualCost*100)+' % du coût manuel' : '';
+
+  let bkText, verdictHTML, verdictClass;
+  if(saving>0){
+    const months=setup/saving;
+    bkText = months<1 ? '< 1 mois' : months.toFixed(1).replace('.',',')+' mois';
+    verdictClass='good';
+    verdictHTML='✅ <b>Projet rentable à ces hypothèses.</b> Économie de '+fmt(saving)+
+      ' par mois ; le coût d\'intégration ('+fmt(setup)+') est amorti en '+bkText+'.'+
+      ' <br>⚠ Testez la sensibilité : que devient l\'économie si la précision baisse de 10 points ?';
+  }else{
+    bkText='jamais';
+    verdictClass='bad';
+    verdictHTML='❌ <b>Projet non rentable à ces hypothèses</b> (surcoût de '+fmt(-saving)+
+      ' par mois). Trois leviers à examiner : la précision (réduire les escalades), le temps de relecture, ou… renoncer — '+
+      'toutes les tâches ne méritent pas de l\'IA (triangle de la valeur).';
+  }
+  document.getElementById('k-breakeven').textContent=bkText;
+  const v=document.getElementById('roiVerdict');
+  v.className=verdictClass;
+  v.innerHTML=verdictHTML;
+
+  // bars
+  const maxCost=Math.max(manualCost,aiCost,1);
+  const bm=document.getElementById('barManual');
+  const ba=document.getElementById('barAI');
+  bm.style.width=(manualCost/maxCost*100)+'%'; bm.textContent=fmt(manualCost);
+  ba.style.width=(aiCost/maxCost*100)+'%'; ba.textContent=fmt(aiCost);
+
+  // breakdown
+  document.getElementById('breakdownBody').innerHTML=
+    '<tr><td>Appels API ('+volume.toLocaleString('fr-FR')+' × '+apicost.toLocaleString('fr-FR',{maximumFractionDigits:3})+' €) ⚠</td><td class="num">'+fmt(apiTotal)+'</td></tr>'+
+    '<tr><td>Coût fixe (infrastructure, supervision)</td><td class="num">'+fmt(infra)+'</td></tr>'+
+    '<tr><td>Relecture humaine ('+Math.round(acc*100)+' % du volume × '+review+' min)</td><td class="num">'+fmt(reviewCost)+'</td></tr>'+
+    '<tr><td>Escalades — traitement manuel complet ('+Math.round((1-acc)*100)+' % × '+minutes+' min)</td><td class="num">'+fmt(escalCost)+'</td></tr>'+
+    '<tr><th>Total avec IA</th><td class="num" style="color:var(--teal)">'+fmt(aiCost)+'</td></tr>';
+}
+function presetSupport(){
+  setVals({m:12,r:30,v:5000,a:0.08,i:1500,acc:85,rev:2,s:20000}); calcROI();
+}
+function presetEmail(){
+  setVals({m:9,r:38,v:8000,a:0.06,i:1800,acc:82,rev:2,s:25000}); calcROI();
+}
+function setVals(o){
+  document.getElementById('r-minutes').value=o.m;
+  document.getElementById('r-rate').value=o.r;
+  document.getElementById('r-volume').value=o.v;
+  document.getElementById('r-apicost').value=o.a;
+  document.getElementById('r-infra').value=o.i;
+  document.getElementById('r-accuracy').value=o.acc;
+  document.getElementById('r-review').value=o.rev;
+  document.getElementById('r-setup').value=o.s;
+}
+
+/* ================= DECISION TREE ================= */
+const TREE={
+  q1:{
+    step:'Étape 1 / 4',
+    q:'Une API sur étagère avec un bon prompt atteint-elle une qualité suffisante pour votre cas ?',
+    explain:'Testez d\'abord ! Prototypez avec une API générique et 20–50 exemples réels avant de répondre. « Je pense que non » sans essai = réponse invalide.',
+    yes:{result:'buy'},
+    no:{next:'q2'},
+    yesLabel:'Oui (ou pas encore testé)',
+    noLabel:'Non, testé et insuffisant'
+  },
+  q2:{
+    step:'Étape 2 / 4',
+    q:'Disposez-vous de données d\'entraînement propres et en quantité suffisante (typiquement des centaines à des milliers d\'exemples annotés) ?',
+    explain:'Le fine-tuning (affinage d\'un modèle existant) sans bonnes données ne produit rien de bon : « garbage in, garbage out ».',
+    yes:{next:'q3'},
+    no:{result:'buy2'},
+    yesLabel:'Oui',
+    noLabel:'Non'
+  },
+  q3:{
+    step:'Étape 3 / 4',
+    q:'Le volume d\'usage justifie-t-il l\'investissement (coût d\'affinage + maintenance + ré-entraînements réguliers) ?',
+    explain:'Un modèle affiné pour une tâche exécutée 10 fois par mois ne s\'amortira jamais. Faites le calcul avec l\'onglet ROI.',
+    yes:{next:'q4'},
+    no:{result:'buy2'},
+    yesLabel:'Oui, volume élevé et récurrent',
+    noLabel:'Non / incertain'
+  },
+  q4:{
+    step:'Étape 4 / 4',
+    q:'Avez-vous une exigence de souveraineté totale (aucune dépendance externe), OU le modèle est-il lui-même votre produit et votre avantage concurrentiel ?',
+    explain:'C\'est le seul cas où construire depuis zéro (build from scratch) se discute — avec une équipe de recherche et un budget conséquent ⚠.',
+    yes:{result:'build'},
+    no:{result:'finetune'},
+    yesLabel:'Oui',
+    noLabel:'Non'
+  }
+};
+const RESULTS={
+  buy:{
+    cls:'buy',icon:'🛒',title:'BUY — API sur étagère',
+    text:'Le bon choix par défaut (≈ 80 % des cas). Mise en œuvre en jours, maintenance minimale, coût prévisible à l\'usage.',
+    tips:['Investissez dans le prompting et l\'évaluation, pas dans le modèle.',
+          'Prévoyez un plan B fournisseur (abstraction de l\'API) pour éviter l\'enfermement.',
+          'Revenez à cet arbre si la précision plafonne malgré vos efforts de prompting.']
+  },
+  buy2:{
+    cls:'buy',icon:'🛒',title:'BUY — restez sur une API (le fine-tuning n\'est pas justifié)',
+    text:'Sans données d\'entraînement de qualité ou sans volume suffisant, le fine-tuning coûtera plus qu\'il ne rapportera.',
+    tips:['Améliorez d\'abord : prompt structuré, exemples dans le contexte (few-shot), RAG si le problème est un problème de connaissances.',
+          'Commencez à collecter et annoter des données dès maintenant — elles ouvriront l\'option fine-tune plus tard.',
+          'Re-testez régulièrement : les API génériques progressent vite ⚠.']
+  },
+  finetune:{
+    cls:'finetune',icon:'🔧',title:'FINE-TUNE — affinez un modèle existant',
+    text:'Votre cas coche les trois conditions : l\'API générique plafonne, vous avez les données, le volume amortit l\'investissement.',
+    tips:['Construisez d\'abord un jeu d\'évaluation fiable — sans lui, impossible de prouver que l\'affinage améliore quoi que ce soit.',
+          'Budgétez la maintenance : ré-entraînements périodiques, surveillance de la dérive.',
+          'Gardez l\'API générique comme solution de repli (dégradation gracieuse).']
+  },
+  build:{
+    cls:'build',icon:'🏗️',title:'BUILD — construire depuis zéro',
+    text:'Le cas le plus rare. Justifiable uniquement par une exigence de souveraineté absolue ou parce que le modèle EST votre produit.',
+    tips:['Budget et équipe de recherche en apprentissage automatique indispensables ⚠ — c\'est un projet pluriannuel.',
+          'Validez que le fine-tuning d\'un modèle ouvert auto-hébergé ne suffit pas — c\'est souvent le vrai besoin derrière « souveraineté ».',
+          'Le risque n\'est pas technique mais économique : le marché des modèles évolue plus vite que votre roadmap.']
+  }
+};
+let treePathSteps=[];
+
+function renderQuestion(key){
+  const n=TREE[key];
+  const c=document.getElementById('treeContainer');
+  c.innerHTML=
+    '<div class="tree-question">'+
+      '<div class="step-label">'+n.step+'</div>'+
+      '<h3>'+n.q+'</h3>'+
+      '<p class="explain">'+n.explain+'</p>'+
+      '<div class="btn-row" style="margin-top:.4rem">'+
+        '<button class="btn btn-teal" onclick="answer(\''+key+'\',true)">✅ '+n.yesLabel+'</button>'+
+        '<button class="btn btn-copper" onclick="answer(\''+key+'\',false)">❌ '+n.noLabel+'</button>'+
+      '</div>'+
+    '</div>';
+  renderPath();
+}
+function answer(key,isYes){
+  const n=TREE[key];
+  const branch=isYes?n.yes:n.no;
+  treePathSteps.push({q:n.q,a:isYes?n.yesLabel:n.noLabel});
+  if(branch.result) renderResult(branch.result);
+  else renderQuestion(branch.next);
+}
+function renderResult(key){
+  const r=RESULTS[key];
+  const c=document.getElementById('treeContainer');
+  c.innerHTML=
+    '<div class="tree-result '+r.cls+'">'+
+      '<h3>'+r.icon+' '+r.title+'</h3>'+
+      '<p>'+r.text+'</p>'+
+      '<ul>'+r.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
+    '</div>';
+  renderPath();
+}
+function renderPath(){
+  const p=document.getElementById('treePath');
+  if(treePathSteps.length===0){p.innerHTML='';return;}
+  p.innerHTML='<b>Votre parcours :</b><br>'+
+    treePathSteps.map((s,i)=>'<span class="pathstep">'+(i+1)+'. <b>'+s.a+'</b></span>').join(' → ');
+}
+function resetTree(){
+  treePathSteps=[];
+  renderQuestion('q1');
+}
+resetTree();
+updateProgress();
+</script>
+</body>
+</html>

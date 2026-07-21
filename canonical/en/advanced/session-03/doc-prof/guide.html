@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Teacher’s Guide — advanced/session-03</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-03/doc-prof/guide.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Advanced 🔴 · Session 3</span>
+  <div class="kind">📝 Teacher's Guide</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/advanced/session-03/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Trainer Guide — Session 3 (Advanced Level)</h1>
+<h2>Claude Agent SDK: Building agentic systems in production</h2>
+<blockquote>
+<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Level :</strong>Advanced — solutions architects preparing for certification<em>Claude Certified Architect</em>
+<strong>Duration :</strong>2:00 a.m.<strong>Prerequisites:</strong>Sessions 1–2 (agentic architectures, multi-agent orchestration), intermediate Python, notions of API (Application Programming Interface) LLM (Large Language Model).</p>
+</blockquote>
+<hr>
+<h2>1. Educational objectives</h2>
+<p>At the end of the session, participants will know:</p>
+<ol>
+<li><strong>Describe</strong>the architecture of the Claude Agent SDK (Software Development Kit):<code>Agent</code>, <code>Runner</code>, tools, handoffs, guardrails, hooks, context variables.</li>
+<li><strong>To implement</strong>an agent with typed tools via the decorator<code>@tool</code>.</li>
+<li><strong>Design</strong>handoffs between agents and justify this choice in the face of the classic tool call.</li>
+<li><strong>To set down</strong>entry and exit guardrails with waste management.</li>
+<li><strong>Orchestrate</strong>multi-agent patterns: coordinator + sub-agents, pipeline, parallel execution.</li>
+<li><strong>Manage</strong>errors: tool failure, agent failure, timeout, fallback strategies.</li>
+</ol>
+<p><strong>Certification link:</strong>these six objectives cover the “Agent Design” and “SDK Implementation” areas of the repository<em>Claude Certified Architect</em>⚠ (reference subject to change — check the current version on the official Anthropic website).</p>
+<hr>
+<h2>2. Timed course (120 min)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Sequence</th>
+<th>Duration</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Home + reminder session 2</td>
+<td>5 mins</td>
+<td>Plenary</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Anatomy of the SDK: Agent, Runner, agentic loop</td>
+<td>20 mins</td>
+<td>Presentation + live demo</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tools :<code>@tool</code>, schemas, docstrings</td>
+<td>15 mins</td>
+<td>Live coding</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Handoffs: transfer of control between agents</td>
+<td>15 mins</td>
+<td>Presentation + demo</td>
+</tr>
+<tr>
+<td>—</td>
+<td><strong>Break</strong></td>
+<td>10 mins</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Guardrails and hooks</td>
+<td>15 mins</td>
+<td>Presentation + live coding</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Multi-agent patterns: coordinator, pipeline, parallel</td>
+<td>20 mins</td>
+<td>Presentation + interactive page</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Error handling + anti-patterns</td>
+<td>10 mins</td>
+<td>Presentation + discussion</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Launch of exercises (to be completed independently)</td>
+<td>8 mins</td>
+<td>Workshops</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Summary + anchor quiz</td>
+<td>2 mins</td>
+<td>Plenary</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. Detailed content</h2>
+<h3>Sequence 1 — Anatomy of the SDK (20 min)</h3>
+<h4>3.1.1 Why a dedicated SDK?</h4>
+<p>Starting point: remember that calling an LLM API “by hand” requires rewriting the agentic loop yourself (message sending → tool call detection → execution → returning the result → iteration). The Claude Agent SDK is the official Python framework that<strong>industrialize this loop</strong>and adds the production building blocks: validation, observability, multi-agent delegation.</p>
+<p><strong>Key message to hammer home:</strong> <em>the SDK is not a magical abstraction — it is the agentic loop of session 1, packaged, tested and tooled.</em></p>
+<h4>3.1.2 The class<code>Agent</code></h4>
+<p>An agent is defined by four attributes:</p>
+<pre><code class="language-python">from claude_agent_sdk import Agent
+
+agent_support = Agent(
+    name=&quot;support-client&quot;,                      # identifiant unique
+    model=&quot;claude-sonnet-4-5&quot;,                  # ⚠ nom de modèle volatile
+    instructions=(
+        &quot;Tu es un agent de support de la société Acme. &quot;
+        &quot;Réponds en français, cite toujours la source interne utilisée. &quot;
+        &quot;Si la demande concerne un remboursement, transfère à l'agent facturation.&quot;
+    ),
+    tools=[chercher_kb, creer_ticket],           # liste de fonctions décorées @tool
+)
+</code></pre>
+<ul>
+<li><code>name</code>: used for routing, logs and handoffs.</li>
+<li><code>model</code>: the target model. ⚠ Model IDs change regularly (versions, snapshots) — always check the documentation.</li>
+<li><code>instructions</code>: THE<strong>system prompt</strong>. Insist: this is the agent’s behavioral contract. Anything not included is left to interpretation of the model.</li>
+<li><code>tools</code>: the list of abilities. An agent without tools is just a chatbot.</li>
+</ul>
+<p><strong>Question to ask the room:</strong>“Where would you put the rule “never disclose personal data”: in<code>instructions</code>or in a guardrail? » — Expected response in sequence 4:<em>both</em>; the instructions guide, the guardrail guarantees.</p>
+<h4>3.1.3 The<code>Runner</code>: the loop</h4>
+<pre><code class="language-python">from claude_agent_sdk import Runner
+
+resultat = Runner.run(
+    agent_support,
+    &quot;Mon abonnement a été facturé deux fois ce mois-ci.&quot;,
+)
+print(resultat.final_output)
+</code></pre>
+<p>Roll out on the board what<code>Runner.run()</code>actually does:</p>
+<ol>
+<li>Send user message +<code>instructions</code>+ tool diagrams to the model.</li>
+<li>The model responds: either a final text, or one or more<strong>tool calls</strong>.</li>
+<li>The Runner runs the tools, returns their results to the model.</li>
+<li><strong>Loop</strong>until a final response is obtained (or a handoff is triggered, or the ceiling is exceeded<code>max_turns</code>).</li>
+</ol>
+<p>Diagram to draw (included in the interactive page):</p>
+<pre><code>Utilisateur → [Guardrail entrée] → Agent (modèle)
+                                      │
+                    ┌─── appel outil ─┤─── handoff ───→ Autre agent
+                    ▼                 │
+                Exécution outil       ▼
+                    │           Réponse finale
+                    └── résultat ──→ (boucle)
+                                      │
+                              [Guardrail sortie] → Utilisateur
+</code></pre>
+<p><strong>Certification pitfall:</strong> <code>Runner.run()</code>is synchronous;<code>Runner.run_async()</code>(asyncio) is required for parallel execution (sequence 5). A typical question asks you to choose the correct variation depending on the scenario.</p>
+<hr>
+<h3>Sequence 2 — Tools:<code>@tool</code>(15 mins)</h3>
+<h4>3.2.1 The decorator</h4>
+<pre><code class="language-python">from claude_agent_sdk import tool
+
+@tool
+def chercher_kb(requete: str, max_resultats: int = 5) -&gt; str:
+    &quot;&quot;&quot;Recherche dans la base de connaissances interne d'Acme.
+
+    Args:
+        requete: termes de recherche en langage naturel.
+        max_resultats: nombre maximal de documents retournés.
+    &quot;&quot;&quot;
+    docs = kb_client.search(requete, limit=max_resultats)
+    return &quot;\n---\n&quot;.join(d.snippet for d in docs)
+</code></pre>
+<p>Three mechanisms to explain:</p>
+<ol>
+<li><strong>The docstring becomes the description of the tool</strong>sent to the model. It is an artifact of<em>prompt engineering</em>, not a comment: she must say<em>When</em>use the tool, not only<em>what he does</em>.</li>
+<li><strong>Type annotations generate JSON schema</strong>(JSON — JavaScript Object Notation, data exchange format):<code>str</code> → <code>&quot;type&quot;: &quot;string&quot;</code>, <code>int</code> → <code>&quot;type&quot;: &quot;integer&quot;</code>, default values ​​→ optional parameters. Complex types: use Pydantic or<code>TypedDict</code>.</li>
+<li><strong>The return value is returned to the model</strong>as is (converted to text). Return structured, concise content — not a 50 KB JSON dump.</li>
+</ol>
+<h4>3.2.2 Good practices (to be dictated)</h4>
+<ul>
+<li>A tool = a responsibility. No<code>faire_tout(action: str)</code>.</li>
+<li>Name the parameters from the model's point of view (<code>requete</code>, not<code>q</code>).</li>
+<li>Always limit:<code>max_resultats</code>, timeouts, pagination.</li>
+<li>Business errors<strong>return to text</strong>(“No results for…”); technical errors<strong>rise as an exception</strong>(managed in sequence 6).</li>
+</ul>
+<p><strong>Flash exercise (3 min):</strong>have this docstring criticized:<code>&quot;&quot;&quot;Cherche des trucs.&quot;&quot;&quot;</code>— wait: no use cases, no description of parameters, no limit.</p>
+<hr>
+<h3>Sequence 3 — Handoffs (15 min)</h3>
+<h4>3.3.1 Concept</h4>
+<p>A<strong>handoff</strong>is a<strong>transfer of control</strong>: Agent A decides that Agent B is in a better position and passes the conversation to him. Fundamental difference with the tool call:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Tool call</th>
+<th>Handoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who keeps the hand?</td>
+<td>The calling agent</td>
+<td>The target agent</td>
+</tr>
+<tr>
+<td>Back to the first agent?</td>
+<td>Yes, automatic</td>
+<td>No (except explicit return handoff)</td>
+</tr>
+<tr>
+<td>Context transmitted</td>
+<td>Tool arguments</td>
+<td>Chat history</td>
+</tr>
+<tr>
+<td>Use cases</td>
+<td>Spot capacity</td>
+<td>Change of specialty</td>
+</tr>
+</tbody>
+</table>
+<h4>3.3.2 Implementation</h4>
+<p>The SDK expresses the handoff via the<strong>list<code>handoffs</code></strong>of the agent and, in routing tool signatures, via the<strong>return type annotation</strong>pointing to an agent:</p>
+<pre><code class="language-python">from claude_agent_sdk import Agent, handoff
+
+agent_facturation = Agent(
+    name=&quot;facturation&quot;,
+    model=&quot;claude-sonnet-4-5&quot;,  # ⚠ volatile
+    instructions=&quot;Tu traites remboursements et litiges de facturation. &quot;
+                 &quot;Tu as accès à l'historique complet de la conversation.&quot;,
+    tools=[consulter_factures, initier_remboursement],
+)
+
+agent_triage = Agent(
+    name=&quot;triage&quot;,
+    model=&quot;claude-haiku-4-5&quot;,   # ⚠ volatile — modèle léger pour router
+    instructions=&quot;Analyse la demande et route vers le bon spécialiste. &quot;
+                 &quot;Ne tente JAMAIS de résoudre toi-même.&quot;,
+    handoffs=[handoff(agent_facturation), handoff(agent_support)],
+)
+</code></pre>
+<p>Points to highlight:</p>
+<ul>
+<li>The model “sees” each handoff as a pseudo-tool (<code>transfer_to_facturation</code>). This is the model that<strong>decided</strong>to route — hence the importance of<code>instructions</code>triage.</li>
+<li>The target agent<strong>inherits the history</strong>: no need to re-ask the customer the questions.</li>
+<li><code>handoff()</code>accepts options:<code>on_handoff=</code>(callback), history filter, welcome message.</li>
+</ul>
+<h4>3.3.3 Anti-pattern: the amnesic subagent</h4>
+<p><strong>Bad</strong>(to project):</p>
+<pre><code class="language-python"># ❌ Le coordinateur délègue sans contexte
+Runner.run(agent_redacteur, &quot;Rédige la section 2.&quot;)
+# → l'agent ne sait ni de quel document il s'agit, ni le ton, ni le plan
+</code></pre>
+<p><strong>Good :</strong></p>
+<pre><code class="language-python"># <input type="checkbox" id="cb1" checked> Contexte complet dans le prompt de délégation
+Runner.run(agent_redacteur, f&quot;&quot;&quot;
+Mission : rédiger la section 2 du rapport « {titre} ».
+Plan global : {plan}
+Sections déjà rédigées (résumé) : {resume_sections}
+Ton : formel, public : direction financière. Longueur : 400–600 mots.
+Livrable : Markdown uniquement, sans préambule.
+&quot;&quot;&quot;)
+</code></pre>
+<p>Règle à faire noter : <strong>un sous-agent ne partage pas votre mémoire de travail. Tout ce qu’il doit savoir doit être dans son prompt ou dans le contexte transmis.</strong> C’est la source n° 1 d’échec des systèmes multi-agents en production.</p>
+<hr>
+<h3>Séquence 4 — Guardrails et hooks (15 min)</h3>
+<h4>3.4.1 Guardrails</h4>
+<p>Validateurs exécutés <strong>avant</strong> (input guardrail) ou <strong>après</strong> (output guardrail) le passage par le modèle.</p>
+<pre><code class="language-python">from claude_agent_sdk import input_guardrail, output_guardrail, GuardrailTripwire
+
+@input_guardrail
+def bloquer_donnees_carte(ctx, agent, message: str):
+    &quot;&quot;&quot;Rejette tout message contenant un numéro de carte bancaire.&quot;&quot;&quot;
+    if re.search(r&quot;\b\d{4}[ -]?\d{4}[ -]?\d{4}[ -]?\d{4}\b&quot;, message):
+        return GuardrailTripwire(
+            triggered=True,
+            message=&quot;Ne transmettez jamais de numéro de carte. &quot;
+                    &quot;Utilisez le portail sécurisé.&quot;,
+        )
+    return GuardrailTripwire(triggered=False)
+
+@output_guardrail
+def verifier_pas_de_promesse(ctx, agent, sortie: str):
+    &quot;&quot;&quot;Empêche l'agent de promettre un remboursement non validé.&quot;&quot;&quot;
+    verdict = petit_modele_classifieur(sortie)   # LLM léger en juge
+    return GuardrailTripwire(triggered=verdict == &quot;promesse_engageante&quot;)
+</code></pre>
+<p>À expliciter :</p>
+<ul>
+<li>Un guardrail déclenché (<strong>tripwire</strong>) interrompt le run et lève une exception dédiée (<code>InputGuardrailTripwireTriggered</code> / <code>OutputGuardrailTripwireTriggered</code>) que l’application intercepte.</li>
+<li>Les input guardrails peuvent tourner <strong>en parallèle</strong> du premier appel modèle (optimisation latence) : si le tripwire se déclenche, l’appel est annulé.</li>
+<li>Un guardrail peut lui-même appeler un LLM (pattern « LLM-as-judge ») — utiliser un modèle <strong>rapide et peu coûteux</strong> pour ne pas doubler la latence.</li>
+</ul>
+<p><strong>Défense en profondeur</strong> (schéma à dessiner) : instructions (souple) → guardrails (dur) → permissions d’outils (dur) → audit via hooks (a posteriori).</p>
+<h4>3.4.2 Hooks</h4>
+<p>Callbacks de cycle de vie pour l’observabilité et le contrôle :</p>
+<pre><code class="language-python">from claude_agent_sdk import RunHooks
+
+class HooksAudit(RunHooks):
+    async def on_tool_start(self, ctx, agent, tool):
+        logger.info(&quot;agent=%s outil=%s args=%s&quot;, agent.name, tool.name, ctx.tool_args)
+
+    async def on_tool_end(self, ctx, agent, tool, result):
+        metrics.timing(f&quot;tool.{tool.name}.latency&quot;, ctx.elapsed_ms)
+
+    async def on_handoff(self, ctx, source, cible):
+        logger.info(&quot;handoff %s → %s&quot;, source.name, cible.name)
+
+resultat = Runner.run(agent_triage, message, hooks=HooksAudit())
+</code></pre>
+<p>Hooks principaux : <code>on_agent_start</code>, <code>on_agent_end</code>, <code>on_tool_start</code>, <code>on_tool_end</code>, <code>on_handoff</code>. Cas d’usage : logs d’audit (conformité), métriques (latence, coût), injection de contexte, kill-switch.</p>
+<p><strong>Distinction certification :</strong> guardrail = <em>contrôle bloquant sur le contenu</em> ; hook = <em>observation/instrumentation du cycle de vie</em>. Un hook ne devrait pas porter la logique de sécurité principale.</p>
+<h4>3.4.3 Variables de contexte</h4>
+<p>État typé partagé entre agents, outils, guardrails et hooks d’un même run — <strong>jamais envoyé au modèle</strong> (contrairement au prompt) :</p>
+<pre><code class="language-python">from dataclasses import dataclass
+from claude_agent_sdk import Agent, Runner, RunContextWrapper
+
+@dataclass
+class ContexteClient:
+    client_id: str
+    tier: str            # &quot;standard&quot; | &quot;premium&quot;
+    langue: str
+
+@tool
+def consulter_factures(ctx: RunContextWrapper[ContexteClient]) -&gt; str:
+    &quot;&quot;&quot;Liste les factures du client authentifié.&quot;&quot;&quot;
+    return facturation_api.factures(ctx.context.client_id)  # jamais demandé au modèle !
+
+agent = Agent[ContexteClient](name=&quot;support&quot;, ...)
+resultat = Runner.run(agent, message, context=ContexteClient(&quot;C-4812&quot;, &quot;premium&quot;, &quot;fr&quot;))
+</code></pre>
+<p><strong>Message sécurité :</strong> l’identité du client vient du contexte applicatif (session authentifiée), <strong>jamais</strong> d’un paramètre que le modèle remplit — sinon un prompt injection peut lire les factures d’autrui. C’est un grand classique d’examen.</p>
+<hr>
+<h3>Séquence 5 — Patterns multi-agents (20 min)</h3>
+<p>Projeter la page interactive (<code>webpage/index.html</code>) et dérouler le simulateur de flux.</p>
+<h4>3.5.1 Coordinateur + sous-agents</h4>
+<p>Le coordinateur décompose, délègue, agrège. Dans l’environnement d’exécution Claude, la délégation passe par l’outil <strong><code>Task</code></strong> : le coordinateur doit donc l’avoir dans ses outils autorisés.</p>
+<pre><code class="language-python">options_coordinateur = {
+    &quot;allowedTools&quot;: [&quot;Read&quot;, &quot;Grep&quot;, &quot;Task&quot;],   # ⬅ &quot;Task&quot; = droit de déléguer
+    &quot;maxTurns&quot;: 40,
+}
+</code></pre>
+<p><strong>Point d’examen :</strong> un coordinateur dont <code>allowedTools</code> n’inclut pas <code>&quot;Task&quot;</code> ne peut <strong>pas</strong> créer de sous-agents — il tentera de tout faire lui-même, silencieusement. Symptôme typique : « mon architecture multi-agents n’utilise qu’un agent ». Cause : permission manquante, pas bug du modèle.</p>
+<h4>3.5.2 Pipeline</h4>
+<p>Chaîne séquentielle : sortie de l’agent N = entrée de l’agent N+1.</p>
+<pre><code class="language-python">brut     = Runner.run(agent_extracteur, document).final_output
+analyse  = Runner.run(agent_analyste,  f&quot;Données extraites :\n{brut}&quot;).final_output
+rapport  = Runner.run(agent_redacteur, f&quot;Analyse :\n{analyse}\nRédige le rapport.&quot;).final_output
+</code></pre>
+<p>Avantages : chaque étape testable isolément, modèles dimensionnés par étape (extracteur léger, analyste puissant). Inconvénient : latence cumulée, erreur amont propagée — d’où l’intérêt d’un guardrail de sortie <strong>entre les étapes</strong>.</p>
+<h4>3.5.3 Parallèle</h4>
+<p>Tâches indépendantes → exécution concurrente avec <code>asyncio</code> :</p>
+<pre><code class="language-python">import asyncio
+from claude_agent_sdk import Runner
+
+async def analyser_dossier(chunks: list[str]):
+    taches = [Runner.run_async(agent_analyste, c) for c in chunks]
+    resultats = await asyncio.gather(*taches, return_exceptions=True)
+    ok      = [r.final_output for r in resultats if not isinstance(r, Exception)]
+    echecs  = [r for r in resultats if isinstance(r, Exception)]
+    return ok, echecs
+</code></pre>
+<p>À souligner : <code>return_exceptions=True</code> — un échec ne doit pas annuler les N−1 succès. Puis un agent agrégateur fusionne les <code>ok</code> et signale les <code>echecs</code>.</p>
+<p><strong>Arbitrage coût/latence :</strong> le parallèle divise la latence perçue mais multiplie les tokens consommés simultanément (attention aux limites de débit — <em>rate limits</em> ⚠, variables selon le palier de compte).</p>
+<h4>3.5.4 Grille de choix (à faire recopier)</h4>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spécialités disjointes, routage à l’entrée</td>
+<td>Triage + handoffs</td>
+</tr>
+<tr>
+<td>Étapes dépendantes, transformation progressive</td>
+<td>Pipeline</td>
+</tr>
+<tr>
+<td>Sous-tâches indépendantes, volume</td>
+<td>Parallèle + agrégateur</td>
+</tr>
+<tr>
+<td>Décomposition dynamique décidée à l’exécution</td>
+<td>Coordinateur + <code>Task</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3>Séquence 6 — Gestion d’erreurs (10 min)</h3>
+<p>Trois familles :</p>
+<ol>
+<li><strong>Erreur d’outil.</strong> Exception dans le code de l’outil. Par défaut le SDK renvoie l’erreur au modèle, qui peut retenter ou contourner. Pour maîtriser le message : décorer d’un try/except et retourner un texte actionnable (« Le service factures est indisponible, réessaie dans 30 s ou informe l’utilisateur »).</li>
+<li><strong>Échec d’agent.</strong> Boucle infinie ou dérive → borner avec <code>max_turns</code> ; sortie invalide → output guardrail + une relance contrôlée, puis fallback (réponse dégradée, escalade humaine).</li>
+<li><strong>Timeout.</strong> Toujours envelopper : <code>asyncio.wait_for(Runner.run_async(...), timeout=120)</code>. Prévoir l’idempotence des outils à effet de bord (un remboursement retenté ne doit pas partir deux fois → clé d’idempotence).</li>
+</ol>
+<pre><code class="language-python">try:
+    res = await asyncio.wait_for(Runner.run_async(agent, msg), timeout=120)
+except asyncio.TimeoutError:
+    res = reponse_degradee(&quot;Analyse trop longue, version abrégée fournie.&quot;)
+except OutputGuardrailTripwireTriggered:
+    res = escalade_humaine(msg)
+</code></pre>
+<p><strong>Phrase de synthèse :</strong> <em>en production, la question n’est pas « si » un agent échoue, mais « quoi ensuite ». Une architecture certifiable définit le comportement de chaque échec.</em></p>
+<hr>
+<h3>Séquence 7 — Exercices (8 min)</h3>
+<p>Présenter les trois exercices (<code>exercises/exercises.md</code>) :</p>
+<ol>
+<li>Agent avec outils (<code>@tool</code>, schémas, docstrings) — 45 min estimées.</li>
+<li>Handoffs triage → spécialistes — 60 min.</li>
+<li>Guardrails entrée/sortie + hooks d’audit — 60 min.</li>
+</ol>
+<p>Barème indicatif et solutions commentées inclus dans le document exercices.</p>
+<hr>
+<h2>4. Matériel et logistique</h2>
+<ul>
+<li>Python ≥ 3.10, <code>pip install claude-agent-sdk</code> ⚠ (nom de paquet et version : vérifier la doc officielle au jour J).</li>
+<li>Clé API par participant (ou proxy mutualisé de la salle) — prévoir un budget tokens ; la session consomme peu (agents courts).</li>
+<li>Projecteur + la page <code>webpage/index.html</code> (fonctionne hors-ligne).</li>
+<li>Slides : <code>slides/slides.md</code> (25+ slides, format Marp/reveal compatible).</li>
+</ul>
+<h2>5. Pièges fréquents des participants</h2>
+<table>
+<thead>
+<tr>
+<th>Piège</th>
+<th>Correction à apporter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docstrings d’outils vides ou vagues</td>
+<td>Rappeler : la docstring EST le prompt de l’outil</td>
+</tr>
+<tr>
+<td>Confusion handoff / appel d’outil</td>
+<td>Revenir au tableau comparatif (qui garde la main ?)</td>
+</tr>
+<tr>
+<td>Identité utilisateur passée en paramètre d’outil</td>
+<td>Variables de contexte + démonstration d’injection</td>
+</tr>
+<tr>
+<td>Coordinateur sans <code>&quot;Task&quot;</code> dans <code>allowedTools</code></td>
+<td>Faire reproduire le symptôme, puis corriger</td>
+</tr>
+<tr>
+<td><code>asyncio.gather</code> sans <code>return_exceptions=True</code></td>
+<td>Simuler un échec sur 1 tâche parmi 5</td>
+</tr>
+<tr>
+<td>Sous-agent délégué sans contexte</td>
+<td>Projeter le Bad vs Good de la séquence 3</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Questions probables (FAQ formateur)</h2>
+<p><strong>« Quelle différence entre guardrail et instructions système ? »</strong> Les instructions influencent le modèle (probabiliste) ; le guardrail est du code déterministe qui bloque. La conformité exige les deux.</p>
+<p><strong>« Peut-on faire un handoff retour ? »</strong> Oui — l’agent cible peut lister l’agent source dans ses propres <code>handoffs</code>. Attention aux boucles : borner avec <code>max_turns</code> et journaliser via <code>on_handoff</code>.</p>
+<p><strong>« Handoff ou agent-as-tool ? »</strong> Handoff = transfert définitif de la conversation. Agent-as-tool = le coordinateur consulte un agent et garde la main. Si l’utilisateur doit continuer à dialoguer avec le spécialiste → handoff.</p>
+<p><strong>« Les variables de contexte sont-elles visibles du modèle ? »</strong> Non, jamais sérialisées dans le prompt. C’est précisément leur intérêt (secrets, identifiants). Seul ce que les outils <em>retournent</em> atteint le modèle.</p>
+<hr>
+<p><em>Fin du guide formateur — Session 3, niveau advanced.</em></p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+</body>
+</html>

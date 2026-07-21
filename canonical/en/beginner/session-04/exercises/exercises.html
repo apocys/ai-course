@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercises — beginner/session-04</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/beginner/session-04/exercises/exercises.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Beginner 🟢 · Session 4</span>
+  <div class="kind">✏️ Exercises</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/beginner/session-04/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>🟢 Session 4 — Exercises</h1>
+<h1>The art of speaking to AI (prompting)</h1>
+<blockquote>
+<p><strong>“Applied AI” program</strong>— Yann Isola — Beginner Level
+These exercises are done in pairs or solo. Access to an AI chatbot is required (ChatGPT, Le Chat, Claude, Gemini, etc.) for exercises 2 and 3. Exercise 1 can be done entirely on paper.</p>
+</blockquote>
+<hr>
+<h2>📝 Exercise 1 — Save these prompts! (15 mins)</h2>
+<h3>Objective</h3>
+<p>Transform vague prompts into precise prompts with the 5 ingredient recipe.</p>
+<h3>Recipe reminder</h3>
+<table>
+<thead>
+<tr>
+<th>Ingredient</th>
+<th>Question to ask yourself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🌍 Background</td>
+<td>What should the AI ​​know about my situation?</td>
+</tr>
+<tr>
+<td>🎭 Role</td>
+<td>What character should she play?</td>
+</tr>
+<tr>
+<td>🎯 Task</td>
+<td>What should she do, exactly? (action verb)</td>
+</tr>
+<tr>
+<td>📐 Format</td>
+<td>In what form do I want the answer?</td>
+</tr>
+<tr>
+<td>🚧 Constraints</td>
+<td>What limits? (length, level, tone…)</td>
+</tr>
+</tbody>
+</table>
+<h3>Order</h3>
+<p>Here are 4 “sick” prompts. For each:</p>
+<ol>
+<li>Diagnose: what ingredients are missing?</li>
+<li>Rewrite it in a “bon prompt” version (at least 4 out of 5 ingredients).</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Prompt sick 🤒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HAS</td>
+<td>“Tell me about space. »</td>
+</tr>
+<tr>
+<td>B</td>
+<td>“Help me with my presentation. »</td>
+</tr>
+<tr>
+<td>C</td>
+<td>“Give me a recipe. »</td>
+</tr>
+<tr>
+<td>D</td>
+<td>“What is the Internet? »</td>
+</tr>
+</tbody>
+</table>
+<h3>Corrected example (to guide you)</h3>
+<ul>
+<li><strong>Prompt sick:</strong>“Tell me about dogs. »</li>
+<li><strong>Diagnosis:</strong>no specific task, no context, no format, no constraints.</li>
+<li><strong>Neat version:</strong>“I want to adopt my first dog and I live in an apartment<em>(context)</em>. You are a trusted veterinarian<em>(role)</em>. Recommend me 3 suitable breeds<em>(stain)</em>in table form: breed, size, character, need for exercise<em>(format)</em>. Keep it simple, I don't know anything about it<em>(constraint)</em>. »</li>
+</ul>
+<h3>Bonus (if you have a computer)</h3>
+<p>Test your “before” version then your “after” version with real AI. Compare the two answers. Is the difference visible?</p>
+<hr>
+<h2>🎭 Exercise 2 — The role challenge (15 min)</h2>
+<h3>Objective</h3>
+<p>Discover to what extent the<strong>role</strong>transforms a response.</p>
+<h3>Order</h3>
+<ol>
+<li>
+<p>Choose ONE question from this list (or make up your own):</p>
+<ul>
+<li>“Explain why the sky is blue. »</li>
+<li>“Explain what money is. »</li>
+<li>“Explain why we have to sleep. »</li>
+</ul>
+</li>
+<li>
+<p>Ask this same question<strong>3 times</strong>to AI (in 3 separate conversations if possible), with 3 different roles:</p>
+<ul>
+<li><strong>Test 1 — without role</strong>: ask the question as is.</li>
+<li><strong>Test 2 — serious role</strong>: “You are a science teacher for 6th grade students. » + the question.</li>
+<li><strong>Test 3 — crazy role</strong>: choose ! “You are a pirate”, “You are a football commentator”, “You are a grandmother who tells a story”, “You are a robot who discovers the Earth”…</li>
+</ul>
+</li>
+<li>
+<p>Complete the comparison table:</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Test 1 (without role)</th>
+<th>Test 2 (teacher)</th>
+<th>Test 3 (crazy role)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Response length</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Vocabulary (simple/complicated)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tone (serious / funny / neutral)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>My preference rating /10</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol start="4">
+<li><strong>Reflection question</strong>(2-3 sentences): For a class presentation, what role would you choose and why?</li>
+</ol>
+<h3>💡 Things to remember</h3>
+<p>The role does not change the facts — it changes<strong>the way to tell them</strong>: language level, tone, examples. Choosing the right role means choosing the right “translator” between knowledge and you.</p>
+<hr>
+<h2>⛓️ Exercise 3 — The gold chain (20 min)</h2>
+<h3>Objective</h3>
+<p>Construct a complex result<strong>step by step</strong>with the chaining of prompts, instead of asking everything at once.</p>
+<h3>Assignment</h3>
+<p>Choose ONE big project:</p>
+<ul>
+<li>🎂 Organize an unforgettable birthday party</li>
+<li>📚 Prepare a presentation on an animal of your choice</li>
+<li>🎮 Invent a complete board game</li>
+<li>🌍 Plan an (imaginary) weekend in a European city</li>
+</ul>
+<h3>Step 0 — The “all at once” test</h3>
+<p>First, ask EVERYTHING in one prompt:</p>
+<blockquote>
+<p>“Give me [your project] complete with all the details. »</p>
+</blockquote>
+<p>Copy or write down the answer. We'll come back to that.</p>
+<h3>Steps 1 to 4 — The chain</h3>
+<p>Now start again<strong>4 links</strong>. Write your 4 prompts BEFORE sending them:</p>
+<table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Purpose of the prompt</th>
+<th>My prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Get ideas/general plan</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Choose ONE idea and develop it</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Specify an important detail (menu, part of the presentation, rules of the game, etc.)</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Finalize (summary, list of materials, checklist, etc.)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Golden rule:</strong>at each link, read the answer and<strong>correct if necessary</strong>before moving on to the next one (“No, rather outdoors”, “Too expensive, stays under €30”…).</p>
+<h3>Final comparison</h3>
+<p>Answer in a few sentences:</p>
+<ol>
+<li>What method gave the<strong>best result</strong>: all of a sudden, or the chain?</li>
+<li>With which method did you have the most<strong>control</strong> ?</li>
+<li>Name a time when you<strong>corrected</strong>AI along the way. What has changed?</li>
+</ol>
+<h3>🏅 Bonus Challenge — The Missing Link</h3>
+<p>Exchange your chain of 4 prompts with another pair. Each pair must propose a<strong>5th link</strong>useful for improving the other’s project. The best 5th link wins!</p>
+<hr>
+<h2><input type="checkbox" id="cb1" checked>End of session self-assessment</h2>
+<p>Check what you know how to do:</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" id="cb2">I know how to explain what a prompt is to someone who has never heard of it</li>
+<li class="task-list-item"><input type="checkbox" id="cb3">I know the 5 ingredients of a good prompt</li>
+<li class="task-list-item"><input type="checkbox" id="cb4">I know how to turn a vague question into a precise question</li>
+<li class="task-list-item"><input type="checkbox" id="cb5">I know how to give the AI ​​a role to adapt its response</li>
+<li class="task-list-item"><input type="checkbox" id="cb6">I know how to request a format (list, table, steps)</li>
+<li class="task-list-item"><input type="checkbox" id="cb7">I know how to rephrase when the first answer doesn't suit me</li>
+<li class="task-list-item"><input type="checkbox" id="cb8">I know how to break down a large request into small steps</li>
+</ul>
+<p><strong>5 squares or more?</strong>You are officially an apprentice “AI whisperer”! 🎉</p>
+<hr>
+<p><em>Exercises — Applied AI Program — Yann Isola — Beginner Level 🟢 — Session 4/10</em></p>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+</body>
+</html>

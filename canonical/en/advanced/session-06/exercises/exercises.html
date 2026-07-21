@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✏️ Exercises — advanced/session-06</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-06/exercises/exercises.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Advanced 🔴 · Session 6</span>
+  <div class="kind">✏️ Exercises</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/advanced/session-06/exercises/exercises.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Exercises — Session 6: Claude Code&amp;CI/CD</h1>
+<p><strong>Program :</strong>Applied AI — Advanced Level — Instructor: Yann Isola<strong>Format:</strong>3 exercises. Exercise 1 in session (20 min), Exercise 3 started in session (15 min), Exercise 2 scheduled in session and completed at home.<strong>Context common thread:</strong>the project<code>facturation-api</code>— a REST API for invoicing in Python (FastAPI), with pytest tests, deployed on an internal cloud.</p>
+<hr>
+<h2>Exercise 1 — Write a<a href="http://CLAUDE.md">CLAUDE.md</a>(20 min, in session)</h2>
+<h3>Context</h3>
+<p>You join the team<code>facturation-api</code>. The deposit has no<code>CLAUDE.md</code>: each developer who uses Claude Code repeats the same explanations in each session, and the agent always makes the same errors (bad test command, modifications prohibited in<code>migrations/</code>, comments in English while the team works in French).</p>
+<h3>Information about the project (extracted from an interview with the lead dev)</h3>
+<ul>
+<li>Billing REST API<strong>Python 3.12 / FastAPI</strong>, PostgreSQL database, ORM SQLAlchemy (ORM: Object-Relational Mapping, object-relational correspondence).</li>
+<li>Managing dependencies with<strong>poetry</strong> — <em>not</em>pip. The test command is<code>poetry run pytest</code>, the linter is<code>poetry run ruff check .</code>, the trainer<code>poetry run ruff format .</code>.</li>
+<li>Integration tests (<code>tests/integration/</code>) require a local PostgreSQL database launched by<code>docker compose up -d db</code>. Without it, they fail with misleading connection errors.</li>
+<li>The file<code>app/migrations/</code>is generated by Alembic:<strong>never edit it by hand</strong>— any modification goes through<code>poetry run alembic revision --autogenerate</code>.</li>
+<li>Team convention: comments and docstrings<strong>in French</strong>, variable/function names<strong>in English</strong>.</li>
+<li>The amounts are<strong>always</strong>handled in centimes (integers), never in floats. This is the source of the most costly bug in the history of the project.</li>
+<li>The file<code>app/config.py</code>reads environment variables; locally, they come from<code>.env</code>(never committed).</li>
+<li>Branches:<code>main</code>protected, we work on<code>feature/xxx</code>, PR required, review required.</li>
+</ul>
+<h3>Your task</h3>
+<p>Write the file<code>CLAUDE.md</code>complete project.</p>
+<p><strong>Constraints:</strong></p>
+<ol>
+<li>THE<strong>4 canonical sections</strong>: overview, conventions, common commands, known pitfalls (gotchas).</li>
+<li>All orders must be<strong>accurate and copyable</strong>(as provided above).</li>
+<li>At least<strong>3 gotchas</strong>specific to the project.</li>
+<li><strong>Less than 100 lines.</strong>Density is a rating criterion.</li>
+<li>Bonus: a section “What Claude Code should never do” (explicit prohibitions).</li>
+</ol>
+<p><strong>You can use the constructor<a href="http://CLAUDE.md">CLAUDE.md</a>of the web page as scaffolding — but the final version must be reworked by hand.</strong></p>
+<h3>Evaluation criteria (/10)</h3>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 canonical sections present and relevant</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Exact, copyable commands</td>
+<td>2</td>
+</tr>
+<tr>
+<td>≥ 3 specific gotchas (including cents and migrations)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Concision&lt;100 lines</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h3>Reflection question (to be written in 3 lines)</h3>
+<p>The “never edit” ban<code>app/migrations/</code>by hand” appears in your<code>CLAUDE.md</code>. Is this<strong>sufficient</strong>to guarantee it? If not, what additional mechanism do you propose, and why?<em>(Hint: think about the persuasion/ability/control divide seen in Part D.)</em></p>
+<hr>
+<h2>Exercise 2 — Set up a CI/CD pipeline with Claude Code (framed in session, completed at home)</h2>
+<h3>Context</h3>
+<p>The lead dev of<code>facturation-api</code>wants to automate the<strong>PR review</strong>: each time a Pull Request is opened or updated, Claude Code must produce a code review posted as a comment. The magazine is<strong>non-blocking</strong>(it informs, it does not prevent the merge). The repository is hosted on GitHub, the CI is GitHub Actions.</p>
+<h3>Your task</h3>
+<p>Deliver<strong>three artifacts</strong> :</p>
+<h4>Artifact A — The GitHub Actions workflow (<code>.github/workflows/claude-review.yml</code>)</h4>
+<p>Write the complete workflow. He must:</p>
+<ol>
+<li>Trigger on<code>pull_request</code>(opening and synchronization).</li>
+<li>Check out the code<strong>with enough history to calculate the diff</strong>of PR.</li>
+<li>Install Claude Code on the runner. ⚠<em>Check the current install command in the official documentation — it's evolving.</em></li>
+<li>Execute Claude Code in<strong>headless mode</strong> (<code>claude -p &quot;...&quot;</code>) with a review instruction that requires: potential bugs, security issues, compliance with the conventions of the<code>CLAUDE.md</code>, output in Markdown.</li>
+<li>Post the output as a comment on the PR (via<code>gh pr comment</code>or the GitHub API).</li>
+<li>Be<strong>non-blocking</strong>: a failure of the review job should not cause the PR to fail (<code>continue-on-error</code>or equivalent).</li>
+<li>Have a<strong>timeout</strong>reasonable (cost protection).</li>
+</ol>
+<p>Starting skeleton (to be completed — the<code># TODO</code>are your job):</p>
+<pre><code class="language-yaml">name: Revue Claude Code
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 10        # protection coûts / blocage
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # historique complet pour le diff
+      # TODO : installer Claude Code
+      # TODO : exécuter claude -p avec l'instruction de revue
+      #        (clé API dans les secrets du dépôt : ANTHROPIC_API_KEY)
+      # TODO : poster la sortie en commentaire de PR
+</code></pre>
+<h4>Artifact B — The file<code>.claude/settings.json</code>of the review job</h4>
+<p>Configure permissions<strong>strictly necessary</strong>for a read-only review. Reminder: in headless, no one clicks on “authorize” — everything must be decided in advance, and anything superfluous is a loophole.</p>
+<p>Guiding questions:</p>
+<ul>
+<li>Does the journal need<code>Write</code>? of<code>Edit</code> ? <em>(no — justify in a comment)</em></li>
+<li>What variations of<code>Bash</code>are needed to read the PR diff?</li>
+<li><code>WebFetch</code>: risk or necessity here?</li>
+</ul>
+<h4>Artefact C — Architectural note (½ page)</h4>
+<p>Answer:</p>
+<ol>
+<li>Why should the review be<strong>non-blocking</strong>at launch? Under what conditions could you make it blocking later?</li>
+<li>What is the<strong>risk of prompt injection</strong>in this pipeline (think: PR content is written by third parties) and how do your permissions mitigate it?</li>
+<li>Estimate the levers of<strong>cost control</strong>: timeout, diff size, prompt caching, trigger frequency. Propose a policy.</li>
+</ol>
+<h3>Evaluation criteria (/15)</h3>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correct pattern, plausible and complete workflow</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Triggers, non-blocking, timeout</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>settings.json</code>at the least privilege, justified</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Architectural note: injection + costs treated seriously</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Redhibitory fault:</strong>an “allow all” mode (<code>--dangerously-skip-permissions</code>or full permissions) in a runner with access to secrets → rating capped at 7/15. An architect doesn't do that.</p>
+<h3>Bonus expansion (+3)</h3>
+<p>Add a<strong>second job</strong>: generation of tests when coverage drops. Constraint: the generated tests start on a<strong>dedicated branch with PR</strong>, never a direct push on<code>main</code>. Describe the permissions (hint:<code>Write</code>is necessary — how to limit it to the file<code>tests/</code>? The proper answer involves Exercise 3…).</p>
+<hr>
+<h2>Exercise 3 — Design a hook system (15 min start in session, finish at home)</h2>
+<h3>Context</h3>
+<p><code>facturation-api</code>processes customer billing data. The Compliance team has four requirements before allowing Claude Code into the team:</p>
+<ul>
+<li><strong>E1.</strong>No shell command should ever touch the production database (any command containing<code>psql</code>with the host<code>prod-db</code>must be blocked, even if a human approves it).</li>
+<li><strong>E2.</strong>Any file modified by the agent must be immediately reformatted with<code>ruff format</code>(style guarantee, without depending on the goodwill of the model).</li>
+<li><strong>E3.</strong>Each action of the agent (each tool call: which tool, which parameters, which result) must be recorded in a<strong>audit log</strong>timestamped — regulatory auditability requirement.</li>
+<li><strong>E4.</strong>When an agent session ends, a summary should be sent to the team's Slack channel (via an internal webhook, script<code>notify-slack.sh</code>already provided).</li>
+</ul>
+<h3>Your task</h3>
+<h4>Part 1 — Design table</h4>
+<p>For<strong>each requirement R1–E4</strong>, fill in the table:</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Chosen hook event (<code>PreToolCall</code> / <code>PostToolCall</code> / <code>Notification</code> / <code>Stop</code>)</th>
+<th>Blocking?</th>
+<th>Script logic (pseudo-code, 3–6 lines)</th>
+<th>Why NOT a simple instruction in<a href="http://CLAUDE.md">CLAUDE.md</a> ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>E4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4>Part 2 — Write a Complete Hook</h4>
+<p>Write the hook script<strong>E1</strong>(bash or python, your choice). He must:</p>
+<ol>
+<li>Receive information from the tool call (the tool called and its parameters — in practice provided in JSON on standard input ⚠<em>check the exact format in your version's doc</em>).</li>
+<li>Only interested in calls<code>Bash</code>.</li>
+<li>Block if the command contains both<code>psql</code>And<code>prod-db</code>(be robust: breakage, spaces).</li>
+<li>In case of blocking: exit with a failure code<strong>And</strong>send an explanatory message — the model will receive it and be able to adjust its strategy instead of stupidly trying again.</li>
+</ol>
+<h4>Part 3 — Architect Questions (3–5 lines each)</h4>
+<ol>
+<li><strong>E1 could also be handled by a permission<code>deny</code></strong>(e.g. prohibit<code>Bash(psql:*)</code>). Compare the two approaches: what do we lose, what do we gain with the hook? When to choose one or the other?</li>
+<li><strong>E3 in<code>PreToolCall</code>Or<code>PostToolCall</code> ?</strong>The statement asks to log the<em>results</em>— what does this impose? Can you need both?</li>
+<li>A hook<code>PostToolCall</code>reformatting (E2) which<strong>failed</strong>(plant ruff): what should happen? Should the session end? Justify your failure policy.</li>
+<li>Management asks: “can we trust the model to respect E1 if we write it in UPPER CASE in<a href="http://CLAUDE.md">CLAUDE.md</a>? » Write the architect’s response in 3 sentences, with the words<em>probabilistic</em>And<em>determinist</em>.</li>
+</ol>
+<h3>Evaluation criteria (/10)</h3>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Right event for every requirement, correct blocking</td>
+<td>4</td>
+</tr>
+<tr>
+<td>E1 script: robust, explanation message, exit code</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Architect questions: persuasion/capacity/mastered control distinction</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h3>Expected answer key (teacher’s cheat sheet — do not distribute)</h3>
+<ul>
+<li><strong>E1</strong> → <code>PreToolCall</code>, blocking. Hook rather than permission if you want to authorize<code>psql</code>towards the basics of dev/staging (fine conditional logic, impossible with a simple deny pattern).</li>
+<li><strong>E2</strong> → <code>PostToolCall</code>(filtered on<code>Edit</code>/<code>MultiEdit</code>/<code>Write</code>), non-blocking. Instruction<a href="http://CLAUDE.md">CLAUDE.md</a>insufficient: formatting must be<em>guaranteed</em>, not likely.</li>
+<li><strong>E3</strong> → <code>PostToolCall</code>to capture the results (the<code>PreToolCall</code>does not yet know the result); both if we also want to track blocked attempts. Non-blocking, but strict failure policy to discuss (an audit that no longer logs is a dead audit).</li>
+<li><strong>E4</strong> → <code>Stop</code>, non-blocking, calls<code>notify-slack.sh</code>.</li>
+<li>Question 4, standard answer: “No. A prompt instruction is<em>probabilistic</em>: the model almost always follows it, but “almost” is unacceptable for a conformance requirement. A hook is<em>determinist</em>: it executes every time, regardless of the state of the context. Regulatory requirements go in code, not text. »</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+</body>
+</html>

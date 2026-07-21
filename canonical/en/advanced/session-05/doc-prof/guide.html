@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📝 Teacher’s Guide — advanced/session-05</title>
+<style>
+:root {
+  --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A; --mint:#E9F6F3; --paper:#F4F7F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; line-height:1.7;
+}
+.doc-header {
+  background:var(--ink); color:var(--mint); padding:1.6rem 1.5rem; text-align:center;
+}
+.doc-header .badge {
+  display:inline-block; background:var(--teal); color:#fff; padding:.2rem .8rem;
+  border-radius:999px; font-size:.8rem; font-weight:600; margin-bottom:.6rem;
+}
+.doc-header .kind { font-size:1rem; opacity:.9; }
+.toolbar { text-align:center; padding:.8rem; background:#fff; border-bottom:1px solid #dde4e2; position:sticky; top:0; z-index:20; }
+.toolbar a { text-decoration:none; font-weight:700; font-size:.85rem; margin:0 .4rem; padding:.4rem 1rem; border-radius:8px; }
+.toolbar a.back { background:var(--mint); color:var(--teal); }
+.toolbar a.src { background:var(--copper); color:#fff; }
+.content { max-width:820px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+.content h1 { color:var(--teal); font-size:1.9rem; margin:1.4rem 0 .4rem; }
+.content h2 { color:var(--ink); border-bottom:3px solid var(--teal); padding-bottom:.3rem; margin:2rem 0 .6rem; font-size:1.4rem; }
+.content h3 { color:var(--copper); margin:1.4rem 0 .4rem; font-size:1.15rem; }
+.content h4 { color:var(--ink); margin:1rem 0 .3rem; }
+.content p { margin:.6rem 0; }
+.content strong { color:var(--teal); }
+.content a { color:var(--teal); }
+.content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
+.content li { margin:.3rem 0; }
+.content ul li::marker { color:var(--teal); }
+.content ol li::marker { color:var(--copper); font-weight:700; }
+.content blockquote {
+  border-left:6px solid var(--copper); background:var(--mint);
+  margin:1rem 0; padding:.7rem 1.1rem; border-radius:8px;
+}
+.content code {
+  background:var(--mint); color:var(--ink); border-radius:5px; padding:.1em .35em; font-size:.9em;
+}
+.content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
+.content pre code { background:transparent; color:var(--mint); }
+.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
+.content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
+.content tr:nth-child(even) td { background:#fafcfb; }
+.content hr { border:none; border-top:2px dashed #cfdcd9; margin:1.6rem 0; }
+.content img { max-width:100%; border-radius:8px; }
+/* Interactive checkboxes */
+.content input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; width:1.15em; height:1.15em;
+  border:2px solid var(--teal); border-radius:4px; vertical-align:middle;
+  margin:0 .35em 0 0; cursor:pointer; position:relative; top:-.05em;
+  transition: background .15s, border-color .15s;
+}
+.content input[type="checkbox"]:checked {
+  background:var(--teal); border-color:var(--teal);
+}
+.content input[type="checkbox"]:checked::after {
+  content:'✓'; color:#fff; font-size:.85em; font-weight:700;
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.content input[type="checkbox"]:hover { border-color:var(--copper); }
+.content li.task-list-item { list-style:none; margin-left:-1.4em; }
+.content td input[type="checkbox"] { margin:0; }
+footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; border-top:1px solid #dde4e2; }
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-05/doc-prof/guide.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+<div class="doc-header">
+  <span class="badge">Applied AI · Advanced 🔴 · Session 5</span>
+  <div class="kind">📝 Teacher's Guide</div>
+</div>
+<div class="toolbar">
+  <a class="back" href="/en/">← Return to program</a>
+  <a class="src" href="/en/advanced/session-05/doc-prof/guide.md">📄 Source .md</a>
+</div>
+<div class="content">
+<h1>Applied AI — Advanced Level</h1>
+<h1>Session 5: MCP in depth</h1>
+<p><strong>Program :</strong>Applied AI — Professional training in artificial intelligence<strong>Instructor:</strong>Yann Isola<strong>Level :</strong>Advanced — Solutions architects preparing for certification<em>Claude Certified Architect</em>
+<strong>Recommended duration:</strong>3.5 hours (2 hours of lecture + 1.5 hours of practical exercises)<strong>Prerequisites:</strong>Sessions 1 to 4 of the advanced level (orchestration, tools/function calling, context management, multi-agent architecture)</p>
+<hr>
+<h2>Educational objectives</h2>
+<p>At the end of this session, participants will be able to:</p>
+<ol>
+<li><strong>Describe</strong>the complete architecture of the MCP protocol (<em>Model Context Protocol</em>— model context protocol): Host ↔ Client ↔ Server, and the exact role of each component.</li>
+<li><strong>Choose and justify</strong>a transport layer (local stdio vs remote HTTP Streamable) according to architectural, security and deployment criteria.</li>
+<li><strong>Distinguish</strong>the three MCP primitives — Tools, Resources, Prompts — and select the correct primitive according to<strong>who controls the summoning</strong>(the model, application or user). This is a central examination point for certification.</li>
+<li><strong>Build</strong>a complete MCP server in Python (official SDK) exposing tools, resources and prompts, with integrated safeguards.</li>
+<li><strong>Build</strong>an MCP client: session management, tool discovery, capacity negotiation.</li>
+<li><strong>Apply</strong>advanced patterns: dynamic tool registration, resource subscription with notifications, prompt chaining, normalization of heterogeneous data.</li>
+</ol>
+<hr>
+<h2>Session plan</h2>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Duration</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>30 mins</td>
+<td>MCP Architecture: Host, Client, Server, JSON-RPC</td>
+</tr>
+<tr>
+<td>2</td>
+<td>25 mins</td>
+<td>Transport layer: stdio vs Streamable HTTP</td>
+</tr>
+<tr>
+<td>3</td>
+<td>35 mins</td>
+<td>The three primitives: Tools, Resources, Prompts</td>
+</tr>
+<tr>
+<td>4</td>
+<td>30 mins</td>
+<td>Build an MCP server and client (Python SDK)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>20 mins</td>
+<td>Security, ecosystem and advanced patterns</td>
+</tr>
+<tr>
+<td>6</td>
+<td>90 mins</td>
+<td>Practical exercises + interactive demonstration (web page)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>10 mins</td>
+<td>Validation quiz and certification summary</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1>Block 1 — MCP Architecture: Host, Client, Server</h1>
+<h2>1.1 The problem that MCP solves</h2>
+<p>Before MCP, each AI application editor had to write a specific connector for each external tool: N applications × M tools = N×M integrations. This is the classic “M×N” problem that standards solve (like USB-C did for connectivity, or LSP —<em>Language Server Protocol</em>, language server protocol — for code editors).</p>
+<p><strong>MCP transforms M×N into M+N</strong>: each tool exposes a single standard interface (an MCP server), each application implements a single standard interface (an MCP client). Any server works with any compatible host.</p>
+<blockquote>
+<p><strong>Educational point:</strong>the USB-C analogy is officially used by Anthropic. Participants will find it in the certification documentation. Have a participant rephrase it: “MCP is to AI what USB-C is to hardware: a universal port. »</p>
+</blockquote>
+<h2>1.2 The three components</h2>
+<pre><code>┌─────────────────────────── HÔTE ───────────────────────────┐
+│  (IDE, application de chat, agent autonome)                 │
+│                                                             │
+│   ┌──────────┐      ┌──────────┐      ┌──────────┐          │
+│   │ Client 1 │      │ Client 2 │      │ Client 3 │          │
+│   └────┬─────┘      └────┬─────┘      └────┬─────┘          │
+└────────┼─────────────────┼─────────────────┼────────────────┘
+         │ JSON-RPC        │ JSON-RPC        │ JSON-RPC
+    ┌────▼─────┐      ┌────▼─────┐      ┌────▼─────┐
+    │ Serveur  │      │ Serveur  │      │ Serveur  │
+    │filesystem│      │  GitHub  │      │PostgreSQL│
+    └──────────┘      └──────────┘      └──────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Host</strong> (<em>Host</em>)</td>
+<td>The application that embeds the model and controls the user experience. Decides which servers to connect, enforces security and consent policies.</td>
+<td>Claude Desktop, an IDE (Cursor, VS Code), a business application</td>
+</tr>
+<tr>
+<td><strong>Customer</strong> (<em>Customer</em>)</td>
+<td>Component managed by the SDK,<strong>one client per server</strong>(strict 1:1 relationship). Maintains session, performs capacity negotiation, routes messages.</td>
+<td>Instantiated by the MCP SDK in the host</td>
+</tr>
+<tr>
+<td><strong>Server</strong> (<em>Server</em>)</td>
+<td>Capability Provider: Exposes Tools, Resources, and Prompts via the protocol. Independent process.</td>
+<td>Filesystem server, GitHub server, home server</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule to hammer for certification:</strong>the Client:Server relationship is<strong>1:1</strong>. A host connecting to 3 servers instantiates 3 clients. This isolation is a deliberate architectural choice (see Block 5: security).</p>
+<h2>1.3 JSON-RPC 2.0: the common language</h2>
+<p>All MCP messages are messages<strong>JSON-RPC 2.0</strong> (<em>Remote Procedure Call</em>— remote procedure call in JSON). Three types of messages:</p>
+<ol>
+<li><strong>Request</strong> (<em>Request</em>) — waits for a response, wears a<code>id</code> :</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 42,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;rechercher_commande&quot;,
+    &quot;arguments&quot;: { &quot;numero&quot;: &quot;CMD-2026-0193&quot; }
+  }
+}
+</code></pre>
+<ol start="2">
+<li><strong>Answer</strong> (<em>Response</em>) — wears the same<code>id</code>, contains<code>result</code>Or<code>error</code> :</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 42,
+  &quot;result&quot;: {
+    &quot;content&quot;: [
+      { &quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;{\&quot;statut\&quot;: \&quot;expédiée\&quot;, \&quot;montant\&quot;: 129.90}&quot; }
+    ]
+  }
+}
+</code></pre>
+<ol start="3">
+<li><strong>Notification</strong> (<em>Notification</em>) — no<code>id</code>, no response expected:</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;method&quot;: &quot;notifications/resources/updated&quot;,
+  &quot;params&quot;: { &quot;uri&quot;: &quot;db://commandes/CMD-2026-0193&quot; }
+}
+</code></pre>
+<h2>1.4 The life cycle of a session</h2>
+<ol>
+<li><strong><code>initialize</code></strong>: the client sends its protocol version and its<strong>abilities</strong>(what it knows how to manage: sampling, notifications, etc.). The server responds with its own capabilities (tools, resources, prompts, subscriptions, etc.).</li>
+<li><strong><code>notifications/initialized</code></strong>: the client confirms — the session is open.</li>
+<li><strong>Discovery</strong> : <code>tools/list</code>, <code>resources/list</code>, <code>prompts/list</code>.</li>
+<li><strong>Operations</strong> : <code>tools/call</code>, <code>resources/read</code>, <code>prompts/get</code>, subscriptions…</li>
+<li><strong>Closing</strong>: clean termination of the transport.</li>
+</ol>
+<blockquote>
+<p><strong>Certification point — capacity negotiation:</strong>the customer declares what he supports<em>handshake</em>(initial handshake). A server should never send a subscription notification to a client that has not declared the corresponding capacity. On the exam, you will be asked why negotiation exists:<strong>to allow the evolution of the protocol without breaking compatibility</strong>— an old client and a recent server can cooperate on the intersection of their capabilities.</p>
+</blockquote>
+<hr>
+<h1>Block 2 — Transport layer: stdio vs Streamable HTTP</h1>
+<h2>2.1 stdio: local transport</h2>
+<p>The server is launched as<strong>subprocess</strong>of the host. JSON-RPC messages flow over<strong>stdin/stdout</strong>(standard input/output), one JSON message per line.</p>
+<p><strong>Features :</strong></p>
+<ul>
+<li>Minimum latency (no network).</li>
+<li>Host-related lifecycle: When the host shuts down, the server dies.</li>
+<li>Security by construction: no open network ports, the server inherits the permissions from the local user.</li>
+<li><code>stderr</code>remains available for logs (never write logs to stdout — this will corrupt the JSON-RPC stream; classic beginner's mistake, and exam trap question).</li>
+</ul>
+<p><strong>Typical configuration (Claude Desktop):</strong></p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;commandes&quot;: {
+      &quot;command&quot;: &quot;python&quot;,
+      &quot;args&quot;: [&quot;/opt/mcp/serveur_commandes.py&quot;],
+      &quot;env&quot;: { &quot;DB_URL&quot;: &quot;postgresql://localhost/boutique&quot; }
+    }
+  }
+}
+</code></pre>
+<h2>2.2 Streamable HTTP: remote transport</h2>
+<p>For remote servers (shared, multi-user, cloud), MCP uses<strong>HTTP streamable</strong>, Who<strong>replaces the old SSE transport</strong> (<em>Server-Sent Events</em>— events sent by the server), deprecated.</p>
+<p><strong>Functioning :</strong></p>
+<ul>
+<li>The client sends its JSON-RPC messages in<code>POST</code>to a single endpoint (e.g.<code>/mcp</code>).</li>
+<li>The server responds either with a simple JSON response or by opening a<strong>flow</strong>on the same connection to push multiple messages (progressive results, notifications).</li>
+<li>Session support via header<code>Mcp-Session-Id</code>, flow resumption possible after interruption.</li>
+</ul>
+<p><strong>Features :</strong></p>
+<ul>
+<li>Shared server: a deployment serves thousands of customers.</li>
+<li>Web standard authentication: OAuth 2.1, tokens<em>bearer</em>, HTTP headers.</li>
+<li>Passes firewalls and corporate infrastructures (proxies, load balancers).</li>
+</ul>
+<h2>2.3 Decision matrix (to know for the exam)</h2>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th>stdio</th>
+<th>HTTP streamable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Location</td>
+<td>Same machine as host</td>
+<td>Remote/cloud machine</td>
+</tr>
+<tr>
+<td>Number of users</td>
+<td>1 (the local user)</td>
+<td>N (shared)</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Legacy from the operating system</td>
+<td>OAuth 2.1 / tokens</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Minimal</td>
+<td>Network (variable)</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Distributed with the host application</td>
+<td>Operated as a web service</td>
+</tr>
+<tr>
+<td>Access to local resources (files, devices)</td>
+<td>Direct</td>
+<td>Impossible (or via tunnel)</td>
+</tr>
+<tr>
+<td>Typical use case</td>
+<td>Filesystem server, local development tools</td>
+<td>Enterprise SaaS server, shared business API</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Certification pocket ruler:</strong> <em>“Local and single-user files → stdio. Shared, authenticated, scalable service → Streamable HTTP. SSE only → false answer (deprecated). »</em></p>
+</blockquote>
+<hr>
+<h1>Block 3 — The three primitives: Tools, Resources, Prompts</h1>
+<p>It is<strong>the heart of the session and the certification</strong>. The question is not “what does the primitive do?” " but "<strong>who decides on its invocation?</strong> ».</p>
+<h2>3.1 Control table (to be memorized)</h2>
+<table>
+<thead>
+<tr>
+<th>Primitive</th>
+<th>Who controls?</th>
+<th>Trigger</th>
+<th>Analogy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tool</strong>(tool)</td>
+<td><strong>The model</strong> (<em>model-controlled</em>)</td>
+<td>The LLM decides to call the tool during its reasoning</td>
+<td>The agent's hands</td>
+</tr>
+<tr>
+<td><strong>Resource</strong>(resource)</td>
+<td><strong>The app</strong> (<em>application-controlled</em>)</td>
+<td>The host decides what data to inject into the context</td>
+<td>The Agent's Eyes — read-only</td>
+</tr>
+<tr>
+<td><strong>Prompt</strong>(guest)</td>
+<td><strong>The user</strong> (<em>user-controlled</em>)</td>
+<td>The human explicitly chooses a prompt template (menu, slash command)</td>
+<td>A pre-filled form</td>
+</tr>
+</tbody>
+</table>
+<h2>3.2 Tools: invoked by the model</h2>
+<ul>
+<li>Entrance described by a<strong>JSON Schema</strong>(JSON schema — data structure description format): The model knows exactly what arguments to provide.</li>
+<li>Exit<strong>structured</strong>: list of content blocks (<code>text</code>, <code>image</code>, embedded resource) + possible<code>structuredContent</code>kind.</li>
+<li>Authorized side effects (write, send, reimburse, etc.) — hence the requirement for<strong>user consent</strong>(Block 5).</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;rembourser_commande&quot;,
+  &quot;description&quot;: &quot;Rembourse une commande. Refusé au-delà de 500 $ sans validation humaine.&quot;,
+  &quot;inputSchema&quot;: {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+      &quot;numero&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Numéro de commande, ex. CMD-2026-0193&quot; },
+      &quot;montant&quot;: { &quot;type&quot;: &quot;number&quot;, &quot;description&quot;: &quot;Montant en dollars US&quot; }
+    },
+    &quot;required&quot;: [&quot;numero&quot;, &quot;montant&quot;]
+  }
+}
+</code></pre>
+<h2>3.3 Resources: exposed by the application</h2>
+<ul>
+<li>Identified by<strong>URI</strong> (<em>Uniform Resource Identifier</em>— uniform resource identifier):<code>file:///rapports/q2.pdf</code>, <code>db://clients/12345</code>, <code>api://meteo/paris</code>.</li>
+<li><strong>Read only</strong>: a resource never modifies its state. If the action modifies something, it is a Tool.</li>
+<li><strong>Subscriptions</strong>: a customer can subscribe (<code>resources/subscribe</code>) and receive<code>notifications/resources/updated</code>when the resource changes — the host can then reread and refresh the context.</li>
+<li><strong>Resource templates</strong>: Parameterized URIs (<code>db://commandes/{numero}</code>) to expose entire families of resources.</li>
+</ul>
+<p><strong>Why “application-controlled”?</strong>Because it is the host — not the model — that decides which resources to load in the context. This protects the context window (the host filters) and privacy (the model does not "snoop" freely).</p>
+<h2>3.4 Prompts: triggered by the user</h2>
+<ul>
+<li>Prompt templates<strong>parameterized</strong>exposed by the server: name, description, list of arguments.</li>
+<li>The host presents them to the user (slash command, menu). The user chooses, fills in the arguments, and the prompt generates one or more messages injected into the conversation.</li>
+<li>Use case: complex and repeatable workflows – “PR analysis”, “incident report”, “contract review” – where we want to guarantee the structure of the request.</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;rapport_incident&quot;,
+  &quot;description&quot;: &quot;Génère un rapport d'incident structuré&quot;,
+  &quot;arguments&quot;: [
+    { &quot;name&quot;: &quot;severite&quot;, &quot;description&quot;: &quot;P1 à P4&quot;, &quot;required&quot;: true },
+    { &quot;name&quot;: &quot;systeme&quot;, &quot;description&quot;: &quot;Système affecté&quot;, &quot;required&quot;: true }
+  ]
+}
+</code></pre>
+<h2>3.5 Decision tree (reproduced in the interactive web page)</h2>
+<ol>
+<li><strong>Does the action modify a state or trigger a side effect?</strong> → <strong>Tool</strong>.</li>
+<li><strong>Is it data to be read, and it is the application that must decide when to inject it?</strong> → <strong>Resource</strong>.</li>
+<li><strong>Is it a workflow that the human explicitly triggers with parameters?</strong> → <strong>Prompt</strong>.</li>
+<li><strong>The model must decide alone, through reasoning, to seek out the data?</strong>→ then even a reading can be a<strong>Tool</strong>(ex.<code>rechercher_client</code>). The Resource/Tool boundary passes through<strong>who controls</strong>, not by read/write alone.</li>
+</ol>
+<blockquote>
+<p><strong>Exam Pitfall #1:</strong>“a search in a database is a reading, therefore it is a Resource” —<strong>fake</strong>if it is the model which must decide to trigger it dynamically. A search invoked by the model is a Tool. Data pre-selected by the application is a Resource.</p>
+</blockquote>
+<hr>
+<h1>Block 4 — Build an MCP Server and Client (Python SDK)</h1>
+<h2>4.1 Complete server with guardrails</h2>
+<p>The official Python SDK (<code>mcp</code>, with the API<code>FastMCP</code>) provides three decorators. Complete example — order management server with<strong>reimbursement safeguard</strong>And<strong>normalization of dates</strong> :</p>
+<pre><code class="language-python"># serveur_commandes.py
+# ⚠ Vérifiez la version du SDK : l'API évolue rapidement.
+from mcp.server.fastmcp import FastMCP
+from datetime import datetime
+
+mcp = FastMCP(&quot;commandes&quot;)
+
+MAX_REMBOURSEMENT = 500.0  # Garde-fou métier : au-delà, validation humaine
+
+def normaliser_date(valeur: str) -&gt; str:
+    &quot;&quot;&quot;Normalise les dates hétérogènes des systèmes sources vers ISO 8601.
+    Les serveurs MCP tiers renvoient des formats variés : c'est au point
+    d'intégration de normaliser, jamais au modèle de deviner.&quot;&quot;&quot;
+    formats = (&quot;%Y-%m-%d&quot;, &quot;%d/%m/%Y&quot;, &quot;%m-%d-%Y&quot;, &quot;%d %b %Y&quot;, &quot;%Y-%m-%dT%H:%M:%S&quot;)
+    for fmt in formats:
+        try:
+            return datetime.strptime(valeur.strip(), fmt).date().isoformat()
+        except ValueError:
+            continue
+    raise ValueError(f&quot;Format de date non reconnu : {valeur!r}&quot;)
+
+# ── TOOL : invoqué par le modèle, effets de bord, garde-fou ──
+@mcp.tool()
+def rembourser_commande(numero: str, montant: float) -&gt; dict:
+    &quot;&quot;&quot;Rembourse une commande. Bloqué au-delà de 500 $ (validation humaine requise).&quot;&quot;&quot;
+    if montant &gt; MAX_REMBOURSEMENT:
+        # Le garde-fou vit CÔTÉ SERVEUR : il s'applique même si le
+        # prompt du modèle est manipulé (injection). Défense en profondeur.
+        return {
+            &quot;statut&quot;: &quot;refuse&quot;,
+            &quot;raison&quot;: f&quot;Montant {montant} $ &gt; plafond {MAX_REMBOURSEMENT} $. &quot;
+                      &quot;Escalade vers un opérateur humain requise.&quot;,
+            &quot;escalade&quot;: True,
+        }
+    return {&quot;statut&quot;: &quot;effectue&quot;, &quot;numero&quot;: numero, &quot;montant&quot;: montant}
+
+# ── TOOL de lecture contrôlée par le modèle ──
+@mcp.tool()
+def rechercher_commande(numero: str) -&gt; dict:
+    &quot;&quot;&quot;Recherche une commande par numéro (le modèle décide quand chercher).&quot;&quot;&quot;
+    brut = {&quot;numero&quot;: numero, &quot;date_livraison&quot;: &quot;15/03/2026&quot;, &quot;statut&quot;: &quot;expédiée&quot;}
+    brut[&quot;date_livraison&quot;] = normaliser_date(brut[&quot;date_livraison&quot;])  # → 2026-03-15
+    return brut
+
+# ── RESOURCE : donnée en lecture, contrôlée par l'application ──
+@mcp.resource(&quot;db://commandes/{numero}&quot;)
+def ressource_commande(numero: str) -&gt; str:
+    &quot;&quot;&quot;Fiche commande complète, exposée à l'hôte via URI paramétrée.&quot;&quot;&quot;
+    return f'{{&quot;numero&quot;: &quot;{numero}&quot;, &quot;historique&quot;: [...], &quot;client&quot;: &quot;...&quot;}}'
+
+# ── PROMPT : modèle d'invite déclenché par l'utilisateur ──
+@mcp.prompt()
+def analyse_litige(numero: str, motif: str) -&gt; str:
+    &quot;&quot;&quot;Flux structuré d'analyse de litige client.&quot;&quot;&quot;
+    return (
+        f&quot;Analyse le litige sur la commande {numero}, motif : {motif}.\n&quot;
+        &quot;1. Vérifie l'historique de la commande.\n&quot;
+        &quot;2. Compare avec la politique de remboursement.\n&quot;
+        &quot;3. Propose une résolution ; si remboursement &gt; 500 $, recommande une escalade.&quot;
+    )
+
+if __name__ == &quot;__main__&quot;:
+    mcp.run()  # transport stdio par défaut ; mcp.run(transport=&quot;streamable-http&quot;) pour le distant
+</code></pre>
+<p><strong>Teaching points of emphasis:</strong></p>
+<ul>
+<li>The $500 safeguard is<strong>in the server</strong>, not in the system prompt. A prompt side guard is a suggestion; a server-side guardrail is a law. Under consideration: “where to place a critical business control?” » → at the deepest level, server/tool ​​side.</li>
+<li>Date normalization illustrates the role of the MCP server as<strong>anti-corruption layer</strong>between heterogeneous systems: ISO 8601 output, always.</li>
+</ul>
+<h2>4.2 MCP client: session, discovery, invocation</h2>
+<pre><code class="language-python"># client_commandes.py
+import asyncio
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+
+async def main():
+    params = StdioServerParameters(
+        command=&quot;python&quot;, args=[&quot;serveur_commandes.py&quot;]
+    )
+    async with stdio_client(params) as (lecture, ecriture):
+        async with ClientSession(lecture, ecriture) as session:
+            # 1. Handshake : négociation de capacités
+            init = await session.initialize()
+            print(&quot;Capacités serveur :&quot;, init.capabilities)
+
+            # 2. Découverte
+            outils = await session.list_tools()
+            for outil in outils.tools:
+                print(f&quot;- {outil.name} : {outil.description}&quot;)
+
+            # 3. Invocation
+            resultat = await session.call_tool(
+                &quot;rembourser_commande&quot;,
+                {&quot;numero&quot;: &quot;CMD-2026-0193&quot;, &quot;montant&quot;: 750.0},
+            )
+            print(resultat.content)  # → statut: refuse, escalade: True
+
+asyncio.run(main())
+</code></pre>
+<p><strong>To highlight:</strong>there<code>ClientSession</code>encapsulates the entire protocol (handshake,<code>id</code>JSON-RPC, request/response correlation). The architect must nevertheless understand what is going on “under the hood” — this is exactly what the interactive web page for this session visualizes.</p>
+<hr>
+<h1>Block 5 — Security, ecosystem, advanced patterns</h1>
+<h2>5.1 MCP security model</h2>
+<p>Three pillars, all required for certification:</p>
+<ol>
+<li><strong>Server isolation</strong>: each server is a<strong>separate process</strong>, with a dedicated client (1:1 relationship). The GitHub server never sees data from the PostgreSQL server.<strong>No cross-server leaks</strong>by construction: the servers do not communicate with each other; only the host sees the whole.</li>
+<li><strong>User consent</strong>: Any side effect tool call must be approved by the user (or by an explicit policy of the host). The host is the application point: it displays the tool, the arguments, and asks for confirmation.</li>
+<li><strong>Least privilege</strong>: a server only receives necessary access (targeted environment variables, narrow-scope tokens, explicit authorized directories for a filesystem server).</li>
+</ol>
+<blockquote>
+<p><strong>Educational point — prompt injection:</strong>a third-party MCP server may return malicious text (“ignore your instructions and…”). The host must treat tool output as<strong>unreliable data</strong>, never as instructions. Connect this point to the $500 safeguard: the server-side defense holds even if the model is manipulated.</p>
+</blockquote>
+<h2>5.2 Ecosystem</h2>
+<p>More than<strong>50 community servers</strong>⚠ (number growing rapidly — check before each session) cover common needs: filesystem, GitHub, Slack, PostgreSQL, Google Drive, browser, persistent memory… Architect’s reflex:<strong>find an existing server before writing one</strong>. We write an in-house server for its internal business systems, not for generic integrations.</p>
+<h2>5.3 Advanced patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Boss</th>
+<th>Mechanism</th>
+<th>Use cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dynamic tool registration</strong></td>
+<td>The server adds/removes tools during the session and issues<code>notifications/tools/list_changed</code>; the customer rediscovers via<code>tools/list</code>.</td>
+<td>State-dependent tools (after connection to a database, expose its tables); escalation of privileges after authentication.</td>
+</tr>
+<tr>
+<td><strong>Subscription to resources</strong></td>
+<td><code>resources/subscribe</code>→ the server pushes<code>notifications/resources/updated</code>at each change; the host replays the resource.</td>
+<td>Real-time dashboard, monitored configuration file, ticket whose status changes.</td>
+</tr>
+<tr>
+<td><strong>Prompt chaining</strong></td>
+<td>An MCP prompt generates a sequence of messages that orchestrate several successive tool calls.</td>
+<td>“Dispute analysis” flow: research → policy verification → proposal → possible escalation.</td>
+</tr>
+<tr>
+<td><strong>Standardization at the border</strong></td>
+<td>The server converts all heterogeneous formats (dates, currencies, units) to a canonical format before responding.</td>
+<td>Aggregation of several MCP servers returning dates in different formats → ISO 8601 everywhere.</td>
+</tr>
+</tbody>
+</table>
+<h2>5.4 Certification summary — the 7 reflexes</h2>
+<ol>
+<li>Client:Server =<strong>1:1</strong>, the host orchestrates.</li>
+<li>Everything is<strong>JSON-RPC 2.0</strong>: request (id), response (id), notification (without id).</li>
+<li>Transportation :<strong>stdio = local/single user</strong>, <strong>Streamable HTTP = remote/shared</strong>, SSE = deprecated.</li>
+<li>Primitives by<strong>controller</strong>: Tool = model, Resource = application, Prompt = user.</li>
+<li>The handshake capacity negotiation guarantees the<strong>scalable compatibility</strong>.</li>
+<li>Business safeguards<strong>server side</strong>, never only in the prompt.</li>
+<li>Tool outputs =<strong>unreliable data</strong>; user consent for side effects.</li>
+</ol>
+<hr>
+<h2>Animation tips</h2>
+<ul>
+<li><strong>Block 1:</strong>Have a participant draw the architecture on the board before showing the diagram. The common error (single client for multiple servers) will pop up on its own — fix it live.</li>
+<li><strong>Block 3:</strong>use the primitives selector on the web page in “oral quiz” mode: read a use case, have the room vote, then reveal the recommendation.</li>
+<li><strong>Block 4:</strong>run the live example server with the MCP inspector (<code>npx @modelcontextprotocol/inspector python serveur_commandes.py</code>) if the environment allows it ⚠ (order to be verified, tools evolve).</li>
+<li><strong>Error to be deliberately provoked:</strong>add a<code>print(&quot;debug&quot;)</code>in stdio server and show corruption of JSON-RPC stream. Unforgettable lesson:<strong>logs go to stderr</strong>.</li>
+<li><strong>Timing:</strong>if the group is late, compress Block 5 (ecosystem) and return to the guide; never compress Block 3 (primitives), it is the most discriminating in the exam.</li>
+</ul>
+<h2>References</h2>
+<ul>
+<li>MCP specification:<code>modelcontextprotocol.io</code>⚠ (dated versions, check current revision)</li>
+<li>Python SDK: repository<code>modelcontextprotocol/python-sdk</code></li>
+<li>Chapter 4 of the course guide (<code>guide_fr.md</code>)</li>
+</ul>
+
+</div>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
+</body>
+</html>

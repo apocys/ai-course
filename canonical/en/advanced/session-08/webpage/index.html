@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 8 — Context, reliability&amp;provenance · Applied AI</title>
+<style>
+  :root{
+    --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A;
+    --teal-light:#E9F6F3; --bg:#F4F7F6;
+    --ok:#0F7A6C; --warn:#B4612A; --danger:#a53030;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:var(--ink);color:#fff;padding:28px 24px;text-align:center}
+  header h1{font-size:1.5rem;letter-spacing:.3px}
+  header .sub{color:#9fc9c2;margin-top:6px;font-size:.95rem}
+  .badge{display:inline-block;background:var(--copper);color:#fff;border-radius:12px;padding:2px 12px;font-size:.75rem;margin-top:10px}
+  nav{display:flex;justify-content:center;gap:8px;background:#101724;padding:10px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+  nav button{background:transparent;color:#c8d4d1;border:1px solid #33405a;border-radius:8px;padding:9px 18px;font-size:.92rem;cursor:pointer;transition:.15s}
+  nav button:hover{border-color:var(--teal);color:#fff}
+  nav button.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+  main{max-width:1060px;margin:0 auto;padding:26px 18px 70px}
+  section.tab{display:none}
+  section.tab.visible{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{color:var(--teal);margin:8px 0 4px;font-size:1.3rem}
+  .intro{color:#3c4657;margin-bottom:18px;font-size:.95rem;max-width:820px}
+  .card{background:#fff;border:1px solid #dde7e4;border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(26,34,48,.06)}
+  .card h3{font-size:1.02rem;margin-bottom:10px;color:var(--ink)}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .row>.card{flex:1;min-width:290px}
+  label{font-size:.83rem;font-weight:600;color:#41506b;display:block;margin:8px 0 3px}
+  input[type=number],select{width:100%;padding:8px 10px;border:1px solid #c8d4d1;border-radius:8px;font-size:.95rem;background:#fff;color:var(--ink)}
+  input[type=range]{width:100%;accent-color:var(--teal)}
+  .btn{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:.93rem;cursor:pointer;font-weight:600;margin:6px 6px 0 0;transition:.15s}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.copper{background:var(--copper)}
+  .btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+  .btn.small{padding:6px 12px;font-size:.83rem}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .gauge-wrap{background:var(--teal-light);border-radius:10px;padding:4px;margin:10px 0}
+  .gauge{display:flex;height:42px;border-radius:8px;overflow:hidden;background:#dcebe7}
+  .gauge div{transition:width .35s ease;min-width:0}
+  .seg-sys{background:var(--ink)} .seg-tools{background:#41506b}
+  .seg-summary{background:var(--copper)} .seg-hist{background:var(--teal)}
+  .seg-tool-res{background:#5db8a9} .seg-out{background:repeating-linear-gradient(45deg,#c9d8d4,#c9d8d4 6px,#b7cac5 6px,#b7cac5 12px)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;margin-top:8px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .stat{font-variant-numeric:tabular-nums;font-weight:700}
+  .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:.9rem}
+  .stats .box{background:var(--teal-light);border-radius:8px;padding:8px 14px}
+  .stats .box .v{font-size:1.25rem;font-weight:700;color:var(--teal)}
+  .stats .box.warn .v{color:var(--copper)}
+  .stats .box.danger .v{color:var(--danger)}
+  .log{background:var(--ink);color:#cfe6e1;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;border-radius:10px;padding:12px 14px;max-height:220px;overflow-y:auto;margin-top:10px}
+  .log .warn{color:#e8a565} .log .err{color:#ff9d9d} .log .ok{color:#7fd9c8}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
+  th,td{padding:7px 10px;text-align:left;border-bottom:1px solid #e3ebe8}
+  th{background:var(--teal-light);color:var(--ink);font-size:.8rem}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;border-radius:10px;padding:1px 9px;font-size:.75rem;font-weight:600;color:#fff}
+  .pill.ok{background:var(--ok)} .pill.warn{background:var(--warn)} .pill.err{background:var(--danger)} .pill.neutral{background:#41506b}
+  .volatile{background:#fdf1e6;border-left:4px solid var(--copper);padding:10px 14px;border-radius:0 8px 8px 0;font-size:.85rem;margin:12px 0}
+  .chain{display:flex;flex-direction:column;gap:0;margin-top:8px}
+  .chain-node{background:#fff;border:2px solid #dde7e4;border-radius:10px;padding:12px 16px;cursor:pointer;transition:.15s;position:relative}
+  .chain-node:hover{border-color:var(--teal)}
+  .chain-node.active{border-color:var(--copper);background:#fdf6f0}
+  .chain-node .t{font-weight:700;font-size:.92rem}
+  .chain-node .d{font-size:.82rem;color:#4a5568;margin-top:3px}
+  .chain-arrow{text-align:center;color:var(--teal);font-size:1.15rem;padding:2px 0}
+  .detail-panel{background:var(--teal-light);border-radius:10px;padding:14px 16px;font-size:.87rem;min-height:130px}
+  .detail-panel pre{background:#fff;border-radius:8px;padding:10px;font-size:.78rem;overflow-x:auto;margin-top:8px;font-family:ui-monospace,Consolas,monospace}
+  .verdict{border-radius:10px;padding:12px 16px;margin-top:12px;font-weight:600;display:none}
+  .verdict.ok{display:block;background:#e3f3ee;color:var(--teal);border:1px solid #9fd4c8}
+  .verdict.err{display:block;background:#fbe9e9;color:var(--danger);border:1px solid #e5b0b0}
+  .big-num{font-size:1.7rem;font-weight:800;color:var(--teal)}
+  .strike{text-decoration:line-through;color:#9aa7a3}
+  .savings-bar{height:26px;border-radius:6px;background:var(--teal);color:#fff;display:flex;align-items:center;padding:0 10px;font-size:.8rem;font-weight:600;margin:4px 0;transition:width .4s}
+  footer{text-align:center;color:#7a8894;font-size:.8rem;padding:22px}
+  .muted{color:#66727f;font-size:.82rem}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .toggle-line{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.88rem}
+  .toggle-line input{width:auto}
+</style>
+</head>
+<body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-08/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
+
+<header>
+  <h1>Context, reliability&amp;provenance</h1>
+  <div class="sub">Applied AI — Advanced Level · Session 8 · Yann Isola</div>
+  <div class="badge">Preparation Claude Certified Architect</div>
+</header>
+
+<nav>
+  <button class="active" data-tab="ctx">📏 Context viewer</button>
+  <button data-tab="prov">🔗 Chain of provenance</button>
+  <button data-tab="batch">📦 Batch calculator</button>
+</nav>
+
+<main>
+
+<!-- ============================================================= -->
+<!-- TAB 1 : CONTEXT WINDOW VISUALIZER                             -->
+<!-- ============================================================= -->
+<section class="tab visible" id="tab-ctx">
+  <h2>Context Window Viewer</h2>
+  <p class="intro">Simulate an agent investigation<strong>ComplianceScan</strong>turn after turn and watch the context window fill up. Then apply a management strategy — filtering tool results (PostToolUse hook), sliding window, summary, hybrid — and compare the consumed tokens and the saturation round. Reminder: the API is<em>stateless</em>— all context is returned (and charged) each round.</p>
+
+  <div class="row">
+    <div class="card" style="max-width:340px">
+      <h3>Settings</h3>
+      <label>Context window (tokens)<span class="muted">⚠ volatile</span></label>
+      <select id="ctx-window">
+        <option value="200000" selected>200 000</option>
+        <option value="100000">100 000</option>
+        <option value="500000">500 000</option>
+      </select>
+      <label>Raw tool/lathe result:<span class="stat" id="ctx-tool-val">2 500</span>tokens</label>
+      <input type="range" id="ctx-tool" min="500" max="6000" step="100" value="2500">
+      <label>Context strategy</label>
+      <select id="ctx-strategy">
+        <option value="none">None (raw)</option>
+        <option value="hook">Hook PostToolUse (filtering → 400 tk)</option>
+        <option value="sliding">Sliding window (10 turns)</option>
+        <option value="summary">Summary by stages (every 30 rounds)</option>
+        <option value="hybrid">Hybrid: hook + summary + window</option>
+      </select>
+      <div style="margin-top:12px">
+        <button class="btn" id="ctx-step">+1 turn</button>
+        <button class="btn copper" id="ctx-run">▶ Simulate 150 rounds</button>
+        <button class="btn ghost" id="ctx-reset">Reset</button>
+      </div>
+      <p class="muted" style="margin-top:10px">Fixed costs: system 3,200 tk · 12 tools 4,100 tk · output reserve 8,000 tk · lathe ~800 tk.</p>
+    </div>
+
+    <div class="card">
+      <h3>Context window — tower<span class="stat" id="ctx-turn">0</span></h3>
+      <div class="gauge-wrap"><div class="gauge" id="ctx-gauge">
+        <div class="seg-sys" title="System prompt"></div>
+        <div class="seg-tools" title="Tool definitions"></div>
+        <div class="seg-summary" title="Summary"></div>
+        <div class="seg-hist" title="Verbatim history"></div>
+        <div class="seg-tool-res" title="Tool results"></div>
+        <div class="seg-out" title="Output reserve"></div>
+      </div></div>
+      <div class="legend">
+        <span><span class="dot seg-sys"></span>System</span>
+        <span><span class="dot seg-tools"></span>Def. tools</span>
+        <span><span class="dot" style="background:var(--copper)"></span>Summary</span>
+        <span><span class="dot" style="background:var(--teal)"></span>Historical</span>
+        <span><span class="dot" style="background:#5db8a9"></span>Tool results</span>
+        <span><span class="dot seg-out"></span>Exit reserve</span>
+      </div>
+      <div class="stats">
+        <div class="box"><div>Current context</div><div class="v" id="ctx-cur">0</div></div>
+        <div class="box"><div>Filling</div><div class="v" id="ctx-pct">0 %</div></div>
+        <div class="box warn"><div>Cumulative entry charged</div><div class="v" id="ctx-billed">0</div></div>
+        <div class="box" id="ctx-sat-box"><div>Saturation</div><div class="v" id="ctx-sat">—</div></div>
+      </div>
+      <div class="log" id="ctx-log">Ready. Choose a strategy and run the simulation.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Strategy comparison table<button class="btn small ghost" id="ctx-compare">Compare the 5 strategies (150 rounds)</button></h3>
+    <table id="ctx-table">
+      <thead><tr>
+        <th>Strategy</th><th class="num">Saturation Tower</th><th class="num">Final context (tk)</th>
+        <th class="num">Cumulative entry charged (tk)</th><th>Loss of information</th><th>Verdict 150 laps</th>
+      </tr></thead>
+      <tbody><tr><td colspan="6" class="muted">Click “Compare” to complete the table.</td></tr></tbody>
+    </table>
+    <div class="volatile">⚠ Window sizes are volatile and depend on the model: check the official Anthropic documentation. The educational point —<em>saturation arithmetic and the gap between strategies</em>— remains valid whatever the size.</div>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- TAB 2 : PROVENANCE CHAIN BUILDER                              -->
+<!-- ============================================================= -->
+<section class="tab" id="tab-prov">
+  <h2>Provenance Chain Builder</h2>
+  <p class="intro">A ComplianceScan report states:<em>“Customer profile C-4471 is high risk requiring manual review. »</em>Trace the chain of provenance: from the final assertion to the primary sources, including tool calls and prompt version. Click on each link to inspect it — then play the role of auditor with the<strong>citation checker</strong>.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>The channel — click to inspect</h3>
+      <div class="chain" id="prov-chain"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Link inspection</h3>
+        <div class="detail-panel" id="prov-detail">Select a link in the chain.</div>
+      </div>
+      <div class="card">
+        <h3>Citation checker (mock audit)</h3>
+        <p class="muted">Each statement in the report carries a pointer<code>call_id + record_id</code>. The verifier resolves them against the audit log. One of the three quotes was<strong>hallucinated</strong>by the model — will you know which one before you run the check?</p>
+        <div id="prov-claims"></div>
+        <button class="btn copper" id="prov-verify">🔍 Check 3 quotes against the newspaper</button>
+        <div class="verdict" id="prov-verdict"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>The two provenances — architect’s checklist</h3>
+    <table>
+      <thead><tr><th>Dimension</th><th>Origin of<strong>data</strong></th><th>Origin of<strong>generator</strong></th></tr></thead>
+      <tbody>
+        <tr><td>Question</td><td>“Where does this statement come from? »</td><td>“What produced it?” »</td></tr>
+        <tr><td>Content</td><td>tool, call_id, record_id, source document</td><td>prompt version (hash), model id, temperature, timestamp</td></tr>
+        <tr><td>Verification</td><td>resolution of pointer against result<em>raw</em>in the newspaper</td><td>manifest + full log (raw/ctx)</td></tr>
+        <tr><td>Trap</td><td>plausible hallucinatory quote → obligatory mechanical verification</td><td>promise bit-by-bit regeneration: outputs are “deterministic-ish”, the guarantee is the log</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- TAB 3 : BATCH COST CALCULATOR                                 -->
+<!-- ============================================================= -->
+<section class="tab" id="tab-batch">
+  <h2>Cost Calculator — Message Batches API</h2>
+  <p class="intro">Scale the nightly reprocessing of ComplianceScan: volume × model × cache → total cost, with and without the Batches API (asynchronous processing, 50% reduction ⚠, 24-hour SLA ⚠). The system prompt (compliance policy) is shared by all requests: it is the ideal candidate for the cache.</p>
+
+  <div class="row">
+    <div class="card" style="max-width:360px">
+      <h3>Settings</h3>
+      <label>Number of requests</label>
+      <input type="number" id="b-count" value="80000" min="1" step="1000">
+      <label>Model<span class="muted">⚠ indicative prices, volatile</span></label>
+      <select id="b-model">
+        <option value="haiku" selected>Claude Haiku — 1 $ / 5 $ by Mtk ⚠</option>
+        <option value="sonnet">Claude Sonnet — 3 $ / 15 $ by Mtk ⚠</option>
+        <option value="opus">Claude Opus — 15 $ / 75 $ by Mtk ⚠</option>
+      </select>
+      <label>Shared system prompt (tokens, cacheable)</label>
+      <input type="number" id="b-sys" value="3200" min="0" step="100">
+      <label>Variable input per request (tokens)</label>
+      <input type="number" id="b-in" value="900" min="0" step="50">
+      <label>Output per query (tokens)</label>
+      <input type="number" id="b-out" value="350" min="0" step="50">
+      <div class="toggle-line"><input type="checkbox" id="b-batch" checked><label style="display:inline;margin:0">API Batches (−50% input&amp;exit ⚠)</label></div>
+      <div class="toggle-line"><input type="checkbox" id="b-cache" checked><label style="display:inline;margin:0">System prompt cache (read ×0.1; write ×1.25 ⚠)</label></div>
+      <button class="btn" id="b-calc">Calculate</button>
+    </div>
+
+    <div class="card">
+      <h3>Result</h3>
+      <div style="margin:8px 0">Estimated total cost:<span class="big-num" id="b-total">—</span> <span class="muted" id="b-vs"></span></div>
+      <table>
+        <thead><tr><th>Job</th><th class="num">Tokens</th><th class="num">Effective price ($/Mtk)</th><th class="num">Cost ($)</th></tr></thead>
+        <tbody id="b-detail"><tr><td colspan="4" class="muted">Click “Calculate”.</td></tr></tbody>
+      </table>
+      <h3 style="margin-top:18px">Comparison of the 4 configurations</h3>
+      <div id="b-bars"></div>
+      <table>
+        <thead><tr><th>Configuration</th><th class="num">Cost ($)</th><th class="num">Economy vs synchronous</th></tr></thead>
+        <tbody id="b-compare"><tr><td colspan="3" class="muted">—</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Architect reminders</h3>
+    <ul style="padding-left:20px;font-size:.9rem">
+      <li><strong>custom_id</strong>— your only correlation key: the order of the results is not guaranteed. It also carries the idempotence of recovery and the audit chain.</li>
+      <li><strong>ended ≠ everything was successful</strong>— break down query by query:<code>succeeded / errored / canceled / expired</code>. Retry of stranded items at your expense.</li>
+      <li><strong>24 hour ALS ⚠</strong>— most batches finish in less than an hour, but the downstream architecture must tolerate the entire day. Anti-case: anything that has a human waiting.</li>
+      <li><strong>Batch + cache are cumulative ⚠</strong>— exact terms: check the official price list for the day, date it and source it in your figures.</li>
+    </ul>
+    <div class="volatile">⚠ All prices on this page are educational orders of magnitude fixed at the editorial office. For all actual costing: official Anthropic price list, dated and sourced.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>Applied AI · Yann Isola · Session 8 — page 100% offline, no data transmitted.</footer>
+
+<script>
+"use strict";
+/* ---------- Navigation ---------- */
+document.querySelectorAll("nav button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll("section.tab").forEach(x=>x.classList.remove("visible"));
+    b.classList.add("active");
+    document.getElementById("tab-"+b.dataset.tab).classList.add("visible");
+  });
+});
+const fmt = n => Math.round(n).toLocaleString("fr-FR");
+
+/* ============================================================
+   TAB 1 — CONTEXT VISUALIZER
+   ============================================================ */
+const CFG = { sys:3200, tools:4100, turn:800, toolFiltered:400, outReserve:8000,
+              slidingKeep:10, summaryEvery:30, summarySize:1500 };
+
+function makeSim(windowSize, toolRaw, strategy){
+  return {
+    windowSize, toolRaw, strategy, turn:0, billed:0, saturatedAt:null,
+    summary:0, hist:[], // each entry: {turn:x, res:y}
+    events:[],
+    toolTokens(){ return (strategy==="hook"||strategy==="hybrid") ? CFG.toolFiltered : toolRaw; },
+    current(){
+      let h=0,r=0;
+      for(const e of this.hist){ h+=e.turn; r+=e.res; }
+      return CFG.sys+CFG.tools+this.summary+h+r;
+    },
+    step(){
+      if(this.saturatedAt!==null) return false;
+      this.turn++;
+      this.hist.push({turn:CFG.turn, res:this.toolTokens()});
+      // strategy maintenance
+      if(this.strategy==="sliding"){
+        while(this.hist.length>CFG.slidingKeep){ this.hist.shift(); }
+      }
+      if((this.strategy==="summary"||this.strategy==="hybrid") && this.turn%CFG.summaryEvery===0 && this.hist.length>CFG.slidingKeep){
+        const dropped=this.hist.splice(0,this.hist.length-CFG.slidingKeep);
+        // compression call cost: summarize dropped turns + previous summary
+        let droppedTk=this.summary; for(const e of dropped) droppedTk+=e.turn+e.res;
+        this.billed+=droppedTk+500; // compression input (+small instr)
+        this.summary=CFG.summarySize;
+        this.events.push({t:this.turn,msg:`Compression au tour ${this.turn} : ${fmt(droppedTk)} tk résumés → ${fmt(CFG.summarySize)} tk (coût de l'appel compté)`,cls:"warn"});
+      }
+      const cur=this.current();
+      this.billed+=cur; // whole context billed as input this turn
+      if(cur+CFG.outReserve>this.windowSize){
+        this.saturatedAt=this.turn;
+        this.events.push({t:this.turn,msg:`✖ SATURATION au tour ${this.turn} : ${fmt(cur)} + ${fmt(CFG.outReserve)} de réserve > ${fmt(this.windowSize)}. Requête impossible.`,cls:"err"});
+        return false;
+      }
+      return true;
+    }
+  };
+}
+
+let sim=null;
+const $=id=>document.getElementById(id);
+function ctxParams(){ return { w:+$("ctx-window").value, t:+$("ctx-tool").value, s:$("ctx-strategy").value }; }
+function ctxEnsure(){ if(!sim){ const p=ctxParams(); sim=makeSim(p.w,p.t,p.s); } return sim; }
+function ctxResetSim(){ sim=null; renderCtx(); $("ctx-log").innerHTML="Prêt. Choisissez une stratégie et lancez la simulation."; }
+["ctx-window","ctx-tool","ctx-strategy"].forEach(id=>$(id).addEventListener("change",ctxResetSim));
+$("ctx-tool").addEventListener("input",()=>{ $("ctx-tool-val").textContent=fmt(+$("ctx-tool").value); });
+
+function renderCtx(){
+  const p=ctxParams();
+  const s=sim||makeSim(p.w,p.t,p.s);
+  let h=0,r=0; for(const e of s.hist){h+=e.turn;r+=e.res;}
+  const cur=s.current(), W=s.windowSize;
+  const segs=[CFG.sys,CFG.tools,s.summary,h,r,CFG.outReserve];
+  const g=$("ctx-gauge").children;
+  for(let i=0;i<6;i++){ g[i].style.width=(segs[i]/W*100)+"%"; }
+  $("ctx-turn").textContent=s.turn;
+  $("ctx-cur").textContent=fmt(cur);
+  const pct=(cur+CFG.outReserve)/W*100;
+  $("ctx-pct").textContent=pct.toFixed(1).replace(".",",")+" %";
+  $("ctx-billed").textContent=fmt(s.billed);
+  const satBox=$("ctx-sat-box");
+  if(s.saturatedAt!==null){ $("ctx-sat").textContent="tour "+s.saturatedAt; satBox.className="box danger"; }
+  else { $("ctx-sat").textContent="—"; satBox.className="box"; }
+  $("ctx-pct").parentElement.className = pct>90?"box danger":(pct>70?"box warn":"box");
+}
+function ctxLog(msg,cls){ const l=$("ctx-log"); const d=document.createElement("div"); if(cls)d.className=cls; d.textContent=msg; l.appendChild(d); l.scrollTop=l.scrollHeight; }
+
+$("ctx-step").addEventListener("click",()=>{
+  const s=ctxEnsure(); const before=s.events.length;
+  const ok=s.step();
+  s.events.slice(before).forEach(e=>ctxLog(e.msg,e.cls));
+  if(ok && s.turn%10===0) ctxLog(`Tour ${s.turn} : contexte ${fmt(s.current())} tk`,"ok");
+  renderCtx();
+});
+$("ctx-run").addEventListener("click",()=>{
+  ctxResetSim(); const s=ctxEnsure();
+  $("ctx-log").innerHTML="";
+  for(let i=0;i<150;i++){ if(!s.step()) break; }
+  s.events.forEach(e=>ctxLog(e.msg,e.cls));
+  if(s.saturatedAt===null) ctxLog(`✓ 150 tours atteints. Contexte final : ${fmt(s.current())} tk. Entrée cumulée facturée : ${fmt(s.billed)} tk.`,"ok");
+  else ctxLog(`L'investigation exige 150 tours ; l'agent est mort au tour ${s.saturatedAt}. Changez de stratégie.`,"err");
+  renderCtx();
+});
+$("ctx-reset").addEventListener("click",ctxResetSim);
+
+$("ctx-compare").addEventListener("click",()=>{
+  const p=ctxParams();
+  const rows=[["none","Aucune (brut)","Aucune (tout est là… jusqu'à la mort)"],
+              ["hook","Hook PostToolUse","Aucune au contexte utile ; le brut va au journal"],
+              ["sliding","Fenêtre glissante (10)","Amnésie totale au-delà de 10 tours"],
+              ["summary","Résumé par paliers","Perte lossy : dépend des consignes de conservation"],
+              ["hybrid","Hybride (recommandée)","Perte lossy maîtrisée + détail récent verbatim"]];
+  const tb=$("ctx-table").querySelector("tbody"); tb.innerHTML="";
+  for(const [key,name,loss] of rows){
+    const s=makeSim(p.w,p.t,key);
+    for(let i=0;i<150;i++){ if(!s.step()) break; }
+    const ok=s.saturatedAt===null;
+    tb.insertAdjacentHTML("beforeend",
+      `<tr><td><strong>${name}</strong></td>
+       <td class="num">${ok?"—":s.saturatedAt}</td>
+       <td class="num">${fmt(s.current())}</td>
+       <td class="num">${fmt(s.billed)}</td>
+       <td>${loss}</td>
+       <td>${ok?'<span class="pill ok">✓ passe</span>':'<span class="pill err">✖ meurt au tour '+s.saturatedAt+'</span>'}</td></tr>`);
+  }
+});
+renderCtx();
+
+/* ============================================================
+   TAB 2 — PROVENANCE CHAIN
+   ============================================================ */
+const CHAIN=[
+ {t:"📄 Affirmation finale (rapport)",d:"« Le profil du client C-4471 présente un risque élevé nécessitant une revue manuelle. »",
+  detail:`<strong>Sortie structurée du rapport.</strong> L'enveloppe porte la provenance du <em>générateur</em> :
+   <pre>{
+  "prompt_version": "compliance-scan/v3.2.1",
+  "prompt_hash": "sha256:9f2ac…",
+  "model": "claude-sonnet-4-5",   // ⚠ volatil
+  "temperature": 0,
+  "investigation_id": "inv-8842",
+  "timestamp": "2026-07-02T02:14:09Z"
+}</pre>Chaque <code>finding</code> ci-dessous porte la provenance des <em>données</em>.`},
+ {t:"🧩 Findings avec pointeurs de source",d:"3 affirmations, chacune avec {tool, call_id, record_id, confidence}",
+  detail:`Chaque affirmation factuelle est un objet :
+   <pre>{ "claim": "…",
+  "source": {"tool":"…","call_id":"…","record_id":"…"},
+  "confidence": "établi | à vérifier | inféré" }</pre>
+  <strong>Règle du prompt :</strong> aucune affirmation sans pointeur ; sans source ⇒ <code>inféré</code> + justification. Mais attention : <em>le modèle peut halluciner un pointeur plausible</em> — d'où le maillon suivant.`},
+ {t:"⚙️ Appels d'outils (journal : args / raw / ctx)",d:"check_sanctions (call_0042) · search_transactions (call_0057)",
+  detail:`Le journal d'audit conserve, pour chaque appel, le <strong>triplet</strong> :
+   <pre>002a_tool_call_0042_args.json  ← arguments envoyés
+002b_tool_call_0042_raw.json   ← résultat BRUT de l'outil
+002c_tool_call_0042_ctx.json   ← ce qui est entré au contexte
+                                  (après hook PostToolUse)</pre>
+  L'auditeur vérifie : (1) le record_id cité existe dans le <em>raw</em> ; (2) le <em>ctx</em> n'a pas altéré le sens du <em>raw</em>. Le hook filtre le contexte, <strong>jamais</strong> le journal.`},
+ {t:"🗄️ Sources primaires",d:"Registre de sanctions (SANC-2211-08) · base transactions (TX-99120, TX-99245)",
+  detail:`Les enregistrements réels des systèmes sources, avec leurs propres identifiants et horodatages. C'est le bout de la chaîne : l'auditeur peut ouvrir <code>SANC-2211-08</code> dans le registre des sanctions et confronter la donnée primaire à l'affirmation du rapport.
+  <br><br><strong>Test de complétude :</strong> de n'importe quelle phrase du rapport, on doit atteindre ce maillon en moins de 5 minutes, uniquement avec le journal.`},
+ {t:"📜 Manifeste & reproductibilité",d:"manifest.json : modèle, paramètres, hashes de prompts, chaîne d'horodatages",
+  detail:`Le manifeste fige tout ce qui a produit le rapport. <strong>Honnêteté d'architecte :</strong> même avec température 0 + version épinglée + seed ⚠, la regénération est <em>quasi</em> déterministe, pas garantie bit à bit (infrastructure d'inférence).
+  <br><br>⇒ La garantie de conformité n'est pas « on peut le reproduire », c'est <strong>« on a journalisé exactement ce qui a été produit, et tout ce que le modèle a vu »</strong>.`}
+];
+const chainEl=$("prov-chain");
+CHAIN.forEach((n,i)=>{
+  const div=document.createElement("div");
+  div.className="chain-node"; div.dataset.i=i;
+  div.innerHTML=`<div class="t">${n.t}</div><div class="d">${n.d}</div>`;
+  div.addEventListener("click",()=>{
+    document.querySelectorAll(".chain-node").forEach(x=>x.classList.remove("active"));
+    div.classList.add("active");
+    $("prov-detail").innerHTML=CHAIN[i].detail;
+  });
+  chainEl.appendChild(div);
+  if(i<CHAIN.length-1){ const a=document.createElement("div"); a.className="chain-arrow"; a.textContent="↓ remonte vers"; chainEl.appendChild(a); }
+});
+
+/* Citation verifier — one hallucinated citation */
+const AUDIT_LOG={
+  "call_0042":{tool:"check_sanctions", records:["SANC-2211-08","SANC-2211-14"]},
+  "call_0057":{tool:"search_transactions", records:["TX-99120","TX-99245","TX-99301"]}
+};
+const CLAIMS=[
+ {claim:"Le client apparaît sur la liste de sanctions X ⚠",call:"call_0042",rec:"SANC-2211-08"},
+ {claim:"Trois transactions au motif incohérent avec l'activité déclarée",call:"call_0057",rec:"TX-99245"},
+ {claim:"Le client a été signalé par la cellule anti-fraude en 2024",call:"call_0058",rec:"FRD-2024-117"} // hallucinated
+];
+const claimsEl=$("prov-claims");
+CLAIMS.forEach((c,i)=>{
+  claimsEl.insertAdjacentHTML("beforeend",
+   `<div style="border:1px solid #dde7e4;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.85rem" id="claim-${i}">
+     <strong>Affirmation ${i+1} :</strong> ${c.claim}<br>
+     <code style="font-size:.78rem">source: {call_id: "${c.call}", record_id: "${c.rec}"}</code>
+     <span class="pill neutral" id="claim-pill-${i}" style="float:right">à vérifier</span></div>`);
+});
+$("prov-verify").addEventListener("click",()=>{
+  let bad=0;
+  CLAIMS.forEach((c,i)=>{
+    const pill=$("claim-pill-"+i); const box=$("claim-"+i);
+    const entry=AUDIT_LOG[c.call];
+    if(!entry){ pill.className="pill err"; pill.textContent="✖ call_id inexistant"; box.style.borderColor="var(--danger)"; bad++; }
+    else if(!entry.records.includes(c.rec)){ pill.className="pill err"; pill.textContent="✖ record_id absent du raw"; box.style.borderColor="var(--danger)"; bad++; }
+    else { pill.className="pill ok"; pill.textContent="✓ résolue"; box.style.borderColor="var(--ok)"; }
+  });
+  const v=$("prov-verdict");
+  if(bad>0){
+    v.className="verdict err";
+    v.innerHTML=`✖ ${bad} citation(s) orpheline(s) détectée(s) — l'affirmation 3 cite <code>call_0058</code>, qui <strong>n'existe pas dans le journal</strong>. Le modèle a halluciné un pointeur parfaitement plausible (bon format, mauvais contenu). C'est exactement pourquoi la citation est un <em>pointeur à résoudre</em>, pas une preuve : sans vérification machinale, cette phrase serait partie chez le régulateur.`;
+  } else { v.className="verdict ok"; v.textContent="✓ Toutes les citations sont résolues contre le journal."; }
+});
+
+/* ============================================================
+   TAB 3 — BATCH COST CALCULATOR
+   ============================================================ */
+/* ⚠ Indicative, volatile prices ($ per Mtok) */
+const PRICES={ haiku:{in:1,out:5}, sonnet:{in:3,out:15}, opus:{in:15,out:75} };
+const CACHE_READ=0.1, CACHE_WRITE=1.25, BATCH=0.5;
+
+function batchCost(count,model,sysTk,inTk,outTk,useBatch,useCache){
+  const p=PRICES[model], bf=useBatch?BATCH:1;
+  const rows=[]; let total=0;
+  const add=(label,tokens,rate)=>{ const c=tokens/1e6*rate; total+=c; rows.push({label,tokens,rate,c}); };
+  if(useCache && sysTk>0){
+    add("Système — écriture cache (1 req.)", sysTk, p.in*CACHE_WRITE*bf);
+    add("Système — lectures cache ("+fmt(count-1)+" req.)", sysTk*(count-1), p.in*CACHE_READ*bf);
+  } else if(sysTk>0){
+    add("Système — entrée ("+fmt(count)+" req.)", sysTk*count, p.in*bf);
+  }
+  add("Entrée variable", inTk*count, p.in*bf);
+  add("Sortie", outTk*count, p.out*bf);
+  return {rows,total};
+}
+function money(x){ return x.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" $"; }
+
+$("b-calc").addEventListener("click",()=>{
+  const count=+$("b-count").value, model=$("b-model").value,
+        sys=+$("b-sys").value, inTk=+$("b-in").value, outTk=+$("b-out").value,
+        ub=$("b-batch").checked, uc=$("b-cache").checked;
+  const r=batchCost(count,model,sys,inTk,outTk,ub,uc);
+  $("b-total").textContent=money(r.total);
+  const base=batchCost(count,model,sys,inTk,outTk,false,false).total;
+  $("b-vs").textContent = (ub||uc) ? `au lieu de ${money(base)} en synchrone sans cache (−${((1-r.total/base)*100).toFixed(1).replace(".",",")} %)` : "";
+  $("b-detail").innerHTML=r.rows.map(x=>
+    `<tr><td>${x.label}</td><td class="num">${fmt(x.tokens)}</td><td class="num">${x.rate.toFixed(3).replace(".",",")}</td><td class="num">${money(x.c)}</td></tr>`).join("")
+    + `<tr><th colspan="3">Total</th><th class="num">${money(r.total)}</th></tr>`;
+
+  const configs=[
+    ["Synchrone, sans cache",false,false],["Synchrone + cache",false,true],
+    ["Batch, sans cache",true,false],["Batch + cache (optimal)",true,true]];
+  const results=configs.map(([n,b,c])=>({n,total:batchCost(count,model,sys,inTk,outTk,b,c).total}));
+  const max=results[0].total;
+  $("b-bars").innerHTML=results.map(x=>
+    `<div class="savings-bar" style="width:${Math.max(8,x.total/max*100)}%;background:${x.n.includes("optimal")?"var(--copper)":"var(--teal)"}">${x.n} — ${money(x.total)}</div>`).join("");
+  $("b-compare").innerHTML=results.map(x=>
+    `<tr><td>${x.n}${x.n.includes("optimal")?' <span class="pill warn">recommandé</span>':""}</td>
+     <td class="num">${money(x.total)}</td>
+     <td class="num">${x.total===max?"—":"−"+((1-x.total/max)*100).toFixed(1).replace(".",",")+" %"}</td></tr>`).join("");
+});
+$("b-calc").click();
+</script>
+</body>
+</html>
