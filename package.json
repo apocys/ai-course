@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node build-docs.js && node build-slides.js && node build-quiz.js && node build-systems-core.js",
+    "test": "node --test tests/*.test.js",
+    "verify": "npm test && npm run build && npm run audit",
+    "audit": "node scripts/audit-course.js"
   },
   "repository": {
     "type": "git",

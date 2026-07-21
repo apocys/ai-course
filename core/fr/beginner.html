@@ -1,0 +1,82 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Tronc commun — systèmes d’inférence: tokenizer, CPU vs GPU, quantization and KV cache"><title>Tronc commun — systèmes d’inférence — Débutant</title><style>
+:root{--ink:#17212d;--teal:#0f7a6c;--copper:#a45125;--mint:#e9f6f3;--paper:#f4f7f6;--line:#d7e2df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px max(16px,calc((100vw - 980px)/2));background:rgba(23,33,45,.96);color:#fff;backdrop-filter:blur(12px)}
+nav a{color:#fff;text-decoration:none;font-weight:750}.switch{padding:6px 11px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+header{background:linear-gradient(135deg,var(--ink),var(--teal));color:#fff;padding:54px 20px 42px}header>div,main{max-width:920px;margin:auto}header p{max-width:720px;opacity:.86}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.levels a{color:#fff;text-decoration:none;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.14)}.levels a[aria-current=page]{background:#fff;color:var(--teal)}
+main{padding:34px 20px 72px;background:#fff}.coverage-anchor{display:block;scroll-margin-top:72px}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;margin:0}h2{margin-top:2.7rem;padding-top:.4rem;color:var(--teal);border-bottom:3px solid var(--mint)}h3{color:var(--copper)}blockquote{margin:1.3rem 0;padding:10px 18px;background:var(--mint);border-left:5px solid var(--teal)}
+code{padding:.1em .35em;border-radius:5px;background:var(--mint)}pre{overflow:auto;padding:18px;border-radius:12px;background:var(--ink);color:#fff}pre code{background:transparent}table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:1.2rem 0}th,td{min-width:150px;padding:10px 12px;border:1px solid var(--line);text-align:left}th{background:var(--teal);color:#fff}li{margin:.35rem 0}footer{text-align:center;padding:22px;color:#667}
+@media(max-width:600px){body{font-size:16px}header{padding-top:38px}main{padding-inline:16px}nav{font-size:14px}h2{scroll-margin-top:72px}}
+</style></head><body><nav><a href="/fr/">← Accueil du cours</a><a class="switch" href="/core/en/beginner.html" hreflang="en">English</a></nav><header><div><p>Tronc commun — systèmes d’inférence</p><h1>Débutant</h1><div class="levels"><a href="/core/fr/beginner.html" aria-current="page">Débutant</a><a href="/core/fr/intermediate.html">Intermédiaire</a><a href="/core/fr/advanced.html">Avancé</a></div></div></header><main><h1 id="comment-fonctionne-un-modele-d-ia-debutant">Comment fonctionne un modèle d’IA — débutant</h1>
+<blockquote>
+<p>Objectif : comprendre quatre notions système sans prérequis en programmation. À la fin, vous saurez poser de meilleures questions sur la vitesse, le coût, la confidentialité et le choix du matériel.</p>
+</blockquote>
+<p><span id="coverage-tokenization" class="coverage-anchor"></span></p>
+<h2 id="1-tokenisation-le-texte-devient-des-identifiants">1. Tokenisation : le texte devient des identifiants</h2>
+<p>Un modèle de langage ne reçoit pas directement des mots. Un <strong>tokenizer</strong> découpe le texte en morceaux appelés <em>tokens</em> et associe chaque morceau à un nombre. Un token peut être un mot court, une partie de mot, un signe de ponctuation ou des espaces. Deux modèles peuvent utiliser des tokenizers différents : une même phrase peut donc produire des nombres de tokens différents.</p>
+<p>Le nombre de tokens influence :</p>
+<ul>
+<li>la <strong>capacité de contexte</strong> : consignes, documents et réponse doivent tenir dans la limite du modèle ;</li>
+<li>le <strong>coût</strong> : les API facturent souvent les tokens en entrée et en sortie ;</li>
+<li>la <strong>vitesse</strong> : plus l’entrée est longue, plus le traitement avant le premier token est important ;</li>
+<li>les <strong>langues</strong> : une même idée peut demander davantage de tokens dans une langue que dans une autre.</li>
+</ul>
+<p>Exercice : comparez une phrase, un extrait de code et la même phrase dans deux langues avec le tokenizer officiel du modèle. Notez les résultats au lieu de les estimer à partir des caractères.</p>
+<p><span id="coverage-cpu-vs-gpu" class="coverage-anchor"></span></p>
+<h2 id="2-cpu-ou-gpu-travailleur-polyvalent-ou-equipe-parallele">2. CPU ou GPU : travailleur polyvalent ou équipe parallèle</h2>
+<p>Le <strong>CPU</strong> est un processeur polyvalent. Il exécute le système, la logique d’une application et de petits modèles. Il est disponible partout et peut utiliser beaucoup de mémoire vive, mais un grand modèle peut générer lentement.</p>
+<p>Le <strong>GPU</strong> contient de nombreuses unités capables d’effectuer en parallèle les calculs matriciels des réseaux de neurones. Avec un logiciel compatible, il produit souvent plus de tokens par seconde. Ses limites sont le prix, l’énergie et la mémoire vidéo (VRAM).</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Premier essai raisonnable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Petit modèle local, peu de requêtes</td>
+<td>CPU</td>
+</tr>
+<tr>
+<td>Usage interactif avec un modèle plus grand</td>
+<td>GPU</td>
+</tr>
+<tr>
+<td>Confidentialité stricte, aucun GPU</td>
+<td>Modèle quantifié sur CPU</td>
+</tr>
+<tr>
+<td>Nombreux utilisateurs simultanés</td>
+<td>Serveur GPU testé en concurrence</td>
+</tr>
+</tbody>
+</table>
+<p>Il n’existe pas de gagnant universel. Il faut tester le vrai modèle avec les vraies requêtes.</p>
+<p><span id="coverage-quantization" class="coverage-anchor"></span></p>
+<h2 id="3-quantification-des-nombres-plus-petits">3. Quantification : des nombres plus petits</h2>
+<p>Les poids d’un modèle sont des nombres. La <strong>quantification</strong> réduit leur précision, par exemple de 16 bits à 8 ou 4 bits. Elle peut réduire la mémoire et parfois accélérer l’inférence. Elle peut aussi diminuer la qualité ou ne rien accélérer si le matériel ne dispose pas d’un noyau optimisé.</p>
+<p>Imaginez des mesures arrondies. Une petite erreur peut être sans conséquence pour une tâche et importante pour une autre. « 4 bits » n’est donc pas une garantie de qualité. Comparez le modèle quantifié au modèle de référence sur un jeu d’évaluation représentatif.</p>
+<p>Ne confondez pas la quantification des poids du modèle avec la quantification produit d’une base vectorielle : les données compressées et les métriques de qualité ne sont pas les mêmes.</p>
+<p><span id="coverage-kv-cache" class="coverage-anchor"></span></p>
+<h2 id="4-cache-kv-reutiliser-le-travail-d-attention">4. Cache KV : réutiliser le travail d’attention</h2>
+<p>Un transformer génère un token après l’autre. Le <strong>cache clé-valeur (KV cache)</strong> conserve une partie des calculs d’attention pour les tokens déjà vus afin d’éviter de tout recalculer à chaque étape.</p>
+<p>Le cache accélère la génération, mais utilise de la mémoire. Il grandit avec la longueur du contexte et de la réponse, le nombre de requêtes actives, le nombre de couches et les dimensions d’attention. Une grande fenêtre de contexte ne signifie donc pas qu’un serveur peut accepter beaucoup de longues conversations en même temps.</p>
+<p>Le KV cache et le « prompt caching » d’un fournisseur ne sont pas identiques. Le premier est l’état d’exécution du décodage ; le second peut réutiliser un préfixe entre plusieurs requêtes selon les règles du fournisseur.</p>
+<h2 id="liste-de-decision">Liste de décision</h2>
+<ol>
+<li>Mesurer les tokens avec le bon tokenizer.</li>
+<li>Choisir le modèle adapté à la tâche, pas automatiquement le plus grand.</li>
+<li>Comparer CPU et GPU avec les mêmes entrées et sorties.</li>
+<li>Mesurer la qualité avant et après quantification.</li>
+<li>Tester la mémoire et la latence au contexte et à la concurrence attendus.</li>
+</ol>
+<h2 id="verification-rapide">Vérification rapide</h2>
+<ul>
+<li>Pourquoi deux modèles comptent-ils différemment le même texte ?</li>
+<li>Dans quel cas le CPU peut-il être préférable ?</li>
+<li>Quelle preuve faut-il avant d’accepter un modèle quantifié ?</li>
+<li>Pourquoi un long contexte peut-il réduire le nombre d’utilisateurs simultanés ?</li>
+</ul>
+</main><footer>Applied AI · SpawnKit</footer></body></html>

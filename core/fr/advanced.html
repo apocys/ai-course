@@ -1,0 +1,67 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Tronc commun — systèmes d’inférence: tokenizer, CPU vs GPU, quantization and KV cache"><title>Tronc commun — systèmes d’inférence — Avancé</title><style>
+:root{--ink:#17212d;--teal:#0f7a6c;--copper:#a45125;--mint:#e9f6f3;--paper:#f4f7f6;--line:#d7e2df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px max(16px,calc((100vw - 980px)/2));background:rgba(23,33,45,.96);color:#fff;backdrop-filter:blur(12px)}
+nav a{color:#fff;text-decoration:none;font-weight:750}.switch{padding:6px 11px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+header{background:linear-gradient(135deg,var(--ink),var(--teal));color:#fff;padding:54px 20px 42px}header>div,main{max-width:920px;margin:auto}header p{max-width:720px;opacity:.86}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.levels a{color:#fff;text-decoration:none;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.14)}.levels a[aria-current=page]{background:#fff;color:var(--teal)}
+main{padding:34px 20px 72px;background:#fff}.coverage-anchor{display:block;scroll-margin-top:72px}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;margin:0}h2{margin-top:2.7rem;padding-top:.4rem;color:var(--teal);border-bottom:3px solid var(--mint)}h3{color:var(--copper)}blockquote{margin:1.3rem 0;padding:10px 18px;background:var(--mint);border-left:5px solid var(--teal)}
+code{padding:.1em .35em;border-radius:5px;background:var(--mint)}pre{overflow:auto;padding:18px;border-radius:12px;background:var(--ink);color:#fff}pre code{background:transparent}table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:1.2rem 0}th,td{min-width:150px;padding:10px 12px;border:1px solid var(--line);text-align:left}th{background:var(--teal);color:#fff}li{margin:.35rem 0}footer{text-align:center;padding:22px;color:#667}
+@media(max-width:600px){body{font-size:16px}header{padding-top:38px}main{padding-inline:16px}nav{font-size:14px}h2{scroll-margin-top:72px}}
+</style></head><body><nav><a href="/fr/">← Accueil du cours</a><a class="switch" href="/core/en/advanced.html" hreflang="en">English</a></nav><header><div><p>Tronc commun — systèmes d’inférence</p><h1>Avancé</h1><div class="levels"><a href="/core/fr/beginner.html">Débutant</a><a href="/core/fr/intermediate.html">Intermédiaire</a><a href="/core/fr/advanced.html" aria-current="page">Avancé</a></div></div></header><main><h1 id="optimisation-de-l-inference-en-production-avance">Optimisation de l’inférence en production — avancé</h1>
+<blockquote>
+<p>Objectif : concevoir et valider une pile d’inférence sous contraintes de qualité, latence, débit, mémoire et coût.</p>
+</blockquote>
+<p><span id="coverage-tokenization" class="coverage-anchor"></span></p>
+<h2 id="exactitude-et-debit-du-tokenizer">Exactitude et débit du tokenizer</h2>
+<p>Figez la révision du tokenizer avec celle du modèle et hachez les artefacts. Validez les identifiants des tokens spéciaux, le gabarit de chat, la normalisation Unicode, le sens de troncature et la longueur maximale. Mesurez séparément le débit CPU du tokenizer : à fort trafic, le prétraitement et la validation JSON peuvent devenir un goulot même si le modèle tourne sur GPU.</p>
+<p>Budgétez les entrées multimodales dans les unités natives : tokens texte, patchs visuels, trames audio et tokens vidéo. Le nombre de caractères n’est pas une mesure de capacité.</p>
+<p><span id="coverage-cpu-vs-gpu" class="coverage-anchor"></span></p>
+<h2 id="placement-materiel-et-goulots">Placement matériel et goulots</h2>
+<p>Le prefill est parallèle et intensif en calcul ; le décodage est séquentiel et souvent limité par la bande passante mémoire. Le batching continu améliore l’utilisation globale en mélangeant les séquences actives, mais peut dégrader la latence de queue si l’ordonnancement n’est pas borné.</p>
+<p>Comparez CPU, GPU et placement hybride avec les mêmes artefacts et charges. Incluez la localité NUMA et les canaux mémoire côté CPU, la capacité et la bande passante VRAM côté GPU, puis le trafic PCIe/NVLink en cas d’offload ou de parallélisme tensoriel. Les noyaux réellement disponibles comptent plus que les FLOPS théoriques.</p>
+<p>Le parallélisme tensoriel, pipeline ou expert ajoute communications et modes de panne. Préférez un appareil unique s’il atteint l’objectif de service.</p>
+<p><span id="coverage-quantization" class="coverage-anchor"></span></p>
+<h2 id="la-quantification-comme-livraison-sous-controle-qualite">La quantification comme livraison sous contrôle qualité</h2>
+<p>Distinguez quantification des poids, poids et activations, et cache KV. AWQ protège des canaux importants ; GPTQ minimise une erreur après entraînement ; GGUF est un écosystème de fichiers et runtimes avec plusieurs schémas, pas un algorithme unique. FP8 et INT8 dépendent fortement de l’accélérateur et des noyaux.</p>
+<p>Porte de livraison :</p>
+<ol>
+<li>figer modèle, tokenizer, prompts et jeu d’évaluation ;</li>
+<li>comparer référence et candidat sur succès métier, calibration, sécurité, appels d’outils et formats ;</li>
+<li>tester mémoire et latence au contexte et à la concurrence cibles ;</li>
+<li>segmenter les régressions par langue et difficulté ;</li>
+<li>déployer en canari et conserver le retour arrière.</li>
+</ol>
+<p>Un fichier plus petit ne prouve pas une latence plus faible. La déquantification ou une opération non optimisée peut ralentir le modèle.</p>
+<p><span id="coverage-kv-cache" class="coverage-anchor"></span></p>
+<h2 id="architecture-et-optimisation-du-cache-kv">Architecture et optimisation du cache KV</h2>
+<p>La mémoire KV suit les tokens actifs et le nombre de têtes KV. GQA/MQA réduisent les têtes ; un cache quantifié réduit les octets par élément avec un risque qualité. L’attention paginée stocke le cache par blocs pour réduire la fragmentation. Le batching continu remplit le calcul au fil des arrivées et fins de séquences.</p>
+<p>Le cache de préfixe réutilise les blocs KV de préfixes identiques, utile pour un prompt système stable. La clé doit inclure tout ce qui change l’état calculé : révision du modèle, adaptateur, tokens, positions et configuration pertinente. La réutilisation entre clients est une frontière de sécurité.</p>
+<p>FlashAttention optimise le calcul et les accès mémoire de l’attention ; ce n’est pas le KV cache. Le décodage spéculatif fait proposer des tokens par un petit modèle puis les vérifie avec le modèle cible.</p>
+<p>Télémétrie attendue :</p>
+<ul>
+<li>blocs KV alloués et utilisés ;</li>
+<li>taux de hit et longueur de préfixe réutilisée ;</li>
+<li>préemptions, évictions et recalculs ;</li>
+<li>tokens en attente et actifs ;</li>
+<li>p50/p95/p99 TTFT et ITL par longueur d’entrée ;</li>
+<li>débit et qualité par profil de quantification.</li>
+</ul>
+<h2 id="experience-de-capacite">Expérience de capacité</h2>
+<ol>
+<li>Figer les révisions et hashes du modèle, tokenizer, runtime et artefacts.</li>
+<li>Tester des entrées de 512, 4k et la limite longue visée.</li>
+<li>Tester des sorties de 64 et 512 tokens, concurrence 1, 8 et 32.</li>
+<li>Relever RAM/VRAM, cache, débit, TTFT, ITL et erreurs.</li>
+<li>Exécuter la même évaluation métier pour chaque précision.</li>
+<li>Limiter les admissions avant l’OOM selon la capacité mesurée.</li>
+</ol>
+<h2 id="questions-de-revue">Questions de revue</h2>
+<ul>
+<li>Le goulot est-il le calcul prefill, la bande passante decode, la mémoire KV, le tokenizer CPU ou le réseau ?</li>
+<li>La quantification améliore-t-elle l’objectif réel sans régression inacceptable ?</li>
+<li>Les comparaisons CPU/GPU utilisent-elles la même qualité et la même charge ?</li>
+<li>La réutilisation de préfixe est-elle sûre entre utilisateurs et révisions ?</li>
+<li>Le déploiement peut-il revenir à une référence vérifiée ?</li>
+</ul>
+</main><footer>Applied AI · SpawnKit</footer></body></html>

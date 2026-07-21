@@ -1,0 +1,61 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Tronc commun — systèmes d’inférence: tokenizer, CPU vs GPU, quantization and KV cache"><title>Tronc commun — systèmes d’inférence — Intermédiaire</title><style>
+:root{--ink:#17212d;--teal:#0f7a6c;--copper:#a45125;--mint:#e9f6f3;--paper:#f4f7f6;--line:#d7e2df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px max(16px,calc((100vw - 980px)/2));background:rgba(23,33,45,.96);color:#fff;backdrop-filter:blur(12px)}
+nav a{color:#fff;text-decoration:none;font-weight:750}.switch{padding:6px 11px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+header{background:linear-gradient(135deg,var(--ink),var(--teal));color:#fff;padding:54px 20px 42px}header>div,main{max-width:920px;margin:auto}header p{max-width:720px;opacity:.86}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.levels a{color:#fff;text-decoration:none;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.14)}.levels a[aria-current=page]{background:#fff;color:var(--teal)}
+main{padding:34px 20px 72px;background:#fff}.coverage-anchor{display:block;scroll-margin-top:72px}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;margin:0}h2{margin-top:2.7rem;padding-top:.4rem;color:var(--teal);border-bottom:3px solid var(--mint)}h3{color:var(--copper)}blockquote{margin:1.3rem 0;padding:10px 18px;background:var(--mint);border-left:5px solid var(--teal)}
+code{padding:.1em .35em;border-radius:5px;background:var(--mint)}pre{overflow:auto;padding:18px;border-radius:12px;background:var(--ink);color:#fff}pre code{background:transparent}table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:1.2rem 0}th,td{min-width:150px;padding:10px 12px;border:1px solid var(--line);text-align:left}th{background:var(--teal);color:#fff}li{margin:.35rem 0}footer{text-align:center;padding:22px;color:#667}
+@media(max-width:600px){body{font-size:16px}header{padding-top:38px}main{padding-inline:16px}nav{font-size:14px}h2{scroll-margin-top:72px}}
+</style></head><body><nav><a href="/fr/">← Accueil du cours</a><a class="switch" href="/core/en/intermediate.html" hreflang="en">English</a></nav><header><div><p>Tronc commun — systèmes d’inférence</p><h1>Intermédiaire</h1><div class="levels"><a href="/core/fr/beginner.html">Débutant</a><a href="/core/fr/intermediate.html" aria-current="page">Intermédiaire</a><a href="/core/fr/advanced.html">Avancé</a></div></div></header><main><h1 id="systemes-d-inference-intermediaire">Systèmes d’inférence — intermédiaire</h1>
+<blockquote>
+<p>Objectif : transformer les notions de tokenisation, matériel, quantification et cache KV en estimations de déploiement et en plan de benchmark.</p>
+</blockquote>
+<p><span id="coverage-tokenization" class="coverage-anchor"></span></p>
+<h2 id="tokenisation-et-forme-de-la-charge">Tokenisation et forme de la charge</h2>
+<p>Utilisez le tokenizer exact associé au checkpoint. Son vocabulaire et sa normalisation modifient la longueur de séquence, la troncature, les tokens spéciaux, le coût multilingue et la fiabilité des sorties structurées. Le checkpoint et le tokenizer forment une paire compatible ; une mauvaise paire peut rendre le modèle inutilisable.</p>
+<p>Séparez deux phases :</p>
+<ul>
+<li>le <strong>prefill</strong> traite tous les tokens d’entrée en parallèle et profite généralement du débit GPU ;</li>
+<li>le <strong>decode</strong> produit les tokens successivement, relit les poids et le cache KV, et dépend souvent de la bande passante mémoire.</li>
+</ul>
+<p>Mesurez les tokens d’entrée et de sortie, le temps jusqu’au premier token (TTFT), la latence entre tokens (ITL) et les tokens par seconde. Une latence moyenne unique masque ces goulots différents.</p>
+<p><span id="coverage-cpu-vs-gpu" class="coverage-anchor"></span></p>
+<h2 id="cpu-gpu-et-offload-hybride">CPU, GPU et offload hybride</h2>
+<p>Le CPU est rationnel pour les petits modèles quantifiés, un faible trafic, la périphérie, beaucoup de RAM système ou un GPU qui resterait inoccupé. Le GPU gagne souvent pour les grands calculs tensoriels, les modèles plus grands, le batching et la concurrence, à condition que le runtime dispose de noyaux optimisés.</p>
+<p>Une estimation minimale des poids est :</p>
+<p><code>mémoire des poids ≈ nombre de paramètres × bits par poids / 8</code></p>
+<p>Elle exclut le cache KV, les activations, les buffers et les surcoûts d’allocation. Mesurez la mémoire résidente réelle.</p>
+<p>Un runtime hybride peut placer certaines couches sur le GPU et garder les autres en RAM. Cela augmente la capacité, mais les transferts PCIe peuvent réduire le débit. Testez la requête complète, pas seulement un noyau.</p>
+<p><span id="coverage-quantization" class="coverage-anchor"></span></p>
+<h2 id="formats-de-quantification-et-validation">Formats de quantification et validation</h2>
+<p>Les choix courants incluent FP16/BF16, INT8 et des formats de poids 4 bits. GPTQ, AWQ, les variantes GGUF et bitsandbytes ciblent des runtimes et matériels différents. Le nom du format ne garantit ni compatibilité ni accélération.</p>
+<p>Évaluez au minimum :</p>
+<ol>
+<li>la qualité métier face au modèle non quantifié ;</li>
+<li>la validité des sorties structurées et appels d’outils ;</li>
+<li>TTFT et débit de génération ;</li>
+<li>la mémoire maximale au contexte et à la concurrence visés ;</li>
+<li>le temps de chargement à froid.</li>
+</ol>
+<p>La quantification des poids ne réduit pas forcément le cache KV. Un contexte ou une concurrence plus élevée peut consommer toute la marge récupérée.</p>
+<p><span id="coverage-kv-cache" class="coverage-anchor"></span></p>
+<h2 id="dimensionnement-du-cache-kv">Dimensionnement du cache KV</h2>
+<p>Pour l’attention multi-têtes standard, une estimation conceptuelle est :</p>
+<p><code>octets KV ≈ séquences actives × tokens × couches × 2 × têtes KV × dimension de tête × octets par élément</code></p>
+<p>Le facteur 2 correspond aux clés et valeurs. La disposition exacte dépend de l’architecture et du runtime. MQA et GQA réduisent le nombre de têtes KV et peuvent réduire la mémoire.</p>
+<p>Conséquences :</p>
+<ul>
+<li>les contextes longs augmentent la mémoire par requête ;</li>
+<li>la concurrence multiplie la demande ;</li>
+<li>le cache de préfixe aide seulement si les préfixes sont réellement identiques ;</li>
+<li>l’allocation paginée réduit la fragmentation, pas la quantité d’information à conserver ;</li>
+<li>éviction et recalcul protègent la capacité au prix de latence.</li>
+</ul>
+<h2 id="benchmark-reproductible">Benchmark reproductible</h2>
+<p>Figez les révisions du modèle, du tokenizer et du runtime, le hash du fichier quantifié et le matériel. Après échauffement, testez des entrées courtes et longues avec une concurrence de 1, 4 et 16. Relevez p50/p95 TTFT, ITL, débit, pic RAM/VRAM, énergie si possible et qualité métier.</p>
+<p>Ne comparez pas CPU et GPU avec des modèles ou longueurs de sortie différents. Une démo isolée ne prouve pas la capacité en production.</p>
+<h2 id="exercice-de-deploiement">Exercice de déploiement</h2>
+<p>Servez un modèle 7B avec 4 000 tokens d’entrée et 500 de sortie. Comparez CPU 4 bits, GPU FP16, GPU 4 bits et API hébergée. Recommandez une option pour peu de trafic et une autre pour 20 utilisateurs simultanés. Ajoutez un seuil de retour arrière si la qualité baisse.</p>
+</main><footer>Applied AI · SpawnKit</footer></body></html>

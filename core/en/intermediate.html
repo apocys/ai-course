@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Inference Systems Core: tokenizer, CPU vs GPU, quantization and KV cache"><title>Inference Systems Core — Intermediate</title><style>
+:root{--ink:#17212d;--teal:#0f7a6c;--copper:#a45125;--mint:#e9f6f3;--paper:#f4f7f6;--line:#d7e2df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px max(16px,calc((100vw - 980px)/2));background:rgba(23,33,45,.96);color:#fff;backdrop-filter:blur(12px)}
+nav a{color:#fff;text-decoration:none;font-weight:750}.switch{padding:6px 11px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+header{background:linear-gradient(135deg,var(--ink),var(--teal));color:#fff;padding:54px 20px 42px}header>div,main{max-width:920px;margin:auto}header p{max-width:720px;opacity:.86}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.levels a{color:#fff;text-decoration:none;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.14)}.levels a[aria-current=page]{background:#fff;color:var(--teal)}
+main{padding:34px 20px 72px;background:#fff}.coverage-anchor{display:block;scroll-margin-top:72px}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;margin:0}h2{margin-top:2.7rem;padding-top:.4rem;color:var(--teal);border-bottom:3px solid var(--mint)}h3{color:var(--copper)}blockquote{margin:1.3rem 0;padding:10px 18px;background:var(--mint);border-left:5px solid var(--teal)}
+code{padding:.1em .35em;border-radius:5px;background:var(--mint)}pre{overflow:auto;padding:18px;border-radius:12px;background:var(--ink);color:#fff}pre code{background:transparent}table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:1.2rem 0}th,td{min-width:150px;padding:10px 12px;border:1px solid var(--line);text-align:left}th{background:var(--teal);color:#fff}li{margin:.35rem 0}footer{text-align:center;padding:22px;color:#667}
+@media(max-width:600px){body{font-size:16px}header{padding-top:38px}main{padding-inline:16px}nav{font-size:14px}h2{scroll-margin-top:72px}}
+</style></head><body><nav><a href="/en/">← Course home</a><a class="switch" href="/core/fr/intermediate.html" hreflang="fr">Français</a></nav><header><div><p>Inference Systems Core</p><h1>Intermediate</h1><div class="levels"><a href="/core/en/beginner.html">Beginner</a><a href="/core/en/intermediate.html" aria-current="page">Intermediate</a><a href="/core/en/advanced.html">Advanced</a></div></div></header><main><h1 id="inference-systems-intermediate">Inference systems — intermediate</h1>
+<blockquote>
+<p>Goal: turn tokenization, hardware, quantization, and KV-cache concepts into deployment estimates and benchmark plans.</p>
+</blockquote>
+<p><span id="coverage-tokenization" class="coverage-anchor"></span></p>
+<h2 id="tokenization-and-workload-shape">Tokenization and workload shape</h2>
+<p>Use the exact tokenizer tied to the model checkpoint. Tokenizer vocabulary and normalization affect sequence length, truncation, special tokens, multilingual cost, and structured-output reliability. A checkpoint and tokenizer are a compatibility pair; using the wrong tokenizer can make the model unusable.</p>
+<p>Separate two phases:</p>
+<ul>
+<li><strong>prefill</strong> processes all input tokens, is highly parallel, and usually benefits from GPU throughput;</li>
+<li><strong>decode</strong> generates tokens sequentially, repeatedly reading weights and KV-cache state, and is often memory-bandwidth bound.</li>
+</ul>
+<p>Track input tokens, output tokens, time to first token (TTFT), inter-token latency (ITL), and tokens per second. A single average latency hides these different bottlenecks.</p>
+<p><span id="coverage-cpu-vs-gpu" class="coverage-anchor"></span></p>
+<h2 id="cpu-vs-gpu-and-hybrid-offload">CPU vs GPU and hybrid offload</h2>
+<p>CPU inference can be rational for small quantized models, low request rates, edge deployments, large system RAM, and workloads where accelerator rental would sit idle. GPUs usually win for dense tensor arithmetic, larger models, batching, and high concurrency—if the runtime has optimized kernels.</p>
+<p>A model must fit weights plus runtime memory. A rough weight-only estimate is:</p>
+<p><code>weight memory ≈ parameter count × bits per weight / 8</code></p>
+<p>This excludes KV cache, activations, allocator overhead, runtime buffers, and sometimes unquantized layers. Measure resident memory rather than relying on this estimate.</p>
+<p>Hybrid runtimes can offload selected layers to GPU and keep the rest in system RAM. This expands capacity but transfers across PCIe can reduce throughput. Benchmark complete requests, not only kernel speed.</p>
+<p><span id="coverage-quantization" class="coverage-anchor"></span></p>
+<h2 id="quantization-formats-and-validation">Quantization formats and validation</h2>
+<p>Common choices include FP16/BF16 baselines, INT8, and 4-bit weight-only formats. Techniques such as GPTQ, AWQ, GGUF quantization, and bitsandbytes target different runtimes and hardware. Format names alone do not guarantee compatible kernels.</p>
+<p>Evaluate at least:</p>
+<ol>
+<li>task quality against an unquantized baseline;</li>
+<li>structured-output and tool-call validity;</li>
+<li>TTFT and decode throughput;</li>
+<li>peak memory at target context and concurrency;</li>
+<li>cold-start and model-load time.</li>
+</ol>
+<p>Quantization can reduce weight memory without reducing KV-cache memory. Increasing context or concurrency can therefore erase the apparent headroom.</p>
+<p><span id="coverage-kv-cache" class="coverage-anchor"></span></p>
+<h2 id="kv-cache-sizing-and-concurrency">KV-cache sizing and concurrency</h2>
+<p>For standard multi-head attention, a useful conceptual estimate is:</p>
+<p><code>KV bytes ≈ active sequences × tokens × layers × 2 × KV heads × head dimension × bytes per element</code></p>
+<p>The factor 2 represents keys and values. Exact layouts differ by architecture and runtime. Multi-query attention (MQA) and grouped-query attention (GQA) use fewer KV heads than query heads and can reduce cache size.</p>
+<p>Production consequences:</p>
+<ul>
+<li>longer contexts increase per-request memory;</li>
+<li>more concurrent sequences multiply cache demand;</li>
+<li>prefix caching can reuse identical prefixes, but only when the runtime recognizes the match;</li>
+<li>paged KV allocation reduces fragmentation; it does not make memory free;</li>
+<li>eviction or recomputation can protect capacity at a latency cost.</li>
+</ul>
+<h2 id="reproducible-benchmark">Reproducible benchmark</h2>
+<p>Use a fixed model revision, tokenizer revision, runtime version, quantization file hash, and hardware description. Warm up the runtime, then test short and long prompts at concurrency 1, 4, and 16. Record p50/p95 TTFT, ITL, output throughput, peak RAM/VRAM, power where available, and task quality.</p>
+<p>Do not compare CPU and GPU using different model sizes or output lengths. Do not call a demo benchmark production proof.</p>
+<h2 id="deployment-exercise">Deployment exercise</h2>
+<p>You must serve a 7B model with 4,000 input tokens and 500 output tokens. Compare:</p>
+<ul>
+<li>CPU with a 4-bit model;</li>
+<li>one GPU with FP16;</li>
+<li>one GPU with 4-bit weights;</li>
+<li>a hosted API.</li>
+</ul>
+<p>State assumptions, estimate weight memory, then measure. Recommend an option for low traffic and another for 20 concurrent users. Include a rollback gate if quality falls after quantization.</p>
+</main><footer>Applied AI · SpawnKit</footer></body></html>

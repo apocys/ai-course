@@ -1,0 +1,125 @@
+{
+  "summary": {
+    "frenchSessions": 30,
+    "frenchSourceDocuments": 120,
+    "frenchRenderedDocuments": 150,
+    "englishSections": 9,
+    "englishLessons": 129,
+    "systemsLessons": 6,
+    "approximateCorpusWords": 376022
+  },
+  "critical": [],
+  "warnings": [
+    {
+      "type": "volatile-model-reference",
+      "path": "beginner/session-05/doc-prof/guide.md",
+      "count": 1
+    },
+    {
+      "type": "volatile-model-reference",
+      "path": "advanced/session-01/doc-prof/guide.md",
+      "count": 1
+    },
+    {
+      "type": "volatile-model-reference",
+      "path": "english/data/agents.js",
+      "count": 18
+    },
+    {
+      "type": "unsupported-absolute-claim",
+      "path": "english/data/agents.js",
+      "count": 1
+    },
+    {
+      "type": "volatile-model-reference",
+      "path": "english/data/ai-tools.js",
+      "count": 17
+    },
+    {
+      "type": "unsupported-absolute-claim",
+      "path": "english/data/ai-tools.js",
+      "count": 1
+    },
+    {
+      "type": "volatile-model-reference",
+      "path": "english/data/deployment.js",
+      "count": 3
+    },
+    {
+      "type": "volatile-model-reference",
+      "path": "english/data/embeddings.js",
+      "count": 40
+    },
+    {
+      "type": "unsupported-absolute-claim",
+      "path": "english/data/embeddings.js",
+      "count": 8
+    },
+    {
+      "type": "volatile-model-reference",
+      "path": "english/data/foundations.js",
+      "count": 21
+    },
+    {
+      "type": "unsupported-absolute-claim",
+      "path": "english/data/foundations.js",
+      "count": 4
+    },
+    {
+      "type": "volatile-model-reference",
+      "path": "english/data/llms.js",
+      "count": 62
+    },
+    {
+      "type": "volatile-model-reference",
+      "path": "english/data/manifest.js",
+      "count": 3
+    },
+    {
+      "type": "volatile-model-reference",
+      "path": "english/data/multimodal.js",
+      "count": 7
+    },
+    {
+      "type": "volatile-model-reference",
+      "path": "english/data/prompt-engineering.js",
+      "count": 12
+    },
+    {
+      "type": "unsupported-absolute-claim",
+      "path": "english/data/prompt-engineering.js",
+      "count": 1
+    },
+    {
+      "type": "volatile-model-reference",
+      "path": "english/data/rag.js",
+      "count": 24
+    }
+  ],
+  "observations": [
+    "The French corpus is artifact-complete: each of 30 sessions has lesson, guide, exercise, quiz, and slide outputs.",
+    "The English edition reuses the existing 129-lesson academy rather than duplicating application logic.",
+    "Volatile model/version references remain review warnings; examples should be checked against provider documentation before each cohort.",
+    "Systems coverage is centralized, bilingual, progressive, and linked contextually from every English category."
+  ],
+  "coverage": {
+    "beginner": {
+      "tokenization": "taught",
+      "cpu-vs-gpu": "taught",
+      "quantization": "taught",
+      "kv-cache": "taught"
+    },
+    "intermediate": {
+      "tokenization": "taught",
+      "cpu-vs-gpu": "taught",
+      "quantization": "taught",
+      "kv-cache": "taught"
+    },
+    "advanced": {
+      "tokenization": "taught",
+      "cpu-vs-gpu": "taught",
+      "quantization": "taught",
+      "kv-cache": "taught"
+    }
+  }
+}

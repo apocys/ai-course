@@ -167,7 +167,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
 </div>
 <div class="quiz-question" data-q="2" data-answer="C">
-  <h3>Q2 — Couverture partielle d'un rapport multi-agents (Scénario 3)</h3>
+  <h3>Q2 — Couverture partielle d’un rapport multi-agents (Scénario 3)</h3>
   <p><strong>Situation :</strong> Un système coordinateur + sous-agents recherche « l’impact de l’IA sur le secteur de la santé ». Le rapport final ne couvre que l’imagerie médicale et l’aide au diagnostic. Les journaux montrent que le coordinateur a créé trois sous-tâches : « IA en radiologie », « IA en analyse d’images pathologiques », « IA et diagnostic assisté ». Chaque sous-agent a produit un travail complet et correctement sourcé sur sa sous-tâche.</p>
 <p><strong>Quelle est la cause racine ?</strong></p>
 
@@ -231,7 +231,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
 </div>
 <div class="quiz-question" data-q="4" data-answer="C">
-  <h3>Q4 — Ordre d'exécution garanti (Scénario 1)</h3>
+  <h3>Q4 — Ordre d’exécution garanti (Scénario 1)</h3>
   <p><strong>Situation :</strong> Un agent de support bancaire doit impérativement vérifier l’identité (<code>get_customer</code>) avant toute opération financière (<code>process_refund</code>). L’audit montre que dans 7 % des cas, l’agent traite le remboursement sans vérification préalable, malgré une instruction en majuscules dans le prompt système : « TOUJOURS VÉRIFIER L’IDENTITÉ D’ABORD ».</p>
 <p><strong>Quelle correction apporte une garantie ?</strong></p>
 <h2>Domaine 2 — Conception d’outils &amp; intégration MCP (3 questions)</h2>
@@ -296,7 +296,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
 </div>
 <div class="quiz-question" data-q="6" data-answer="A">
-  <h3>Q6 — Taxonomie des erreurs d'outil (Scénario 8)</h3>
+  <h3>Q6 — Taxonomie des erreurs d’outil (Scénario 8)</h3>
   <p><strong>Situation :</strong> L’outil MCP <code>process_refund</code> échoue de trois façons : (1) timeout de la passerelle de paiement, (2) montant dépassant le plafond autorisé par la politique interne, (3) format d’ID de transaction invalide. Actuellement, les trois renvoient <code>{&quot;isError&quot;: true, &quot;message&quot;: &quot;Operation failed&quot;}</code>. L’agent réessaie systématiquement les trois cas en boucle.</p>
 <p><strong>Quelle refonte des réponses d’erreur est correcte ?</strong></p>
 
@@ -328,7 +328,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
 </div>
 <div class="quiz-question" data-q="7" data-answer="B">
-  <h3>Q7 — Partage d'un serveur MCP en équipe (Scénario 4)</h3>
+  <h3>Q7 — Partage d’un serveur MCP en équipe (Scénario 4)</h3>
   <p><strong>Situation :</strong> Une équipe de 12 développeurs veut que le serveur MCP interne « catalogue-produits » soit disponible pour tous dès le clone du dépôt, avec authentification par token individuel. Un développeur propose d’ajouter le serveur avec son token dans <code>~/.claude.json</code> et de partager ce fichier sur le wiki.</p>
 <p><strong>Quelle est la bonne configuration ?</strong></p>
 <h2>Domaine 3 — Configuration &amp; workflows de Claude Code (3 questions)</h2>
@@ -587,7 +587,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
 </div>
 <div class="quiz-question" data-q="15" data-answer="C">
-  <h3>Q15 — Automatiser sur la foi d'une métrique globale (Scénario 6)</h3>
+  <h3>Q15 — Automatiser sur la foi d’une métrique globale (Scénario 6)</h3>
   <p><strong>Situation :</strong> Un pipeline d’extraction affiche 97 % de précision globale sur l’ensemble de validation. La direction veut supprimer la revue humaine. Un audit par segments révèle : 99 % sur les factures natives (85 % du volume), mais 71 % sur les scans dégradés et 64 % sur le champ IBAN (IBAN = International Bank Account Number) des bons de livraison — champ utilisé pour les virements.</p>
 <p><strong>Quelle décision d’architecte ?</strong></p>
 

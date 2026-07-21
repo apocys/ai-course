@@ -69,6 +69,11 @@ for (const level of LEVELS) {
         '--allow-local-files',
         '-o', htmlPath,
       ], { cwd: ROOT, stdio: 'pipe' });
+      // marp-cli defaults to en-US in this environment. The course decks are
+      // French; fix the document metadata without injecting a per-slide lang
+      // directive that creates noisy data-lang/style churn in every SVG.
+      const rendered = fs.readFileSync(htmlPath, 'utf8');
+      fs.writeFileSync(htmlPath, rendered.replaceAll('lang="en-US"', 'lang="fr-FR"'), 'utf8');
       built++;
 
       if (WANT_PDF) {

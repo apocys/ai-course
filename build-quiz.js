@@ -273,9 +273,13 @@ function buildQuizHtml(src, answers) {
     const explanationRendered = q.explanationLines.length
       ? md.render(q.explanationLines.join('\n'))
       : (correctLetter ? `<p><strong>Réponse : ${correctLetter}</strong></p>` : '');
+    // Question titles are Markdown in the source. Render emphasis/code instead of
+    // leaking raw ** or backticks into the learner-facing heading. Some legacy
+    // whole-line bold questions leave a trailing ** after parsing; trim it first.
+    const titleRendered = md.renderInline(q.title.replace(/\*\*\s*$/, '').trim());
 
     html += `<div class="quiz-question" data-q="${q.num}" data-answer="${correctLetter || ''}">
-  <h3>${escHtml(q.title)}</h3>
+  <h3>${titleRendered}</h3>
   ${bodyRendered}
   <div class="quiz-choices">`;
 

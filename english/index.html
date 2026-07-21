@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applied AI — English Course & Roadmap</title>
+  <meta name="description" content="129 topics, visual flowchart, interactive learning path. Master AI Engineering from foundations to production deployment." />
+  <meta property="og:title" content="AI Engineer Path — The Complete Roadmap" />
+  <meta property="og:description" content="129 topics. Visual flowchart. Interactive learning path. Master AI Engineering." />
+  <meta property="og:url" content="https://cours.spawnkit.ai/en/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="playground-quiz.css" />
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <nav class="course-nav spa-nav" role="navigation" aria-label="Course navigation">
+    <a href="#/" class="nav-logo" data-nav-route>
+      <span class="nav-logo-icon">⬡</span>
+      AI Engineer Path
+    </a>
+    <div class="nav-actions">
+      <a href="/fr/" class="nav-link" hreflang="fr">Français</a>
+      <a href="#/roadmap" class="nav-link" data-nav-route>Roadmap</a>
+      <select id="section-select" class="section-select" aria-label="Jump to section">
+        <option value="">Sections</option>
+      </select>
+      <span id="nav-progress" class="nav-progress" data-progress>0% complete</span>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle theme">🌙</button>
+    </div>
+  </nav>
+
+  <main id="spa-root">
+    <section id="view-landing" class="spa-view landing-view">
+      <div class="landing-hero">
+        <div class="hero-glow"></div>
+        <div class="container">
+          <div class="label">Free Interactive Roadmap</div>
+          <h1 class="landing-title">Master<br><em>AI Engineering.</em></h1>
+          <p class="landing-sub">From foundations to production deployment. Interactive roadmap with 129 topics, hands-on exercises, and curated resources. Completely free.</p>
+          <div class="hero-cta-row">
+            <a href="#/roadmap" class="btn btn-primary">Explore the Roadmap <span class="btn-arrow">→</span></a>
+            <a href="#landing-sections" class="btn btn-ghost">Browse Sections</a>
+          </div>
+          <div class="hero-stats">
+            <div><span class="hero-stat-val">129</span><span class="hero-stat-label">Topics</span></div>
+            <div><span class="hero-stat-val">9</span><span class="hero-stat-label">Sections</span></div>
+            <div><span class="hero-stat-val">2026</span><span class="hero-stat-label">Updated</span></div>
+          </div>
+          <aside class="editorial-note" aria-label="Content currency note">
+            <strong>Version-sensitive material</strong>
+            <span>Model IDs, limits, pricing, and benchmark figures change quickly. Verify exact values in the provider documentation before production use.</span>
+            <a href="https://platform.openai.com/docs/models" target="_blank" rel="noopener">OpenAI models</a>
+            <a href="https://docs.anthropic.com/en/docs/about-claude/models/overview" target="_blank" rel="noopener">Claude models</a>
+          </aside>
+        </div>
+      </div>
+
+      <div class="marquee"><div class="marquee-inner">
+        <span>FOUNDATIONS &nbsp;•&nbsp; LLMs &nbsp;•&nbsp; PROMPT ENGINEERING &nbsp;•&nbsp; RAG &nbsp;•&nbsp; AGENTS &nbsp;•&nbsp; DEPLOYMENT &nbsp;•&nbsp; </span>
+        <span>FOUNDATIONS &nbsp;•&nbsp; LLMs &nbsp;•&nbsp; PROMPT ENGINEERING &nbsp;•&nbsp; RAG &nbsp;•&nbsp; AGENTS &nbsp;•&nbsp; DEPLOYMENT &nbsp;•&nbsp; </span>
+      </div></div>
+
+      <section class="landing-roadmap-preview">
+        <div class="container">
+          <div class="label">Learning Path</div>
+          <h2 class="landing-section-title">Your path from<br>zero to AI engineer.</h2>
+          <div class="roadmap-preview">
+            <div class="roadmap-line"></div>
+            <div class="roadmap-track">
+              <a class="roadmap-node" href="#/section/foundations"><div class="roadmap-dot"></div><div class="roadmap-card"><h3>🧱 Foundations</h3><p>AI engineering, Python, APIs, cloud, and core concepts.</p><div class="topics">6 topics</div></div></a>
+              <a class="roadmap-node" href="#/section/llms"><div class="roadmap-dot"></div><div class="roadmap-card"><h3>🤖 LLMs & Models</h3><p>Transformers, frontier models, open-source, tokenization, and fine-tuning.</p><div class="topics">20 topics</div></div></a>
+              <a class="roadmap-node" href="#/section/prompt-engineering"><div class="roadmap-dot"></div><div class="roadmap-card"><h3>💬 Prompt Engineering</h3><p>Prompt patterns, structured outputs, evaluation, and optimization.</p><div class="topics">8 topics</div></div></a>
+              <a class="roadmap-node" href="#/section/rag"><div class="roadmap-dot"></div><div class="roadmap-card"><h3>🔍 RAG & Retrieval</h3><p>Vector databases, retrieval pipelines, chunking, and hybrid search.</p><div class="topics">12 topics</div></div></a>
+              <a class="roadmap-node" href="#/section/agents"><div class="roadmap-dot"></div><div class="roadmap-card"><h3>🤖 AI Agents</h3><p>Tool use, MCP, multi-agent systems, memory, and autonomy.</p><div class="topics">20 topics</div></div></a>
+              <a class="roadmap-node" href="#/section/deployment"><div class="roadmap-dot"></div><div class="roadmap-card"><h3>🚀 Production Deploy</h3><p>Cost, monitoring, safety, scaling, and real-world deployment.</p><div class="topics">14 topics</div></div></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="landing-sections" class="landing-sections">
+        <div class="container">
+          <div class="label">All sections</div>
+          <div class="sections-grid" id="landing-section-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="view-roadmap" class="spa-view" hidden>
+      <header class="hero" aria-label="Roadmap header">
+        <div class="hero-inner">
+          <h1 class="hero-title">AI Engineer Roadmap</h1>
+          <p class="hero-sub">129 topics &middot; Visual flowchart &middot; Interactive learning path</p>
+        </div>
+      </header>
+
+      <div class="view-toggle" role="tablist" aria-label="View mode">
+        <button class="view-btn active" data-view="flow" role="tab" aria-selected="true">Flowchart</button>
+        <button class="view-btn" data-view="grid" role="tab" aria-selected="false">Grid</button>
+      </div>
+
+      <div id="roadmap-placeholder" class="empty-state" hidden>
+        <h2>Flowchart data is not available yet.</h2>
+        <p>Use the grid view or browse sections while node positions are regenerated.</p>
+      </div>
+
+      <main class="flow-wrapper">
+        <div id="flow-container">
+          <svg id="flow-edges" aria-hidden="true"></svg>
+          <div id="flow-nodes"></div>
+        </div>
+      </main>
+
+      <main class="grid-wrapper" style="display:none;">
+        <div class="grid-sections" id="grid-sections"></div>
+      </main>
+    </section>
+
+    <section id="view-section" class="spa-view page-view" hidden>
+      <div class="container" id="section-content"></div>
+    </section>
+
+    <section id="view-chapter" class="spa-view page-view" hidden>
+      <div class="container chapter-container" id="chapter-content"></div>
+    </section>
+  </main>
+
+  <div id="panel-backdrop" aria-hidden="true"></div>
+  <aside id="detail-panel" role="dialog" aria-modal="true" aria-label="Topic detail" aria-hidden="true">
+    <button class="panel-close" id="panel-close-btn" aria-label="Close panel">×</button>
+    <div class="panel-content" id="panel-content"></div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="flow-data.js"></script>
+  <script src="data/manifest.js"></script>
+  <script src="systems-map.js"></script>
+  <script src="topics.js"></script>
+  <script src="app.js"></script>
+  <script src="router.js"></script>
+  <script src="playground.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>

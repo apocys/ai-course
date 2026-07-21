@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Inference Systems Core: tokenizer, CPU vs GPU, quantization and KV cache"><title>Inference Systems Core — Beginner</title><style>
+:root{--ink:#17212d;--teal:#0f7a6c;--copper:#a45125;--mint:#e9f6f3;--paper:#f4f7f6;--line:#d7e2df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px max(16px,calc((100vw - 980px)/2));background:rgba(23,33,45,.96);color:#fff;backdrop-filter:blur(12px)}
+nav a{color:#fff;text-decoration:none;font-weight:750}.switch{padding:6px 11px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+header{background:linear-gradient(135deg,var(--ink),var(--teal));color:#fff;padding:54px 20px 42px}header>div,main{max-width:920px;margin:auto}header p{max-width:720px;opacity:.86}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.levels a{color:#fff;text-decoration:none;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.14)}.levels a[aria-current=page]{background:#fff;color:var(--teal)}
+main{padding:34px 20px 72px;background:#fff}.coverage-anchor{display:block;scroll-margin-top:72px}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;margin:0}h2{margin-top:2.7rem;padding-top:.4rem;color:var(--teal);border-bottom:3px solid var(--mint)}h3{color:var(--copper)}blockquote{margin:1.3rem 0;padding:10px 18px;background:var(--mint);border-left:5px solid var(--teal)}
+code{padding:.1em .35em;border-radius:5px;background:var(--mint)}pre{overflow:auto;padding:18px;border-radius:12px;background:var(--ink);color:#fff}pre code{background:transparent}table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:1.2rem 0}th,td{min-width:150px;padding:10px 12px;border:1px solid var(--line);text-align:left}th{background:var(--teal);color:#fff}li{margin:.35rem 0}footer{text-align:center;padding:22px;color:#667}
+@media(max-width:600px){body{font-size:16px}header{padding-top:38px}main{padding-inline:16px}nav{font-size:14px}h2{scroll-margin-top:72px}}
+</style></head><body><nav><a href="/en/">← Course home</a><a class="switch" href="/core/fr/beginner.html" hreflang="fr">Français</a></nav><header><div><p>Inference Systems Core</p><h1>Beginner</h1><div class="levels"><a href="/core/en/beginner.html" aria-current="page">Beginner</a><a href="/core/en/intermediate.html">Intermediate</a><a href="/core/en/advanced.html">Advanced</a></div></div></header><main><h1 id="how-an-ai-model-runs-beginner">How an AI model runs — beginner</h1>
+<blockquote>
+<p>Goal: explain four systems ideas without requiring programming or algebra. After this lesson, you can ask better questions about speed, cost, privacy, and device choice.</p>
+</blockquote>
+<p><span id="coverage-tokenization" class="coverage-anchor"></span></p>
+<h2 id="1-tokenization-text-becomes-ids">1. Tokenization: text becomes IDs</h2>
+<p>A language model does not receive words directly. A <strong>tokenizer</strong> splits text into pieces and maps each piece to a number. A token can be a short word, part of a long word, punctuation, or spaces. Different models can use different tokenizers, so the same sentence may have different token counts.</p>
+<p>Token count matters because it affects:</p>
+<ul>
+<li><strong>context capacity</strong>: instructions, documents, and the answer must fit a model’s limit;</li>
+<li><strong>cost</strong>: hosted APIs usually charge by input and output tokens;</li>
+<li><strong>speed</strong>: more input tokens require more work before the first output token;</li>
+<li><strong>language fairness</strong>: some languages may need more tokens than English for the same meaning.</li>
+</ul>
+<p>Try it: compare a short sentence, a code sample, and the same sentence in two languages using the tokenizer supplied by the model provider. Record the counts; do not estimate from character count.</p>
+<p><span id="coverage-cpu-vs-gpu" class="coverage-anchor"></span></p>
+<h2 id="2-cpu-vs-gpu-flexible-worker-vs-parallel-team">2. CPU vs GPU: flexible worker vs parallel team</h2>
+<p>A <strong>CPU</strong> is a flexible processor. It is good at operating systems, application logic, small models, and tasks with branches. It is widely available and can use large amounts of ordinary RAM, but generation may be slow for large models.</p>
+<p>A <strong>GPU</strong> has many smaller compute units that perform matrix operations in parallel. Neural networks contain many of those operations, so a supported GPU often produces more tokens per second. The limits are purchase or rental cost, power use, and GPU memory (VRAM).</p>
+<p>Neither device is always best:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Sensible first test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A small local model, low traffic</td>
+<td>CPU</td>
+</tr>
+<tr>
+<td>Interactive use with a larger model</td>
+<td>GPU</td>
+</tr>
+<tr>
+<td>Strict privacy and no GPU</td>
+<td>Quantized model on CPU</td>
+</tr>
+<tr>
+<td>Many simultaneous users</td>
+<td>GPU server, measured under concurrency</td>
+</tr>
+</tbody>
+</table>
+<p>The right answer comes from a benchmark of the real model and workload, not from the processor label alone.</p>
+<p><span id="coverage-quantization" class="coverage-anchor"></span></p>
+<h2 id="3-quantization-smaller-numbers-smaller-model">3. Quantization: smaller numbers, smaller model</h2>
+<p>Model weights are numbers. <strong>Quantization</strong> stores or computes with lower-precision numbers. For example, a model may move from 16-bit weights to 8-bit or 4-bit weights. This can reduce memory and sometimes improve speed, but it can also reduce output quality or fail to accelerate when the hardware lacks an optimized kernel.</p>
+<p>Think of replacing exact measurements with rounded ones. A small rounding error may be harmless for one task and harmful for another. Therefore “4-bit” is not a quality guarantee. Compare outputs on a representative evaluation set before choosing it.</p>
+<p>Do not confuse model quantization with vector-database product quantization. Both compress numerical data, but they compress different things and use different quality measures.</p>
+<p><span id="coverage-kv-cache" class="coverage-anchor"></span></p>
+<h2 id="4-kv-cache-remembering-attention-work">4. KV cache: remembering attention work</h2>
+<p>During generation, a transformer produces one token at a time. Without reuse, it would repeatedly recompute attention information for all earlier tokens. The <strong>key-value cache (KV cache)</strong> keeps that information for the active sequence.</p>
+<p>The cache improves generation speed, but consumes memory. It grows with context length, generated length, number of active requests, model layers, and attention dimensions. A long-context claim therefore does not mean every server can serve many long conversations simultaneously.</p>
+<p>Prompt caching and KV caching are related but not identical. KV cache is runtime state used while decoding. Provider “prompt caching” may persist or reuse a shared prefix across requests according to provider-specific rules.</p>
+<h2 id="decision-checklist">Decision checklist</h2>
+<ol>
+<li>Measure actual tokenizer counts.</li>
+<li>Choose a model that fits the task, not the largest available model.</li>
+<li>Benchmark CPU and GPU with the same prompts and output lengths.</li>
+<li>Measure quality before and after quantization.</li>
+<li>Test latency and memory at expected context length and concurrency.</li>
+</ol>
+<h2 id="quick-check">Quick check</h2>
+<ul>
+<li>Why can two models count the same text differently?</li>
+<li>When can CPU inference be the better deployment?</li>
+<li>What evidence is required before calling a quantized model acceptable?</li>
+<li>Why can a long context window reduce server concurrency?</li>
+</ul>
+</main><footer>Applied AI · SpawnKit</footer></body></html>
