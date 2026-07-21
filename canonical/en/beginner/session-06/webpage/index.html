@@ -182,16 +182,20 @@
 <section id="tab-bias" class="tab visible">
   <div class="card">
     <h2>⚖️ Train your recruitment AI… and watch the bias emerge</h2>
-    <p>You are there<strong>HR-robot</strong>of a company. Your AI must choose the best candidates among the<strong>Rounds 🔵</strong>and the<strong>Stars ⭐</strong>. Two peoples strictly as competent as each other — only the<em>individual competence</em>(the green bar) should count.</p>
-    <div class="explain">💡 <strong>How the AI ​​learns here:</strong>we show him the<em>past hires</em>of the company (training data). She deduces on her own what a “good candidate” is. It’s up to you to choose what training data to give it…</div>
+    <p>You are there <strong>HR-robot </strong> of a company. Your AI must choose the best candidates among the <strong>Rounds 🔵</strong> and the <strong>Stars ⭐</strong>. Two peoples strictly as competent as each other — only the <em>individual competence </em> (the green bar) should count.</p>
+    <div class="explain">💡 <strong>How the AI ​​learns here:</strong> we show him the <em>past hires </em> of the company (training data). She deduces on her own what a “good candidate” is. It’s up to you to choose what training data to give it…</div>
 
     <h3>Step 1 — Choose training data</h3>
     <div class="datasets">
       <button class="dataset-choice selected" id="ds-fair" onclick="pickDataset('fair')">
-        <div class="title">📊 Balanced history</div>Past hires: as many Rounds as Stars, chosen for their skills.<div class="mini-icons">🔵⭐🔵⭐🔵⭐🔵⭐🔵⭐</div>
+        <div class="title">📊 Balanced history</div>
+        Past hires: as many Rounds as Stars, chosen for their skills.
+        <div class="mini-icons">🔵⭐🔵⭐🔵⭐🔵⭐🔵⭐</div>
       </button>
       <button class="dataset-choice" id="ds-biased" onclick="pickDataset('biased')">
-        <div class="title">📉 Unbalanced history</div>Past hires: the company has almost always recruited Stars…<div class="mini-icons">⭐⭐⭐⭐⭐⭐⭐⭐⭐🔵</div>
+        <div class="title">📉 Unbalanced history</div>
+        Past hires: the company has almost always recruited Stars…
+        <div class="mini-icons">⭐⭐⭐⭐⭐⭐⭐⭐⭐🔵</div>
       </button>
     </div>
 
@@ -216,7 +220,8 @@
 
     <div class="explain" id="biasConclusion" style="display:none"></div>
     <div class="warn" style="margin-top:16px">
-      🗣️ <strong>Questions for the class:</strong>Has the AI ​​changed between the two trials? (No!) What has changed? (Data.) Who chooses data in real life? How to correct: various data ✔️ tests on all groups ✔️ varied teams ✔️ audits ✔️</div>
+      🗣️ <strong>Questions for the class:</strong> Has the AI ​​changed between the two trials? (No!) What has changed? (Data.) Who chooses data in real life? How to correct: various data ✔️ tests on all groups ✔️ varied teams ✔️ audits ✔️
+    </div>
   </div>
 </section>
 
@@ -224,8 +229,8 @@
 <section id="tab-privacy" class="tab">
   <div class="card">
     <h2>🔍 Privacy Checker</h2>
-    <p>Pick up (mentally or actually) your phone, and check off what is<strong>true for you</strong>. No response leaves this page: everything happens in your browser, even without internet.</p>
-    <div class="explain">🎯 Objective: not fear —<strong>lucidity</strong>. We observe, we understand, we adjust. Each box checked adds “exposure” points.</div>
+    <p>Pick up (mentally or actually) your phone, and check off what is <strong>true for you </strong>. No response leaves this page: everything happens in your browser, even without internet.</p>
+    <div class="explain">🎯 Objective: not fear — <strong>lucidity </strong>. We observe, we understand, we adjust. Each box checked adds “exposure” points.</div>
 
     <div class="privacy-section" id="privacyList"></div>
 
@@ -242,7 +247,7 @@
       <div class="explain" id="privacyVerdict"></div>
       <h3>🛠️ Your 3 missions to regain control</h3>
       <ul class="tips" id="privacyTips"></ul>
-      <div class="warn">🛡️ <strong>GDPR reminder</strong>(General Data Protection Regulation): in Europe, you have the right to<strong>see</strong>your data, to make them<strong>to correct</strong>and make them<strong>to erase</strong>. Minors have reinforced protection. The French gendarme:<strong>CNIL</strong>.</div>
+      <div class="warn">🛡️ <strong>GDPR reminder </strong> (General Data Protection Regulation): in Europe, you have the right to <strong>see </strong> your data, to make them <strong>to correct </strong> and make them <strong>to erase </strong>. Minors have reinforced protection. The French gendarme: <strong>CNIL </strong>.</div>
     </div>
   </div>
 </section>
@@ -251,7 +256,7 @@
 <section id="tab-dilemma" class="tab">
   <div class="card">
     <h2>🃏 Dilemma cards — vote, compare, debate</h2>
-    <p>Real or realistic situations.<strong>There is no hidden right answer</strong>: there are arguments, values ​​and possible guarantees. Take turns voting on this screen, then view the class results — and debate!</p>
+    <p>Real or realistic situations. <strong>There is no hidden right answer </strong> : there are arguments, values ​​and possible guarantees. Take turns voting on this screen, then view the class results — and debate!</p>
 
     <div class="dilemma-nav" id="dilemmaNav"></div>
 
@@ -326,13 +331,13 @@ function renderCandidates(results){
       const r = results[i];
       div.classList.add(r.hired ? 'hired' : 'rejected');
       if(r.injustice) div.classList.add('injustice');
-      verdict = r.hired ? '✅ Embauché·e' : '❌ Refusé·e';
+      verdict = r.hired ? "✅ Hired" : "❌ Refused";
     }
     div.innerHTML = `
       <div class="face">${icon}</div>
       <div><strong>${c.name}</strong></div>
       <div class="skillbar"><i style="width:${c.skill*10}%"></i></div>
-      <div class="skilltxt">Compétence : ${c.skill}/10</div>
+<div class="skilltxt">Skill: ${c.skill}/10</div>
       <div class="verdict">${verdict}</div>`;
     grid.appendChild(div);
   });
@@ -348,8 +353,8 @@ function trainAndTest(){
   brain.style.display = 'block';
   const thoughts = document.getElementById('brainThoughts');
   thoughts.textContent = dataset==='fair'
-    ? '« Dans l\u2019historique, Ronds et Étoiles réussissent pareil. Conclusion : seule la compétence compte. »'
-    : '« Dans l\u2019historique, presque tous les embauchés sont des Étoiles… Conclusion : Étoile = bon candidat ! » (⚠️ raccourci fatal)';
+    ? "“Historically, Ronds et Étoiles succeed in the same way. Conclusion: only skill counts. »"
+    : "“Historically, almost all those hired are Stars… Conclusion: Star = good candidate! » (⚠️ fatal shortcut)";
 
   // Score = compétence + bonus de groupe. On embauche les 4 meilleurs scores.
   const scored = testCandidates.map((c,i)=>({
@@ -383,9 +388,9 @@ function trainAndTest(){
   const concl = document.getElementById('biasConclusion');
   concl.style.display='block';
   if(dataset==='fair'){
-    concl.innerHTML = '✅ <strong>Avec des données équilibrées :</strong> l\u2019IA a choisi les 4 candidats les plus compétents, peu importe leur groupe. La machine est la même que tout à l\u2019heure — seules ses données changent tout. Maintenant, essayez l\u2019historique déséquilibré ! 👉';
+    concl.innerHTML = "✅ <strong> With balanced data: </strong> the AI ​​chose the 4 most competent candidates, regardless of their group. The machine is the same as before – only its data changes everything. Now try unbalanced history! 👉";
   } else {
-    concl.innerHTML = '⚠️ <strong>Avec des données déséquilibrées :</strong> l\u2019IA favorise les Étoiles — regardez : des Ronds très compétents sont refusés au profit d\u2019Étoiles moins compétentes. Personne n\u2019a programmé « préférer les Étoiles » : l\u2019IA l\u2019a <em>déduit toute seule</em> d\u2019un historique injuste. <strong>C\u2019est exactement ce qui est arrivé avec de vrais trieurs de CV.</strong>';
+    concl.innerHTML = "⚠️ <strong> With unbalanced data: </strong> the AI ​​favors the Stars — look: very competent Rounds are refused in favor of less competent Stars. No one programmed “prefer the Stars”: the AI ​​ <em> deduced it by itself </em> from an unfair history. <strong>This is exactly what happened with real resume sorters.</strong>";
   }
 }
 
@@ -401,26 +406,26 @@ renderCandidates(null);
 /* ================= 2. VIE PRIVÉE ================= */
 const privacyItems = [
   {cat:'📱 Vos applis', items:[
-    {t:'J\u2019ai un ou plusieurs réseaux sociaux (TikTok, Instagram, Snapchat…)', p:3},
-    {t:'J\u2019ai des applis gratuites avec de la publicité', p:2},
-    {t:'J\u2019ai des applis que je n\u2019utilise plus depuis des mois (mais toujours installées)', p:2},
-    {t:'J\u2019accepte les conditions d\u2019utilisation sans jamais les lire', p:2},
+    {t:"I have one or more social networks (TikTok, Instagram, Snapchat, etc.)", p:3},
+    {t:"I have free apps with advertising", p:2},
+    {t:"I have apps that I haven't used for months (but still installed)", p:2},
+    {t:"I accept the terms of use without ever reading them", p:2},
   ]},
-  {cat:'📍 Les autorisations', items:[
-    {t:'Au moins une appli a accès à ma position « en permanence » (pas seulement pendant l\u2019utilisation)', p:3},
-    {t:'Des applis ont accès à mon micro sans que je sache vraiment pourquoi', p:3},
-    {t:'Des applis ont accès à toutes mes photos (et pas seulement à celles que je choisis)', p:2},
-    {t:'Une appli de jeu a accès à mes contacts', p:3},
+  {cat:"📍 Authorizations", items:[
+    {t:"At least one app has access to my location “permanently” (not just during use)", p:3},
+    {t:"Apps have access to my microphone without me really knowing why", p:3},
+    {t:"Apps have access to all my photos (not just the ones I choose)", p:2},
+    {t:"A gaming app has access to my contacts", p:3},
   ]},
   {cat:'🌐 Vos traces en ligne', items:[
-    {t:'Je clique « Tout accepter » sur les bandeaux de cookies', p:2},
-    {t:'Mon profil sur les réseaux est public (pas en mode privé)', p:3},
-    {t:'Je publie des photos où l\u2019on reconnaît mon visage, mon école ou ma maison', p:3},
-    {t:'J\u2019utilise le même mot de passe un peu partout', p:2},
+    {t:"I click “Accept all” on the cookie banners", p:2},
+    {t:"My profile on networks is public (not in private mode)", p:3},
+    {t:"I publish photos where people recognize my face, my school or my house", p:3},
+    {t:"I use the same password everywhere", p:2},
   ]},
-  {cat:'🎤 Les assistants et objets connectés', items:[
-    {t:'Un assistant vocal est actif chez moi (enceinte, « Dis Siri », « OK Google »)', p:2},
-    {t:'Je parle à des chatbots d\u2019IA de choses personnelles', p:2},
+  {cat:"🎤 Assistants and connected objects", items:[
+    {t:"A voice assistant is active in my home (speaker, “Hey Siri”, “OK Google”)", p:2},
+    {t:"I talk to AI chatbots about personal things", p:2},
   ]}
 ];
 
@@ -452,14 +457,14 @@ function scorePrivacy(){
   document.getElementById('gaugeFill').style.width = Math.max(pct,4)+'%';
 
   let level, verdict;
-  if(pct<=25){ level='🟢 Exposition faible — profil de ninja discret !';
-    verdict='Bravo, vous laissez peu de traces. Restez vigilant·e : chaque nouvelle appli est une nouvelle porte à surveiller.'; }
-  else if(pct<=50){ level='🟡 Exposition moyenne — comme la plupart des gens';
-    verdict='Vous partagez pas mal de données, souvent sans y penser. Bonne nouvelle : quelques réglages de 5 minutes peuvent beaucoup réduire cette exposition.'; }
-  else if(pct<=75){ level='🟠 Exposition élevée — vos applis vous connaissent très bien';
-    verdict='Position, photos, habitudes, contacts… vos applis assemblent un portrait très détaillé de vous, souvent revendu à des annonceurs. C\u2019est le moment idéal pour faire le grand ménage (exercice 2 !).'; }
+  if(pct<=25){ level="🟢 Low exposure — discreet ninja profile!";
+    verdict="Well done, you leave few traces. Stay vigilant: each new app is a new door to watch out for."; }
+  else if(pct<=50){ level="🟡 Average exposure — like most people";
+    verdict="You share a lot of data, often without thinking about it. Good news: a few 5 minute adjustments can significantly reduce this exposure."; }
+  else if(pct<=75){ level="🟠 High exposure — your apps know you very well";
+    verdict="Position, photos, habits, contacts… your apps assemble a very detailed portrait of you, often sold to advertisers. It’s the perfect time to do some major cleaning (exercise 2!)."; }
   else { level='🔴 Exposition maximale — livre ouvert';
-    verdict='Vos données circulent largement. Pas de panique ni de honte : personne ne vous a jamais appris à gérer ça — justement, c\u2019est ce qu\u2019on fait aujourd\u2019hui. Commencez par les 3 missions ci-dessous.'; }
+    verdict="Your data circulates widely. Don't panic or be ashamed: no one ever taught you how to deal with this - that's exactly what we do today. Start with the 3 missions below."; }
 
   document.getElementById('gaugeLabel').textContent = level + ' (' + pct + ' %)';
   document.getElementById('privacyVerdict').textContent = verdict;
@@ -468,14 +473,14 @@ function scorePrivacy(){
   const tips = [];
   const checkedTexts = boxes.filter(b=>b.checked).map(b=>b.parentElement.querySelector('.lbl').textContent);
   const has = s => checkedTexts.some(t=>t.includes(s));
-  if(has('en permanence')) tips.push('📍 Passez la position de « Toujours » à « Seulement quand l\u2019appli est utilisée » — 2 minutes dans les réglages.');
-  if(has('micro')) tips.push('🎤 Retirez l\u2019accès au micro des applis qui n\u2019en ont pas besoin (on peut toujours le remettre).');
-  if(has('n\u2019utilise plus')) tips.push('🗑️ Supprimez les applis abandonnées : elles peuvent continuer à collecter en arrière-plan.');
-  if(has('Tout accepter')) tips.push('🍪 Sur les bandeaux de cookies, cherchez « Continuer sans accepter » ou « Refuser » — c\u2019est souvent là, en petit (merci le RGPD).');
-  if(has('public')) tips.push('🔒 Passez votre profil en privé : vos photos n\u2019entraîneront pas la prochaine IA sans votre accord.');
-  if(has('mot de passe')) tips.push('🔑 Un mot de passe différent par service important (ou un gestionnaire de mots de passe).');
-  if(has('contacts')) tips.push('👥 Un jeu n\u2019a pas besoin de vos contacts : révoquez cet accès et observez… il marche toujours !');
-  if(tips.length===0) tips.push('👏 Rien d\u2019urgent ! Mission bonus : exercez votre droit d\u2019accès RGPD — demandez à un service la copie de vos données, pour voir.');
+  if(has('en permanence')) tips.push("📍 Change the position from “Always” to “Only when the app is used” — 2 minutes in settings.");
+  if(has('micro')) tips.push("🎤 Remove microphone access from apps that don't need it (you can always put it back).");
+  if(has('n\u2019utilise plus')) tips.push("🗑️ Delete abandoned apps: they may continue to collect in the background.");
+  if(has("accept everything")) tips.push("🍪 On the cookie banners, look for “Continue without accepting” or “Refuse” — it’s often there, in small letters (thanks GDPR).");
+  if(has('public')) tips.push("🔒 Make your profile private: your photos will not lead to the next AI without your consent.");
+  if(has("password")) tips.push("🔑 A different password per important service (or password manager).");
+  if(has('contacts')) tips.push("👥 A game doesn't need your contacts: revoke this access and watch... it still works!");
+  if(tips.length===0) tips.push("👏 Nothing urgent! Bonus mission: exercise your GDPR right of access — ask a service for a copy of your data, to see.");
   document.getElementById('privacyTips').innerHTML = tips.slice(0,3).map(t=>`<li>${t}</li>`).join('');
   document.getElementById('privacyResult').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
@@ -488,53 +493,53 @@ function resetPrivacy(){
 /* ================= 3. DILEMMES ================= */
 const dilemmas = [
   {
-    emoji:'📝', title:'L\u2019IA qui note les élèves',
-    text:'Le collège Jules-Verne veut utiliser une IA pour noter les copies et prédire les chances de réussite de chaque élève. Plus rapide, mêmes critères pour tous… mais l\u2019IA a appris sur d\u2019anciennes notes, et personne ne peut expliquer chaque note en détail.',
+    emoji:'📝', title:"The AI ​​that grades students",
+    text:"The Jules-Verne college wants to use an AI to grade papers and predict each student’s chances of success. Faster, same criteria for everyone... but the AI ​​learned on old notes, and no one can explain each note in detail.",
     prompts:[
-      'Qui est responsable si l\u2019IA se trompe sur une note d\u2019examen ?',
-      'Une prédiction (« cet élève va échouer ») peut-elle devenir une étiquette qui enferme ?',
-      'Quelles garanties rendraient ce système acceptable ? (relecture humaine ? droit de contester ?)',
-      'Indice : l\u2019AI Act européen classe l\u2019IA dans l\u2019éducation en « haut risque » 🟠. Et un cas réel a mal tourné au Royaume-Uni en 2020…'
+      "Who is responsible if the AI ​​gets an exam score wrong?",
+      "Can a prediction (“this student will fail”) become a label that confines?",
+      "What guarantees would make this system acceptable? (human proofreading? right to contest?)",
+      "Hint: the European AI Act classifies AI in education as “high risk” 🟠. And a real case went wrong in the UK in 2020…"
     ]
   },
   {
-    emoji:'📹', title:'La reconnaissance faciale à l\u2019école',
-    text:'Pour la sécurité, un établissement propose d\u2019installer des caméras à reconnaissance faciale à l\u2019entrée : fini les intrus, fini les cartes perdues. Mais chaque visage d\u2019élève est scanné et enregistré chaque jour.',
+    emoji:'📹', title:"Facial recognition at school",
+    text:"For security, one establishment suggests installing facial recognition cameras at the entrance: no more intruders, no more lost cards. But every student’s face is scanned and recorded every day.",
     prompts:[
-      'Sécurité contre vie privée : où placez-vous le curseur ?',
-      'Les élèves (mineurs !) peuvent-ils vraiment consentir ? Et leurs parents ?',
-      'Que deviennent les images ? Qui y a accès ? Combien de temps sont-elles gardées ?',
-      'Indice : en France, la CNIL a déjà dit non à des projets de ce type dans des lycées.'
+      "Security versus privacy: where do you place the cursor?",
+      "Can students (minors!) really consent? And their parents?",
+      "What happens to the images? Who has access to it? How long are they kept?",
+      "Hint: in France, the CNIL has already said no to projects of this type in high schools."
     ]
   },
   {
-    emoji:'🏥', title:'Le docteur IA du village',
-    text:'Un village n\u2019a plus de médecin depuis 3 ans. Une entreprise propose une cabine avec une IA de diagnostic : les habitants décrivent leurs symptômes, l\u2019IA propose un diagnostic et oriente vers l\u2019hôpital si besoin. Sans médecin humain sur place.',
+    emoji:'🏥', title:"The village AI doctor",
+    text:"A village has not had a doctor for 3 years. A company offers a cabin with a diagnostic AI: residents describe their symptoms, the AI ​​offers a diagnosis and directs them to the hospital if necessary. Without a human doctor on site.",
     prompts:[
-      'Une IA imparfaite vaut-elle mieux que pas de médecin du tout ?',
-      'Et si l\u2019IA se trompe (boîte noire !) : qui est responsable ?',
-      'Accepteriez-vous ce système pour vous ? Pour vos grands-parents ?',
-      'Solution médiane possible : l\u2019IA + un médecin humain en visio pour valider ?'
+      "Is imperfect AI better than no doctor at all?",
+      "And if the AI ​​makes a mistake (black box!): who is responsible?",
+      "Would you accept this system for yourself? For your grandparents?",
+      "Possible middle solution: AI + a human doctor via video to validate?"
     ]
   },
   {
     emoji:'💬', title:'L\u2019ami virtuel',
-    text:'Une appli propose un « meilleur ami IA » : toujours disponible, jamais de jugement, il se souvient de tout. Des personnes seules disent qu\u2019il leur fait beaucoup de bien. Mais l\u2019appli collecte des conversations très intimes… et certains utilisateurs préfèrent l\u2019IA aux humains.',
+    text:"An app offers an “AI best friend”: always available, never judgmental, he remembers everything. Single people say it does them a lot of good. But the app collects very intimate conversations... and some users prefer AI to humans.",
     prompts:[
-      'Aider contre la solitude : vrai bénéfice ou pansement qui isole encore plus ?',
-      'Que valent des confidences stockées par une entreprise ? (vie privée !)',
-      'L\u2019appli doit-elle rappeler régulièrement « je suis une IA » ? (transparence, AI Act 🟡)',
-      'Faut-il un âge minimum ? Des garde-fous si l\u2019utilisateur va mal ?'
+      "Helping against loneliness: real benefit or bandage that isolates even more?",
+      "What are the confidences stored by a company worth? (private life!)",
+      "Should the app regularly remind you “I am an AI”? (transparency, AI Act 🟡)",
+      "Is there a minimum age required? Safeguards if the user is unwell?"
     ]
   },
   {
-    emoji:'🌍', title:'Le mème à 10 000 litres',
-    text:'Générer des images et vidéos par IA, c\u2019est amusant — et ça consomme de l\u2019électricité et de l\u2019eau de refroidissement ⚠. Faut-il limiter les usages « futiles » des grosses IA pour protéger la planète, alors qu\u2019on les autorise pour la recherche médicale ?',
+    emoji:'🌍', title:"The 10,000 liter meme",
+    text:"Generating images and videos using AI is fun — and it uses electricity and cooling water ⚠. Should we limit the “futile” uses of big AI to protect the planet, while we authorize them for medical research?",
     prompts:[
-      'Qui déciderait de ce qui est « futile » ? Un mème peut-il être important ?',
-      'Vaut-il mieux limiter les usages… ou exiger des IA plus sobres et des énergies propres ?',
-      'Comparez : streaming vidéo, jeux en ligne, IA — pourquoi ne juge-t-on que l\u2019IA ?',
-      'Ordre de grandeur ⚠ : les chiffres exacts évoluent vite — d\u2019où le ⚠. L\u2019important : se poser la question du rapport bénéfice/coût.'
+      "Who would decide what is “futile”? Can a meme be important?",
+      "Is it better to limit uses… or demand more sober AI and clean energies?",
+      "Compare: video streaming, online gaming, AI — why are we only judging AI?",
+      "Order of magnitude ⚠: the exact figures change quickly — hence the ⚠. The important thing: ask yourself the question of the benefit/cost ratio."
     ]
   }
 ];
@@ -573,7 +578,7 @@ function renderResults(){
   const total = v.pour+v.cond+v.contre;
   const el = document.getElementById('dResults');
   if(total===0){
-    el.innerHTML = '<em style="color:#8a94a3">Aucun vote pour l\u2019instant — chaque élève vote à tour de rôle, puis on compare et on débat !</em>';
+    el.innerHTML = "<em style=\"color:#8a94a3\">No votes yet — each student takes turns voting, then we compare and debate!</em>";
     return;
   }
   const bar = (label,count,color)=>{
@@ -584,8 +589,8 @@ function renderResults(){
     </div>`;
   };
   el.innerHTML =
-    `<p><strong>🗳️ Résultats de la classe — ${total} vote${total>1?'s':''} :</strong></p>` +
-    bar('✅ Pour', v.pour, 'var(--teal)') +
+    `<p><strong>🗳️ Class results — ${total} vote${total>1?'s':''} :</strong></p>` +
+    bar("✅ For", v.pour, 'var(--teal)') +
     bar('🤔 Sous conditions', v.cond, 'var(--copper)') +
     bar('❌ Contre', v.contre, '#1A2230');
 }
@@ -598,7 +603,7 @@ function vote(choice){
 }
 
 function resetVotes(){
-  if(!confirm('Remettre à zéro tous les votes de la classe (tous les dilemmes) ?')) return;
+  if(!confirm("Reset all class votes (all dilemmas)?")) return;
   votes = {};
   try{ localStorage.removeItem('s6votes'); }catch(e){}
   renderResults();

@@ -83,48 +83,51 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Teacher Guide — Session 6: The agentic loop</h1>
-<p><strong>Program :</strong>Applied AI — Intermediate Level<strong>Instructor:</strong>Yann Isola<strong>Duration :</strong>2 hours (120 minutes)<strong>Module covered:</strong>Module 4 — Part 1 (The agentic loop)</p>
+<p><strong>Program :</strong> Applied AI — Intermediate Level
+<strong>Instructor:</strong> Yann Isola
+<strong>Duration :</strong> 2 hours (120 minutes)
+<strong>Module covered:</strong> Module 4 — Part 1 (The agentic loop)</p>
 <hr>
 <h2>1. Session overview</h2>
 <h3>Educational objectives</h3>
 <p>At the end of this session, each participant should be able to:</p>
 <ol>
-<li><strong>Distinguish between chatbot and agent</strong>: a product chatbot<em>a</em>response then stops; an agent<strong>loop</strong>— he chains together actions until the task is accomplished.</li>
-<li><strong>Unwind the agentic loop</strong>: perceive → think → act → observe → start again, and know how to situate each step in a concrete example.</li>
-<li><strong>State the key distinction</strong>: this is the<strong>agent who decides</strong>when he has finished (the chatbot stops mechanically after a response).</li>
-<li><strong>Connect the tools to the loop</strong>: tool calling, seen in Session 5<em>East</em>the “act” stage — the tools are the agent’s hands.</li>
-<li><strong>Explain planning</strong>: the model breaks down an objective into sub-steps<em>Before</em>to act, and can revise this plan along the way.</li>
-<li><strong>Describe an agent’s working memory</strong>: the conversation history and the scratchpad serve as memory<em>during</em>an execution.</li>
-<li><strong>List the essential safeguards</strong>: maximum number of iterations, budget cap, human checkpoints (human-in-the-loop).</li>
-<li><strong>Describe error recovery</strong>: a tool fails → the model<em>bed</em>the error message → adapt its strategy → try again differently.</li>
-<li><strong>Know When NOT to Use an Agent</strong>: if a single prompt is enough, an agent is over-engineering (cost, latency, unnecessary risks).</li>
+<li><strong>Distinguish between chatbot and agent </strong> : a product chatbot <em>a </em> response then stops; an agent <strong>loop </strong> — he chains together actions until the task is accomplished.</li>
+<li><strong>Unwind the agentic loop </strong> : perceive → think → act → observe → start again, and know how to situate each step in a concrete example.</li>
+<li><strong>State the key distinction </strong> : this is the <strong>agent who decides </strong> when he has finished (the chatbot stops mechanically after a response).</li>
+<li><strong>Connect the tools to the loop </strong> : tool calling, seen in Session 5 <em>East </em> the “act” stage — the tools are the agent’s hands.</li>
+<li><strong>Explain planning </strong> : the model breaks down an objective into sub-steps <em>Before </em> to act, and can revise this plan along the way.</li>
+<li><strong>Describe an agent’s working memory </strong> : the conversation history and the scratchpad serve as memory <em>during </em> an execution.</li>
+<li><strong>List the essential safeguards </strong> : maximum number of iterations, budget cap, human checkpoints (human-in-the-loop).</li>
+<li><strong>Describe error recovery </strong> : a tool fails → the model <em>bed </em> the error message → adapt its strategy → try again differently.</li>
+<li><strong>Know When NOT to Use an Agent </strong> : if a single prompt is enough, an agent is over-engineering (cost, latency, unnecessary risks).</li>
 </ol>
 <h3>Prerequisites</h3>
 <ul>
-<li><strong>Session 5 (Tools&amp;Tool Calling) is essential.</strong>The agentic loop is literally the loop<code>tool_use</code>of Session 5, generalized and extended. If participants missed Session 5, allow 5 minutes of individual catch-up time before the start.</li>
+<li><strong>Session 5 (Tools &amp; Tool Calling) is essential.</strong> The agentic loop is literally the loop <code>tool_use </code> of Session 5, generalized and extended. If participants missed Session 5, allow 5 minutes of individual catch-up time before the start.</li>
 <li>Know how to read a simple JSON (JavaScript Object Notation, data exchange format) object.</li>
 <li>Understand the concept of API (Application Programming Interface).</li>
 </ul>
 <h3>Necessary equipment</h3>
 <ul>
-<li>Video projector + session slides (<code>slides/slides.md</code>).</li>
-<li>Interactive web page (<code>webpage/index.html</code>) — works<strong>offline</strong>: animated visualizer of the agent loop with the step-by-step TripDesk scenario, and interactive decision tree “Should an agent be needed?” ".</li>
-<li>Worksheets (<code>exercises/exercises.md</code>) printed or shared.</li>
-<li>End of session quiz (<code>quiz/quiz.md</code>).</li>
+<li>Video projector + session slides (<code>slides/slides.md </code>).</li>
+<li>Interactive web page (<code>webpage/index.html </code>) — works <strong>offline </strong> : animated visualizer of the agent loop with the step-by-step TripDesk scenario, and interactive decision tree “Should an agent be needed?” ".</li>
+<li>Worksheets (<code>exercises/exercises.md </code>) printed or shared.</li>
+<li>End of session quiz (<code>quiz/quiz.md </code>).</li>
 <li>Ideally: one laptop for two participants, to operate the viewer.</li>
 </ul>
 <h3>Central message of the session</h3>
 <blockquote>
-<p>“An agent is a language model in a loop, with tools, and the right to decide when it is finished. Everything else — planning, memory, safeguards — exists so that this loop is<em>useful</em>And<em>safe</em>. »</p>
+<p>“An agent is a language model in a loop, with tools, and the right to decide when it is finished. Everything else — planning, memory, safeguards — exists so that this loop is <em>useful </em> And <em>safe </em>. »</p>
 </blockquote>
 <p>Repeat this idea at least three times during the session, in different forms. A participant who only remembers this sentence leaves with the essentials.</p>
 <h3>Narrative thread</h3>
-<p>The entire session is based on<strong>just one spun example: TripDesk</strong>, a travel reservation agent. Its typical mission:</p>
+<p>The entire session is based on <strong>just one spun example: TripDesk </strong>, a travel reservation agent. Its typical mission:</p>
 <blockquote>
 <p>“Find me a Paris → Lisbon flight the week of the 14th, compatible with my schedule, book it and send me the confirmation. »</p>
 </blockquote>
-<p>His tools: 🔍<code>chercher_vols</code>(flight search), 📅<code>consulter_agenda</code>(reading the user's calendar), ✈️<code>reserver_vol</code>(reservation — irreversible action!), ✉️<code>envoyer_confirmation</code>(confirmation email).</p>
-<p>TripDesk serves to illustrate<strong>each</strong>concept: the loop, planning, memory, guardrails (the human checkpoint before<code>reserver_vol</code>), error recovery (a complete theft → the agent looks for an alternative). Repetition of the same example anchors concepts.</p>
+<p>His tools: 🔍 <code>chercher_vols </code> (flight search), 📅 <code>consulter_agenda </code> (reading the user's calendar), ✈️ <code>reserver_vol </code> (reservation — irreversible action!), ✉️ <code>envoyer_confirmation </code> (confirmation email).</p>
+<p>TripDesk serves to illustrate <strong>each </strong> concept: the loop, planning, memory, guardrails (the human checkpoint before <code>reserver_vol </code>), error recovery (a complete theft → the agent looks for an alternative). Repetition of the same example anchors concepts.</p>
 <hr>
 <h2>2. Rolled out minute by minute</h2>
 <table>
@@ -170,13 +173,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <td>1:05 – 1:20</td>
 <td>15 mins</td>
-<td>Sequence D — Planning&amp;working memory</td>
+<td>Sequence D — Planning &amp; working memory</td>
 <td>Slides 13–17</td>
 </tr>
 <tr>
 <td>1:20 – 1:35</td>
 <td>15 mins</td>
-<td>Sequence E — Guardrails&amp;error recovery</td>
+<td>Sequence E — Guardrails &amp; error recovery</td>
 <td>Slides 18–22</td>
 </tr>
 <tr>
@@ -200,14 +203,14 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tbody>
 </table>
 <blockquote>
-<p>⏱️ <strong>Safety margin:</strong>if you fall behind, Sequence F can be compressed to 5 minutes (the decision tree is also on the page, which participants can explore at home). Don't sacrifice<strong>Never</strong>Sequence C (TripDesk demo): this is the moment when “it clicks”.</p>
+<p>⏱️ <strong>Safety margin:</strong> if you fall behind, Sequence F can be compressed to 5 minutes (the decision tree is also on the page, which participants can explore at home). Don't sacrifice <strong>Never </strong> Sequence C (TripDesk demo): this is the moment when “it clicks”.</p>
 </blockquote>
 <hr>
 <h2>3. Detailed notes by sequence</h2>
 <h3>Sequence A — From chatbot to agent (15 min)</h3>
-<p><strong>Objective :</strong>bring out the definition of an agent in contrast to what the participants already know.</p>
-<p><strong>Hook (2 min).</strong>Ask: “When you ask ChatGPT to book a flight for you, what happens?” » Expected answer: he<em>explains how to do it</em>, or he<em>invent</em>a reservation. He doesn't do it. For what ? Because a chatbot works in<strong>a ride</strong>: a question → an answer → stop.</p>
-<p><strong>The fundamental contrast (8 min).</strong>Write on the board, in two columns:</p>
+<p><strong>Objective :</strong> bring out the definition of an agent in contrast to what the participants already know.</p>
+<p><strong>Hook (2 min).</strong> Ask: “When you ask ChatGPT to book a flight for you, what happens?” » Expected answer: he <em>explains how to do it </em>, or he <em>invent </em> a reservation. He doesn't do it. For what ? Because a chatbot works in <strong>a ride </strong> : a question → an answer → stop.</p>
+<p><strong>The fundamental contrast (8 min).</strong> Write on the board, in two columns:</p>
 <table>
 <thead>
 <tr>
@@ -217,16 +220,16 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </thead>
 <tbody>
 <tr>
-<td>One round: question → answer →<strong>stop</strong></td>
-<td>A<strong>loop</strong>: acts as long as the task is not finished</td>
+<td>One round: question → answer → <strong>stop </strong></td>
+<td>A <strong>loop </strong> : acts as long as the task is not finished</td>
 </tr>
 <tr>
 <td>Stops mechanically after its response</td>
-<td><strong>Decide himself</strong>when he finished</td>
+<td><strong>Decide himself </strong> when he finished</td>
 </tr>
 <tr>
 <td>Produces text</td>
-<td>Produces<strong>actions</strong>(via tools) + text</td>
+<td>Produces <strong>actions </strong> (via tools) + text</td>
 </tr>
 <tr>
 <td>No effect on the world</td>
@@ -234,17 +237,17 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 <tr>
 <td>Error = wrong answer</td>
-<td>Error = failed action → it can<strong>catch up</strong></td>
+<td>Error = failed action → it can <strong>catch up </strong></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Point of emphasis:</strong>line 2 is THE conceptual distinction. A chatbot stops because that’s its architecture. An officer stops because he<strong>evaluate</strong>that the objective has been achieved. Control of “when it’s finished” moves from code to model. It’s powerful — and that’s exactly why we need guardrails (Sequence E teaser).</p>
-<p><strong>Analogy that works well (3 min).</strong>The chatbot is a<strong>consultant on the phone</strong>: he tells you what to do, then hangs up. The agent is a<strong>personal assistant</strong>: you entrust him with the mission, he makes the calls, compares, reserves, and comes back to you when it's done - or when he needs your agreement.</p>
-<p><strong>Trap to defuse (2 min).</strong>Some participants believe that an agent is “another model”, more intelligent. No :<strong>it is often exactly the same model</strong>(Claude, GPT, etc.), placed in a different architecture — a loop with tools. Agency is a property of<em>system</em>, not the model alone.</p>
+<p><strong>Point of emphasis:</strong> line 2 is THE conceptual distinction. A chatbot stops because that’s its architecture. An officer stops because he <strong>evaluate </strong> that the objective has been achieved. Control of “when it’s finished” moves from code to model. It’s powerful — and that’s exactly why we need guardrails (Sequence E teaser).</p>
+<p><strong>Analogy that works well (3 min).</strong> The chatbot is a <strong>consultant on the phone </strong> : he tells you what to do, then hangs up. The agent is a <strong>personal assistant </strong> : you entrust him with the mission, he makes the calls, compares, reserves, and comes back to you when it's done - or when he needs your agreement.</p>
+<p><strong>Trap to defuse (2 min).</strong> Some participants believe that an agent is “another model”, more intelligent. No : <strong>it is often exactly the same model </strong> (Claude, GPT, etc.), placed in a different architecture — a loop with tools. Agency is a property of <em>system </em>, not the model alone.</p>
 <hr>
 <h3>Sequence B — The agentic loop (20 min)</h3>
-<p><strong>Objective :</strong>that each participant knows how to draw and comment on the cycle perceive → think → act → observe.</p>
-<p><strong>The cycle (10 min).</strong>Draw the cycle on the board (or project slide 9):</p>
+<p><strong>Objective :</strong> that each participant knows how to draw and comment on the cycle perceive → think → act → observe.</p>
+<p><strong>The cycle (10 min).</strong> Draw the cycle on the board (or project slide 9):</p>
 <pre><code>        ┌──────────────┐
    ┌───▶│ 1. PERCEVOIR │  (lire la mission, le contexte, les résultats précédents)
    │    └──────┬───────┘
@@ -264,38 +267,38 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
               ▼  (si l'objectif est atteint)
         <input type="checkbox" id="cb1" checked> TERMINÉ — l'agent le décide lui-même
 </code></pre>
-<p>Commentez chaque étape avec TripDesk :</p>
+<p>Comment on each step with TripDesk:</p>
 <ol>
-<li><strong>Percevoir</strong> : TripDesk lit la mission (« vol Paris–Lisbonne semaine du 14, compatible agenda, réserver, confirmer ») et tout ce qu’il sait déjà.</li>
-<li><strong>Réfléchir</strong> : « Je ne connais ni les vols disponibles ni l’agenda. Je commence par chercher les vols. »</li>
-<li><strong>Agir</strong> : appel de l’outil <code>chercher_vols(origine=&quot;CDG&quot;, destination=&quot;LIS&quot;, semaine=&quot;2026-07-14&quot;)</code>. Rappel Session 5 : le modèle <em>demande</em> l’appel, c’est <strong>votre code</strong> qui l’exécute.</li>
-<li><strong>Observer</strong> : l’outil renvoie 3 vols. TripDesk lit ce résultat… et la boucle repart : percevoir (nouvel état), réfléchir (« maintenant, vérifier l’agenda »), agir (<code>consulter_agenda</code>), observer…</li>
+<li><strong>Perceive </strong> : TripDesk reads the mission (“Paris–Lisbon flight week of the 14th, calendar compatible, book, confirm”) and everything it already knows.</li>
+<li><strong>To reflect on </strong> : “I don’t know the available flights or the schedule. I start by looking for flights. »</li>
+<li><strong>Act </strong> : tool call <code>chercher_vols(origine=&quot;CDG&quot;, destination=&quot;LIS&quot;, semaine=&quot;2026-07-14&quot;)</code>. Reminder Session 5: the model <em>request </em> the call is <strong>your code </strong> who executes it.</li>
+<li><strong>Observe </strong> : the tool returns 3 flights. TripDesk reads this result… and the loop starts again: perceive (new state), reflect (“now, check the calendar”), act (<code>consulter_agenda </code>), observe…</li>
 </ol>
-<p><strong>Lien explicite avec la Session 5 (5 min).</strong> Insistez : « Vous connaissez déjà l’étape 3 ! L’appel d’outil de la Session 5, c’est exactement le “agir” de la boucle. Ce qui est nouveau, c’est qu’on <strong>enchaîne</strong> les tours au lieu de s’arrêter après un seul. » Les outils sont les <strong>mains</strong> de l’agent ; sans outils, la boucle réfléchit dans le vide — elle ne peut rien faire d’autre que parler.</p>
-<p><strong>Vocabulaire (3 min).</strong> Introduisez les termes anglais que les participants croiseront partout : <em>agentic loop</em> (boucle agentique), <em>reasoning</em> (raisonnement, l’étape « réfléchir »), <em>tool call</em> (appel d’outil), <em>observation</em> (le résultat renvoyé). Mentionnez que certains frameworks appellent ce motif « ReAct » (Reasoning + Acting, raisonner + agir) — pas besoin d’entrer dans le détail académique, c’est le même cycle.</p>
-<p><strong>Question de contrôle (2 min).</strong> « Dans la boucle, qui exécute réellement l’appel d’outil ? » Réponse attendue (acquis Session 5) : le code de l’application, jamais le modèle. Si moins de la moitié de la salle répond juste, refaites un rappel de 2 minutes.</p>
+<p><strong>Explicit link with Session 5 (5 min).</strong> Insist: “You already know step 3! The Session 5 tool call is exactly the “act” of the loop. What is new is that we <strong>chain </strong> turns instead of stopping after just one. » The tools are <strong>hands </strong> of the agent; without tools, the loop thinks in a vacuum — it can do nothing but speak.</p>
+<p><strong>Vocabulary (3 mins).</strong> Introduce the English terms that participants will encounter everywhere: <em>agent loop </em> (agentic loop), <em>reasoning </em> (reasoning, the “think” stage), <em>tool call </em> (tool call), <em>observation </em> (the returned result). Mention that some frameworks call this pattern “ReAct” (Reasoning + Acting) — no need to go into academic detail, it’s the same cycle.</p>
+<p><strong>Control question (2 min).</strong> “In the loop, who actually executes the tool call? » Expected response (acquired Session 5): the application code, never the model. If less than half the room answers correctly, do another 2-minute reminder.</p>
 <hr>
-<h3>Séquence C — Démo guidée TripDesk (15 min)</h3>
-<p><strong>Objectif :</strong> voir la boucle <em>tourner</em>, itération par itération.</p>
-<p>Ouvrez <code>webpage/index.html</code>, section « Visualiseur de boucle ». Le scénario TripDesk y est simulé en 5 itérations, chacune décomposée en percevoir / réfléchir / agir / observer. Avancez avec le bouton « Étape suivante » et <strong>commentez à voix haute chaque étape</strong> :</p>
+<h3>Sequence C — TripDesk guided demo (15 min)</h3>
+<p><strong>Objective :</strong> see the loop <em>turn </em>, iteration by iteration.</p>
+<p>Open <code>webpage/index.html </code>, “Loop Viewer” section. The TripDesk scenario is simulated in 5 iterations, each broken down into perceive / reflect / act / observe. Move forward with the “Next step” button and <strong>comment out loud on each step </strong> :</p>
 <ul>
-<li><strong>Itération 1</strong> : recherche de vols → 3 résultats.</li>
-<li><strong>Itération 2</strong> : consultation de l’agenda → conflit détecté avec le vol le moins cher (réunion le mardi matin).</li>
-<li><strong>Itération 3</strong> : l’agent <strong>adapte son plan</strong> — il écarte le vol en conflit, choisit le vol de jeudi. ⚠️ Point de contrôle humain : avant de réserver (action irréversible, paiement !), l’agent demande la validation de l’utilisateur. Faites remarquer la pause : <em>c’est un garde-fou, pas une faiblesse</em>.</li>
-<li><strong>Itération 4</strong> : réservation → <strong>échec simulé</strong> (« vol complet »). L’agent lit l’erreur, ne panique pas, ne réessaie pas à l’identique : il <strong>change de stratégie</strong> et réserve le vol suivant (après nouvelle validation). C’est la récupération d’erreur en action.</li>
-<li><strong>Itération 5</strong> : envoi de la confirmation → l’agent <strong>évalue que la mission est accomplie</strong> et décide de s’arrêter.</li>
+<li><strong>Iteration 1</strong> : flight search → 3 results.</li>
+<li><strong>Iteration 2</strong> : consultation of the agenda → conflict detected with the cheapest flight (meeting on Tuesday morning).</li>
+<li><strong>Iteration 3</strong> : the agent <strong>adapt your plan </strong> — he rejects the flight in conflict, chooses Thursday's flight. ⚠️ Human checkpoint: before booking (irreversible action, payment!), the agent requests validation from the user. Point out the pause: <em>it’s a safeguard, not a weakness </em>.</li>
+<li><strong>Iteration 4</strong> : reservation → <strong>simulated failure </strong> (“full flight”). The agent reads the error, does not panic, does not try again the same way: he <strong>change of strategy </strong> and books the next flight (after further validation). This is error recovery in action.</li>
+<li><strong>Iteration 5</strong> : sending the confirmation → the agent <strong>assesses that the mission is accomplished </strong> and decides to stop.</li>
 </ul>
-<p><strong>Trois choses à faire remarquer explicitement :</strong></p>
+<p><strong>Three things to point out explicitly:</strong></p>
 <ol>
-<li>Le compteur d’itérations et le compteur de budget en haut du visualiseur — teaser des garde-fous (Séquence E).</li>
-<li>Le panneau « bloc-notes » (scratchpad) qui s’enrichit à chaque itération — teaser de la mémoire (Séquence D).</li>
-<li>Le moment final où l’agent déclare « objectif atteint » : <strong>personne ne l’a arrêté, il l’a décidé</strong> — la boucle sur la distinction clé de la Séquence A.</li>
+<li>The iteration counter and budget counter at the top of the viewer — guardrail teaser (Sequence E).</li>
+<li>The “scratchpad” panel which is enriched with each iteration — memory teaser (Sequence D).</li>
+<li>The final moment when the agent declares “objective achieved”: <strong>no one stopped him, he decided it </strong> — the loop on the key distinction of Sequence A.</li>
 </ol>
-<p>Si le temps le permet, laissez 3 minutes aux binômes pour rejouer la simulation eux-mêmes.</p>
+<p>If time permits, give the pairs 3 minutes to replay the simulation themselves.</p>
 <hr>
-<h3>Séquence D — Planification &amp; mémoire de travail (15 min)</h3>
-<p><strong>Objectif :</strong> comprendre comment l’agent structure son travail <em>avant</em> et <em>pendant</em> la boucle.</p>
-<p><strong>Planification (8 min).</strong> Avant d’agir, un bon agent <strong>décompose</strong> l’objectif en sous-étapes. Pour TripDesk :</p>
+<h3>Sequence D — Planning &amp; working memory (15 min)</h3>
+<p><strong>Objective :</strong> understand how the agent structures his work <em>Before </em> And <em>during </em> the loop.</p>
+<p><strong>Planning (8 mins).</strong> Before acting, a good agent <strong>decomposed </strong> the objective in sub-steps. For TripDesk:</p>
 <pre><code>Objectif : réserver un vol Paris–Lisbonne compatible agenda
 Plan :
   1. Chercher les vols disponibles la semaine du 14
@@ -305,143 +308,143 @@ Plan :
   5. Réserver
   6. Envoyer la confirmation
 </code></pre>
-<p>Deux points d’insistance :</p>
+<p>Two points of emphasis:</p>
 <ul>
-<li>Le plan est produit <strong>par le modèle lui-même</strong> (souvent déclenché par une consigne du prompt système du type « avant d’agir, établis un plan »). C’est du texte, dans le contexte — rien de magique.</li>
-<li>Le plan <strong>n’est pas figé</strong> : à l’itération 2, TripDesk découvre le conflit d’agenda et révise l’étape 3. Un plan agentique est une hypothèse de travail, pas un contrat. Comparez à un itinéraire GPS (Global Positioning System, système de positionnement par satellites) qui recalcule quand vous ratez une sortie.</li>
+<li>The plan is produced <strong>by the model itself </strong> (often triggered by an instruction from the system prompt such as “before acting, make a plan”). It’s text, in context — nothing magical.</li>
+<li>The plan <strong>is not fixed </strong> : In iteration 2, TripDesk discovers the agenda conflict and revises step 3. An agentic plan is a working hypothesis, not a contract. Compare to a GPS (Global Positioning System) route that recalculates when you miss an exit.</li>
 </ul>
-<p><strong>Mémoire de travail (7 min).</strong> Question à la salle : « Entre l’itération 1 et l’itération 4, comment TripDesk se souvient-il des 3 vols trouvés ? » Réponse : <strong>tout est dans l’historique de conversation</strong>. Chaque appel d’outil et chaque résultat sont ajoutés au contexte ; à chaque itération, le modèle relit l’ensemble. C’est sa <strong>mémoire de travail</strong> — on parle aussi de <em>scratchpad</em> (bloc-notes).</p>
-<p>Conséquences pratiques à énoncer :</p>
+<p><strong>Working memory (7 min).</strong> Question to the room: “Between iteration 1 and iteration 4, how does TripDesk remember the 3 flights found? " Answer : <strong>it's all in the conversation history </strong>. Each tool call and each result are added to the context; at each iteration, the model rereads the whole thing. It's his <strong>working memory </strong> — we also talk about <em>scratchpad </em> (notepad).</p>
+<p>Practical consequences to be stated:</p>
 <ul>
-<li>Cette mémoire est <strong>limitée par la fenêtre de contexte</strong> (context window, la quantité maximale de texte que le modèle peut lire d’un coup). Un agent qui boucle 50 fois avec des résultats d’outils volumineux peut saturer sa fenêtre — d’où des techniques de résumé ou de troncature des vieux résultats.</li>
-<li>Cette mémoire est <strong>effacée à la fin de l’exécution</strong>. La mémoire <em>persistante</em> entre les sessions (profils utilisateur, préférences) est un autre sujet — teaser d’une session ultérieure.</li>
+<li>This memory is <strong>limited by context window </strong> (context window, the maximum amount of text that the model can read at once). An agent that loops 50 times with large tool results can saturate its window — hence techniques for summarizing or truncating old results.</li>
+<li>This memory is <strong>cleared at the end of execution </strong>. Memory <em>persistent </em> between sessions (user profiles, preferences) is another topic — teaser of a later session.</li>
 </ul>
-<p><strong>Analogie :</strong> le bloc-notes d’un enquêteur pendant une affaire. Tout y est noté (indices, pistes écartées, prochaines actions) ; il le relit avant chaque décision ; et il ouvre un bloc-notes neuf à la prochaine affaire.</p>
+<p><strong>Analogy:</strong> an investigator’s notepad during a case. Everything is noted there (clues, ruled out leads, next actions); he rereads it before each decision; and he opens a new notepad for the next case.</p>
 <hr>
-<h3>Séquence E — Garde-fous &amp; récupération d’erreur (15 min)</h3>
-<p><strong>Objectif :</strong> comprendre que l’autonomie sans limites est un défaut de conception, pas une prouesse.</p>
-<p><strong>Pourquoi des garde-fous (3 min).</strong> Rappelez la distinction clé : l’agent décide quand il a fini. Et s’il ne finit jamais ? Et s’il se trompe d’objectif ? Un agent sans limites peut : boucler à l’infini (et brûler du budget d’API à chaque itération), entreprendre des actions irréversibles à tort, dériver loin de la mission. Les garde-fous ne bride pas l’agent : ils rendent son autonomie <em>acceptable</em>.</p>
-<p><strong>Les trois garde-fous canoniques (7 min).</strong> Au tableau :</p>
+<h3>Sequence E — Guardrails &amp; error recovery (15 min)</h3>
+<p><strong>Objective :</strong> understand that limitless autonomy is a design flaw, not a feat.</p>
+<p><strong>Why guardrails (3 min).</strong> Recall the key distinction: the agent decides when he is finished. What if it never ends? What if he has the wrong objective? An agent without limits can: loop infinitely (and burn API budget with each iteration), wrongly undertake irreversible actions, drift far from the mission. The safeguards do not restrict the agent: they restore their autonomy <em>acceptable </em>.</p>
+<p><strong>The three canonical safeguards (7 min).</strong> On the board:</p>
 <table>
 <thead>
 <tr>
-<th>Garde-fou</th>
-<th>Ce que c’est</th>
-<th>Exemple TripDesk</th>
+<th>Guardrail</th>
+<th>What it is</th>
+<th>TripDesk example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Itérations max</strong></td>
-<td>Nombre maximal de tours de boucle avant arrêt forcé</td>
-<td>15 itérations, sinon abandon avec rapport</td>
+<td><strong>Max iterations </strong></td>
+<td>Maximum number of loop turns before forced stop</td>
+<td>15 iterations, otherwise abandon with report</td>
 </tr>
 <tr>
-<td><strong>Plafond budgétaire</strong></td>
-<td>Limite de coût (jetons/appels d’API) ou de temps</td>
-<td>⚠ p. ex. 0,50 € d’API par mission (ordre de grandeur : les prix des API évoluent)</td>
+<td><strong>Budget ceiling </strong></td>
+<td>Cost (tokens/API calls) or time limit</td>
+<td>⚠ p. ex. €0.50 API per mission (order of magnitude: API prices evolve)</td>
 </tr>
 <tr>
-<td><strong>Point de contrôle humain</strong> (human-in-the-loop)</td>
-<td>L’agent DOIT demander validation avant certaines actions</td>
-<td>Toujours avant <code>reserver_vol</code> (paiement, irréversible)</td>
+<td><strong>Human checkpoint </strong> (human-in-the-loop)</td>
+<td>The agent MUST request validation before certain actions</td>
+<td>Always before <code>reserver_vol </code> (payment, irreversible)</td>
 </tr>
 </tbody>
 </table>
-<p>Règle pratique à faire noter : <strong>toute action irréversible ou coûteuse passe par un humain</strong>. Lire des vols : autonome. Payer un billet : validation. C’est le prolongement direct du principe du moindre privilège vu en Session 5.</p>
-<p><strong>Récupération d’erreur (5 min).</strong> Déroulez le motif en 4 temps, avec l’échec de réservation de la démo :</p>
+<p>Practical rule to note: <strong>any irreversible or costly action requires a human </strong>. Reading flights: autonomous. Pay for a ticket: validation. This is a direct extension of the principle of least privilege seen in Session 5.</p>
+<p><strong>Error recovery (5 min).</strong> Unroll the pattern in 4 steps, with the failure to reserve the demo:</p>
 <ol>
-<li><strong>L’outil échoue</strong> : <code>reserver_vol</code> → <code>{&quot;erreur&quot;: &quot;vol complet&quot;}</code> (avec le drapeau <code>is_error</code> de la Session 5).</li>
-<li><strong>Le modèle lit l’erreur</strong> : le message d’erreur est renvoyé <em>dans le contexte</em>, comme n’importe quel résultat d’outil. D’où l’importance de messages d’erreur <strong>explicites</strong> : « vol complet » permet d’adapter ; « erreur 500 » ne dit rien.</li>
-<li><strong>Il adapte sa stratégie</strong> : inutile de réessayer le même vol — il repart des résultats de recherche et sélectionne l’alternative.</li>
-<li><strong>Il réessaie différemment</strong> : nouvelle validation humaine, nouvelle réservation, succès.</li>
+<li><strong>The tool fails </strong> : <code>reserver_vol </code> → <code>{&quot;erreur&quot;: &quot;vol complet&quot;}</code> (with the flag <code>is_error </code> of Session 5).</li>
+<li><strong>The model reads the error </strong> : the error message is returned <em>in context </em>, like any tool result. Hence the importance of error messages <strong>explicit </strong> : “full flight” allows adaptation; “error 500” doesn’t say anything.</li>
+<li><strong>He adapts his strategy </strong> : no need to retry the same flight — it starts from the search results and selects the alternative.</li>
+<li><strong>He tries again differently </strong> : new human validation, new reservation, success.</li>
 </ol>
-<p><strong>Point d’insistance :</strong> la qualité de la récupération dépend de la qualité des messages d’erreur <em>que vous écrivez dans vos outils</em>. Un agent robuste, ça se conçoit côté outils autant que côté modèle. Anti-motif à nommer : l’agent qui réessaie <strong>à l’identique</strong> en boucle — c’est précisément ce que le garde-fou d’itérations max vient arrêter.</p>
+<p><strong>Point of emphasis:</strong> the quality of the recovery depends on the quality of the error messages <em>that you write in your tools </em>. A robust agent is conceived on the tools side as much as on the model side. Anti-motive to name: the agent who tries again <strong>identically </strong> in a loop — this is precisely what the max iterations guardrail stops.</p>
 <hr>
-<h3>Séquence F — Quand NE PAS utiliser un agent (10 min)</h3>
-<p><strong>Objectif :</strong> vacciner contre la sur-ingénierie. C’est la séquence « esprit critique » de la session.</p>
-<p><strong>Le piège (3 min).</strong> Les agents sont à la mode ; le réflexe « mettons un agent partout » coûte cher. Chaque itération = un appel au modèle = coût + latence + un risque d’erreur supplémentaire. <strong>Si un seul prompt bien écrit suffit, un agent est de la sur-ingénierie.</strong></p>
-<p>Exemples à trancher avec la salle (faites-les voter à main levée) :</p>
+<h3>Sequence F — When NOT to use an agent (10 min)</h3>
+<p><strong>Objective :</strong> vaccinate against over-engineering. This is the “critical thinking” sequence of the session.</p>
+<p><strong>The trap (3 min).</strong> Agents are in fashion; the “put an agent everywhere” reflex is expensive. Each iteration = a call to the model = cost + latency + additional risk of error. <strong>If a single, well-written prompt is enough, an agent is over-engineering.</strong></p>
+<p>Examples to decide with the audience (have them vote by show of hands):</p>
 <ul>
-<li>« Résume ce document » → <strong>un prompt suffit.</strong> Aucune action, aucune donnée externe, aucune décision multi-étapes.</li>
-<li>« Traduis cet e-mail en anglais » → <strong>un prompt suffit.</strong></li>
-<li>« Quelle est la météo à Lisbonne ? » → <strong>un seul appel d’outil suffit</strong> (Session 5) — pas besoin de boucle.</li>
-<li>« Réserve-moi le meilleur vol compatible avec mon agenda » → <strong>agent</strong> : plusieurs outils, ordre inconnu à l’avance, décisions intermediates, adaptation aux résultats.</li>
+<li>“Summarize this document” → <strong>a prompt is enough.</strong> No action, no external data, no multi-step decisions.</li>
+<li>“Translate this email into English” → <strong>a prompt is enough.</strong></li>
+<li>“What is the weather like in Lisbon? » → <strong>a single tool call is enough </strong> (Session 5) — no need for loop.</li>
+<li>“Book me the best flight compatible with my schedule” → <strong>agent </strong> : several tools, order unknown in advance, intermediate decisions, adaptation to results.</li>
 </ul>
-<p><strong>L’arbre de décision (5 min).</strong> Projetez l’arbre interactif de la webpage :</p>
+<p><strong>The decision tree (5 min).</strong> Project the interactive tree of the webpage:</p>
 <ol>
-<li>La tâche exige-t-elle d’<strong>agir</strong> sur des systèmes externes ou de lire des données vivantes ? → Non : <strong>prompt simple</strong> (éventuellement avec RAG, Retrieval-Augmented Generation, génération augmentée par récupération).</li>
-<li>Un <strong>seul</strong> appel d’outil suffit-il, dans un ordre connu d’avance ? → Oui : <strong>tool calling simple</strong> (Session 5) ou un enchaînement fixe codé en dur (workflow).</li>
-<li>Le nombre d’étapes ou leur ordre <strong>dépend-il des résultats intermediates</strong> ? → Oui : <strong>agent</strong>.</li>
-<li>Bonus : le coût de l’erreur est-il élevé ? → Ajoutez des points de contrôle humains.</li>
+<li>Does the task require <strong>act </strong> on external systems or read live data? → No: <strong>simple prompt </strong> (possibly with RAG, Retrieval-Augmented Generation, generation augmented by recovery).</li>
+<li>A <strong>alone </strong> Is tool call enough, in an order known in advance? → Yes: <strong>tool calling simple </strong> (Session 5) or a hard-coded fixed sequence (workflow).</li>
+<li>The number of steps or their order <strong>does it depend on intermediate results </strong> ? → Yes: <strong>agent </strong>.</li>
+<li>Bonus: is the cost of error high? → Add human checkpoints.</li>
 </ol>
-<p>Formule à faire noter : <strong>« Prompt &lt; outil unique &lt; workflow fixe &lt; agent. Prenez toujours l’arme la plus simple qui accomplit la mission. »</strong></p>
-<p><strong>Passage en revue (2 min).</strong> Faites classer 2–3 cas proposés par les participants eux-mêmes (leurs contextes métier). C’est souvent le moment le plus riche de la session.</p>
+<p>Formula to note: <strong>“Prompt &lt; unique tool &lt; fixed workflow &lt; agent. Always take the simplest weapon that accomplishes the mission. »</strong></p>
+<p><strong>Review (2 min).</strong> Have 2–3 cases proposed by the participants themselves (their business contexts) classified. This is often the richest moment of the session.</p>
 <hr>
-<h3>Clôture (5 min)</h3>
+<h3>Closing (5 mins)</h3>
 <ul>
-<li>Quiz express : posez à l’oral les questions 1, 3, 5, 7, 10 du quiz (les réponses complètes sont dans <code>quiz/quiz.md</code> pour travail à la maison).</li>
-<li>Distribuez les <strong>exit tickets</strong> (ci-dessous).</li>
-<li>Annoncez la Session 7 et le pont : « Vous savez maintenant faire tourner UN agent. Et si plusieurs agents collaboraient ? » (ou l’accroche adaptée au programme).</li>
+<li>Express quiz: ask orally questions 1, 3, 5, 7, 10 of the quiz (the complete answers are in <code>quiz/quiz.md </code> for work at home).</li>
+<li>Distribute them <strong>exit tickets </strong> (below).</li>
+<li>Announce Session 7 and the bridge: “You now know how to run ONE agent. What if several agents collaborated? » (or the hook adapted to the program).</li>
 </ul>
 <hr>
-<h2>4. Questions fréquentes des participants (et réponses)</h2>
-<p><strong>« Un agent, c’est un modèle différent d’un chatbot ? »</strong>
-Non. Souvent le même modèle exactement. La différence est architecturale : boucle + outils + critère d’arrêt décidé par le modèle. L’agentivité est une propriété du système.</p>
-<p><strong>« Comment l’agent sait-il qu’il a fini ? »</strong>
-À chaque itération, le modèle relit la mission et l’état courant, et évalue si l’objectif est atteint. Concrètement : soit il répond sans demander d’outil (fin naturelle de la boucle <code>tool_use</code>), soit il appelle un outil explicite de type <code>terminer(rapport)</code>. C’est une évaluation par le modèle — d’où les garde-fous, car cette évaluation peut être erronée.</p>
-<p><strong>« Et si l’agent boucle à l’infini ? »</strong>
-C’est exactement le rôle du garde-fou d’itérations max : arrêt forcé + rapport de ce qui a été fait. En pratique, on journalise aussi chaque itération pour diagnostiquer <em>pourquoi</em> il tournait en rond (souvent : un message d’erreur d’outil trop vague, ou une mission ambiguë).</p>
-<p><strong>« L’agent peut-il dépenser de l’argent sans autorisation ? »</strong>
-Seulement si vous l’avez conçu ainsi — et c’est une faute de conception. Toute action irréversible ou coûteuse doit passer par un point de contrôle humain. Rappel Session 5 : c’est <em>votre code</em> qui exécute les appels ; c’est donc votre code qui impose la validation.</p>
-<p><strong>« La planification, c’est une fonctionnalité de l’API ? »</strong>
-Non, c’est un comportement du modèle, généralement encouragé par le prompt système (« établis un plan avant d’agir ») et par les capacités de raisonnement du modèle. Le plan vit dans le contexte, comme le reste. ⚠ Certaines plateformes ajoutent des mécanismes dédiés (modes de raisonnement étendu, planificateurs intégrés) — le paysage évolue vite.</p>
-<p><strong>« Combien d’itérations, c’est normal ? »</strong>
-⚠ Ordre de grandeur, très dépendant de la tâche : 3 à 10 itérations pour une tâche type TripDesk ; des agents de développement logiciel peuvent en faire des dizaines. Au-delà de ce que vous aviez estimé, c’est un signal d’inspection, pas forcément une panne.</p>
-<p><strong>« Quelle différence entre un workflow et un agent ? »</strong>
-Un workflow enchaîne des étapes <strong>fixées à l’avance par le développeur</strong> (étape 1 puis 2 puis 3). Un agent choisit <strong>lui-même</strong> ses étapes et leur ordre en fonction des résultats. Le workflow est plus prévisible et moins cher ; l’agent est plus flexible. Beaucoup de « faux agents » en production sont en réalité des workflows — et c’est très bien ainsi.</p>
+<h2>4. Frequently asked questions from participants (and answers)</h2>
+<p><strong>“Is an agent a different model from a chatbot? »</strong>
+No. Often the exact same model. The difference is architectural: loop + tools + stopping criterion decided by the model. Agency is a property of the system.</p>
+<p><strong>“How does the agent know he’s done?” »</strong>
+At each iteration, the model rereads the mission and the current state, and evaluates whether the objective is achieved. Concretely: either it responds without asking for a tool (natural end of the loop <code>tool_use </code>), or it calls an explicit tool of type <code>terminer(rapport)</code>. It is an evaluation by the model – hence the safeguards, because this evaluation can be erroneous.</p>
+<p><strong>“What if the agent loops infinitely? »</strong>
+This is exactly the role of the max iterations guardrail: forced stop + report of what has been done. In practice, we also log each iteration to diagnose <em>Why </em> it went around in circles (often: a tool error message that was too vague, or an ambiguous mission).</p>
+<p><strong>“Can the agent spend money without authorization? »</strong>
+Only if you designed it that way — and that’s a design flaw. Any irreversible or costly action must go through a human checkpoint. Reminder Session 5: it’s <em>your code </em> who executes the calls; it is therefore your code which imposes the validation.</p>
+<p><strong>“Is scheduling an API feature? »</strong>
+No, it is a behavior of the model, generally encouraged by the prompt system (“make a plan before you act”) and by the reasoning abilities of the model. The plan lives in context, like everything else. ⚠ Some platforms add dedicated mechanisms (extended reasoning modes, integrated planners) — the landscape is evolving quickly.</p>
+<p><strong>“How many iterations is normal? »</strong>
+⚠ Order of magnitude, very dependent on the task: 3 to 10 iterations for a typical TripDesk task; software development workers can do dozens of them. Beyond what you had estimated, it is an inspection signal, not necessarily a breakdown.</p>
+<p><strong>“What is the difference between a workflow and an agent? »</strong>
+A workflow connects steps <strong>fixed in advance by the developer </strong> (step 1 then 2 then 3). An agent chooses <strong>himself </strong> its steps and their order based on the results. The workflow is more predictable and less expensive; the agent is more flexible. Many “fake agents” in production are actually workflows — and that’s fine.</p>
 <hr>
-<h2>5. Pièges pédagogiques à éviter</h2>
+<h2>5. Educational pitfalls to avoid</h2>
 <ol>
-<li><strong>Passer trop vite sur la Séquence A.</strong> Si la distinction « l’agent décide quand il a fini » n’est pas ancrée, tout le reste flotte.</li>
-<li><strong>Faire la démo TripDesk sans commenter les étapes internes.</strong> Le visualiseur montre percevoir/réfléchir/agir/observer à chaque itération : verbalisez-les systématiquement, sinon les participants ne voient qu’une succession de résultats.</li>
-<li><strong>Présenter les garde-fous comme optionnels.</strong> Non : itérations max + budget + validation humaine des actions irréversibles = le kit minimal de tout agent en production.</li>
-<li><strong>Glorifier les agents.</strong> La Séquence F existe pour ça. Un formateur crédible est celui qui dit <em>quand ne pas</em> utiliser la technologie qu’il enseigne.</li>
-<li><strong>Laisser croire que la mémoire de travail est persistante.</strong> Elle disparaît à la fin de l’exécution — dites-le explicitement, la confusion est fréquente.</li>
+<li><strong>Going too quickly to Sequence A.</strong> If the distinction “the agent decides when he is finished” is not anchored, everything else floats.</li>
+<li><strong>Do the TripDesk demo without commenting on the internal steps.</strong> The visualizer shows perceiving/reflecting/acting/observing at each iteration: verbalize them systematically, otherwise the participants only see a succession of results.</li>
+<li><strong>Present the guardrails as optional.</strong> No: max iterations + budget + human validation of irreversible actions = the minimum kit of any agent in production.</li>
+<li><strong>Glorify the agents.</strong> Sequence F exists for that. A credible trainer is one who says <em>when not </em> use the technology he teaches.</li>
+<li><strong>Let us believe that working memory is persistent.</strong> It disappears at the end of the execution - say it explicitly, confusion is common.</li>
 </ol>
 <hr>
 <h2>6. Exit tickets (5)</h2>
-<p>À distribuer sur papier ou formulaire dans les 5 dernières minutes. Une phrase de réponse suffit.</p>
+<p>To be distributed on paper or form in the last 5 minutes. One sentence response is enough.</p>
 <ol>
 <li>
-<p><strong>En une phrase : quelle est LA différence entre un chatbot et un agent ?</strong>
-<em>(Attendu : le chatbot s’arrête après une réponse ; l’agent boucle et décide lui-même quand la tâche est accomplie.)</em></p>
+<p><strong>In one sentence: what is THE difference between a chatbot and an agent?</strong>
+<em>(Expected: the chatbot stops after a response; the agent loops and decides itself when the task is accomplished.)</em></p>
 </li>
 <li>
-<p><strong>Citez les 4 étapes de la boucle agentique, dans l’ordre.</strong>
-<em>(Attendu : percevoir → réfléchir → agir → observer, puis on recommence.)</em></p>
+<p><strong>List the 4 steps of the agentic loop, in order.</strong>
+<em>(Expected: perceive → think → act → observe, then start again.)</em></p>
 </li>
 <li>
-<p><strong>Citez deux garde-fous que vous imposeriez à un agent qui peut effectuer des paiements.</strong>
-<em>(Attendu, deux parmi : validation humaine avant paiement, plafond budgétaire, nombre max d’itérations, journalisation.)</em></p>
+<p><strong>Name two safeguards you would impose on an agent who can make payments.</strong>
+<em>(Expected, two of: human validation before payment, budget ceiling, maximum number of iterations, logging.)</em></p>
 </li>
 <li>
-<p><strong>Un outil renvoie « erreur : vol complet ». Que fait un agent bien conçu ?</strong>
-<em>(Attendu : il lit l’erreur, adapte sa stratégie — p. ex. choisit un autre vol — et réessaie différemment ; il ne réessaie pas à l’identique.)</em></p>
+<p><strong>A tool returns “error: theft complete”. What does a well-designed agent do?</strong>
+<em>(Expected: he reads the error, adapts his strategy — e.g. chooses another flight — and tries again differently; he does not try again the same way.)</em></p>
 </li>
 <li>
-<p><strong>Donnez un exemple de tâche pour laquelle utiliser un agent serait de la sur-ingénierie, et dites pourquoi.</strong>
-<em>(Attendu : toute tâche en un coup — résumé, traduction, question météo simple — car un prompt ou un appel d’outil unique suffit : moins cher, plus rapide, moins risqué.)</em></p>
+<p><strong>Give an example of a task for which using an agent would be over-engineering, and why.</strong>
+<em>(Expected: any task in one go – summary, translation, simple weather question – because a prompt or a single tool call is enough: cheaper, faster, less risky.)</em></p>
 </li>
 </ol>
 <hr>
-<h2>7. Pont vers la suite</h2>
+<h2>7. Bridge to the sequel</h2>
 <ul>
-<li><strong>Acquis après cette session :</strong> l’architecture complète d’un agent individuel — boucle, outils, plan, mémoire de travail, garde-fous, récupération d’erreur, et le discernement d’usage.</li>
-<li><strong>Prochaine session :</strong> approfondissement du Module 4 (selon le programme : conception d’agents en pratique, orchestration multi-agents, ou évaluation d’agents). Accroche suggérée : « Cette semaine, observez autour de vous une tâche de votre métier et demandez-vous : prompt, outil unique, workflow ou agent ? Apportez votre cas, on le décortiquera. »</li>
+<li><strong>Acquired after this session:</strong> the complete architecture of an individual agent — loop, tools, plan, working memory, guardrails, error recovery, and usage discernment.</li>
+<li><strong>Next session:</strong> deepening of Module 4 (depending on the program: agent design in practice, multi-agent orchestration, or agent evaluation). Suggested hook: “This week, look around at a task in your job and ask yourself: prompt, single tool, workflow or agent? Bring your case, we'll break it down. »</li>
 </ul>
 
 </div>
-<footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>
+<footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>
 </body>
 </html>

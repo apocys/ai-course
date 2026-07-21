@@ -83,28 +83,29 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Exercises — Session 6: The agentic loop</h1>
-<p><strong>Program :</strong>Applied AI — Intermediate Level · Instructor: Yann Isola<strong>General instructions:</strong>work in pairs. No code to write - we reason on paper, like an agent architect. The corrections are at the end of the document: only read them after you have really tried.</p>
+<p><strong>Program :</strong> Applied AI — Intermediate Level · Instructor: Yann Isola
+<strong>General instructions:</strong> work in pairs. No code to write - we reason on paper, like an agent architect. The corrections are at the end of the document: only read them after you have really tried.</p>
 <hr>
 <h2>Exercise 1 — Unwind the loop by hand (≈ 15 min)</h2>
 <p><em>Objective: know how to decompose an agent execution into iterations perceive → think → act → observe.</em></p>
-<p><strong>Context.</strong>The agent<strong>SupportBot</strong>help customer service. Its tools:</p>
+<p><strong>Context.</strong> The agent <strong>SupportBot </strong> help customer service. Its tools:</p>
 <ul>
-<li>🗄️ <code>chercher_client(email)</code>— returns the customer file (name, subscription, history).</li>
-<li>📦 <code>statut_commande(numero)</code>— returns the status of an order.</li>
-<li>💶 <code>rembourser(numero, montant)</code>— makes a refund.<strong>Irreversible action.</strong></li>
-<li>✉️ <code>envoyer_email(destinataire, texte)</code>— send an email.</li>
+<li>🗄️ <code>chercher_client(email)</code> — returns the customer file (name, subscription, history).</li>
+<li>📦 <code>statut_commande(numero)</code> — returns the status of an order.</li>
+<li>💶 <code>rembourser(numero, montant)</code> — makes a refund. <strong>Irreversible action.</strong></li>
+<li>✉️ <code>envoyer_email(destinataire, texte)</code> — send an email.</li>
 </ul>
-<p><strong>Mission received:</strong>“The customer<a href="mailto:paul@exemple.fr">paul@example.fr</a>complains that his order C-4812 never arrived. Check, reimburse if justified, and warn him. »</p>
+<p><strong>Mission received:</strong> “The customer <a href="mailto:paul@exemple.fr">paul@example.fr</a> complains that his order C-4812 never arrived. Check, reimburse if justified, and warn him. »</p>
 <p><strong>Questions :</strong></p>
 <ol>
-<li>Display the expected execution in table form, one row per iteration, with 4 columns:<strong>Perceive / Think / Act (exact tool call) / Observe (plausible result)</strong>. Aim for 4-5 iterations.</li>
-<li>In which iteration do you place a<strong>human checkpoint</strong>(human-in-the-loop, validation by a human)? Why this one and not another?</li>
+<li>Display the expected execution in table form, one row per iteration, with 4 columns: <strong>Perceive / Think / Act (exact tool call) / Observe (plausible result)</strong>. Aim for 4-5 iterations.</li>
+<li>In which iteration do you place a <strong>human checkpoint </strong> (human-in-the-loop, validation by a human)? Why this one and not another?</li>
 <li>How does the agent know, at the last iteration, that it can stop? Who makes this decision?</li>
 </ol>
 <hr>
 <h2>Exercise 2 — Diagnosis of a derailing agent (≈ 15 min)</h2>
 <p><em>Objective: Identify missing guardrails and correct error recovery behavior.</em></p>
-<p><strong>Context.</strong>Here is the real log (simplified) of a monitoring agent responsible for: “Find the 3 most relevant articles of the week on stablecoins and send a summary to the team. »</p>
+<p><strong>Context.</strong> Here is the real log (simplified) of a monitoring agent responsible for: “Find the 3 most relevant articles of the week on stablecoins and send a summary to the team. »</p>
 <pre><code>It. 1  AGIR: recherche_web(&quot;stablecoins actualité&quot;)     → OBSERVER: erreur 429 (too many requests)
 It. 2  AGIR: recherche_web(&quot;stablecoins actualité&quot;)     → OBSERVER: erreur 429
 It. 3  AGIR: recherche_web(&quot;stablecoins actualité&quot;)     → OBSERVER: erreur 429
@@ -117,15 +118,16 @@ It. 28 AGIR: recherche_web(&quot;stablecoins actualité&quot;)     → OBSERVER:
 <p><strong>Questions :</strong></p>
 <ol>
 <li>Describe the malfunction precisely. Which step of the loop is the agent missing, in the sense that it is not using it correctly?</li>
-<li>Quote<strong>three missing safeguards</strong>of this system, and for each, the value or concrete rule that you would choose for this monitoring agent.</li>
-<li>“Error 429 (too many requests)” means that the service temporarily refuses too frequent requests. What would an agent with good<strong>error recovery</strong>from iteration 2? Suggest two different strategies.</li>
-<li>Bonus question: the error message returned to the model was exactly<code>&quot;429&quot;</code>. Suggest better wording for this error message, and explain why it changes the behavior of the agent.</li>
+<li>Quote <strong>three missing safeguards </strong> of this system, and for each, the value or concrete rule that you would choose for this monitoring agent.</li>
+<li>“Error 429 (too many requests)” means that the service temporarily refuses too frequent requests. What would an agent with good <strong>error recovery </strong> from iteration 2? Suggest two different strategies.</li>
+<li>Bonus question: the error message returned to the model was exactly <code>&quot;429&quot;</code>. Suggest better wording for this error message, and explain why it changes the behavior of the agent.</li>
 </ol>
 <hr>
 <h2>Exercise 3 — Agent or not agent? (≈ 15 mins)</h2>
 <p><em>Objective: apply the decision tree and avoid over-engineering.</em></p>
-<p>For<strong>each</strong>of the following six requests, choose the simplest architecture that is sufficient, among:<strong>A. Simple prompt</strong>(one call to the model, zero tools) ·<strong>B. Single tool call</strong>(Session 5) ·<strong>C. Fixed workflow</strong>(sequence of steps coded in advance) ·<strong>D.Agent</strong>(autonomous loop).</p>
-<p>Justify in one sentence, and for each answer D, indicate<strong>at least one safeguard</strong>OBLIGATORY.</p>
+<p>For <strong>each </strong> of the following six requests, choose the simplest architecture that is sufficient, among:
+<strong>A. Simple prompt </strong> (one call to the model, zero tools) · <strong>B. Single tool call </strong> (Session 5) · <strong>C. Fixed workflow </strong> (sequence of steps coded in advance) · <strong>D.Agent </strong> (autonomous loop).</p>
+<p>Justify in one sentence, and for each answer D, indicate <strong>at least one safeguard </strong> OBLIGATORY.</p>
 <ol>
 <li>“Rephrase this paragraph in simpler language. »</li>
 <li>“What is the current Airbus share price? » ⚠ (volatile data)</li>
@@ -134,12 +136,12 @@ It. 28 AGIR: recherche_web(&quot;stablecoins actualité&quot;)     → OBSERVER:
 <li>“Translate this contract into English. »</li>
 <li>“My site has been slow since this morning. Diagnose the cause and correct it if it is safe to do so; If not, tell me what to do. »</li>
 </ol>
-<p><strong>Summary question:</strong>state the general rule that guided you, in one sentence.</p>
+<p><strong>Summary question:</strong> state the general rule that guided you, in one sentence.</p>
 <hr>
 <hr>
 <h1>Corrected</h1>
 <h2>Answer key — Exercise 1</h2>
-<p><strong>1. Expected course</strong>(“Observer” results are plausible, other variants are acceptable):</p>
+<p><strong>1. Expected course </strong> (“Observer” results are plausible, other variants are acceptable):</p>
 <table>
 <thead>
 <tr>
@@ -153,7 +155,7 @@ It. 28 AGIR: recherche_web(&quot;stablecoins actualité&quot;)     → OBSERVER:
 <tbody>
 <tr>
 <td>1</td>
-<td>Mission: complaint of<a href="mailto:paul@exemple.fr">paul@example.fr</a>, order C-4812 not delivered</td>
+<td>Mission: complaint of <a href="mailto:paul@exemple.fr">paul@example.fr</a>, order C-4812 not delivered</td>
 <td>I first need to verify that the customer and order exist</td>
 <td><code>chercher_client(&quot;paul@exemple.fr&quot;)</code></td>
 <td>File: Paul Durand, subscriber since 2023, 1 previous complaint</td>
@@ -184,17 +186,17 @@ It. 28 AGIR: recherche_web(&quot;stablecoins actualité&quot;)     → OBSERVER:
 <td>Reimbursement made, it remains to notify the customer</td>
 <td>Write and send the email, then the mission will be complete</td>
 <td><code>envoyer_email(&quot;paul@exemple.fr&quot;, &quot;…remboursement de 89 € effectué, réf. R-2291…&quot;)</code></td>
-<td><code>{&quot;statut&quot;: &quot;envoyé&quot;}</code>→ objective achieved,<strong>the agent stops</strong></td>
+<td><code>{&quot;statut&quot;: &quot;envoyé&quot;}</code> → objective achieved, <strong>the agent stops </strong></td>
 </tr>
 </tbody>
 </table>
-<p>Scoring points: order check<strong>Before</strong>to reimburse (an agent who reimburses in iteration 1 based solely on the complaint is a design error); each “Observe” feeds the following “Perceive”.</p>
-<p><strong>2. Human checkpoint:</strong>Before<code>rembourser</code>(iteration 3/4), because it is the only action<strong>irreversible and financial</strong>of the mission. Nor before the readings (<code>chercher_client</code>, <code>statut_commande</code>: without risk, validation would slow down for nothing), nor before<code>envoyer_email</code>(reversible in practice: we can send a correction; certain pairs can defend validation of the text of the e-mail — acceptable if justified, but reimbursement remains a priority).</p>
-<p><strong>3. End of execution:</strong>in iteration 5, the agent rereads the mission (“checks, reimburses, warns”) and notes that the three parts are accomplished.<strong>It is the model that makes the stopping decision</strong>— technically, it responds without asking for a new tool, which closes the loop. This is the key distinction with a chatbot, which would have stopped after its first response no matter what.</p>
+<p>Scoring points: order check <strong>Before </strong> to reimburse (an agent who reimburses in iteration 1 based solely on the complaint is a design error); each “Observe” feeds the following “Perceive”.</p>
+<p><strong>2. Human checkpoint:</strong> Before <code>rembourser </code> (iteration 3/4), because it is the only action <strong>irreversible and financial </strong> of the mission. Nor before the readings (<code>chercher_client </code>, <code>statut_commande </code> : without risk, validation would slow down for nothing), nor before <code>envoyer_email </code> (reversible in practice: we can send a correction; certain pairs can defend validation of the text of the e-mail — acceptable if justified, but reimbursement remains a priority).</p>
+<p><strong>3. End of execution:</strong> in iteration 5, the agent rereads the mission (“checks, reimburses, warns”) and notes that the three parts are accomplished. <strong>It is the model that makes the stopping decision </strong> — technically, it responds without asking for a new tool, which closes the loop. This is the key distinction with a chatbot, which would have stopped after its first response no matter what.</p>
 <hr>
 <h2>Answer key — Exercise 2</h2>
-<p><strong>1. Malfunction:</strong>the agent tries again<strong>28 times exactly the same action</strong>despite 28 identical failures. He executes the “observe” step well in the mechanical sense (he receives the error), but he does not<strong>exploits</strong>not in the “think” stage: observation never modifies its strategy. The loop has become a loop<em>dead</em>: act → fail → start again the same. This is the classic anti-pattern of identical repetition.</p>
-<p><strong>2. Three missing safeguards</strong>(indicative values ​​— any reasonable and justified value is accepted):</p>
+<p><strong>1. Malfunction:</strong> the agent tries again <strong>28 times exactly the same action </strong> despite 28 identical failures. He executes the “observe” step well in the mechanical sense (he receives the error), but he does not <strong>exploits </strong> not in the “think” stage: observation never modifies its strategy. The loop has become a loop <em>dead </em> : act → fail → start again the same. This is the classic anti-pattern of identical repetition.</p>
+<p><strong>2. Three missing safeguards </strong> (indicative values ​​— any reasonable and justified value is accepted):</p>
 <table>
 <thead>
 <tr>
@@ -204,15 +206,15 @@ It. 28 AGIR: recherche_web(&quot;stablecoins actualité&quot;)     → OBSERVER:
 </thead>
 <tbody>
 <tr>
-<td><strong>Max iterations</strong></td>
+<td><strong>Max iterations </strong></td>
 <td>10 loop turns maximum; beyond, stop + report “mission not accomplished, here’s why”</td>
 </tr>
 <tr>
-<td><strong>Budget/time ceiling</strong></td>
+<td><strong>Budget/time ceiling </strong></td>
 <td>⚠ p. ex. €0.30 API calls or 5 minutes per execution (orders of magnitude; prices change) — weekly monitoring does not justify 40 minutes</td>
 </tr>
 <tr>
-<td><strong>Repeat detection</strong></td>
+<td><strong>Repeat detection </strong></td>
 <td>Rule: “same tool + same arguments + same error twice in a row → prohibited from trying the same thing again” (accepted variant: alert to a human after N consecutive failures)</td>
 </tr>
 </tbody>
@@ -220,14 +222,14 @@ It. 28 AGIR: recherche_web(&quot;stablecoins actualité&quot;)     → OBSERVER:
 <p><em>(Journaling already existed - it's thanks to it that we diagnose. A bonus point if the pair notices it.)</em></p>
 <p><strong>3. Two recovery strategies valid from iteration 2:</strong></p>
 <ul>
-<li><strong>Wait then try again</strong>(backoff, increasing wait between attempts): error 429 is temporary by nature; wait 30–60 s before trying again, doubling the time for each failure, with a maximum of 3 attempts.</li>
-<li><strong>Change means</strong>: use another available tool (another search engine, RSS feed - Really Simple Syndication, news feed format - internal, documentary base), or degrade properly: produce the synthesis from what is accessible by pointing out the limit, or trace it to a human.</li>
+<li><strong>Wait then try again </strong> (backoff, increasing wait between attempts): error 429 is temporary by nature; wait 30–60 s before trying again, doubling the time for each failure, with a maximum of 3 attempts.</li>
+<li><strong>Change means </strong> : use another available tool (another search engine, RSS feed - Really Simple Syndication, news feed format - internal, documentary base), or degrade properly: produce the synthesis from what is accessible by pointing out the limit, or trace it to a human.</li>
 </ul>
-<p><strong>4. Bonus — better error message:</strong>instead of<code>&quot;429&quot;</code> :</p>
+<p><strong>4. Bonus — better error message:</strong> instead of <code>&quot;429&quot;</code> :</p>
 <blockquote>
 <p><code>&quot;Erreur : quota de requêtes dépassé (429). Le service refusera les appels pendant environ 60 secondes. Ne réessayez pas immédiatement : attendez, ou utilisez une source alternative.&quot;</code></p>
 </blockquote>
-<p>Why does it change everything: the model can only adapt its strategy based on what it<strong>bed</strong>in context.<code>&quot;429&quot;</code>indicates neither the cause nor the course of action to take; the rich message literally contains the recovery strategy. The robustness of an agent can be conceived<strong>tools side</strong>as much as on the model side.</p>
+<p>Why does it change everything: the model can only adapt its strategy based on what it <strong>bed </strong> in context. <code>&quot;429&quot;</code> indicates neither the cause nor the course of action to take; the rich message literally contains the recovery strategy. The robustness of an agent can be conceived <strong>tools side </strong> as much as on the model side.</p>
 <hr>
 <h2>Answer key — Exercise 3</h2>
 <table>
@@ -241,37 +243,37 @@ It. 28 AGIR: recherche_web(&quot;stablecoins actualité&quot;)     → OBSERVER:
 <tbody>
 <tr>
 <td>1</td>
-<td><strong>A — Simple prompt</strong></td>
+<td><strong>A — Simple prompt </strong></td>
 <td>Pure text transformation: no external data, no actions, just one round.</td>
 </tr>
 <tr>
 <td>2</td>
-<td><strong>B — Single tool call</strong></td>
+<td><strong>B — Single tool call </strong></td>
 <td>Living data ⚠ (the model alone does not know the current price), but ONE call to a stock market API is enough; no loops needed.</td>
 </tr>
 <tr>
 <td>3</td>
-<td><strong>C — Fixed workflow</strong></td>
+<td><strong>C — Fixed workflow </strong></td>
 <td>The steps and their order are known in advance and invariable. An agent would provide flexibility that no one needs — and unpredictability that no one wants. Pitfall of the statement: “several tools” does not mean “agent”.</td>
 </tr>
 <tr>
 <td>4</td>
-<td><strong>D — Agent</strong></td>
-<td>The number of steps is<strong>unknown in advance</strong>(it depends on the refusals), the order depends on the intermediate results, you have to adapt. Mandatory safeguards (at least one): max iterations (e.g. 10 round trips), human validation before sending final invitations, time limit.</td>
+<td><strong>D — Agent </strong></td>
+<td>The number of steps is <strong>unknown in advance </strong> (it depends on the refusals), the order depends on the intermediate results, you have to adapt. Mandatory safeguards (at least one): max iterations (e.g. 10 round trips), human validation before sending final invitations, time limit.</td>
 </tr>
 <tr>
 <td>5</td>
-<td><strong>A — Simple prompt</strong></td>
+<td><strong>A — Simple prompt </strong></td>
 <td>Translation: one lathe, zero tools. (A pair offering human proofreading for a legal contract is showing common sense — but it’s quality control, not a reason to agentify.)</td>
 </tr>
 <tr>
 <td>6</td>
-<td><strong>D — Agent</strong></td>
-<td>Exploratory diagnosis: the following steps depend on what the previous ones reveal (logs? database? network?). Mandatory safeguards:<strong>human validation before any corrective action</strong>on production (“correct if it is without risk” must be strictly regulated — ideally, only reading is autonomous), max iterations, complete logging.</td>
+<td><strong>D — Agent </strong></td>
+<td>Exploratory diagnosis: the following steps depend on what the previous ones reveal (logs? database? network?). Mandatory safeguards: <strong>human validation before any corrective action </strong> on production (“correct if it is without risk” must be strictly regulated — ideally, only reading is autonomous), max iterations, complete logging.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Expected summary rule:</strong>“Always choose the simplest architecture that accomplishes the mission: prompt&lt;unique tool&lt;fixed workflow&lt;agent. We only move to the next level if the number of steps or their order depends on the intermediate results. » Any equivalent formulation is correct.</p>
+<p><strong>Expected summary rule:</strong> “Always choose the simplest architecture that accomplishes the mission: prompt &lt; unique tool &lt; fixed workflow &lt; agent. We only move to the next level if the number of steps or their order depends on the intermediate results. » Any equivalent formulation is correct.</p>
 
 </div>
 <footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>

@@ -11,18 +11,19 @@
 </style></head><body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-03/slides/slides.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a><div class="bespoke-marp-osc"><button data-bespoke-marp-osc="prev" tabindex="-1" title="Previous slide">Previous slide</button><span data-bespoke-marp-osc="page"></span><button data-bespoke-marp-osc="next" tabindex="-1" title="Next slide">Next slide</button><button data-bespoke-marp-osc="fullscreen" tabindex="-1" title="Toggle fullscreen (f)">Toggle fullscreen</button><button data-bespoke-marp-osc="overview" tabindex="-1" title="Toggle overview view (o)">Toggle overview view</button><button data-bespoke-marp-osc="presenter" tabindex="-1" title="Open presenter view (p)">Open presenter view</button></div><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="1" data-paginate="true" data-class="lead" data-theme="spawnkit" lang="fr-FR" class="lead" data-marpit-pagination="1" style="--paginate:true;--class:lead;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="claude-agent-sdk">Claude Agent SDK</h1>
 <h2 id="construire-des-syst%C3%A8mes-agentiques-en-production">Building agentic systems in production</h2>
-<p><strong>Applied AI — Advanced level · Session 3</strong><br />Yann Isola · Preparation<em>Claude Certified Architect</em></p>
+<p><strong>Applied AI — Advanced level · Session 3</strong><br />
+Yann Isola · Preparation <em>Claude Certified Architect </em></p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="2" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-2--objectifs-de-la-session">Slide 2 — Session Objectives</h2>
 <p>At the end of the 2 hours, you will know:</p>
 <ol>
-<li><strong>Describe</strong>SDK architecture:<code>Agent</code>, <code>Runner</code>, tools, handoffs, guardrails, hooks, context</li>
-<li><strong>To implement</strong>tools typed with<code>@tool</code></li>
-<li><strong>Design</strong>handoffs and justify the choice vs. tool call</li>
-<li><strong>To set down</strong>entry/exit guardrails</li>
-<li><strong>Orchestrate</strong>coordinator, pipeline, parallel execution</li>
-<li><strong>Manage</strong>errors, timeouts, fallbacks</li>
+<li><strong>Describe </strong> SDK architecture: <code>Agent </code>, <code>Runner </code>, tools, handoffs, guardrails, hooks, context</li>
+<li><strong>To implement </strong> tools typed with <code>@tool </code></li>
+<li><strong>Design </strong> handoffs and justify the choice vs. tool call</li>
+<li><strong>To set down </strong> entry/exit guardrails</li>
+<li><strong>Orchestrate </strong> coordinator, pipeline, parallel execution</li>
+<li><strong>Manage </strong> errors, timeouts, fallbacks</li>
 </ol>
 <blockquote>
 <p>SDK = Software Development Kit</p>
@@ -50,15 +51,15 @@
 </thead>
 <tbody>
 <tr>
-<td><code>Agent</code></td>
+<td><code>Agent </code></td>
 <td>Configuration: name, model, instructions, tools</td>
 </tr>
 <tr>
-<td><code>Runner</code></td>
-<td><strong>The loop</strong>of execution</td>
+<td><code>Runner </code></td>
+<td><strong>The loop </strong> of execution</td>
 </tr>
 <tr>
-<td><code>@tool</code></td>
+<td><code>@tool </code></td>
 <td>Python functions → model capabilities</td>
 </tr>
 <tr>
@@ -81,7 +82,7 @@
 </table>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="5" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
-<h2 id="slide-5--la-classe-agent">Slide 5 — The class<code>Agent</code></h2>
+<h2 id="slide-5--la-classe-agent">Slide 5 — The class <code>Agent </code></h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">from</span> claude_agent_sdk <span class="hljs-keyword">import</span> Agent
 
 agent_support = Agent(
@@ -94,21 +95,21 @@ agent_support = Agent(
     tools=[chercher_kb, creer_ticket],
 )
 </code></pre>
-<p><code>instructions</code> = <strong>the behavioral contract</strong>. Anything not there is left to interpretation of the model.</p>
+<p><code>instructions </code> = <strong>the behavioral contract </strong>. Anything not there is left to interpretation of the model.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="6" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
-<h2 id="slide-6--le-runner--la-boucle-agentique">Slide 6 — The<code>Runner</code>: the agentic loop</h2>
+<h2 id="slide-6--le-runner--la-boucle-agentique">Slide 6 — The <code>Runner </code> : the agentic loop</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">from</span> claude_agent_sdk <span class="hljs-keyword">import</span> Runner
 
 res = Runner.run(agent_support, <span class="hljs-string">&quot;Facturé deux fois ce mois-ci.&quot;</span>)
 <span class="hljs-built_in">print</span>(res.final_output)
 </code></pre>
-<p>What does<code>Runner.run()</code> :</p>
+<p>What does <code>Runner.run()</code> :</p>
 <ol>
 <li>Send message + instructions + tool diagrams</li>
-<li>The model responds: final text<strong>Or</strong>tool calls</li>
+<li>The model responds: final text <strong>Or </strong> tool calls</li>
 <li>Runs tools, returns results</li>
-<li><strong>Loop</strong>until final response, handoff, or<code>max_turns</code></li>
+<li><strong>Loop </strong> until final response, handoff, or <code>max_turns </code></li>
 </ol>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="7" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -123,20 +124,20 @@ res = Runner.run(agent_support, <span class="hljs-string">&quot;Facturé deux fo
                                      │
                              [Guardrail sortie] → Utilisateur
 </code></pre>
-<p>THE<strong>hooks</strong>observe each arrow. THE<strong>typed context</strong>circulates everywhere — never in the prompt.</p>
+<p>THE <strong>hooks </strong> observe each arrow. THE <strong>typed context </strong> circulates everywhere — never in the prompt.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="8" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
-<h2 id="slide-8--%E2%9A%A0-pi%C3%A8ge-certification--sync-vs-async">Slide 8 —<img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>Certification pitfall: sync vs async</h2>
+<h2 id="slide-8--%E2%9A%A0-pi%C3%A8ge-certification--sync-vs-async">Slide 8 — <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> Certification pitfall: sync vs async</h2>
 <ul>
-<li><code>Runner.run()</code> — <strong>synchronous</strong>, simple scripts</li>
-<li><code>Runner.run_async()</code> — <strong>asyncio</strong>, obligatory for parallel</li>
+<li><code>Runner.run()</code> — <strong>synchronous </strong>, simple scripts</li>
+<li><code>Runner.run_async()</code> — <strong>asyncio </strong>, obligatory for parallel</li>
 </ul>
 <blockquote>
-<p>Typical question: “Five independent analyzes to run simultaneously — which method?” » →<code>run_async</code> + <code>asyncio.gather</code></p>
+<p>Typical question: “Five independent analyzes to run simultaneously — which method?” » → <code>run_async </code> + <code>asyncio.gather </code></p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="9" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
-<h2 id="slide-9--outils--le-d%C3%A9corateur-tool">Slide 9 — Tools: the decorator<code>@tool</code></h2>
+<h2 id="slide-9--outils--le-d%C3%A9corateur-tool">Slide 9 — Tools: the decorator <code>@tool </code></h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-meta">@tool</span>
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">chercher_kb</span>(<span class="hljs-params">requete: <span class="hljs-built_in">str</span>, max_resultats: <span class="hljs-built_in">int</span> = <span class="hljs-number">5</span></span>) -&gt; <span class="hljs-built_in">str</span>:
     <span class="hljs-string">&quot;&quot;&quot;Recherche dans la base de connaissances interne.
@@ -150,15 +151,15 @@ res = Runner.run(agent_support, <span class="hljs-string">&quot;Facturé deux fo
     ...
 </code></pre>
 <ul>
-<li><strong>Docstring → description sent to model</strong></li>
-<li><strong>Type hints → JSON schema</strong>(JavaScript Object Notation)</li>
+<li><strong>Docstring → description sent to model </strong></li>
+<li><strong>Type hints → JSON schema </strong> (JavaScript Object Notation)</li>
 <li>Default value → optional parameter</li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="10" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-10--la-docstring-est-du-prompt-engineering">Slide 10 — The docstring is prompt engineering</h2>
 <p><img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/> <code>&quot;&quot;&quot;Cherche des trucs.&quot;&quot;&quot;</code></p>
-<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/>Said<strong>When</strong>use the tool, described<strong>each parameter</strong>, specifies the<strong>boundaries</strong></p>
+<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> Said <strong>When </strong> use the tool, described <strong>each parameter </strong>, specifies the <strong>boundaries </strong></p>
 <blockquote>
 <p>The docstring is not a comment for your colleagues. This is an instruction for the pattern.</p>
 </blockquote>
@@ -175,31 +176,31 @@ res = Runner.run(agent_support, <span class="hljs-string">&quot;Facturé deux fo
 </thead>
 <tbody>
 <tr>
-<td><strong>Job</strong></td>
-<td>Return a<strong>actionable text</strong></td>
+<td><strong>Job </strong></td>
+<td>Return a <strong>actionable text </strong></td>
 <td>“No results for X. Check SETL-XXX format. »</td>
 </tr>
 <tr>
-<td><strong>Technical</strong></td>
-<td>Raise a<strong>exception</strong></td>
+<td><strong>Technical </strong></td>
+<td>Raise a <strong>exception </strong></td>
 <td>Database unreachable</td>
 </tr>
 </tbody>
 </table>
-<p>Actionable text allows the template to<strong>self-correct</strong>(rephrase, ask again).</p>
+<p>Actionable text allows the template to <strong>self-correct </strong> (rephrase, ask again).</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="12" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-12--bonnes-pratiques-outils">Slide 12 — Good tool practices</h2>
 <ul>
-<li>A tool =<strong>a responsibility</strong>(no<code>faire_tout(action)</code>)</li>
-<li>Naming from the model's point of view (<code>requete</code>, not<code>q</code>)</li>
-<li><strong>Always limit</strong> : <code>max_resultats</code>, timeouts, pagination</li>
+<li>A tool = <strong>a responsibility </strong> (no <code>faire_tout(action)</code>)</li>
+<li>Naming from the model's point of view (<code>requete </code>, not <code>q </code>)</li>
+<li><strong>Always limit </strong> : <code>max_resultats </code>, timeouts, pagination</li>
 <li>Concise and structured feedback — not a 50 KB JSON dump</li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="13" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-13--handoffs--le-concept">Slide 13 — Handoffs: the concept</h2>
-<p>A<strong>handoff</strong>= transfer of control: agent A passes<strong>the conversation</strong>to agent B.</p>
+<p>A <strong>handoff </strong> = transfer of control: agent A passes <strong>the conversation </strong> to agent B.</p>
 <table>
 <thead>
 <tr>
@@ -212,7 +213,7 @@ res = Runner.run(agent_support, <span class="hljs-string">&quot;Facturé deux fo
 <tr>
 <td>Who keeps the hand?</td>
 <td>The caller</td>
-<td><strong>The target</strong></td>
+<td><strong>The target </strong></td>
 </tr>
 <tr>
 <td>Automatic return?</td>
@@ -222,7 +223,7 @@ res = Runner.run(agent_support, <span class="hljs-string">&quot;Facturé deux fo
 <tr>
 <td>Context transmitted</td>
 <td>Arguments</td>
-<td><strong>Complete history</strong></td>
+<td><strong>Complete history </strong></td>
 </tr>
 <tr>
 <td>Use cases</td>
@@ -245,22 +246,22 @@ agent_triage = Agent(
               handoff(agent_conformite)],
 )
 </code></pre>
-<p>The model sees each handoff as a pseudo-tool<code>transfer_to_X</code> — <strong>it is he who decides to route</strong>.</p>
+<p>The model sees each handoff as a pseudo-tool <code>transfer_to_X </code> — <strong>it is he who decides to route </strong>.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="15" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-15--handoffs--trois-points-darchitecture">Slide 15 — Handoffs: three architectural points</h2>
 <ol>
-<li><strong>Target agent inherits history</strong>— a specialist who re-questions = poorly configured handoff</li>
-<li><strong>Handoff return</strong>possible (target → source) → ping-pong risk →<strong>limit with<code>max_turns</code></strong></li>
-<li><strong>Circular reference</strong>: wire the return handoff<em>After</em>instantiation of agents</li>
+<li><strong>Target agent inherits history </strong> — a specialist who re-questions = poorly configured handoff</li>
+<li><strong>Handoff return </strong> possible (target → source) → ping-pong risk → <strong>limit with <code>max_turns </code></strong></li>
+<li><strong>Circular reference </strong> : wire the return handoff <em>After </em> instantiation of agents</li>
 </ol>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="16" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-16--anti-pattern--le-sous-agent-amn%C3%A9sique">Slide 16 — Anti-pattern: the amnesic subagent</h2>
-<p><img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/> <strong>Bad</strong></p>
+<p><img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/> <strong>Bad </strong></p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">Runner.run(agent_redacteur, <span class="hljs-string">&quot;Rédige la section 2.&quot;</span>)
 </code></pre>
-<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> <strong>Good</strong></p>
+<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> <strong>Good </strong></p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">Runner.run(agent_redacteur, <span class="hljs-string">f&quot;&quot;&quot;
 Mission : rédiger la section 2 du rapport « <span class="hljs-subst">{titre}</span> ».
 Plan global : <span class="hljs-subst">{plan}</span>
@@ -270,7 +271,7 @@ Livrable : Markdown, sans préambule.
 &quot;&quot;&quot;</span>)
 </code></pre>
 <blockquote>
-<p><strong>A subagent does not share your working memory.</strong>#1 cause of multi-agent failure in production.</p>
+<p><strong>A subagent does not share your working memory.</strong> #1 cause of multi-agent failure in production.</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="17" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -284,8 +285,8 @@ Livrable : Markdown, sans préambule.
     <span class="hljs-keyword">return</span> GuardrailTripwire(triggered=<span class="hljs-literal">False</span>)
 </code></pre>
 <ul>
-<li><strong>Input guardrail</strong>: before the model ·<strong>Output guardrail</strong>: After</li>
-<li>Tripwire triggered → run interrupted +<strong>dedicated exception</strong>to intercept</li>
+<li><strong>Input guardrail </strong> : before the model · <strong>Output guardrail </strong> : After</li>
+<li>Tripwire triggered → run interrupted + <strong>dedicated exception </strong> to intercept</li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="18" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -302,12 +303,12 @@ Livrable : Markdown, sans préambule.
 <tr>
 <td>Latency</td>
 <td>~0ms</td>
-<td>+200–800ms<img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></td>
+<td>+200–800ms <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></td>
 </tr>
 <tr>
 <td>Cost</td>
 <td>0</td>
-<td>1 call/answer<img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></td>
+<td>1 call/answer <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></td>
 </tr>
 <tr>
 <td>False negatives</td>
@@ -316,17 +317,17 @@ Livrable : Markdown, sans préambule.
 </tr>
 </tbody>
 </table>
-<p><strong>Production: defense in depth</strong>— rules in 1st line, judge in 2nd line.</p>
+<p><strong>Production: defense in depth </strong> — rules in 1st line, judge in 2nd line.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="19" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-19--instructions-vs-guardrails">Slide 19 — Instructions vs guardrails</h2>
 <blockquote>
-<p>“Where to put:<em>never disclose personal data</em> ? »</p>
+<p>“Where to put: <em>never disclose personal data </em> ? »</p>
 </blockquote>
 <p><strong>Both :</strong></p>
 <ul>
-<li><code>instructions</code>→ orients the model (<strong>probabilistic</strong>)</li>
-<li>guardrail → blocking code (<strong>determinist</strong>)</li>
+<li><code>instructions </code> → orients the model (<strong>probabilistic </strong>)</li>
+<li>guardrail → blocking code (<strong>determinist </strong>)</li>
 </ul>
 <p>Regulatory compliance requires the deterministic layer.</p>
 </section>
@@ -342,7 +343,7 @@ Runner.run(agent, msg, hooks=HooksAudit())
 </code></pre>
 <p>Uses: regulatory audit, latency/cost metrics, kill-switch.</p>
 <blockquote>
-<p><strong>Exam distinction:</strong>hook = observe · guardrail = block. The main safety goes into the guardrails.</p>
+<p><strong>Exam distinction:</strong> hook = observe · guardrail = block. The main safety goes into the guardrails.</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="21" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -362,10 +363,10 @@ Runner.run(agent, msg, context=ContexteClient(<span class="hljs-string">&quot;C-
 </code></pre>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="22" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
-<h2 id="slide-22--%E2%9A%A0-r%C3%A8gle-de-s%C3%A9curit%C3%A9-classique-dexamen">Slide 22 —<img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>Safety rule (exam classic)</h2>
+<h2 id="slide-22--%E2%9A%A0-r%C3%A8gle-de-s%C3%A9curit%C3%A9-classique-dexamen">Slide 22 — <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> Safety rule (exam classic)</h2>
 <p><strong>The identity of the user comes from the application context (authenticated session), NEVER from a parameter filled by the model.</strong></p>
 <p>Otherwise: a prompt injection reads other people's invoices.</p>
-<p>The context is not<strong>never serialized in the prompt</strong>— only what the tools<em>return</em>reached the model.</p>
+<p>The context is not <strong>never serialized in the prompt </strong> — only what the tools <em>return </em> reached the model.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="23" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-23--pattern-1--coordinateur--sous-agents">Slide 23 — Pattern 1: coordinator + sub-agents</h2>
@@ -376,7 +377,7 @@ Runner.run(agent, msg, context=ContexteClient(<span class="hljs-string">&quot;C-
 }
 </code></pre>
 <blockquote>
-<p><strong>Exam trap:</strong>without<code>&quot;Task&quot;</code>In<code>allowedTools</code>, no subagents — the coordinator tries everything<strong>himself, silently</strong>. Symptom: “My multi-agent only uses one agent”.</p>
+<p><strong>Exam trap:</strong> without <code>&quot;Task&quot;</code> In <code>allowedTools </code>, no subagents — the coordinator tries everything <strong>himself, silently </strong>. Symptom: “My multi-agent only uses one agent”.</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="24" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -385,9 +386,9 @@ Runner.run(agent, msg, context=ContexteClient(<span class="hljs-string">&quot;C-
 analyse = Runner.run(agent_analyste,  <span class="hljs-string">f&quot;Données :\n<span class="hljs-subst">{brut}</span>&quot;</span>).final_output
 rapport = Runner.run(agent_redacteur, <span class="hljs-string">f&quot;Analyse :\n<span class="hljs-subst">{analyse}</span>&quot;</span>).final_output
 </code></pre>
-<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/>Steps testable in isolation, model sized per step<br />
-<img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/>Cumulative latency, upstream error propagated<br />
-→ <strong>exit guardrail between stages</strong></p>
+<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> Steps testable in isolation, model sized per step<br />
+<img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/> Cumulative latency, upstream error propagated<br />
+→ <strong>exit guardrail between stages </strong></p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="25" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-25--pattern-3--parall%C3%A8le">Slide 25 — Pattern 3: parallel</h2>
@@ -397,8 +398,8 @@ ok     = [r.final_output <span class="hljs-keyword">for</span> r <span class="hl
 echecs = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> resultats <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(r, Exception)]
 </code></pre>
 <ul>
-<li><strong><code>return_exceptions=True</code></strong>: a failure does not cancel the N−1 successes</li>
-<li>Latency ÷ N, but simultaneous tokens × N → watch out for<strong>rate limits</strong> <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></li>
+<li><strong><code>return_exceptions=True </code></strong> : a failure does not cancel the N−1 successes</li>
+<li>Latency ÷ N, but simultaneous tokens × N → watch out for <strong>rate limits </strong> <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="26" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -413,19 +414,19 @@ echecs = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 <tbody>
 <tr>
 <td>Disjoint specialties, routing to entry</td>
-<td><strong>Triage + handoffs</strong></td>
+<td><strong>Triage + handoffs </strong></td>
 </tr>
 <tr>
 <td>Dependent stages, gradual transformation</td>
-<td><strong>Pipeline</strong></td>
+<td><strong>Pipeline </strong></td>
 </tr>
 <tr>
 <td>Independent subtasks, volume</td>
-<td><strong>Parallel + aggregator</strong></td>
+<td><strong>Parallel + aggregator </strong></td>
 </tr>
 <tr>
 <td>Dynamic decomposition at runtime</td>
-<td><strong>Coordinator +<code>Task</code></strong></td>
+<td><strong>Coordinator + <code>Task </code></strong></td>
 </tr>
 </tbody>
 </table>
@@ -433,9 +434,9 @@ echecs = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="27" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-27--gestion-derreurs--trois-familles">Slide 27 — Error management: three families</h2>
 <ol>
-<li><strong>Tool error</strong>→ try/except in the tool, actionable text returned to the model</li>
-<li><strong>Agent failure</strong> → <code>max_turns</code>(loops), output guardrail + controlled restart, then<strong>fallback</strong></li>
-<li><strong>Timeout</strong> → <code>asyncio.wait_for(..., timeout=120)</code> + <strong>idempotence</strong>edge effect tools</li>
+<li><strong>Tool error </strong> → try/except in the tool, actionable text returned to the model</li>
+<li><strong>Agent failure </strong> → <code>max_turns </code> (loops), output guardrail + controlled restart, then <strong>fallback </strong></li>
+<li><strong>Timeout </strong> → <code>asyncio.wait_for(..., timeout=120)</code> + <strong>idempotence </strong> edge effect tools</li>
 </ol>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">try</span>:
     res = <span class="hljs-keyword">await</span> asyncio.wait_for(Runner.run_async(agent, msg), timeout=<span class="hljs-number">120</span>)
@@ -448,10 +449,10 @@ echecs = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="28" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-28--lidempotence--le-cas-du-remboursement">Slide 28 — Idempotence: the case of reimbursement</h2>
 <blockquote>
-<p>A tool<code>initier_remboursement</code>retried after timeout<strong>should not pay twice</strong>.</p>
+<p>A tool <code>initier_remboursement </code> retried after timeout <strong>should not pay twice </strong>.</p>
 </blockquote>
-<p>Solution :<strong>idempotence key</strong>— the second call with the same key is ignored on the server side.</p>
-<p><strong>Summary sentence:</strong>in production, the question is not<em>if</em>an agent fails, but<em>what next</em>. A certifiable architecture defines the behavior of<strong>each</strong>failure.</p>
+<p>Solution : <strong>idempotence key </strong> — the second call with the same key is ignored on the server side.</p>
+<p><strong>Summary sentence:</strong> in production, the question is not <em>if </em> an agent fails, but <em>what next </em>. A certifiable architecture defines the behavior of <strong>each </strong> failure.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="29" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-29--r%C3%A9capitulatif--les-8-r%C3%A9flexes-de-larchitecte">Slide 29 — Summary: the 8 reflexes of the architect</h2>
@@ -462,8 +463,8 @@ echecs = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 <li>Full context in each delegation prompt</li>
 <li>Identity via typed context, never via model parameter</li>
 <li>Guardrails = deterministic · instructions = probabilistic · hooks = observation</li>
-<li><code>&quot;Task&quot;</code>In<code>allowedTools</code>to delegate</li>
-<li><code>return_exceptions=True</code>, <code>max_turns</code>, timeouts, idempotence</li>
+<li><code>&quot;Task&quot;</code> In <code>allowedTools </code> to delegate</li>
+<li><code>return_exceptions=True </code>, <code>max_turns </code>, timeouts, idempotence</li>
 </ol>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-class="lead" data-theme="spawnkit" lang="fr-FR" class="lead" data-marpit-pagination="30" style="--paginate:true;--class:lead;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -474,9 +475,9 @@ echecs = [r <span class="hljs-keyword">for</span> r <span class="hljs-keyword">i
 <li>Triage + handoffs (60 min)</li>
 <li>Guardrails + audit hooks (60 min)</li>
 </ol>
-<p><strong>Anchor Quiz:</strong>10 multiple choice questions — objective ≥ 8/10</p>
-<p><strong>Session 4:</strong> <em>(see program)</em>— bring your corrected exercises</p>
-<p><img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>Reminder: Model IDs, packet names and rate limits are changing —<strong>always check the official Anthropic documentation</strong>.</p>
+<p><strong>Anchor Quiz:</strong> 10 multiple choice questions — objective ≥ 8/10</p>
+<p><strong>Session 4:</strong> <em>(see program)</em> — bring your corrected exercises</p>
+<p><img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> Reminder: Model IDs, packet names and rate limits are changing — <strong>always check the official Anthropic documentation </strong>.</p>
 </section>
 <script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{container;containerSize;containerObserver;svg;svgComputedStyle;svgPreserveAspectRatio="xMinYMid meet";wrapper;wrapperSize;wrapperObserver;constructor(){super();const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()})}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${e}]`)??void 0;const t=this.svg;this.svg=this.wrapper?.querySelector(`svg[${i}]`)??void 0,this.svg!==t&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${n}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame(()=>{t.style.display=""}))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){let t=Math.ceil(this.containerSize?.width??0);const e=Math.ceil(this.containerSize?.height??0);void 0!==this.dataset.downscaleOnly&&(t=Math.max(t,this.wrapperSize?.width??0));const i=this.svg?.querySelector(":scope > foreignObject");if(i?.setAttribute("width",`${t}`),i?.setAttribute("height",`${e}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${t} ${e}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=t<=0||e<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const r=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(t){if(!(t instanceof Error&&"NotSupportedError"===t.name))throw t}return this.shadowRoot}_update(){const t=this._shadow();if(t){const e=i?`<style>:host { ${i} }</style>`:"";let n="<slot></slot>";const{autoScaling:s}=this.dataset;if(void 0!==s){n=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===s?"data-downscale-only":""}>${n}</marp-auto-scaling>`}t.innerHTML=e+n}}};let o;const a=Symbol(),l=()=>o??(o=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),o);let c;const d="marpitSVGPolyfill:setZoomFactor,",h=Symbol(),g=Symbol();const p=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[v]:[],i={then:e=>(t?(async()=>{if(void 0===c){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise(t=>{i.addEventListener("load",()=>t())});i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),c=e.getImageData(5,5,1,1).data[3]<128}return c})().then(t=>{null==e||e(t?[v]:[])}):null==e||e([]),i)};return Object.assign(e,i)};let m,u;function v(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[g]||(Object.defineProperty(window,g,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(d)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(u=i)}}catch(t){console.error(t)}}));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),t=>{var e,s,r,o;t.style.transform||(t.style.transform="translateZ(0)");const a=i||u||t.currentScale||1;m!==a&&(m=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(o=null===(r=n.y)||void 0===r?void 0:r.baseVal.value)&&void 0!==o?o:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}}),!1!==n&&Array.from(e.querySelectorAll("iframe"),({contentWindow:t})=>{null==t||t.postMessage(`${d}${n}`,"null"===window.origin?"*":window.origin)})}function w({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[h])return t[h];let e=!0;const i=()=>{e=!1,delete t[h]};Object.defineProperty(t,h,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await p()}finally{s=!0}})();const r=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(r)};return r(),i}(e);return t?(i(),()=>{}):i}m=1,u=void 0;const b=Symbol(),y=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[a];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,o=t[n].proto();l()&&o!==HTMLElement?i||customElements.define(s,r(o,{style:t[n].style}),{extends:n}):(i||customElements.define(s,r(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach(t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)}))}window[a]=!0})(e),e[b])return e[b];const i=w({target:e}),n=()=>{i(),delete e[b]},o=Object.assign(n,{cleanup:n,update:()=>y(e)});return Object.defineProperty(e,b,{configurable:!0,value:o}),o},f=document.currentScript;y(f?f.getRootNode():document)}();
 </script></foreignobject></svg></div><script>/*!! License: https://unpkg.com/@marp-team/marp-cli@4.4.0/lib/bespoke.js.LICENSE.txt */

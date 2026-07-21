@@ -82,12 +82,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   <a class="src" href="/en/intermediate/session-08/exercises/exercises.md">📄 Source .md</a>
 </div>
 <div class="content">
-<h1>Exercises — Session 8: Infrastructure&amp;Deployment</h1>
-<p><strong>Program :</strong>Applied AI — Intermediate Level — Instructor: Yann Isola<strong>Reminder of the central message:</strong> <em>a working prototype is 20% of the work. The remaining 80% is called production: authentication, latency, costs, observability, security, scalability.</em></p>
+<h1>Exercises — Session 8: Infrastructure &amp; Deployment</h1>
+<p><strong>Program :</strong> Applied AI — Intermediate Level — Instructor: Yann Isola
+<strong>Reminder of the central message:</strong> <em>a working prototype is 20% of the work. The remaining 80% is called production: authentication, latency, costs, observability, security, scalability.</em></p>
 <hr>
 <h2>Exercise 1 — The cost calculator (15 min, in pairs)</h2>
 <h3>Context</h3>
-<p>You resume “SupportBot”, the internal support assistant of the session. It has been running as a pilot for a month and management is requesting a<strong>cost projection</strong>before deployment to the entire company (5,000 employees).</p>
+<p>You resume “SupportBot”, the internal support assistant of the session. It has been running as a pilot for a month and management is requesting a <strong>cost projection </strong> before deployment to the entire company (5,000 employees).</p>
 <p><strong>Usage profile measured during the pilot:</strong></p>
 <table>
 <thead>
@@ -115,7 +116,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>Fictitious price list</strong>(⚠ inspired by the actual orders of magnitude of July 2026 — in production, always check the daily grid):</p>
+<p><strong>Fictitious price list </strong> (⚠ inspired by the actual orders of magnitude of July 2026 — in production, always check the daily grid):</p>
 <table>
 <thead>
 <tr>
@@ -127,19 +128,19 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </thead>
 <tbody>
 <tr>
-<td><strong>Large model</strong>(complex reasoning)</td>
+<td><strong>Large model </strong> (complex reasoning)</td>
 <td>3,00</td>
 <td>15,00</td>
 <td>0,30</td>
 </tr>
 <tr>
-<td><strong>Intermediate model</strong></td>
+<td><strong>Intermediate model </strong></td>
 <td>1,00</td>
 <td>5,00</td>
 <td>0,10</td>
 </tr>
 <tr>
-<td><strong>Small model</strong>(simple tasks)</td>
+<td><strong>Small model </strong> (simple tasks)</td>
 <td>0,25</td>
 <td>1,25</td>
 <td>0,025</td>
@@ -147,19 +148,19 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tbody>
 </table>
 <h3>Your work</h3>
-<p>Use the<strong>web page calculator</strong>(“Cost Calculator” tab) or do the calculations by hand using the formulas below.</p>
+<p>Use the <strong>web page calculator </strong> (“Cost Calculator” tab) or do the calculations by hand using the formulas below.</p>
 <p><strong>Basic formula:</strong></p>
 <pre><code>Coût journalier = requêtes/jour × [ (tokens_entrée / 1 000 000) × prix_entrée
                                   + (tokens_sortie / 1 000 000) × prix_sortie ]
 Coût mensuel ≈ coût journalier × 30
 </code></pre>
-<p><strong>Step 1 — The Naive Scenario.</strong>All traffic passes on the<strong>large model</strong>, without caching. Input tokens per request = 6000 + 1500 = 7500.
+<p><strong>Step 1 — The Naive Scenario.</strong> All traffic passes on the <strong>large model </strong>, without caching. Input tokens per request = 6000 + 1500 = 7500.
 → Calculate the daily then monthly cost.</p>
-<p><strong>Step 2 — Enable prompt caching.</strong>The 6,000 stable tokens are billed at the “cache” rate (we neglect the first request which writes the cache). Only the 1,500 variable tokens remain at the full entry price.
+<p><strong>Step 2 — Enable prompt caching.</strong> The 6,000 stable tokens are billed at the “cache” rate (we neglect the first request which writes the cache). Only the 1,500 variable tokens remain at the full entry price.
 → Recalculate. What percentage of savings on the total bill?</p>
-<p><strong>Step 3 — Add Model Routing.</strong>Analysis of the pilot shows that<strong>80% of questions are simple</strong>(schedules, standard procedures) and can be served by the<strong>small model</strong>; 20% require<strong>large model</strong>. Caching remains active on both.
+<p><strong>Step 3 — Add Model Routing.</strong> Analysis of the pilot shows that <strong>80% of questions are simple </strong> (schedules, standard procedures) and can be served by the <strong>small model </strong> ; 20% require <strong>large model </strong>. Caching remains active on both.
 → Recalculate the total monthly bill.</p>
-<p><strong>Step 4 — Summary for management.</strong>Complete the table:</p>
+<p><strong>Step 4 — Summary for management.</strong> Complete the table:</p>
 <table>
 <thead>
 <tr>
@@ -186,19 +187,19 @@ Coût mensuel ≈ coût journalier × 30
 </tr>
 </tbody>
 </table>
-<p><strong>Bonus question 🏆:</strong>without changing the volume of requests or the price list, what additional lever could further reduce the bill? (Hint: look at the “output” column of the grid and the average length of responses.)</p>
+<p><strong>Bonus question 🏆:</strong> without changing the volume of requests or the price list, what additional lever could further reduce the bill? (Hint: look at the “output” column of the grid and the average length of responses.)</p>
 <h3>Indicative answer key (for the trainer)</h3>
 <ul>
-<li><strong>Step 1:</strong>input: 10,000 × 7,500 / 1M × 3.00 $ = 225 $/d; output: 10,000 × 500 / 1M × 15.00 $ = 75 $/d.<strong>Total: 300 $/j ≈ 9 000 $/month.</strong></li>
-<li><strong>Step 2:</strong>hidden entry: 10,000 × 6,000 / 1M × 0.30 $ = 18 $/d; live input: 10,000 × 1,500 / 1M × 3.00 $ = 45 $/d; output unchanged $75/d.<strong>Total: 138 $/j ≈ 4 140 $/month</strong> (−54 %).</li>
-<li><strong>Step 3:</strong>8,000 req/d on the small model: cache 8,000 × 6,000/1M × 0.025 = 1.20 $ ; entrée vive 8 000 × 1 500/1M × 0,25 = 3,00 $; output 8,000 × 500/1M × 1.25 = 5.00 $ → 9,20 $/d. 2,000 req/d on the large model: cache 3.60 $ ; entrée vive 9,00 $; exit 15.00 $ → 27,60 $/d.<strong>Total: 36.80 $/j ≈ 1 104 $/month</strong>(−88% vs. naive).</li>
-<li><strong>Bonuses:</strong>reduce the length of outputs (brevity instructions in the prompt,<code>max_tokens</code>capped) — the output is the most expensive token; going from 500 to 300 output tokens further reduces the dominant position. Other acceptable answers: reduce the injected RAG context (1500 → 800 tokens), use the intermediate model instead of the large one for part of the 20%.</li>
+<li><strong>Step 1:</strong> input: 10,000 × 7,500 / 1M × 3.00 $ = 225 $/d; output: 10,000 × 500 / 1M × 15.00 $ = 75 $/d. <strong>Total: 300 $/j ≈ 9 000 $/month.</strong></li>
+<li><strong>Step 2:</strong> hidden entry: 10,000 × 6,000 / 1M × 0.30 $ = 18 $/d; live input: 10,000 × 1,500 / 1M × 3.00 $ = 45 $/d; output unchanged $75/d. <strong>Total: 138 $/j ≈ 4 140 $/month </strong> (−54 %).</li>
+<li><strong>Step 3:</strong> 8,000 req/d on the small model: cache 8,000 × 6,000/1M × 0.025 = 1.20 $ ; entrée vive 8 000 × 1 500/1M × 0,25 = 3,00 $; output 8,000 × 500/1M × 1.25 = 5.00 $ → 9,20 $/d. 2,000 req/d on the large model: cache 3.60 $ ; entrée vive 9,00 $; exit 15.00 $ → 27,60 $/d. <strong>Total: 36.80 $/j ≈ 1 104 $/month </strong> (−88% vs. naive).</li>
+<li><strong>Bonuses:</strong> reduce the length of outputs (brevity instructions in the prompt, <code>max_tokens </code> capped) — the output is the most expensive token; going from 500 to 300 output tokens further reduces the dominant position. Other acceptable answers: reduce the injected RAG context (1500 → 800 tokens), use the intermediate model instead of the large one for part of the 20%.</li>
 </ul>
 <hr>
 <h2>Exercise 2 — Design a deployment architecture (13 min, in pairs)</h2>
 <h3>Context</h3>
-<p>Choose<strong>A</strong>of the three scenarios (or the one that the trainer assigns to you). For each, you must design the deployment architecture by assembling the available components, then justify your choices. THE<strong>architectural builder</strong>of the web page (“Architecture” tab) allows you to visualize the assembly and latency estimation.</p>
-<p><strong>Available components:</strong>client (browser/mobile) · API gateway · application backend · response cache · queue + workers · database · LLM provider (external API) · logging/monitoring.</p>
+<p>Choose <strong>A </strong> of the three scenarios (or the one that the trainer assigns to you). For each, you must design the deployment architecture by assembling the available components, then justify your choices. THE <strong>architectural builder </strong> of the web page (“Architecture” tab) allows you to visualize the assembly and latency estimation.</p>
+<p><strong>Available components:</strong> client (browser/mobile) · API gateway · application backend · response cache · queue + workers · database · LLM provider (external API) · logging/monitoring.</p>
 <h3>Scenario A — Internal HR Chatbot</h3>
 <ul>
 <li>2,000 employees, ~1,500 requests/day, peaks at 9 a.m. and 2 p.m.</li>
@@ -214,13 +215,13 @@ Coût mensuel ≈ coût journalier × 30
 <h3>Scenario C — Real-time assistant integrated into a public site</h3>
 <ul>
 <li>Chat widget on an e-commerce site, unpredictable public traffic (10× on sales days).</li>
-<li>Critical perceived latency: first token&lt;1 sec expected.</li>
+<li>Critical perceived latency: first token &lt; 1 sec expected.</li>
 <li>High risk of malicious input (prompt injection, spam).</li>
 </ul>
 <h3>Your work</h3>
 <ol>
-<li><strong>Draw the architecture</strong>(on the web page or on paper): which components, in what order, who speaks to whom.</li>
-<li><strong>Choose the deployment pattern</strong>of the backend — serverless, container, or dedicated GPU instance — and justify in 2 sentences.</li>
+<li><strong>Draw the architecture </strong> (on the web page or on paper): which components, in what order, who speaks to whom.</li>
+<li><strong>Choose the deployment pattern </strong> of the backend — serverless, container, or dedicated GPU instance — and justify in 2 sentences.</li>
 <li><strong>Answer the three robustness questions:</strong>
 <ul>
 <li>Where is the LLM provider API key stored? (Any response involving the customer is eliminatory.)</li>
@@ -228,7 +229,7 @@ Coût mensuel ≈ coût journalier × 30
 <li>What is the first metric you put on alert?</li>
 </ul>
 </li>
-<li><strong>Streaming or not?</strong>State whether your scenario benefits from Server-Sent Events (SSE) streaming, and why.</li>
+<li><strong>Streaming or not?</strong> State whether your scenario benefits from Server-Sent Events (SSE) streaming, and why.</li>
 </ol>
 <h3>Self-assessment grid</h3>
 <table>
@@ -267,42 +268,42 @@ Coût mensuel ≈ coût journalier × 30
 </table>
 <h3>Indicative answer key (for the trainer)</h3>
 <ul>
-<li><strong>Scenario A:</strong>client → API gateway → backend (serverless is suitable: moderate traffic with peaks, automatic rise) → LLM provider, + logging + possible cache on frequently asked questions. Streaming:<strong>Yes</strong>(conversational). Please note HR data: pseudonymized logging, limited retention.</li>
-<li><strong>Scenario B:</strong>submission of documents →<strong>queue</strong>→ workers in containers which consume at the rate limit (500 req/min → ~100 minutes for 50,000 documents, comfortable margin over one night) → results database. Streaming:<strong>No</strong>(no humans are waiting). Pattern: containers (regular load, long execution time — serverless is limited in duration). Key metric: queue depth + error rate.</li>
-<li><strong>Scenario C:</strong>client → API gateway (with IP rate limiting against spam) → serverless backend (unpredictable traffic ×10 → automatic scaling) → LLM provider in<strong>streaming SSE</strong>. Mandatory sanitation of inputs (max length, injection filtering), filtering of outputs before display. Key metric: TTFT (Time To First Token) p95 and error rate.</li>
-<li><strong>Dedicated GPU:</strong>none of the three scenarios justifies it – a point to emphasize in restitution. The GPU is only justified for the self-hosting of an open-weights model (sovereignty, extreme volume).</li>
+<li><strong>Scenario A:</strong> client → API gateway → backend (serverless is suitable: moderate traffic with peaks, automatic rise) → LLM provider, + logging + possible cache on frequently asked questions. Streaming: <strong>Yes </strong> (conversational). Please note HR data: pseudonymized logging, limited retention.</li>
+<li><strong>Scenario B:</strong> submission of documents → <strong>queue </strong> → workers in containers which consume at the rate limit (500 req/min → ~100 minutes for 50,000 documents, comfortable margin over one night) → results database. Streaming: <strong>No </strong> (no humans are waiting). Pattern: containers (regular load, long execution time — serverless is limited in duration). Key metric: queue depth + error rate.</li>
+<li><strong>Scenario C:</strong> client → API gateway (with IP rate limiting against spam) → serverless backend (unpredictable traffic ×10 → automatic scaling) → LLM provider in <strong>streaming SSE </strong>. Mandatory sanitation of inputs (max length, injection filtering), filtering of outputs before display. Key metric: TTFT (Time To First Token) p95 and error rate.</li>
+<li><strong>Dedicated GPU:</strong> none of the three scenarios justifies it – a point to emphasize in restitution. The GPU is only justified for the self-hosting of an open-weights model (sovereignty, extreme volume).</li>
 </ul>
 <hr>
 <h2>Exercise 3 — Design a monitoring dashboard (homework or bonus, ~30 min)</h2>
 <h3>Context</h3>
-<p>SupportBot has been in production for two weeks. Yesterday, a user reported "it's slow and sometimes it responds nonsense." You currently do not have<strong>none</strong>dashboard. Your mission: design (on paper or with the tool of your choice) the monitoring dashboard that the team will consult every morning, taking inspiration from the model of the web page (“Monitoring” tab).</p>
+<p>SupportBot has been in production for two weeks. Yesterday, a user reported "it's slow and sometimes it responds nonsense." You currently do not have <strong>none </strong> dashboard. Your mission: design (on paper or with the tool of your choice) the monitoring dashboard that the team will consult every morning, taking inspiration from the model of the web page (“Monitoring” tab).</p>
 <h3>Your work</h3>
 <ol>
 <li>
-<p><strong>Choose 6 to 8 metrics</strong>, no more. For each, specify:</p>
+<p><strong>Choose 6 to 8 metrics </strong>, no more. For each, specify:</p>
 <ul>
 <li>name and unit;</li>
 <li>the source (request log, provider API, user feedback, etc.);</li>
 <li>the observation window (real time, hourly, daily);</li>
-<li>THE<strong>alert threshold</strong>and the associated action (an alert without documented action is prohibited).</li>
+<li>THE <strong>alert threshold </strong> and the associated action (an alert without documented action is prohibited).</li>
 </ul>
 </li>
 <li>
-<p><strong>Organize them into three areas</strong>on your model:</p>
+<p><strong>Organize them into three areas </strong> on your model:</p>
 <ul>
-<li>🟢 <strong>Health</strong>— is the service working? (availability, error rate, etc.)</li>
-<li>⏱️ <strong>Performance</strong>— is it fast enough? (latency p50/p95/p99, TTFT…)</li>
-<li>💰 <strong>Costs</strong>— how much do we burn? (tokens/day, cumulative cost vs budget, cache hit rate, etc.)</li>
+<li>🟢 <strong>Health </strong> — is the service working? (availability, error rate, etc.)</li>
+<li>⏱️ <strong>Performance </strong> — is it fast enough? (latency p50/p95/p99, TTFT…)</li>
+<li>💰 <strong>Costs </strong> — how much do we burn? (tokens/day, cumulative cost vs budget, cache hit rate, etc.)</li>
 </ul>
 </li>
 <li>
-<p><strong>Write the 3 priority alert rules</strong>in format:</p>
+<p><strong>Write the 3 priority alert rules </strong> in format:</p>
 <blockquote>
-<p>IF<code>&lt;métrique&gt;</code> <code>&lt;condition&gt;</code>DURING<code>&lt;durée&gt;</code>SO<code>&lt;qui est prévenu&gt;</code>DO<code>&lt;quoi&gt;</code>.</p>
+<p>IF <code>&lt;métrique&gt;</code> <code>&lt;condition&gt;</code> DURING <code>&lt;durée&gt;</code> SO <code>&lt;qui est prévenu&gt;</code> DO <code>&lt;quoi&gt;</code>.</p>
 </blockquote>
 </li>
 <li>
-<p><strong>Trick question:</strong>Does your dashboard detect the “sometimes it responds anything” problem? If no (probable), what should be added? (Hint: Response quality isn't measured in milliseconds or tokens — think about continuous evaluations and user feedback 👍/👎.)</p>
+<p><strong>Trick question:</strong> Does your dashboard detect the “sometimes it responds anything” problem? If no (probable), what should be added? (Hint: Response quality isn't measured in milliseconds or tokens — think about continuous evaluations and user feedback 👍/👎.)</p>
 </li>
 </ol>
 <h3>Evaluation grid (for the trainer)</h3>
@@ -339,7 +340,7 @@ Coût mensuel ≈ coût journalier × 30
 <td>/1</td>
 </tr>
 <tr>
-<td><strong>Total</strong></td>
+<td><strong>Total </strong></td>
 <td><strong>/16</strong></td>
 </tr>
 </tbody>
@@ -348,19 +349,19 @@ Coût mensuel ≈ coût journalier × 30
 <p>Expected metrics (any consistent selection is acceptable): availability (%), error rate (% over 5 min), 429 error rate specifically, p50/p95/p99 latency (s), p95 TTFT (ms), tokens consumed/day vs. budget (%), monthly cumulative cost ($), cache hit rate (%), small/large model routing distribution (%), queue depth (if queue), average score of continuous evaluations, rate of 👍 user.</p>
 <p>Example of a well-formed alert rule:</p>
 <blockquote>
-<p>IF<code>taux d'erreur</code> <code>&gt; 2 %</code>DURING<code>5 minutes</code>SO<code>l'ingénieur d'astreinte reçoit une notification</code>DO<code>vérifier le statut du fournisseur LLM, activer le mode dégradé si panne confirmée</code>.</p>
+<p>IF <code>taux d'erreur </code> <code>&gt; 2 %</code> DURING <code>5 minutes </code> SO <code>l'ingénieur d'astreinte reçoit une notification </code> DO <code>vérifier le statut du fournisseur LLM, activer le mode dégradé si panne confirmée </code>.</p>
 </blockquote>
 <p>Answer to trick question: no — technical metrics don't see quality. Add: (1) a 👍/👎 ​​button in the interface, aggregated daily; (2) an automatic evaluation on a sample of X% of responses in production (LLM judge or rules); (3) a weekly human review of a random sample. This is the bridge to Session 9.</p>
 <hr>
 <h2>Exercise 4 — Self-hosting: sizing a quantization (10 min, in pairs)</h2>
 <h3>Context</h3>
-<p>A clinic refuses to send its patient data to an external provider (<strong>data sovereignty</strong>— the data must never leave the building). You must therefore<strong>self-host</strong>an assistant on a server equipped with<strong>2 x 24 GB GPU cards</strong>of video memory (VRAM), or<strong>48 GB</strong>in total. The open-weights model chosen takes into account<strong>70 billion parameters</strong>.</p>
+<p>A clinic refuses to send its patient data to an external provider (<strong>data sovereignty </strong> — the data must never leave the building). You must therefore <strong>self-host </strong> an assistant on a server equipped with <strong>2 x 24 GB GPU cards </strong> of video memory (VRAM), or <strong>48 GB </strong> in total. The open-weights model chosen takes into account <strong>70 billion parameters </strong>.</p>
 <p><strong>Course reminder (footprint formula):</strong></p>
 <pre><code>Taille mémoire des poids ≈ nombre_de_paramètres × (bits_par_poids / 8)  [en octets]
 </code></pre>
 <p>(We neglect the context memory/KV-cache here; the order of magnitude is enough to decide.)</p>
 <h3>Your work</h3>
-<p><strong>Step 1 — Calculate the footprint</strong>of model 70B to each precision and complete the table. Indicate if this<strong>holds</strong>within the 48 GB available.</p>
+<p><strong>Step 1 — Calculate the footprint </strong> of model 70B to each precision and complete the table. Indicate if this <strong>holds </strong> within the 48 GB available.</p>
 <table>
 <thead>
 <tr>
@@ -397,22 +398,22 @@ Coût mensuel ≈ coût journalier × 30
 </tr>
 </tbody>
 </table>
-<p><strong>Step 2 — Choose</strong>the precision that you would deploy and justify in 2 sentences (imprint<strong>And</strong>quality).</p>
-<p><strong>Step 3 — Translate</strong>your choice in a concrete command: which tool (Ollama / llama.cpp), which file format, which quantization suffix? Write the line<code>ollama pull ...</code>corresponding.</p>
-<p><strong>Step 3-bis — Local test if possible.</strong>If your machine has Ollama, run a small model already quantified and note: (1) the order, (2) the time before the first token, (3) your qualitative impression on a short answer. Copyable example:</p>
+<p><strong>Step 2 — Choose </strong> the precision that you would deploy and justify in 2 sentences (imprint <strong>And </strong> quality).</p>
+<p><strong>Step 3 — Translate </strong> your choice in a concrete command: which tool (Ollama / llama.cpp), which file format, which quantization suffix? Write the line <code>ollama pull ...</code> corresponding.</p>
+<p><strong>Step 3-bis — Local test if possible.</strong> If your machine has Ollama, run a small model already quantified and note: (1) the order, (2) the time before the first token, (3) your qualitative impression on a short answer. Copyable example:</p>
 <pre><code class="language-bash">ollama run llama3:8b-instruct-q4_K_M &quot;Explique la quantization en 2 phrases.&quot;
 </code></pre>
 <p>If Ollama is not installed, just write down what you would test and why this Q4 model is less risky than a 70B for a training position.</p>
-<p><strong>Step 4 — Judgment question.</strong>A colleague suggests “let’s instead take a small 8B model in FP16, so there’s no need to quantify”. What do you answer? (Hint: compare the<strong>quality</strong>expected of a 70B-Q4 compared to an 8B-FP16.)</p>
-<p><strong>Bonus question 🏆:</strong>why quantization<strong>does she accelerate</strong>inference, not just footprint reduction? (Hint: Session 1, the inference bottleneck.)</p>
+<p><strong>Step 4 — Judgment question.</strong> A colleague suggests “let’s instead take a small 8B model in FP16, so there’s no need to quantify”. What do you answer? (Hint: compare the <strong>quality </strong> expected of a 70B-Q4 compared to an 8B-FP16.)</p>
+<p><strong>Bonus question 🏆:</strong> why quantization <strong>does she accelerate </strong> inference, not just footprint reduction? (Hint: Session 1, the inference bottleneck.)</p>
 <h3>Indicative answer key (for the trainer)</h3>
 <ul>
-<li><strong>Step 1:</strong>FP32 = 70 × 4 =<strong>280 GB</strong>(does not hold); FP16 = 70 × 2 =<strong>140 GB</strong>(does not hold); INT8 = 70 × 1 =<strong>70 GB</strong>(does not fit in 48 GB); INT4 = 70 × 0.5 =<strong>~35–40 GB</strong> (<input type="checkbox" id="cb2" checked>holds, with a margin for context).</li>
-<li><strong>Step 2:</strong> <strong>INT4 (Q4)</strong>— only precision which fits into 48 GB, and the loss of quality against FP16 is generally of the order of 1–3 points ⚠, acceptable for an internal assistant. (Q5_K_M ≈ 45–48 GB can also be attempted if the measured quality justifies it, but the margin is slim.)</li>
-<li><strong>Step 3:</strong> <code>ollama pull &lt;modele&gt;:70b-q4_K_M</code>(format<strong>GGUF</strong>, 4 bits, “K” blocks, “M” size medium), then<code>ollama run</code>.</li>
-<li><strong>Step 3-bis:</strong>expected: a short test like<code>ollama run llama3:8b-instruct-q4_K_M &quot;Explique la quantization en 2 phrases.&quot;</code>, with observation of the time before the first token and the fluidity. If not tested, the learner must justify: installation / material / time constraints, and specify that the exercise mainly verifies the sizing reasoning.</li>
-<li><strong>Step 4:</strong>A<strong>70B-Q4 remains significantly better</strong>than an 8B-FP16 for a comparable footprint. Quantization does not make a small model “as good” as a large one — it makes a<strong>large executable model</strong>on modest equipment. The “small model” reflex is only justified if the tasks are really simple (see routing, Exercise 1).</li>
-<li><strong>Bonuses:</strong>the inference is limited by the<strong>memory bandwidth</strong>— you must reread all the weights from memory for each generated token. Fewer bits per weight = fewer bytes to reread per token = more tokens per second. Quantization makes it easier<strong>And</strong>accelerates for the same reason.</li>
+<li><strong>Step 1:</strong> FP32 = 70 × 4 = <strong>280 GB </strong> (does not hold); FP16 = 70 × 2 = <strong>140 GB </strong> (does not hold); INT8 = 70 × 1 = <strong>70 GB </strong> (does not fit in 48 GB); INT4 = 70 × 0.5 = <strong>~35–40 GB </strong> (<input type="checkbox" id="cb2" checked> holds, with a margin for context).</li>
+<li><strong>Step 2:</strong> <strong>INT4 (Q4)</strong> — only precision which fits into 48 GB, and the loss of quality against FP16 is generally of the order of 1–3 points ⚠, acceptable for an internal assistant. (Q5_K_M ≈ 45–48 GB can also be attempted if the measured quality justifies it, but the margin is slim.)</li>
+<li><strong>Step 3:</strong> <code>ollama pull &lt;modele&gt;:70b-q4_K_M </code> (format <strong>GGUF </strong>, 4 bits, “K” blocks, “M” size medium), then <code>ollama run </code>.</li>
+<li><strong>Step 3-bis:</strong> expected: a short test like <code>ollama run llama3:8b-instruct-q4_K_M &quot;Explique la quantization en 2 phrases.&quot;</code>, with observation of the time before the first token and the fluidity. If not tested, the learner must justify: installation / material / time constraints, and specify that the exercise mainly verifies the sizing reasoning.</li>
+<li><strong>Step 4:</strong> A <strong>70B-Q4 remains significantly better </strong> than an 8B-FP16 for a comparable footprint. Quantization does not make a small model “as good” as a large one — it makes a <strong>large executable model </strong> on modest equipment. The “small model” reflex is only justified if the tasks are really simple (see routing, Exercise 1).</li>
+<li><strong>Bonuses:</strong> the inference is limited by the <strong>memory bandwidth </strong> — you must reread all the weights from memory for each generated token. Fewer bits per weight = fewer bytes to reread per token = more tokens per second. Quantization makes it easier <strong>And </strong> accelerates for the same reason.</li>
 </ul>
 
 </div>

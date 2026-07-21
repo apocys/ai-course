@@ -124,40 +124,42 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Quiz — Advanced Level, Session 1</h1>
 <h1>“Claude API: Deep Dive”</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Format:</strong>10 MCQs (MCQ = Multiple Choice Questionnaire), certification level<em>Claude Certified Architect</em>
-<strong>Duration :</strong>20 minutes — only one correct answer per question unless otherwise stated<strong>Threshold :</strong> 7/10</p>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Format:</strong> 10 MCQs (MCQ = Multiple Choice Questionnaire), certification level <em>Claude Certified Architect </em>
+<strong>Duration :</strong> 20 minutes — only one correct answer per question unless otherwise stated
+<strong>Threshold :</strong> 7/10</p>
 <blockquote>
 <p>⚠ Numerical values ​​(rates, limits, TTL) reflect the documentation at the time of writing and are volatile.</p>
 </blockquote>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="B">
   <h3>Q1 — Mandatory fields</h3>
-  <p>Which fields are<strong>strictly obligatory</strong>in a query<code>POST /v1/messages</code> ?</p>
+  <p>Which fields are <strong>strictly obligatory </strong> in a query <code>POST /v1/messages </code> ?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q1" value="A" id="q1_A">
       <span class="quiz-letter">HAS</span>
-      <span class="quiz-text"><code>model</code>, <code>messages</code>, <code>system</code></span>
+      <span class="quiz-text"><code>model </code>, <code>messages </code>, <code>system </code></span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q1" value="B" id="q1_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text"><code>model</code>, <code>max_tokens</code>, <code>messages</code></span>
+      <span class="quiz-text"><code>model </code>, <code>max_tokens </code>, <code>messages </code></span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q1" value="C" id="q1_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text"><code>model</code>, <code>max_tokens</code>, <code>messages</code>, <code>temperature</code></span>
+      <span class="quiz-text"><code>model </code>, <code>max_tokens </code>, <code>messages </code>, <code>temperature </code></span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q1" value="D" id="q1_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text"><code>model</code>, <code>messages</code> — <code>max_tokens</code>has a default value</span>
+      <span class="quiz-text"><code>model </code>, <code>messages </code> — <code>max_tokens </code> has a default value</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong> <code>system</code>, <code>temperature</code>and other sampling parameters are optional.<code>max_tokens</code>n / A<strong>not</strong>default value: its omission causes a 400 error. Trap in D: unlike other APIs on the market, it is mandatory at Anthropic.</p>
+    <p><strong>Answer: B.</strong> <code>system </code>, <code>temperature </code> and other sampling parameters are optional. <code>max_tokens </code> n / A <strong>not </strong> default value: its omission causes a 400 error. Trap in D: unlike other APIs on the market, it is mandatory at Anthropic.</p>
 
   </div>
 </div>
@@ -174,52 +176,52 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q2" value="B" id="q2_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text"><code>stop_reason: &quot;max_tokens&quot;</code>; detect by inspecting the field<code>stop_reason</code>of the answer</span>
+      <span class="quiz-text"><code>stop_reason: &quot;max_tokens&quot;</code> ; detect by inspecting the field <code>stop_reason </code> of the answer</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q2" value="C" id="q2_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text"><code>stop_reason: &quot;stop_sequence&quot;</code>; detect via header<code>anthropic-stop</code></span>
+      <span class="quiz-text"><code>stop_reason: &quot;stop_sequence&quot;</code> ; detect via header <code>anthropic-stop </code></span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q2" value="D" id="q2_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">The model judged the task completed (<code>end_turn</code>) ; it's a prompt problem</span>
+      <span class="quiz-text">The model judged the task completed (<code>end_turn </code>) ; it's a prompt problem</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Reach the ceiling<code>max_tokens</code>is not an HTTP error: the request succeeds (200) but the generation is stopped. The only reliable detection is application: testing<code>stop_reason == &quot;max_tokens&quot;</code>on each answer. The C header does not exist.</p>
+    <p><strong>Answer: B.</strong> Reach the ceiling <code>max_tokens </code> is not an HTTP error: the request succeeds (200) but the generation is stopped. The only reliable detection is application: testing <code>stop_reason == &quot;max_tokens&quot;</code> on each answer. The C header does not exist.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="3" data-answer="A">
   <h3>Q3 — Prefilling</h3>
-  <p>You complete the painting<code>messages</code>by<code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;{&quot;}</code>. Which statements are accurate?<strong>(two answers)</strong></p>
+  <p>You complete the painting <code>messages </code> by <code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;{&quot;}</code>. Which statements are accurate? <strong>(two answers)</strong></p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q3" value="A" id="q3_A">
       <span class="quiz-letter">HAS</span>
-      <span class="quiz-text">The model will continue its generation from<code>{</code>, favoring direct JSON output</span>
+      <span class="quiz-text">The model will continue its generation from <code>{</code>, favoring direct JSON output</span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q3" value="B" id="q3_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">The character<code>{</code>will be included at the beginning of the text returned by the API</span>
+      <span class="quiz-text">The character <code>{</code> will be included at the beginning of the text returned by the API</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q3" value="C" id="q3_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">The character<code>{</code>will NOT be included in the response; the client must re-prefix it</span>
+      <span class="quiz-text">The character <code>{</code> will NOT be included in the response; the client must re-prefix it</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q3" value="D" id="q3_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">This request is invalid:<code>messages</code>must end with a role<code>user</code></span>
+      <span class="quiz-text">This request is invalid: <code>messages </code> must end with a role <code>user </code></span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answers: A and C.</strong>Prefilling is an official technique: the last message can be a trick<code>assistant</code>partial that the model extends. Prefixed text belongs on the input, not the output — forgetting it produces invalid JSON (without an opening brace). D is false: only the<strong>first</strong>message must be<code>user</code>.</p>
+    <p><strong>Answers: A and C.</strong> Prefilling is an official technique: the last message can be a trick <code>assistant </code> partial that the model extends. Prefixed text belongs on the input, not the output — forgetting it produces invalid JSON (without an opening brace). D is false: only the <strong>first </strong> message must be <code>user </code>.</p>
 
   </div>
 </div>
@@ -236,7 +238,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q4" value="B" id="q4_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">It is transmitted out of the table<code>messages</code>and processed by the model with particular priority for personas, rules and exit policies</span>
+      <span class="quiz-text">It is transmitted out of the table <code>messages </code> and processed by the model with particular priority for personas, rules and exit policies</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q4" value="C" id="q4_C">
@@ -250,7 +252,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The parameter<code>system</code>is structurally separated from<code>messages</code>and the model is trained to give it particular weight (durable instructions, increased resistance to evasion attempts in turns<code>user</code>). A is fake (charged like any input token), C is fancy, D is fake — the API is<strong>stateless</strong>: everything must be returned on each call.</p>
+    <p><strong>Answer: B.</strong> The parameter <code>system </code> is structurally separated from <code>messages </code> and the model is trained to give it particular weight (durable instructions, increased resistance to evasion attempts in turns <code>user </code>). A is fake (charged like any input token), C is fancy, D is fake — the API is <strong>stateless </strong> : everything must be returned on each call.</p>
 
   </div>
 </div>
@@ -281,7 +283,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Because the API is stateless, the full history is returned — and billed — each round. The sum of prefixes grows quadratically. “Lost in the middle” © is an effect of<strong>degraded reminder</strong>information in the middle of the context, not a deletion of tokens.</p>
+    <p><strong>Answer: B.</strong> Because the API is stateless, the full history is returned — and billed — each round. The sum of prefixes grows quadratically. “Lost in the middle” © is an effect of <strong>degraded reminder </strong> information in the middle of the context, not a deletion of tokens.</p>
 
   </div>
 </div>
@@ -312,13 +314,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>⚠ Writing to the cache costs an additional cost of ~25% (therefore 125% of the price); playing a hit costs ~10% of the price (i.e. ~90% savings). Consequence: the cache is profitable from the<strong>second</strong>query in TTL window (1.25 + 0.10&lt;2.00) — and a never-reread cache (unstable prefix) costs<em>more expensive</em>that no cache at all.</p>
+    <p><strong>Answer: B.</strong> ⚠ Writing to the cache costs an additional cost of ~25% (therefore 125% of the price); playing a hit costs ~10% of the price (i.e. ~90% savings). Consequence: the cache is profitable from the <strong>second </strong> query in TTL window (1.25 + 0.10 &lt; 2.00) — and a never-reread cache (unstable prefix) costs <em>more expensive </em> that no cache at all.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="7" data-answer="C">
   <h3>Q7 — Prompt caching: invalidation</h3>
-  <p>What change does NOT invalidate the cache of a prefix placed on the system prompt via<code>cache_control</code> ?</p>
+  <p>What change does NOT invalidate the cache of a prefix placed on the system prompt via <code>cache_control </code> ?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -329,12 +331,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q7" value="B" id="q7_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Edit the definition of a tool (<code>tools</code>)</span>
+      <span class="quiz-text">Edit the definition of a tool (<code>tools </code>)</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q7" value="C" id="q7_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">Edit the content of the last message<code>user</code>(after the breakpoint)</span>
+      <span class="quiz-text">Edit the content of the last message <code>user </code> (after the breakpoint)</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q7" value="D" id="q7_D">
@@ -343,7 +345,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>The cache covers the<strong>exact prefix</strong>to the breakpoint, in order<code>tools → system → messages</code>. Everything that is located<strong>After</strong>the breakpoint can vary freely — this is precisely the target design: stable content at the top, variable question at the bottom. A and B modify the prefix; D: the cache is specific to each model.</p>
+    <p><strong>Answer: C.</strong> The cache covers the <strong>exact prefix </strong> to the breakpoint, in order <code>tools → system → messages </code>. Everything that is located <strong>After </strong> the breakpoint can vary freely — this is precisely the target design: stable content at the top, variable question at the bottom. A and B modify the prefix; D: the cache is specific to each model.</p>
 
   </div>
 </div>
@@ -360,52 +362,52 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q8" value="B" id="q8_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">The endpoint<code>count_tokens</code>generates a token response to estimate the total</span>
+      <span class="quiz-text">The endpoint <code>count_tokens </code> generates a token response to estimate the total</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q8" value="C" id="q8_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">Each model family has its own tokenizer; the dedicated endpoint<code>count_tokens</code>allows you to count a complete query (system + messages + tools) without launching a generation</span>
+      <span class="quiz-text">Each model family has its own tokenizer; the dedicated endpoint <code>count_tokens </code> allows you to count a complete query (system + messages + tools) without launching a generation</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q8" value="D" id="q8_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">We can only count the tokens after the call, via the field<code>usage</code></span>
+      <span class="quiz-text">We can only count the tokens after the call, via the field <code>usage </code></span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Tokenizers differ between families and publishers — reusing a tiktoken count (OpenAI) for Claude is a classic mistake. The counting endpoint is separate from generation and allows the context window to be validated and the cost to be estimated<strong>Before</strong>to pay for a call. D describes counting<em>a posteriori</em>, which exists but is not the only one.</p>
+    <p><strong>Answer: C.</strong> Tokenizers differ between families and publishers — reusing a tiktoken count (OpenAI) for Claude is a classic mistake. The counting endpoint is separate from generation and allows the context window to be validated and the cost to be estimated <strong>Before </strong> to pay for a call. D describes counting <em>a posteriori </em>, which exists but is not the only one.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="9" data-answer="C">
   <h3>Q9 — SSE Streaming</h3>
-  <p>In an SSE flow (SSE = Server-Sent Events), in which event does the client find the<code>stop_reason</code>final and final count of exit tokens?</p>
+  <p>In an SSE flow (SSE = Server-Sent Events), in which event does the client find the <code>stop_reason </code> final and final count of exit tokens?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q9" value="A" id="q9_A">
       <span class="quiz-letter">HAS</span>
-      <span class="quiz-text"><code>message_start</code></span>
+      <span class="quiz-text"><code>message_start </code></span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q9" value="B" id="q9_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text"><code>content_block_stop</code></span>
+      <span class="quiz-text"><code>content_block_stop </code></span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q9" value="C" id="q9_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text"><code>message_delta</code></span>
+      <span class="quiz-text"><code>message_delta </code></span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q9" value="D" id="q9_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text"><code>message_stop</code></span>
+      <span class="quiz-text"><code>message_stop </code></span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>The canonical sequence is<code>message_start → content_block_start → content_block_delta* → content_block_stop → message_delta → message_stop</code>. The final metadata (<code>stop_reason</code>, <code>usage.output_tokens</code>) arrive in<strong><code>message_delta</code></strong>. <code>message_stop</code>(D) is the classic trap: it closes the flow but does not carry these fields; a client who does not parse<code>message_delta</code>will never detect a streaming truncation.</p>
+    <p><strong>Answer: C.</strong> The canonical sequence is <code>message_start → content_block_start → content_block_delta* → content_block_stop → message_delta → message_stop </code>. The final metadata (<code>stop_reason </code>, <code>usage.output_tokens </code>) arrive in <strong><code>message_delta </code></strong>. <code>message_stop </code> (D) is the classic trap: it closes the flow but does not carry these fields; a client who does not parse <code>message_delta </code> will never detect a streaming truncation.</p>
 
   </div>
 </div>
@@ -422,7 +424,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q10" value="B" id="q10_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">−50%; 24-hour SLA (often much faster in practice); up to 100,000 requests per batch; mandatory correlation by<code>custom_id</code>because the order is not guaranteed</span>
+      <span class="quiz-text">−50%; 24-hour SLA (often much faster in practice); up to 100,000 requests per batch; mandatory correlation by <code>custom_id </code> because the order is not guaranteed</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q10" value="C" id="q10_C">
@@ -436,7 +438,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>⚠ 50% discount on input and output, processing commitment within 24 hours (the majority of batches finish in less than an hour), ceiling of 100,000 requests (~256 MB). The queries are independent (no shared state — D false) and the results arrive in any order: the<code>custom_id</code>is the only reliable correlation key. Certification bonus: batch and prompt caching are cumulative (hits not guaranteed).</p>
+    <p><strong>Answer: B.</strong> ⚠ 50% discount on input and output, processing commitment within 24 hours (the majority of batches finish in less than an hour), ceiling of 100,000 requests (~256 MB). The queries are independent (no shared state — D false) and the results arrive in any order: the <code>custom_id </code> is the only reliable correlation key. Certification bonus: batch and prompt caching are cumulative (hits not guaranteed).</p>
 
   </div>
 </div>

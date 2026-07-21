@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Session 5 — Tools&amp;Tool Calling | Applied AI</title>
+<title>Session 5 — Tools &amp; Tool Calling | Applied AI</title>
 <style>
 :root{
   --ink:#1A2230;
@@ -114,7 +114,7 @@ footer{text-align:center;padding:26px;color:#7A8A86;font-size:.82rem}
 
 <header>
   <span class="badge">APPLIED AI — LEVEL INTERMEDIATE — SESSION 5</span>
-  <h1>🔧 Tools&amp;Tool Calling</h1>
+  <h1>🔧 Tools &amp; Tool Calling</h1>
   <p>The RAG allows the model to read. The tools allow it to act — under your complete control.</p>
 </header>
 
@@ -129,9 +129,15 @@ footer{text-align:center;padding:26px;color:#7A8A86;font-size:.82rem}
 <!-- ============ TAB 1: SIMULATOR ============ -->
 <section id="sim" class="tab-panel active">
   <h2>The tool calling simulator</h2>
-  <div class="intro">Take the step by step<strong>tool_use loop</strong>: the user message goes to the model,
-the model emits a block<code>tool_use</code>(a<em>request</em>, not an action!),<strong>your code</strong>executes the actual call, returns a<code>tool_result</code>, and the model produces its final response.</div>
-  <div class="principle">⭐ “The model does not run<strong>Never</strong>Nothing. It issues a structured query.<strong>Your code</strong>executes the actual call — with your permissions, your validation, your logging. »</div>
+  <div class="intro">
+    Take the step by step <strong>tool_use loop </strong> : the user message goes to the model,
+the model emits a block <code>tool_use </code> (a <em>request </em>, not an action!),
+    <strong>your code </strong> executes the actual call, returns a <code>tool_result </code>, and the model produces its final response.
+  </div>
+  <div class="principle">
+    ⭐ “The model does not run <strong>Never </strong> Nothing. It issues a structured query.
+    <strong>Your code </strong> executes the actual call — with your permissions, your validation, your logging. »
+  </div>
 
   <div class="sim-controls">
     <label for="scenario"><strong>Scenario :</strong></label>
@@ -155,15 +161,20 @@ the model emits a block<code>tool_use</code>(a<em>request</em>, not an action!),
   </div>
 
   <div class="stepdots" id="dots"></div>
-  <div class="explain" id="explain">Choose a scenario then click<b>“Next step”</b>. Each step is commented here.</div>
+  <div class="explain" id="explain">Choose a scenario then click <b>“Next step”</b>. Each step is commented here.</div>
   <div class="lane" id="lane"></div>
 </section>
 
 <!-- ============ TAB 2: SCHEMA DESIGNER ============ -->
 <section id="designer" class="tab-panel">
   <h2>The workshop: build a tool definition</h2>
-  <div class="intro">A tool definition has three elements: a<strong>name</strong>, a<strong>description</strong>(which is a<em>prompt</em>: the road model while reading it!) and a<strong>input_schema</strong>(JSON Schema — standard for describing JSON structures).<br><strong>Drag and drop</strong>the left pieces into the right slots.
-Please note: some parts are<em>traps</em>— the workshop will tell you.</div>
+  <div class="intro">
+    A tool definition has three elements: a <strong>name </strong>, a <strong>description </strong>
+    (which is a <em>prompt </em> : the road model while reading it!) and a <strong>input_schema </strong>
+    (JSON Schema — standard for describing JSON structures).
+    <br><strong>Drag and drop </strong> the left pieces into the right slots.
+Please note: some parts are <em>traps </em> — the workshop will tell you.
+  </div>
   <div class="pill-row">
     <span class="pill">Objective: the 🗄️ search_client tool</span>
     <span class="pill">3 rules: one thing · clear name · documented borderline cases</span>
@@ -193,13 +204,15 @@ Please note: some parts are<em>traps</em>— the workshop will tell you.</div>
 <!-- ============ TAB 3: SECURITY CHECKLIST ============ -->
 <section id="checklist" class="tab-panel">
   <h2>Safety checklist: before exposing a tool</h2>
-  <div class="intro">The principle of<strong>least privilege</strong>(principle of least privilege): only display the tools
-whose agent has<em>strictly</em>need. Every tool is a door that you open —
-go through this checklist to<strong>each tool</strong>, before any production.
-Click on an item to validate it (and read why it matters).</div>
+  <div class="intro">
+    The principle of <strong>least privilege </strong> (principle of least privilege): only display the tools
+whose agent has <em>strictly </em> need. Every tool is a door that you open —
+go through this checklist to <strong>each tool </strong>, before any production.
+Click on an item to validate it (and read why it matters).
+  </div>
 
   <div class="score-bar">
-    <div class="score-label">Shield level:<span id="scoreTxt">0 / 8</span></div>
+    <div class="score-label">Shield level: <span id="scoreTxt">0 / 8</span></div>
     <div class="score-track"><div class="score-fill" id="scoreFill"></div></div>
     <div class="score-msg" id="scoreMsg">No validated controls. This tool should NOT go into production.</div>
   </div>
@@ -209,7 +222,7 @@ Click on an item to validate it (and read why it matters).</div>
 
 </main>
 
-<footer>Applied AI — Yann Isola · Session 5: Tools&amp;Tool Calling · Page 100% offline, no data transmitted.</footer>
+<footer>Applied AI — Yann Isola · Session 5: Tools &amp; Tool Calling · Page 100% offline, no data transmitted.</footer>
 
 <script>
 /* ================= TABS ================= */
@@ -228,64 +241,64 @@ const J = obj => '<pre class="json">'+esc(JSON.stringify(obj,null,2))+'</pre>';
 
 const SCENARIOS = {
   meteo: [
-    {node:0, who:'user', label:'🙋 Utilisateur → Modèle',
-     html:'« Quel temps fait-il à Lyon ? »<br><span class="hint">Envoyé avec la liste des outils disponibles : obtenir_meteo, chercher_client, calculatrice.</span>',
-     exp:'<b>Étape 1.</b> Votre application envoie le message utilisateur AVEC les définitions d’outils. Le modèle va lire les <b>descriptions</b> pour choisir : les descriptions sont des prompts.'},
-    {node:1, who:'model', label:'🧠 Le modèle réfléchit',
-     html:'« Question sur la météo en temps réel → mes connaissances sont figées → la description d’<code>obtenir_meteo</code> correspond exactement. J’émets une demande. »',
-     exp:'<b>Étape 2.</b> Le routage se fait par <b>lecture des descriptions</b>. Aucune magie : si la description est vague, le routage sera mauvais.'},
-    {node:2, who:'model', label:'📨 Modèle → Vous : bloc tool_use',
-     html:'Le modèle répond avec <code>stop_reason: "tool_use"</code> :'+J({type:'tool_use',id:'toolu_abc123',name:'obtenir_meteo',input:{ville:'Lyon'}}),
-     exp:'<b>Étape 3.</b> ⭐ Regardez bien : c’est <b>du JSON</b>, un souhait exprimé. RIEN n’a été exécuté. Le modèle est maintenant en pause — il attend.'},
-    {node:3, who:'code', label:'🔧 VOTRE code exécute',
-     html:'① Validation : « Lyon » est une ville plausible ✔<br>② Appel réel à l’API météo avec <b>VOTRE clé</b> (jamais montrée au modèle) ✔<br>③ Journalisation : <code>[16:42:07] obtenir_meteo(ville=Lyon) par user #42</code> ✔',
-     exp:'<b>Étape 4.</b> Le cœur du modèle de sécurité : vos autorisations, votre validation, votre journalisation. Le modèle ne voit RIEN de cette étape.'},
-    {node:4, who:'code', label:'📬 Vous → Modèle : tool_result',
-     html:'Vous renvoyez le résultat, apparié par le <b>même id</b> :'+J({type:'tool_result',tool_use_id:'toolu_abc123',content:'18°C, ciel dégagé, vent 12 km/h'}),
-     exp:'<b>Étape 5.</b> Le champ <code>tool_use_id</code> est le <b>fil d’Ariane</b> : il apparie la réponse à la demande. Erreur n°1 des beginners : un id qui ne correspond pas.'},
-    {node:5, who:'final', label:'💬 Réponse finale du modèle',
-     html:'« Il fait actuellement <b>18°C à Lyon</b>, avec un ciel dégagé et un vent léger de 12 km/h. Belle journée ! »',
-     exp:'<b>Étape 6.</b> Le modèle intègre le résultat et répond en langage naturel (<code>stop_reason: "end_turn"</code>). La boucle est bouclée.'}
+    {node:0, who:'user', label:"🙋 User → Model",
+     html:"“What’s the weather like in Lyon? »<br><span class=\"hint\">Sent with the list of available tools: get_weather, search_customer, calculator.</span>",
+     exp:"<b>Step 1.</b> Your application sends the user message WITH the tool definitions. The model will read the <b>descriptions </b> to choose: the descriptions are prompts."},
+    {node:1, who:'model', label:"🧠 The model is thinking",
+     html:"“Question about real-time weather → my knowledge is frozen → the description of <code>get_weather </code> matches exactly. I am making a request. »",
+     exp:"<b>Step 2.</b> Routing is done by <b>reading descriptions </b>. No magic: if the description is vague, the routing will be bad."},
+    {node:2, who:'model', label:"📨 Model → You: tool_use block",
+     html:"The model responds with <code>stop_reason: \"tool_use\"</code> :"+J({type:'tool_use',id:'toolu_abc123',name:'obtenir_meteo',input:{ville:'Lyon'}}),
+     exp:"<b>Step 3.</b> ⭐ Look closely: it’s <b>du JSON </b>, an expressed wish. NOTHING was executed. The model is now paused — waiting."},
+    {node:3, who:'code', label:"🔧 YOUR code executes",
+     html:"① Validation: “Lyon” is a plausible city ✔<br>② Actual call to the weather API with <b>YOUR key </b> (never shown to the model) ✔<br>③ Logging: <code>[16:42:07] get_weather(city=Lyon) by user #42</code> ✔",
+     exp:"<b>Step 4.</b> The heart of the security model: your permissions, your validation, your logging. The model sees NOTHING from this step."},
+    {node:4, who:'code', label:"📬 You → Model: tool_result",
+     html:"You return the result, matched by the <b> same id </b> :"+J({type:'tool_result',tool_use_id:'toolu_abc123',content:"18°C, clear sky, wind 12 km/h"}),
+     exp:"<b>Step 5.</b> The field <code>tool_use_id </code> is the <b>breadcrumb </b> : it matches the response to the request. Beginner mistake #1: an ID that doesn't match."},
+    {node:5, who:'final', label:"💬 Final model response",
+     html:"“It is currently <b>18°C in Lyon </b>, with clear skies and a light wind of 12 km/h. Have a nice day! »",
+     exp:"<b>Step 6.</b> The model integrates the result and responds in natural language (<code>stop_reason: \"end_turn\"</code>). The circle is closed."}
   ],
   multi: [
-    {node:0, who:'user', label:'🙋 Utilisateur → Modèle',
-     html:'« Le client Dupont a droit à 12 % de remise sur son solde. Combien cela fait-il ? »',
-     exp:'<b>Étape 1.</b> Question composée : il faut D’ABORD le solde (base de données), PUIS le calcul. Il y a une <b>dépendance</b> entre les deux outils.'},
-    {node:2, who:'model', label:'📨 Modèle → tool_use n°1',
-     html:'Le modèle demande d’abord la donnée manquante :'+J({type:'tool_use',id:'toolu_A1',name:'chercher_client',input:{nom_client:'Dupont'}}),
-     exp:'<b>Étape 2.</b> Le modèle ne peut PAS calculer 12 % d’un solde qu’il ne connaît pas. Il demande donc <code>chercher_client</code> en premier. Ordre logique dicté par la dépendance.'},
-    {node:3, who:'code', label:'🔧 Votre code exécute (requête paramétrée)',
-     html:'Requête SQL <b>paramétrée</b> (jamais de concaténation !) sur un compte en <b>lecture seule</b> → fiche trouvée : <code>Dupont, solde : 12 400 €</code>. Journalisé.',
-     exp:'<b>Étape 3.</b> Sécurité en action : requête paramétrée contre l’injection SQL, compte lecture seule = moindre privilège.'},
+    {node:0, who:'user', label:"🙋 User → Model",
+     html:"“The Dupont customer is entitled to a 12% discount on their balance. How much is that? »",
+     exp:"<b>Step 1.</b> Composite question: FIRST you need the balance (database), THEN the calculation. There is a <b>dependency </b> between the two tools."},
+    {node:2, who:'model', label:"📨 Model → tool_use #1",
+     html:"The model first asks for the missing data:"+J({type:'tool_use',id:'toolu_A1',name:'chercher_client',input:{nom_client:'Dupont'}}),
+     exp:"<b>Step 2.</b> The model cannot calculate 12% of a balance that it does not know. So it asks <code>chercher_client </code> first. Logical order dictated by dependency."},
+    {node:3, who:'code', label:"🔧 Your code executes (parameterized query)",
+     html:"SQL query <b>parameterized </b> (never concatenation!) on an account in <b>read-only </b> → record found: <code>Dupont, balance: 12,400 €</code>. Journaled.",
+     exp:"<b>Step 3.</b> Security in action: parameterized query against SQL injection, read-only account = least privilege."},
     {node:4, who:'code', label:'📬 tool_result n°1',
      html:J({type:'tool_result',tool_use_id:'toolu_A1',content:'Client: Dupont | Solde: 12400 EUR'}),
-     exp:'<b>Étape 4.</b> Résultat renvoyé avec l’id <code>toolu_A1</code>. Le modèle a maintenant le solde… mais pas encore le montant de la remise.'},
-    {node:2, who:'model', label:'📨 Modèle → tool_use n°2 (la boucle itère !)',
-     html:'Au lieu de calculer lui-même (les LLM calculent mal), le modèle demande :'+J({type:'tool_use',id:'toolu_B2',name:'calculatrice',input:{expression:'12400 * 0.12'}}),
-     exp:'<b>Étape 5.</b> ⭐ La boucle peut <b>itérer</b> : après un tool_result, le modèle peut demander un AUTRE outil. Notez le nouvel id <code>toolu_B2</code>. Rappel : le modèle est sans état — tout l’historique lui est renvoyé à chaque tour.'},
-    {node:4, who:'code', label:'🔧📬 Exécution + tool_result n°2',
-     html:'Votre code évalue l’expression (validée : chiffres et opérateurs uniquement) :'+J({type:'tool_result',tool_use_id:'toolu_B2',content:'1488'}),
-     exp:'<b>Étape 6.</b> Même une calculatrice se valide : on n’évalue pas du code arbitraire, uniquement une expression arithmétique filtrée.'},
-    {node:5, who:'final', label:'💬 Réponse finale',
-     html:'« Le solde de M. Dupont est de <b>12 400 €</b>. La remise de 12 % représente <b>1 488 €</b>, soit un montant final de 10 912 €. »',
-     exp:'<b>Étape 7.</b> Deux outils, deux allers-retours, une réponse exacte. Teaser Session 6 : un <b>agent</b>, c’est cette boucle qui itère de façon autonome vers un objectif.'}
+     exp:"<b>Step 4.</b> Result returned with id <code>toolu_A1</code>. The model now has the balance… but not yet the discount amount."},
+    {node:2, who:'model', label:"📨 Model → tool_use n°2 (the loop iterates!)",
+     html:"Instead of calculating itself (LLMs calculate poorly), the model asks:"+J({type:'tool_use',id:'toolu_B2',name:'calculatrice',input:{expression:'12400 * 0.12'}}),
+     exp:"<b>Step 5.</b> ⭐ The loop can <b>iterate </b> : after a tool_result, the model can request ANOTHER tool. Note the new id <code>toolu_B2</code>. Reminder: the model is stateless — all history is returned to it each round."},
+    {node:4, who:'code', label:"🔧📬 Execution + tool_result n°2",
+     html:"Your code evaluates the expression (validated: numbers and operators only):"+J({type:'tool_result',tool_use_id:'toolu_B2',content:'1488'}),
+     exp:"<b>Step 6.</b> Even a calculator can be validated: we do not evaluate arbitrary code, only a filtered arithmetic expression."},
+    {node:5, who:'final', label:"💬 Final answer",
+     html:"“Mr. Dupont's balance is <b>12,400 €</b>. The 12% discount represents <b>1,488 €</b>, or a final amount of €10,912. »",
+     exp:"<b>Step 7.</b> Two tools, two trips, one exact answer. Teaser Session 6: a <b>agent </b>, it is this loop which iterates autonomously towards an objective."}
   ],
   erreur: [
-    {node:0, who:'user', label:'🙋 Utilisateur → Modèle',
-     html:'« Quel temps fait-il à Lyon ? »',
-     exp:'<b>Étape 1.</b> Même point de départ que le premier scénario… mais cette fois, le service météo va tomber en panne.'},
-    {node:2, who:'model', label:'📨 Modèle → tool_use',
+    {node:0, who:'user', label:"🙋 User → Model",
+     html:"“What’s the weather like in Lyon? »",
+     exp:"<b>Step 1.</b> Same starting point as the first scenario... but this time, the weather service will fail."},
+    {node:2, who:'model', label:"📨 Model → tool_use",
      html:J({type:'tool_use',id:'toolu_C7',name:'obtenir_meteo',input:{ville:'Lyon'}}),
-     exp:'<b>Étape 2.</b> Rien d’anormal côté modèle : la demande est propre et bien formée.'},
-    {node:3, who:'code', label:'🔧 Votre code exécute… et échoue', err:true,
-     html:'❌ L’API météo répond <code>503 Service Unavailable</code> (service indisponible).<br><span class="hint">Question : que renvoyer au modèle ? « OK » ? Rien ? La vérité ?</span>',
-     exp:'<b>Étape 3.</b> Moment décisif. Le PIRE choix : renvoyer « OK » — le modèle croirait avoir une donnée et <b>inventerait</b> une température (hallucination provoquée par votre code !).'},
-    {node:4, who:'code', label:'📬 tool_result honnête avec is_error', err:true,
-     html:'La bonne réponse — dire la vérité, avec un message riche :'+J({type:'tool_result',tool_use_id:'toolu_C7',is_error:true,content:'Erreur 503 : service météo temporairement indisponible. Réessayer dans quelques minutes.'}),
-     exp:'<b>Étape 4.</b> Le drapeau <code>is_error: true</code> + un message descriptif. Un message d’erreur est <b>encore un prompt</b> : plus il est riche, mieux le modèle peut réagir.'},
-    {node:5, who:'final', label:'💬 Dégradation gracieuse',
-     html:'« Je n’arrive pas à joindre le service météo pour le moment (indisponibilité temporaire). <b>Réessayez dans quelques minutes</b> — je ne préfère pas vous donner une température inventée. »',
-     exp:'<b>Étape 5.</b> ✅ <b>Dégradation gracieuse</b> (graceful degradation) : le système reste utile et honnête malgré la panne. L’alternative — une température inventée — serait une hallucination déguisée en donnée vérifiée.'}
+     exp:"<b>Step 2.</b> Nothing abnormal on the model side: the request is clean and well formed."},
+    {node:3, who:'code', label:"🔧 Your code executes… and fails", err:true,
+     html:"❌ Weather API responds <code>503 Service Unavailable </code> (service unavailable).<br><span class=\"hint\">Question: what to return to the model? “Okay”? Nothing ? The truth?</span>",
+     exp:"<b>Step 3.</b> Decisive moment. The WORST choice: return “OK” — the model would believe it had data and <b> would invent </b> a temperature (hallucination caused by your code!)."},
+    {node:4, who:'code', label:"📬 honest tool_result with is_error", err:true,
+     html:"The right answer — tell the truth, with a rich message:"+J({type:'tool_result',tool_use_id:'toolu_C7',is_error:true,content:"Error 503: Weather service temporarily unavailable. Try again in a few minutes."}),
+     exp:"<b>Step 4.</b> The flag <code>is_error: true </code> + a descriptive message. An error message is <b>another prompt </b> : the richer it is, the better the model can react."},
+    {node:5, who:'final', label:"💬 Graceful degradation",
+     html:"“I cannot contact the weather service at the moment (temporary unavailability). <b>Try again in a few minutes </b> — I don't prefer to give you a made-up temperature. »",
+     exp:"<b>Step 5.</b> ✅ <b>Graceful degradation </b> (graceful degradation): the system remains useful and honest despite the failure. The alternative — an invented temperature — would be a hallucination disguised as verified data."}
   ]
 };
 
@@ -298,7 +311,7 @@ function simReset(){
   document.getElementById('btnAuto').textContent='Lecture auto ⏩';
   simSteps=SCENARIOS[document.getElementById('scenario').value];
   simIdx=-1; lane.innerHTML='';
-  explain.innerHTML='Cliquez sur <b>« Étape suivante »</b> pour dérouler la boucle, ou <b>« Lecture auto »</b>.';
+  explain.innerHTML="Click <b>“Next step”</b> to unwind the loop, or <b>“Autoplay”</b>.";
   nodes.forEach(n=>n.classList.remove('on','err'));
   dots.innerHTML=simSteps.map(()=>'<span></span>').join('');
   document.getElementById('btnStep').disabled=false;
@@ -339,23 +352,23 @@ const PIECES=[
   {id:'n1',slot:'name',good:true, tag:'name', txt:'chercher_client',
    why:'✅ Verbe + objet, snake_case, limpide.'},
   {id:'n2',slot:'name',good:false,tag:'name', txt:'outil_donnees',
-   why:'❌ Nom vague : le modèle (et vos collègues) ne peuvent pas deviner sa fonction.'},
+   why:"❌ Vague name: the model (and your colleagues) cannot guess its function."},
   {id:'n3',slot:'name',good:false,tag:'name', txt:'chercher_client_et_meteo_et_calculs',
-   why:'❌ Un outil = UNE chose. Celui-ci en fait trois : mauvais routage garanti et privilèges trop larges.'},
-  {id:'d1',slot:'desc',good:true, tag:'description', txt:'« Recherche un client par nom dans la base clients et retourne sa fiche (nom, e-mail, solde en euros). Utiliser uniquement pour des clients existants ; ne pas utiliser pour créer ou modifier. En cas d’homonymes, retourne la liste des correspondances. Si aucun client ne correspond, retourne une liste vide. »',
-   why:'✅ Dit quoi, quand, quand NE PAS, ce qui est retourné, et deux cas limites (homonymes, introuvable). C’est un prompt de routage complet.'},
-  {id:'d2',slot:'desc',good:false,tag:'description', txt:'« Cherche un client. »',
-   why:'❌ Trop vague : la description est un prompt — le modèle route en la lisant. Ici, il ne saura ni quand l’utiliser, ni quoi en attendre.'},
-  {id:'d3',slot:'desc',good:false,tag:'description', txt:'« Recherche un client. Clé API à utiliser : sk-prod-9f3a2b7c. »',
-   why:'🚨 FAUTE GRAVE : un secret dans la description ! Tout ce qui est dans la définition est envoyé au modèle et peut fuiter. Les clés restent côté code, toujours.'},
-  {id:'p1',slot:'params',good:true, tag:'paramètre', txt:'nom_client — type: string, required, description: « Nom ou début du nom du client, ex. \'Dupont\' »',
-   why:'✅ Type précis, obligatoire, décrit avec un exemple. Le modèle saura exactement quoi fournir.'},
-  {id:'p2',slot:'params',good:true, tag:'paramètre', txt:'inclure_solde — type: boolean, optionnel, description: « Inclure le solde dans la fiche (défaut : true) »',
-   why:'✅ Paramètre optionnel bien typé et documenté avec sa valeur par défaut.'},
-  {id:'p3',slot:'params',good:false,tag:'paramètre', txt:'q — type: string (sans description, sans required)',
-   why:'❌ « q » de quoi ? Sans description ni required, le modèle devine — et devine parfois mal. Chaque paramètre mérite sa propre description : des prompts partout.'},
-  {id:'p4',slot:'params',good:false,tag:'paramètre', txt:'requete_sql — type: string, description: « Requête SQL libre à exécuter sur la base »',
-   why:'🚨 Bombe à retardement : du SQL (Structured Query Language) libre = injection, fuite, suppression. Violation frontale du moindre privilège. Périmètre restreint, toujours.'}
+   why:"❌ One tool = ONE thing. This one makes three: guaranteed bad routing and overly broad privileges."},
+  {id:'d1',slot:'desc',good:true, tag:'description', txt:"“Search for a customer by name in the customer database and return their file (name, email, balance in euros). Use only for existing customers; Do not use to create or modify. In case of homonyms, returns the list of matches. If no clients match, returns an empty list. »",
+   why:"✅ Says what, when, when NOT, what is returned, and two borderline cases (homonyms, not found). This is a complete routing prompt."},
+  {id:'d2',slot:'desc',good:false,tag:'description', txt:"“Looking for a client. »",
+   why:"❌ Too vague: the description is a prompt — the road model when reading it. Here, he will not know when to use it or what to expect from it."},
+  {id:'d3',slot:'desc',good:false,tag:'description', txt:"“Looking for a client. API key to use: sk-prod-9f3a2b7c. »",
+   why:"🚨 SERIOUS FAULT: a secret in the description! Anything in the definition is sent to the model and can leak. The keys remain on the code side, always."},
+  {id:'p1',slot:'params',good:true, tag:"setting", txt:"client_name — type: string, required, description: “Client name or start of name, e.g. 'Dupont' »",
+   why:"✅ Precise type, obligatory, described with an example. The model will know exactly what to provide."},
+  {id:'p2',slot:'params',good:true, tag:"setting", txt:"include_balance — type: boolean, optional, description: “Include the balance in the record (default: true)”",
+   why:"✅ Optional parameter well typed and documented with its default value."},
+  {id:'p3',slot:'params',good:false,tag:"setting", txt:"q — type: string (without description, without required)",
+   why:"❌ “q” of what? Without descriptions or requirements, the model guesses — and sometimes guesses wrong. Each parameter deserves its own description: prompts everywhere."},
+  {id:'p4',slot:'params',good:false,tag:"setting", txt:"query_sql — type: string, description: “Free SQL query to execute on the database”",
+   why:"🚨 Time bomb: free SQL (Structured Query Language) = injection, leak, deletion. Frontal violation of least privilege. Restricted perimeter, always."}
 ];
 const palette=document.getElementById('palette');
 const slots=document.querySelectorAll('.slot');
@@ -409,11 +422,11 @@ slots.forEach(sl=>{
     const p=PIECES.find(x=>x.id===id); if(!p) return;
     const key=sl.dataset.slot;
     if(p.slot!==key){
-      flashVerdict('ko','⚠️ Cette pièce est un(e) <b>'+p.tag+'</b> — elle ne va pas dans cet emplacement. Regardez son étiquette.');
+      flashVerdict('ko',"⚠️ This part is a <b>"+p.tag+"</b> — it does not go to this location. Look at its label.");
       return;
     }
     if((key==='name'||key==='desc') && placed[key].length>=1){
-      flashVerdict('ko','Un seul '+key+' par outil : retirez d’abord la pièce en place (✕).');
+      flashVerdict('ko',"Only one "+key+" by tool: first remove the part in place (✕).");
       return;
     }
     placed[key].push(id); renderAll();
@@ -426,43 +439,43 @@ function flashVerdict(cls,msg){
 document.getElementById('btnCheckSchema').addEventListener('click',()=>{
   const all=[...placed.name,...placed.desc,...placed.params].map(id=>PIECES.find(p=>p.id===id));
   if(!placed.name.length||!placed.desc.length||!placed.params.length){
-    flashVerdict('ko','⛔ Définition incomplète : il faut un <b>name</b>, une <b>description</b> et au moins un <b>paramètre</b>.');
+    flashVerdict('ko',"⛔ Incomplete definition: you need a <b>name </b>, a <b>description </b> and at least one <b>parameter </b>.");
     return;
   }
   const bad=all.filter(p=>!p.good);
   if(bad.length){
-    flashVerdict('ko','❌ <b>'+bad.length+' pièce(s) problématique(s)</b> dans votre définition :<br>'+
+    flashVerdict('ko','❌ <b>'+bad.length+" problematic part(s)</b> in your definition:<br>"+
       bad.map(p=>'• <em>'+esc(p.txt.slice(0,60))+'…</em><br>&nbsp;&nbsp;'+p.why).join('<br>'));
     return;
   }
   const hasRequired=placed.params.some(id=>PIECES.find(p=>p.id===id).txt.includes('required'));
   if(!hasRequired){
-    flashVerdict('ko','⚠️ Presque ! Aucun paramètre obligatoire (<code>required</code>) : le modèle pourrait appeler l’outil sans rien fournir.');
+    flashVerdict('ko',"⚠️ Almost! No required parameters (<code>required </code>): the model could call the tool without providing anything.");
     return;
   }
-  flashVerdict('ok','🎉 <b>Définition exemplaire !</b> Nom limpide (verbe + objet), description-prompt complète avec cas limites (homonymes, client introuvable), paramètres typés et documentés, aucun secret exposé, périmètre restreint. Les trois règles sont respectées : une chose, nom clair, cas limites documentés.');
+  flashVerdict('ok',"🎉 <b>Exemplary definition!</b> Clear name (verb + object), complete prompt description with borderline cases (homonyms, client not found), parameters typed and documented, no secrets exposed, restricted scope. The three rules are respected: one thing, clear name, documented borderline cases.");
 });
 function renderAll(){renderPalette();renderSlots();}
 renderAll();
 
 /* ================= SECURITY CHECKLIST ================= */
 const CHECKS=[
-  {t:'1. Le modèle n’exécute rien : tout appel passe par mon code',
-   w:'Le fondement de tout. Le modèle émet un bloc tool_use (du JSON) ; c’est votre code qui décide, exécute, journalise. Si un composant permet au modèle d’exécuter directement quoi que ce soit, arrêtez tout.'},
-  {t:'2. Moindre privilège : cet outil est-il strictement nécessaire à cet agent ?',
-   w:'Chaque outil non exposé est une catégorie entière d’incidents rendue impossible. Un agent de consultation n’a pas besoin d’outils d’écriture. Posez la question pour CHAQUE outil, pas pour l’ensemble.'},
-  {t:'3. Lecture et écriture sont des outils séparés',
-   w:'chercher_client (lecture) et modifier_client (écriture) doivent être deux outils distincts : cela permet d’exposer l’un sans l’autre, et de mettre des garde-fous différents (l’écriture exige plus de validation).'},
-  {t:'4. Périmètre restreint : pas d’outil générique (SQL libre, shell, « fait tout »)',
-   w:'Un outil executer_sql qui accepte une requête libre = injection, fuite de données, suppression accidentelle. Préférez chercher_commande(numero_client) : un périmètre étroit et prévisible.'},
-  {t:'5. Validation côté code de CHAQUE paramètre (le schéma ne suffit pas)',
-   w:'Le JSON Schema contraint la FORME (« c’est un nombre ») ; votre code doit contraindre le FOND (« le montant est dans les bornes », « cet utilisateur a le droit d’accéder à CE client »). Les paramètres émis par le modèle sont des données NON fiables : requêtes paramétrées, jamais de concaténation.'},
-  {t:'6. Aucun secret (clé API, mot de passe) ne transite par le modèle',
-   w:'Tout ce qui entre dans le contexte du modèle (descriptions d’outils, prompts, tool_results) peut ressortir dans une réponse. Les clés restent côté code, dans un gestionnaire de secrets. Une clé dans une description d’outil = faute grave.'},
-  {t:'7. Confirmation humaine pour toute action irréversible',
-   w:'Envoi d’e-mail, paiement, suppression : l’agent PROPOSE, l’humain CONFIRME (human-in-the-loop, humain dans la boucle). C’est aussi la meilleure défense contre l’injection de prompt : même un modèle manipulé ne peut pas franchir la confirmation.'},
-  {t:'8. Journalisation exhaustive de chaque tool_use et tool_result',
-   w:'Qui, quoi, quand, avec quels paramètres, avec quel résultat. C’est votre boîte noire d’avion : indispensable pour l’audit, le débogage et la conformité. Sans logs, un incident est invisible et irréproductible.'}
+  {t:"1. The model does not execute anything: any call goes through my code",
+   w:"The foundation of everything. The model emits a tool_use block (JSON); it’s your code that decides, executes, logs. If a component allows the model to directly execute anything, stop everything."},
+  {t:"2. Least privilege: is this tool strictly necessary for this agent?",
+   w:"Every unexposed tool is an entire category of incident made impossible. A consultation agent does not need writing tools. Ask for EACH tool, not the whole thing."},
+  {t:"3. Reading and writing are separate tools",
+   w:"search_client (read) and modify_client (write) must be two distinct tools: this allows you to expose one without the other, and to put different safeguards (writing requires more validation)."},
+  {t:"4. Restricted scope: no generic tool (free SQL, shell, “does everything”)",
+   w:"An executer_sql tool that accepts a free query = injection, data leak, accidental deletion. Prefer to search_order(customer_number): a narrow and predictable scope."},
+  {t:"5. Code side validation of EACH parameter (the diagram is not enough)",
+   w:"The JSON Schema constrains the FORM (“it’s a number”); your code must constrain the BACKGROUND (“the amount is within the limits”, “this user has the right to access THIS client”). The parameters emitted by the model are UNreliable data: parameterized queries, never concatenation."},
+  {t:"6. No secrets (API key, password) pass through the model",
+   w:"Anything that goes into the context of the model (tool descriptions, prompts, tool_results) can come out in a response. The keys remain on the code side, in a secrets manager. A key in a tool description = serious error."},
+  {t:"7. Human confirmation for any irreversible action",
+   w:"Sending e-mail, payment, deletion: the agent PROPOSES, the human CONFIRMS (human-in-the-loop, human in the loop). This is also the best defense against prompt injection: even a manipulated model cannot pass confirmation."},
+  {t:"8. Exhaustive logging of each tool_use and tool_result",
+   w:"Who, what, when, with what parameters, with what result. It’s your airplane black box: essential for auditing, debugging and compliance. Without logs, an incident is invisible and irreproducible."}
 ];
 const chkList=document.getElementById('chkList');
 CHECKS.forEach((c,i)=>{
@@ -477,10 +490,10 @@ function updateScore(){
   document.getElementById('scoreTxt').textContent=n+' / '+CHECKS.length;
   document.getElementById('scoreFill').style.width=(n/CHECKS.length*100)+'%';
   const msg=document.getElementById('scoreMsg');
-  if(n===0) msg.textContent='Aucun contrôle validé. Cet outil ne doit PAS partir en production.';
-  else if(n<4) msg.textContent='⚠️ Blindage insuffisant : les fondations manquent encore (principe fondamental, moindre privilège).';
-  else if(n<8) msg.textContent='🟡 En bonne voie — mais un seul contrôle manquant peut suffire à un incident. Complétez la liste.';
-  else msg.textContent='🟢 Check-list complète ! Cet outil respecte le modèle de sécurité : le modèle demande, votre code contrôle. Refaites l’exercice pour chaque nouvel outil.';
+  if(n===0) msg.textContent="No validated controls. This tool should NOT go into production.";
+  else if(n<4) msg.textContent="⚠️ Insufficient shielding: the foundations are still missing (fundamental principle, least privilege).";
+  else if(n<8) msg.textContent="🟡 On track — but just one missing check can be enough to cause an incident. Complete the list.";
+  else msg.textContent="🟢 Complete checklist! This tool respects the security model: the model requests, your code controls. Repeat the exercise for each new tool.";
 }
 </script>
 </body>

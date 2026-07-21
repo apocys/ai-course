@@ -82,20 +82,23 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   <a class="src" href="/en/intermediate/session-01/doc-prof/guide.md">📄 Source .md</a>
 </div>
 <div class="content">
-<h1>Teacher Guide — Session 1: Fundamentals: Transformers&amp;Tokenization</h1>
-<p><strong>Program :</strong>Applied AI — Intermediate Level<strong>Instructor:</strong>Yann Isola<strong>Duration :</strong>2 hours (120 minutes)<strong>Module covered:</strong>Module 1 — Foundations</p>
+<h1>Teacher Guide — Session 1: Fundamentals: Transformers &amp; Tokenization</h1>
+<p><strong>Program :</strong> Applied AI — Intermediate Level
+<strong>Instructor:</strong> Yann Isola
+<strong>Duration :</strong> 2 hours (120 minutes)
+<strong>Module covered:</strong> Module 1 — Foundations</p>
 <hr>
 <h2>1. Session overview</h2>
 <h3>Educational objectives</h3>
 <p>At the end of this session, each participant should be able to:</p>
 <ol>
-<li><strong>Situating transformers in the history of AI</strong>: explain the transition from rule-based systems → classic machine learning → deep learning → transformers (2017).</li>
-<li><strong>Explain tokenization</strong>: understand that a model reads fragments of ~3-4 characters (“tokens”), and not words, and deduce why certain surprising failures occur (e.g.: counting the letters of a word).</li>
-<li><strong>Describe embeddings</strong>: each token becomes a vector; close meanings occupy close positions (“king − man + woman ≈ queen”).</li>
-<li><strong>Explain the attention mechanism</strong>: each token dynamically evaluates the relevance of all other tokens.</li>
-<li><strong>Describe the training pipeline</strong>: pre-training (university) → post-training / RLHF (finishing school) → fine-tuning (company integration).</li>
-<li><strong>Distinguish training and inference</strong>: understand that inference speed is limited by memory bandwidth, not computing power.</li>
-<li><strong>Understanding scaling laws</strong>: Performance gains are predictable with more data, calculation and parameters.</li>
+<li><strong>Situating transformers in the history of AI </strong> : explain the transition from rule-based systems → classic machine learning → deep learning → transformers (2017).</li>
+<li><strong>Explain tokenization </strong> : understand that a model reads fragments of ~3-4 characters (“tokens”), and not words, and deduce why certain surprising failures occur (e.g.: counting the letters of a word).</li>
+<li><strong>Describe embeddings </strong> : each token becomes a vector; close meanings occupy close positions (“king − man + woman ≈ queen”).</li>
+<li><strong>Explain the attention mechanism </strong> : each token dynamically evaluates the relevance of all other tokens.</li>
+<li><strong>Describe the training pipeline </strong> : pre-training (university) → post-training / RLHF (finishing school) → fine-tuning (company integration).</li>
+<li><strong>Distinguish training and inference </strong> : understand that inference speed is limited by memory bandwidth, not computing power.</li>
+<li><strong>Understanding scaling laws </strong> : Performance gains are predictable with more data, calculation and parameters.</li>
 </ol>
 <h3>Prerequisites</h3>
 <ul>
@@ -105,11 +108,11 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </ul>
 <h3>Necessary equipment</h3>
 <ul>
-<li>Video projector + session slides (see<code>slides/slides.md</code>).</li>
-<li>Interactive web page (<code>webpage/index.html</code>) — works offline, open in a modern browser.</li>
+<li>Video projector + session slides (see <code>slides/slides.md </code>).</li>
+<li>Interactive web page (<code>webpage/index.html </code>) — works offline, open in a modern browser.</li>
 <li>Ideally: each participant with a laptop or smartphone for practical exercises.</li>
-<li>Worksheets printed or shared digitally (<code>exercises/exercises.md</code>).</li>
-<li>End of session quiz (<code>quiz/quiz.md</code>).</li>
+<li>Worksheets printed or shared digitally (<code>exercises/exercises.md </code>).</li>
+<li>End of session quiz (<code>quiz/quiz.md </code>).</li>
 </ul>
 <h3>Central message of the session</h3>
 <blockquote>
@@ -137,25 +140,25 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <td>0:05 – 0:18</td>
 <td>13 mins</td>
-<td><strong>Part A — History: from rules to transformers</strong></td>
+<td><strong>Part A — History: from rules to transformers </strong></td>
 <td>Slides 3–7</td>
 </tr>
 <tr>
 <td>0:18 – 0:38</td>
 <td>20 mins</td>
-<td><strong>Part B — Tokenization</strong></td>
+<td><strong>Part B — Tokenization </strong></td>
 <td>Slides 8–12 + web demo</td>
 </tr>
 <tr>
 <td>0:38 – 0:47</td>
 <td>9 mins</td>
-<td><strong>Exercise 1: Exploring tokenization</strong></td>
+<td><strong>Exercise 1: Exploring tokenization </strong></td>
 <td>Worksheet</td>
 </tr>
 <tr>
 <td>0:47 – 1:00</td>
 <td>13 mins</td>
-<td><strong>Part C — Embeddings</strong></td>
+<td><strong>Part C — Embeddings </strong></td>
 <td>Slides 13–16 + web demo</td>
 </tr>
 <tr>
@@ -167,19 +170,19 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <td>1:05 – 1:19</td>
 <td>14 mins</td>
-<td><strong>Part D — Caution</strong></td>
+<td><strong>Part D — Caution </strong></td>
 <td>Slides 17–20 + web demo</td>
 </tr>
 <tr>
 <td>1:19 – 1:25</td>
 <td>6 mins</td>
-<td><strong>Exercise 2: The game of analogies</strong></td>
+<td><strong>Exercise 2: The game of analogies </strong></td>
 <td>Worksheet</td>
 </tr>
 <tr>
 <td>1:25 – 1:39</td>
 <td>14 mins</td>
-<td><strong>Part E — Training pipeline&amp;inference</strong></td>
+<td><strong>Part E — Training pipeline &amp; inference </strong></td>
 <td>Slides 21–25</td>
 </tr>
 <tr>
@@ -191,7 +194,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <td>1:49 – 1:53</td>
 <td>4 mins</td>
-<td><strong>Part F — Scaling laws</strong></td>
+<td><strong>Part F — Scaling laws </strong></td>
 <td>Slides 26–27</td>
 </tr>
 <tr>
@@ -202,128 +205,134 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>Flexibility rating:</strong>If you fall behind, Exercise 2 can be shortened to 5 minutes (do only 2 analogies as a group) and Exercise 3 becomes homework. Part E-bis can be compressed to 6 minutes (points 1, 4, 7 and 8 only). NEVER sacrifice Part E (training pipeline): this is the part most reused in subsequent sessions.</p>
+<p><strong>Flexibility rating:</strong> If you fall behind, Exercise 2 can be shortened to 5 minutes (do only 2 analogies as a group) and Exercise 3 becomes homework. Part E-bis can be compressed to 6 minutes (points 1, 4, 7 and 8 only). NEVER sacrifice Part E (training pipeline): this is the part most reused in subsequent sessions.</p>
 <hr>
 <h2>3. Detailed teaching notes by sequence</h2>
 <h3>0:00 – 0:05 | Reception and framing</h3>
 <p><strong>What to say:</strong></p>
 <ul>
 <li>Welcome. Present the contract for the session: “In 2 hours, you will be able to explain to a colleague how a language model really works — without magic, without unnecessary jargon. »</li>
-<li>Announce the golden rule of the course:<strong>each acronym will be explained</strong>. If a participant hears a term that is not explained, they have the right (and duty) to raise their hand.</li>
+<li>Announce the golden rule of the course: <strong>each acronym will be explained </strong>. If a participant hears a term that is not explained, they have the right (and duty) to raise their hand.</li>
 </ul>
-<p><strong>Point of attention:</strong>quickly assess the level of the room. Ask by show of hands: “Who uses an AI assistant at least once a week?” » This allows you to calibrate the examples.</p>
+<p><strong>Point of attention:</strong> quickly assess the level of the room. Ask by show of hands: “Who uses an AI assistant at least once a week?” » This allows you to calibrate the examples.</p>
 <hr>
 <h3>0:05 – 0:18 | Part A — History: from rules to transformers</h3>
-<p><strong>Key concepts:</strong>rule-based systems → classic ML (Machine Learning) → deep learning → transformers (2017).</p>
+<p><strong>Key concepts:</strong> rule-based systems → classic ML (Machine Learning) → deep learning → transformers (2017).</p>
 <p><strong>What to say - the narrative framework in 4 eras:</strong></p>
 <ol>
 <li>
-<p><strong>The period era (1950s–1990s).</strong>“We believed that it was enough to write all the rules by hand. Concrete example: a rules-based spam filter — “if the email contains the word FREE in capital letters, it’s spam”. Problem: Spammers write “GR4TUIT” and the rule fails. Handwritten rules don’t scale. »</p>
+<p><strong>The period era (1950s–1990s).</strong> “We believed that it was enough to write all the rules by hand. Concrete example: a rules-based spam filter — “if the email contains the word FREE in capital letters, it’s spam”. Problem: Spammers write “GR4TUIT” and the rule fails. Handwritten rules don’t scale. »</p>
 </li>
 <li>
-<p><strong>Classical machine learning (1990s–2010s).</strong>“Change of philosophy: instead of writing the rules, we show examples and the machine discovers the rules itself. The spam filter learns from 100,000 emails labeled “spam/not spam”. But a human must still choose the characteristics to observe (word frequency, presence of links, etc.). »</p>
+<p><strong>Classical machine learning (1990s–2010s).</strong> “Change of philosophy: instead of writing the rules, we show examples and the machine discovers the rules itself. The spam filter learns from 100,000 emails labeled “spam/not spam”. But a human must still choose the characteristics to observe (word frequency, presence of links, etc.). »</p>
 </li>
 <li>
-<p><strong>Deep learning (2012–2017).</strong>“Deep neural networks learn themselves which features to observe. 2012: AlexNet crushes the ImageNet image recognition competition. But for language, a problem persists: the networks of the time (RNN — Recurrent Neural Networks) read the text word by word, sequentially, and “forget” the beginning of long sentences. And they are slow to train, because they are impossible to parallelize. »</p>
+<p><strong>Deep learning (2012–2017).</strong> “Deep neural networks learn themselves which features to observe. 2012: AlexNet crushes the ImageNet image recognition competition. But for language, a problem persists: the networks of the time (RNN — Recurrent Neural Networks) read the text word by word, sequentially, and “forget” the beginning of long sentences. And they are slow to train, because they are impossible to parallelize. »</p>
 </li>
 <li>
-<p><strong>The Transformers (2017).</strong>“A Google research article titled<em>Attention Is All You Need</em>(“Attention is all you need”) proposes an architecture that solves both problems at once: (a) the attention mechanism allows each word to “look” at all the other words in the sentence, even very distant ones — no more forgetting; (b) everything is calculated in parallel — thousands of graphics processors (GPUs — Graphics Processing Units) can be used at the same time. It is this parallelization that has allowed the explosion in the size of the models. »</p>
+<p><strong>The Transformers (2017).</strong> “A Google research article titled <em>Attention Is All You Need </em> (“Attention is all you need”) proposes an architecture that solves both problems at once: (a) the attention mechanism allows each word to “look” at all the other words in the sentence, even very distant ones — no more forgetting; (b) everything is calculated in parallel — thousands of graphics processors (GPUs — Graphics Processing Units) can be used at the same time. It is this parallelization that has allowed the explosion in the size of the models. »</p>
 </li>
 </ol>
 <p><strong>To emphasize (write it on the board):</strong></p>
 <blockquote>
 <p>Transformers = attention (long memory) + parallelism (hardware scaling)</p>
 </blockquote>
-<p><strong>Frequently asked question #1:</strong> <em>“Why is it called “transform”? »</em>Answer: The name comes from the 2017 article — the architecture “transforms” an input sequence into an output sequence. No connection with the robots in the film. Anecdote that relaxes the room.</p>
-<p><strong>Frequently asked question #2:</strong> <em>“ChatGPT, is it a transformer? »</em>Answer: yes. GPT stands for Generative Pre-trained Transformer. The “T” is in the name. Claude, Gemini, Grok, Muse Spark (ex-Llama): all transformers, with variations. ⚠ Model names change quickly (in July 2026: GPT-5.6, Grok 4.5, Muse Spark 1.1, etc.) — what doesn't change is the transformative architecture under the hood.</p>
+<p><strong>Frequently asked question #1:</strong> <em>“Why is it called “transform”? »</em>
+Answer: The name comes from the 2017 article — the architecture “transforms” an input sequence into an output sequence. No connection with the robots in the film. Anecdote that relaxes the room.</p>
+<p><strong>Frequently asked question #2:</strong> <em>“ChatGPT, is it a transformer? »</em>
+Answer: yes. GPT stands for Generative Pre-trained Transformer. The “T” is in the name. Claude, Gemini, Grok, Muse Spark (ex-Llama): all transformers, with variations. ⚠ Model names change quickly (in July 2026: GPT-5.6, Grok 4.5, Muse Spark 1.1, etc.) — what doesn't change is the transformative architecture under the hood.</p>
 <p><strong>Transition to Part B:</strong></p>
 <blockquote>
-<p>“Very well, now we know<em>When</em>And<em>Why</em>the transformers have arrived. But concretely, when you type a sentence in ChatGPT, what is the very first thing that happens? The model does not read your words. He doesn't even read your letters. He reads something else. Here we go for tokenization. »</p>
+<p>“Very well, now we know <em>When </em> And <em>Why </em> the transformers have arrived. But concretely, when you type a sentence in ChatGPT, what is the very first thing that happens? The model does not read your words. He doesn't even read your letters. He reads something else. Here we go for tokenization. »</p>
 </blockquote>
 <hr>
 <h3>0:18 – 0:38 | Part B — Tokenization</h3>
-<p><strong>Key concept:</strong>the model cuts the text into<em>tokens</em>— fragments of around 3 to 4 characters on average (⚠ indicative average for English; in French, often a little more tokens per word). They are neither words nor letters.</p>
+<p><strong>Key concept:</strong> the model cuts the text into <em>tokens </em> — fragments of around 3 to 4 characters on average (⚠ indicative average for English; in French, often a little more tokens per word). They are neither words nor letters.</p>
 <p><strong>What to say:</strong></p>
 <ol>
 <li>
-<p><strong>Definition by example.</strong>Show the web demo (“Tokenizer” tab). Type live:<code>L'intelligence artificielle transforme nos métiers.</code>Show the colored cutout. Point out that “intelligence” may be cut into several pieces, while “the” or “our” fits into a single token.</p>
+<p><strong>Definition by example.</strong> Show the web demo (“Tokenizer” tab). Type live: <code>L'intelligence artificielle transforme nos métiers.</code> Show the colored cutout. Point out that “intelligence” may be cut into several pieces, while “the” or “our” fits into a single token.</p>
 </li>
 <li>
-<p><strong>Why tokens and not words?</strong>“Two reasons. One: vocabulary. There are millions of words, proper nouns, typos, made-up words — it's impossible to store them all. With ~100,000 fragments (⚠ order of magnitude, varies depending on the model), we can reconstruct any text, even “Schtroumpfissime” or “COVID-19”. Two: efficiency. Frequent words become a single token, rare words are assembled from fragments. It's like Lego: few basic bricks, infinite constructions. »</p>
+<p><strong>Why tokens and not words?</strong> “Two reasons. One: vocabulary. There are millions of words, proper nouns, typos, made-up words — it's impossible to store them all. With ~100,000 fragments (⚠ order of magnitude, varies depending on the model), we can reconstruct any text, even “Schtroumpfissime” or “COVID-19”. Two: efficiency. Frequent words become a single token, rare words are assembled from fragments. It's like Lego: few basic bricks, infinite constructions. »</p>
 </li>
 <li>
-<p><strong>Why not letters?</strong>“It would be possible, but the sequences would become very long (a sentence of 50 words = ~300 letters = ~300 calculation steps instead of ~70 tokens). Tokens are the compromise between manageable vocabulary and short sequences. »</p>
+<p><strong>Why not letters?</strong> “It would be possible, but the sequences would become very long (a sentence of 50 words = ~300 letters = ~300 calculation steps instead of ~70 tokens). Tokens are the compromise between manageable vocabulary and short sequences. »</p>
 </li>
 <li>
-<p><strong>The Crucial Point — Bizarre Failures Explained.</strong>This is THE “aha” moment of the game. “Ask a model:<em>how many “r”s in the word “strawberry”?</em>Models are regularly wrong. For what ? Because the model never sees s-t-r-a-w-b-e-r-r-y. Maybe he sees [str][aw][berry] — three opaque blocks. Asking it to count the letters is like asking you to count the “r”s in a word written in Chinese characters: you see the blocks, not the internal letters. » Same logic for: reversing a word, word games letter by letter, arithmetic on long numbers (cut into arbitrary tokens).</p>
+<p><strong>The Crucial Point — Bizarre Failures Explained.</strong> This is THE “aha” moment of the game. “Ask a model: <em>how many “r”s in the word “strawberry”?</em> Models are regularly wrong. For what ? Because the model never sees s-t-r-a-w-b-e-r-r-y. Maybe he sees [str][aw][berry] — three opaque blocks. Asking it to count the letters is like asking you to count the “r”s in a word written in Chinese characters: you see the blocks, not the internal letters. » Same logic for: reversing a word, word games letter by letter, arithmetic on long numbers (cut into arbitrary tokens).</p>
 </li>
 </ol>
-<p><strong>Additional example to give orally:</strong>the dates. “2024” can be a unique token, but “20241231” will be split arbitrarily — hence surprising errors when manipulating strings of numbers.</p>
-<p><strong>Frequently asked question #3:</strong> <em>“So the model is bad at spelling? »</em>Answer: no — he has seen so much text that he statistically knows the spelling of the words. But tasks that require<em>view letters individually</em>(count, reverse, spell backwards) are structurally difficult. Important nuance: recent models sometimes get around the problem by “reasoning” step by step, by first spelling the word. The structural limitation remains, circumvention strategies are improving. (⚠ state of models subject to change)</p>
-<p><strong>Frequently asked question #4:</strong> <em>“Does French consume more tokens than English? »</em>Answer: yes, generally — tokenizers are mostly optimized for English. The same text in French can cost ~1.2 to 2x more tokens (⚠ depends on the tokenizer and evolves). Practical consequence: API cost and context window consumed faster in French.</p>
+<p><strong>Additional example to give orally:</strong> the dates. “2024” can be a unique token, but “20241231” will be split arbitrarily — hence surprising errors when manipulating strings of numbers.</p>
+<p><strong>Frequently asked question #3:</strong> <em>“So the model is bad at spelling? »</em>
+Answer: no — he has seen so much text that he statistically knows the spelling of the words. But tasks that require <em>view letters individually </em> (count, reverse, spell backwards) are structurally difficult. Important nuance: recent models sometimes get around the problem by “reasoning” step by step, by first spelling the word. The structural limitation remains, circumvention strategies are improving. (⚠ state of models subject to change)</p>
+<p><strong>Frequently asked question #4:</strong> <em>“Does French consume more tokens than English? »</em>
+Answer: yes, generally — tokenizers are mostly optimized for English. The same text in French can cost ~1.2 to 2x more tokens (⚠ depends on the tokenizer and evolves). Practical consequence: API cost and context window consumed faster in French.</p>
 <p><strong>Transition to Exercise 1:</strong></p>
 <blockquote>
 <p>“Enough theory — now you're going to play with a tokenizer yourselves and see these oddities with your own eyes. »</p>
 </blockquote>
 <hr>
 <h3>0:38 – 0:47 | Exercise 1 — Exploring tokenization</h3>
-<p>See the worksheet (<code>exercises/exercises.md</code>, Exercise 1). Participants use the web demo (“Tokenizer” tab) or an online tokenizer.</p>
+<p>See the worksheet (<code>exercises/exercises.md </code>, Exercise 1). Participants use the web demo (“Tokenizer” tab) or an online tokenizer.</p>
 <p><strong>Role of the instructor during the exercise:</strong></p>
 <ul>
 <li>Circulate around the room. Typical blocks: “I don’t see a difference” → suggest testing rare vs. frequent words, numbers, words with mistakes.</li>
 <li>At 8 minutes, do a 2-minute pool session: ask 2–3 participants their most surprising discovery.</li>
 </ul>
-<p><strong>Expected restitution:</strong>frequent words = 1 token; rare words = several tokens; numbers and typos blow up the token count.</p>
+<p><strong>Expected restitution:</strong> frequent words = 1 token; rare words = several tokens; numbers and typos blow up the token count.</p>
 <hr>
 <h3>0:47 – 1:00 | Part C — Embeddings</h3>
-<p><strong>Key concept:</strong>each token is converted into a vector (a list of numbers). Tokens of close meaning occupy close positions in this space. Meaning becomes geometry.</p>
+<p><strong>Key concept:</strong> each token is converted into a vector (a list of numbers). Tokens of close meaning occupy close positions in this space. Meaning becomes geometry.</p>
 <p><strong>What to say:</strong></p>
 <ol>
 <li>
-<p><strong>The problem to be solved.</strong>“Computers don't calculate with words, only with numbers. It is therefore necessary to convert each token into numbers. But not just any way: we want the conversion<em>preserve the meaning</em>. »</p>
+<p><strong>The problem to be solved.</strong> “Computers don't calculate with words, only with numbers. It is therefore necessary to convert each token into numbers. But not just any way: we want the conversion <em>preserve the meaning </em>. »</p>
 </li>
 <li>
-<p><strong>The map analogy.</strong>“Imagine a geography map where we place words instead of cities. “Cat” and “dog” would be neighbors, like Lyon and Villeurbanne. “Cat” and “carburetor” would be poles apart. An embedding is exactly that: an address in a space of meaning. Except that space does not have 2 dimensions like a map, but hundreds or even thousands (⚠ order of magnitude depending on the models). Each dimension captures a nuance: animate/inanimate, masculine/feminine, concrete/abstract, technical/everyday…”</p>
+<p><strong>The map analogy.</strong> “Imagine a geography map where we place words instead of cities. “Cat” and “dog” would be neighbors, like Lyon and Villeurbanne. “Cat” and “carburetor” would be poles apart. An embedding is exactly that: an address in a space of meaning. Except that space does not have 2 dimensions like a map, but hundreds or even thousands (⚠ order of magnitude depending on the models). Each dimension captures a nuance: animate/inanimate, masculine/feminine, concrete/abstract, technical/everyday…”</p>
 </li>
 <li>
-<p><strong>The famous demonstration: king − man + woman ≈ queen.</strong>“As they are numbers, we can do arithmetic on the MEANING. Take the “king” vector, remove the “man” vector, add the “woman” vector: you land near the “queen” vector. The direction “masculine → feminine” is a coherent arrow in space. Same: Paris − France + Italy ≈ Rome. The “capital of” relation is also a geometric direction. » Insist: this result comes from work on word embeddings (word2vec, 2013) and illustrates the general principle — in modern transformers, the embeddings are contextual and richer, but the intuition remains valid.</p>
+<p><strong>The famous demonstration: king − man + woman ≈ queen.</strong> “As they are numbers, we can do arithmetic on the MEANING. Take the “king” vector, remove the “man” vector, add the “woman” vector: you land near the “queen” vector. The direction “masculine → feminine” is a coherent arrow in space. Same: Paris − France + Italy ≈ Rome. The “capital of” relation is also a geometric direction. » Insist: this result comes from work on word embeddings (word2vec, 2013) and illustrates the general principle — in modern transformers, the embeddings are contextual and richer, but the intuition remains valid.</p>
 </li>
 <li>
-<p><strong>Where do these positions come from?</strong>“No one placed them by hand. They emerge from training: words that appear in the same contexts end up being neighbors. “We recognize a word by its associations” – that’s literally the principle (distributional hypothesis in linguistics). »</p>
+<p><strong>Where do these positions come from?</strong> “No one placed them by hand. They emerge from training: words that appear in the same contexts end up being neighbors. “We recognize a word by its associations” – that’s literally the principle (distributional hypothesis in linguistics). »</p>
 </li>
 <li>
-<p><strong>Web demo.</strong>Open the “Embedding space” tab: show the three clouds (animals, colors, professions). Drag the view, hover over the points. Point out that “veterinarian” sits between the professions cloud and the animals cloud — embeddings capture multiple memberships.</p>
+<p><strong>Web demo.</strong> Open the “Embedding space” tab: show the three clouds (animals, colors, professions). Drag the view, hover over the points. Point out that “veterinarian” sits between the professions cloud and the animals cloud — embeddings capture multiple memberships.</p>
 </li>
 </ol>
-<p><strong>Frequently asked question #5:</strong> <em>“Is it like a thesaurus? »</em>Answer: more powerful. A thesaurus is binary (synonymous or not). The space of embeddings is continuous: it captures degrees of proximity, directions of meaning (genre, time, size, etc.), and relationships that no dictionary lists (“Paris is to France what Rome is to Italy”).</p>
-<p><strong>Professional application to mention (prepares for future sessions):</strong>“Semantic search in business works like this: we convert your documents AND your question into embeddings, then we look for documents whose vector is close to that of the question — even if they do not use any words in common. Searching for “billing problem” finds a document that says “payment anomaly”. This is the basis of RAG (Retrieval-Augmented Generation), which we will see in detail in a dedicated session. »</p>
+<p><strong>Frequently asked question #5:</strong> <em>“Is it like a thesaurus? »</em>
+Answer: more powerful. A thesaurus is binary (synonymous or not). The space of embeddings is continuous: it captures degrees of proximity, directions of meaning (genre, time, size, etc.), and relationships that no dictionary lists (“Paris is to France what Rome is to Italy”).</p>
+<p><strong>Professional application to mention (prepares for future sessions):</strong> “Semantic search in business works like this: we convert your documents AND your question into embeddings, then we look for documents whose vector is close to that of the question — even if they do not use any words in common. Searching for “billing problem” finds a document that says “payment anomaly”. This is the basis of RAG (Retrieval-Augmented Generation), which we will see in detail in a dedicated session. »</p>
 <p><strong>Transition to break:</strong></p>
 <blockquote>
 <p>“Let’s recap: the text is divided into tokens, each token becomes a point in a space of meaning. But an isolated point is not enough — “avocado” the fruit and “avocado” the profession, same word, different meanings. How does the model decide? Answer in 5 minutes, after the break: this is the attention mechanism. »</p>
 </blockquote>
 <hr>
 <h3>1:05 – 1:19 | Part D — Caution</h3>
-<p><strong>Key concept:</strong>each token dynamically evaluates the relevance of all other tokens in the context, and adjusts its representation accordingly.</p>
+<p><strong>Key concept:</strong> each token dynamically evaluates the relevance of all other tokens in the context, and adjusts its representation accordingly.</p>
 <p><strong>What to say:</strong></p>
 <ol>
 <li>
-<p><strong>The problem of ambiguity.</strong>Write on the board: “The avocado eats an avocado. » “The word “lawyer” appears twice — a profession, a fruit. How does the model know? Thanks to the context: “eat” points to the fruit for the second, “L” + subject position points to the person for the first. Attention is the mechanism that formalizes this “look towards the context”. »</p>
+<p><strong>The problem of ambiguity.</strong> Write on the board: “The avocado eats an avocado. » “The word “lawyer” appears twice — a profession, a fruit. How does the model know? Thanks to the context: “eat” points to the fruit for the second, “L” + subject position points to the person for the first. Attention is the mechanism that formalizes this “look towards the context”. »</p>
 </li>
 <li>
-<p><strong>Intuitive mechanics.</strong>“For each token, the model asks the question:<em>what other tokens in the sentence help me clarify my meaning here, now?</em>Each token distributes “attention weights” — a percentage of importance — over all other tokens. Then it updates its own representation by mixing the information from the tokens deemed relevant. And this is done in parallel for all the tokens, over dozens of successive layers. »</p>
+<p><strong>Intuitive mechanics.</strong> “For each token, the model asks the question: <em>what other tokens in the sentence help me clarify my meaning here, now?</em> Each token distributes “attention weights” — a percentage of importance — over all other tokens. Then it updates its own representation by mixing the information from the tokens deemed relevant. And this is done in parallel for all the tokens, over dozens of successive layers. »</p>
 </li>
 <li>
-<p><strong>The example of the pronoun.</strong>" Sentence :<em>The trophy does not fit in the suitcase because it is too big.</em>— “he” designates what? The trophy. Change “large” to “small”:<em>because she is too small</em>— now it’s the suitcase. Solving “he/she” requires weighing the entire context. This is exactly what attention does, and this is what pre-2017 architectures missed on long sentences. »</p>
+<p><strong>The example of the pronoun.</strong> " Sentence : <em>The trophy does not fit in the suitcase because it is too big.</em> — “he” designates what? The trophy. Change “large” to “small”: <em>because she is too small </em> — now it’s the suitcase. Solving “he/she” requires weighing the entire context. This is exactly what attention does, and this is what pre-2017 architectures missed on long sentences. »</p>
 </li>
 <li>
-<p><strong>Web demo.</strong>“Attention” tab: Show the heat map on the example sentence. Point out the dark boxes: “he” looks strongly towards “trophy”. Click on different words to visualize their distribution of attention.</p>
+<p><strong>Web demo.</strong> “Attention” tab: Show the heat map on the example sentence. Point out the dark boxes: “he” looks strongly towards “trophy”. Click on different words to visualize their distribution of attention.</p>
 </li>
 <li>
-<p><strong>Link to Part A.</strong>“Remember the table:<em>attention = long memory, parallelism = scale</em>. You have just seen long memory in action. And as each token calculates its attention independently of the others, everything is done in parallel – hence the massive exploitation of GPUs. The circle is closed. »</p>
+<p><strong>Link to Part A.</strong> “Remember the table: <em>attention = long memory, parallelism = scale </em>. You have just seen long memory in action. And as each token calculates its attention independently of the others, everything is done in parallel – hence the massive exploitation of GPUs. The circle is closed. »</p>
 </li>
 </ol>
-<p><strong>Frequently asked question #6:</strong> <em>“Is it understanding or calculation? »</em>Honest answer to give: “It’s calculation — matrix multiplications — whose result functionally resembles contextual understanding. The course will not resolve the philosophical debate; what matters to us: the mechanism is powerful, measurable, and explains the capabilities AND the limits. »</p>
-<p><strong>Educational trap to avoid:</strong>Do NOT go into Query/Key/Value details at this level. If an advanced participant asks, respond: “Great question — technically, each token issues a “query” and “keys,” and their compatibility gives the attention weights. See me at the break for details, or see the appendix. » Don't waste the remaining 90% of the room.</p>
+<p><strong>Frequently asked question #6:</strong> <em>“Is it understanding or calculation? »</em>
+Honest answer to give: “It’s calculation — matrix multiplications — whose result functionally resembles contextual understanding. The course will not resolve the philosophical debate; what matters to us: the mechanism is powerful, measurable, and explains the capabilities AND the limits. »</p>
+<p><strong>Educational trap to avoid:</strong> Do NOT go into Query/Key/Value details at this level. If an advanced participant asks, respond: “Great question — technically, each token issues a “query” and “keys,” and their compatibility gives the attention weights. See me at the break for details, or see the appendix. » Don't waste the remaining 90% of the room.</p>
 <p><strong>Transition to Exercise 2:</strong></p>
 <blockquote>
 <p>“A little game before moving on to training the models: you will manipulate the arithmetic of meaning yourselves. »</p>
@@ -331,20 +340,20 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <hr>
 <h3>1:19 – 1:25 | Exercise 2 — The game of analogies</h3>
 <p>See exercise sheet, Exercise 2. In pairs, 6 minutes + 2 minutes of collective correction.</p>
-<p><strong>Role of the instructor:</strong>start the clock, then correct as a group by asking the pairs to explain<em>Why</em>the analogy works geometrically (what “direction” of meaning is at stake).</p>
+<p><strong>Role of the instructor:</strong> start the clock, then correct as a group by asking the pairs to explain <em>Why </em> the analogy works geometrically (what “direction” of meaning is at stake).</p>
 <hr>
-<h3>1:25 – 1:39 | Part E — Training pipeline&amp;inference</h3>
-<p><strong>Key concepts:</strong>pre-training → post-training (including RLHF) → fine-tuning; then training/inference distinction; Inference is limited by memory bandwidth.</p>
+<h3>1:25 – 1:39 | Part E — Training pipeline &amp; inference</h3>
+<p><strong>Key concepts:</strong> pre-training → post-training (including RLHF) → fine-tuning; then training/inference distinction; Inference is limited by memory bandwidth.</p>
 <p><strong>What to say — the analogy of training a professional:</strong></p>
 <ol>
 <li>
-<p><strong>Pre-workout = college.</strong>“We make the model read an immense part of the available text: thousands of billions of tokens (⚠ orders of magnitude in constant growth). The task is disarmingly simple:<em>predict the next token</em>. “The cat sleeps on the ___” → “sofa”. By practicing billions of times, the model is forced to absorb grammar, facts, styles, basic reasoning — because all of this helps predict better. Result: a very learned but rough model – like a brilliant graduate who has never spoken to a client. He completes the text, he does not “respond”. Cost: tens to hundreds of millions of dollars of calculation for the largest models (⚠ figures changing rapidly). »</p>
+<p><strong>Pre-workout = college.</strong> “We make the model read an immense part of the available text: thousands of billions of tokens (⚠ orders of magnitude in constant growth). The task is disarmingly simple: <em>predict the next token </em>. “The cat sleeps on the ___” → “sofa”. By practicing billions of times, the model is forced to absorb grammar, facts, styles, basic reasoning — because all of this helps predict better. Result: a very learned but rough model – like a brilliant graduate who has never spoken to a client. He completes the text, he does not “respond”. Cost: tens to hundreds of millions of dollars of calculation for the largest models (⚠ figures changing rapidly). »</p>
 </li>
 <li>
-<p><strong>Post-training / RLHF = finishing school.</strong>“RLHF: Reinforcement Learning from Human Feedback. Annotators compare pairs of responses (“which is more useful, more honest, less dangerous?”) and the model is adjusted to produce more responses of the preferred type. This is what turns a completion engine into an assistant: tone, format, refusal of dangerous requests, ability to follow instructions. Analogy: finishing school — the knowledge is already there, we learn the manners, the format, the ethics. »</p>
+<p><strong>Post-training / RLHF = finishing school.</strong> “RLHF: Reinforcement Learning from Human Feedback. Annotators compare pairs of responses (“which is more useful, more honest, less dangerous?”) and the model is adjusted to produce more responses of the preferred type. This is what turns a completion engine into an assistant: tone, format, refusal of dangerous requests, ability to follow instructions. Analogy: finishing school — the knowledge is already there, we learn the manners, the format, the ethics. »</p>
 </li>
 <li>
-<p><strong>Fine-tuning = business integration.</strong>“Additional adjustment to an area or task: YOUR firm's legal vocabulary, YOUR brand's tone, YOUR reporting format. Like a brilliant new hire who is trained in internal procedures during his onboarding. Much less expensive than pre-training — we start with an already trained model. »</p>
+<p><strong>Fine-tuning = business integration.</strong> “Additional adjustment to an area or task: YOUR firm's legal vocabulary, YOUR brand's tone, YOUR reporting format. Like a brilliant new hire who is trained in internal procedures during his onboarding. Much less expensive than pre-training — we start with an already trained model. »</p>
 </li>
 </ol>
 <p><strong>Summary table to project (slide 23):</strong></p>
@@ -379,120 +388,123 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tbody>
 </table>
 <ol start="4">
-<li><strong>Inference — and the memory bottleneck.</strong>“Once trained, using the model is called<em>inference</em>: your prompt enters, the tokens come out one by one. Counterintuitive point: what limits speed is not computing power, it is<strong>memory bandwidth</strong>. For what ? To generate EACH token, all of the model parameters – tens or hundreds of gigabytes – must be transferred from memory to the calculation units. The calculation itself is fast; it’s the moving of the data that takes time. Analogy: a starred chef (calculation) who must fetch each ingredient from a warehouse on the other side of the city (memory). The boss is never the problem; the shuttle, yes. » Practical consequence to be given: “this is why chip manufacturers are fighting over memory bandwidth (HBM — High Bandwidth Memory), and why small models respond faster: fewer parameters to move per token. »</li>
+<li><strong>Inference — and the memory bottleneck.</strong> “Once trained, using the model is called <em>inference </em> : your prompt enters, the tokens come out one by one. Counterintuitive point: what limits speed is not computing power, it is <strong>memory bandwidth </strong>. For what ? To generate EACH token, all of the model parameters – tens or hundreds of gigabytes – must be transferred from memory to the calculation units. The calculation itself is fast; it’s the moving of the data that takes time. Analogy: a starred chef (calculation) who must fetch each ingredient from a warehouse on the other side of the city (memory). The boss is never the problem; the shuttle, yes. » Practical consequence to be given: “this is why chip manufacturers are fighting over memory bandwidth (HBM — High Bandwidth Memory), and why small models respond faster: fewer parameters to move per token. »</li>
 </ol>
-<p><strong>Frequently asked question #7:</strong> <em>“Does the model learn from my conversations? »</em>Answer: “Not during inference — the parameters are frozen. Your conversation fits in the context window, a temporary working memory. Depending on the providers and your settings, your conversations may however be collected for FUTURE training (⚠ policies vary depending on providers and offers — important point in business, we will come back to this in the governance/security session). »</p>
+<p><strong>Frequently asked question #7:</strong> <em>“Does the model learn from my conversations? »</em>
+Answer: “Not during inference — the parameters are frozen. Your conversation fits in the context window, a temporary working memory. Depending on the providers and your settings, your conversations may however be collected for FUTURE training (⚠ policies vary depending on providers and offers — important point in business, we will come back to this in the governance/security session). »</p>
 <p><strong>Transition to Part E-bis:</strong></p>
 <blockquote>
 <p>“We have just seen HOW we coach. A question that no one asks and yet which decides everything: we train him on WHAT, exactly? Let's go down to the cellar. »</p>
 </blockquote>
 <hr>
 <h3>1:39 – 1:49 | Part E-bis — Behind the scenes: the data pipeline (according to Karpathy)</h3>
-<p><strong>Key concepts:</strong>where the pre-training data actually comes from; the CommonCrawl pipeline → extraction → filtering → deduplication; “good data” is measured by ablations, not by eye; the quality of the dataset is the quality ceiling of the model.</p>
-<p><strong>Why this part.</strong>In his reference video<em>Deep Dive into LLMs like ChatGPT</em>(around 6 hours, 2025), Andrej Karpathy — co-founder of OpenAI, former AI director of Tesla — starts not with the architecture, but with the<strong>data</strong>. Its entire “pre-training” part is based on public work from HuggingFace: the FineWeb dataset and its technical report. It is one of the rare windows open to what laboratories keep secret: the data recipe. This part gives your participants what 99% of ChatGPT users don't know.</p>
+<p><strong>Key concepts:</strong> where the pre-training data actually comes from; the CommonCrawl pipeline → extraction → filtering → deduplication; “good data” is measured by ablations, not by eye; the quality of the dataset is the quality ceiling of the model.</p>
+<p><strong>Why this part.</strong> In his reference video <em>Deep Dive into LLMs like ChatGPT </em> (around 6 hours, 2025), Andrej Karpathy — co-founder of OpenAI, former AI director of Tesla — starts not with the architecture, but with the <strong>data </strong>. Its entire “pre-training” part is based on public work from HuggingFace: the FineWeb dataset and its technical report. It is one of the rare windows open to what laboratories keep secret: the data recipe. This part gives your participants what 99% of ChatGPT users don't know.</p>
 <p><strong>What to say — the journey from a web page to the template:</strong></p>
 <ol>
 <li>
-<p><strong>Source: CommonCrawl.</strong>“Where does the text come from? Almost everyone starts from the same source: CommonCrawl, a non-profit organization that has been crawling the web since 2007 and publishing a new crawl every 1 to 2 months — around 200 to 400 TiB of raw HTML per crawl, or around 2.7 billion web pages for a recent crawl (⚠ 2024 figures, growing). FineWeb is built on 96 crawls. Analogy: CommonCrawl is the grape harvest — everything the vine gave, magnificent clusters and rotten grapes mixed together. The work that follows is winemaking. » (The report is also called<em>decanting the web</em>— decant the web.)</p>
+<p><strong>Source: CommonCrawl.</strong> “Where does the text come from? Almost everyone starts from the same source: CommonCrawl, a non-profit organization that has been crawling the web since 2007 and publishing a new crawl every 1 to 2 months — around 200 to 400 TiB of raw HTML per crawl, or around 2.7 billion web pages for a recent crawl (⚠ 2024 figures, growing). FineWeb is built on 96 crawls. Analogy: CommonCrawl is the grape harvest — everything the vine gave, magnificent clusters and rotten grapes mixed together. The work that follows is winemaking. » (The report is also called <em>decanting the web </em> — decant the web.)</p>
 </li>
 <li>
-<p><strong>Extract text from HTML.</strong>“A web page is 90% noise: menus, cookie banners, advertisements. First step: extract the useful text from the raw HTML (WARC format) with a dedicated tool. Discovery of FineWeb: the “ready-made” text version provided by CommonCrawl (WET files) gives a dataset 25% BIGGER… and clearly WORSE: the excess is navigation boilerplate. First counterintuitive lesson:<strong>more data ≠ better</strong>. »</p>
+<p><strong>Extract text from HTML.</strong> “A web page is 90% noise: menus, cookie banners, advertisements. First step: extract the useful text from the raw HTML (WARC format) with a dedicated tool. Discovery of FineWeb: the “ready-made” text version provided by CommonCrawl (WET files) gives a dataset 25% BIGGER… and clearly WORSE: the excess is navigation boilerplate. First counterintuitive lesson: <strong>more data ≠ better </strong>. »</p>
 </li>
 <li>
-<p><strong>Filter.</strong>“Then, we throw away — massively: URL blocklist (adult content), language classifier (we only keep the detected English pages with a score ≥ 0.65 for FineWeb v1), heuristic quality filters: too many repeated lines, lines too short, pages without punctuation, lists of SEO keywords… After this first sorting: around 36,000 billion tokens. »</p>
+<p><strong>Filter.</strong> “Then, we throw away — massively: URL blocklist (adult content), language classifier (we only keep the detected English pages with a score ≥ 0.65 for FineWeb v1), heuristic quality filters: too many repeated lines, lines too short, pages without punctuation, lists of SEO keywords… After this first sorting: around 36,000 billion tokens. »</p>
 </li>
 <li>
-<p><strong>Deduplicate — and the surprise.</strong>“The web is full of copies: mirrors, aggregators, template pages. We deduplicate with MinHash, a fuzzy fingerprinting technique that identifies documents that are ~75% or more similar. And there, a result which surprised the authors themselves: deduplicating the ENTIRE corpus globally (result: 4,000 billion tokens) gives a WORSE model than deduplicating each crawl independently (20,000 billion tokens). For what ? Global deduplication mostly deleted good recurring content and mechanically over-represented old, poor quality data — on the oldest crawl tested, the 10% “retained” was worse than the 90% deleted! Second lesson:<strong>in data, intuition is not enough — we must measure</strong>. »</p>
+<p><strong>Deduplicate — and the surprise.</strong> “The web is full of copies: mirrors, aggregators, template pages. We deduplicate with MinHash, a fuzzy fingerprinting technique that identifies documents that are ~75% or more similar. And there, a result which surprised the authors themselves: deduplicating the ENTIRE corpus globally (result: 4,000 billion tokens) gives a WORSE model than deduplicating each crawl independently (20,000 billion tokens). For what ? Global deduplication mostly deleted good recurring content and mechanically over-represented old, poor quality data — on the oldest crawl tested, the 10% “retained” was worse than the 90% deleted! Second lesson: <strong>in data, intuition is not enough — we must measure </strong>. »</p>
 </li>
 <li>
-<p><strong>Measure: the ablation method.</strong>“Precisely, how do we know that a version of the dataset is “better”? You can't see it with the eye. The method: train small twin models (1.8 billion parameters, ~28 billion tokens each) on each variant of the dataset — only the data changes — then compare them on early signal benchmarks (HellaSwag, MMLU, ARC, PIQA, etc.). Each pipeline choice was validated in this way. It’s experimental science applied to data: hypothesis → ablation → measurement. »</p>
+<p><strong>Measure: the ablation method.</strong> “Precisely, how do we know that a version of the dataset is “better”? You can't see it with the eye. The method: train small twin models (1.8 billion parameters, ~28 billion tokens each) on each variant of the dataset — only the data changes — then compare them on early signal benchmarks (HellaSwag, MMLU, ARC, PIQA, etc.). Each pipeline choice was validated in this way. It’s experimental science applied to data: hypothesis → ablation → measurement. »</p>
 </li>
 <li>
-<p><strong>The result: FineWeb.</strong>“At the end of the pipeline:<strong>15 trillion tokens, 44 TB of text</strong>— one of the best open pre-training datasets. Order of magnitude to be felt: it’s tens of millions of times<em>War and Peace</em>. »</p>
+<p><strong>The result: FineWeb.</strong> “At the end of the pipeline: <strong>15 trillion tokens, 44 TB of text </strong> — one of the best open pre-training datasets. Order of magnitude to be felt: it’s tens of millions of times <em>War and Peace </em>. »</p>
 </li>
 <li>
-<p><strong>FineWeb-Edu — AI that sorts for AI.</strong>“Last tip, the most modern: what if we only kept the pages<em>educational</em>? We ask a large model (Llama-3-70B) to rate 500,000 pages from 0 to 5 on their educational value, then we train a small, fast classifier on these annotations, and we apply it to the 15,000 billion tokens (cost: ~6,000 hours of H100 GPU). Keeping the scores ≥ 3: FineWeb-Edu, 1,300 billion “very educational” tokens, which outperforms all open web datasets on knowledge benchmarks (MMLU, ARC, OpenBookQA). This is exactly the technique – until now secret – used for Llama 3 and Phi-3:<strong>one AI filters data from the next</strong>. »</p>
+<p><strong>FineWeb-Edu — AI that sorts for AI.</strong> “Last tip, the most modern: what if we only kept the pages <em>educational </em> ? We ask a large model (Llama-3-70B) to rate 500,000 pages from 0 to 5 on their educational value, then we train a small, fast classifier on these annotations, and we apply it to the 15,000 billion tokens (cost: ~6,000 hours of H100 GPU). Keeping the scores ≥ 3: FineWeb-Edu, 1,300 billion “very educational” tokens, which outperforms all open web datasets on knowledge benchmarks (MMLU, ARC, OpenBookQA). This is exactly the technique – until now secret – used for Llama 3 and Phi-3: <strong>one AI filters data from the next </strong>. »</p>
 </li>
 <li>
-<p><strong>Karpathy's message.</strong>“Remember his formula: an LLM is a<strong>lossy compression of internet</strong>. When ChatGPT responds to you, it statistically restores this decanted web. Direct consequence for you: the quality of the dataset IS the quality ceiling of the model — no architecture makes up for poor data. And this is also true on YOUR scale: your RAG and fine-tuning projects will obey the same law. Garbage in, garbage out — on a web scale. »</p>
+<p><strong>Karpathy's message.</strong> “Remember his formula: an LLM is a <strong>lossy compression of internet </strong>. When ChatGPT responds to you, it statistically restores this decanted web. Direct consequence for you: the quality of the dataset IS the quality ceiling of the model — no architecture makes up for poor data. And this is also true on YOUR scale: your RAG and fine-tuning projects will obey the same law. Garbage in, garbage out — on a web scale. »</p>
 </li>
 </ol>
-<p><strong>Point of vigilance to mention if time permits:</strong>recent crawls contain more and more AI-generated text (the authors measure this by the frequency of ChatGPT catchwords like<em>delve</em>Or<em>rich tapestry</em>, rising sharply since 2023). On a small scale this does not degrade performance, but the question of web self-contamination remains open (⚠ subject in progress).</p>
-<p><strong>Frequently asked question n°7-bis:</strong> <em>“So my web pages / my posts are in ChatGPT? »</em>Answer: “If your pages are public and crawlable, most likely yes, to some extent — that’s the whole point of ongoing legal debates over copyright and robots.txt files that now block AI crawlers (⚠ shifting legal landscape). We will come back to this in the governance session. »</p>
-<p><strong>Sources:</strong>Andrej Karpathy —<em>Deep Dive into LLMs like ChatGPT</em>(2025); Penedo et al.,<em>FineWeb: decanting the web for the finest text data at scale</em>(HuggingFace, NeurIPS 2024) —<a href="https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1">https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1</a></p>
+<p><strong>Point of vigilance to mention if time permits:</strong> recent crawls contain more and more AI-generated text (the authors measure this by the frequency of ChatGPT catchwords like <em>delve </em> Or <em>rich tapestry </em>, rising sharply since 2023). On a small scale this does not degrade performance, but the question of web self-contamination remains open (⚠ subject in progress).</p>
+<p><strong>Frequently asked question n°7-bis:</strong> <em>“So my web pages / my posts are in ChatGPT? »</em>
+Answer: “If your pages are public and crawlable, most likely yes, to some extent — that’s the whole point of ongoing legal debates over copyright and robots.txt files that now block AI crawlers (⚠ shifting legal landscape). We will come back to this in the governance session. »</p>
+<p><strong>Sources:</strong> Andrej Karpathy — <em>Deep Dive into LLMs like ChatGPT </em> (2025); Penedo et al., <em>FineWeb: decanting the web for the finest text data at scale </em> (HuggingFace, NeurIPS 2024) — <a href="https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1">https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1</a></p>
 <p><strong>Transition to Part F:</strong></p>
 <blockquote>
 <p>“Final piece of the puzzle: why do models get better every year? Is it luck? No — that’s predictable. Literally. »</p>
 </blockquote>
 <hr>
 <h3>1:49 – 1:53 | Part F — Scaling laws</h3>
-<p><strong>Key concept:</strong>the performance of the models improves regularly and<em>predictable</em>when we increase three ingredients: data, calculation, parameters.</p>
+<p><strong>Key concept:</strong> the performance of the models improves regularly and <em>predictable </em> when we increase three ingredients: data, calculation, parameters.</p>
 <p><strong>What to say:</strong></p>
 <ol>
 <li>
-<p>“Remarkable discovery of the 2020s: if you plot the performance of a model as a function of its size (parameters), the amount of training data and the calculation invested, you get regular curves. We can<em>predict</em>the performance of a 10× larger model before training it. This is what gave laboratories the confidence to invest billions: they do not bet blindly, they extrapolate a curve. »</p>
+<p>“Remarkable discovery of the 2020s: if you plot the performance of a model as a function of its size (parameters), the amount of training data and the calculation invested, you get regular curves. We can <em>predict </em> the performance of a 10× larger model before training it. This is what gave laboratories the confidence to invest billions: they do not bet blindly, they extrapolate a curve. »</p>
 </li>
 <li>
-<p><strong>Analogy:</strong>“It’s like building bridges: you don’t build a 2 km bridge and hope it will hold – the material strength equations predict it. Scaling laws are the resistance equations of AI. »</p>
+<p><strong>Analogy:</strong> “It’s like building bridges: you don’t build a 2 km bridge and hope it will hold – the material strength equations predict it. Scaling laws are the resistance equations of AI. »</p>
 </li>
 <li>
-<p><strong>Nuances to give (intellectual honesty):</strong>“Three clarifications. One: the curves predict a statistical metric (the prediction quality of the next token), not directly the appearance of specific capabilities — some capabilities seem to emerge in stages. Two: all three ingredients must grow together — a giant model underpowered by data is wasteful (this is the so-called “Chinchilla” lesson, named after a 2022 research model). Three: the debate remains open on the indefinite continuation of these curves, and the industry is exploring other axes, such as calculation at the time of inference (⚠ rapidly evolving landscape). »</p>
+<p><strong>Nuances to give (intellectual honesty):</strong> “Three clarifications. One: the curves predict a statistical metric (the prediction quality of the next token), not directly the appearance of specific capabilities — some capabilities seem to emerge in stages. Two: all three ingredients must grow together — a giant model underpowered by data is wasteful (this is the so-called “Chinchilla” lesson, named after a 2022 research model). Three: the debate remains open on the indefinite continuation of these curves, and the industry is exploring other axes, such as calculation at the time of inference (⚠ rapidly evolving landscape). »</p>
 </li>
 </ol>
-<p><strong>Frequently asked question #8:</strong> <em>“So bigger = always better? »</em>Answer: “Better on the benchmarks (test benches), yes, in trend. But not always<em>relevant</em>: A 10x larger model is slower and more expensive for inference — remember memory bandwidth. In business, the right model is the smallest that achieves the level of quality required for the task. »</p>
+<p><strong>Frequently asked question #8:</strong> <em>“So bigger = always better? »</em>
+Answer: “Better on the benchmarks (test benches), yes, in trend. But not always <em>relevant </em> : A 10x larger model is slower and more expensive for inference — remember memory bandwidth. In business, the right model is the smallest that achieves the level of quality required for the task. »</p>
 <hr>
 <h3>1:53 – 2:00 | Closing: Quick quiz, Exit Tickets, teaser</h3>
 <ul>
-<li>Distribute or show the quiz (<code>quiz/quiz.md</code>) — in session, select 4–5 questions to do freehand; the complete quiz can be done independently.</li>
+<li>Distribute or show the quiz (<code>quiz/quiz.md </code>) — in session, select 4–5 questions to do freehand; the complete quiz can be done independently.</li>
 <li>Complete Exit Tickets (below) on paper or form — 3 minutes.</li>
-<li><strong>Teaser Session 2:</strong>“Now you know HOW the machine works. Next time: how to TALK to him to get the most out of him — the art and science of prompting. »</li>
+<li><strong>Teaser Session 2:</strong> “Now you know HOW the machine works. Next time: how to TALK to him to get the most out of him — the art and science of prompting. »</li>
 </ul>
 <hr>
 <h2>4. Exit Tickets (5 verification questions)</h2>
 <p>To be completed individually at the end of the session. Objective: verify key knowledge and detect misunderstandings before session 2.</p>
 <p><strong>ET-1.</strong> <em>Explain in one or two sentences why a language model can go wrong when counting the letters in a word.</em></p>
 <blockquote>
-<p><strong>Model answer:</strong>The model does not see the letters: the text is divided into tokens (fragments of ~3-4 characters on average) which are opaque blocks for it. Counting letters requires access to individual characters that its internal representation does not directly provide.</p>
+<p><strong>Model answer:</strong> The model does not see the letters: the text is divided into tokens (fragments of ~3-4 characters on average) which are opaque blocks for it. Counting letters requires access to individual characters that its internal representation does not directly provide.</p>
 </blockquote>
 <p><strong>AND-2.</strong> <em>What does “king − man + woman ≈ queen” mean and what does this tell us about embeddings?</em></p>
 <blockquote>
-<p><strong>Model answer:</strong>Words are represented by vectors (lists of numbers); we can therefore do arithmetic on it. This equation shows that meaning relationships (here masculine→feminine) correspond to coherent directions in the space of embeddings: the meaning is encoded geometrically.</p>
+<p><strong>Model answer:</strong> Words are represented by vectors (lists of numbers); we can therefore do arithmetic on it. This equation shows that meaning relationships (here masculine→feminine) correspond to coherent directions in the space of embeddings: the meaning is encoded geometrically.</p>
 </blockquote>
 <p><strong>ET-3.</strong> <em>Name the two problems of pre-2017 architectures that transformers solved, and by what means.</em></p>
 <blockquote>
-<p><strong>Model answer:</strong>(1) Forgetting long-distance dependencies in sentences → solved by the attention mechanism, where each token weighs the relevance of all the others. (2) The impossibility of parallelizing training (word-by-word sequential processing) → resolved by a fully parallelizable architecture, allowing massive exploitation of GPUs.</p>
+<p><strong>Model answer:</strong> (1) Forgetting long-distance dependencies in sentences → solved by the attention mechanism, where each token weighs the relevance of all the others. (2) The impossibility of parallelizing training (word-by-word sequential processing) → resolved by a fully parallelizable architecture, allowing massive exploitation of GPUs.</p>
 </blockquote>
 <p><strong>ET-4.</strong> <em>Match each stage of the pipeline to its analogy and function: pre-training, post-training/RLHF, fine-tuning.</em></p>
 <blockquote>
-<p><strong>Model answer:</strong>Pre-training = university: massive acquisition of language and knowledge by prediction of the next token. Post-training/RLHF (reinforcement learning from human feedback) = finishing school: transformation into a helpful, polite and safe assistant thanks to human preferences. Fine-tuning = corporate onboarding: specialization in a specific area or format.</p>
+<p><strong>Model answer:</strong> Pre-training = university: massive acquisition of language and knowledge by prediction of the next token. Post-training/RLHF (reinforcement learning from human feedback) = finishing school: transformation into a helpful, polite and safe assistant thanks to human preferences. Fine-tuning = corporate onboarding: specialization in a specific area or format.</p>
 </blockquote>
 <p><strong>ET-5.</strong> <em>True or false, and justify: “To accelerate the inference of a model, you especially need more powerful processors in calculation. »</em></p>
 <blockquote>
-<p><strong>Model answer:</strong>Fake. Inference is mainly limited by memory bandwidth: for each token generated, all of the parameters must pass from memory to the calculation units. It is this transfer, not the calculation, that constitutes the bottleneck — hence the importance of high-speed memory (HBM) and the speed advantage of small models.</p>
+<p><strong>Model answer:</strong> Fake. Inference is mainly limited by memory bandwidth: for each token generated, all of the parameters must pass from memory to the calculation units. It is this transfer, not the calculation, that constitutes the bottleneck — hence the importance of high-speed memory (HBM) and the speed advantage of small models.</p>
 </blockquote>
 <hr>
 <h2>5. Tips for the instructor</h2>
 <ol>
 <li>
-<p><strong>The “strawberry” moment is your best ally.</strong>Failing to count letters is counterintuitive and memorable — it’s the emotional hook of the session. If possible, demonstrate LIVE with a model (have a backup screenshot ready in case the model succeeds: newer models succeed more and more often ⚠ — in this case, explain that the model learned to work around by spelling, the structural limit remaining).</p>
+<p><strong>The “strawberry” moment is your best ally.</strong> Failing to count letters is counterintuitive and memorable — it’s the emotional hook of the session. If possible, demonstrate LIVE with a model (have a backup screenshot ready in case the model succeeds: newer models succeed more and more often ⚠ — in this case, explain that the model learned to work around by spelling, the structural limit remaining).</p>
 </li>
 <li>
-<p><strong>Make analogies, don't multiply them.</strong>An analogy by concept, held from start to finish: geography map (embeddings), university/finishing/onboarding (pipeline), leader and warehouse (bandwidth). Too many competing analogies confuse memorization.</p>
+<p><strong>Make analogies, don't multiply them.</strong> An analogy by concept, held from start to finish: geography map (embeddings), university/finishing/onboarding (pipeline), leader and warehouse (bandwidth). Too many competing analogies confuse memorization.</p>
 </li>
 <li>
-<p><strong>Physically mark the red wire.</strong>At the end of each game, return to the diagram: text → tokens → vectors → attention → prediction of the next token. At the end of the session, the room should be able to recite this string.</p>
+<p><strong>Physically mark the red wire.</strong> At the end of each game, return to the diagram: text → tokens → vectors → attention → prediction of the next token. At the end of the session, the room should be able to recite this string.</p>
 </li>
 <li>
-<p><strong>Manage technical profiles.</strong>There may be a developer who wants to talk about softmax and multi-head attention. Magic formula: “Excellent question, it's beyond the scope of this session — come see me during the break. » Protect the rhythm of the group.</p>
+<p><strong>Manage technical profiles.</strong> There may be a developer who wants to talk about softmax and multi-head attention. Magic formula: “Excellent question, it's beyond the scope of this session — come see me during the break. » Protect the rhythm of the group.</p>
 </li>
 <li>
-<p><strong>The numbers date, the structures last.</strong>Each time you cite a figure (vocabulary size, training cost, ratio of FR/EN tokens), indicate orally that it is a dated order of magnitude (the ⚠ on the slides are there for that). On the other hand, emphasize that the mechanisms (tokenization, embeddings, attention, pipeline) are stable: it is the lasting investment of the participants.</p>
+<p><strong>The numbers date, the structures last.</strong> Each time you cite a figure (vocabulary size, training cost, ratio of FR/EN tokens), indicate orally that it is a dated order of magnitude (the ⚠ on the slides are there for that). On the other hand, emphasize that the mechanisms (tokenization, embeddings, attention, pipeline) are stable: it is the lasting investment of the participants.</p>
 </li>
 <li>
-<p><strong>Time the web demo.</strong>The interactive page is captivating — it’s a risk. Set yourself a maximum of 3 minutes per tab for plenary demonstration; free exploration time belongs to exercises.</p>
+<p><strong>Time the web demo.</strong> The interactive page is captivating — it’s a risk. Set yourself a maximum of 3 minutes per tab for plenary demonstration; free exploration time belongs to exercises.</p>
 </li>
 <li>
-<p><strong>Anticipate the business question.</strong>Someone will ask “what use does it actually have for me?” ". Prepared response: “Three immediate benefits: (1) you will know why AI fails on certain tasks and how to reformulate; (2) you will understand token billing and context window consumption; (3) you will be able to read supplier announcements – model size, fine-tuning, inference speed – without being dazzled by marketing. »</p>
+<p><strong>Anticipate the business question.</strong> Someone will ask “what use does it actually have for me?” ". Prepared response: “Three immediate benefits: (1) you will know why AI fails on certain tasks and how to reformulate; (2) you will understand token billing and context window consumption; (3) you will be able to read supplier announcements – model size, fine-tuning, inference speed – without being dazzled by marketing. »</p>
 </li>
 </ol>
 <hr>

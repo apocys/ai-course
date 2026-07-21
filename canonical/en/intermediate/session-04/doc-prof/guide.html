@@ -84,16 +84,19 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Trainer's Guide — Session 4 (Intermediate Level)</h1>
 <h2>RAG: give memory to the model</h2>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Duration :</strong>2:00 a.m.<strong>Audience :</strong>professionals who have followed sessions 1 to 3 (embeddings, context window, prompting)<strong>Source module:</strong>Module 3, part 1</p>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Duration :</strong> 2:00 a.m.
+<strong>Audience :</strong> professionals who have followed sessions 1 to 3 (embeddings, context window, prompting)
+<strong>Source module:</strong> Module 3, part 1</p>
 <hr>
 <h2>1. Educational objectives</h2>
 <p>At the end of the session, each participant should be able to:</p>
 <ol>
-<li><strong>Explain</strong>why the knowledge of an LLM (Large Language Model) is limited: frozen at the cut-off date, public only, stored in a compressed manner and with losses in the weights of the model.</li>
-<li><strong>Describe</strong>the principle of RAG (Retrieval-Augmented Generation): transform each question into an “open book exam”.</li>
-<li><strong>Draw</strong>the two pipelines: ingestion (offline) and query (online), with their respective stages.</li>
-<li><strong>Make chunking decisions</strong>: chunk size, overlap, cut on structure, entire tables.</li>
-<li><strong>Diagnose</strong>a RAG failure: distinguish a recovery error (bad chunks, missing document) from a generation error (model hallucination).</li>
+<li><strong>Explain </strong> why the knowledge of an LLM (Large Language Model) is limited: frozen at the cut-off date, public only, stored in a compressed manner and with losses in the weights of the model.</li>
+<li><strong>Describe </strong> the principle of RAG (Retrieval-Augmented Generation): transform each question into an “open book exam”.</li>
+<li><strong>Draw </strong> the two pipelines: ingestion (offline) and query (online), with their respective stages.</li>
+<li><strong>Make chunking decisions </strong> : chunk size, overlap, cut on structure, entire tables.</li>
+<li><strong>Diagnose </strong> a RAG failure: distinguish a recovery error (bad chunks, missing document) from a generation error (model hallucination).</li>
 </ol>
 <hr>
 <h2>2. Prerequisites and materials</h2>
@@ -111,7 +114,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 <tr>
 <td>Training material</td>
-<td>Video projector, session slides, interactive web page<code>webpage/index.html</code>(works offline)</td>
+<td>Video projector, session slides, interactive web page <code>webpage/index.html </code> (works offline)</td>
 </tr>
 <tr>
 <td>Participant material</td>
@@ -123,7 +126,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>Check before the session:</strong>open<code>webpage/index.html</code>in a browser, test the RAG pipeline simulator and the chunking viewer. No internet connection required.</p>
+<p><strong>Check before the session:</strong> open <code>webpage/index.html </code> in a browser, test the RAG pipeline simulator and the chunking viewer. No internet connection required.</p>
 <hr>
 <h2>3. Timed course (120 minutes)</h2>
 <h3>Block A — The problem: a frozen memory (0:00 → 0:20, 20 min)</h3>
@@ -155,16 +158,16 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </table>
 <p><strong>Trainer notes:</strong></p>
 <ul>
-<li>Open with a question to the group:<em>“If I ask a model how much leave you have left, what will they say? »</em>Expected answers: he doesn't know, or worse, he's making it up. Both cases illustrate the problem.</li>
-<li>Hammer them<strong>three limits</strong> :
+<li>Open with a question to the group: <em>“If I ask a model how much leave you have left, what will they say? »</em> Expected answers: he doesn't know, or worse, he's making it up. Both cases illustrate the problem.</li>
+<li>Hammer them <strong>three limits </strong> :
 <ol>
-<li><strong>Frozen</strong>: knowledge stops on the training cut-off date (<em>knowledge cutoff</em>). Anything later does not exist for the model.</li>
-<li><strong>Public</strong>: the model was trained on public data. Your internal documents, contracts, procedures, tickets — never seen before.</li>
-<li><strong>With losses</strong>: even public knowledge is stored in a way<em>lossy</em>(compressed with losses) in weights. Analogy: the model has “read” Wikipedia but cannot recite it word for word — like you after reading a book ten years ago.</li>
+<li><strong>Frozen </strong> : knowledge stops on the training cut-off date (<em>knowledge cutoff </em>). Anything later does not exist for the model.</li>
+<li><strong>Public </strong> : the model was trained on public data. Your internal documents, contracts, procedures, tickets — never seen before.</li>
+<li><strong>With losses </strong> : even public knowledge is stored in a way <em>lossy </em> (compressed with losses) in weights. Analogy: the model has “read” Wikipedia but cannot recite it word for word — like you after reading a book ten years ago.</li>
 </ol>
 </li>
-<li>Central analogy to install now:<strong>closed memory exam vs open book exam</strong>. The LLM alone = student who takes the dissertation exam. The RAG = we give him the right to bring the right documents.</li>
-<li>Common pitfall: participants think that the<em>fine-tuning</em>(partial re-training) is the solution to inject knowledge. Note the objection on the board, come back to it at the end of block B: fine-tuning learns<em>behaviors</em>(style, format), not<em>facts</em>reliable and up to date; it is expensive and must be redone for each document update. The RAG updates the index in seconds.</li>
+<li>Central analogy to install now: <strong>closed memory exam vs open book exam </strong>. The LLM alone = student who takes the dissertation exam. The RAG = we give him the right to bring the right documents.</li>
+<li>Common pitfall: participants think that the <em>fine-tuning </em> (partial re-training) is the solution to inject knowledge. Note the objection on the board, come back to it at the end of block B: fine-tuning learns <em>behaviors </em> (style, format), not <em>facts </em> reliable and up to date; it is expensive and must be redone for each document update. The RAG updates the index in seconds.</li>
 </ul>
 <hr>
 <h3>Block B — The RAG principle and the two pipelines (0:20 → 0:55, 35 min)</h3>
@@ -201,17 +204,18 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </table>
 <p><strong>Trainer notes:</strong></p>
 <ul>
-<li><strong>Define each term on first use</strong>— course rule:<ul>
-<li>RAG =<em>Retrieval-Augmented Generation</em>, Generation Augmented by Recovery.</li>
+<li><strong>Define each term on first use </strong> — course rule:
+<ul>
+<li>RAG = <em>Retrieval-Augmented Generation </em>, Generation Augmented by Recovery.</li>
 <li>Chunk = document fragment (we will keep the English word, standard in the profession, by translating it once: “piece”).</li>
 <li>Embedding = vector embedding, seen in Session 1: a text becomes a point in a geometric space where proximity = similarity of meaning.</li>
 <li>Top-k = the k closest results (k is a number we choose, often 3 to 10 ⚠).</li>
 </ul>
 </li>
-<li><strong>Insist on the temporal separation of the two pipelines</strong> :
+<li><strong>Insist on the temporal separation of the two pipelines </strong> :
 <ul>
-<li><em>Ingestion</em>: is done<strong>once</strong>(then each time the documents are updated),<strong>offline</strong>, without user. This is the preparation of the library.</li>
-<li><em>Request</em>: is done<strong>to every question</strong>, <strong>online</strong>, in a few hundred milliseconds ⚠. This is the library consultation.</li>
+<li><em>Ingestion </em> : is done <strong>once </strong> (then each time the documents are updated), <strong>offline </strong>, without user. This is the preparation of the library.</li>
+<li><em>Request </em> : is done <strong>to every question </strong>, <strong>online </strong>, in a few hundred milliseconds ⚠. This is the library consultation.</li>
 </ul>
 </li>
 <li>Diagram on the board (do it again by hand, even if it is in the slides — the gesture helps memorize):</li>
@@ -224,8 +228,8 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
         → Assemblage du prompt (instruction + chunks + question) → Génération
 </code></pre>
 <ul>
-<li><strong>Conceptual key point</strong>: the question and the chunks live in<em>the same geometric space</em>. This is why “search for chunks close to the question” makes sense. Link explicitly to Session 1.</li>
-<li>Concrete example to be carried out orally from start to finish:<em>“What is the teleworking policy for new hires? »</em>
+<li><strong>Conceptual key point </strong> : the question and the chunks live in <em>the same geometric space </em>. This is why “search for chunks close to the question” makes sense. Link explicitly to Session 1.</li>
+<li>Concrete example to be carried out orally from start to finish: <em>“What is the teleworking policy for new hires? »</em>
 <ol>
 <li>The question becomes a vector.</li>
 <li>The index returns 4 chunks: two extracts from the internal regulations, an extract from the 2025 teleworking agreement, an extract from the onboarding guide.</li>
@@ -233,7 +237,7 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
 <li>The template generates a response citing the telework agreement.</li>
 </ol>
 </li>
-<li><strong>Demo</strong>(5 min): project<code>webpage/index.html</code>, “Pipeline simulator” tab. Type a question, go through the 4 steps one by one. Ask the group to predict which chunks will come out before clicking.</li>
+<li><strong>Demo </strong> (5 min): project <code>webpage/index.html </code>, “Pipeline simulator” tab. Type a question, go through the 4 steps one by one. Ask the group to predict which chunks will come out before clicking.</li>
 </ul>
 <hr>
 <h3>Break (0:55 → 1:05, 10 mins)</h3>
@@ -267,22 +271,24 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
 </table>
 <p><strong>Trainer notes:</strong></p>
 <ul>
-<li><strong>Chunking is the #1 quality lever of a RAG.</strong>Tell it like it is.</li>
-<li>The four decisions:<ol>
-<li><strong>Size</strong>: typically 300 to 800 tokens ⚠ (reminder: 1 token ≈ 0.75 words in English, a little less in French ⚠). Too small = the chunk loses its context (“he” — who is that, “he”?). Too big = the chunk mixes several subjects and its embedding becomes a fuzzy average.</li>
-<li><strong>Overlap</strong>: make the chunks overlap by 10 to 20% ⚠ so as not to cut information right at the border.</li>
-<li><strong>Cut on the structure</strong>: titles, sections, paragraphs — never in the middle of a sentence. A chunk = ideally a unit of meaning.</li>
-<li><strong>Whole tables</strong>: never cut a painting in two. A table row without its header is unreadable (example: “42 | 15% | yes” — what are we talking about?).</li>
+<li><strong>Chunking is the #1 quality lever of a RAG.</strong> Tell it like it is.</li>
+<li>The four decisions:
+<ol>
+<li><strong>Size </strong> : typically 300 to 800 tokens ⚠ (reminder: 1 token ≈ 0.75 words in English, a little less in French ⚠). Too small = the chunk loses its context (“he” — who is that, “he”?). Too big = the chunk mixes several subjects and its embedding becomes a fuzzy average.</li>
+<li><strong>Overlap </strong> : make the chunks overlap by 10 to 20% ⚠ so as not to cut information right at the border.</li>
+<li><strong>Cut on the structure </strong> : titles, sections, paragraphs — never in the middle of a sentence. A chunk = ideally a unit of meaning.</li>
+<li><strong>Whole tables </strong> : never cut a painting in two. A table row without its header is unreadable (example: “42 | 15% | yes” — what are we talking about?).</li>
 </ol>
 </li>
 <li>Analogy: divide a book into review cards. A good sheet is self-contained (understandable on its own), neither too short nor too long, and does not cut a conjugation table in two.</li>
-<li><strong>Metadata</strong>: each chunk carries a label —<em>source</em>(what document),<em>section</em>, <em>date</em>, <em>access level</em>. Three uses:<ul>
-<li><strong>Filtering</strong>before searching: “only search in HR documents after 2024”.</li>
-<li><strong>Quotes</strong>: The response can point to the source document — essential for trust and verification.</li>
-<li><strong>Security</strong>: a salesperson must not retrieve chunks from the payroll file. The filter by access level is done<strong>to recovery</strong>, not after generation.</li>
+<li><strong>Metadata </strong> : each chunk carries a label — <em>source </em> (what document), <em>section </em>, <em>date </em>, <em>access level </em>. Three uses:
+<ul>
+<li><strong>Filtering </strong> before searching: “only search in HR documents after 2024”.</li>
+<li><strong>Quotes </strong> : The response can point to the source document — essential for trust and verification.</li>
+<li><strong>Security </strong> : a salesperson must not retrieve chunks from the payroll file. The filter by access level is done <strong>to recovery </strong>, not after generation.</li>
 </ul>
 </li>
-<li><strong>Exercise 1</strong>(10 min, pairs): see exercise sheet. Distribute the document extract provided. Circulate between pairs. Express debrief: 2 pairs present their division, compare the choices on the integrated table.</li>
+<li><strong>Exercise 1</strong> (10 min, pairs): see exercise sheet. Distribute the document extract provided. Circulate between pairs. Express debrief: 2 pairs present their division, compare the choices on the integrated table.</li>
 </ul>
 <hr>
 <h3>Block D — Hybrid search and failure modes (1:30 → 1:50, 20 min)</h3>
@@ -314,19 +320,21 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
 </table>
 <p><strong>Trainer notes:</strong></p>
 <ul>
-<li><strong>Hybrid search</strong>: embeddings capture the<em>sense</em>, but miss the<em>exact strings</em>. Striking example to give: search for “error REF-2024-8812” — semantically, this code “means nothing”, its embedding is close to any other code. A search by keywords (BM25 type, classic lexical search algorithm) finds it instantly. Other cases: rare proper names, product references, legal article numbers.<strong>Solution: combine the two</strong>and merge the results.</li>
-<li><strong>Failure Modes — the most important message of the session:</strong>when a RAG responds poorly, the reflex is to blame the model. In the majority of cases ⚠, this is the<em>recovery</em>which failed:<ol>
-<li><strong>Bad chunks recovered</strong>: the question was ambiguous, or the chunks were poorly cut, or k was too small. The model generates from off-topic context → off-topic response. The model did its job with bad ingredients.</li>
-<li><strong>Missing document</strong>: the information was never ingested. No model can find what is not in the index.</li>
+<li><strong>Hybrid search </strong> : embeddings capture the <em>sense </em>, but miss the <em>exact strings </em>. Striking example to give: search for “error REF-2024-8812” — semantically, this code “means nothing”, its embedding is close to any other code. A search by keywords (BM25 type, classic lexical search algorithm) finds it instantly. Other cases: rare proper names, product references, legal article numbers. <strong>Solution: combine the two </strong> and merge the results.</li>
+<li><strong>Failure Modes — the most important message of the session:</strong> when a RAG responds poorly, the reflex is to blame the model. In the majority of cases ⚠, this is the <em>recovery </em> which failed:
+<ol>
+<li><strong>Bad chunks recovered </strong> : the question was ambiguous, or the chunks were poorly cut, or k was too small. The model generates from off-topic context → off-topic response. The model did its job with bad ingredients.</li>
+<li><strong>Missing document </strong> : the information was never ingested. No model can find what is not in the index.</li>
 </ol>
 <ul>
 <li>Analogy: the cook (model) and the clerk (recovery). If the dish is a failure because the clerk brought salt instead of sugar, changing the cook will not solve anything.</li>
-<li>Practical consequence:<strong>always inspect the retrieved chunks before indicting the model.</strong>This is the first reflex for debugging a RAG.</li>
+<li>Practical consequence: <strong>always inspect the retrieved chunks before indicting the model.</strong> This is the first reflex for debugging a RAG.</li>
 </ul>
 </li>
-<li><strong>The framing instruction</strong>: “Answer only from the context provided. If the answer isn't there, say so. » Two effects:<ul>
+<li><strong>The framing instruction </strong> : “Answer only from the context provided. If the answer isn't there, say so. » Two effects:
+<ul>
 <li>Significantly reduces hallucinations (the model no longer fills with its internal memory).</li>
-<li>Allow it<strong>elegant refusal</strong>: “I cannot find this information in the documents provided” is a<em>Good</em>answer — infinitely better than a plausible invention. Say it explicitly: in a corporate RAG, an honest refusal is a success, not a failure.</li>
+<li>Allow it <strong>elegant refusal </strong> : “I cannot find this information in the documents provided” is a <em>Good </em> answer — infinitely better than a plausible invention. Say it explicitly: in a corporate RAG, an honest refusal is a success, not a failure.</li>
 </ul>
 </li>
 </ul>
@@ -365,11 +373,16 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
 <hr>
 <h2>4. Exit tickets (5 questions)</h2>
 <p>Distribute one ticket per participant (only one question each, rotating), answer in 1–2 sentences, pick up at exit. Objective: measure actual understanding, not grade.</p>
-<p><strong>Ticket 1.</strong>Name the three limits of knowing a language model alone, without RAG.<em>Expected: frozen on the cut-off date; only public; stored with losses in weight.</em></p>
-<p><strong>Ticket 2.</strong>What is the difference between ingestion pipeline and query pipeline? When does everyone execute?<em>Expected: ingestion = offline, preparation (slicing, embedding, indexing), once / with each update; query = inline, for each question (question embedding, retrieval, prompt assembly, generation).</em></p>
-<p><strong>Ticket 3.</strong>Why should you never cut an array in half when chunking? Give an example of what would happen.<em>Expected: a line separated from its header becomes unintelligible; ex. « 42 | 15%” without knowing what the columns represent.</em></p>
-<p><strong>Ticket 4.</strong>Your RAG gives a wrong answer. What is your first diagnostic reflex, and why?<em>Expected: inspect the recovered chunks; the most common cause is faulty retrieval (bad chunks or document missing from the index), not the model.</em></p>
-<p><strong>Ticket 5.</strong>Why do we combine vector search and keyword search (hybrid search)? Give an example of a query that vectors alone would miss.<em>Expected: vectors capture meaning but miss exact strings; ex. a product code “REF-2024-8812”, a rare proper name, an article number.</em></p>
+<p><strong>Ticket 1.</strong> Name the three limits of knowing a language model alone, without RAG.
+<em>Expected: frozen on the cut-off date; only public; stored with losses in weight.</em></p>
+<p><strong>Ticket 2.</strong> What is the difference between ingestion pipeline and query pipeline? When does everyone execute?
+<em>Expected: ingestion = offline, preparation (slicing, embedding, indexing), once / with each update; query = inline, for each question (question embedding, retrieval, prompt assembly, generation).</em></p>
+<p><strong>Ticket 3.</strong> Why should you never cut an array in half when chunking? Give an example of what would happen.
+<em>Expected: a line separated from its header becomes unintelligible; ex. « 42 | 15%” without knowing what the columns represent.</em></p>
+<p><strong>Ticket 4.</strong> Your RAG gives a wrong answer. What is your first diagnostic reflex, and why?
+<em>Expected: inspect the recovered chunks; the most common cause is faulty retrieval (bad chunks or document missing from the index), not the model.</em></p>
+<p><strong>Ticket 5.</strong> Why do we combine vector search and keyword search (hybrid search)? Give an example of a query that vectors alone would miss.
+<em>Expected: vectors capture meaning but miss exact strings; ex. a product code “REF-2024-8812”, a rare proper name, an article number.</em></p>
 <hr>
 <h2>5. Anticipated difficulties and solutions</h2>
 <table>
@@ -406,7 +419,7 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
 <h2>6. Extensions (if the group is fast)</h2>
 <ul>
 <li>Discuss the choice of k: small k = risk of missing the information; large k = noise in context and cost. Common values ​​3–10 ⚠.</li>
-<li>Evoke the<em>reranking</em>(re-ordering of chunks recovered by a second model) as a classic improvement — will be explored in depth in the following session.</li>
+<li>Evoke the <em>reranking </em> (re-ordering of chunks recovered by a second model) as a classic improvement — will be explored in depth in the following session.</li>
 <li>Open question: “Which documents from your company would you put in a RAG first, and what metadata would be critical?” »</li>
 </ul>
 

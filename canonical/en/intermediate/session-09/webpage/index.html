@@ -166,22 +166,25 @@
 <section id="tab-canvas" class="tab visible">
   <div class="card">
     <h2>📋 Canvas produced for AI functionality</h2>
-    <p class="intro">Complete all 6 sections to turn a vague idea (“let’s have AI!”) into one
-defensible functionality. The summary is generated at the bottom — copy it into your exercise rendering.<br><span class="pill">Trick</span>If you resist a section, it is often a sign that the idea is not mature.</p>
+    <p class="intro">
+      Complete all 6 sections to turn a vague idea (“let’s have AI!”) into one
+defensible functionality. The summary is generated at the bottom — copy it into your exercise rendering.
+      <br><span class="pill">Trick</span> If you resist a section, it is often a sign that the idea is not mature.
+    </p>
 
     <div class="progress-wrap"><div class="progress-bar" id="canvasProgress"></div></div>
     <p class="progress-label" id="canvasProgressLabel">0 / 6 sections filled</p>
 
-    <label for="c-problem">1. Problem<span class="hint">— What specific problem? For whom? What measurable pain today?</span></label>
+    <label for="c-problem">1. Problem <span class="hint">— What specific problem? For whom? What measurable pain today?</span></label>
     <textarea id="c-problem" placeholder="Ex.: Managers spend 2 hours/day manually sorting 300 invoices received by email, with 5% classification errors."></textarea>
 
-    <label for="c-user">2. User<span class="hint">— Main persona: role, technical level, context and frequency of use.</span></label>
+    <label for="c-user">2. User <span class="hint">— Main persona: role, technical level, context and frequency of use.</span></label>
     <textarea id="c-user" placeholder="Ex.: Accounting assistant, not very technical, uses the tool every morning during the closing period, under deadline pressure."></textarea>
 
-    <label for="c-airole">3. Role of AI<span class="hint">— What exactly does the AI ​​do? Where does it stop?</span></label>
+    <label for="c-airole">3. Role of AI <span class="hint">— What exactly does the AI ​​do? Where does it stop?</span></label>
     <textarea id="c-airole" placeholder="Ex.: The AI ​​suggests a category and extracts the amounts. It never validates an invoice and does not trigger any payment."></textarea>
 
-    <label for="c-humanrole">4. Role of humans<span class="hint">— Position on the “human in the loop” spectrum and justification.</span></label>
+    <label for="c-humanrole">4. Role of humans <span class="hint">— Position on the “human in the loop” spectrum and justification.</span></label>
     <select id="c-humanloop">
       <option value="">— Choose the position on the spectrum —</option>
       <option value="Entièrement automatisé">🤖 Fully automated — AI acts alone</option>
@@ -191,10 +194,10 @@ defensible functionality. The summary is generated at the bottom — copy it int
     </select>
     <textarea id="c-humanrole" style="margin-top:.5rem" placeholder="Justification: why this level? What is the cost of a mistake?"></textarea>
 
-    <label for="c-metrics">5. Metrics<span class="hint">— 3 measurable metrics: completion / time saved / confidence / escalation rate.</span></label>
+    <label for="c-metrics">5. Metrics <span class="hint">— 3 measurable metrics: completion / time saved / confidence / escalation rate.</span></label>
     <textarea id="c-metrics" placeholder="Ex.: (1) Classification rate accepted without correction ≥ 90%; (2) Sorting time divided by 3 (timestamp); (3) Escalation rate < 12%."></textarea>
 
-    <label for="c-risks">6. Risks<span class="hint">— 3 risks (including ≥ 1 of responsible AI: bias, confidentiality, consent) + mitigation.</span></label>
+    <label for="c-risks">6. Risks <span class="hint">— 3 risks (including ≥ 1 of responsible AI: bias, confidentiality, consent) + mitigation.</span></label>
     <textarea id="c-risks" placeholder="Ex.: (1) Customer data sent to an external API → contract without reuse for training; (2) Precision drift → weekly monitoring of escalation rate; (3) User overconfidence → visual indicator of low confidence."></textarea>
 
     <div class="btn-row">
@@ -216,10 +219,12 @@ defensible functionality. The summary is generated at the bottom — copy it int
 <!-- ============ TAB 2 : ROI ============ -->
 <section id="tab-roi" class="tab">
   <div class="card">
-    <h2>💰 ROI Calculator<span class="hint">(Return On Investment)</span></h2>
-    <p class="intro">Compare the cost of 100% manual treatment to the cost of the same AI-assisted treatment,
-taking into account the<b>precision</b>: cases missed by AI are escalated to humans
-(full manual processing) and successful cases still require quick proofreading.<br><span class="warn">⚠ API prices change quickly — check your provider's current prices.</span>
+    <h2>💰 ROI Calculator <span class="hint">(Return On Investment)</span></h2>
+    <p class="intro">
+      Compare the cost of 100% manual treatment to the cost of the same AI-assisted treatment,
+taking into account the <b>precision </b> : cases missed by AI are escalated to humans
+(full manual processing) and successful cases still require quick proofreading.
+      <br><span class="warn">⚠ API prices change quickly — check your provider's current prices.</span>
     </p>
 
     <div class="grid2">
@@ -234,15 +239,15 @@ taking into account the<b>precision</b>: cases missed by AI are escalated to hum
       </div>
       <div>
         <h3>AI solution</h3>
-        <label for="r-apicost">AI cost per unit (€)<span class="hint">— API call ⚠</span></label>
+        <label for="r-apicost">AI cost per unit (€) <span class="hint">— API call ⚠</span></label>
         <input type="number" id="r-apicost" value="0.08" min="0" step="0.01">
-        <label for="r-infra">Monthly fixed cost (€)<span class="hint">— infrastructure, supervision</span></label>
+        <label for="r-infra">Monthly fixed cost (€) <span class="hint">— infrastructure, supervision</span></label>
         <input type="number" id="r-infra" value="1500" min="0" step="100">
-        <label for="r-accuracy">AI accuracy (%)<span class="hint">— the rest is escalated towards humans</span></label>
+        <label for="r-accuracy">AI accuracy (%) <span class="hint">— the rest is escalated towards humans</span></label>
         <input type="number" id="r-accuracy" value="85" min="0" max="100" step="1">
-        <label for="r-review">Human proofreading per successful unit (minutes)<span class="hint">— 0 if no proofreading</span></label>
+        <label for="r-review">Human proofreading per successful unit (minutes) <span class="hint">— 0 if no proofreading</span></label>
         <input type="number" id="r-review" value="2" min="0" step="0.5">
-        <label for="r-setup">Initial integration cost (€)<span class="hint">— only once</span></label>
+        <label for="r-setup">Initial integration cost (€) <span class="hint">— only once</span></label>
         <input type="number" id="r-setup" value="20000" min="0" step="1000">
       </div>
     </div>
@@ -297,13 +302,14 @@ taking into account the<b>precision</b>: cases missed by AI are escalated to hum
 
   <div class="card">
     <h2>🔬 To test yourself</h2>
-    <p class="intro" style="margin-bottom:.3rem">Two experiences to understand<b>what really drives profitability</b> :
+    <p class="intro" style="margin-bottom:.3rem">
+      Two experiences to understand <b>what really drives profitability </b> :
     </p>
     <ul style="margin-left:1.2rem;font-size:.95rem">
-      <li><b>Triple the API cost</b>(€0.08 → €0.24): the economy is barely moving.</li>
-      <li><b>Drop the accuracy</b>(85% → 60%): The economy collapses — each escalation reverts to full manual processing.</li>
+      <li><b>Triple the API cost </b> (€0.08 → €0.24): the economy is barely moving.</li>
+      <li><b>Drop the accuracy </b> (85% → 60%): The economy collapses — each escalation reverts to full manual processing.</li>
     </ul>
-    <p style="margin-top:.6rem;font-size:.95rem"><b>Lesson :</b>pilot it<b>escalation rate</b>, not price negotiation.</p>
+    <p style="margin-top:.6rem;font-size:.95rem"><b>Lesson :</b> pilot it <b>escalation rate </b>, not price negotiation.</p>
   </div>
 </section>
 
@@ -311,7 +317,12 @@ taking into account the<b>precision</b>: cases missed by AI are escalated to hum
 <section id="tab-tree" class="tab">
   <div class="card">
     <h2>🌳 Build, Buy or Fine-tune?</h2>
-    <p class="intro">Answer the questions to get a recommendation.<b>Buy</b>= use an off-the-shelf API (Application Programming Interface) ·<b>Fine tune</b>= refine an existing model on your data ·<b>Build</b>= build a model from scratch.</p>
+    <p class="intro">
+      Answer the questions to get a recommendation.
+      <b>Buy </b> = use an off-the-shelf API (Application Programming Interface) ·
+      <b>Fine tune </b> = refine an existing model on your data ·
+      <b>Build </b> = build a model from scratch.
+    </p>
     <div id="treeContainer"></div>
     <div class="tree-path" id="treePath"></div>
     <div class="btn-row">
@@ -321,11 +332,13 @@ taking into account the<b>precision</b>: cases missed by AI are escalated to hum
 
   <div class="card">
     <h2>🧭 Reminder: reading order</h2>
-    <p class="intro" style="margin-bottom:.3rem">We go down the tree floor by floor — we don't skip any steps:</p>
+    <p class="intro" style="margin-bottom:.3rem">
+      We go down the tree floor by floor — we don't skip any steps:
+    </p>
     <ol style="margin-left:1.3rem;font-size:.95rem">
-      <li><b>Buy first</b>— this is the reasonable default for ≈ 80% of cases: fast, low maintenance, predictable cost.</li>
-      <li><b>Fine-tune on proof</b>— only if accuracy plateaus despite good prompting, AND you have the data, AND the volume justifies the cost.</li>
-      <li><b>Build almost never</b>— total sovereignty required, or the model IS your product, with the budget to match<span class="warn">⚠</span>.</li>
+      <li><b>Buy first </b> — this is the reasonable default for ≈ 80% of cases: fast, low maintenance, predictable cost.</li>
+      <li><b>Fine-tune on proof </b> — only if accuracy plateaus despite good prompting, AND you have the data, AND the volume justifies the cost.</li>
+      <li><b>Build almost never </b> — total sovereignty required, or the model IS your product, with the budget to match <span class="warn">⚠</span>.</li>
     </ol>
   </div>
 </section>
@@ -333,7 +346,9 @@ taking into account the<b>precision</b>: cases missed by AI are escalated to hum
 </main>
 
 <footer>
-  <b>Applied AI</b>— Session 9: Building AI products · Yann Isola<br>100% offline page — no data leaves your browser.</footer>
+  <b>Applied AI </b> — Session 9: Building AI products · Yann Isola<br>
+  100% offline page — no data leaves your browser.
+</footer>
 
 <script>
 /* ================= NAVIGATION ================= */
@@ -347,11 +362,11 @@ function showTab(id, btn){
 
 /* ================= CANVAS ================= */
 const canvasFields = [
-  {id:'c-problem',   label:'Problème'},
+  {id:'c-problem',   label:"Issue"},
   {id:'c-user',      label:'Utilisateur'},
-  {id:'c-airole',    label:'Rôle de l\'IA'},
-  {id:'c-humanrole', label:'Rôle de l\'humain', extra:'c-humanloop'},
-  {id:'c-metrics',   label:'Métriques'},
+  {id:'c-airole',    label:"Role of AI"},
+  {id:'c-humanrole', label:"Role of the human", extra:'c-humanloop'},
+  {id:'c-metrics',   label:"Metrics"},
   {id:'c-risks',     label:'Risques'}
 ];
 
@@ -392,18 +407,18 @@ function buildSummary(){
     }
     div.innerHTML='<h4>'+f.label+'</h4>'+
       (body ? '<p>'+escapeHtml(body)+'</p>'
-            : '<p class="empty-note">⚠ Section vide — à compléter avant de défendre ce produit.</p>');
+            : "<p class=\"empty-note\">⚠ Blank section — to be completed before defending this product.</p>");
     box.appendChild(div);
   });
   // Verdict block
   const verdict=document.createElement('div');
   verdict.className='summary-block';
   if(missing.length===0){
-    verdict.innerHTML='<h4>Verdict</h4><p>✅ Canvas complet — vous êtes prêt·e à présenter cette fonctionnalité. '+
-      'Vérifiez une dernière fois que vos métriques sont <b>mesurables</b> et que le coût d\'une erreur justifie la position choisie sur le spectre.</p>';
+    verdict.innerHTML="<h4>Verdict</h4><p>✅ Full canvas — you're ready to demonstrate this feature. "+
+      "Double check that your metrics are <b>measurable </b> and that the cost of error justifies the chosen position on the spectrum.</p>";
   }else{
     verdict.innerHTML='<h4>Verdict</h4><p class="empty-note">⏳ Canvas incomplet ('+missing.length+' section·s manquante·s : '+
-      missing.join(', ')+'). Une section qui résiste = souvent une idée pas mûre.</p>';
+      missing.join(', ')+"). A section that resists = often an immature idea.</p>";
   }
   box.appendChild(verdict);
   document.getElementById('canvasSummary').classList.add('filled');
@@ -413,7 +428,7 @@ function escapeHtml(s){
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 function resetCanvas(){
-  if(!confirm('Effacer tout le canvas ?'))return;
+  if(!confirm("Clear the entire canvas?"))return;
   canvasFields.forEach(f=>{document.getElementById(f.id).value='';});
   document.getElementById('c-humanloop').value='';
   document.getElementById('canvasSummary').classList.remove('filled');
@@ -430,10 +445,10 @@ function copySummary(){
   });
   navigator.clipboard.writeText(out).then(()=>{
     const b=document.getElementById('copyBtn');
-    b.textContent='✅ Copié !';
-    setTimeout(()=>b.textContent='📋 Copier le texte',2000);
+    b.textContent="✅ Copied!";
+    setTimeout(()=>b.textContent="📋 Copy text",2000);
   }).catch(()=>{
-    alert('Copie automatique indisponible — sélectionnez le texte manuellement.');
+    alert("Autocopy unavailable — select text manually.");
   });
 }
 
@@ -464,28 +479,28 @@ function calcROI(){
 
   document.getElementById('k-manual').textContent=fmt(manualCost);
   document.getElementById('k-manual-sub').textContent=
-    volume.toLocaleString('fr-FR')+' unités × '+minutes+' min à '+rate+' €/h';
+    volume.toLocaleString('fr-FR')+" units × "+minutes+" min to "+rate+' €/h';
   document.getElementById('k-ai').textContent=fmt(aiCost);
   document.getElementById('k-ai-sub').textContent=
     'dont '+fmt(escalCost)+' d\'escalades ('+Math.round((1-acc)*100)+' %)';
   document.getElementById('k-saving').textContent=(saving>=0?'+':'−')+fmt(Math.abs(saving)).replace('€','€');
   document.getElementById('k-saving-sub').textContent=
-    manualCost>0 ? Math.round(saving/manualCost*100)+' % du coût manuel' : '';
+    manualCost>0 ? Math.round(saving/manualCost*100)+" % of manual cost" : '';
 
   let bkText, verdictHTML, verdictClass;
   if(saving>0){
     const months=setup/saving;
     bkText = months<1 ? '< 1 mois' : months.toFixed(1).replace('.',',')+' mois';
     verdictClass='good';
-    verdictHTML='✅ <b>Projet rentable à ces hypothèses.</b> Économie de '+fmt(saving)+
-      ' par mois ; le coût d\'intégration ('+fmt(setup)+') est amorti en '+bkText+'.'+
-      ' <br>⚠ Testez la sensibilité : que devient l\'économie si la précision baisse de 10 points ?';
+    verdictHTML="✅ <b>Profitable project based on these assumptions.</b> Cost savings "+fmt(saving)+
+      " per month; the integration cost ("+fmt(setup)+') est amorti en '+bkText+'.'+
+      " <br>⚠ Test the sensitivity: what happens to the economy if the precision drops by 10 points?";
   }else{
-    bkText='jamais';
+    bkText="Never";
     verdictClass='bad';
-    verdictHTML='❌ <b>Projet non rentable à ces hypothèses</b> (surcoût de '+fmt(-saving)+
-      ' par mois). Trois leviers à examiner : la précision (réduire les escalades), le temps de relecture, ou… renoncer — '+
-      'toutes les tâches ne méritent pas de l\'IA (triangle de la valeur).';
+    verdictHTML="❌ <b>Project not profitable under these hypotheses </b> (additional cost of "+fmt(-saving)+
+      " per month). Three levers to examine: precision (reduce escalations), rereading time, or… give up — "+
+      "not all tasks deserve AI (value triangle).";
   }
   document.getElementById('k-breakeven').textContent=bkText;
   const v=document.getElementById('roiVerdict');
@@ -502,10 +517,10 @@ function calcROI(){
   // breakdown
   document.getElementById('breakdownBody').innerHTML=
     '<tr><td>Appels API ('+volume.toLocaleString('fr-FR')+' × '+apicost.toLocaleString('fr-FR',{maximumFractionDigits:3})+' €) ⚠</td><td class="num">'+fmt(apiTotal)+'</td></tr>'+
-    '<tr><td>Coût fixe (infrastructure, supervision)</td><td class="num">'+fmt(infra)+'</td></tr>'+
-    '<tr><td>Relecture humaine ('+Math.round(acc*100)+' % du volume × '+review+' min)</td><td class="num">'+fmt(reviewCost)+'</td></tr>'+
+    "<tr><td>Fixed cost (infrastructure, supervision)</td><td class=\"num\">"+fmt(infra)+'</td></tr>'+
+    '<tr><td>Relecture humaine ('+Math.round(acc*100)+" % of volume × "+review+' min)</td><td class="num">'+fmt(reviewCost)+'</td></tr>'+
     '<tr><td>Escalades — traitement manuel complet ('+Math.round((1-acc)*100)+' % × '+minutes+' min)</td><td class="num">'+fmt(escalCost)+'</td></tr>'+
-    '<tr><th>Total avec IA</th><td class="num" style="color:var(--teal)">'+fmt(aiCost)+'</td></tr>';
+    "<tr><th>Total with IA</th><td class=\"num\" style=\"color:var(--teal)\">"+fmt(aiCost)+'</td></tr>';
 }
 function presetSupport(){
   setVals({m:12,r:30,v:5000,a:0.08,i:1500,acc:85,rev:2,s:20000}); calcROI();
@@ -527,36 +542,36 @@ function setVals(o){
 /* ================= DECISION TREE ================= */
 const TREE={
   q1:{
-    step:'Étape 1 / 4',
-    q:'Une API sur étagère avec un bon prompt atteint-elle une qualité suffisante pour votre cas ?',
-    explain:'Testez d\'abord ! Prototypez avec une API générique et 20–50 exemples réels avant de répondre. « Je pense que non » sans essai = réponse invalide.',
+    step:"Step 1/4",
+    q:"Does an off-the-shelf API with a good prompt achieve sufficient quality for your case?",
+    explain:"Test first! Prototype with a generic API and 20–50 real-world examples before responding. “I think not” without testing = invalid answer.",
     yes:{result:'buy'},
     no:{next:'q2'},
-    yesLabel:'Oui (ou pas encore testé)',
-    noLabel:'Non, testé et insuffisant'
+    yesLabel:"Yes (or not yet tested)",
+    noLabel:"No, tested and insufficient"
   },
   q2:{
-    step:'Étape 2 / 4',
-    q:'Disposez-vous de données d\'entraînement propres et en quantité suffisante (typiquement des centaines à des milliers d\'exemples annotés) ?',
-    explain:'Le fine-tuning (affinage d\'un modèle existant) sans bonnes données ne produit rien de bon : « garbage in, garbage out ».',
+    step:"Step 2 / 4",
+    q:"Do you have sufficient clean training data (typically hundreds to thousands of annotated examples)?",
+    explain:"Fine-tuning (refining an existing model) without good data produces nothing good: “garbage in, garbage out”.",
     yes:{next:'q3'},
     no:{result:'buy2'},
     yesLabel:'Oui',
     noLabel:'Non'
   },
   q3:{
-    step:'Étape 3 / 4',
-    q:'Le volume d\'usage justifie-t-il l\'investissement (coût d\'affinage + maintenance + ré-entraînements réguliers) ?',
-    explain:'Un modèle affiné pour une tâche exécutée 10 fois par mois ne s\'amortira jamais. Faites le calcul avec l\'onglet ROI.',
+    step:"Step 3/4",
+    q:"Does the volume of use justify the investment (refining cost + maintenance + regular re-training)?",
+    explain:"A model fine-tuned for a task performed 10 times a month will never pay for itself. Do the math with the ROI tab.",
     yes:{next:'q4'},
     no:{result:'buy2'},
-    yesLabel:'Oui, volume élevé et récurrent',
+    yesLabel:"Yes, high volume and recurring",
     noLabel:'Non / incertain'
   },
   q4:{
-    step:'Étape 4 / 4',
-    q:'Avez-vous une exigence de souveraineté totale (aucune dépendance externe), OU le modèle est-il lui-même votre produit et votre avantage concurrentiel ?',
-    explain:'C\'est le seul cas où construire depuis zéro (build from scratch) se discute — avec une équipe de recherche et un budget conséquent ⚠.',
+    step:"Step 4 / 4",
+    q:"Do you have a requirement for total sovereignty (no external dependencies), OR is the model itself your product and your competitive advantage?",
+    explain:"This is the only case where building from scratch is discussed — with a research team and a substantial budget ⚠.",
     yes:{result:'build'},
     no:{result:'finetune'},
     yesLabel:'Oui',
@@ -565,32 +580,32 @@ const TREE={
 };
 const RESULTS={
   buy:{
-    cls:'buy',icon:'🛒',title:'BUY — API sur étagère',
-    text:'Le bon choix par défaut (≈ 80 % des cas). Mise en œuvre en jours, maintenance minimale, coût prévisible à l\'usage.',
-    tips:['Investissez dans le prompting et l\'évaluation, pas dans le modèle.',
-          'Prévoyez un plan B fournisseur (abstraction de l\'API) pour éviter l\'enfermement.',
-          'Revenez à cet arbre si la précision plafonne malgré vos efforts de prompting.']
+    cls:'buy',icon:'🛒',title:"BUY — Off-the-shelf API",
+    text:"The correct choice by default (≈ 80% of cases). Implementation in days, minimal maintenance, predictable cost per use.",
+    tips:["Invest in prompting and evaluation, not in the model.",
+          "Plan a supplier plan B (API abstraction) to avoid lock-in.",
+          "Return to this tree if accuracy plateaus despite your prompting efforts."]
   },
   buy2:{
-    cls:'buy',icon:'🛒',title:'BUY — restez sur une API (le fine-tuning n\'est pas justifié)',
-    text:'Sans données d\'entraînement de qualité ou sans volume suffisant, le fine-tuning coûtera plus qu\'il ne rapportera.',
-    tips:['Améliorez d\'abord : prompt structuré, exemples dans le contexte (few-shot), RAG si le problème est un problème de connaissances.',
-          'Commencez à collecter et annoter des données dès maintenant — elles ouvriront l\'option fine-tune plus tard.',
-          'Re-testez régulièrement : les API génériques progressent vite ⚠.']
+    cls:'buy',icon:'🛒',title:"BUY — stay on an API (fine-tuning is not justified)",
+    text:"Without quality training data or sufficient volume, fine-tuning will cost more than it returns.",
+    tips:["Improve first: structured prompt, examples in context (few-shot), RAG if the problem is a knowledge problem.",
+          "Start collecting and annotating data now — it will open the fine-tune option later.",
+          "Re-test regularly: generic APIs are progressing quickly ⚠."]
   },
   finetune:{
-    cls:'finetune',icon:'🔧',title:'FINE-TUNE — affinez un modèle existant',
-    text:'Votre cas coche les trois conditions : l\'API générique plafonne, vous avez les données, le volume amortit l\'investissement.',
-    tips:['Construisez d\'abord un jeu d\'évaluation fiable — sans lui, impossible de prouver que l\'affinage améliore quoi que ce soit.',
-          'Budgétez la maintenance : ré-entraînements périodiques, surveillance de la dérive.',
-          'Gardez l\'API générique comme solution de repli (dégradation gracieuse).']
+    cls:'finetune',icon:'🔧',title:"FINE-TUNE — fine-tune an existing model",
+    text:"Your case ticks all three conditions: the generic API caps, you have the data, the volume amortizes the investment.",
+    tips:["First build a reliable evaluation set — without it, you can't prove that refining improves anything.",
+          "Budget for maintenance: periodic re-training, monitoring of drift.",
+          "Keep the generic API as a fallback (graceful degradation)."]
   },
   build:{
-    cls:'build',icon:'🏗️',title:'BUILD — construire depuis zéro',
-    text:'Le cas le plus rare. Justifiable uniquement par une exigence de souveraineté absolue ou parce que le modèle EST votre produit.',
-    tips:['Budget et équipe de recherche en apprentissage automatique indispensables ⚠ — c\'est un projet pluriannuel.',
-          'Validez que le fine-tuning d\'un modèle ouvert auto-hébergé ne suffit pas — c\'est souvent le vrai besoin derrière « souveraineté ».',
-          'Le risque n\'est pas technique mais économique : le marché des modèles évolue plus vite que votre roadmap.']
+    cls:'build',icon:'🏗️',title:"BUILD — build from scratch",
+    text:"The rarest case. Justifiable only by a requirement of absolute sovereignty or because the model IS your product.",
+    tips:["Budget and machine learning research team essential ⚠ — this is a multi-year project.",
+          "Validate that fine-tuning a self-hosted open model is not enough — this is often the real need behind “sovereignty”.",
+          "The risk is not technical but economic: the model market evolves faster than your roadmap."]
   }
 };
 let treePathSteps=[];
@@ -599,7 +614,7 @@ function renderQuestion(key){
   const n=TREE[key];
   const c=document.getElementById('treeContainer');
   c.innerHTML=
-    '<div class="tree-question">'+
+    "<div class=\"tree-question\">"+
       '<div class="step-label">'+n.step+'</div>'+
       '<h3>'+n.q+'</h3>'+
       '<p class="explain">'+n.explain+'</p>'+
@@ -631,7 +646,7 @@ function renderResult(key){
 function renderPath(){
   const p=document.getElementById('treePath');
   if(treePathSteps.length===0){p.innerHTML='';return;}
-  p.innerHTML='<b>Votre parcours :</b><br>'+
+  p.innerHTML="<b>Your journey:</b><br>"+
     treePathSteps.map((s,i)=>'<span class="pathstep">'+(i+1)+'. <b>'+s.a+'</b></span>').join(' → ');
 }
 function resetTree(){

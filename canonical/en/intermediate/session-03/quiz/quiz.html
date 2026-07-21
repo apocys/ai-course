@@ -123,8 +123,9 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Quiz — Session 3 (Intermediate level)</h1>
-<h1>Structured output, temperature&amp;evaluations</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>10 questions — only one correct answer per question, unless otherwise noted.</strong>
+<h1>Structured output, temperature &amp; evaluations</h1>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>10 questions — only one correct answer per question, unless otherwise noted.</strong>
 <strong>Suggested scale: 1 point per question. Validation threshold: 7/10.</strong></p>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="B">
@@ -153,12 +154,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>At high volume, a small percentage of failures becomes a daily stream of failures. Prompt © instructions improve without guaranteeing; temperature (D) controls variability, not syntactic validity. The correct answer is structural constraint (function calling / schema constrained output).</p>
+    <p><strong>Answer: B.</strong> At high volume, a small percentage of failures becomes a daily stream of failures. Prompt © instructions improve without guaranteeing; temperature (D) controls variability, not syntactic validity. The correct answer is structural constraint (function calling / schema constrained output).</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="2" data-answer="C">
-  <h3>Q2. What mechanism makes the error<em>syntactic</em>structurally impossible in the model output?</h3>
+  <h3>Q2. What mechanism makes the error <em>syntactic </em> structurally impossible in the model output?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -183,12 +184,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>With function calling, the provider constrains the generation: the tokens can only form a document conforming to the schema. A and B are healing patches; D improves the probability without guarantee.</p>
+    <p><strong>Answer: C.</strong> With function calling, the provider constrains the generation: the tokens can only form a document conforming to the schema. A and B are healing patches; D improves the probability without guarantee.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="3" data-answer="B">
-  <h3>Q3. The receipt says “forty-two euros”. The model returns<code>{&quot;montant&quot;: 402, &quot;devise&quot;: &quot;EUR&quot;}</code>— JSON perfectly conforms to the schema. What type of error is it, and who can detect it?</h3>
+  <h3>Q3. The receipt says “forty-two euros”. The model returns <code>{&quot;montant&quot;: 402, &quot;devise&quot;: &quot;EUR&quot;}</code> — JSON perfectly conforms to the schema. What type of error is it, and who can detect it?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -213,7 +214,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The scheme guarantees the<em>shape</em>, never<em>bottom</em>. A valid JSON can be factually false: this is the definition of a semantic error, invisible to the validator.</p>
+    <p><strong>Answer: B.</strong> The scheme guarantees the <em>shape </em>, never <em>bottom </em>. A valid JSON can be factually false: this is the definition of a semantic error, invisible to the validator.</p>
 
   </div>
 </div>
@@ -234,7 +235,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q4" value="C" id="q4_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">Include feedback<strong>specific</strong>describing the error detected (e.g. “amount 402 does not appear anywhere in the document”), with a ceiling on attempts and human escalation.</span>
+      <span class="quiz-text">Include feedback <strong>specific </strong> describing the error detected (e.g. “amount 402 does not appear anywhere in the document”), with a ceiling on attempts and human escalation.</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q4" value="D" id="q4_D">
@@ -243,7 +244,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>A blind retry (B) almost never converges; without a ceiling, we pay for infinite loops. Targeted feedback gives the model the information needed to correct.</p>
+    <p><strong>Answer: C.</strong> A blind retry (B) almost never converges; without a ceiling, we pay for infinite loops. Targeted feedback gives the model the information needed to correct.</p>
 
   </div>
 </div>
@@ -273,7 +274,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The temperature controls the<strong>variability</strong>of sampling, not<strong>exactness</strong>. T = 0 produces quasi-deterministic behavior — including perfectly reproducible errors.</p>
+    <p><strong>Answer: B.</strong> The temperature controls the <strong>variability </strong> of sampling, not <strong>exactness </strong>. T = 0 produces quasi-deterministic behavior — including perfectly reproducible errors.</p>
 
   </div>
 </div>
@@ -303,7 +304,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Extraction and classification benefit from minimal variability. Creativity (A) is useful for brainstorming, not for reading a receipt.</p>
+    <p><strong>Answer: B.</strong> Extraction and classification benefit from minimal variability. Creativity (A) is useful for brainstorming, not for reading a receipt.</p>
 
   </div>
 </div>
@@ -333,7 +334,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Behavior not covered by an assessment is unknown behavior. “It looked good in the demo” = 5 cases chosen by the person who wanted it to work. D is false: human evaluation remains the stage that recalibrates everything else.</p>
+    <p><strong>Answer: B.</strong> Behavior not covered by an assessment is unknown behavior. “It looked good in the demo” = 5 cases chosen by the person who wanted it to work. D is false: human evaluation remains the stage that recalibrates everything else.</p>
 
   </div>
 </div>
@@ -363,7 +364,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Assertions are deterministic, free code, executed on each change; the golden set measures a success rate on validated cases; the LLM judge notes on the scale (after calibration); the human is the ground truth, expensive and slow.</p>
+    <p><strong>Answer: C.</strong> Assertions are deterministic, free code, executed on each change; the golden set measures a success rate on validated cases; the LLM judge notes on the scale (after calibration); the human is the ground truth, expensive and slow.</p>
 
   </div>
 </div>
@@ -393,7 +394,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>An uncalibrated judge is an automated opinion, not a metric. We measure the judge/human agreement before deploying, then we re-sample regularly.</p>
+    <p><strong>Answer: B.</strong> An uncalibrated judge is an automated opinion, not a metric. We measure the judge/human agreement before deploying, then we re-sample regularly.</p>
 
   </div>
 </div>
@@ -423,7 +424,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>An isolated metric that suddenly “improves” is a red flag. The classic risk: the model becomes too confident and sends its errors to clients instead of sending them to humans. Only a human audit on a sample decides.</p>
+    <p><strong>Answer: C.</strong> An isolated metric that suddenly “improves” is a red flag. The classic risk: the model becomes too confident and sends its errors to clients instead of sending them to humans. Only a human audit on a sample decides.</p>
 
   </div>
 </div>

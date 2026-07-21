@@ -185,7 +185,7 @@
 <!-- ==================== PIXEL EXPLORER ==================== -->
 <section class="panel visible" id="panel-pixels">
   <h2>🔍 Pixel Explorer</h2>
-  <p class="intro">How does an AI “see” an image? Answer: she doesn't see anything at all! She reads<strong>Numbers</strong>. Zoom in on this little cat to find out what an image is really made of.</p>
+  <p class="intro">How does an AI “see” an image? Answer: she doesn't see anything at all! She reads <strong>Numbers </strong>. Zoom in on this little cat to find out what an image is really made of.</p>
 
   <div class="card">
     <div class="pixel-wrap">
@@ -209,7 +209,7 @@
             <div id="barG" style="background:#4caf7d; width:0%;"></div>
             <div id="barB" style="background:#5b8def; width:0%;"></div>
           </div>
-          <div id="pixRgb" style="margin-top:8px;">A: —&nbsp;V: —&nbsp;B: —</div>
+          <div id="pixRgb" style="margin-top:8px;">A: — &nbsp; V: — &nbsp; B: —</div>
         </div>
       </div>
     </div>
@@ -217,18 +217,21 @@
 
   <div class="note">
     <strong>💡 What the AI ​​“sees” at each scale:</strong><br>
-    <strong>1x zoom</strong>— You see a cat. The AI ​​doesn't see anything yet: it just receives the complete grid of numbers.<br>
-    <strong>Medium zoom</strong>— AI detects<strong>simple clues</strong>: contours, lines, spots of color.<br>
-    <strong>Strong zoom</strong>— This is the truth: squares of color, the<strong>pixels</strong>. Each = 3 numbers (Red, Green, Blue, from 0 to 255).<br>The AI ​​then goes back the opposite way:<strong>pixels → contours → shapes (ears, eyes) → “97% cat”</strong>. Like learning to read: letters → syllables → words!</div>
+    <strong>1x zoom </strong> — You see a cat. The AI ​​doesn't see anything yet: it just receives the complete grid of numbers.<br>
+    <strong>Medium zoom </strong> — AI detects <strong>simple clues </strong> : contours, lines, spots of color.<br>
+    <strong>Strong zoom </strong> — This is the truth: squares of color, the <strong>pixels </strong>. Each = 3 numbers (Red, Green, Blue, from 0 to 255).<br>
+    The AI ​​then goes back the opposite way: <strong>pixels → contours → shapes (ears, eyes) → “97% cat”</strong>. Like learning to read: letters → syllables → words!
+  </div>
 
   <div class="warn">
-    <strong>🧠 To remember:</strong>the AI ​​doesn't "see" like you. It calculates on a table of numbers and identifies patterns learned from millions of examples. No consciousness, no feeling — calculation.</div>
+    <strong>🧠 To remember:</strong> the AI ​​doesn't "see" like you. It calculates on a table of numbers and identifies patterns learned from millions of examples. No consciousness, no feeling — calculation.
+  </div>
 </section>
 
 <!-- ==================== DETECTIVE GAME ==================== -->
 <section class="panel" id="panel-detective">
   <h2>🕵 The deepfake detective</h2>
-  <p class="intro">Eight “photos” will appear (recreated here in illustration). Some describe scenes<strong>real</strong>, other pictures<strong>AI-generated</strong>with their typical faults. Will you be able to unmask them? Observe carefully the<strong>hands, texts, reflections, shadows and details</strong>…</p>
+  <p class="intro">Eight “photos” will appear (recreated here in illustration). Some describe scenes <strong>real </strong>, other pictures <strong>AI-generated </strong> with their typical faults. Will you be able to unmask them? Observe carefully the <strong>hands, texts, reflections, shadows and details </strong>…</p>
 
   <div class="card detective-stage">
     <div class="df-progress" id="dfProgress"></div>
@@ -250,18 +253,23 @@
 
   <div class="note">
     <strong>🕵 The 4 reflexes of the detective:</strong><br>
-    1. 👁 <strong>The details</strong>— hands, teeth, reflections, illegible texts, inconsistent shadows ⚠ (less and less reliable: AI is progressing!)<br>
-    2. 🎬 <strong>The movement</strong>(on video) — strange blinks, lips out of sync<br>
-    3. 📰 <strong>The source</strong>— who published? Are reliable media reporting on it?<br>
-    4. 🧠 <strong>Common sense</strong>— strong emotion = check BEFORE sharing!</div>
+    1. 👁 <strong>The details </strong> — hands, teeth, reflections, illegible texts, inconsistent shadows ⚠ (less and less reliable: AI is progressing!)<br>
+    2. 🎬 <strong>The movement </strong> (on video) — strange blinks, lips out of sync<br>
+    3. 📰 <strong>The source </strong> — who published? Are reliable media reporting on it?<br>
+    4. 🧠 <strong>Common sense </strong> — strong emotion = check BEFORE sharing!
+  </div>
 </section>
 <!-- ==================== GALLERY ==================== -->
 <section class="panel" id="panel-gallery">
   <h2>🎭 The creative gallery</h2>
-  <p class="intro">Here is a gallery of works<strong>imagined as created by AI</strong>(recreated here as an illustration to work offline). Click on each work to discover<strong>how it would have been made</strong>: the tool, the prompt, and the human corrections. ⚠ Tool names evolve quickly!</p>
+  <p class="intro">Here is a gallery of works <strong>imagined as created by AI </strong> (recreated here as an illustration to work offline). Click on each work to discover <strong>how it would have been made </strong> : the tool, the prompt, and the human corrections. ⚠ Tool names evolve quickly!</p>
   <div class="gallery-grid" id="galleryGrid"></div>
   <div class="warn" style="margin-top:22px;">
-    <strong>📜 The golden rules of the AI ​​creator:</strong><br>❌ Never the face, name or voice of a<strong>real person</strong>without his consent — never, even for fun.<br>✅ We always say that a creation is made with AI.<br>✅ The AI ​​offers,<strong>humans decide</strong>: the idea, the sorting, the taste and the corrections, it's you.</div>
+    <strong>📜 The golden rules of the AI ​​creator:</strong><br>
+    ❌ Never the face, name or voice of a <strong>real person </strong> without his consent — never, even for fun.<br>
+    ✅ We always say that a creation is made with AI.<br>
+    ✅ The AI ​​offers, <strong>humans decide </strong> : the idea, the sorting, the taste and the corrections, it's you.
+  </div>
 </section>
 
 </main>
@@ -383,17 +391,17 @@ function render() {
   canvas.dataset.sx = sx; canvas.dataset.sy = sy; canvas.dataset.view = view;
   // stage description
   if (zoom <= 2) {
-    stageEl.textContent = 'Niveau 1 — L\u2019image entière 🐱';
-    textEl.textContent = 'Toi, tu reconnais un chat instantanément. L\u2019IA, elle, ne reçoit que des nombres… Zoome pour comprendre !';
+    stageEl.textContent = "Level 1 — The whole picture 🐱";
+    textEl.textContent = "You recognize a cat instantly. The AI ​​only receives numbers... Zoom in to understand!";
   } else if (zoom <= 7) {
-    stageEl.textContent = 'Niveau 2 — Les formes et contours 🔺';
-    textEl.textContent = 'À cette échelle, l\u2019IA détecte des indices : contours, taches de couleur, formes (une oreille ? un œil ?). Elle les combine pour deviner l\u2019objet.';
+    stageEl.textContent = "Level 2 — Shapes and contours 🔺";
+    textEl.textContent = "At this scale, the AI ​​detects clues: contours, spots of color, shapes (an ear? an eye?). She combines them to guess the object.";
   } else if (zoom <= 15) {
-    stageEl.textContent = 'Niveau 3 — Les pixels apparaissent 🔲';
-    textEl.textContent = 'Surprise : l\u2019image n\u2019est qu\u2019une grille de carrés colorés — les pixels ! Chaque pixel = 3 nombres (Rouge, Vert, Bleu).';
+    stageEl.textContent = "Level 3 — Pixels appear 🔲";
+    textEl.textContent = "Surprise: the image is just a grid of colored squares – the pixels! Each pixel = 3 numbers (Red, Green, Blue).";
   } else {
-    stageEl.textContent = 'Niveau 4 — La vérité : des nombres ! 🔢';
-    textEl.textContent = 'Voilà ce que l\u2019IA « voit » vraiment : R, V, B de 0 à 255 pour chaque carré. Une photo de chat = un immense tableau de nombres. Rien d\u2019autre !';
+    stageEl.textContent = "Level 4 — The truth: numbers! 🔢";
+    textEl.textContent = "This is what the AI ​​really “sees”: R, G, B from 0 to 255 for each square. A photo of a cat = a huge table of numbers. Nothing else!";
   }
 }
 
@@ -443,8 +451,8 @@ render();
 const DF = [
   {
     fake: true,
-    caption: "Une personne salue de la main devant un café.",
-    clue: "Compte les doigts de la main levée… il y en a SIX ! Les mains sont un défaut classique des images générées par IA. ⚠ (De moins en moins fréquent, les IA progressent !)",
+    caption: "A person waves in front of a coffee shop.",
+    clue: "Count the fingers of the raised hand… there are SIX! Hands are a classic flaw in AI-generated images. ⚠ (Less and less common, AI is progressing!)",
     svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#E9F6F3"/>
       <rect x="0" y="140" width="200" height="60" fill="#0F7A6C"/>
       <rect x="120" y="60" width="70" height="80" fill="#B4612A" rx="4"/>
@@ -467,8 +475,8 @@ const DF = [
   },
   {
     fake: false,
-    caption: "Un chat dort sur un rebord de fenêtre au soleil.",
-    clue: "Rien d'anormal : proportions correctes, une seule ombre cohérente avec la lumière de la fenêtre, détails simples et logiques. Scène banale et vraisemblable — typique d'une vraie photo.",
+    caption: "A cat sleeps on a windowsill in the sun.",
+    clue: "Nothing unusual: correct proportions, a single shadow consistent with the light from the window, simple and logical details. Banal and plausible scene — typical of a real photo.",
     svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#dfe9f5"/>
       <rect x="20" y="15" width="160" height="110" fill="#9fc6e8" stroke="#1A2230" stroke-width="4"/>
       <line x1="100" y1="15" x2="100" y2="125" stroke="#1A2230" stroke-width="4"/>
@@ -485,8 +493,8 @@ const DF = [
   },
   {
     fake: true,
-    caption: "La devanture d'une boulangerie de quartier.",
-    clue: "Regarde l'enseigne : « BOULAGNERE » — des lettres mélangées et illisibles ! Le texte dans les images est un défaut très courant des IA génératives. Vérifie toujours les écriteaux, affiches et panneaux. ⚠",
+    caption: "The front of a neighborhood bakery.",
+    clue: "Look at the sign: “BOULAGNERE” — mixed and illegible letters! Text in images is a very common fault in generative AI. Always check signs, posters and signs. ⚠",
     svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#F4F7F6"/>
       <rect x="15" y="40" width="170" height="140" fill="#B4612A"/>
       <rect x="30" y="90" width="60" height="70" fill="#9fc6e8" stroke="#1A2230" stroke-width="3"/>
@@ -502,8 +510,8 @@ const DF = [
   },
   {
     fake: false,
-    caption: "Un vélo appuyé contre un mur de briques.",
-    clue: "Tout est cohérent : les deux roues ont la même taille, l'ombre suit la lumière, les rayons et la chaîne sont logiques. Les objets mécaniques 'qui tiennent debout' correctement sont bon signe.",
+    caption: "A bicycle leaning against a brick wall.",
+    clue: "Everything is consistent: the two wheels are the same size, the shadow follows the light, the spokes and the chain are logical. Mechanical objects that 'stand up' correctly are a good sign.",
     svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#c9a189"/>
       <g fill="#b4886e">
         <rect x="0" y="10" width="38" height="16" rx="1"/><rect x="42" y="10" width="38" height="16" rx="1"/><rect x="84" y="10" width="38" height="16" rx="1"/><rect x="126" y="10" width="38" height="16" rx="1"/><rect x="168" y="10" width="32" height="16" rx="1"/>
@@ -520,8 +528,8 @@ const DF = [
   },
   {
     fake: true,
-    caption: "Portrait d'une personne avec des lunettes de soleil.",
-    clue: "Les reflets dans les deux verres sont DIFFÉRENTS : à gauche un soleil, à droite des immeubles ! Impossible dans la réalité. Et regarde les boucles d'oreilles : elles ne sont pas identiques. Les incohérences de symétrie trahissent l'IA. ⚠",
+    caption: "Portrait of a person with sunglasses.",
+    clue: "The reflections in the two glasses are DIFFERENT: on the left a sun, on the right buildings! Impossible in reality. And look at the earrings: they are not identical. Symmetry inconsistencies betray the AI. ⚠",
     svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#0F7A6C"/>
       <circle cx="100" cy="95" r="52" fill="#e8b88a"/>
       <path d="M52 80 Q100 20 148 80 L148 60 Q100 5 52 60 Z" fill="#5a3212"/>
@@ -537,8 +545,8 @@ const DF = [
   },
   {
     fake: false,
-    caption: "Un bol de soupe fumant sur une table en bois.",
-    clue: "Scène simple, lumière unique, vapeur logique, reflet cohérent sur la cuillère. Les photos du quotidien sans enjeu (nourriture, objets) sont rarement des deepfakes — mais le réflexe de la source reste valable !",
+    caption: "A steaming bowl of soup on a wooden table.",
+    clue: "Simple scene, single light, logical steam, consistent reflection on the spoon. Photos of everyday life without any issues (food, objects) are rarely deepfakes — but the reflex of the source remains valid!",
     svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#E9F6F3"/>
       <rect x="0" y="120" width="200" height="80" fill="#B4612A"/>
       <g stroke="#96501f" stroke-width="2"><line x1="0" y1="140" x2="200" y2="140"/><line x1="0" y1="165" x2="200" y2="165"/></g>
@@ -553,8 +561,8 @@ const DF = [
   },
   {
     fake: true,
-    caption: "Deux amis se serrent la main dans un parc.",
-    clue: "Zoom sur la poignée de main : les doigts fusionnent en une masse étrange, impossible de savoir quelle main appartient à qui ! Et l'ombre d'un personnage part à GAUCHE, l'autre à DROITE — deux soleils ?! ⚠",
+    caption: "Two friends shake hands in a park.",
+    clue: "Zoom on the handshake: the fingers merge into a strange mass, impossible to know which hand belongs to whom! And the shadow of one character goes to the LEFT, the other to the RIGHT — two suns?! ⚠",
     svg: `<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#cfe8e2"/>
       <circle cx="170" cy="30" r="15" fill="#f3c56b"/>
       <rect x="0" y="150" width="200" height="50" fill="#0F7A6C"/>
@@ -571,8 +579,8 @@ const DF = [
   },
   {
     fake: false,
-    caption: "Un phare au bord de la mer au coucher du soleil.",
-    clue: "Lumière cohérente : le soleil est bas, le ciel dégradé, le reflet du phare dans l'eau est aligné avec lui, l'ombre est du bon côté. Cohérence lumière + reflets = bon signe (mais vérifie toujours la source !).",
+    caption: "A lighthouse by the sea at sunset.",
+    clue: "Coherent light: the sun is low, the sky is degraded, the reflection of the lighthouse in the water is aligned with it, the shadow is on the right side. Light coherence + reflections = good sign (but always check the source!).",
     svg: `<svg viewBox="0 0 200 200">
       <defs><linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#f7d488"/><stop offset="100%" stop-color="#e07f4f"/></linearGradient></defs>
@@ -630,9 +638,9 @@ function dfAnswer(saidFake) {
   if (correct) dfScore++;
   dfFeedback.className = 'df-feedback ' + (correct ? 'ok' : 'ko');
   dfFeedback.innerHTML =
-    `<strong>${correct ? '✅ Bien vu, détective !' : '❌ Raté !'}</strong> ` +
-    `Cette image ${item.fake ? 'était <strong>générée par IA</strong> 🤖' : 'était <strong>réelle</strong> 📷'}.<br><br>` +
-    `🔎 <strong>L'indice :</strong> ${item.clue}`;
+    `<strong>${correct ? "✅ Well done, detective!" : "❌ Failed!"}</strong> ` +
+    `This picture ${item.fake ? "was <strong> generated by IA </strong> 🤖" : "was <strong>real </strong> 📷"}.<br><br>` +
+    `🔎 <strong>Index:</strong> ${item.clue}`;
   dfButtons.style.display = 'none';
   dfScoreEl.textContent = `Score : ${dfScore} / ${dfAnswered.filter(a => a !== undefined).length}`;
   dfRenderProgress();
@@ -642,10 +650,10 @@ function dfAnswer(saidFake) {
     dfEnd.style.display = 'block';
     const pct = dfScore / DF.length;
     let title, text;
-    if (pct === 1) { title = '🏆 Détective légendaire !'; text = 'Score parfait ! Tu as l\u2019œil ET les bons réflexes. Souviens-toi quand même : les IA progressent, les défauts visuels vont disparaître. Ta meilleure arme restera toujours la vérification de la source.'; }
-    else if (pct >= 0.7) { title = '🕵 Excellent détective !'; text = 'Très bon score ! Tu repères la plupart des pièges. Continue à t\u2019entraîner — et n\u2019oublie pas le réflexe n°3 : vérifier QUI a publié, c\u2019est encore plus fiable que chercher les doigts en trop.'; }
-    else if (pct >= 0.4) { title = '👀 Détective en formation'; text = 'Pas mal ! Tu vois : ce n\u2019est vraiment pas facile, même sur des illustrations. Imagine avec de vraies images IA ultra-réalistes… C\u2019est exactement pour ça que la SOURCE compte plus que tes yeux. Rejoue pour mémoriser les indices !'; }
-    else { title = '😅 Les apparences sont trompeuses !'; text = 'Ne t\u2019inquiète pas : c\u2019est la grande leçon de ce jeu. NOS YEUX SE TROMPENT. Les vrais détectives ne se fient pas qu\u2019à l\u2019image : ils vérifient la source, recoupent l\u2019info et se méfient des émotions fortes. Rejoue en cherchant les indices donnés !'; }
+    if (pct === 1) { title = "🏆 Legendary detective!"; text = "Perfect score! You have the eye AND the good reflexes. Remember though: AI is progressing, visual defects will disappear. Your best weapon will always be source verification."; }
+    else if (pct >= 0.7) { title = "🕵 Excellent detective!"; text = "Very good score! You spot most of the traps. Keep practicing — and don't forget reflex #3: checking WHO posted, it's even more reliable than looking for extra fingers."; }
+    else if (pct >= 0.4) { title = "👀 Detective in training"; text = "Not bad ! You see: it’s really not easy, even on illustrations. Imagine with real, ultra-realistic AI images... This is exactly why the SOURCE matters more than your eyes. Play again to memorize the clues!"; }
+    else { title = "😅 Appearances are deceiving!"; text = "Don't worry: that's the big lesson of this game. OUR EYES ARE WRONG. Real detectives don't just trust the image: they check the source, cross-check the information and be wary of strong emotions. Play again by looking for the clues given!"; }
     document.getElementById('dfEndTitle').textContent = title;
     document.getElementById('dfEndText').textContent = text;
   }
@@ -662,10 +670,10 @@ dfShow();
 /* ==================== CREATIVE GALLERY ==================== */
 const GALLERY = [
   {
-    type: 'image', typeLabel: '🖼 Image', title: 'Le chat astronaute',
-    how: 'Créée avec un générateur d\u2019images (type DALL-E, Midjourney ou Stable Diffusion ⚠). L\u2019IA part d\u2019un « brouillard » de pixels aléatoires et le débruite pas à pas, guidée par la description — c\u2019est la technique de la <strong>diffusion</strong>.',
-    prompt: '« Un chat astronaute plantant un drapeau sur la Lune, la Terre en arrière-plan, style dessin animé, couleurs vives »',
-    human: 'Correction humaine : 3 essais — au 1er essai, le drapeau flottait… sans vent (il n\u2019y a pas de vent sur la Lune, mais l\u2019IA « copie » les photos historiques) !',
+    type: 'image', typeLabel: '🖼 Image', title: "The astronaut cat",
+    how: "Created with an image generator (type DALL-E, Midjourney or Stable Diffusion ⚠). The AI ​​starts from a “fog” of random pixels and denoises it step by step, guided by the description – this is the <strong>diffusion </strong> technique.",
+    prompt: "“A cat astronaut planting a flag on the Moon, Earth in the background, cartoon style, bright colors”",
+    human: "Human correction: 3 tries — on the 1st try, the flag was flying... without wind (there is no wind on the Moon, but the AI ​​“copies” the historical photos)!",
     svg: `<svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#1A2230"/>
       <circle cx="40" cy="35" r="1.5" fill="#fff"/><circle cx="90" cy="20" r="1" fill="#fff"/><circle cx="250" cy="30" r="1.5" fill="#fff"/><circle cx="200" cy="15" r="1" fill="#fff"/><circle cx="270" cy="80" r="1" fill="#fff"/>
       <circle cx="255" cy="45" r="22" fill="#0F7A6C"/><path d="M240 38 q8 -6 14 2 q6 8 -2 12" fill="#7fb8a8"/>
@@ -681,10 +689,10 @@ const GALLERY = [
       <path d="M190 90 h28 v16 h-28 z" fill="#B4612A"/></svg>`
   },
   {
-    type: 'music', typeLabel: '🎵 Musique', title: 'La chanson de la classe',
-    how: 'Générée avec un outil de musique IA (type Suno ou Udio ⚠) : on décrit le style, l\u2019ambiance et le thème des paroles — l\u2019IA compose paroles, voix et instruments. Elle a appris sur d\u2019énormes quantités de musique.',
-    prompt: '« Chanson pop joyeuse et énergique sur une classe qui découvre l\u2019intelligence artificielle, refrain facile à retenir, guitare et batterie »',
-    human: 'Correction humaine : le 1er refrain était hors sujet — on a réécrit les paroles nous-mêmes et demandé à l\u2019IA de garder seulement la mélodie.',
+    type: 'music', typeLabel: '🎵 Musique', title: "The class song",
+    how: "Generated with an AI music tool (type Suno or Udio ⚠): we describe the style, atmosphere and theme of the lyrics - the AI ​​composes lyrics, voices and instruments. She learned about enormous amounts of music.",
+    prompt: "“Happy, energetic pop song about a class learning about artificial intelligence, easy-to-remember chorus, guitar and drums”",
+    human: "Human correction: the first chorus was off-topic — we rewrote the lyrics ourselves and asked the AI ​​to keep only the melody.",
     svg: `<svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#B4612A"/>
       <g stroke="#F4F7F6" stroke-width="2" opacity="0.9">
         <line x1="20" y1="55" x2="280" y2="55"/><line x1="20" y1="75" x2="280" y2="75"/><line x1="20" y1="95" x2="280" y2="95"/><line x1="20" y1="115" x2="280" y2="115"/>
@@ -700,10 +708,10 @@ const GALLERY = [
       </g></svg>`
   },
   {
-    type: 'video', typeLabel: '🎬 Vidéo', title: 'Voyage sur Mars en 10 secondes',
-    how: 'Générée avec un outil de vidéo IA (type Sora, Veo ou Runway ⚠) : un texte → un court clip. C\u2019est LA frontière actuelle : résultats spectaculaires mais imparfaits (objets qui apparaissent, physique bizarre).',
-    prompt: '« Survol lent d\u2019un canyon martien au lever du soleil, poussière rouge portée par le vent, style documentaire, caméra fluide »',
-    human: 'Correction humaine : sur 6 clips générés, 4 avaient des rochers qui « fondaient » ! On a gardé les 2 meilleurs et coupé au montage — le tri, c\u2019est le travail du créateur.',
+    type: 'video', typeLabel: "🎬 Video", title: "Travel to Mars in 10 seconds",
+    how: "Generated with an AI video tool (such as Sora, Veo or Runway ⚠): a text → a short clip. This is THE current frontier: spectacular but imperfect results (objects that appear, bizarre physics).",
+    prompt: "“Slow flyover of a Martian canyon at sunrise, red dust carried by the wind, documentary style, fluid camera”",
+    human: "Human correction: out of 6 generated clips, 4 had “melting” rocks! We kept the 2 best and cut them during editing — sorting is the creator’s job.",
     svg: `<svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#2a1420"/>
       <circle cx="240" cy="45" r="16" fill="#f3c56b"/>
       <path d="M0 170 L0 100 Q40 70 70 95 T140 90 T210 100 T300 85 L300 170 Z" fill="#B4612A"/>
@@ -718,23 +726,23 @@ const GALLERY = [
       <rect x="20" y="150" width="90" height="5" rx="2.5" fill="#0F7A6C"/></svg>`
   },
   {
-    type: 'image', typeLabel: '🖼 Image + 📝 Texte', title: 'L\u2019affiche pour la planète',
-    how: 'Un duo d\u2019IA : le générateur d\u2019images a créé le visuel, et une IA de texte (type ChatGPT ⚠) a proposé 10 slogans — l\u2019humain a choisi le meilleur et l\u2019a raccourci. C\u2019est la création <strong>multimodale</strong> : plusieurs types de contenus combinés.',
-    prompt: 'Image : « Une planète Terre en forme de cœur tenue par des mains d\u2019enfants, aquarelle » · Texte : « Slogan court et percutant pour protéger la planète »',
-    human: 'Correction humaine : le slogan de l\u2019IA faisait 3 lignes — trop long pour une affiche. Version finale écrite à la main, inspirée des idées de l\u2019IA.',
+    type: 'image', typeLabel: '🖼 Image + 📝 Texte', title: "The poster for the planet",
+    how: "An AI duo: the image generator created the visual, and a text AI (ChatGPT type ⚠) proposed 10 slogans — the human chose the best and shortened it. This is the creation <strong>multimodale </strong> : several types of content combined.",
+    prompt: "Image: “A heart-shaped planet Earth held by children’s hands, watercolor” · Text: “Short and punchy slogan to protect the planet”",
+    human: "Human correction: the AI ​​slogan was 3 lines — too long for a poster. Final handwritten version, inspired by AI ideas.",
     svg: `<svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#E9F6F3"/>
-      <path d="M150 55 C135 35 105 40 105 65 C105 90 150 115 150 115 C150 115 195 90 195 65 C195 40 165 35 150 55 Z" fill="#0F7A6C"/>
-      <path d="M125 58 q10 -8 18 0 q6 8 -4 12 q-12 4 -14 -12" fill="#7fb8a8"/>
-      <path d="M160 75 q12 -4 16 6 q-8 10 -16 -6" fill="#7fb8a8"/>
-      <path d="M110 118 q18 -12 40 -3 M190 118 q-18 -12 -40 -3" stroke="#e8b88a" stroke-width="9" fill="none" stroke-linecap="round"/>
-      <rect x="55" y="135" width="190" height="22" rx="11" fill="#1A2230"/>
-      <text x="150" y="150" text-anchor="middle" fill="#E9F6F3" font-size="13" font-family="Arial" font-weight="bold">UNE SEULE TERRE. À NOUS DE JOUER.</text></svg>`
+<path d="M150 55 C135 35 105 40 105 65 C105 90 150 115 150 115 C150 115 195 90 195 65 C195 40 165 35 150 55 Z" fill="#0F7A6C"/>
+<path d="M125 58 q10 -8 18 0 q6 8 -4 12 q-12 4 -14 -12" fill="#7fb8a8"/>
+<path d="M160 75 q12 -4 16 6 q-8 10 -16 -6" fill="#7fb8a8"/>
+<path d="M110 118 q18 -12 40 -3 M190 118 q-18 -12 -40 -3" stroke="#e8b88a" stroke-width="9" fill="none" stroke-linecap="round"/>
+<rect x="55" y="135" width="190" height="22" rx="11" fill="#1A2230"/>
+<text x="150" y="150" text-anchor="middle" fill="#E9F6F3" font-size="13" font-family="Arial" font-weight="bold">ONE SINGLE EARTH. OUR TURN.</text></svg>`
   },
   {
-    type: 'music', typeLabel: '🗣 Voix', title: 'Le conte audio pour tous',
-    how: 'Un conte écrit par les élèves, lu par une <strong>synthèse vocale</strong> (text-to-speech, TTS ⚠) : le texte devient une voix naturelle avec intonations et pauses. Utilisé aussi pour les livres audio et l\u2019accessibilité des personnes malvoyantes.',
-    prompt: '« Lire ce conte avec une voix chaleureuse de conteur, rythme lent, ton mystérieux au début, joyeux à la fin »',
-    human: 'Correction humaine : certains noms propres étaient mal prononcés — on les a réécrits phonétiquement (« Kaïra » au lieu de « Kaira »). L\u2019oreille humaine reste le juge final.',
+    type: 'music', typeLabel: '🗣 Voix', title: "The audio story for everyone",
+    how: "A story written by the students, read by a voice synthesis <strong></strong> (text-to-speech, TTS ⚠): the text becomes a natural voice with intonations and pauses. Also used for audio books and accessibility for visually impaired people.",
+    prompt: "“Read this tale with a warm storyteller's voice, slow pace, mysterious tone at the beginning, joyful at the end”",
+    human: "Human correction: some proper names were mispronounced — we rewrote them phonetically (“Kaïra” instead of “Kaira”). The human ear remains the final judge.",
     svg: `<svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#0F7A6C"/>
       <rect x="30" y="35" width="90" height="100" rx="6" fill="#F4F7F6"/>
       <rect x="30" y="35" width="12" height="100" fill="#B4612A"/>
@@ -750,25 +758,25 @@ const GALLERY = [
       </g></svg>`
   },
   {
-    type: 'video', typeLabel: '👁 Vision', title: 'L\u2019appli qui décrit le monde',
-    how: 'Pas de la génération, mais de la <strong>vision par ordinateur</strong> : la caméra du téléphone + une IA multimodale décrivent la scène à voix haute pour une personne aveugle ou malvoyante. Pixels → indices visuels → reconnaissance → phrase → synthèse vocale : toute la session en une appli !',
-    prompt: 'Pas de prompt artistique ici : l\u2019utilisateur pointe la caméra et demande « Qu\u2019est-ce qu\u2019il y a devant moi ? »',
-    human: 'Le rôle humain : l\u2019IA peut se tromper — l\u2019utilisateur recoupe avec ses autres sens et redemande sous un autre angle. L\u2019IA assiste, l\u2019humain décide.',
+    type: 'video', typeLabel: '👁 Vision', title: "The app that describes the world",
+    how: "Not generation, but <strong>computer vision </strong> : the phone's camera + multimodal AI describe the scene out loud to a blind or visually impaired person. Pixels → visual cues → recognition → sentence → voice synthesis: the whole session in one app!",
+    prompt: "No artistic prompt here: the user points at the camera and asks “What’s in front of me?” »",
+    human: "The human role: AI can make mistakes — the user cross-checks with their other senses and asks again from another angle. AI assists, humans decide.",
     svg: `<svg viewBox="0 0 300 170"><rect width="300" height="170" fill="#1A2230"/>
-      <rect x="55" y="15" width="80" height="140" rx="12" fill="#F4F7F6"/>
-      <rect x="62" y="28" width="66" height="100" rx="4" fill="#9fd4cb"/>
-      <rect x="70" y="60" width="26" height="30" fill="#B4612A" rx="3"/>
-      <circle cx="83" cy="52" r="8" fill="#e8b88a"/>
-      <rect x="104" y="70" width="16" height="22" fill="#0F7A6C" rx="2"/>
-      <rect x="66" y="108" width="58" height="14" rx="7" fill="#1A2230" opacity="0.85"/>
-      <text x="95" y="118" text-anchor="middle" fill="#E9F6F3" font-size="8" font-family="Arial">« Une personne et un bus »</text>
-      <circle cx="95" cy="142" r="7" fill="#cfd9d6"/>
-      <g stroke="#0F7A6C" stroke-linecap="round" fill="none">
-        <path d="M160 75 q10 12 0 25" stroke-width="4"/>
-        <path d="M175 65 q16 22 0 45" stroke-width="4" opacity="0.7"/>
-        <path d="M190 55 q24 32 0 65" stroke-width="4" opacity="0.45"/>
-      </g>
-      <text x="235" y="90" text-anchor="middle" fill="#E9F6F3" font-size="30">🔊</text></svg>`
+<rect x="55" y="15" width="80" height="140" rx="12" fill="#F4F7F6"/>
+<rect x="62" y="28" width="66" height="100" rx="4" fill="#9fd4cb"/>
+<rect x="70" y="60" width="26" height="30" fill="#B4612A" rx="3"/>
+<circle cx="83" cy="52" r="8" fill="#e8b88a"/>
+<rect x="104" y="70" width="16" height="22" fill="#0F7A6C" rx="2"/>
+<rect x="66" y="108" width="58" height="14" rx="7" fill="#1A2230" opacity="0.85"/>
+<text x="95" y="118" text-anchor="middle" fill="#E9F6F3" font-size="8" font-family="Arial"> “A person and a bus”</text>
+<circle cx="95" cy="142" r="7" fill="#cfd9d6"/>
+<g stroke="#0F7A6C" stroke-linecap="round" fill="none">
+<path d="M160 75 q10 12 0 25" stroke-width="4"/>
+<path d="M175 65 q16 22 0 45" stroke-width="4" opacity="0.7"/>
+<path d="M190 55 q24 32 0 65" stroke-width="4" opacity="0.45"/>
+</g>
+<text x="235" y="90" text-anchor="middle" fill="#E9F6F3" font-size="30">🔊</text></svg>`
   }
 ];
 
@@ -785,13 +793,13 @@ GALLERY.forEach((item) => {
          <p>${item.how}</p>
          <div class="g-prompt">✍ ${item.prompt}</div>
          <p>🧑‍🎨 ${item.human}</p>
-       </div>
-       <div class="g-hint">👆 Clique pour voir comment c'est fait</div>
-     </div>`;
+</div>
+<div class="g-hint">👆 Click to see how it’s done</div>
+</div>`;
   card.addEventListener('click', () => {
     card.classList.toggle('open');
     const hint = card.querySelector('.g-hint');
-    hint.textContent = card.classList.contains('open') ? '👆 Clique pour refermer' : "👆 Clique pour voir comment c'est fait";
+    hint.textContent = card.classList.contains('open') ? "👆 Click to close" : "👆 Click to see how it’s done";
   });
   grid.appendChild(card);
 });

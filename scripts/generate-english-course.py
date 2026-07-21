@@ -22,6 +22,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "canonical" / "en"
@@ -37,13 +38,29 @@ MD_SOURCES = (
 )
 ENDPOINT = "https://translate.googleapis.com/translate_a/single"
 PROTECTED = re.compile(
-    r"(```[\s\S]*?```|`[^`\n]+`|https?://[^\s)>]+|"
+    r"(```[\s\S]*?```|`[^`\n]+`|https?://[^\s)>]+|<[^>]+>|\$\{[^{}]*\}|"
     r"\b(?:GPT|Claude|Gemini|Llama|Mistral|Qwen|FP|BF|INT|GGUF|AWQ|QLoRA)[-\w.]*\b|"
     r"\$[^\n$]+\$|\\\([^\n]+\\\)|\\\[[\s\S]*?\\\])"
 )
 FRENCH_MARKERS = re.compile(
-    r"\b(?:le|la|les|des|une|avec|pour|dans|sur|vous|votre|être|cette|ces|qui|que|"
-    r"retour|exercice|guide|professeur|vérification|débutant|intermédiaire|avancé)\b",
+    r"\b(?:le|la|les|des|du|une|avec|pour|dans|sur|vous|votre|être|cette|ces|qui|que|"
+    r"retour|exercice|guide|professeur|vérification|débutant|intermédiaire|avancé|"
+    r"reprendre|rejouer|suivant|terminé|bravo|indice|vrai|faux|attente|entraînement|"
+    r"poids|sortie|exemples?|véhicules?|modèles?|données|jamais|raté|chat|chien|pas|"
+    r"elle|son|sa|ton|ta|tes|notre|leur|aux|aujourd'hui|bonjour|salut|merci|proche|"
+    r"choisi|choisie|scientifiques?|chercheurs?|atomes?|petits?|idée|nom|simple|efficace|"
+    r"facile|retenir|intrigue|tout|monde|totalement|inexplicable|parfait|club|recruter|"
+    r"curieux|conquérir|galaxie|oups|fonctionne|encore|problème|méthode|adaptée|ici|"
+    r"bonne|approche|n'est|l'indice|question|réponse|sans|mauvais|contenu|existe|de|il|"
+    r"mais|un|chaque|jour|aidait|soir|orage|devint|quantiques?|espace|pris|tranquillement|"
+    r"servi|par|pingouin|majordome|pendant|concert|assez|loin|chiens)\b",
+    re.I,
+)
+OBVIOUS_FRENCH = re.compile(
+    r"\b(?:aux étapes|pour l['’]instructeur|version sans écran|version avec écrans|l['’]idée|"
+    r"déroulé|un mini-procès|un workflow|vous|votre|cette|avec|dans|sans|réponse|données|"
+    r"modèles?|bonne nouvelle|n['’]existe pas|toujours répondre|champ obligatoire|"
+    r"certains champs sont|outil, ressource et prompt sont)\b",
     re.I,
 )
 GLOSSARY = {
@@ -54,6 +71,14 @@ GLOSSARY = {
     "DÉBUTANT": "BEGINNER", "Débutant": "Beginner", "débutant": "beginner",
     "INTERMÉDIAIRE": "INTERMEDIATE", "Intermédiaire": "Intermediate", "intermédiaire": "intermediate",
     "AVANCÉ": "ADVANCED", "Avancé": "Advanced", "avancé": "advanced",
+    "certains champs sont optionnels": "some fields are optional",
+    "Outil, ressource et prompt sont interchangeables — choix purement stylistique":
+        "Tool, resource, and prompt are interchangeable — a purely stylistic choice",
+    "manquant ou vide — champ obligatoire": "missing or empty — required field",
+    "manquant — champ obligatoire": "missing — required field",
+    "Description substantielle": "Substantive description",
+    "Description trop courte": "Description too short",
+    "Nommage": "Naming",
 }
 
 
@@ -61,6 +86,60 @@ def apply_glossary(value: str) -> str:
     for source, target in GLOSSARY.items():
         value = value.replace(source, target)
     return value
+
+
+def preserve_edge_whitespace(source: str, translated: str) -> str:
+    """Keep inline spacing that translation providers commonly trim."""
+    if not source.strip():
+        return source
+    leading = source[:len(source) - len(source.lstrip())]
+    trailing = source[len(source.rstrip()):]
+    return f"{leading}{translated.strip()}{trailing}"
+
+
+def preserve_inline_tag_whitespace(source: str, translated: str) -> str:
+    """Restore source whitespace touching preserved inline HTML tags."""
+    cursor = 0
+    for match in re.finditer(r"</?(?:a|b|code|em|i|span|strong)\b[^>]*>", source, re.I):
+        tag = match.group(0)
+        position = translated.find(tag, cursor)
+        if position < 0:
+            continue
+        if match.start() > 0 and source[match.start() - 1].isspace():
+            if position > 0 and not translated[position - 1].isspace():
+                translated = f"{translated[:position]} {translated[position:]}"
+                position += 1
+        end = position + len(tag)
+        if match.end() < len(source) and source[match.end()].isspace():
+            if end < len(translated) and not translated[end].isspace():
+                translated = f"{translated[:end]} {translated[end:]}"
+        cursor = end
+    tags = r"(?:strong|em|code|b|i)"
+    translated = re.sub(rf"([A-Za-z])(</?{tags}\b[^>]*>)", r"\1 \2", translated)
+    translated = re.sub(rf"(</{tags}>)([A-Za-z])", r"\1 \2", translated)
+    return translated
+
+
+def should_translate_js(value: str) -> bool:
+    """Select French prose only; AST context filtering protects technical literals."""
+    return bool(FRENCH_MARKERS.search(value) or re.search(r"[àâçéèêëîïôùûüÿœ]", value, re.I))
+
+
+def extract_js_literals(source: str) -> list[dict[str, Any]]:
+    """Use Acorn to locate actual JS literals/template quasis, never comments or keys."""
+    result = subprocess.run(
+        ["node", str(ROOT / "scripts/js-literals.cjs")],
+        input=source, text=True, capture_output=True, check=True, timeout=30,
+    )
+    parsed = json.loads(result.stdout)
+    if not isinstance(parsed, list):
+        raise RuntimeError("JavaScript literal extractor returned a non-list result")
+    return parsed
+
+
+def escape_template_text(value: str) -> str:
+    """Encode translated prose inside a template quasi without touching interpolation."""
+    return value.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${")
 
 
 class Translator:
@@ -154,14 +233,15 @@ class Translator:
         output.append(next(translated_iter) if plain[-1].strip() else plain[-1])
         return "".join(output)
 
-    def many(self, values: list[str]) -> list[str]:
+    def many(self, values: list[str], cache_namespace: str = "") -> list[str]:
         if self.provider == "google-batch":
             results = list(values)
             google_pending: list[tuple[int, str, str, list[str]]] = []
             for index, value in enumerate(values):
                 if not value.strip() or not re.search(r"[A-Za-zÀ-ÿ]", value):
                     continue
-                key = hashlib.sha256(value.encode()).hexdigest()
+                key_source = f"{cache_namespace}\0{value}" if cache_namespace else value
+                key = hashlib.sha256(key_source.encode()).hexdigest()
                 if key in self.cache:
                     results[index] = self.cache[key]
                     continue
@@ -190,7 +270,8 @@ class Translator:
         for index, value in enumerate(values):
             if not value.strip() or not re.search(r"[A-Za-zÀ-ÿ]", value):
                 continue
-            key = hashlib.sha256(value.encode()).hexdigest()
+            key_source = f"{cache_namespace}\0{value}" if cache_namespace else value
+            key = hashlib.sha256(key_source.encode()).hexdigest()
             if key in self.cache:
                 results[index] = self.cache[key]
             elif PROTECTED.search(value):
@@ -296,6 +377,7 @@ class Translator:
 
 class VisibleHTMLTranslator(HTMLParser):
     SKIP = {"script", "style", "code", "pre", "math"}
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
     def __init__(self, translator: Translator, level: str, session: str, relative: str) -> None:
         super().__init__(convert_charrefs=False)
@@ -305,6 +387,7 @@ class VisibleHTMLTranslator(HTMLParser):
         self.relative = relative
         self.output: list[str] = []
         self.texts: list[str] = []
+        self.js_replacements: dict[int, str] = {}
         self.stack: list[str] = []
         self.locale_added = False
 
@@ -328,7 +411,8 @@ class VisibleHTMLTranslator(HTMLParser):
         raw = rewrite_links(raw)
         raw = self.translate_attributes(raw)
         self.output.append(raw)
-        self.stack.append(tag)
+        if tag not in self.VOID:
+            self.stack.append(tag)
         if tag == "body" and not self.locale_added:
             fr = f"/fr/{self.level}/{self.session}/{self.relative}"
             self.output.append(f'<a class="locale-switch" hreflang="fr" href="{fr}" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>')
@@ -340,11 +424,31 @@ class VisibleHTMLTranslator(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         self.output.append(f"</{tag}>")
-        if self.stack:
-            self.stack.pop()
+        if tag in self.stack:
+            reverse_index = self.stack[::-1].index(tag)
+            del self.stack[len(self.stack) - reverse_index - 1:]
 
     def handle_data(self, data: str) -> None:
-        if any(tag in self.SKIP for tag in self.stack):
+        if self.stack and self.stack[-1] == "script" and ("bespoke-marp" in data or data.lstrip().startswith("!function()")):
+            # Marp's bundled/minified runtime is code, not course prose. Regex-based
+            # string extraction cannot safely rewrite template literals in this bundle.
+            self.output.append(data)
+        elif self.stack and self.stack[-1] == "script":
+            cursor = 0
+            for literal in extract_js_literals(data):
+                value = str(literal["value"])
+                if not should_translate_js(value):
+                    continue
+                start = int(literal["start"])
+                end = int(literal["end"])
+                position = len(self.texts)
+                self.texts.append(value)
+                self.js_replacements[position] = str(literal["kind"])
+                self.output.append(data[cursor:start])
+                self.output.append(f"ZXQTEXT{position:06d}QXZ")
+                cursor = end
+            self.output.append(data[cursor:])
+        elif any(tag in self.SKIP for tag in self.stack):
             self.output.append(data)
         else:
             position = len(self.texts)
@@ -364,9 +468,43 @@ def translate_html(source: Path, target: Path, translator: Translator, level: st
     parser.feed(source.read_text())
     parser.close()
     rendered = "".join(parser.output)
-    for position, translated in enumerate(translator.many(parser.texts)):
+    translations = translator.many(parser.texts)
+    js_positions = list(parser.js_replacements)
+    if js_positions:
+        js_translations = translator.many(
+            [parser.texts[position] for position in js_positions],
+            cache_namespace="javascript-ast-v1",
+        )
+        for position, translated in zip(js_positions, js_translations):
+            translations[position] = translated
+    residual_positions = [
+        position for position, translated in enumerate(translations)
+        if position not in parser.js_replacements
+        and FRENCH_MARKERS.search(parser.texts[position])
+        and FRENCH_MARKERS.search(translated)
+    ]
+    if residual_positions:
+        residual_translations = translator.many(
+            [parser.texts[position] for position in residual_positions],
+            cache_namespace="html-residual-fr-v1",
+        )
+        for position, translated in zip(residual_positions, residual_translations):
+            translations[position] = translated
+    for position, translated in enumerate(translations):
+        if position not in parser.js_replacements and OBVIOUS_FRENCH.search(translated):
+            translations[position] = translator.many(
+                [parser.texts[position]],
+                cache_namespace="html-obvious-fr-v2",
+            )[0]
+    for position, translated in enumerate(translations):
+        translated = preserve_edge_whitespace(parser.texts[position], translated)
+        translated = preserve_inline_tag_whitespace(parser.texts[position], translated)
+        if parser.js_replacements.get(position) == "string":
+            translated = json.dumps(translated, ensure_ascii=False)
+        elif parser.js_replacements.get(position) == "template":
+            translated = escape_template_text(translated)
         rendered = rendered.replace(f"ZXQTEXT{position:06d}QXZ", apply_glossary(translated), 1)
-    rendered = apply_glossary(rendered)
+    rendered = preserve_inline_tag_whitespace("", apply_glossary(rendered))
     if not re.search(r'<html\b[^>]*\blang=["\']en["\']', rendered, re.I):
         raise RuntimeError(f"missing lang=en after translation: {source}")
     if not parser.locale_added:

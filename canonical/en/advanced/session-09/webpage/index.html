@@ -107,7 +107,7 @@
 <!-- ============ PANEL 2 : TRACKER ============ -->
 <section class="panel" id="tracker">
   <h2>Domain Coverage Tracker</h2>
-  <p class="intro">Self-assess each skill: 🟢 mastered · 🟡 needs review · 🔴 gap. The readiness score is<strong>weighted by exam weights</strong>(D1 27% · D2 18% · D3 20% · D4 20% · D5 15%). Your input is stored locally in the browser.</p>
+  <p class="intro">Self-assess each skill: 🟢 mastered · 🟡 needs review · 🔴 gap. The readiness score is <strong>weighted by exam weights </strong> (D1 27% · D2 18% · D3 20% · D4 20% · D5 15%). Your input is stored locally in the browser.</p>
   <div class="scoreBox">
     <div>Weighted Readiness Score</div>
     <div class="big" id="readyScore">—</div>
@@ -168,382 +168,382 @@ document.querySelectorAll('nav button').forEach(b=>{
 
 /* ===================== DONNÉES : SCÉNARIOS ===================== */
 const SCENARIOS=[
-{id:1,icon:"🎧",title:"S1 — Agent de support client",doms:"D1 · D2 · D5",
- desc:"Agent SDK + outils MCP (get_customer, lookup_order, process_refund, escalate_to_human). Résolution premier contact > 80 %.",
+{id:1,icon:"🎧",title:"S1 — Customer Support Agent",doms:"D1 · D2 · D5",
+ desc:"Agent SDK + MCP tools (get_customer, lookup_order, process_refund, escalate_to_human). First contact resolution > 80%.",
  diagram:
-`  Client ──▶ [Agent (boucle agentique)]
-                 │  stop_reason="tool_use" ?
-                 ▼
-        ┌── Hook PreToolUse ──────────────────┐
-        │  process_refund BLOQUÉ tant que      │
-        │  get_customer n'a pas vérifié l'ID   │
-        │  + montant > 200 € → escalade        │
-        └──────────────────────────────────────┘
-                 │
-    ┌────────────┼─────────────┬──────────────┐
-    ▼            ▼             ▼              ▼
-get_customer  lookup_order  process_refund  escalate_to_human
- (identité)   (commandes)   (garanti par     (résumé structuré :
-                             précondition)    ID, motif, tenté,
-                                              recommandé)`,
+`  Customer ──▶ [Agent (agentic loop)]
+│ stop_reason="tool_use" ?
+▼
+┌── Hook PreToolUse ──────────────────┐
+│ process_refund BLOCKED while │
+│ get_customer did not check ID │
+│ + amount > €200 → escalation │
+└─────────────────── ───────────────────┘
+│
+┌────────────┼─────── ──────┬──────────────┐
+▼ ▼ ▼ ▼
+get_customer lookup_order process_refund escalate_to_human
+(identity) (orders) (guaranteed by (structured summary:
+precondition) ID, reason, attempted,
+recommended)`,
  points:[
-  {q:"Décision 1 — L'audit montre que dans 12 % des cas l'agent traite un remboursement sans avoir vérifié l'identité. Quelle correction ?",
+  {q:"Decision 1 — The audit shows that in 12% of cases the agent processes a refund without having verified the identity. What correction?",
    opts:[
-    {t:"Renforcer le prompt système : « TOUJOURS vérifier l'identité avant tout remboursement »",ok:false,
-     fb:"❌ Famille « prompt magique ». Le prompt fournit une conformité probabiliste : 12 % peut devenir 2 %, jamais 0 %. Une règle métier financière exige une garantie déterministe."},
-    {t:"Précondition programmatique (hook) qui bloque process_refund tant qu'aucun ID vérifié n'existe en session",ok:true,
-     fb:"✅ Exact. Garantie déterministe : le logiciel bloque l'appel quoi que le modèle « décide ». C'est LA distinction structurante de l'examen : hooks = garanties, prompts = probabilités."},
-    {t:"Ajouter 4 exemples few-shot de la séquence correcte",ok:false,
-     fb:"❌ Le few-shot améliore la probabilité de conformité — utile pour le ton ou le format, insuffisant pour une règle non négociable de l'équipe fraude."},
-    {t:"Entraîner un classificateur qui détecte les demandes de remboursement en amont",ok:false,
-     fb:"❌ Sur-ingénierie : un composant ML à maintenir, qui traite le routage — pas l'ordre d'exécution des outils, qui est le vrai problème."}]},
-  {q:"Décision 2 — L'agent escalade des cas triviaux et garde des exceptions de politique complexes (55 % de résolution vs objectif 80 %). Comment recalibrer ?",
+    {t:"Strengthen the prompt system: “ALWAYS verify identity before any reimbursement”",ok:false,
+     fb:"❌ “Magic prompt” family. The prompt provides probabilistic conformity: 12% can become 2%, never 0%. A financial business rule requires a deterministic guarantee."},
+    {t:"Programmatic precondition (hook) that blocks process_refund as long as no verified ID exists in session",ok:true,
+     fb:"✅ Correct. Deterministic guarantee: the software blocks the call whatever the model “decides”. This is THE structuring distinction of the exam: hooks = guarantees, prompts = probabilities."},
+    {t:"Add 4 few-shot examples of the correct sequence",ok:false,
+     fb:"❌ The few-shot improves the likelihood of compliance — useful for tone or format, insufficient for a non-negotiable rule of the fraud team."},
+    {t:"Train a classifier that detects refund requests early",ok:false,
+     fb:"❌ Over-engineered: An ML component to maintain, which deals with routing — not the order of tool execution, which is the real problem."}]},
+  {q:"Decision 2 — The agent escalates trivial cases and keeps complex policy exceptions (55% resolution vs. 80% goal). How to recalibrate?",
    opts:[
-    {t:"Ajouter une analyse de sentiment : escalader quand le client est en colère",ok:false,
-     fb:"❌ Le distracteur signature du S1 : sentiment ≠ complexité. Un client furieux peut avoir un cas trivial ; un client calme, un cas inextricable. Le sentiment module le ton, jamais la décision d'escalade."},
-    {t:"Demander au modèle d'auto-évaluer sa confiance (1-10) et escalader sous 6",ok:false,
-     fb:"❌ La confiance auto-évaluée est peu fiable : le modèle se trompe avec assurance. Point de connaissance explicite du Domaine 5."},
-    {t:"Critères d'escalade explicites dans le prompt système + exemples few-shot, dont un cas « mécontent mais à NE PAS escalader »",ok:true,
-     fb:"✅ Exact. La cause racine est une frontière de décision floue — on la corrige par des critères explicites illustrés. Le contre-exemple (mécontent ≠ escalade) définit la frontière."},
-    {t:"Escalader systématiquement tous les litiges de facturation",ok:false,
-     fb:"❌ Sur-correction : détruit le taux de résolution au premier contact sur une catégorie que l'agent peut largement traiter."}]},
-  {q:"Décision 3 — lookup_order renvoie parfois zéro commande. Comment l'outil doit-il répondre pour distinguer les situations ?",
+    {t:"Add sentiment analysis: escalate when the customer is angry",ok:false,
+     fb:"❌ The signature distractor of S1: feeling ≠ complexity. An irate customer may have a trivial case; a calm client, an inextricable case. The feeling modulates the tone, never the decision to escalate."},
+    {t:"Ask the model to self-rate their confidence (1-10) and escalate below 6",ok:false,
+     fb:"❌ Self-assessed confidence is unreliable: the model errs with confidence. Explicit knowledge point of Domain 5."},
+    {t:"Explicit escalation criteria in the system prompt + few-shot examples, including a “dissatisfied but NOT to be escalated” case",ok:true,
+     fb:"✅ Correct. The root cause is a fuzzy decision boundary — we correct it with explicit illustrated criteria. The counterexample (discontent ≠ escalation) defines the boundary."},
+    {t:"Systematically escalate all billing disputes",ok:false,
+     fb:"❌ Over-correction: destroys the first contact resolution rate on a category that the agent can largely handle."}]},
+  {q:"Decision 3 — lookup_order sometimes returns zero orders. How should the tool respond to distinguish between situations?",
    opts:[
-    {t:"Renvoyer {\"isError\": true, \"message\": \"Operation failed\"} dans tous les cas d'absence de résultat",ok:false,
-     fb:"❌ Un résultat vide VALIDE (le client n'a pas de commande) n'est pas une erreur. Le marquer en erreur pousse l'agent à réessayer inutilement ou à escalader à tort."},
-    {t:"Résultat vide valide → succès avec liste vide + note explicite ; timeout/accès → erreur structurée (errorCategory: transient, isRetryable: true)",ok:true,
-     fb:"✅ Exact. Le piège d'or du Domaine 2 : échec d'accès ≠ résultat vide valide. L'agent peut alors informer le client (vide) ou décider d'un réessai (transient)."},
-    {t:"Renvoyer une liste vide dans tous les cas, y compris les timeouts",ok:false,
-     fb:"❌ Anti-modèle certain à l'examen : masquer un échec en succès. L'agent conclura faussement que le client n'a pas de commande alors que la base était injoignable."},
-    {t:"Lever une exception qui interrompt la conversation",ok:false,
-     fb:"❌ Abandon du workflow entier pour un incident récupérable — l'autre extrême de l'anti-modèle."}]}
+    {t:"Return {\"isError\": true, \"message\": \"Operation failed\"} in all cases of no result",ok:false,
+     fb:"❌ An empty VALID result (customer has no order) is not an error. Marking it in error causes the agent to retry unnecessarily or escalate wrongly."},
+    {t:"Valid empty result → success with empty list + explicit note; timeout/access → structured error (errorCategory: transient, isRetryable: true)",ok:true,
+     fb:"✅ Correct. The golden trap of Domain 2: access failure ≠ valid empty result. The agent can then inform the customer (empty) or decide to retry (transient)."},
+    {t:"Return an empty list in all cases, including timeouts",ok:false,
+     fb:"❌ Certain anti-pattern in the exam: masking a failure as a success. The agent will falsely conclude that the customer does not have an order even though the base was unreachable."},
+    {t:"Throw an exception that interrupts the conversation",ok:false,
+     fb:"❌ Abandoning the entire workflow for a recoverable incident — the other extreme of the anti-pattern."}]}
  ]},
-{id:2,icon:"⌨️",title:"S2 — Génération de code avec Claude Code",doms:"D3 dominant",
- desc:"CLAUDE.md, commandes slash, Skills, mode planification. Conventions d'équipe appliquées automatiquement.",
+{id:2,icon:"⌨️",title:"S2 — Code generation with Claude Code",doms:"D3 dominant",
+ desc:"CLAUDE.md, slash commands, Skills, planning mode. Team conventions applied automatically.",
  diagram:
-`  ~/.claude/CLAUDE.md          ← utilisateur (NON versionné)
-  CLAUDE.md (racine projet)    ← équipe (versionné, VCS)
-    │  @./standards/style.md   ← modularisation @path
-  .claude/
-    ├─ rules/testing.md        ← paths: ["**/*.test.ts"]
-    │                            (chargement CONDITIONNEL)
-    ├─ commands/review.md      ← commande /review d'équipe
-    └─ skills/audit/SKILL.md   ← context: fork (isolé)
-                                 allowed-tools, argument-hint`,
+`  ~/.claude/CLAUDE.md ← user (NOT versioned)
+CLAUDE.md (project root) ← team (versioned, VCS)
+│ @./standards/style.md ← modularization @path
+.claude/
+├─ rules/testing.md ← paths: ["**/*.test.ts"]
+│ (CONDITIONAL loading)
+├─ commands/review.md ← command /teamreview
+└─ skills/audit/SKILL.md ← context: fork (isolated)
+allowed-tools, argument-hint`,
  points:[
-  {q:"Décision 1 — Un nouveau membre de l'équipe clone le dépôt : Claude Code ignore les conventions de nommage que tout le monde « avait ». Diagnostic ?",
+  {q:"Decision 1 — New team member clones the repository: Claude Code ignores the naming conventions that everyone \"had\". Diagnosis?",
    opts:[
-    {t:"Le nouveau doit exécuter une commande d'initialisation pour télécharger les conventions",ok:false,
-     fb:"❌ Fonctionnalité inventée. Aucune « synchronisation » de conventions n'existe : tout passe par les fichiers du dépôt."},
-    {t:"Les conventions sont dans ~/.claude/CLAUDE.md des anciens — niveau utilisateur, non partagé via le VCS. Les migrer dans le CLAUDE.md du projet",ok:true,
-     fb:"✅ Exact. Diagnostic de hiérarchie classique : utilisateur = personnel et non versionné ; projet = versionné et disponible au clone. C'est LA question type du S2."},
-    {t:"Le CLAUDE.md du projet est trop long et le modèle l'ignore",ok:false,
-     fb:"❌ Rien dans la situation n'indique un problème de longueur — le symptôme (nouveau membre uniquement) pointe la portée, pas la taille."},
-    {t:"Il faut définir la variable CLAUDE_TEAM_CONFIG dans le CI",ok:false,
-     fb:"❌ Fonctionnalité inventée — la famille de distracteurs la plus fréquente sur Claude Code."}]},
-  {q:"Décision 2 — Les conventions de test s'appliquent aux fichiers **/*.test.ts co-localisés dans des dizaines de répertoires, et ne doivent charger le contexte QUE lors de l'édition de tests. Configuration ?",
+    {t:"The new one needs to run an initialization command to download the conventions",ok:false,
+     fb:"❌ Feature invented. No “synchronization” of conventions exists: everything goes through the files in the repository."},
+    {t:"The conventions are in ~/.claude/CLAUDE.md of the old ones — user level, not shared via the VCS. Migrate them into the project’s CLAUDE.md",ok:true,
+     fb:"✅ Correct. Classic hierarchy diagnosis: user = personal and not versioned; project = versioned and available for clone. This is THE standard question for S2."},
+    {t:"The project's CLAUDE.md is too long and the model ignores it",ok:false,
+     fb:"❌ Nothing in the situation indicates a length problem — the symptom (new member only) points to reach, not size."},
+    {t:"You must define the CLAUDE_TEAM_CONFIG variable in the CI",ok:false,
+     fb:"❌ Invented feature — the most common distractor family on Claude Code."}]},
+  {q:"Decision 2 — Testing conventions apply to **/*.test.ts files co-located in dozens of directories, and should ONLY load the context when editing tests. Setup?",
    opts:[
-    {t:"Tout dans le CLAUDE.md racine",ok:false,
-     fb:"❌ Chargé en permanence — exactement l'inverse du besoin d'économie de contexte."},
-    {t:"Un CLAUDE.md par répertoire contenant des tests",ok:false,
-     fb:"❌ Inmaintenable avec des tests co-localisés dans des dizaines de répertoires. Critère de bascule : conventions par TYPE de fichier dispersé → glob ; par SOUS-ARBRE → CLAUDE.md de répertoire."},
-    {t:".claude/rules/testing.md avec frontmatter paths: [\"**/*.test.ts\"]",ok:true,
-     fb:"✅ Exact. Les règles à portée de chemin se chargent uniquement à l'édition de fichiers correspondants : conditionnel + économie de tokens."},
-    {t:"Un skill que les développeurs invoquent avant d'écrire des tests",ok:false,
-     fb:"❌ Manuel et à la demande : la situation exige un chargement automatique."}]},
-  {q:"Décision 3 — Extraire un service de facturation d'un monolithe : ~45 fichiers, plusieurs découpages viables, frontières de service à arbitrer. Mode d'exécution ?",
+    {t:"Everything in the root CLAUDE.md",ok:false,
+     fb:"❌ Loaded all the time — exactly the opposite of the need for context saving."},
+    {t:"One CLAUDE.md per directory containing tests",ok:false,
+     fb:"❌ Unmaintainable with tests co-located in dozens of directories. Toggle criterion: conventions by dispersed file TYPE → glob; by SUBTREE → CLAUDE.md directory."},
+    {t:".claude/rules/testing.md with frontmatter paths: [\"**/*.test.ts\"]",ok:true,
+     fb:"✅ Correct. Path-scoped rules are only loaded when corresponding files are edited: conditional + token saving."},
+    {t:"A skill that developers invoke before writing tests",ok:false,
+     fb:"❌ Manual and on-demand: the situation requires automatic loading."}]},
+  {q:"Decision 3 — Extract a billing service from a monolith: ~45 files, several viable divisions, service boundaries to arbitrate. Mode of execution?",
    opts:[
-    {t:"Exécution directe avec instructions très détaillées, mode plan si ça se passe mal",ok:false,
-     fb:"❌ Le distracteur « réactif » : quand ça se passe mal, la reprise est déjà coûteuse. Et « instructions détaillées » suppose que vous connaissez déjà la bonne architecture."},
-    {t:"Mode planification : explorer la base, cartographier les dépendances, arbitrer les frontières, valider le plan, puis exécuter",ok:true,
-     fb:"✅ Exact. Les trois marqueurs du mode plan sont réunis : changement important + approches multiples + décisions architecturales. Exploration sûre avant modification."},
-    {t:"Exécution directe fichier par fichier pour limiter les dégâts",ok:false,
-     fb:"❌ Les frontières de service sont une décision GLOBALE : le fichier-par-fichier produit une extraction incohérente."},
-    {t:"Déléguer chaque fichier à un sous-agent parallèle",ok:false,
-     fb:"❌ Sur-ingénierie qui aggrave le problème de cohérence inter-fichiers — le parallélisme sans plan commun est un anti-modèle ici."}]}
+    {t:"Direct execution with very detailed instructions, plan mode if things go wrong",ok:false,
+     fb:"❌ The “reactive” distractor: when things go wrong, recovery is already costly. And \"detailed instructions\" assumes you already know the correct architecture."},
+    {t:"Planning mode: explore the base, map dependencies, arbitrate boundaries, validate the plan, then execute",ok:true,
+     fb:"✅ Correct. The three markers of the plan mode are united: significant change + multiple approaches + architectural decisions. Safe exploration before modification."},
+    {t:"Direct execution file by file to limit damage",ok:false,
+     fb:"❌ Service boundaries are a GLOBAL decision: file-by-file produces inconsistent extraction."},
+    {t:"Delegate each file to a parallel subagent",ok:false,
+     fb:"❌ Over-engineering that makes the cross-file consistency problem worse — parallelism without a common plane is an anti-pattern here."}]}
  ]},
 {id:3,icon:"🕸️",title:"S3 — Recherche multi-agents",doms:"D1 dominant · D5",
- desc:"Coordinateur + sous-agents spécialisés (recherche, analyse, synthèse). Rapports complets avec citations.",
+ desc:"Coordinator + specialized sub-agents (research, analysis, synthesis). Full reports with citations.",
  diagram:
-`              [ COORDINATEUR ]
-    décompose · délègue · agrège · gère les erreurs
-    (allowedTools inclut "Task" — prompts en objectifs)
-        │ Task ×N dans UN tour = parallélisme
-   ┌────┼──────────┬──────────────┐
-   ▼    ▼          ▼              ▼
-[Recherche] [Recherche]   [Analyse docs]   [Synthèse]
-  web A       web B                          + verify_fact
-   │            │              │             (outil limité)
-   └── contexte ISOLÉ : rien n'est hérité ──┘
-       sortie structurée : affirmation → source
-       (URL, document, citation, DATE)`,
+`              [COORDINATOR]
+decompose · delegate · aggregate · handle errors
+(allowedTools includes "Task" — prompts in objectives)
+│ Task ×N in ONE round = parallelism
+┌────┼──────────┬──────────────┐
+▼ ▼ ▼ ▼
+[Search] [Research] [Docs analysis] [Summary]
+web A web B + verify_fact
+│ │ │ (limited tool)
+└── ISOLATED context: nothing is inherited ──┘
+structured output: assertion → source
+(URL, document, citation, DATE)`,
  points:[
-  {q:"Décision 1 — Le rapport « IA dans la santé » ne couvre que le diagnostic. Les logs : sous-tâches créées = radiologie, pathologie, diagnostic assisté ; sous-agents corrects et sourcés. Cause racine ?",
+  {q:"Decision 1 — The “AI in health” report only covers diagnosis. Logs: subtasks created = radiology, pathology, assisted diagnosis; correct and sourced subagents. Root cause?",
    opts:[
-    {t:"Les sous-agents de recherche n'ont pas cherché assez largement",ok:false,
-     fb:"❌ Les logs montrent qu'ils ont correctement couvert LEURS sous-tâches. Le problème est en amont."},
-    {t:"Le coordinateur a décomposé trop étroitement : tout relève du diagnostic — administration, recherche clinique, télémédecine ignorées",ok:true,
-     fb:"✅ Exact. Réflexe d'examen : couverture partielle + sous-agents corrects = suspecter le donneur d'ordre. Corriger le prompt de décomposition du coordinateur."},
-    {t:"L'agent de synthèse a filtré les sections hors diagnostic",ok:false,
-     fb:"❌ La synthèse ne peut pas couvrir ce qui n'a jamais été recherché — les sous-tâches elles-mêmes étaient trop étroites."},
-    {t:"La fenêtre de contexte du coordinateur a saturé",ok:false,
-     fb:"❌ Rien dans la situation ne l'étaye — distracteur « symptôme d'un autre problème »."}]},
-  {q:"Décision 2 — Un sous-agent de recherche subit un timeout après avoir collecté 80 % de ses sources. Que doit-il renvoyer au coordinateur ?",
+    {t:"The sub-research agents did not search widely enough",ok:false,
+     fb:"❌ The logs show that they correctly covered THEIR subtasks. The problem is upstream."},
+    {t:"The coordinator broke it down too narrowly: everything comes down to diagnosis — administration, clinical research, telemedicine ignored",ok:true,
+     fb:"✅ Correct. Examination reflex: partial coverage + correct subagents = suspect the principal. Fix coordinator decomposition prompt."},
+    {t:"The summary agent filtered non-diagnostic sections",ok:false,
+     fb:"❌ The summary cannot cover what was never sought — the subtasks themselves were too narrow."},
+    {t:"The coordinator context window is full",ok:false,
+     fb:"❌ Nothing in the situation supports it — distractor “symptom of another problem.”"}]},
+  {q:"Decision 2 — A search subagent experiences a timeout after collecting 80% of its sources. What should he send back to the coordinator?",
    opts:[
-    {t:"Un statut générique « recherche indisponible » après réessais internes",ok:false,
-     fb:"❌ Le statut générique cache au coordinateur le contexte dont il a besoin pour décider (réessayer autrement ? continuer avec le partiel ?)."},
-    {t:"Un ensemble vide marqué comme succès, pour ne pas bloquer le pipeline",ok:false,
-     fb:"❌ Masquer un échec en succès : le rapport final présentera des lacunes silencieuses — l'anti-modèle le plus grave."},
-    {t:"Un contexte d'erreur structuré : type d'échec, requête tentée, les 80 % de résultats partiels, alternatives possibles",ok:true,
-     fb:"✅ Exact. Le coordinateur peut alors décider : réessayer avec une requête modifiée, approche alternative, ou continuer avec le partiel en annotant la couverture dans la synthèse."},
-    {t:"Propager l'exception à un gestionnaire global qui interrompt tout le workflow",ok:false,
-     fb:"❌ Abandonner 100 % du travail pour un incident partiel et récupérable — l'autre extrême."}]},
-  {q:"Décision 3 — Deux sources crédibles se contredisent : 40 % (rapport gouvernemental 2025) vs 12 % (étude sectorielle 2023). Que fait l'agent d'analyse ?",
+    {t:"A generic “search unavailable” status after internal retries",ok:false,
+     fb:"❌ The generic status hides from the coordinator the context he needs to decide (try again differently? continue with the partial?)."},
+    {t:"An empty set marked as success, so as not to block the pipeline",ok:false,
+     fb:"❌ Masking failure as success: The final report will have silent gaps — the most serious anti-pattern."},
+    {t:"A structured error context: type of failure, query attempted, 80% partial results, possible alternatives",ok:true,
+     fb:"✅ Correct. The coordinator can then decide: try again with a modified query, an alternative approach, or continue with the partial by annotating the coverage in the summary."},
+    {t:"Propagate the exception to a global handler which breaks the entire workflow",ok:false,
+     fb:"❌ Abandoning 100% of the work for a partial, recoverable incident — the other extreme."}]},
+  {q:"Decision 3 — Two credible sources contradict each other: 40% (2025 government report) vs 12% (2023 sector study). What does the analysis agent do?",
    opts:[
-    {t:"Choisir la valeur la plus probable par heuristique de crédibilité, avec une note de bas de page",ok:false,
-     fb:"❌ Un choix arbitraire en aval de la chaîne détruit l'information du conflit. Ce n'est pas le rôle de l'agent d'analyse."},
-    {t:"Conserver les deux valeurs, annoter explicitement le conflit avec attribution des sources ET dates, transmettre au coordinateur pour réconciliation",ok:true,
-     fb:"✅ Exact. Le patron complet : préservation + attribution + dates (souvent la « contradiction » est temporelle : 2023 vs 2025) + décision au niveau qui a la vue d'ensemble."},
-    {t:"Faire voter 3 sous-agents et prendre la majorité",ok:false,
-     fb:"❌ Faux consensus : pour des FAITS documentaires, 3 agents peuvent lire la même mauvaise source. Le vote vaut pour les jugements, pas les faits sourcés."},
-    {t:"Bloquer l'analyse et escalader immédiatement vers un humain",ok:false,
-     fb:"❌ Sur-escalade : le système peut porter le conflit annoté jusqu'au rapport (« conclusions contestées » vs « conclusions stables ») sans bloquer."}]}
+    {t:"Choose the most likely value by credibility heuristic, with a footnote",ok:false,
+     fb:"❌ An arbitrary choice downstream in the chain destroys the conflict information. This is not the role of the analysis agent."},
+    {t:"Keep both values, explicitly annotate the conflict with attribution of sources AND dates, transmit to the coordinator for reconciliation",ok:true,
+     fb:"✅ Correct. The complete pattern: preservation + attribution + dates (often the “contradiction” is temporal: 2023 vs 2025) + decision at the level which has the overall view."},
+    {t:"Have 3 sub-agents vote and take the majority",ok:false,
+     fb:"❌ False consensus: for documentary FACTS, 3 agents can read the same wrong source. The vote is for judgments, not sourced facts."},
+    {t:"Block scanning and immediately escalate to a human",ok:false,
+     fb:"❌ Over-escalation: the system can escalate the annotated conflict to the report (“disputed conclusions” vs “stable conclusions”) without blocking."}]}
  ]},
-{id:4,icon:"🧰",title:"S4 — Outils de productivité développeurs",doms:"D2 · D3",
- desc:"Exploration de bases de code inconnues avec Read/Write/Bash/Grep/Glob + serveurs MCP.",
+{id:4,icon:"🧰",title:"S4 — Developer Productivity Tools",doms:"D2 · D3",
+ desc:"Exploring unknown code bases with Read/Write/Bash/Grep/Glob + MCP servers.",
  diagram:
-`  Base de code inconnue
-        │
-   [Glob]  *.config.ts, **/routes/**   ← fichiers par NOM
-   [Grep]  "handlePayment", imports    ← dans le CONTENU
-   [Read]  tracer les flux appelants   ← compréhension
-   [Edit]  correspondance UNIQUE       ← sinon Read+Write
-   [Bash]  tests, build, git
-        │
-  MCP : .mcp.json (projet, versionné, \${TOKEN} env)
-        ~/.claude.json (personnel, expériences)
-  Ressources MCP = catalogues (schémas DB, résumés)`,
+`  Unknown code base
+│
+[Glob] *.config.ts, **/routes/** ← files by NAME
+[Grep] "handlePayment", imports ← in CONTENT
+[Read] trace calling flows ← understanding
+[Edit] UNIQUE match ← otherwise Read+Write
+[Bash] tests, build, git
+│
+MCP: .mcp.json (project, versioned, \${TOKEN} env)
+~/.claude.json (staff, experiments)
+MCP resources = catalogs (DB schemas, summaries)`,
  points:[
-  {q:"Décision 1 — L'agent doit trouver tous les usages de la fonction handlePayment, y compris via des modules wrappers. Premier outil ?",
+  {q:"Decision 1 — The agent must find all uses of the handlePayment function, including via wrapper modules. First tool?",
    opts:[
-    {t:"Glob avec le motif **/*payment*.ts",ok:false,
-     fb:"❌ Glob trouve des fichiers par NOM — les usages d'une fonction sont dans le CONTENU de fichiers aux noms quelconques."},
-    {t:"Grep sur « handlePayment » puis Read des sites d'appel pour tracer à travers les wrappers",ok:true,
-     fb:"✅ Exact. Grep = contenu, Glob = noms de fichiers — la distinction la plus testée du S4. Puis construction incrémentale : Grep les points d'entrée → Read pour tracer."},
-    {t:"Read de tous les fichiers du répertoire src/",ok:false,
-     fb:"❌ Saturation de contexte garantie sur une base réelle — c'est ce que Grep évite précisément."},
-    {t:"Bash avec find -name handlePayment",ok:false,
-     fb:"❌ find cherche des NOMS de fichiers, pas du contenu ; et l'outil dédié Grep existe pour cela."}]},
-  {q:"Décision 2 — L'équipe veut le serveur MCP « base-produits » disponible pour les 12 développeurs dès le clone, avec tokens individuels. Configuration ?",
+    {t:"Glob with pattern **/*payment*.ts",ok:false,
+     fb:"❌ Glob finds files by NAME — the uses of a function are in the CONTENT of files with arbitrary names."},
+    {t:"Grep on \"handlePayment\" then Read from the call sites to trace through the wrappers",ok:true,
+     fb:"✅ Correct. Grep = content, Glob = filenames — S4's most tested distinction. Then incremental construction: Grep the entry points → Read to trace."},
+    {t:"Read all files in the src/ directory",ok:false,
+     fb:"❌ Guaranteed context saturation on a real-world basis — this is precisely what Grep avoids."},
+    {t:"Bash with find -name handlePayment",ok:false,
+     fb:"❌ find searches for file NAMES, not content; and the dedicated Grep tool exists for this."}]},
+  {q:"Decision 2 — The team wants the “product-base” MCP server available to the 12 developers from the clone, with individual tokens. Setup?",
    opts:[
-    {t:".mcp.json du projet (versionné) avec le token en clair d'un compte de service partagé",ok:false,
-     fb:"❌ Secret versionné = faute de sécurité éliminatoire, quel que soit le reste."},
-    {t:".mcp.json du projet avec ${PRODUCTS_TOKEN} en variable d'environnement, chaque développeur la définit localement",ok:true,
-     fb:"✅ Exact. Portée projet = versionné = disponible au clone ; substitution de variables d'environnement = secrets hors du dépôt. Les deux règles se combinent."},
-    {t:"Chaque développeur configure ~/.claude.json individuellement",ok:false,
-     fb:"❌ Ne satisfait pas « disponible au clone » : ~/.claude.json est personnel, non partagé — c'est la portée des expériences individuelles."},
-    {t:"Déclarer le serveur dans le CLAUDE.md racine",ok:false,
-     fb:"❌ CLAUDE.md porte des instructions, pas la configuration des serveurs MCP — confusion des mécanismes."}]},
-  {q:"Décision 3 — L'agent fait 6 appels d'outils exploratoires à chaque session pour redécouvrir le schéma de la base de données. Optimisation ?",
+    {t:".mcp.json of the project (versioned) with the clear token of a shared service account",ok:false,
+     fb:"❌ Versioned secret = eliminatory security fault, regardless of the rest."},
+    {t:".mcp.json of the project with ${PRODUCTS_TOKEN} as environment variable, each developer defines it locally",ok:true,
+     fb:"✅ Correct. Project scope = versioned = available to clone; substitution of environment variables = secrets outside the repository. The two rules combine."},
+    {t:"Each developer configures ~/.claude.json individually",ok:false,
+     fb:"❌ Does not satisfy “available to clone”: ~/.claude.json is personal, not shared — it is the scope of individual experiences."},
+    {t:"Declare the server in the root CLAUDE.md",ok:false,
+     fb:"❌ CLAUDE.md carries instructions, not configuration of MCP servers — confusing mechanisms."}]},
+  {q:"Decision 3 — The agent makes 6 exploratory tool calls each session to rediscover the database schema. Optimization?",
    opts:[
-    {t:"Exposer le schéma comme ressource MCP — un « catalogue de contenu » consultable sans appels exploratoires",ok:true,
-     fb:"✅ Exact. Les ressources MCP servent exactement à cela : publier des contenus stables (schémas, résumés de tâches) pour éviter les appels d'outils répétitifs de découverte."},
-    {t:"Augmenter le nombre d'outils de requête SQL spécialisés",ok:false,
-     fb:"❌ Plus d'outils = sélection MOINS fiable (la règle des 18 vs 4-5), et cela ne supprime pas la redécouverte."},
-    {t:"Coller le schéma complet dans le prompt système de chaque session",ok:false,
-     fb:"❌ Fonctionne mais charge le contexte en permanence, même pour les sessions qui ne touchent pas la base — la ressource MCP est consultée à la demande."},
-    {t:"Demander à l'agent de mémoriser le schéma entre les sessions",ok:false,
-     fb:"❌ L'API est sans état : rien n'est « mémorisé » entre sessions sans mécanisme applicatif explicite."}]}
+    {t:"Expose the schema as an MCP resource — a searchable “content catalog” without exploratory calls",ok:true,
+     fb:"✅ Correct. MCP resources are used for exactly that: publishing stable content (diagrams, task summaries) to avoid repetitive discovery tool calls."},
+    {t:"Increase the number of specialized SQL query tools",ok:false,
+     fb:"❌ More tools = LESS reliable selection (the 18 vs 4-5 rule), and that doesn't eliminate rediscovery."},
+    {t:"Paste the complete schema into the system prompt for each session",ok:false,
+     fb:"❌ Works but loads the context constantly, even for sessions that do not touch the base — the MCP resource is consulted on demand."},
+    {t:"Have the agent remember the schema between sessions",ok:false,
+     fb:"❌ The API is stateless: nothing is “remembered” between sessions without an explicit application mechanism."}]}
  ]},
-{id:5,icon:"🔁",title:"S5 — Claude Code pour la CI/CD",doms:"D3 · D4",
- desc:"Revue de PR automatisée, génération de tests, headless. Minimiser les faux positifs.",
+{id:5,icon:"🔁",title:"S5 — Claude Code for CI/CD",doms:"D3 · D4",
+ desc:"Automated PR review, test generation, headless. Minimize false positives.",
  diagram:
-`  PR ouverte ──▶ Pipeline CI
-        │
-  claude -p "Revue sécurité du diff"      ← -p/--print = headless
-    --output-format json                   ← sortie machine
-    --json-schema review.json              ← structure garantie
-        │
-  ┌─ Instance INDÉPENDANTE de revue ─┐    ← jamais la session
-  │  CLAUDE.md : critères, normes,   │      qui a généré le code
-  │  fixtures de test                │
-  └───────────────────────────────────┘
-  Grande PR : passes PAR FICHIER + passe d'intégration
-  Nuit : Batch API (−50 % ⚠, ≤24 h ⚠, custom_id)`,
+`  Open PR ──▶ CI pipeline
+│
+claude -p "Diff security review" ← -p/--print = headless
+--output-format json ← machine output
+--json-schema review.json ← guaranteed structure
+│
+┌─ INDEPENDENT review body ─┐ ← never the session
+│ CLAUDE.md: criteria, standards, │ who generated the code
+│ test fixtures │
+└───────────────────────────────────┘
+Great PR: PER FILE passes + integration pass
+Night: Batch API (−50% ⚠, ≤24 h ⚠, custom_id)`,
  points:[
-  {q:"Décision 1 — Le job CI exécute claude \"Analyse cette PR\" et reste suspendu jusqu'au timeout. Correction documentée ?",
+  {q:"Decision 1 — The CI job executes claude \"Analyze this PR\" and remains suspended until the timeout. Documented correction?",
    opts:[
-    {t:"Exporter CLAUDE_HEADLESS=true dans l'environnement du job",ok:false,
-     fb:"❌ Fonctionnalité inventée — le distracteur le plus fréquent sur ce scénario. ⚠ Vérifiez toujours qu'un drapeau existe dans la documentation."},
-    {t:"claude -p \"Analyse cette PR\" — le mode non interactif documenté",ok:true,
-     fb:"✅ Exact. -p (--print) traite le prompt, écrit sur stdout et quitte. Combinable avec --output-format json + --json-schema pour une sortie exploitable par le pipeline. ⚠"},
-    {t:"Utiliser le drapeau --batch",ok:false,
-     fb:"❌ Fonctionnalité inventée. Ne pas confondre avec la Message Batches API, qui est une API HTTP, pas un drapeau CLI."},
+    {t:"Export CLAUDE_HEADLESS=true in the job environment",ok:false,
+     fb:"❌ Invented feature — the most common distractor in this scenario. ⚠ Always check that a flag exists in the documentation."},
+    {t:"claude -p \"Analyze this PR\" — the documented non-interactive mode",ok:true,
+     fb:"✅ Correct. -p (--print) processes the prompt, writes to stdout and exits. Combinable with --output-format json + --json-schema for pipeline-usable output. ⚠"},
+    {t:"Use the --batch flag",ok:false,
+     fb:"❌ Feature invented. Do not confuse with the Message Batches API, which is an HTTP API, not a CLI flag."},
     {t:"Rediriger stdin depuis /dev/null",ok:false,
-     fb:"❌ Contournement Unix, pas le mode d'exécution documenté — à l'examen, la réponse « officielle » prime sur le hack."}]},
-  {q:"Décision 2 — La revue automatisée noie les développeurs sous les remarques de style ; ils ignorent désormais aussi les alertes de sécurité pourtant fiables. Refonte ?",
+     fb:"❌ Unix workaround, not the documented mode of execution — on examination, the \"official\" answer takes precedence over the hack."}]},
+  {q:"Decision 2 — Automated review drowns developers in style comments; they now also ignore reliable security alerts. Redesign?",
    opts:[
-    {t:"Ajouter « sois plus conservateur et évite les faux positifs » au prompt",ok:false,
-     fb:"❌ Le guidage générique est l'anti-exemple documenté : il ne dit pas QUOI signaler ni QUOI ignorer."},
-    {t:"Critères catégoriels explicites (signaler : bugs, sécurité, logique / ignorer : style, préférences) + gravités illustrées + désactiver temporairement les catégories bruyantes",ok:true,
-     fb:"✅ Exact. Double connaissance : (1) critères explicites ≫ guidage vague ; (2) les faux positifs d'une catégorie sapent la confiance dans TOUTES — d'où la désactivation temporaire du bruit."},
-    {t:"Exécuter 3 revues et ne garder que les problèmes signalés 2 fois",ok:false,
-     fb:"❌ Triple le coût, traite le bruit sans traiter la cause (critères absents), et peut supprimer de vrais problèmes détectés une seule fois."},
-    {t:"Température 0 pour des revues déterministes",ok:false,
-     fb:"❌ Réduit la variance entre exécutions — pas le biais de sur-signalement, qui vient du prompt."}]},
-  {q:"Décision 3 — Deux workflows : (a) vérification bloquante avant fusion, (b) rapport de dette technique nocturne. Un manager veut tout passer en Batch API pour économiser 50 %. Verdict ?",
+    {t:"Add “be more conservative and avoid false positives” to the prompt",ok:false,
+     fb:"❌ Generic guidance is the documented anti-example: it does not say WHAT to report or WHAT to ignore."},
+    {t:"Explicit categorical criteria (report: bugs, security, logic / ignore: style, preferences) + illustrated severities + temporarily disable noisy categories",ok:true,
+     fb:"✅ Correct. Double knowledge: (1) explicit criteria ≫ vague guidance; (2) false positives in one category undermine confidence in ALL — hence temporarily turning off the noise."},
+    {t:"Run 3 reviews and only keep issues reported twice",ok:false,
+     fb:"❌ Triples the cost, treats noise without treating the cause (missing criteria), and can remove real problems detected only once."},
+    {t:"Temperature 0 for deterministic reviews",ok:false,
+     fb:"❌ Reduces variance between executions — not over-reporting bias, which comes from the prompt."}]},
+  {q:"Decision 3 — Two workflows: (a) blocking check before merge, (b) nightly technical debt report. A manager wants to switch everything to Batch API to save 50%. Verdict?",
    opts:[
-    {t:"Accepter : 50 % d'économie sur les deux workflows",ok:false,
-     fb:"❌ La Batch API n'a pas de SLA de latence et peut prendre jusqu'à 24 h ⚠ — les développeurs ne peuvent pas attendre une fusion pendant des heures."},
-    {t:"Refuser : le batch pose des problèmes d'ordre des résultats",ok:false,
-     fb:"❌ Faux problème : custom_id corrèle requêtes et réponses — l'ordre n'est pas l'enjeu, la latence l'est."},
-    {t:"Batch pour le rapport nocturne uniquement ; synchrone pour la vérification bloquante",ok:true,
-     fb:"✅ Exact. Le critère de décision : bloquant → synchrone ; différable (nuit, hebdo) → batch (−50 % ⚠). En cas d'échec partiel, ne re-soumettre que les custom_id échoués."},
-    {t:"Batch pour les deux, avec repli synchrone si le lot dépasse un délai",ok:false,
-     fb:"❌ Le repli signifie payer deux fois dans le pire cas et introduit une complexité de course — le workflow bloquant n'a rien à faire en batch."}]}
+    {t:"Accept: 50% savings on both workflows",ok:false,
+     fb:"❌ The Batch API has no latency SLA and can take up to 24 hours ⚠ — developers cannot wait for hours for a merge."},
+    {t:"Refuse: the batch poses problems with the order of results",ok:false,
+     fb:"❌ False problem: custom_id correlates requests and responses — order is not the issue, latency is."},
+    {t:"Batch for night report only; synchronous for blocking verification",ok:true,
+     fb:"✅ Correct. The decision criterion: blocking → synchronous; deferrable (nightly, weekly) → batch (−50% ⚠). In case of partial failure, only resubmit the failed custom_ids."},
+    {t:"Batch for both, with synchronous fallback if the batch exceeds a deadline",ok:false,
+     fb:"❌ Fallback means paying twice in the worst case and introduces running complexity — the blocking workflow has no business being batched."}]}
  ]},
-{id:6,icon:"📄",title:"S6 — Extraction de données structurées",doms:"D4 dominant · D5",
- desc:"Factures, contrats, documents semi-structurés. Schémas JSON, validation, cas limites, haute précision.",
+{id:6,icon:"📄",title:"S6 — Structured data extraction",doms:"D4 dominant · D5",
+ desc:"Invoices, contracts, semi-structured documents. JSON schemas, validation, edge cases, high precision.",
  diagram:
-`  Document ──▶ [tool_use + schéma JSON, tool_choice forcé]
-                    │  syntaxe GARANTIE
-                    ▼
-        ┌─ Validation programmatique ─────────┐
-        │ syntaxique : regex IBAN, dates       │
-        │ sémantique : Σ lignes = total,       │
-        │   HT + TVA = TTC                     │
-        │ calculated_total vs stated_total     │
-        └───────────────┬──────────────────────┘
-          échec corrigeable │        info ABSENTE de la source
-          ▼                 │              ▼
-   Réessai + erreurs        │        Revue humaine
-   précises en feedback     ▼        (réessai INUTILE)
-              Confiance PAR CHAMP calibrée
-              → routage humain si faible`,
+`  Document ──▶ [tool_use + JSON schema, forced tool_choice]
+│ syntax GUARANTEED
+▼
+┌─ Programmatic validation ─────────┐
+│ syntax: regex IBAN, dates │
+│ semantics: Σ lines = total, │
+│ excluding tax + VAT = including tax │
+│ calculated_total vs stated_total │
+└───────────────┬─── ───────────────────┘
+correctable failure │ info MISSING from source
+▼ │ ▼
+Retry + errors │ Human review
+accurate feedback ▼ (useless retry)
+Confidence PER FIELD calibrated
+→ human routing so weak`,
  points:[
-  {q:"Décision 1 — Schéma strict + tool_choice forcé : JSON toujours valide, mais 4 % d'extractions avec le HT dans le champ TTC ou des totaux incohérents. Analyse ?",
+  {q:"Decision 1 — Strict schema + forced tool_choice: JSON still valid, but 4% extractions with HT in the TTC field or inconsistent totals. Analysis ?",
    opts:[
-    {t:"Le schéma est mal contraint : ajouter des bornes et formats l'aurait empêché",ok:false,
-     fb:"❌ Aucune contrainte de type n'empêche de mettre le bon nombre dans le mauvais champ. Le schéma valide la FORME."},
-    {t:"Le schéma garantit la syntaxe, pas la sémantique : ajouter une validation de réconciliation programmatique + réessai avec les erreurs précises en feedback",ok:true,
-     fb:"✅ Exact. LA distinction du Domaine 4. La validation sémantique (Σ lignes = total, HT + TVA = TTC) est programmatique, et le feedback d'erreur concret guide le réessai."},
-    {t:"Revenir à « réponds en JSON valide » avec un exemple, plus flexible",ok:false,
-     fb:"❌ Régression : réintroduit les erreurs de syntaxe que tool_use éliminait, sans traiter la sémantique."},
-    {t:"Augmenter la température pour explorer d'autres lectures",ok:false,
-     fb:"❌ Plus de variabilité = plus d'erreurs sur une tâche d'extraction qui exige la reproductibilité."}]},
-  {q:"Décision 2 — Le champ requis date_resiliation force le modèle à inventer des dates sur les contrats à durée indéterminée, malgré « n'invente jamais de date » dans le prompt. Correction de fond ?",
+    {t:"The diagram is poorly constrained: adding limits and formats would have prevented it",ok:false,
+     fb:"❌ There are no type constraints preventing you from putting the right number in the wrong field. The diagram validates the FORM."},
+    {t:"The schema guarantees syntax, not semantics: add programmatic reconciliation validation + retry with precise errors as feedback",ok:true,
+     fb:"✅ Correct. THE distinction of Domain 4. Semantic validation (Σ lines = total, excluding tax + VAT = including tax) is programmatic, and concrete error feedback guides retesting."},
+    {t:"Return to “reply in valid JSON” with a more flexible example",ok:false,
+     fb:"❌ Regression: reintroduces the syntax errors that tool_use eliminated, without dealing with semantics."},
+    {t:"Increase the temperature to explore other readings",ok:false,
+     fb:"❌ More variability = more errors on an extraction task that requires reproducibility."}]},
+  {q:"Decision 2 — The required date_termination field forces the model to invent dates on permanent contracts, despite \"never invent a date\" in the prompt. Background correction?",
    opts:[
-    {t:"Renforcer : « INTERDICTION ABSOLUE d'inventer des dates » en tête de prompt",ok:false,
-     fb:"❌ Injonction contradictoire : le schéma EXIGE une valeur, le prompt l'interdit — le schéma gagne. Déjà démontré inefficace dans la situation."},
-    {t:"Rendre le champ nullable/optionnel : l'absence d'information obtient une représentation légitime, documentée dans la description du champ",ok:true,
-     fb:"✅ Exact. Un champ requis sur une info parfois absente force STRUCTURELLEMENT l'hallucination. Même famille : enums avec \"other\"/\"unclear\" + champ de détail."},
-    {t:"Post-traiter en supprimant les dates au format improbable",ok:false,
-     fb:"❌ Les dates inventées sont PLAUSIBLES — c'est précisément le problème : indétectables par le format."},
-    {t:"Réessayer l'extraction quand la date semble suspecte",ok:false,
-     fb:"❌ Le réessai ne change pas la contrainte du schéma qui cause l'invention — il reproduira le problème."}]},
-  {q:"Décision 3 — 97 % de précision globale ; la direction veut supprimer la revue humaine. L'audit segmenté : 99 % factures natives (85 % du volume), 71 % scans dégradés, 64 % sur l'IBAN des bons de livraison. Décision ?",
+    {t:"Reinforce: “INTERDICTION ABSOLUTE to invent dates” at the top of the prompt",ok:false,
+     fb:"❌ Contradictory injunction: the schema REQUIRES a value, the prompt forbids it — the schema wins. Already demonstrated ineffective in the situation."},
+    {t:"Make the field nullable/optional: the absence of information gets a legitimate representation, documented in the field description",ok:true,
+     fb:"✅ Correct. A required field on information that is sometimes absent STRUCTURALLY forces the hallucination. Same family: enums with \"other\"/\"unclear\" + detail field."},
+    {t:"Post-process by removing dates in unlikely format",ok:false,
+     fb:"❌ Invented dates are PLAUSIBLE — that's precisely the problem: undetectable by the format."},
+    {t:"Retry the extraction when the date seems suspicious",ok:false,
+     fb:"❌ Retrying does not change the schema constraint that causes the invention — it will reproduce the problem."}]},
+  {q:"Decision 3 — 97% overall accuracy; management wants to eliminate the human review. The segmented audit: 99% native invoices (85% of the volume), 71% degraded scans, 64% on the IBAN of delivery notes. Decision ?",
    opts:[
-    {t:"Automatiser : 97 % dépasse le seuil de 95 % fixé",ok:false,
-     fb:"❌ Le piège exact du Domaine 5 : la métrique agrégée masque 64 % sur un champ utilisé pour des VIREMENTS."},
-    {t:"Garder la revue humaine à 100 % tant que chaque segment n'atteint pas 97 %",ok:false,
-     fb:"❌ Sur-correction : détruit la valeur sur 85 % du volume dont la performance est démontrée."},
-    {t:"Automatiser par segment : natives en auto + échantillonnage stratifié continu ; scans et champs critiques faibles en revue humaine avec confiance par champ",ok:true,
-     fb:"✅ Exact. Décision segmentée type × champ, confiance au niveau du champ calibrée, échantillonnage continu pour détecter les dérives (nouveaux formats fournisseurs)."},
-    {t:"Améliorer le prompt sur les scans puis automatiser globalement à 98 %",ok:false,
-     fb:"❌ Reconduit le critère fautif : une métrique GLOBALE, même à 98 %, peut encore masquer un segment critique faible."}]}
+    {t:"Automate: 97% exceeds the 95% threshold set",ok:false,
+     fb:"❌ The exact trap of Domain 5: the aggregated metric hides 64% on a field used for TRANSFER."},
+    {t:"Keep the human review at 100% until each segment reaches 97%",ok:false,
+     fb:"❌ Over-correction: destroys the value on 85% of the volume whose performance is demonstrated."},
+    {t:"Automate by segment: native auto + continuous stratified sampling; weak critical scans and fields in human review with field confidence",ok:true,
+     fb:"✅ Correct. Segmented type × field decision, calibrated field level confidence, continuous sampling to detect drifts (new supplier formats)."},
+    {t:"Improve the prompt on scans then automate globally to 98%",ok:false,
+     fb:"❌ Renews the faulty criterion: an GLOBAL metric, even at 98%, can still hide a weak critical segment."}]}
  ]},
 {id:7,icon:"💬",title:"S7 — IA conversationnelle",doms:"D5 dominant · D1",
- desc:"Sessions multi-tours avec état, fenêtre de contexte, stratégies de mémoire, instructions persistantes.",
+ desc:"Multi-round sessions with state, context window, memory strategies, persistent instructions.",
  diagram:
-`  L'API est SANS ÉTAT ── l'historique = votre responsabilité
-        │
-  Tour N : [ prompt système (balises XML) ]
-           [ CASE FACTS — persistant,     ]  ← montants, n° dossier,
-           [ JAMAIS résumé                ]     dates, engagements
-           [ résumé des tours anciens     ]  ← compression
-           [ K derniers tours VERBATIM    ]  ← fidélité récente
-           [ rappel contraintes critiques ]  ← anti « perdu
-           [ message utilisateur          ]     au milieu »
-        │
-  Sessions nommées : --resume · branches : fork_session`,
+`  API is STATELESS ── history = your responsibility
+│
+Turn N: [system prompt (XML tags)]
+[ CASE FACTS — persistent, ] ← amounts, file number,
+[NEVER summary] dates, commitments
+[summary of old tricks] ← compression
+[K last VERBATIM rounds] ← recent loyalty
+[critical constraints reminder] ← anti “lost
+[user message] in the middle »
+│
+Named sessions: --resume · branches: fork_session`,
  points:[
-  {q:"Décision 1 — Au 60ᵉ tour, l'assistant sinistres se trompe sur la franchise annoncée au 5ᵉ tour : les résumés successifs l'ont réduite à « les conditions ont été discutées ». Correction architecturale ?",
+  {q:"Decision 1 — In the 60th round, the claims assistant is wrong about the excess announced in the 5th round: the successive summaries reduced it to “the conditions were discussed”. Architectural correction?",
    opts:[
-    {t:"Conserver 30 tours verbatim au lieu de 10 avant de résumer",ok:false,
-     fb:"❌ Retarde la dilution sans la supprimer : au 90ᵉ tour, le problème revient. Et le coût par tour explose."},
-    {t:"Bloc « case facts » persistant (montants, numéros, dates, engagements), jamais résumé, injecté à chaque tour — le résumé ne s'applique qu'au reste",ok:true,
-     fb:"✅ Exact. Le risque documenté du résumé progressif est la dilution des valeurs numériques. La parade est STRUCTURELLE : les faits transactionnels sortent du cycle de résumé."},
-    {t:"Fenêtre glissante stricte des 20 derniers tours",ok:false,
-     fb:"❌ Pire : la fenêtre glissante SUPPRIME purement le 5ᵉ tour — la franchise disparaît au lieu de se diluer."},
-    {t:"Instruire le modèle de « préserver les chiffres importants » dans ses résumés",ok:false,
-     fb:"❌ Probabiliste, et chaque résumé de résumé recompresse : la dégradation est cumulative."}]},
-  {q:"Décision 2 — Dans les conversations de 80+ tours, l'assistant « oublie » des contraintes du prompt système (ne jamais promettre de délai de remboursement). Parade ?",
+    {t:"Keep 30 verbatim rounds instead of 10 before summarizing",ok:false,
+     fb:"❌ Delays the dilution without eliminating it: at the 90th turn, the problem returns. And the cost per round is exploding."},
+    {t:"Persistent “case facts” block (amounts, numbers, dates, commitments), never summarized, injected at each round — the summary only applies to the rest",ok:true,
+     fb:"✅ Correct. The documented risk of progressive summarization is the dilution of numerical values. The solution is STRUCTURAL: the transactional facts come out of the summary cycle."},
+    {t:"Strict sliding window of last 20 rounds",ok:false,
+     fb:"❌ Worse: the sliding window purely DELETES the 5th round — the franchise disappears instead of being diluted."},
+    {t:"Instruct the model to “preserve important numbers” in its summaries",ok:false,
+     fb:"❌ Probabilistic, and each summary summary recompresses: the degradation is cumulative."}]},
+  {q:"Decision 2 — In conversations of 80+ turns, the assistant “forgets” the constraints of the prompt system (never promise a reimbursement deadline). Parade?",
    opts:[
-    {t:"Mettre les contraintes en MAJUSCULES dans le prompt système",ok:false,
-     fb:"❌ L'emphase typographique ne compense pas l'effet « perdu au milieu » : dans un très long contexte, le début se dilue."},
-    {t:"Réinjecter les contraintes critiques près de la FIN du contexte (dernier message ou rappel structuré) + structurer en balises XML système/données/instructions",ok:true,
-     fb:"✅ Exact. Le modèle traite le mieux le début et la FIN des longues entrées. La réinjection en fin de contexte + la séparation XML sont les parades documentées."},
-    {t:"Augmenter max_tokens pour laisser plus de place au raisonnement",ok:false,
-     fb:"❌ max_tokens gouverne la SORTIE — aucun lien avec la persistance des instructions dans l'entrée."},
-    {t:"Répéter le prompt système complet à chaque tour dans le message utilisateur",ok:false,
-     fb:"❌ Duplication massive de tokens qui accélère la saturation ; seules les contraintes CRITIQUES méritent réinjection."}]},
-  {q:"Décision 3 — Un utilisateur demande en un seul message : clôturer le dossier A, contester la facture B et « au fait, ma fille peut-elle reprendre mon contrat ? ». L'agent ne traite que le dossier A. Correction ?",
+    {t:"Put constraints in UPPER CASE in the system prompt",ok:false,
+     fb:"❌ The typographic emphasis does not compensate for the “lost in the middle” effect: in a very long context, the beginning is diluted."},
+    {t:"Reinject critical constraints near the END of the context (last message or structured callback) + structure in system/data/instructions XML tags",ok:true,
+     fb:"✅ Correct. The model best handles the start and END of long entries. Reinjection at the end of the context + XML separation are the documented solutions."},
+    {t:"Increase max_tokens to leave more room for reasoning",ok:false,
+     fb:"❌ max_tokens governs OUTPUT — unrelated to persistence of instructions in input."},
+    {t:"Repeat full system prompt every round in user message",ok:false,
+     fb:"❌ Massive duplication of tokens which accelerates saturation; only CRITICAL constraints deserve reinjection."}]},
+  {q:"Decision 3 — A user asks in a single message: close file A, dispute invoice B and “by the way, can my daughter take over my contract?” \". The agent only processes file A. Correction?",
    opts:[
-    {t:"Décomposer explicitement les demandes multi-aspects en éléments distincts, traiter chacun et confirmer la couverture des trois",ok:true,
-     fb:"✅ Exact. Le patron documenté : décomposition explicite des demandes multi-aspects. La confirmation de couverture évite la perte silencieuse d'un item."},
-    {t:"Demander à l'utilisateur de poser une question à la fois",ok:false,
-     fb:"❌ Reporte la charge sur l'utilisateur — pénalise l'expérience pour un problème que l'architecture sait traiter."},
-    {t:"Augmenter la fenêtre de contexte du modèle",ok:false,
-     fb:"❌ Hors sujet : le message tient largement dans le contexte — c'est un problème d'attention à la décomposition, pas de capacité."},
-    {t:"Traiter la demande la plus urgente et ignorer le reste",ok:false,
-     fb:"❌ C'est le comportement défaillant constaté, érigé en politique."}]}
+    {t:"Explicitly break down multi-aspect requests into separate elements, process each, and confirm coverage of all three",ok:true,
+     fb:"✅ Correct. The documented pattern: explicit decomposition of multi-aspect requests. Coverage confirmation prevents the silent loss of an item."},
+    {t:"Ask the user to ask one question at a time",ok:false,
+     fb:"❌ Shifts the burden onto the user — penalizes the experience for a problem that the architecture knows how to deal with."},
+    {t:"Increase model context window",ok:false,
+     fb:"❌ Off-topic: the message is largely in context — it's a problem of attention to decomposition, not capacity."},
+    {t:"Handle the most urgent request and ignore the rest",ok:false,
+     fb:"❌ This is the failing behavior observed, elevated to policy."}]}
  ]},
 {id:8,icon:"🤖",title:"S8 — Outils d'IA agentique",doms:"D2 · D1",
- desc:"Sélection d'outils, chaînage, récupération d'erreurs. ⚠ Scénario moins documenté — recombinaison de D1/D2.",
+ desc:"Tool selection, chaining, error recovery. ⚠ Less documented scenario — recombination of D1/D2.",
  diagram:
-`  Sélection : descriptions = mécanisme n°1
-    4-5 outils/agent ≫ 18 (fiabilité de sélection)
-    tool_choice : "auto" │ "any" │ {"type":"tool","name":…}
-                 texte OK │ outil │ outil précis forcé
-                          │ obligé│
-  Chaînage :
-    règle métier    → préconditions/hooks (déterministe)
-    préférence      → guidage par prompt (probabiliste)
-  Erreurs :
-    transient → réessai │ validation → corriger l'entrée
-    business  → JAMAIS réessayer │ permission → escalade
-    vide valide ≠ échec d'accès`,
+`  Selection: descriptions = mechanism n°1
+4-5 tools/agent ≫ 18 (selection reliability)
+tool_choice: "auto" │ "any" │ {"type":"tool","name":…}
+text OK │ tool │ precise tool forced
+│ obliged│
+Chaining:
+business rule → preconditions/hooks (deterministic)
+preference → prompt guidance (probabilistic)
+Errors:
+transient → retry │ validate → correct input
+business → NEVER try again │ permission → escalation
+empty valid ≠ access failure`,
  points:[
-  {q:"Décision 1 — Un agent dispose de 18 outils ; la télémétrie montre 22 % d'appels au mauvais outil, surtout hors de sa spécialité. Correction prioritaire ?",
+  {q:"Decision 1 — An agent has 18 tools; telemetry shows 22% of calls to the wrong tool, especially outside its specialty. Priority correction?",
    opts:[
-    {t:"Ajouter des exemples few-shot de sélection pour les 18 outils",ok:false,
-     fb:"❌ Coût en tokens massif qui ne traite pas la cause : trop d'outils dégrade la sélection quelle que soit la démonstration."},
-    {t:"Restreindre l'ensemble aux 4-5 outils du rôle + un ensemble limité d'utilitaires transverses ; retirer les outils hors spécialisation",ok:true,
-     fb:"✅ Exact. La règle documentée : trop d'outils par agent RÉDUIT la fiabilité de sélection, et les agents dotés d'outils hors rôle tendent à les mal utiliser. Périmètre par rôle d'abord."},
-    {t:"Ajouter une couche de routage ML en amont des outils",ok:false,
-     fb:"❌ Sur-ingénierie : un composant à entraîner et maintenir alors que la réduction du périmètre règle la cause."},
-    {t:"Renommer tous les outils avec des préfixes de catégorie",ok:false,
-     fb:"❌ Le renommage aide quand deux outils se CHEVAUCHENT — ici le problème est le nombre et le hors-périmètre."}]},
-  {q:"Décision 2 — Vous devez garantir que la réponse du modèle soit TOUJOURS un appel d'outil structuré (jamais du texte libre), en le laissant choisir parmi 3 schémas d'extraction. Réglage ?",
+    {t:"Add few-shot selection examples for all 18 tools",ok:false,
+     fb:"❌ Massive token cost which does not address the cause: too many tools degrade the selection regardless of the demonstration."},
+    {t:"Restrict the set to the 4-5 tools of the role + a limited set of transversal utilities; remove non-specialized tools",ok:true,
+     fb:"✅ Correct. The documented rule: too many tools per agent REDUCES selection reliability, and agents with out-of-role tools tend to misuse them. Scope by role first."},
+    {t:"Add an ML routing layer before the tools",ok:false,
+     fb:"❌ Over-engineering: a component to train and maintain while reducing the scope resolves the cause."},
+    {t:"Rename all tools with category prefixes",ok:false,
+     fb:"❌ Renaming helps when two tools OVERLAP — here the problem is number and out-of-scope."}]},
+  {q:"Decision 2 — You must guarantee that the model's response is ALWAYS a structured tool call (never free text), by letting it choose from 3 extraction schemes. Setting?",
    opts:[
-    {t:"tool_choice: \"auto\" avec une instruction « réponds toujours via un outil »",ok:false,
-     fb:"❌ Avec \"auto\", le modèle PEUT répondre en texte — l'instruction est probabiliste, le paramètre est la garantie."},
-    {t:"tool_choice: \"any\" — le modèle doit appeler un outil, celui de son choix parmi les 3",ok:true,
-     fb:"✅ Exact. \"any\" = appel d'outil obligatoire, choix libre parmi les outils fournis. La sélection forcée ({\"type\":\"tool\",\"name\":…}) irait trop loin : elle impose UN schéma."},
+    {t:"tool_choice: \"auto\" with an instruction \"always respond via a tool\"",ok:false,
+     fb:"❌ With \"auto\", the model CAN respond in text — the instruction is probabilistic, the parameter is the guarantee."},
+    {t:"tool_choice: \"any\" — the model must call a tool, the one of its choice among the 3",ok:true,
+     fb:"✅ Correct. \"any\" = mandatory tool call, free choice among the tools provided. Forced selection ({\"type\":\"tool\",\"name\":…}) would go too far: it imposes ONE pattern."},
     {t:"tool_choice: {\"type\": \"tool\", \"name\": \"extract_a\"}",ok:false,
-     fb:"❌ Force UN outil précis — or la situation exige que le modèle choisisse le schéma adapté parmi 3."},
-    {t:"Prefilling de la réponse avec un début de JSON",ok:false,
-     fb:"❌ Technique d'extraction textuelle — moins fiable que tool_use pour du structuré, et ne contraint pas le schéma."}]},
-  {q:"Décision 3 — Une chaîne d'outils exige : valider le panier AVANT de réserver le stock AVANT de débiter. L'ordre est une règle métier absolue. Mécanisme ?",
+     fb:"❌ Force ONE precise tool — but the situation requires that the model choose the appropriate diagram from 3."},
+    {t:"Prefilling the response with a start of JSON",ok:false,
+     fb:"❌ Textual extraction technique — less reliable than tool_use for structured, and does not constrain the schema."}]},
+  {q:"Decision 3 — A tool chain requires: validate the basket BEFORE reserving stock BEFORE debiting. Order is an absolute business rule. Mechanism?",
    opts:[
-    {t:"Décrire l'ordre dans le prompt système avec un diagramme des étapes",ok:false,
-     fb:"❌ Guidage probabiliste pour une règle absolue : l'agent finira par débiter avant de réserver dans un pourcentage non nul de cas."},
-    {t:"Préconditions programmatiques : chaque outil vérifie que l'étape précédente est validée dans l'état de session, sinon il refuse avec une erreur structurée",ok:true,
-     fb:"✅ Exact. Chaînage imposé par le logiciel quand l'ordre est une règle métier ; guidage par prompt quand c'est une préférence. Le refus renvoie une erreur de validation exploitable."},
-    {t:"tool_choice forcé successivement sur chaque outil de la chaîne",ok:false,
-     fb:"❌ Fonctionne pour UN appel imposé, mais rigidifie tout le flux : l'agent ne peut plus gérer les cas où une étape échoue et exige une autre action."},
-    {t:"Fusionner les trois outils en un seul outil transactionnel",ok:false,
-     fb:"❌ Envisageable côté backend, mais fait disparaître les points de décision intermediates de l'agent (rupture de stock → proposer une alternative) — et ce n'est pas la réponse « conception d'outils » attendue."}]}
+    {t:"Describe the order in the system prompt with a step diagram",ok:false,
+     fb:"❌ Probabilistic guidance for an absolute rule: the agent will end up debiting before booking in a non-zero percentage of cases."},
+    {t:"Programmatic preconditions: each tool checks that the previous step is committed in session state, otherwise it refuses with a structured error",ok:true,
+     fb:"✅ Correct. Chaining imposed by the software when the order is a business rule; prompt guidance when that is a preference. Rejecting returns an actionable validation error."},
+    {t:"tool_choice forced successively on each tool in the chain",ok:false,
+     fb:"❌ Works for ONE imposed call, but stiffens the entire flow: the agent can no longer handle cases where a step fails and requires another action."},
+    {t:"Merge the three tools into a single transactional tool",ok:false,
+     fb:"❌ Considerable on the backend side, but eliminates the agent's intermediate decision points (out of stock → proposing an alternative) — and this is not the expected “tool design” response."}]}
  ]}
 ];
 
@@ -559,7 +559,7 @@ function selectScenario(i){
   const s=SCENARIOS[i];
   let html=`<div class="card"><h3>${s.icon} ${s.title}</h3><p style="font-size:.88rem;color:#5a6a66;margin:6px 0 4px">${s.desc}</p>
   <div class="diagram">${escapeHtml(s.diagram)}</div>
-  <p class="note">Architecture de référence. Prenez maintenant les ${s.points.length} décisions de conception ci-dessous.</p></div>`;
+<p class="note">Reference architecture. Now take the ${s.points.length} design decisions below.</p></div>`;
   s.points.forEach((p,pi)=>{
     html+=`<div class="decision"><h4>⚖️ ${escapeHtml(p.q)}</h4>`;
     p.opts.forEach((o,oi)=>{
@@ -591,44 +591,44 @@ function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').repla
 /* ===================== TRACKER DE DOMAINES ===================== */
 const DOMAINS=[
  {id:"d1",name:"Domaine 1 — Architecture & orchestration d'agents",w:27,skills:[
-  "Boucle agentique : contrôle par stop_reason (tool_use / end_turn), anti-modèles d'arrêt",
-  "Hub-and-spoke : le coordinateur possède la communication, décompose, agrège",
-  "Isolation de contexte des sous-agents : tout passer explicitement dans le prompt (Task, allowedTools)",
-  "Déterministe (hooks, préconditions) vs probabiliste (prompt) — savoir choisir",
-  "Hooks PostToolUse : normalisation des données, interception de conformité",
-  "Chaînage de prompts (pipeline fixe) vs décomposition dynamique adaptative",
-  "Sessions : --resume, fork_session, reprendre vs redémarrer avec résumé"]},
+  "Agentic loop: control by stop_reason (tool_use / end_turn), anti-stop patterns",
+  "Hub-and-spoke: the coordinator owns the communication, decomposes, aggregates",
+  "Context isolation of subagents: pass everything explicitly in the prompt (Task, allowedTools)",
+  "Deterministic (hooks, preconditions) vs probabilistic (prompt) — knowing how to choose",
+  "PostToolUse hooks: data normalization, compliance interception",
+  "Prompt chaining (fixed pipeline) vs adaptive dynamic decomposition",
+  "Sessions: --resume, fork_session, resume vs restart with summary"]},
  {id:"d2",name:"Domaine 2 — Conception d'outils & intégration MCP",w:18,skills:[
-  "Descriptions d'outils = mécanisme n°1 de sélection : formats, exemples, limites, différenciation",
-  "Erreurs structurées : errorCategory (transient/validation/business/permission), isRetryable",
-  "Échec d'accès ≠ résultat vide valide — ne jamais masquer un échec en succès",
-  "Périmètre d'outils par rôle (4-5 ≫ 18) ; tool_choice auto/any/forcé",
+  "Tool descriptions = #1 selection mechanism: formats, examples, limits, differentiation",
+  "Structured errors: errorCategory (transient/validation/business/permission), isRetryable",
+  "Access failure ≠ valid empty result — never mask a failure as a success",
+  "Perimeter of tools per role (4-5 ≫ 18); tool_choice auto/any/forced",
   ".mcp.json projet vs ~/.claude.json utilisateur ; secrets en ${VARIABLES}",
-  "Ressources MCP comme catalogues ; outils intégrés : Grep (contenu) vs Glob (noms), Edit vs Read+Write"]},
+  "MCP resources like catalogs; built-in tools: Grep (content) vs Glob (names), Edit vs Read+Write"]},
  {id:"d3",name:"Domaine 3 — Configuration & workflows Claude Code",w:20,skills:[
-  "Hiérarchie CLAUDE.md : utilisateur (non partagé) / projet (versionné) / répertoire",
-  "Modularisation : @path, .claude/rules/ thématiques",
-  "Règles à portée de chemin : frontmatter paths + motifs glob (chargement conditionnel)",
+  "CLAUDE.md hierarchy: user (not shared) / project (versioned) / directory",
+  "Modularization: @path, .claude/rules/thematics",
+  "Path-scoped rules: frontmatter paths + glob patterns (conditional loading)",
   "Commandes slash projet (.claude/commands/) vs personnelles ; Skills : context: fork, allowed-tools",
-  "Mode planification vs exécution directe ; sous-agent Explore",
+  "Planning mode vs. direct execution; Explore subagent",
   "CI/CD headless : -p/--print, --output-format json, --json-schema",
-  "Revue de PR : instance indépendante, passes par fichier + intégration, re-run incrémental"]},
+  "PR review: independent instance, file passes + integration, incremental re-run"]},
  {id:"d4",name:"Domaine 4 — Prompt engineering & sortie structurée",w:20,skills:[
-  "Critères explicites catégoriels ≫ guidage générique ; gestion des faux positifs par catégorie",
-  "Few-shot : 2-4 exemples ciblés sur les cas ambigus, avec justification",
-  "tool_use + schéma JSON : syntaxe garantie, sémantique non garantie",
-  "Champs nullable/optionnels anti-hallucination ; enums avec other/unclear",
-  "Validation + réessai avec feedback d'erreurs précises ; limite : info absente de la source",
-  "Batch API : −50 %, ≤24 h, pas de SLA, custom_id, pas de multi-tours ⚠",
-  "Revue multi-instances : limites de l'auto-revue, passes de vérification"]},
+  "Explicit categorical criteria ≫ generic guidance; management of false positives by category",
+  "Few-shot: 2-4 examples targeted at ambiguous cases, with justification",
+  "tool_use + JSON schema: syntax guaranteed, semantics not guaranteed",
+  "Nullable/optional anti-hallucination fields; enums with other/unclear",
+  "Validation + retest with precise error feedback; limit: information missing from the source",
+  "Batch API: −50%, ≤24 h, no SLA, custom_id, no multi-rounds ⚠",
+  "Multi-instance review: limits of self-review, verification passes"]},
  {id:"d5",name:"Domaine 5 — Gestion du contexte & fiabilité",w:15,skills:[
-  "Résumé progressif : dilution des chiffres → bloc « case facts » persistant",
-  "Effet « perdu au milieu » : réinjection en fin de contexte, structuration XML",
-  "Escalade : critères explicites ; sentiment et auto-confiance = indicateurs non fiables",
-  "Propagation d'erreurs multi-agents : contexte structuré, résultats partiels",
-  "Scratchpad / fichiers bloc-notes ; sous-agents pour isoler la découverte ; /compact",
-  "Métriques stratifiées type × champ ; confiance par champ calibrée ; échantillonnage continu",
-  "Provenance : affirmation → source, dates, conflits annotés"]}
+  "Progressive summary: dilution of numbers → persistent “case facts” block",
+  "“Lost in the middle” effect: reinjection at the end of context, XML structuring",
+  "Climbing: explicit criteria; feeling and self-confidence = unreliable indicators",
+  "Multi-agent error propagation: structured context, partial results",
+  "Scratchpad / notepad files; subagents to isolate discovery; /compact",
+  "Stratified type × field metrics; confidence per calibrated field; continuous sampling",
+  "Provenance: assertion → source, dates, annotated conflicts"]}
 ];
 const CONF_VALS={g:1,y:.5,r:0};
 let trackerState={};
@@ -645,9 +645,9 @@ function renderTracker(){
       const key=d.id+'-'+si, v=trackerState[key]||'';
       inner+=`<div class="skillRow"><span class="txt">${sk}</span>
         <div class="confBtns">
-          <button data-k="${key}" data-v="g" class="${v==='g'?'on-g':''}" title="Maîtrisé">🟢</button>
-          <button data-k="${key}" data-v="y" class="${v==='y'?'on-y':''}" title="À revoir">🟡</button>
-          <button data-k="${key}" data-v="r" class="${v==='r'?'on-r':''}" title="Lacune">🔴</button>
+          <button data-k="${key}" data-v="g" class="${v==='g'?'on-g':''}" title="Mastered">🟢</button>
+<button data-k="${key}" data-v="y" class="${v==='y'?'on-y':''}" title="To see again">🟡</button>
+<button data-k="${key}" data-v="r" class="${v==='r'?'on-r':''}" title="Lacune">🔴</button>
         </div></div>`;
     });
     inner+=`</div>`;card.innerHTML=inner;wrap.appendChild(card);
@@ -674,106 +674,106 @@ function updateScore(){
     const dPct=dAns?Math.round(dAcc/d.skills.length*100):0;
     const bar=document.getElementById('bar-'+d.id);if(bar)bar.style.width=dPct+'%';
     const pctEl=document.getElementById('pct-'+d.id);
-    if(pctEl)pctEl.textContent=dAns?`${dPct} % de maîtrise auto-évaluée (${dAns}/${d.skills.length} compétences évaluées)`:'Non évalué';
+    if(pctEl)pctEl.textContent=dAns?`${dPct} % self-assessed mastery (${dAns}/${d.skills.length} skills assessed)`:"Not rated";
     totW+=d.w;acc+=(dAcc/d.skills.length)*d.w;
   });
   const el=document.getElementById('readyScore'),adv=document.getElementById('readyAdvice');
-  if(!answered){el.textContent='—';adv.textContent='Évaluez vos compétences pour obtenir votre score pondéré.';return}
+  if(!answered){el.textContent='—';adv.textContent="Rate your skills to get your weighted score.";return}
   const score=Math.round(acc/totW*100);
   el.textContent=score+' %';
-  adv.textContent= score>=80?'🟢 Prêt à réserver l\'examen — consolidez les derniers 🟡 des domaines lourds (D1/D3/D4).'
-    : score>=60?'🟡 En bonne voie — priorisez les 🔴 des domaines à fort poids : un 🔴 en D1 ≈ 4 questions perdues.'
-    : '🔴 Révision structurée nécessaire — reprenez les sessions correspondant aux domaines les plus faibles avant l\'entraînement chronométré.';
+  adv.textContent= score>=80?"🟢 Ready to book the exam — consolidate the last 🟡 of heavy areas (D1/D3/D4)."
+    : score>=60?"🟡 On track — prioritize the 🔴 of high weight areas: one 🔴 in D1 ≈ 4 questions lost."
+    : "🔴Structured review required — retake sessions corresponding to weaker areas before timed practice.";
 }
 function resetTracker(){trackerState={};localStorage.removeItem('s9tracker');renderTracker()}
 renderTracker();
 
 /* ===================== SIMULATEUR D'EXAMEN ===================== */
 const EXAM=[
- {dom:"D1",sit:"Un agent autonome termine sa boucle quand le texte de l'assistant contient « tâche terminée », avec 10 itérations maximum comme mécanisme d'arrêt principal. Des tâches valides sont interrompues à mi-course.",
-  q:"Quel est le défaut de conception principal ?",
-  opts:["Le seuil de 10 itérations est trop bas, passer à 50",
-        "La condition d'arrêt doit reposer sur stop_reason (end_turn vs tool_use), pas sur l'analyse du texte ni une limite arbitraire en mécanisme principal",
-        "Il faut une regex plus robuste pour détecter la fin",
-        "La boucle doit s'arrêter au premier appel d'outil réussi"],a:1,
-  exp:"Le contrat de la boucle agentique est piloté par stop_reason. Analyser le texte et compter les itérations comme mécanisme principal sont les deux anti-modèles canoniques (la limite reste un garde-fou secondaire)."},
- {dom:"D1",sit:"Un coordinateur engendre un sous-agent de rédaction avec le prompt « Rédige le rapport en t'appuyant sur les conclusions de la phase 1 ». Le rapport produit est générique, sans lien avec ces conclusions.",
-  q:"Quelle est la cause ?",
-  opts:["Un bug de l'outil Task à contourner par fork_session",
-        "Les sous-agents ont un contexte isolé : les conclusions devaient être incluses explicitement dans le prompt du sous-agent",
-        "Le sous-agent manquait d'outils de recherche",
-        "Le prompt a été tronqué par max_tokens"],a:1,
-  exp:"Invariant le plus testé du D1 : rien n'est hérité du coordinateur. « En t'appuyant sur la phase 1 » ne transmet aucune donnée — inclure les sorties complètes ou un résumé structuré dans le prompt."},
- {dom:"D1",sit:"Un agent de support bancaire doit vérifier l'identité avant toute opération financière. Malgré une instruction en majuscules, 7 % des remboursements partent sans vérification.",
-  q:"Quelle correction apporte une garantie ?",
-  opts:["Répéter l'instruction au début et à la fin du prompt",
-        "Ajouter des exemples few-shot de la séquence",
-        "Hook/précondition programmatique bloquant process_refund sans ID vérifié en session",
-        "Passer à un modèle plus capable"],a:2,
-  exp:"Le mot-clé est « garantie » : le prompt et le modèle améliorent la probabilité, jamais à 100 %. Une règle métier financière exige une application déterministe par le logiciel."},
- {dom:"D2",sit:"Un agent confond get_customer et lookup_order (30 % de mauvais routage). Les deux descriptions font une ligne et se ressemblent.",
-  q:"Quelle est la première correction ?",
-  opts:["Couche de classification en amont",
-        "Fusionner les deux outils avec un paramètre de mode",
-        "Enrichir chaque description : formats d'entrée, exemples, quand utiliser l'un vs l'autre, cas limites",
-        "Exemples few-shot de sélection dans le prompt système"],a:2,
-  exp:"Les descriptions sont le mécanisme n°1 de sélection — les enrichir est la correction au moindre effort et plus fort impact. Le few-shot vient éventuellement après ; la couche de routage est de la sur-ingénierie."},
- {dom:"D2",sit:"L'outil process_refund renvoie « Operation failed » pour : timeout de passerelle, plafond de politique dépassé, format d'ID invalide. L'agent réessaie les trois en boucle.",
+ {dom:"D1",sit:"An autonomous agent ends its loop when the helper text contains \"task completed\", with a maximum of 10 iterations as the primary stopping mechanism. Valid tasks are interrupted mid-process.",
+  q:"What is the main design flaw?",
+  opts:["The threshold of 10 iterations is too low, increase to 50",
+        "The stop condition should be based on stop_reason (end_turn vs tool_use), not on text parsing or an arbitrary limit as the main mechanism",
+        "Need a more robust regex to detect the end",
+        "The loop should stop at the first successful tool call"],a:1,
+  exp:"The agentic loop contract is controlled by stop_reason. Analyzing the text and counting iterations as the main mechanism are the two canonical anti-patterns (the limit remains a secondary safeguard)."},
+ {dom:"D1",sit:"A coordinator spawns a sub-writing agent with the prompt “Write the report based on the findings of phase 1”. The report produced is generic, unrelated to these conclusions.",
+  q:"What is the cause?",
+  opts:["A bug in the Task tool to be worked around by fork_session",
+        "Subagents have an isolated context: conclusions had to be included explicitly in the subagent prompt",
+        "The subagent lacked search tools",
+        "The prompt was truncated by max_tokens"],a:1,
+  exp:"Most tested invariant of D1: nothing is inherited from the coordinator. “Relying on phase 1” does not pass any data — include the full outputs or a structured summary in the prompt."},
+ {dom:"D1",sit:"A bank support agent must verify identity before any financial transaction. Despite an instruction in capital letters, 7% of reimbursements go out without verification.",
+  q:"What correction provides a guarantee?",
+  opts:["Repeat statement at start and end of prompt",
+        "Add few-shot examples to the sequence",
+        "Programmatic hook/precondition blocking process_refund without ID verified in session",
+        "Upgrade to a more capable model"],a:2,
+  exp:"The key word is “guaranteed”: the prompt and the model improve the probability, never to 100%. A financial business rule requires deterministic application by software."},
+ {dom:"D2",sit:"An agent confuses get_customer and lookup_order (30% misrouting). The two descriptions make a line and look the same.",
+  q:"What is the first correction?",
+  opts:["Upstream classification layer",
+        "Merge the two tools with a mode setting",
+        "Enrich each description: input formats, examples, when to use one vs the other, edge cases",
+        "Few-shot examples of selection in the system prompt"],a:2,
+  exp:"Descriptions are the #1 selection mechanism — enriching them is the correction with the least effort and greatest impact. The few-shot eventually comes later; the routing layer is over-engineered."},
+ {dom:"D2",sit:"The process_refund tool returns \"Operation failed\" for: gateway timeout, policy cap exceeded, invalid ID format. The agent retries all three in a loop.",
   q:"Quelle refonte est correcte ?",
-  opts:["Taxonomie structurée : transient/isRetryable:true ; business/retryable:false + explication ; validation/réessayable après correction avec format attendu",
-        "Le même message plus un code HTTP numérique",
-        "isRetryable: true partout avec backoff exponentiel",
-        "Supprimer isError et renvoyer un résultat vide"],a:0,
-  exp:"La taxonomie transient/validation/business/permission avec isRetryable explicite permet à l'agent de décider : réessayer, corriger l'entrée, ou informer/escalader. Un vide « valide » masquerait l'échec en succès."},
- {dom:"D3",sit:"Un job CI exécute claude \"Analyse cette PR\" et reste suspendu jusqu'au timeout du runner. Le même prompt fonctionne sur le poste du développeur.",
-  q:"Quelle est la correction documentée ? ⚠",
-  opts:["CLAUDE_HEADLESS=true dans l'environnement",
-        "claude -p \"Analyse cette PR\" (mode non interactif)",
-        "Le drapeau --batch",
+  opts:["Structured taxonomy: transient/isRetryable:true; business/retryable:false + explanation; validation/retryable after correction with expected format",
+        "The same message plus a numeric HTTP code",
+        "isRetryable: true everywhere with exponential backoff",
+        "Remove isError and return empty result"],a:0,
+  exp:"The transient/validation/business/permission taxonomy with explicit isRetryable allows the agent to decide: retry, correct input, or notify/escalate. A “valid” void would mask failure as success."},
+ {dom:"D3",sit:"A CI job executes claude \"Analyze this PR\" and remains suspended until the runner timeout. The same prompt works on the developer's workstation.",
+  q:"What is the documented fix? ⚠",
+  opts:["CLAUDE_HEADLESS=true in the environment",
+        "claude -p \"Analyze this PR\" (non-interactive mode)",
+        "The --batch flag",
         "Rediriger stdin depuis /dev/null"],a:1,
-  exp:"-p (--print) est le mode headless documenté : traite le prompt, écrit sur stdout, quitte. CLAUDE_HEADLESS et --batch sont des fonctionnalités inventées — famille de distracteurs classique."},
- {dom:"D3",sit:"Des conventions de test s'appliquent à tous les **/*.test.ts, co-localisés dans des dizaines de répertoires. Elles ne doivent charger le contexte que lors de l'édition de tests.",
+  exp:"-p (--print) is the documented headless mode: process the prompt, write to stdout, exit. CLAUDE_HEADLESS and --batch are invented features — classic distractor family."},
+ {dom:"D3",sit:"Testing conventions apply to all **/*.test.ts, co-located in dozens of directories. They should only load the context when editing tests.",
   q:"Quelle configuration ?",
-  opts:["Tout dans le CLAUDE.md racine",
-        "Un CLAUDE.md par répertoire de tests",
-        ".claude/rules/testing.md avec frontmatter paths: [\"**/*.test.ts\"]",
-        "Un skill invoqué manuellement avant d'écrire des tests"],a:2,
-  exp:"Règles à portée de chemin = chargement conditionnel par motif glob. Le CLAUDE.md racine charge en permanence ; le CLAUDE.md par répertoire est inmaintenable pour des fichiers dispersés ; le skill est manuel."},
- {dom:"D3",sit:"Vous devez extraire un service d'un monolithe : ~45 fichiers, plusieurs découpages viables, frontières de service à arbitrer.",
-  q:"Quelle approche ?",
-  opts:["Exécution directe avec instructions détaillées, plan en secours",
-        "Mode planification : exploration, dépendances, arbitrage des frontières, validation, puis exécution",
-        "Exécution directe fichier par fichier",
-        "Un sous-agent parallèle par fichier"],a:1,
-  exp:"Trois marqueurs du mode plan réunis : changement important, approches multiples, décisions architecturales. « Directe puis plan si ça coince » est le distracteur réactif : la reprise est déjà payée."},
- {dom:"D4",sit:"Extraction avec tool_use + schéma strict + tool_choice forcé : JSON toujours valide, mais 4 % des extractions placent le HT dans le champ TTC ou ont des totaux incohérents.",
+  opts:["Everything in the root CLAUDE.md",
+        "One CLAUDE.md per test directory",
+        ".claude/rules/testing.md with frontmatter paths: [\"**/*.test.ts\"]",
+        "A skill invoked manually before writing tests"],a:2,
+  exp:"Path-scoped rules = conditional loading by glob pattern. The root CLAUDE.md loads constantly; CLAUDE.md per directory is unmaintainable for scattered files; the skill is manual."},
+ {dom:"D3",sit:"You must extract a service from a monolith: ~45 files, several viable divisions, service boundaries to arbitrate.",
+  q:"What approach?",
+  opts:["Direct execution with detailed instructions, backup plan",
+        "Planning mode: exploration, dependencies, boundary arbitration, validation, then execution",
+        "Direct execution file by file",
+        "One parallel subagent per file"],a:1,
+  exp:"Three markers of the plan mode combined: significant change, multiple approaches, architectural decisions. “Direct then plan if it gets stuck” is the reactive distractor: the recovery is already paid for."},
+ {dom:"D4",sit:"Extraction with tool_use + strict schema + forced tool_choice: JSON still valid, but 4% of extractions place the HT in the TTC field or have inconsistent totals.",
   q:"Quelle analyse est correcte ?",
-  opts:["Mieux contraindre le schéma (types, bornes) éliminerait ces erreurs",
-        "Le schéma garantit la syntaxe, pas la sémantique : validation de réconciliation programmatique + réessai avec erreurs précises en feedback",
-        "Revenir à « réponds en JSON valide » avec un exemple",
-        "Augmenter la température"],a:1,
-  exp:"LA distinction du D4 : syntaxe garantie ≠ sémantique garantie. Aucune contrainte de type n'empêche le bon nombre dans le mauvais champ — la parade est la validation programmatique (Σ lignes = total) + feedback."},
- {dom:"D4",sit:"Le champ requis date_resiliation force des dates inventées plausibles sur les contrats à durée indéterminée, malgré l'instruction « n'invente jamais de date ».",
-  q:"Quelle correction de fond ?",
-  opts:["Rendre le champ nullable/optionnel : l'absence d'information obtient une représentation légitime",
-        "Durcir l'interdiction en tête de prompt",
-        "Réessayer quand la date semble suspecte",
-        "Post-traiter les dates au format improbable"],a:0,
-  exp:"Un champ requis sur une information parfois absente force structurellement l'hallucination — le schéma gagne contre l'instruction. Nullable + description du cas null = la correction de conception. Les dates inventées plausibles sont indétectables au format."},
- {dom:"D5",sit:"Assistant sinistres, 100+ tours, résumé progressif : au 60ᵉ tour, la franchise annoncée au 5ᵉ tour est devenue « les conditions ont été discutées ».",
+  opts:["Better constraining the diagram (types, bounds) would eliminate these errors",
+        "The schema guarantees syntax, not semantics: programmatic reconciliation validation + retry with precise errors in feedback",
+        "Return to “reply in valid JSON” with an example",
+        "Increase the temperature"],a:1,
+  exp:"THE distinction of D4: guaranteed syntax ≠ guaranteed semantics. No type constraint prevents the right number in the wrong field — the solution is programmatic validation (Σ lines = total) + feedback."},
+ {dom:"D4",sit:"The required date_termination field forces plausible made-up dates on permanent contracts, despite the \"never make up a date\" instruction.",
+  q:"What fundamental correction?",
+  opts:["Make the field nullable/optional: the absence of information obtains a legitimate representation",
+        "Tighten the ban at the top of the prompt",
+        "Try again when the date seems suspicious",
+        "Post-process dates in unlikely format"],a:0,
+  exp:"A required field on information that is sometimes absent structurally forces the hallucination — the schema wins against the instruction. Nullable + null case description = the design fix. Plausible invented dates are undetectable in the format."},
+ {dom:"D5",sit:"Claims assistant, 100+ rounds, progressive summary: in the 60th round, the deductible announced in the 5th round became “the conditions were discussed”.",
   q:"Quelle correction architecturale ?",
-  opts:["Conserver 30 tours verbatim au lieu de 10",
-        "Bloc « case facts » persistant (montants, numéros, engagements), jamais résumé, injecté à chaque tour",
-        "Fenêtre glissante stricte de 20 tours",
-        "Instruire le modèle de préserver les chiffres dans ses résumés"],a:1,
-  exp:"Le résumé progressif dilue les valeurs numériques — la parade structurelle sort les faits transactionnels du cycle de résumé. La fenêtre glissante SUPPRIMERAIT le 5ᵉ tour ; les autres options retardent ou espèrent."},
- {dom:"D5",sit:"Un pipeline affiche 97 % de précision globale. Audit segmenté : 99 % sur les factures natives (85 % du volume), 71 % sur les scans, 64 % sur l'IBAN des bons de livraison (champ de virement). La direction veut supprimer la revue humaine.",
-  q:"Quelle décision ?",
-  opts:["Automatiser : 97 % > seuil de 95 %",
-        "Revue humaine à 100 % tant que chaque segment n'atteint pas 97 %",
-        "Automatiser par segment : natives en auto + échantillonnage stratifié continu ; scans et champs critiques en revue humaine avec confiance par champ",
-        "Améliorer le prompt sur les scans puis automatiser globalement à 98 %"],a:2,
-  exp:"La métrique agrégée masque les segments faibles — ici 64 % sur un champ de virement. Décision segmentée type × champ + confiance par champ calibrée + échantillonnage continu. Le tout-humain détruit la valeur démontrée sur 85 % du volume."}
+  opts:["Keep 30 verbatim rounds instead of 10",
+        "Persistent “case facts” block (amounts, numbers, commitments), never summarized, injected at each turn",
+        "Strict 20-turn sliding window",
+        "Instruct the model to preserve numbers in its summaries"],a:1,
+  exp:"Progressive summarization dilutes numerical values—structural parrying takes transactional facts out of the summary cycle. The sliding window WILL DELETE the 5th turn; the other options delay or hope."},
+ {dom:"D5",sit:"A pipeline shows 97% overall accuracy. Segmented audit: 99% on native invoices (85% of volume), 71% on scans, 64% on the IBAN of delivery notes (transfer field). Management wants to eliminate the human magazine.",
+  q:"What decision?",
+  opts:["Automate: 97% > 95% threshold",
+        "100% human review until each segment reaches 97%",
+        "Automate by segment: native auto + continuous stratified sampling; critical scans and fields in human review with confidence per field",
+        "Improve the prompt on scans then automate globally to 98%"],a:2,
+  exp:"The aggregate metric hides weak segments — here 64% on a transfer field. Segmented decision type × field + confidence per calibrated field + continuous sampling. The all-human destroys the demonstrated value on 85% of the volume."}
 ];
 let examIdx=0,examAnswers=Array(EXAM.length).fill(null),examMarked=new Set(),examTimerId=null,examRemain=18*60,examDone=false;
 
@@ -809,9 +809,9 @@ function renderExamQ(){
   });
   document.getElementById('btnPrev').disabled=examIdx===0;
   document.getElementById('btnNext').disabled=examIdx===EXAM.length-1;
-  document.getElementById('btnMark').textContent=examMarked.has(examIdx)?'🚩 Marquée':'🚩 Marquer';
+  document.getElementById('btnMark').textContent=examMarked.has(examIdx)?"🚩 Marked":'🚩 Marquer';
   const ml=document.getElementById('markedList');
-  ml.textContent=examMarked.size?('Questions marquées : '+[...examMarked].map(i=>i+1).sort((a,b)=>a-b).join(', ')):'';
+  ml.textContent=examMarked.size?("Questions marked: "+[...examMarked].map(i=>i+1).sort((a,b)=>a-b).join(', ')):'';
 }
 function prevQ(){if(examIdx>0){examIdx--;renderExamQ()}}
 function nextQ(){if(examIdx<EXAM.length-1){examIdx++;renderExamQ()}}
@@ -823,27 +823,27 @@ function submitExam(){
   const pct=Math.round(score/EXAM.length*100),pass=pct>=72;
   document.getElementById('examRun').style.display='none';
   const res=document.getElementById('examResult');res.style.display='block';
-  let html=`<div class="scoreBox"><div>Résultat</div><div class="big">${score} / ${EXAM.length} — ${pct} %</div>
-  <div style="font-size:1rem;margin-top:6px">${pass?'✅ Au-dessus du seuil de 72 % — vous auriez validé ce mini-examen':'❌ Sous le seuil de 72 % — analysez vos familles de distracteurs ci-dessous'}</div>
-  ${unanswered?`<div style="font-size:.85rem;margin-top:8px;color:#f0c9a8">⚠ ${unanswered} question(s) sans réponse — au vrai examen, sans pénalité, il faut TOUJOURS répondre.</div>`:''}</div>`;
+  let html=`<div class="scoreBox"><div>Result</div><div class="big">${score} / ${EXAM.length} — ${pct} %</div>
+  <div style="font-size:1rem;margin-top:6px">${pass?"✅ Above the threshold of 72% — you would have validated this mini-exam":"❌ Below 72% — analyze your distractor families below"}</div>
+  ${unanswered?`<div style="font-size:.85rem;margin-top:8px;color:#f0c9a8">⚠ ${unanswered} unanswered question(s) — on the real exam, without penalty, you ALWAYS have to answer.</div>`:''}</div>`;
   const domStats={};
   EXAM.forEach((q,i)=>{
     domStats[q.dom]=domStats[q.dom]||{ok:0,n:0};domStats[q.dom].n++;
     if(examAnswers[i]===q.a)domStats[q.dom].ok++;
   });
-  html+='<div class="card"><h3>Score par domaine</h3><table><tr><th>Domaine</th><th>Score</th></tr>';
+  html+="<div class=\"card\"><h3>Score by domain</h3><table><tr><th>Domain</th><th>Score</th></tr>";
   Object.keys(domStats).sort().forEach(d=>{html+=`<tr><td>${d}</td><td>${domStats[d].ok} / ${domStats[d].n}</td></tr>`});
-  html+='</table><p class="note">Un domaine faible ici = axe de révision prioritaire, pondéré par son poids d\'examen (D1 27 % · D3 20 % · D4 20 % · D2 18 % · D5 15 %).</p></div>';
-  html+='<div class="card"><h3>Correction détaillée</h3>';
+  html+="</table><p class=\"note\">A weak area here = priority review area, weighted by its review weight (D1 27% · D3 20% · D4 20% · D2 18% · D5 15%).</p></div>";
+  html+="<div class=\"card\"><h3>Detailed correction</h3>";
   EXAM.forEach((q,i)=>{
     const ok=examAnswers[i]===q.a;
     html+=`<div class="resRow"><span class="ic">${ok?'✅':(examAnswers[i]===null?'⬜':'❌')}</span><div>
       <strong>Q${i+1} (${q.dom})</strong> — ${escapeHtml(q.q)}<br>
-      ${ok?'':(examAnswers[i]!==null?`Votre réponse : <em>${String.fromCharCode(65+examAnswers[i])}. ${escapeHtml(q.opts[examAnswers[i]])}</em><br>`:'<em>Sans réponse</em><br>')}
-      Bonne réponse : <strong>${String.fromCharCode(65+q.a)}. ${escapeHtml(q.opts[q.a])}</strong><br>
+      ${ok?'':(examAnswers[i]!==null?`Your answer: <em>${String.fromCharCode(65+examAnswers[i])}. ${escapeHtml(q.opts[examAnswers[i]])}</em><br>`:"<em>No response </em><br>")}
+      Correct answer: <strong>${String.fromCharCode(65+q.a)}. ${escapeHtml(q.opts[q.a])}</strong><br>
       <span style="color:#5a6a66">${escapeHtml(q.exp)}</span></div></div>`;
   });
-  html+='</div><div style="display:flex;gap:10px"><button class="btn copper" onclick="startExam()">Recommencer l\'examen</button><button class="btn ghost" onclick="document.getElementById(\'examResult\').style.display=\'none\';document.getElementById(\'examIntro\').style.display=\'block\'">Retour</button></div>';
+  html+="</div><div style=\"display:flex;gap:10px\"><button class=\"btn copper\" onclick=\"startExam()\">Start the exam again</button><button class=\"btn ghost\" onclick=\"document.getElementById('examResult').style.display='none';document.getElementById('examIntro').style.display='block'\">Return</button></div>";
   res.innerHTML=html;
   res.scrollIntoView({behavior:'smooth',block:'start'});
 }

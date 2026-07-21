@@ -190,7 +190,7 @@ footer {
 
 <header>
   <div class="badge">ADVANCED LEVEL · SESSION 2</div>
-  <h1>🔧 Advanced tool use —<span>interactive laboratory</span></h1>
+  <h1>🔧 Advanced tool use — <span>interactive laboratory</span></h1>
   <p>Applied AI · Yann Isola · Claude Certified Architect Preparation · 100% offline</p>
 </header>
 
@@ -204,10 +204,12 @@ footer {
 <!-- ==================== PANEL 1 : DEBUGGER ==================== -->
 <section id="panel-debugger" class="panel active">
   <h2>Flow debugger tool_use</h2>
-  <div class="intro">Advance step by step in a complete conversation with tool call: at each step, the JSON
+  <div class="intro">
+    Advance step by step in a complete conversation with tool call: at each step, the JSON
 (JavaScript Object Notation — exact data exchange format exchanged with the API
 (Application Programming Interface) is displayed and commented.
-Then<strong>inject errors</strong>to observe how the protocol reacts — and how an architect should treat them.</div>
+Then <strong>inject errors </strong> to observe how the protocol reacts — and how an architect should treat them.
+  </div>
 
   <div class="card">
     <h3>Scenario: “How much is it in Lyon? »</h3>
@@ -223,15 +225,17 @@ Then<strong>inject errors</strong>to observe how the protocol reacts — and how
     <div id="stepView"></div>
 
     <div class="err-injector">
-      <strong>💉 Error injection</strong>— activate an error then reset and reroll the flow:<div class="chips">
+      <strong>💉 Error injection </strong> — activate an error then reset and reroll the flow:
+      <div class="chips">
         <button class="chip" id="chipNone" onclick="setError(null)">✔ Nominal flow</button>
         <button class="chip" id="chipTrunc" onclick="setError('trunc')">✂ JSON truncated (max_tokens)</button>
         <button class="chip" id="chipBadId" onclick="setError('badid')">🔗 incorrect tool_use_id</button>
         <button class="chip" id="chipExec" onclick="setError('exec')">💥 Tool execution error</button>
       </div>
       <div class="legend" style="margin-top:10px;">
-        <span class="sw" style="background:rgba(180,97,42,.55)"></span>key element of the step&nbsp;
-        <span class="sw" style="background:rgba(180,54,42,.65)"></span>faulty element injected</div>
+        <span class="sw" style="background:rgba(180,97,42,.55)"></span> key element of the step &nbsp;
+        <span class="sw" style="background:rgba(180,54,42,.65)"></span> faulty element injected
+      </div>
     </div>
   </div>
 </section>
@@ -239,9 +243,11 @@ Then<strong>inject errors</strong>to observe how the protocol reacts — and how
 <!-- ==================== PANEL 2 : VALIDATOR ==================== -->
 <section id="panel-validator" class="panel">
   <h2>Tool Schema Validator</h2>
-  <div class="intro">Paste a tool definition (the full object:<code>name</code>, <code>description</code>,
-    <code>input_schema</code>). The validator checks compliance with the Messages API specification,
-then evaluates the<strong>prompt-engineering quality</strong>of the definition — because the description of a tool is a prompt, not documentation.</div>
+  <div class="intro">
+    Paste a tool definition (the full object: <code>name </code>, <code>description </code>,
+    <code>input_schema </code>). The validator checks compliance with the Messages API specification,
+then evaluates the <strong>prompt-engineering quality </strong> of the definition — because the description of a tool is a prompt, not documentation.
+  </div>
 
   <div class="card">
     <div class="examples-bar">
@@ -267,8 +273,10 @@ then evaluates the<strong>prompt-engineering quality</strong>of the definition �
 
 </main>
 
-<footer>Applied AI — Yann Isola · Advanced Level, Session 2: Advanced tool use ·
-Standalone page, no data transmitted. ⚠ Model names cited are volatile — check official documentation.</footer>
+<footer>
+  Applied AI — Yann Isola · Advanced Level, Session 2: Advanced tool use ·
+Standalone page, no data transmitted. ⚠ Model names cited are volatile — check official documentation.
+</footer>
 
 <script>
 /* ================================================================
@@ -298,7 +306,7 @@ function stepsFor(errMode) {
 
   // STEP 1 — request
   steps.push({
-    label: "Requête initiale",
+    label: "Initial request",
     actor: "client", dir: "→ API",
     json:
 `{
@@ -306,67 +314,67 @@ function stepsFor(errMode) {
   ${k("max_tokens")}: ${errMode==='trunc' ? er('<span class="jn">25</span>') : '<span class="jn">1024</span>'},
   ${k("tools")}: [{
     ${k("name")}: ${st("get_weather")},
-    ${k("description")}: ${st("Récupère la météo actuelle pour une ville donnée. Retourne la température en Celsius et les conditions. À utiliser dès qu'une question porte sur la météo actuelle.")},
+    ${k("description")}: ${st("Retrieves the current weather for a given city. Returns temperature in Celsius and conditions. Use whenever a question is about the current weather.")},
     ${k("input_schema")}: {
       ${k("type")}: ${st("object")},
       ${k("properties")}: {
         ${k("city")}: { ${k("type")}: ${st("string")},
-                  ${k("description")}: ${st("Nom de la ville, ex. \\\"Paris\\\".")} }
+                  ${k("description")}: ${st("City name, e.g. \\\"Paris\\\".")} }
       },
       ${k("required")}: [${st("city")}]
     }
   }],
   ${k("messages")}: [
-    { ${k("role")}: ${st("user")}, ${k("content")}: ${st("Il fait combien à Lyon ?")} }
+    { ${k("role")}: ${st("user")}, ${k("content")}: ${st("How much is it in Lyon?")} }
   ]
 }`,
     note: errMode==='trunc'
-      ? `<strong>Erreur injectée :</strong> <code>max_tokens: 25</code> est bien trop bas. Le modèle n'aura pas le budget de tokens nécessaire pour émettre le bloc <code>tool_use</code> complet. Observez la suite…`
-      : `Votre code envoie les <strong>définitions d'outils</strong> avec la conversation. La <code>description</code> est un <strong>prompt</strong> : elle conditionne le déclenchement et le remplissage des paramètres. Notez que <code>tools</code> est renvoyé à chaque requête — vous pouvez le faire varier (sélection conditionnelle).`
+      ? `<strong>Error injected:</strong> <code>max_tokens:25</code> is way too low. The model will not have the token budget necessary to issue the full <code>tool_use </code> block. Watch the rest…`
+      : `Your code sends the <strong> tool definitions </strong> with the conversation. The <code>description </code> is a <strong>prompt </strong> : it conditions the triggering and filling of the parameters. Note that <code>tools </code> is returned on every query — you can vary it (conditional selection).`
   });
 
   // STEP 2 — model responds with tool_use
   if (errMode === 'trunc') {
     steps.push({
-      label: "Réponse tool_use (tronquée)",
-      actor: "model", dir: "→ votre code",
+      label: "tool_use response (truncated)",
+      actor: "model", dir: "→ your code",
       json:
 `{
   ${k("id")}: ${st("msg_01AbC…")},
   ${k("role")}: ${st("assistant")},
   ${k("stop_reason")}: ${er(st("max_tokens"))},
   ${k("content")}: [
-    { ${k("type")}: ${st("text")}, ${k("text")}: ${st("Je vérifie la météo à")} },
+    { ${k("type")}: ${st("text")}, ${k("text")}: ${st("I check the weather")} },
     { ${k("type")}: ${st("tool_use")},
       ${k("id")}: ${st("toolu_01XyZ…")},
       ${k("name")}: ${st("get_weather")},
-      ${k("input")}: ${er('{ "city": "Ly')} ${'// ← JSON coupé net'}
+      ${k("input")}: ${er('{ "city": "Ly')} ${"// ← JSON cut clean"}
   ]
 }`,
       err: true,
-      note: `<strong>Erreur SYNTAXIQUE.</strong> <code>stop_reason: "max_tokens"</code> — la génération a été coupée en plein bloc <code>tool_use</code> : le JSON d'<code>input</code> est tronqué et illisible. <br><br>🔧 <strong>Remède :</strong> réflexe d'architecte = <em>toujours tester <code>stop_reason</code> AVANT de parser</em>. Ici : ne pas exécuter, relancer la requête avec <code>max_tokens</code> plus élevé (retry). C'est une erreur de format, pas de compréhension → le retry corrige.`
+      note: `<strong>SYNTAXICAL error.</strong> <code>stop_reason: "max_tokens"</code> — generation was stopped in full block <code>tool_use </code> : the JSON of <code>input </code> is truncated and unreadable. <br><br>🔧 <strong>Remedy:</strong> architect reflex = <em>always test <code>stop_reason </code> BEFORE parser </em>. Here: do not execute, retry the request with higher <code>max_tokens </code> (retry). It's a format error, no understanding → the retry corrects it.`
     });
     steps.push({
       label: "Correction & retry",
       actor: "client", dir: "→ API",
       json:
-`${'// Détection dans la boucle :'}
+`${"// Detection in the loop:"}
 ${k("if")} response.stop_reason == ${st("max_tokens")}:
-    ${'// NE PAS parser input — relancer :'}
+    ${"// DO NOT parse input — rerun:"}
     response = client.messages.create(
         model=${st("claude-sonnet-4-5")},
         ${hl('max_tokens=<span class="jn">1024</span>')},   ${'// budget suffisant'}
         tools=tools,
         messages=messages,
     )`,
-      note: `Après le retry avec un budget correct, le flux repart normalement. <strong>Règle de certification :</strong> erreur syntaxique → <em>retry</em> (souvent après correction d'un paramètre technique) ; erreur sémantique → <em>réécriture du prompt</em>. Cliquez sur « ✔ Flux nominal » puis Réinitialiser pour voir la suite du protocole.`
+      note: `After the retry with a correct budget, the flow resumes normally. <strong>Certification rule:</strong> syntactic error → <em>retry </em> (often after correction of a technical parameter); semantic error → <em>rewriting prompt </em>. Click on “✔ Nominal flow” then Reset to see the rest of the protocol.`
     });
     return steps;
   }
 
   steps.push({
-    label: "Réponse : tool_use",
-    actor: "model", dir: "→ votre code",
+    label: "Answer: tool_use",
+    actor: "model", dir: "→ your code",
     json:
 `{
   ${k("id")}: ${st("msg_01AbC…")},
@@ -374,45 +382,45 @@ ${k("if")} response.stop_reason == ${st("max_tokens")}:
   ${k("stop_reason")}: ${hl(st("tool_use"))},
   ${k("content")}: [
     { ${k("type")}: ${st("text")},
-      ${k("text")}: ${st("Je vérifie la météo à Lyon.")} },
+      ${k("text")}: ${st("I check the weather in Lyon.")} },
     { ${k("type")}: ${st("tool_use")},
       ${k("id")}: ${hl(st("toolu_01XyZ…"))},
       ${k("name")}: ${st("get_weather")},
       ${k("input")}: { ${k("city")}: ${st("Lyon")} } }
   ]
 }`,
-    note: `<code>stop_reason: "tool_use"</code> = le modèle <strong>demande</strong> une exécution — il n'a rien exécuté. Deux pièges de certification : (1) le bloc <code>text</code> peut précéder le <code>tool_use</code> → ne jamais lire <code>content[0]</code> en aveugle, <strong>itérer sur les blocs</strong> ; (2) mémoriser l'<code>id</code> <code>toolu_…</code> : il servira à corréler le résultat.`
+    note: `<code>stop_reason: "tool_use"</code> = model <strong>requests </strong> execution — it has not executed anything. Two certification pitfalls: (1) the <code>text </code> block can precede the <code>tool_use </code> → never read <code>content[0]</code> blindly, <strong>Iterate over blocks </strong> ; (2) memorize the <code>id </code> <code>toolu_…</code> : it will be used to correlate the result.`
   });
 
   // STEP 3 — client executes
   steps.push({
-    label: "Exécution côté client",
-    actor: "client", dir: "(votre infrastructure)",
+    label: "Client-side execution",
+    actor: "client", dir: "(your infrastructure)",
     json: errMode === 'exec'
-? `${'# Votre code Python — VOTRE authentification, VOS permissions'}
+? `${"# Your Python code — YOUR authentication, YOUR permissions"}
 ${k("for")} block ${k("in")} response.content:
     ${k("if")} block.type == ${st("tool_use")}:
         ${k("try")}:
             output = get_weather(**block.input)
         ${k("except")} WeatherAPITimeout ${k("as")} e:
-            ${er('# 💥 L\'API météo externe ne répond pas (timeout 5 s)')}
+            ${er("# 💥 External weather API is not responding (timeout 5 s)")}
             output = ${k("None")}; error = e`
-: `${'# Votre code Python — VOTRE authentification, VOS permissions'}
-${k("for")} block ${k("in")} response.content:      ${'# itérer : multi-outils possible'}
+: `${"# Your Python code — YOUR authentication, YOUR permissions"}
+${k("for")} block ${k("in")} response.content:      ${"# iterate: multi-tools possible"}
     ${k("if")} block.type == ${st("tool_use")}:
         ${k("if")} block.name == ${st("get_weather")}:
             output = get_weather(**block.input)
-            ${'# → "18°C, nuageux avec éclaircies"'}`,
+            ${"# → “18°C, cloudy with sunny spells”"}`,
     err: errMode === 'exec',
     note: errMode === 'exec'
-      ? `<strong>Erreur injectée :</strong> l'API météo externe est en timeout. Question d'architecte : que faire ? ❌ Ne PAS casser la boucle. ❌ Ne PAS omettre le <code>tool_result</code> (un <code>tool_use</code> orphelin → erreur 400 au tour suivant). ✅ Renvoyer l'échec <strong>au modèle</strong> via <code>is_error: true</code> — étape suivante.`
-      : `<strong>Point de sécurité central :</strong> l'exécution se fait <em>dans votre code, avec vos identifiants</em>. Le modèle ne détient aucune clé. Conséquence : validation des entrées (traiter <code>block.input</code> comme un formulaire web non fiable), moindre privilège, confirmation humaine pour l'irréversible — tout cela est de VOTRE responsabilité.`
+      ? `<strong>Error injected:</strong> the external weather API is timed out. Architect's question: what to do? ❌ Do NOT break the loop. ❌ Do NOT omit the <code>tool_result </code> (an orphaned <code>tool_use </code> → error 400 in the next round). ✅ Return failure <strong> to model </strong> via <code>is_error: true </code> — next step.`
+      : `<strong> Central security point: </strong> execution is done <em> in your code, with your identifiers </em>. The model does not hold any keys. Consequence: input validation (treat <code>block.input </code> as an untrusted web form), least privilege, human confirmation for irreversible — all of this is YOUR responsibility.`
   });
 
   // STEP 4 — tool_result
   if (errMode === 'badid') {
     steps.push({
-      label: "tool_result (id erroné)",
+      label: "tool_result (wrong id)",
       actor: "client", dir: "→ API",
       json:
 `{
@@ -420,11 +428,11 @@ ${k("for")} block ${k("in")} response.content:      ${'# itérer : multi-outils 
   ${k("content")}: [{
     ${k("type")}: ${st("tool_result")},
     ${k("tool_use_id")}: ${er(st("toolu_9999_INVENTE"))},  ${'// ≠ toolu_01XyZ…'}
-    ${k("content")}: ${st("18°C, nuageux avec éclaircies")}
+    ${k("content")}: ${st("18°C, cloudy with sunny spells")}
   }]
 }`,
       err: true,
-      note: `<strong>Erreur injectée :</strong> le <code>tool_use_id</code> ne correspond à aucun bloc <code>tool_use</code> de l'historique. L'API va rejeter la requête — étape suivante.`
+      note: `<strong>Error injected:</strong> <code>tool_use_id </code> does not match any <code>tool_use </code> block in history. The API will reject the request — next step.`
     });
     steps.push({
       label: "Rejet API : 400",
@@ -439,48 +447,48 @@ ${k("for")} block ${k("in")} response.content:      ${'# itérer : multi-outils 
   }
 }`,
       err: true,
-      note: `<strong>Erreur PROTOCOLAIRE</strong> (rejetée avant même d'atteindre le modèle). La corrélation <code>tool_use</code> ↔ <code>tool_result</code> est vérifiée structurellement par l'API. Même famille d'erreur 400 : oublier de renvoyer le message assistant contenant le <code>tool_use</code>, ou laisser un <code>tool_use</code> sans <code>tool_result</code>. <br><br>🔧 <strong>Remède :</strong> toujours recopier <code>block.id</code> tel quel ; en multi-outils, un <code>tool_result</code> par <code>tool_use</code>, tous dans le même message user. C'est un bug de code → correctif, ni retry ni prompt.`
+      note: `<strong>PROTOCOL error </strong> (rejected before even reaching the model). The correlation <code>tool_use </code> ↔ <code>tool_result </code> is checked structurally by the API. Same 400 error family: forgetting to resend the wizard message containing the <code>tool_use </code>, or leaving a <code>tool_use </code> without <code>tool_result </code>. <br><br>🔧 <strong>Remedy:</strong> always copy <code>block.id </code> as is; in multi-tools, a <code>tool_result </code> by <code>tool_use </code>, all in the same user message. It's a code bug → fix, neither retry nor prompt.`
     });
     return steps;
   }
 
   steps.push({
-    label: errMode === 'exec' ? "tool_result (is_error)" : "Renvoi du tool_result",
+    label: errMode === 'exec' ? "tool_result (is_error)" : "Returning tool_result",
     actor: "client", dir: "→ API",
     json: errMode === 'exec'
 ? `{
-  ${k("role")}: ${hl(st("user"))},         ${'// pas de rôle "tool" chez Anthropic !'}
+  ${k("role")}: ${hl(st("user"))},         ${"// no “tool” role at Anthropic!"}
   ${k("content")}: [{
     ${k("type")}: ${st("tool_result")},
     ${k("tool_use_id")}: ${st("toolu_01XyZ…")},
-    ${k("content")}: ${st("Erreur : le service météo ne répond pas (timeout). Réessayer dans quelques minutes ou informer l'utilisateur de l'indisponibilité.")},
+    ${k("content")}: ${st("Error: the weather service is not responding (timeout). Try again in a few minutes or notify the user of the unavailability.")},
     ${hl(k("is_error") + ': <span class="jn">true</span>')}
   }]
 }`
 : `{
-  ${k("role")}: ${hl(st("user"))},         ${'// pas de rôle "tool" chez Anthropic !'}
+  ${k("role")}: ${hl(st("user"))},         ${"// no “tool” role at Anthropic!"}
   ${k("content")}: [{
     ${k("type")}: ${st("tool_result")},
-    ${k("tool_use_id")}: ${hl(st("toolu_01XyZ…"))},   ${'// corrélation exacte'}
-    ${k("content")}: ${st("18°C, nuageux avec éclaircies")}
+    ${k("tool_use_id")}: ${hl(st("toolu_01XyZ…"))},   ${"// exact correlation"}
+    ${k("content")}: ${st("18°C, cloudy with sunny spells")}
   }]
 }`,
     note: errMode === 'exec'
-      ? `<code>is_error: true</code> signale l'échec <strong>au modèle</strong> sans casser la boucle. Le message est rédigé <em>pour le modèle</em> : actionnable, sans stack trace brute (bruit, tokens, fuite d'information). L'historique complet envoyé contient : message user initial + message assistant (avec le <code>tool_use</code>, intact) + ce message.`
-      : `Trois règles à réciter en certification : (1) <code>role: "user"</code> — il n'existe pas de rôle <code>tool</code> dans l'API Anthropic (≠ OpenAI) ; (2) <code>tool_use_id</code> recopié exactement ; (3) le message assistant précédent (contenant le <code>tool_use</code>) figure <strong>intact</strong> dans l'historique renvoyé.`
+      ? `<code>is_error: true </code> reports <strong> failure at model </strong> without breaking the loop. The message is written <em> for the model </em> : actionable, without raw stack trace (noise, tokens, information leak). The complete history sent contains: initial user message + assistant message (with <code>tool_use </code>, intact) + this message.`
+      : `Three rules to recite in certification: (1) <code>role: "user"</code> — there is no role <code>tool </code> in the Anthropic API (≠ OpenAI); (2) <code>tool_use_id </code> copied exactly; (3) The previous wizard message (containing <code>tool_use </code>) is <strong>intact </strong> in the returned history.`
   });
 
   // STEP 5 — final answer
   steps.push({
-    label: "Réponse finale",
-    actor: "model", dir: "→ votre code",
+    label: "Final answer",
+    actor: "model", dir: "→ your code",
     json: errMode === 'exec'
 ? `{
   ${k("role")}: ${st("assistant")},
   ${k("stop_reason")}: ${hl(st("end_turn"))},
   ${k("content")}: [
     { ${k("type")}: ${st("text")},
-      ${k("text")}: ${st("Je n'arrive pas à joindre le service météo pour le moment. Voulez-vous que je réessaie dans quelques minutes ?")} }
+      ${k("text")}: ${st("I can't get through to the weather service at the moment. Do you want me to try again in a few minutes?")} }
   ]
 }`
 : `{
@@ -488,12 +496,12 @@ ${k("for")} block ${k("in")} response.content:      ${'# itérer : multi-outils 
   ${k("stop_reason")}: ${hl(st("end_turn"))},
   ${k("content")}: [
     { ${k("type")}: ${st("text")},
-      ${k("text")}: ${st("Il fait actuellement 18°C à Lyon, avec un ciel nuageux et quelques éclaircies. 🌤")} }
+      ${k("text")}: ${st("It is currently 18°C ​​in Lyon, with cloudy skies and some sunny spells. 🌤")} }
   ]
 }`,
     note: errMode === 'exec'
-      ? `Le modèle s'est <strong>rattrapé proprement</strong> : il a compris l'échec et propose une suite raisonnable à l'utilisateur, au lieu de crasher ou d'halluciner une météo. C'est tout l'intérêt d'<code>is_error: true</code> : l'erreur reste <em>dans</em> la conversation. Classification : erreur d'<strong>exécution</strong> (côté outil), gérée protocolairement — ni retry aveugle, ni réécriture de prompt.`
-      : `<code>stop_reason: "end_turn"</code> : le modèle a intégré le résultat et répond. C'est la condition de sortie de votre boucle <code>while</code>. Si le modèle avait eu besoin d'un autre outil, on aurait revu <code>stop_reason: "tool_use"</code> — d'où la boucle. Flux nominal terminé ✔ Essayez maintenant les injections d'erreurs !`
+      ? `The model was <strong>caught cleanly </strong> : it understood the failure and offers a reasonable solution to the user, instead of crashing or hallucinating a weather forecast. That's the whole point of <code>is_error: true </code> : the error remains <em>In </em> the conversation. Classification: error <strong>execution </strong> (tool side), managed protocolally — no blind retry, no prompt rewriting.`
+      : `<code>stop_reason: "end_turn"</code> : The model has integrated the result and is responding. This is the exit condition of your <code>while </code> loop. If the model had needed another tool, we would have revisited <code>stop_reason: "tool_use"</code> — hence the loop. Nominal flow complete ✔ Try error injections now!`
   });
 
   return steps;
@@ -514,7 +522,7 @@ function renderStrip() {
 
 function renderStep() {
   const s = steps[currentStep];
-  const actorLabel = { client: '🖥 VOTRE CODE', model: '🤖 MODÈLE', system: '⛔ API (rejet)' }[s.actor];
+  const actorLabel = { client: "🖥 YOUR CODE", model: "🤖 MODEL", system: '⛔ API (rejet)' }[s.actor];
   document.getElementById('stepView').innerHTML = `
     <div class="actor-line">
       <span class="actor ${s.actor}">${actorLabel}</span>
@@ -525,7 +533,7 @@ function renderStep() {
   `;
   document.getElementById('btnPrev').disabled = currentStep === 0;
   document.getElementById('btnNext').disabled = currentStep === steps.length - 1;
-  document.getElementById('stepCounter').textContent = `Étape ${currentStep + 1} / ${steps.length}`;
+  document.getElementById('stepCounter').textContent = `Stage ${currentStep + 1} / ${steps.length}`;
   renderStrip();
 }
 
@@ -554,40 +562,40 @@ renderStep();
 ================================================================ */
 const EXAMPLES = {
   bad: `{
-  "name": "FleetManager",
-  "description": "Gère la flotte",
-  "input_schema": {
-    "type": "object",
-    "properties": {
-      "action": {"type": "string"},
-      "data": {"type": "object"}
-    },
-    "required": ["action", "data"]
-  }
+"name": "FleetManager",
+"description": "Manages the fleet",
+"input_schema": {
+"type": "object",
+"properties": {
+"action": {"type": "string"},
+"data": {"type": "object"}
+},
+"required": ["action", "data"]
+}
 }`,
   good: `{
-  "name": "search_client_contracts",
-  "description": "Recherche en texte intégral dans la base des contrats clients signés. À utiliser quand l'utilisateur mentionne un contrat, une clause, un client ou une échéance contractuelle. Ne couvre pas les devis ni les factures (utiliser search_invoices). Retourne au maximum 10 contrats avec id, titre, client et extrait pertinent ; retourne une liste vide si aucun résultat.",
-  "input_schema": {
-    "type": "object",
-    "properties": {
-      "query": {
-        "type": "string",
-        "description": "Termes de recherche en langage naturel. Pas d'opérateurs booléens. Exemple : \\"clause de résiliation Acme 2025\\"."
-      },
-      "client_id": {
-        "type": "string",
-        "description": "Optionnel. Identifiant client (format CLI-XXXX) pour restreindre la recherche."
-      },
-      "max_results": {
-        "type": "integer",
-        "minimum": 1,
-        "maximum": 10,
-        "description": "Nombre maximal de résultats. Défaut : 5."
-      }
-    },
-    "required": ["query"]
-  }
+"name": "search_client_contracts",
+"description": "Full text search in the database of signed customer contracts. To be used when the user mentions a contract, a clause, a customer or a contractual deadline. Does not cover quotes or invoices (use search_invoices). Returns a maximum of 10 contracts with id, title, customer and relevant extract; returns an empty list if no results.",
+"input_schema": {
+"type": "object",
+"properties": {
+"query": {
+"type": "string",
+"description": "Natural language search terms. No Boolean operators. Example: \\"Acme 2025 termination clause\\"."
+},
+"client_id": {
+"type": "string",
+"description": "Optional. Customer ID (CLI-XXXX format) to restrict the search."
+},
+"max_results": {
+"type": "integer",
+"minimum": 1,
+"maximum": 10,
+"description": "Maximum number of results. Default: 5."
+}
+},
+"required": ["query"]
+}
 }`
 };
 
@@ -607,13 +615,13 @@ function walkProps(props, path, out) {
   for (const [name, def] of Object.entries(props || {})) {
     const p = path ? path + '.' + name : name;
     if (typeof def !== 'object' || def === null) {
-      out.fails.push(`La propriété <code>${p}</code> n'est pas un objet de schéma valide.`);
+      out.fails.push(`The <code> property${p}</code> is not a valid schema object.`);
       continue;
     }
     if (!def.type) {
-      out.warns.push(`<code>${p}</code> : pas de <code>type</code> déclaré — le modèle devra deviner.`);
+      out.warns.push(`<code>${p}</code> : no <code>type </code> declared — model will have to guess.`);
     } else if (!VALID_TYPES.includes(def.type)) {
-      out.fails.push(`<code>${p}</code> : type <code>${def.type}</code> inconnu du JSON Schema (valides : ${VALID_TYPES.join(', ')}).`);
+      out.fails.push(`<code>${p}</code> : type <code>${def.type}</code> unknown to JSON Schema (valid: ${VALID_TYPES.join(', ')}).`);
     }
     if (!def.description || String(def.description).trim().length === 0) {
       out.noDesc.push(p);
@@ -621,13 +629,13 @@ function walkProps(props, path, out) {
       out.shortDesc.push(p);
     }
     if (def.type === 'object' && !def.properties) {
-      out.warns.push(`<code>${p}</code> : objet sans <code>properties</code> — structure totalement libre, le modèle inventera. Définir les champs attendus.`);
+      out.warns.push(`<code>${p}</code> : object without <code>properties </code> — completely free structure, the model will invent. Define expected fields.`);
     }
     if (def.type === 'array' && !def.items) {
-      out.warns.push(`<code>${p}</code> : tableau sans <code>items</code> — préciser le type des éléments.`);
+      out.warns.push(`<code>${p}</code> : table without <code>items </code> — specify the type of elements.`);
     }
     if (def.type === 'string' && def.description && /statut|status|type|catégorie|categorie|mode|état|etat|unité|unite|devise|currency/i.test(name) && !def.enum) {
-      out.hints.push(`<code>${p}</code> ressemble à une valeur à domaine fermé : envisager un <code>enum</code> plutôt qu'une chaîne libre.`);
+      out.hints.push(`<code>${p}</code> looks like a closed domain value: consider a <code>enum </code> rather than a free string.`);
     }
     if (def.properties) walkProps(def.properties, p, out);
     if (def.items && def.items.properties) walkProps(def.items.properties, p + '[]', out);
@@ -637,12 +645,12 @@ function walkProps(props, path, out) {
 function validateSchema() {
   const raw = document.getElementById('schemaInput').value.trim();
   const R = document.getElementById('valResults');
-  if (!raw) { R.innerHTML = rule('fail', 'Aucun contenu à valider.'); return; }
+  if (!raw) { R.innerHTML = rule('fail', "No content to validate."); return; }
 
   let tool;
   try { tool = JSON.parse(raw); }
   catch (e) {
-    R.innerHTML = rule('fail', `<strong>JSON invalide</strong> — erreur de parsing : <code>${e.message}</code>. (Erreur syntaxique → corriger le format avant toute autre analyse.)`);
+    R.innerHTML = rule('fail', `<strong>JSON invalid </strong> — parsing error: <code>${e.message}</code>. (Syntactic error → correct the format before any further analysis.)`);
     return;
   }
 
@@ -655,45 +663,45 @@ function validateSchema() {
   };
 
   /* ---- Conformité spécification ---- */
-  rows.push('<h3>1. Conformité à la spécification</h3>');
+  rows.push("<h3>1. Compliance with specification</h3>");
 
   add(2, typeof tool.name === 'string' && tool.name.length > 0,
-      `<code>name</code> présent : <code>${tool.name}</code>`,
-      `<code>name</code> manquant ou vide — champ obligatoire.`);
+      `<code>name </code> present: <code>${tool.name}</code>`,
+      `<code>name </code> missing or empty — required field.`);
 
   if (typeof tool.name === 'string' && tool.name) {
     add(1, /^[a-zA-Z0-9_-]{1,64}$/.test(tool.name),
-        `<code>name</code> conforme au motif autorisé (<code>^[a-zA-Z0-9_-]{1,64}$</code>).`,
-        `<code>name</code> non conforme : caractères autorisés = lettres, chiffres, <code>_</code>, <code>-</code> ; longueur max 64.`);
+        `<code>name </code> conforms to the authorized pattern (<code>^[a-zA-Z0-9_-]{1.64}$</code>).`,
+        `<code>name </code> non-compliant: allowed characters = letters, numbers, <code>_</code>, <code>-</code> ; max length 64.`);
   }
 
   add(2, typeof tool.description === 'string' && tool.description.trim().length > 0,
-      `<code>description</code> présente.`,
-      `<code>description</code> manquante — techniquement optionnelle, mais c'est le prompt de l'outil : indispensable en pratique.`, 'fail');
+      `<code>description </code> present.`,
+      `<code>description </code> missing — technically optional, but this is the tool's prompt: essential in practice.`, 'fail');
 
   add(2, tool.input_schema && typeof tool.input_schema === 'object',
-      `<code>input_schema</code> présent.`,
-      `<code>input_schema</code> manquant — champ obligatoire.`);
+      `<code>input_schema </code> present.`,
+      `<code>input_schema </code> missing — required field.`);
 
   if (tool.input_schema && typeof tool.input_schema === 'object') {
     add(2, tool.input_schema.type === 'object',
-        `Racine du schéma : <code>"type": "object"</code> ✔ (exigence de la spécification).`,
-        `La racine d'<code>input_schema</code> doit être <code>"type": "object"</code> (trouvé : <code>${tool.input_schema.type || 'absent'}</code>).`);
+        `Schema root: <code>"type": "object"</code> ✔ (specification requirement).`,
+        `The root of <code>input_schema </code> should be <code>"type": "object"</code> (found: <code>${tool.input_schema.type || 'absent'}</code>).`);
 
     const props = tool.input_schema.properties;
     add(1, props && typeof props === 'object' && Object.keys(props).length > 0,
-        `<code>properties</code> défini (${props ? Object.keys(props).length : 0} champ(s)).`,
-        `<code>properties</code> absent ou vide — un outil sans paramètres se déclare avec <code>"properties": {}</code>, mais vérifiez que c'est voulu.`, 'warn');
+        `<code>properties </code> defined (${props ? Object.keys(props).length : 0} champ(s)).`,
+        `<code>properties </code> missing or empty — a tool without parameters is declared with <code>"properties": {}</code>, but verify that this is intended.`, 'warn');
 
     const req = tool.input_schema.required;
     if (req) {
       const unknown = (Array.isArray(req) ? req : []).filter(r => !props || !(r in props));
       add(1, Array.isArray(req) && unknown.length === 0,
-          `<code>required</code> cohérent : tous les champs requis existent dans <code>properties</code>.`,
+          `Consistent <code>required </code> : All required fields exist in <code>properties </code>.`,
           Array.isArray(req)
-            ? `<code>required</code> référence des champs inexistants : <code>${unknown.join(', ')}</code>.`
-            : `<code>required</code> doit être un tableau de chaînes.`);
-    } else { maxScore += 1; score += 1; rows.push(rule('pass', 'Pas de <code>required</code> : tous les champs sont optionnels (valide).')); }
+            ? `<code>required </code> reference of non-existent fields: <code>${unknown.join(', ')}</code>.`
+            : `<code>required </code> must be an array of strings.`);
+    } else { maxScore += 1; score += 1; rows.push(rule('pass', "No <code>required </code> : all fields are optional (valid).")); }
 
     /* recursive property checks */
     const out = { fails: [], warns: [], hints: [], noDesc: [], shortDesc: [] };
@@ -702,47 +710,47 @@ function validateSchema() {
     out.warns.forEach(t => rows.push(rule('warn', t)));
 
     /* ---- Qualité prompt-engineering ---- */
-    rows.push('<h3>2. Qualité « prompt-engineering »</h3>');
+    rows.push("<h3>2. “Prompt-engineering” quality</h3>");
 
     add(1, /^[a-z][a-z0-9_]*$/.test(tool.name || ''),
-        `Nommage <code>snake_case</code> ✔`,
-        `Le nom <code>${tool.name}</code> n'est pas en <code>snake_case</code> — convention recommandée (ex. <code>get_weather</code>).`, 'warn');
+        `Naming <code>snake_case </code> ✔`,
+        `The name <code>${tool.name}</code> is not in <code>snake_case </code> — recommended convention (e.g. <code>get_weather </code>).`, 'warn');
 
     const verbs = ['get','search','find','list','create','update','delete','send','fetch','record','compute','convert','check','plan','schedule','add','remove','set','run','query','extract','analyser','analyze','summarize'];
     add(1, verbs.some(v => (tool.name||'').toLowerCase().startsWith(v)),
-        `Le nom commence par un verbe d'action ✔`,
-        `Le nom ne commence pas par un verbe d'action (<code>get_</code>, <code>search_</code>, <code>create_</code>…) — un nom = une action.`, 'warn');
+        `The noun starts with an action verb ✔`,
+        `The noun does not start with an action verb (<code>get_</code>, <code>search_</code>, <code>create_</code>…) — one noun = one action.`, 'warn');
 
     const desc = (tool.description || '').trim();
     add(2, desc.length >= 80,
-        `Description substantielle (${desc.length} caractères) ✔`,
-        `Description trop courte (${desc.length} caractères). Visez 3-4 phrases : ce que fait l'outil / quand l'utiliser / quand ne pas l'utiliser / ce qu'il retourne.`, 'warn');
+        `Substantive description (${desc.length} characters) ✔`,
+        `Description too short (${desc.length} characters). Aim for 3-4 sentences: what the tool does / when to use it / when not to use it / what it returns.`, 'warn');
 
     add(1, /retour|renvoie|retourne|returns?/i.test(desc),
-        `La description documente ce que l'outil <strong>retourne</strong> ✔`,
-        `La description ne dit pas ce que l'outil retourne (format, unités, cas vide) — le modèle interprétera mieux le <code>tool_result</code> s'il sait quoi attendre.`, 'warn');
+        `The description documents what the tool <strong> returns </strong> ✔`,
+        `The description doesn't say what the tool returns (format, units, empty case) — the model will better interpret the <code>tool_result </code> if it knows what to expect.`, 'warn');
 
     add(1, /à utiliser|utiliser quand|utiliser lorsque|quand l|use when|dès que|ne couvre pas|ne pas utiliser/i.test(desc),
-        `La description contient des déclencheurs (« à utiliser quand… ») ✔`,
-        `Aucun déclencheur explicite (« À utiliser quand… », « Ne couvre pas… ») : le modèle décidera seul quand appeler l'outil, avec plus d'erreurs de sélection.`, 'warn');
+        `Description contains triggers (“use when…”) ✔`,
+        `No explicit trigger (“Use when…”, “Do not cover…”): the model will decide alone when to call the tool, with more selection errors.`, 'warn');
 
     add(2, out.noDesc.length === 0,
-        `Chaque champ de <code>properties</code> a une <code>description</code> ✔`,
-        `Champs sans <code>description</code> : <code>${out.noDesc.join('</code>, <code>')}</code>. Chaque champ non documenté est une invitation à l'hallucination de valeur.`);
+        `Each field in <code>properties </code> has a <code>description </code> ✔`,
+        `Fields without <code>description </code> : <code>${out.noDesc.join('</code>, <code>')}</code>. Every undocumented field is an invitation to hallucinate value.`);
 
     if (out.shortDesc.length) {
-      rows.push(rule('warn', `Descriptions de champ très courtes : <code>${out.shortDesc.join('</code>, <code>')}</code> — préciser format, exemples, valeur par défaut.`));
+      rows.push(rule('warn', `Very short field descriptions: <code>${out.shortDesc.join('</code>, <code>')}</code> — specify format, examples, default value.`));
     }
 
     const nProps = props ? Object.keys(props).length : 0;
     const nReq = Array.isArray(req) ? req.length : 0;
     add(1, !(nProps > 1 && nReq === nProps),
-        `<code>required</code> minimal : certains champs sont optionnels ✔`,
-        `Tous les champs (${nReq}/${nProps}) sont requis. Chaque champ obligatoire est un risque d'erreur : rendre optionnel ce qui a un défaut raisonnable, et documenter ce défaut.`, 'warn');
+        `<code>required </code> minimal : some fields are optional ✔`,
+        `All fields (${nReq}/${nProps}) are required. Each mandatory field is a risk of error: make optional what has a reasonable defect, and document this defect.`, 'warn');
 
     add(1, !(props && ('action' in props || 'operation' in props || 'command' in props)),
-        `Pas de paramètre fourre-tout (<code>action</code>/<code>operation</code>) ✔ — responsabilité unique respectée.`,
-        `Paramètre <code>action</code>/<code>operation</code>/<code>command</code> détecté : outil polymorphe. Préférer <strong>un outil par action</strong> (responsabilité unique) — les modèles se trompent plus sur les outils fourre-tout.`, 'warn');
+        `No catch-all parameter (<code>action </code>/<code>operation </code>) ✔ — single responsibility respected.`,
+        `Parameter <code>action </code>/<code>operation </code>/<code>command </code> detected: polymorphic tool. Prefer <strong>one tool per action </strong> (single responsibility) — models are more wrong on catch-all tools.`, 'warn');
 
     out.hints.forEach(t => rows.push(rule('warn', t)));
   }
@@ -750,10 +758,10 @@ function validateSchema() {
   const pct = maxScore ? Math.round(100 * score / maxScore) : 0;
   const cls = pct >= 80 ? '' : (pct >= 55 ? 'mid' : 'bad');
   const verdict = pct >= 80
-    ? 'Qualité certification : cette définition peut partir en production (relisez les avertissements résiduels).'
+    ? "Certification quality: this definition can go into production (reread the residual warnings)."
     : pct >= 55
-      ? 'Base correcte, mais la qualité « prompt » est insuffisante : traitez les avertissements ⚠ avant de tester contre l\'API.'
-      : 'Définition à retravailler en profondeur : reprenez les principes de conception (responsabilité unique, description-prompt, champs documentés).';
+      ? "Correct basis, but \"prompt\" quality is insufficient: deal with warnings ⚠ before testing against the API."
+      : "Definition to be reworked in depth: repeat the design principles (single responsibility, prompt description, documented fields).";
 
   R.innerHTML = `
     <div class="score-band">

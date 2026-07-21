@@ -214,11 +214,15 @@
 <!-- ============ SECTION 1 : ARCHITECTURE ANIMÉE ============ -->
 <section id="archi">
   <h2>1 Host ↔ Client ↔ Server architecture — animated JSON-RPC flow</h2>
-  <p class="intro">MCP (<em>Model Context Protocol</em>— model context protocol) circulates messages<strong>JSON-RPC 2.0</strong>between a<strong>Host</strong>(the application),<strong>Customers</strong>(one per server — strict 1:1 relationship) and<strong>Servers</strong>(tool suppliers).
-Run a scenario and watch each real message pass through the wire.</p>
+  <p class="intro">
+    MCP (<em>Model Context Protocol </em> — model context protocol) circulates messages
+    <strong>JSON-RPC 2.0</strong> between a <strong>Host </strong> (the application), <strong>Customers </strong>
+    (one per server — strict 1:1 relationship) and <strong>Servers </strong> (tool suppliers).
+Run a scenario and watch each real message pass through the wire.
+  </p>
   <div class="card archi-wrap">
     <div class="archi-controls">
-      <button class="btn" id="btn-handshake">▶ Scenario 1: Handshake&amp;negotiation</button>
+      <button class="btn" id="btn-handshake">▶ Scenario 1: Handshake &amp; negotiation</button>
       <button class="btn secondary" id="btn-toolcall">▶ Scenario 2: Tool call ($500 safeguard)</button>
       <button class="btn secondary" id="btn-subscribe">▶ Scenario 3: Subscription to a resource</button>
       <button class="btn ghost" id="btn-reset">↺ Reset</button>
@@ -228,7 +232,7 @@ Run a scenario and watch each real message pass through the wire.</p>
         <div class="lane">
           <div class="box box-host" id="box-host" style="width:100%">
             <h3>🖥️ HOST</h3>
-            <div class="role">Application (IDE, chat) — consent&amp;policies</div>
+            <div class="role">Application (IDE, chat) — consent &amp; policies</div>
           </div>
           <div class="wire" id="wire-hc"><div class="packet" id="pk-hc"></div></div>
           <div class="box box-client" id="box-client" style="width:100%">
@@ -240,7 +244,8 @@ Run a scenario and watch each real message pass through the wire.</p>
           <div class="wire" style="transform:rotate(90deg); width:4px; height:80px;" id="wire-cs">
             <div class="packet" id="pk-cs"></div>
           </div>
-          <div style="color:var(--menthe); font-size:.75rem; text-align:center; margin-top:30px;">Transportation<br><strong id="transport-label">stdio (JSON-RPC / stdin-stdout)</strong>
+          <div style="color:var(--menthe); font-size:.75rem; text-align:center; margin-top:30px;">
+            Transportation<br><strong id="transport-label">stdio (JSON-RPC / stdin-stdout)</strong>
           </div>
         </div>
         <div class="lane" style="justify-content:center; padding-top:60px;">
@@ -254,9 +259,9 @@ Run a scenario and watch each real message pass through the wire.</p>
       <div class="console" id="console"><div class="line comment">— JSON-RPC console: messages will appear here —</div></div>
     </div>
     <div class="keyrule">
-      🎓 <strong>Certification reflexes:</strong>Client:Server relationship =<strong>1:1</strong>·
-query =<code>id</code>+ expected response · notification =<strong>without</strong> <code>id</code>·
-the negotiation of capacities in the handshake guarantees the<strong>scalable compatibility</strong>.
+      🎓 <strong>Certification reflexes:</strong> Client:Server relationship = <strong>1:1</strong> ·
+query = <code>id </code> + expected response · notification = <strong>without </strong> <code>id </code> ·
+the negotiation of capacities in the handshake guarantees the <strong>scalable compatibility </strong>.
     </div>
   </div>
 </section>
@@ -264,9 +269,11 @@ the negotiation of capacities in the handshake guarantees the<strong>scalable co
 <!-- ============ SECTION 2 : SÉLECTEUR DE PRIMITIVE ============ -->
 <section id="primitives">
   <h2>2 · Tool, Resource or Prompt? The primitive selector</h2>
-  <p class="intro">Exam Question #1: The correct primitive does not depend on "reading or writing",
-but of<strong>who controls the summon</strong>. Describe your use case by responding
-to the questions — or load a pre-filled case — and get the justified recommendation.</p>
+  <p class="intro">
+    Exam Question #1: The correct primitive does not depend on "reading or writing",
+but of <strong>who controls the summon </strong>. Describe your use case by responding
+to the questions — or load a pre-filled case — and get the justified recommendation.
+  </p>
   <div class="card">
     <div class="preset-row">
       <span style="font-weight:700; font-size:.85rem; align-self:center;">Pre-filled cases:</span>
@@ -307,9 +314,9 @@ to the questions — or load a pre-filled case — and get the justified recomme
     <div class="verdict" id="verdict-prim"></div>
 
     <div class="keyrule">
-      🎓 <strong>Pocket rule:</strong>Tool =<strong>the model</strong>decide ·
-Resource =<strong>the app</strong>decides · Prompt =<strong>the user</strong>decided.
-⚠ Trap: one<em>reading</em>triggered by the model remains a<strong>Tool</strong>.
+      🎓 <strong>Pocket rule:</strong> Tool = <strong>the model </strong> decide ·
+Resource = <strong>the app </strong> decides · Prompt = <strong>the user </strong> decided.
+⚠ Trap: one <em>reading </em> triggered by the model remains a <strong>Tool </strong>.
     </div>
   </div>
 </section>
@@ -317,8 +324,10 @@ Resource =<strong>the app</strong>decides · Prompt =<strong>the user</strong>de
 <!-- ============ SECTION 3 : COMPARATEUR DE TRANSPORT ============ -->
 <section id="transport">
   <h2>3 · stdio vs Streamable HTTP — the transport comparison</h2>
-  <p class="intro">Answer the five architectural questions: each answer tips the scales.
-Reminder :<span class="warn">SSE alone is depreciated</span>— replaced by Streamable HTTP.</p>
+  <p class="intro">
+    Answer the five architectural questions: each answer tips the scales.
+Reminder : <span class="warn">SSE alone is depreciated</span> — replaced by Streamable HTTP.
+  </p>
   <div class="card">
     <div class="q-block">
       <div class="qq">1. Where is the MCP server running in relation to the host?</div>
@@ -359,11 +368,11 @@ Reminder :<span class="warn">SSE alone is depreciated</span>— replaced by Stre
     <div class="score-bar">
       <div class="score-card stdio" id="card-stdio">
         <div class="score-num" id="score-stdio">0</div>
-        <strong>stdio</strong><br><span style="font-size:.82rem;">local subprocess · JSON-RPC on stdin/stdout</span>
+        <strong>stdio </strong><br><span style="font-size:.82rem;">local subprocess · JSON-RPC on stdin/stdout</span>
       </div>
       <div class="score-card http" id="card-http">
         <div class="score-num" id="score-http">0</div>
-        <strong>HTTP streamable</strong><br><span style="font-size:.82rem;">remote · POST + stream · sessions · OAuth 2.1</span>
+        <strong>HTTP streamable </strong><br><span style="font-size:.82rem;">remote · POST + stream · sessions · OAuth 2.1</span>
       </div>
     </div>
     <div class="verdict-transport" id="verdict-transport"></div>
@@ -376,23 +385,27 @@ Reminder :<span class="warn">SSE alone is depreciated</span>— replaced by Stre
       <tbody>
         <tr data-crit="localisation"><td>Location</td><td>Same machine as host</td><td>Remote/cloud machine</td></tr>
         <tr data-crit="utilisateurs"><td>Users</td><td>1 (local)</td><td>N (shared)</td></tr>
-        <tr data-crit="auth"><td>Authentication</td><td>Legacy from the operating system</td><td>OAuth 2.1 / tokens<em>bearer</em></td></tr>
+        <tr data-crit="auth"><td>Authentication</td><td>Legacy from the operating system</td><td>OAuth 2.1 / tokens <em>bearer </em></td></tr>
         <tr data-crit="local"><td>Local resources</td><td>Direct access</td><td>Impossible (or via tunnel)</td></tr>
         <tr data-crit="deploiement"><td>Deployment</td><td>With the host application</td><td>Web service operated</td></tr>
         <tr><td>Latency</td><td>Minimal (no network)</td><td>Network dependent</td></tr>
-        <tr><td>Logging</td><td><strong>stderr only</strong>(stdout = JSON-RPC stream!)</td><td>Standard application logs</td></tr>
+        <tr><td>Logging</td><td><strong>stderr only </strong> (stdout = JSON-RPC stream!)</td><td>Standard application logs</td></tr>
       </tbody>
     </table>
     <div class="keyrule">
-      🎓 <strong>Pocket rule:</strong>local files&amp;single user →<strong>stdio</strong>·
-shared, authenticated, scalable service →<strong>HTTP streamable</strong>·
-“SSE” as common transport →<strong>wrong answer to the exam</strong>(deprecated).</div>
+      🎓 <strong>Pocket rule:</strong> local files &amp; single user → <strong>stdio </strong> ·
+shared, authenticated, scalable service → <strong>HTTP streamable </strong> ·
+“SSE” as common transport → <strong>wrong answer to the exam </strong> (deprecated).
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer>Applied AI — Session 5 “MCP in depth” · Yann Isola · Standalone page, no login required.<br>⚠ Ecosystem figures (“50+ community servers”) are evolving quickly — check before release.</footer>
+<footer>
+  Applied AI — Session 5 “MCP in depth” · Yann Isola · Standalone page, no login required.<br>
+  ⚠ Ecosystem figures (“50+ community servers”) are evolving quickly — check before release.
+</footer>
 
 <script>
 /* ================== SECTION 1 : animation architecture ================== */
@@ -444,81 +457,81 @@ shared, authenticated, scalable service →<strong>HTTP streamable</strong>·
 
   async function scenarioHandshake() {
     if (running) return; setBusy(true); clearConsole();
-    stepLabel.textContent = 'Étape 1/5 — L\'hôte demande l\'ouverture de session';
-    log('— Scénario : handshake & négociation de capacités —', 'comment');
+    stepLabel.textContent = "Step 1/5 — Host Requests Login";
+    log("— Scenario: handshake & capacity negotiation —", 'comment');
     await hostToClient();
-    stepLabel.textContent = 'Étape 2/5 — Le client envoie initialize (requête, id=1) avec SES capacités';
-    log('→ REQUÊTE  {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{"sampling":{},"roots":{"listChanged":true}},"clientInfo":{"name":"hote-demo","version":"1.0"}}}', 'dir-req');
+    stepLabel.textContent = "Step 2/5 — The client sends initialize (request, id=1) with ITS capabilities";
+    log("→ QUERY {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"sampling\":{},\"roots\":{\"listChanged\":true}},\"clientInfo\":{\"name\":\"hote-demo\",\"version\":\"1.0\"}}}", 'dir-req');
     await clientToServer();
-    stepLabel.textContent = 'Étape 3/5 — Le serveur répond (même id) avec SES capacités : tools, resources+subscribe, prompts';
-    log('← RÉPONSE  {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":true},"resources":{"subscribe":true},"prompts":{}},"serverInfo":{"name":"commandes","version":"1.0"}}}', 'dir-resp');
+    stepLabel.textContent = "Step 3/5 — The server responds (same id) with ITS capabilities: tools, resources+subscribe, prompts";
+    log("← ANSWER {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"tools\":{\"listChanged\":true},\"resources\":{\"subscribe\":true},\"prompts\":{}},\"serverInfo\":{\"name\":\"commands\",\"version\":\"1.0\"}}}", 'dir-resp');
     await serverToClient();
-    stepLabel.textContent = 'Étape 4/5 — Le client confirme : notification (SANS id, aucune réponse attendue)';
+    stepLabel.textContent = "Step 4/5 — Customer confirms: notification (WITHOUT id, no response expected)";
     log('→ NOTIFICATION  {"jsonrpc":"2.0","method":"notifications/initialized"}', 'dir-notif');
     await clientToServer();
-    stepLabel.textContent = 'Étape 5/5 — Découverte : tools/list';
-    log('→ REQUÊTE  {"jsonrpc":"2.0","id":2,"method":"tools/list"}', 'dir-req');
+    stepLabel.textContent = "Step 5/5 — Discovery: tools/list";
+    log("→ QUERY {\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}", 'dir-req');
     await clientToServer();
-    log('← RÉPONSE  {"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"rechercher_commande",...},{"name":"rembourser_commande",...}]}}', 'dir-resp');
+    log("← RESPONSE {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"name\":\"search_order\",...},{\"name\":\"refund_order\",...}]}}", 'dir-resp');
     await serverToClient();
     await clientToHost();
     highlight(null);
-    stepLabel.textContent = '✅ Session ouverte. Les deux parties n\'utiliseront que l\'INTERSECTION des capacités déclarées.';
-    log('— Session établie. Compatibilité évolutive garantie par la négociation. —', 'comment');
+    stepLabel.textContent = "✅ Open session. Both parties will only use the INTERSECTION declared capabilities.";
+    log("— Session established. Scalable compatibility guaranteed by negotiation. —", 'comment');
     setBusy(false);
   }
 
   async function scenarioToolCall() {
     if (running) return; setBusy(true); clearConsole();
-    stepLabel.textContent = 'Étape 1/6 — Le modèle décide d\'appeler rembourser_commande (750 $)';
-    log('— Scénario : appel d\'outil avec garde-fou serveur (750 $ > plafond 500 $) —', 'comment');
-    log('  Le modèle (dans l\'hôte) choisit d\'invoquer l\'outil : primitive « model-controlled ».', 'comment');
+    stepLabel.textContent = "Step 1/6 — The model decides to call refund_order ($750)";
+    log("— Scenario: tool call with server guardrail (750 $ > plafond 500 $) —", 'comment');
+    log("  The model (in the host) chooses to invoke the tool: “model-controlled” primitive.", 'comment');
     await hostToClient();
-    stepLabel.textContent = 'Étape 2/6 — CONSENTEMENT : l\'hôte affiche l\'appel à l\'utilisateur, qui approuve';
-    log('  [HÔTE] Consentement utilisateur : « rembourser_commande(CMD-2026-0193, 750 $) — Autoriser ? » → Approuvé', 'comment');
+    stepLabel.textContent = "Step 2/6 — CONSENT: Host displays call to user, who approves";
+    log("  [HOST] User consent: “refund_order(CMD-2026-0193, $750) — Allow? » → Approved", 'comment');
     await sleep(700);
-    stepLabel.textContent = 'Étape 3/6 — Le client transmet tools/call (requête, id=7)';
-    log('→ REQUÊTE  {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"rembourser_commande","arguments":{"numero":"CMD-2026-0193","montant":750.0}}}', 'dir-req');
+    stepLabel.textContent = "Step 3/6 — Client transmits tools/call (request, id=7)";
+    log("→ QUERY {\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/call\",\"params\":{\"name\":\"refund_order\",\"arguments\":{\"number\":\"CMD-2026-0193\",\"amount\":750.0}}}", 'dir-req');
     await clientToServer();
-    stepLabel.textContent = 'Étape 4/6 — GARDE-FOU CÔTÉ SERVEUR : 750 $ > 500 $ ⇒ refus + escalade';
-    log('  [SERVEUR] if montant > 500: refuser — le contrôle vit dans le CODE, pas dans le prompt.', 'comment');
+    stepLabel.textContent = "Step 4/6 — SERVER SIDE GUARD: 750 $ > 500 $ ⇒ refusal + escalation";
+    log("  [SERVER] if amount > 500: refuse — the control lives in the CODE, not in the prompt.", 'comment');
     await sleep(800);
-    stepLabel.textContent = 'Étape 5/6 — Réponse structurée (même id=7) : statut refusé, escalade humaine';
-    log('← RÉPONSE  {"jsonrpc":"2.0","id":7,"result":{"content":[{"type":"text","text":"{\\"statut\\":\\"refuse\\",\\"raison\\":\\"750 $ > plafond 500 $\\",\\"escalade\\":true}"}]}}', 'dir-resp');
+    stepLabel.textContent = "Step 5/6 — Structured response (same id=7): status refused, human escalation";
+    log("← RESPONSE {\"jsonrpc\":\"2.0\",\"id\":7,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"status\\\":\\\"refuse\\\",\\\"reason\\\":\\\"750 $ > plafond 500 $\\\",\\\"escalation\\\":true}\"}]}}", 'dir-resp');
     await serverToClient();
-    stepLabel.textContent = 'Étape 6/6 — L\'hôte reçoit le refus et déclenche l\'escalade vers un opérateur humain';
+    stepLabel.textContent = "Step 6/6 — Host receives denial and initiates escalation to a human operator";
     await clientToHost();
     highlight(null);
-    stepLabel.textContent = '🛡️ Défense en profondeur : même un modèle manipulé par injection ne peut pas franchir le garde-fou serveur.';
-    log('— Le garde-fou serveur a tenu : c\'est une LOI, pas une suggestion. —', 'comment');
+    stepLabel.textContent = "🛡️ Defense in depth: even a model manipulated by injection cannot pass the server guardrail.";
+    log("— The server guard held: it is a LAW, not a suggestion. —", 'comment');
     setBusy(false);
   }
 
   async function scenarioSubscribe() {
     if (running) return; setBusy(true); clearConsole();
-    stepLabel.textContent = 'Étape 1/5 — L\'application (pas le modèle !) décide de suivre une ressource';
-    log('— Scénario : abonnement à une ressource (primitive « application-controlled ») —', 'comment');
+    stepLabel.textContent = "Step 1/5 — The application (not the model!) decides to track a resource";
+    log("— Scenario: subscription to a resource (“application-controlled” primitive) —", 'comment');
     await hostToClient();
-    stepLabel.textContent = 'Étape 2/5 — resources/subscribe sur db://commandes/CMD-2026-0193';
-    log('→ REQUÊTE  {"jsonrpc":"2.0","id":11,"method":"resources/subscribe","params":{"uri":"db://commandes/CMD-2026-0193"}}', 'dir-req');
+    stepLabel.textContent = "Step 2/5 — resources/subscribe on db://commandes/CMD-2026-0193";
+    log("→ QUERY {\"jsonrpc\":\"2.0\",\"id\":11,\"method\":\"resources/subscribe\",\"params\":{\"uri\":\"db://commandes/CMD-2026-0193\"}}", 'dir-req');
     await clientToServer();
-    log('← RÉPONSE  {"jsonrpc":"2.0","id":11,"result":{}}', 'dir-resp');
+    log("← RESPONSE {\"jsonrpc\":\"2.0\",\"id\":11,\"result\":{}}", 'dir-resp');
     await serverToClient();
-    stepLabel.textContent = 'Étape 3/5 — Plus tard : la commande change de statut côté serveur…';
-    log('  [SERVEUR] La commande passe à « livrée ». Émission d\'une notification (sans id).', 'comment');
+    stepLabel.textContent = "Step 3/5 — Later: the command changes status on the server side…";
+    log("  [SERVER] The order changes to “delivered”. Issuing a notification (without id).", 'comment');
     await sleep(900);
-    stepLabel.textContent = 'Étape 4/5 — Notification poussée : resources/updated';
+    stepLabel.textContent = "Step 4/5 — Push notification: resources/updated";
     log('← NOTIFICATION  {"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"db://commandes/CMD-2026-0193"}}', 'dir-notif');
     await serverToClient();
-    stepLabel.textContent = 'Étape 5/5 — L\'hôte relit la ressource pour rafraîchir le contexte';
-    log('→ REQUÊTE  {"jsonrpc":"2.0","id":12,"method":"resources/read","params":{"uri":"db://commandes/CMD-2026-0193"}}', 'dir-req');
+    stepLabel.textContent = "Step 5/5 — Host replays the resource to refresh the context";
+    log("→ QUERY {\"jsonrpc\":\"2.0\",\"id\":12,\"method\":\"resources/read\",\"params\":{\"uri\":\"db://commandes/CMD-2026-0193\"}}", 'dir-req');
     await clientToServer();
-    log('← RÉPONSE  {"jsonrpc":"2.0","id":12,"result":{"contents":[{"uri":"db://commandes/CMD-2026-0193","mimeType":"application/json","text":"{\\"statut\\":\\"livrée\\",\\"date_livraison\\":\\"2026-03-15\\"}"}]}}', 'dir-resp');
+    log("← RESPONSE {\"jsonrpc\":\"2.0\",\"id\":12,\"result\":{\"contents\":[{\"uri\":\"db://commandes/CMD-2026-0193\",\"mimeType\":\"application/json\",\"text\":\"{\\\"statut\\\":\\\"delivered\\\",\\\"delivery_date\\\":\\\"2026-03-15\\\"}\"}]}}", 'dir-resp');
     await serverToClient();
     await clientToHost();
     highlight(null);
-    stepLabel.textContent = '✅ Pas de polling : le serveur notifie, l\'hôte relit. Capacité « subscribe » négociée au handshake.';
-    log('— Dates renvoyées en ISO 8601 : normalisation à la frontière. —', 'comment');
+    stepLabel.textContent = "✅ No polling: the server notifies, the host reads back. “Subscribe” capacity negotiated in the handshake.";
+    log("— Dates returned in ISO 8601: standardization at the border. —", 'comment');
     setBusy(false);
   }
 
@@ -528,8 +541,8 @@ shared, authenticated, scalable service →<strong>HTTP streamable</strong>·
   document.getElementById('btn-reset').addEventListener('click', function () {
     if (running) return;
     clearConsole(); highlight(null);
-    log('— Console JSON-RPC : les messages apparaîtront ici —', 'comment');
-    stepLabel.textContent = 'Choisissez un scénario ci-dessus.';
+    log("— JSON-RPC console: messages will appear here —", 'comment');
+    stepLabel.textContent = "Choose a scenario above.";
   });
 })();
 
@@ -578,34 +591,34 @@ shared, authenticated, scalable service →<strong>HTTP streamable</strong>·
     if (answers.effet === 'oui') {
       prim = 'Tool'; cls = 'v-tool'; pill = 'tool';
       titre = '🛠️ Recommandation : TOOL';
-      justif = 'L\'opération produit un <strong>effet de bord</strong> (modification d\'état). Seule la primitive Tool est prévue pour agir sur le monde — avec <strong>consentement utilisateur</strong> obligatoire côté hôte.';
+      justif = "The operation produces a <strong>side effect </strong> (state change). Only the Tool primitive is intended to act on the world — with <strong>user consent </strong> mandatory on the host side.";
       if (answers.controleur === 'utilisateur') {
-        notes.push('L\'utilisateur déclenche le flux ? Combinez : un <span class="pill prompt">PROMPT</span> peut structurer la demande, mais l\'action elle-même reste un Tool (chaînage de prompts).');
+        notes.push("User triggers flow? Combine: a <span class=\"pill prompt\">PROMPT</span> can structure the request, but the action itself remains a Tool (prompt chaining).");
       }
       if (answers.controleur === 'application') {
-        notes.push('⚠ Attention : une action à effet de bord déclenchée par l\'application sans passage par le modèle sort du cadre des primitives MCP côté modèle — vérifiez si un simple appel d\'API applicatif ne suffit pas.');
+        notes.push("⚠ Warning: a side effect action triggered by the application without passing through the model is outside the scope of MCP primitives on the model side — check if a simple application API call is not enough.");
       }
-      notes.push('Pensez garde-fou côté serveur : ex. blocage des remboursements > 500 $ dans le code du Tool, jamais uniquement dans le prompt.');
+      notes.push("Think about server-side safeguards: e.g. blocking of refunds > $500 in the Tool code, never only in the prompt.");
     } else if (answers.controleur === 'modele') {
       prim = 'Tool'; cls = 'v-tool'; pill = 'tool';
-      titre = '🛠️ Recommandation : TOOL (le piège classique déjoué !)';
-      justif = 'C\'est une <strong>lecture</strong>, mais c\'est <strong>le modèle</strong> qui décide dynamiquement de l\'invoquer pendant son raisonnement : primitive <em>model-controlled</em> ⇒ <strong>Tool</strong>. « Lecture ⇒ Resource » est le piège d\'examen n° 1 — le critère est le <strong>contrôleur</strong>, pas le sens des données.';
-      notes.push('Décrivez l\'entrée en JSON Schema et soignez la description : c\'est elle qui permet au modèle de savoir QUAND appeler.');
+      titre = "🛠️ Recommendation: TOOL (the classic trap foiled!)";
+      justif = "It is a <strong>reading </strong>, but it is <strong>the model </strong> which dynamically decides to invoke it during its reasoning: primitive <em>model-controlled </em> ⇒ <strong>Tool </strong>. “Reading ⇒ Resource” is exam trap #1 — the criterion is the <strong>controller </strong>, not the meaning of the data.";
+      notes.push("Describe the entry in JSON Schema and take care of the description: it is this which allows the model to know WHEN to call.");
     } else if (answers.controleur === 'application') {
       prim = 'Resource'; cls = 'v-resource'; pill = 'resource';
       titre = '📄 Recommandation : RESOURCE';
-      justif = 'Donnée en <strong>lecture seule</strong> dont l\'injection dans le contexte est décidée par <strong>l\'application</strong> (<em>application-controlled</em>). Exposez-la via une <strong>URI</strong> (<code>file://</code>, <code>db://</code>, <code>api://</code>), éventuellement en template paramétré (<code>db://commandes/{numero}</code>).';
+      justif = "Data in <strong>read-only </strong> whose injection into the context is decided by <strong>the application </strong> (<em>application-controlled </em>). Expose it via a <strong>URI </strong> (<code>file://</code>, <code>db://</code>, <code>api://</code>), optionally in parameterized template (<code>db://commands/{number}</code>).";
       if (answers.notif === 'oui') {
-        notes.push('Changements fréquents ⇒ ajoutez l\'<strong>abonnement</strong> : <code>resources/subscribe</code> puis <code>notifications/resources/updated</code> — à condition que la capacité ait été négociée au handshake.');
+        notes.push("Frequent changes ⇒ add the <strong>subscription </strong> : <code>resources/subscribe </code> then <code>notifications/resources/updated </code> — provided that the capacity has been negotiated at handshake.");
       }
-      notes.push('Avantage : l\'hôte filtre ce qui entre dans le contexte → protection de la fenêtre de contexte et de la confidentialité.');
+      notes.push("Advantage: Host filters what goes into context → protection of context window and privacy.");
     } else {
       prim = 'Prompt'; cls = 'v-prompt'; pill = 'prompt';
       titre = '📋 Recommandation : PROMPT';
-      justif = 'Flux déclenché <strong>explicitement par l\'utilisateur</strong> (<em>user-controlled</em>) : exposez un modèle d\'invite paramétré (nom, description, arguments) que l\'hôte présentera en menu ou commande slash. Idéal pour les flux répétables : revue de contrat, rapport d\'incident, analyse de litige.';
-      notes.push('Pour un flux complexe : le <strong>chaînage de prompts</strong> peut orchestrer plusieurs appels de Tools successifs.');
+      justif = "Flow triggered <strong>explicitly by the user </strong> (<em>user-controlled </em>): expose a parameterized prompt template (name, description, arguments) that the host will present as a menu or slash command. Ideal for repeatable flows: contract review, incident reporting, dispute analysis.";
+      notes.push("For a complex flow: the <strong>prompt chaining </strong> can orchestrate several successive Tool calls.");
       if (answers.notif === 'oui') {
-        notes.push('⚠ Un Prompt ne « notifie » pas : si la donnée sous-jacente doit se rafraîchir en continu, combinez avec une Resource + abonnement.');
+        notes.push("⚠ A Prompt does not “notify”: if the underlying data must be refreshed continuously, combine with a Resource + subscription.");
       }
     }
 
@@ -662,19 +675,19 @@ shared, authenticated, scalable service →<strong>HTTP streamable</strong>·
       let html;
       if (s > h) {
         html = '<strong>🏆 Verdict : transport stdio.</strong> Serveur local mono-utilisateur, ' +
-          'lancé en sous-processus de l\'hôte : latence minimale, aucun port réseau ouvert, permissions héritées ' +
-          'du système. <br>📓 <span class="warn">Rappel critique :</span> en stdio, stdout est réservé au flux JSON-RPC — ' +
-          'les journaux vont sur <strong>stderr</strong>, sinon le flux est corrompu.';
+          "launched as a host subprocess: minimal latency, no open network ports, inherited permissions " +
+          "of the system. <br>📓 <span class=\"warn\">Critical reminder:</span> in stdio, stdout is reserved for JSON-RPC stream — " +
+          "logs go to <strong>stderr </strong>, otherwise the stream is corrupted.";
       } else if (h > s) {
-        html = '<strong>🏆 Verdict : Streamable HTTP.</strong> Serveur distant mutualisé : un point de terminaison ' +
-          'unique en POST, flux de réponse pour les résultats progressifs, sessions via <code>Mcp-Session-Id</code>, ' +
-          'authentification <strong>OAuth 2.1</strong>. <br>⚠ Ne répondez jamais « SSE » à l\'examen : ' +
-          'ce transport est <span class="warn">déprécié</span>, remplacé par Streamable HTTP.';
+        html = "<strong>🏆 Verdict: Streamable HTTP.</strong> Shared remote server: one endpoint " +
+          "single in POST, response flow for progressive results, sessions via <code>Mcp-Session-Id </code>, " +
+          "authentication <strong>OAuth 2.1</strong>. <br>⚠ Never answer “SSE” on the exam: " +
+          "This transport is <span class=\"warn\">deprecated</span>, replaced by Streamable HTTP.";
       } else {
-        html = '<strong>⚖️ Égalité : profil hybride.</strong> Cas réel fréquent — découpez : les accès locaux ' +
-          '(fichiers, périphériques) restent en <strong>stdio</strong> ; les services partagés et authentifiés ' +
-          'passent en <strong>Streamable HTTP</strong>. Un hôte peut connecter les deux simultanément — ' +
-          'un client par serveur, comme toujours.';
+        html = "<strong>⚖️ Equality: hybrid profile.</strong> Frequent real case — cut out: local access " +
+          "(files, devices) remain in <strong>stdio </strong> ; shared and authenticated services " +
+          "pass into <strong>Streamable HTTP </strong>. A host can connect both simultaneously — " +
+          "one client per server, as always.";
       }
       verdictT.innerHTML = html;
       verdictT.classList.add('show');

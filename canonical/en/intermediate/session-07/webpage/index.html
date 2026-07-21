@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Session 7 — Multi-agents&amp;MCP | Applied AI</title>
+<title>Session 7 — Multi-agents &amp; MCP | Applied AI</title>
 <style>
 :root{
   --ink:#1A2230;
@@ -155,7 +155,7 @@ footer{text-align:center;padding:24px;color:#7A8894;font-size:.82rem}
 
 <header>
   <div class="badge">APPLIED AI — LEVEL INTERMEDIATE — SESSION 7</div>
-  <h1>Multi-agents&amp;MCP</h1>
+  <h1>Multi-agents &amp; MCP</h1>
   <p>From the lone agent to the team — and the universal socket that connects everything · Yann Isola</p>
 </header>
 
@@ -170,9 +170,10 @@ footer{text-align:center;padding:24px;color:#7A8894;font-size:.82rem}
 <!-- ============ TAB 1 : MULTI-AGENT ============ -->
 <section id="tab-multi" class="tab-panel active">
   <div class="intro">
-    <strong>Order.</strong>Choose an architectural pattern, then<strong>swipe NewsRoom agents 📰</strong>in the copper dotted locations. When all roles are filled, run the animation to see<strong>messages circulate</strong>. The “💥Inject Error” button shows how each boss handles a Checker rejection.</div>
+    <strong>Order.</strong> Choose an architectural pattern, then <strong>swipe NewsRoom agents 📰</strong> in the copper dotted locations. When all roles are filled, run the animation to see <strong>messages circulate </strong>. The “💥Inject Error” button shows how each boss handles a Checker rejection.
+  </div>
 
-  <div class="principle">“A single agent is an employee who does everything. A team of specialized agents is a<strong>business</strong>: each one has their role, their tools, their limits. »</div>
+  <div class="principle">“A single agent is an employee who does everything. A team of specialized agents is a <strong>business </strong> : each one has their role, their tools, their limits. »</div>
 
   <div class="card">
     <h2>1. Choose a pattern</h2>
@@ -206,10 +207,10 @@ footer{text-align:center;padding:24px;color:#7A8894;font-size:.82rem}
   <div class="card">
     <h2>To compare between patterns</h2>
     <ul style="margin-left:20px;font-size:.92rem">
-      <li><strong>Who decides the path?</strong>Pipeline: the developer (fixed). Orchestrator: the central (dynamic) agent. Debate: the judge decides at the end.</li>
-      <li><strong>Number of messages:</strong>count them in the log — the orchestrator exchanges more (everything goes through the leader).</li>
-      <li><strong>Error handling:</strong>the pipeline must provide a<em>go back</em>; the orchestrator<em>reassigns</em>; the debate restarts a round.</li>
-      <li><strong>The supervisor</strong>(4th pattern, not simulated here) is added<em>over</em>any of the three: he observes, validates, interrupts. Orchestrator = distributes the work; supervisor = quality control&amp;security.</li>
+      <li><strong>Who decides the path?</strong> Pipeline: the developer (fixed). Orchestrator: the central (dynamic) agent. Debate: the judge decides at the end.</li>
+      <li><strong>Number of messages:</strong> count them in the log — the orchestrator exchanges more (everything goes through the leader).</li>
+      <li><strong>Error handling:</strong> the pipeline must provide a <em>go back </em> ; the orchestrator <em>reassigns </em> ; the debate restarts a round.</li>
+      <li><strong>The supervisor </strong> (4th pattern, not simulated here) is added <em>over </em> any of the three: he observes, validates, interrupts. Orchestrator = distributes the work; supervisor = quality control &amp; security.</li>
     </ul>
   </div>
 </section>
@@ -217,12 +218,13 @@ footer{text-align:center;padding:24px;color:#7A8894;font-size:.82rem}
 <!-- ============ TAB 2 : MCP ============ -->
 <section id="tab-mcp" class="tab-panel">
   <div class="intro">
-    <strong>MCP = Model Context Protocol</strong>(model context protocol): a universal standard for connecting AI (artificial intelligence) models to their tools and data sources —<strong>“the USB of AI”</strong>. Offered at the end of 2024 ⚠ by Anthropic, published as an open standard. Click on each component of the diagram, then explore the 3 primitives.</div>
+    <strong>MCP = Model Context Protocol </strong> (model context protocol): a universal standard for connecting AI (artificial intelligence) models to their tools and data sources — <strong>“the USB of AI”</strong>. Offered at the end of 2024 ⚠ by Anthropic, published as an open standard. Click on each component of the diagram, then explore the 3 primitives.
+  </div>
 
-  <div class="principle">Without standard: N models × M tools =<strong>N × M integrations</strong>custom made. With MCP:<strong>N+M connectors</strong>. Like USB (Universal Serial Bus): one socket, one protocol, everything connects.</div>
+  <div class="principle">Without standard: N models × M tools = <strong>N × M integrations </strong> custom made. With MCP: <strong>N+M connectors </strong>. Like USB (Universal Serial Bus): one socket, one protocol, everything connects.</div>
 
   <div class="card">
-    <h2>1. Architecture: Host ↔ Client ↔ Server<span style="font-size:.75rem;color:#7A8894">(click on each block)</span></h2>
+    <h2>1. Architecture: Host ↔ Client ↔ Server <span style="font-size:.75rem;color:#7A8894">(click on each block)</span></h2>
     <div class="mcp-stage">
       <div class="mcp-diagram">
         <div class="mcp-box mcp-host" data-mcp="host">
@@ -249,20 +251,23 @@ footer{text-align:center;padding:24px;color:#7A8894;font-size:.82rem}
       </div>
     </div>
     <div class="mcp-detail" id="mcpDetail">
-      <h4>👆 Click on a block in the diagram</h4>Complete analogy: the host is the<strong>computer</strong>, the customer is the<strong>USB port</strong>, the server is<strong>peripheral</strong>.
+      <h4>👆 Click on a block in the diagram</h4>
+      Complete analogy: the host is the <strong>computer </strong>, the customer is the <strong>USB port </strong>, the server is <strong>peripheral </strong>.
     </div>
   </div>
 
   <div class="card">
-    <h2>2. The 3 primitives — who has the hand?<span style="font-size:.75rem;color:#7A8894">(click on each card)</span></h2>
+    <h2>2. The 3 primitives — who has the hand? <span style="font-size:.75rem;color:#7A8894">(click on each card)</span></h2>
     <div class="prim-grid" id="primGrid">
       <div class="prim-card" data-prim="tools">
         <h4>🔧 Tools</h4>
         <span class="who">Invoked by THE MODEL</span>
         <div class="clickme">Click for details…</div>
-        <div class="body">Of the<strong>executable actions</strong>— this is the tool calling of Session 5, standardized. The model decides<em>When</em>call them, during its loop (Session 6).<ul style="margin:8px 0 0 16px">
-            <li>Example (GitHub server):<code>créer_issue(titre, corps)</code></li>
-            <li>Example (database server):<code>exécuter_requête(sql)</code></li>
+        <div class="body">
+          Of the <strong>executable actions </strong> — this is the tool calling of Session 5, standardized. The model decides <em>When </em> call them, during its loop (Session 6).
+          <ul style="margin:8px 0 0 16px">
+            <li>Example (GitHub server): <code>créer_issue(titre, corps)</code></li>
+            <li>Example (database server): <code>exécuter_requête(sql)</code></li>
             <li>⚠️ Mandatory safeguards for irreversible actions (Sessions 5–6): the standard does not exempt any.</li>
           </ul>
         </div>
@@ -271,10 +276,12 @@ footer{text-align:center;padding:24px;color:#7A8894;font-size:.82rem}
         <h4>📚 Resources</h4>
         <span class="who">APP-controlled</span>
         <div class="clickme">Click for details…</div>
-        <div class="body">Of the<strong>data read</strong>that the host chooses to inject into the context of the model — the spirit of RAG (Retrieval-Augmented Generation, Session 4).<ul style="margin:8px 0 0 16px">
-            <li>Example: the content of<code>README.md</code>of a deposit</li>
+        <div class="body">
+          Of the <strong>data read </strong> that the host chooses to inject into the context of the model — the spirit of RAG (Retrieval-Augmented Generation, Session 4).
+          <ul style="margin:8px 0 0 16px">
+            <li>Example: the content of <code>README.md </code> of a deposit</li>
             <li>Example: the list of active CRM (Customer Relationship Management) customers</li>
-            <li>Key difference with a Tool in reading: here, it is<em>the app</em>who decides what to show, not the model.</li>
+            <li>Key difference with a Tool in reading: here, it is <em>the app </em> who decides what to show, not the model.</li>
           </ul>
         </div>
       </div>
@@ -282,7 +289,9 @@ footer{text-align:center;padding:24px;color:#7A8894;font-size:.82rem}
         <h4>📋 Prompts (prompt templates)</h4>
         <span class="who">Chosen by USER</span>
         <div class="clickme">Click for details…</div>
-        <div class="body">Of the<strong>ready-to-use prompts</strong>, configurable, which the user selects from a host menu.<ul style="margin:8px 0 0 16px">
+        <div class="body">
+          Of the <strong>ready-to-use prompts </strong>, configurable, which the user selects from a host menu.
+          <ul style="margin:8px 0 0 16px">
             <li>Example: “Analyze this pull request according to our standards”</li>
             <li>Example: “Analyze this customer complaint according to our compliance grid”</li>
             <li>Interest: capitalize on the team's good prompts, instead of everyone reinventing their own.</li>
@@ -291,17 +300,18 @@ footer{text-align:center;padding:24px;color:#7A8894;font-size:.82rem}
       </div>
     </div>
     <div class="mcp-detail" style="min-height:0">
-      <strong>The point that differentiates everything: who has the hand.</strong>Tools → the model decides to act · Resources → the application decides what to show · Prompts → the user chooses from a menu. Three primitives, three triggers.</div>
+      <strong>The point that differentiates everything: who has the hand.</strong> Tools → the model decides to act · Resources → the application decides what to show · Prompts → the user chooses from a menu. Three primitives, three triggers.
+    </div>
   </div>
 
   <div class="card">
     <h2>3. The two transports</h2>
     <table class="simple">
       <tr><th>Transportation</th><th>Or ?</th><th>How ?</th><th>Typical case</th></tr>
-      <tr><td><strong>stdio</strong>(standard input/output, standard input/output)</td><td>Local</td><td>The server is a host-initiated process; dialog via system input/output</td><td>Filesystem server on your workstation</td></tr>
-      <tr><td><strong>HTTP+SSE</strong>(HyperText Transfer Protocol + Server-Sent Events, events sent by the server)</td><td>Remote</td><td>Through the network; the server can push events to the client</td><td>Enterprise MCP server, shared by teams</td></tr>
+      <tr><td><strong>stdio </strong> (standard input/output, standard input/output)</td><td>Local</td><td>The server is a host-initiated process; dialog via system input/output</td><td>Filesystem server on your workstation</td></tr>
+      <tr><td><strong>HTTP+SSE </strong> (HyperText Transfer Protocol + Server-Sent Events, events sent by the server)</td><td>Remote</td><td>Through the network; the server can push events to the client</td><td>Enterprise MCP server, shared by teams</td></tr>
     </table>
-    <p class="warn-note">⚠ Remote transport is evolving (“streamable HTTP” variants). Stable mnemonic:<strong>stdio = local · HTTP = remote</strong>.</p>
+    <p class="warn-note">⚠ Remote transport is evolving (“streamable HTTP” variants). Stable mnemonic: <strong>stdio = local · HTTP = remote </strong>.</p>
   </div>
 
   <div class="card">
@@ -324,19 +334,19 @@ serveur.resource("crm://clients/actifs",
   lecture: () =&gt; crm.listeActifs())
 
 serveur.démarrer(transport: stdio)</code></pre>
-    <p style="font-size:.88rem;margin-top:10px">Each<code style="background:#E9F6F3;padding:2px 6px;border-radius:5px">tool</code>= exactly the tool definition from Session 5 (name, description, diagram). Writing<strong>once</strong>→ all your hosts benefit: this is the N+M gain.</p>
+    <p style="font-size:.88rem;margin-top:10px">Each <code style="background:#E9F6F3;padding:2px 6px;border-radius:5px">tool </code> = exactly the tool definition from Session 5 (name, description, diagram). Writing <strong>once </strong> → all your hosts benefit: this is the N+M gain.</p>
   </div>
 </section>
 
 <!-- ============ TAB 3 : QUIZ ============ -->
 <section id="tab-quiz" class="tab-panel">
-  <div class="intro"><strong>Check your achievements</strong>— 4 quick questions. Click on an answer to see the correction immediately.</div>
+  <div class="intro"><strong>Check your achievements </strong> — 4 quick questions. Click on an answer to see the correction immediately.</div>
   <div class="card quizlet" id="quizlet"></div>
 </section>
 
 </main>
 
-<footer>Applied AI — Session 7 · Multi-agents&amp;MCP · Yann Isola · Page 100% offline</footer>
+<footer>Applied AI — Session 7 · Multi-agents &amp; MCP · Yann Isola · Page 100% offline</footer>
 
 <script>
 /* ================= Onglets ================= */
@@ -354,118 +364,118 @@ const AGENTS = {
   chercheur:   {ico:'🔍', name:'Chercheur',    desc:'recherche web, lecture'},
   redacteurA:  {ico:'✍️', name:'Rédacteur A',  desc:'aucun outil'},
   redacteurB:  {ico:'🖋️', name:'Rédacteur B',  desc:'aucun outil'},
-  verificateur:{ico:'🕵️', name:'Vérificateur', desc:'recherche (contre-vérif.)'},
-  publieur:    {ico:'📣', name:'Publieur',     desc:'publication (irréversible !)'},
-  orchestrateur:{ico:'🎛️', name:'Orchestrateur',desc:'décompose · délègue · assemble'},
+  verificateur:{ico:'🕵️', name:'Vérificateur', desc:"research (counter-verification)"},
+  publieur:    {ico:'📣', name:'Publieur',     desc:"publication (irreversible!)"},
+  orchestrateur:{ico:'🎛️', name:'Orchestrateur',desc:"decompose · delegate · assemble"},
   juge:        {ico:'⚖️', name:'Juge',         desc:'compare et tranche'}
 };
 
 /* Emplacements : positions en % du plateau (left, top), rôle attendu */
 const PATTERNS = {
   pipeline: {
-    label:'➡️ Pipeline (chaîne)',
+    label:"➡️ Pipeline (channel)",
     info:[
-      ['Qui décide du flux ?','Le développeur — chemin fixé d\u2019avance (chaîne de montage).'],
-      ['Force','Simple, prévisible, débogable : chaque livrable intermediate est inspectable.'],
-      ['Faiblesse','Rigide : un rejet impose un retour en arrière, que le pipeline pur ne prévoit pas.'],
-      ['Cas type','Traitement de factures : extraction → normalisation → vérification → enregistrement.']
+      ["Who decides the flow?","The developer — path fixed in advance (assembly line)."],
+      ['Force',"Simple, predictable, debuggable: each intermediate deliverable is inspectable."],
+      ['Faiblesse',"Rigid: a rejection requires a step back, which the pure pipeline does not provide for."],
+      ['Cas type',"Invoice processing: extraction → standardization → verification → recording."]
     ],
-    agents:['chercheur','redacteurA','verificateur','publieur'],
+    agents:["researcher",'redacteurA','verificateur','publieur'],
     slots:[
-      {id:'s0', x:2,  y:38, role:'chercheur',   label:'Étape 1 — cherche'},
-      {id:'s1', x:28, y:38, role:'redacteurA',  label:'Étape 2 — rédige'},
-      {id:'s2', x:54, y:38, role:'verificateur',label:'Étape 3 — vérifie'},
-      {id:'s3', x:80, y:38, role:'publieur',    label:'Étape 4 — publie'}
+      {id:'s0', x:2,  y:38, role:"researcher",   label:"Step 1 — search"},
+      {id:'s1', x:28, y:38, role:'redacteurA',  label:"Step 2 — write"},
+      {id:'s2', x:54, y:38, role:'verificateur',label:"Step 3 — check"},
+      {id:'s3', x:80, y:38, role:'publieur',    label:"Step 4 — publish"}
     ],
     wires:[['s0','s1'],['s1','s2'],['s2','s3']],
     run:[
-      {t:'sys', txt:'Mission : « synthèse stablecoins de 500 mots, sourcée, vérifiée, publiée »'},
-      {from:'s0', to:'s1', txt:'5 sources fiables trouvées + extraits cités'},
-      {from:'s1', to:'s2', txt:'brouillon de 500 mots structuré'},
-      {from:'s2', to:'s3', txt:'✅ vérifié : aucune erreur factuelle'},
-      {t:'sys', txt:'✋ Garde-fou : validation humaine avant publication (action irréversible)…'},
-      {t:'sys', txt:'📣 Publieur : synthèse publiée. Pipeline terminé — 3 messages, chemin fixe.'}
+      {t:'sys', txt:"Mission: “stablecoins summary of 500 words, sourced, verified, published”"},
+      {from:'s0', to:'s1', txt:"5 reliable sources found + excerpts cited"},
+      {from:'s1', to:'s2', txt:"structured draft of 500 words"},
+      {from:'s2', to:'s3', txt:"✅ verified: no factual errors"},
+      {t:'sys', txt:"✋ Safeguard: human validation before publication (irreversible action)..."},
+      {t:'sys', txt:"📣 Publisher: published summary. Pipeline completed — 3 messages, fixed path."}
     ],
     runErr:[
-      {t:'sys', txt:'Mission lancée — cette fois le Vérificateur va trouver un problème…'},
-      {from:'s0', to:'s1', txt:'5 sources trouvées (dont une douteuse…)'},
-      {from:'s1', to:'s2', txt:'brouillon de 500 mots'},
-      {from:'s2', to:'s1', err:true, txt:'⛔ REJET : le chiffre du paragraphe 2 contredit la source 3 → retour au Rédacteur'},
-      {from:'s1', to:'s2', txt:'brouillon corrigé (chiffre rectifié, source citée)'},
-      {from:'s2', to:'s3', txt:'✅ vérifié après correction'},
-      {t:'sys', txt:'Leçon : le pipeline pur est linéaire — le retour en arrière doit être PRÉVU par le développeur.'}
+      {t:'sys', txt:"Mission launched — this time the Auditor will find a problem..."},
+      {from:'s0', to:'s1', txt:"5 sources found (including one doubtful…)"},
+      {from:'s1', to:'s2', txt:"500 word draft"},
+      {from:'s2', to:'s1', err:true, txt:"⛔ REJECTION: the figure in paragraph 2 contradicts source 3 → return to Editor"},
+      {from:'s1', to:'s2', txt:"corrected draft (rectified figure, source cited)"},
+      {from:'s2', to:'s3', txt:"✅ checked after correction"},
+      {t:'sys', txt:"Lesson: Pure pipeline is linear — backtracking must be PLANNED for by the developer."}
     ]
   },
   orchestrator: {
-    label:'🎛️ Orchestrateur / exécutants',
+    label:"🎛️ Orchestrator / performers",
     info:[
-      ['Qui décide du flux ?','L\u2019orchestrateur — décomposition décidée À L\u2019EXÉCUTION (chef de projet).'],
-      ['Force','Flexible ; sous-tâches parallélisables ; s\u2019adapte à chaque mission.'],
-      ['Faiblesse','Goulot d\u2019étranglement et point de défaillance unique : s\u2019il décompose mal, tout rate.'],
-      ['Cas type','« Dossier complet sur l\u2019entreprise X » : la décomposition dépend du cas.']
+      ["Who decides the flow?","The orchestrator — decomposition decided AT EXECUTION (project manager)."],
+      ['Force',"Flexible ; parallelizable subtasks; adapts to each mission."],
+      ['Faiblesse',"Bottleneck and single point of failure: if it breaks down poorly, everything fails."],
+      ['Cas type',"“Complete file on company X”: the breakdown depends on the case."]
     ],
-    agents:['orchestrateur','chercheur','redacteurA','verificateur'],
+    agents:['orchestrateur',"researcher",'redacteurA','verificateur'],
     slots:[
-      {id:'o',  x:38, y:6,  role:'orchestrateur', label:'Chef — décompose'},
-      {id:'w1', x:6,  y:58, role:'chercheur',     label:'Exécutant 1'},
-      {id:'w2', x:38, y:58, role:'redacteurA',    label:'Exécutant 2'},
-      {id:'w3', x:70, y:58, role:'verificateur',  label:'Exécutant 3'}
+      {id:'o',  x:38, y:6,  role:'orchestrateur', label:"Chef — breaks down"},
+      {id:'w1', x:6,  y:58, role:"researcher",     label:"Performer 1"},
+      {id:'w2', x:38, y:58, role:'redacteurA',    label:"Performer 2"},
+      {id:'w3', x:70, y:58, role:'verificateur',  label:"Performer 3"}
     ],
     wires:[['o','w1'],['o','w2'],['o','w3']],
     run:[
-      {t:'sys', txt:'Mission reçue. L\u2019orchestrateur décompose : (1) sourcer, (2) rédiger, (3) vérifier.'},
-      {from:'o', to:'w1', txt:'sous-tâche : « trouve 5 sources fiables sur les stablecoins »'},
-      {from:'w1', to:'o', txt:'5 sources livrées'},
-      {from:'o', to:'w2', txt:'sous-tâche : « rédige 500 mots à partir de ces sources »'},
-      {from:'w2', to:'o', txt:'brouillon livré'},
-      {from:'o', to:'w3', txt:'sous-tâche : « vérifie ce brouillon contre les sources »'},
+      {t:'sys', txt:"Mission received. The orchestrator breaks down: (1) source, (2) write, (3) verify."},
+      {from:'o', to:'w1', txt:"subtask: “find 5 reliable sources on stablecoins”"},
+      {from:'w1', to:'o', txt:"5 sources delivered"},
+      {from:'o', to:'w2', txt:"subtask: “write 500 words from these sources”"},
+      {from:'w2', to:'o', txt:"draft delivered"},
+      {from:'o', to:'w3', txt:"subtask: “checks this draft against sources”"},
       {from:'w3', to:'o', txt:'✅ conforme'},
-      {t:'sys', txt:'L\u2019orchestrateur assemble et conclut. 6 messages — tout passe par le chef.'}
+      {t:'sys', txt:"The orchestrator assembles and concludes. 6 messages — everything goes through the boss."}
     ],
     runErr:[
-      {t:'sys', txt:'Même mission — le Vérificateur va signaler un problème.'},
-      {from:'o', to:'w1', txt:'sous-tâche : sourcer'},
-      {from:'w1', to:'o', txt:'5 sources livrées'},
-      {from:'o', to:'w2', txt:'sous-tâche : rédiger'},
-      {from:'w2', to:'o', txt:'brouillon livré'},
-      {from:'o', to:'w3', txt:'sous-tâche : vérifier'},
-      {from:'w3', to:'o', err:true, txt:'⛔ erreur factuelle détectée au paragraphe 2'},
-      {t:'sys', txt:'L\u2019orchestrateur DÉCIDE de la reprise : il réassigne la rédaction avec l\u2019objection jointe.'},
-      {from:'o', to:'w2', txt:'reprise : « corrige le §2, voici l\u2019objection du Vérificateur »'},
-      {from:'w2', to:'o', txt:'brouillon corrigé'},
-      {from:'o', to:'w3', txt:'re-vérification'},
+      {t:'sys', txt:"Same mission — the Auditor will report a problem."},
+      {from:'o', to:'w1', txt:"subtask: source"},
+      {from:'w1', to:'o', txt:"5 sources delivered"},
+      {from:'o', to:'w2', txt:"subtask: write"},
+      {from:'w2', to:'o', txt:"draft delivered"},
+      {from:'o', to:'w3', txt:"subtask: check"},
+      {from:'w3', to:'o', err:true, txt:"⛔ factual error detected in paragraph 2"},
+      {t:'sys', txt:"The orchestrator DECIDES on the resumption: he reassigns the editorial staff with the attached objection."},
+      {from:'o', to:'w2', txt:"repeat: “corrects §2, here is the Verifier’s objection”"},
+      {from:'w2', to:'o', txt:"corrected draft"},
+      {from:'o', to:'w3', txt:"re-check"},
       {from:'w3', to:'o', txt:'✅ conforme'},
-      {t:'sys', txt:'Leçon : ici, personne n\u2019a codé le chemin de reprise — l\u2019orchestrateur l\u2019a décidé à l\u2019exécution.'}
+      {t:'sys', txt:"Lesson: Here, no one coded the recovery path — the orchestrator decided it at runtime."}
     ]
   },
   debate: {
-    label:'⚖️ Débat / consensus',
+    label:"⚖️ Debate / consensus",
     info:[
-      ['Qui décide du flux ?','Le juge (ou un vote) — après des productions INDÉPENDANTES.'],
-      ['Force','Fiabilité par recoupement : deux agents hallucinent rarement pareil. Les divergences = de l\u2019information.'],
-      ['Faiblesse','Coût multiplié par le nombre de débatteurs — à réserver aux décisions à fort enjeu.'],
-      ['Cas type','Validation d\u2019une analyse réglementaire avant envoi au régulateur.']
+      ["Who decides the flow?","The judge (or a vote) — after INDEPENDENT productions."],
+      ['Force',"Cross-check reliability: two agents rarely hallucinate the same. Discrepancies = information."],
+      ['Faiblesse',"Cost multiplied by the number of debaters — to be reserved for high-stakes decisions."],
+      ['Cas type',"Validation of a regulatory analysis before sending to the regulator."]
     ],
     agents:['redacteurA','redacteurB','juge'],
     slots:[
-      {id:'a', x:4,  y:12, role:'redacteurA', label:'Débatteur A'},
-      {id:'b', x:4,  y:64, role:'redacteurB', label:'Débatteur B'},
+      {id:'a', x:4,  y:12, role:'redacteurA', label:"Debater A"},
+      {id:'b', x:4,  y:64, role:'redacteurB', label:"Debater B"},
       {id:'j', x:62, y:38, role:'juge',       label:'Juge — tranche'}
     ],
     wires:[['a','j'],['b','j']],
     run:[
-      {t:'sys', txt:'Question à fort enjeu : « cette clause est-elle conforme à notre politique ? » Deux analyses INDÉPENDANTES.'},
-      {from:'a', to:'j', txt:'analyse A : conforme, sous réserve de la durée de préavis'},
-      {from:'b', to:'j', txt:'analyse B : conforme, sous réserve de la durée de préavis'},
-      {t:'sys', txt:'⚖️ Convergence des deux analyses indépendantes → confiance élevée. Le juge valide.'},
-      {t:'sys', txt:'Coût : 2× les appels. Justifié quand le coût d\u2019une erreur dépasse largement celui des appels.'}
+      {t:'sys', txt:"High-stakes question: “Is this clause consistent with our policy?” » Two INDEPENDENT analyses."},
+      {from:'a', to:'j', txt:"analysis A: compliant, subject to the notice period"},
+      {from:'b', to:'j', txt:"analysis B: compliant, subject to the notice period"},
+      {t:'sys', txt:"⚖️ Convergence of the two independent analyzes → high confidence. The judge validates."},
+      {t:'sys', txt:"Cost: 2x calls. Justified when the cost of an error far exceeds the cost of appeals."}
     ],
     runErr:[
-      {t:'sys', txt:'Même question — cette fois les analyses DIVERGENT.'},
+      {t:'sys', txt:"Same question — this time the analyzes DIVERGE."},
       {from:'a', to:'j', txt:'analyse A : clause conforme'},
-      {from:'b', to:'j', err:true, txt:'analyse B : ⛔ clause NON conforme (plafond de responsabilité)'},
-      {t:'sys', txt:'⚖️ Divergence détectée. Le juge n\u2019invente pas : il ESCALADE à l\u2019humain avec les deux argumentaires.'},
-      {t:'sys', txt:'Leçon : la divergence n\u2019est pas un échec — c\u2019est un détecteur d\u2019incertitude. C\u2019est exactement ce qu\u2019on achète.'}
+      {from:'b', to:'j', err:true, txt:"analysis B: ⛔ NON-compliant clause (liability ceiling)"},
+      {t:'sys', txt:"⚖️ Divergence detected. The judge is not inventing: he is CLIMBING the human with the two arguments."},
+      {t:'sys', txt:"Lesson: Divergence is not a failure — it is an uncertainty detector. This is exactly what we buy."}
     ]
   }
 };
@@ -492,7 +502,7 @@ function renderPatternInfo(){
 
 function renderPalette(){
   const p = PATTERNS[currentPattern];
-  palette.innerHTML = '<div class="palette-label">Agents disponibles — glissez-les sur le plateau</div>';
+  palette.innerHTML = "<div class=\"palette-label\">Agents available — drag them onto the board</div>";
   p.agents.forEach(aid=>{
     const a = AGENTS[aid];
     const chip = document.createElement('div');
@@ -543,7 +553,7 @@ function fillSlot(d, sl){
     d.innerHTML = `<div class="placed-agent"><span class="ico">${a.ico}</span><strong>${a.name}</strong><span style="font-size:.62rem;color:#5A6B7A">${sl.label}</span></div>`;
   } else {
     d.classList.remove('filled');
-    d.innerHTML = `<span class="role">${sl.label}</span><span class="hint">déposez ici : ${AGENTS[sl.role].name}</span>`;
+    d.innerHTML = `<span class="role">${sl.label}</span><span class="hint">drop here: ${AGENTS[sl.role].name}</span>`;
   }
 }
 
@@ -551,13 +561,13 @@ function tryPlace(sl, aid){
   if(animating) return;
   if(!aid || !AGENTS[aid]) return;
   if(aid !== sl.role){
-    setStatus(`❌ ${AGENTS[aid].name} n'est pas fait pour ce rôle (« ${sl.label} »). Indice : lisez le pointillé. Rappel : chaque agent a SA mission — séparation des responsabilités !`, 'warn');
+    setStatus(`❌ ${AGENTS[aid].name} is not made for this role (“ ${sl.label} "). Hint: read the dotted line. Reminder: each agent has HIS mission — separation of responsibilities!`, 'warn');
     return;
   }
   // retirer l'agent d'un autre slot éventuel
   Object.keys(placements).forEach(k=>{ if(placements[k]===aid) delete placements[k]; });
   placements[sl.id] = aid;
-  setStatus(`✅ ${AGENTS[aid].name} placé — ${sl.label}.`, 'ok');
+  setStatus(`✅ ${AGENTS[aid].name} place - ${sl.label}.`, 'ok');
   renderPalette();
   renderBoard();
 }
@@ -590,7 +600,7 @@ function updateControls(){
   const complete = p.slots.every(sl=>placements[sl.id]);
   btnRun.disabled = !complete || animating;
   btnErr.disabled = !complete || animating;
-  if(complete && !animating) setStatus('🏗️ Équipe au complet — lancez l\u2019animation !', 'ok');
+  if(complete && !animating) setStatus("🏗️ Full team — start the fun!", 'ok');
 }
 
 function setStatus(msg, cls){
@@ -666,7 +676,7 @@ async function runSequence(seq){
       await new Promise(r=>setTimeout(r, 250));
     }
   }
-  log('— ✅ Fin de la simulation.', 'sysline');
+  log("— ✅ End of simulation.", 'sysline');
   animating = false;
   updateControls();
 }
@@ -678,7 +688,7 @@ document.getElementById('btnReset').addEventListener('click', ()=>{
   if(animating) return;
   placements = {};
   journal.innerHTML = '';
-  setStatus('Plateau réinitialisé — replacez les agents.', '');
+  setStatus("Board reset — replace agents.", '');
   renderPalette(); renderBoard();
 });
 
@@ -687,7 +697,7 @@ document.getElementById('btnAuto').addEventListener('click', ()=>{
   const p = PATTERNS[currentPattern];
   placements = {};
   p.slots.forEach(sl=>placements[sl.id]=sl.role);
-  setStatus('✨ Placement automatique effectué — observez qui va où, puis lancez.', 'ok');
+  setStatus("✨ Automatic placement done — watch who goes where, then throw.", 'ok');
   renderPalette(); renderBoard();
 });
 
@@ -699,7 +709,7 @@ document.getElementById('patternPicker').querySelectorAll('button').forEach(b=>{
     currentPattern = b.dataset.pattern;
     placements = {};
     journal.innerHTML = '';
-    setStatus('Nouveau patron sélectionné — placez les agents.', '');
+    setStatus("New boss selected — place agents.", '');
     renderPatternInfo(); renderPalette(); renderBoard();
   });
 });
@@ -708,21 +718,21 @@ window.addEventListener('resize', ()=>drawWires());
 
 /* ================= MCP explorer ================= */
 const MCP_DETAILS = {
-  host: `<h4>🖥️ HÔTE (host) — votre application</h4>
-    C'est l'application où <strong>vit le modèle</strong> : Claude Desktop, un IDE (Integrated Development Environment, environnement de développement intégré), votre application NewsRoom…
-    <ul><li>Il <strong>décide quels serveurs brancher</strong> et applique les autorisations.</li>
-    <li>Il contient un client MCP <em>par serveur connecté</em> (3 serveurs = 3 clients).</li>
-    <li>Analogie : l'hôte est <strong>l'ordinateur</strong> dans lequel on branche les périphériques USB.</li></ul>`,
-  client: `<h4>🔌 CLIENT MCP — le connecteur</h4>
-    Composant <strong>à l'intérieur de l'hôte</strong> qui gère la connexion avec <strong>UN</strong> serveur (relation 1 ↔ 1).
-    <ul><li>Il transmet les appels d'outils du modèle vers le serveur et rapporte les résultats.</li>
-    <li>Il découvre les capacités du serveur (liste des tools, resources, prompts).</li>
-    <li>Analogie : le client est <strong>le port USB</strong>.</li></ul>`,
-  server: `<h4>🧰 SERVEUR MCP — le fournisseur de capacités</h4>
-    Le programme qui <strong>expose</strong> des Tools, Resources et Prompts. Exemple : le serveur « GitHub » expose <code style="background:#1A2230;color:#7FD6C8;padding:2px 6px;border-radius:5px">créer_issue</code>, <code style="background:#1A2230;color:#7FD6C8;padding:2px 6px;border-radius:5px">lire_fichier</code>…
-    <ul><li>⚠️ Piège n°1 : « serveur » ≠ datacenter — c'est souvent un <strong>petit programme local</strong> de quelques centaines de lignes. Le mot désigne un <em>rôle</em> (celui qui fournit).</li>
-    <li>⚠️ Piège n°2 : le serveur <strong>ne contient pas de modèle d'IA</strong> — l'intelligence reste côté hôte.</li>
-    <li>Analogie : le serveur est <strong>le périphérique</strong> qu'on branche.</li></ul>`
+  host: `<h4>🖥️ HOST — your application</h4>
+This is the application where <strong> lives the model </strong> : Claude Desktop, an IDE (Integrated Development Environment), your NewsRoom application…
+<ul><li>It <strong>decides which servers to plug into </strong> and applies permissions.</li>
+<li>It contains one MCP client <em>per connected server </em> (3 servers = 3 clients).</li>
+<li>Analogy: the host is <strong>the computer </strong> into which we plug the USB devices.</li></ul>`,
+  client: `<h4>🔌 MCP CLIENT — the connector</h4>
+<strong> component inside the host </strong> which manages the connection with <strong>UN </strong> server (relationship 1 ↔ 1).
+<ul><li>It forwards tool calls from the model to the server and reports the results.</li>
+<li>It discovers the server's capabilities (list of tools, resources, prompts).</li>
+<li>Analogy: The client is <strong>the USB port </strong>.</li></ul>`,
+  server: `<h4>🧰 MCP SERVER — the capacity provider</h4>
+The program that <strong>exposes </strong> of Tools, Resources and Prompts. Example: the “GitHub” server exposes <code style="background:#1A2230;color:#7FD6C8;padding:2px 6px;border-radius:5px">create_issue </code>, <code style="background:#1A2230;color:#7FD6C8;padding:2px 6px;border-radius:5px">read_file </code>…
+<ul><li>⚠️ Trap #1: “server” ≠ datacenter — it’s often a <strong>small local program </strong> of a few hundred lines. The word designates a <em>role </em> (the one who provides).</li>
+<li>⚠️ Pitfall #2: Server <strong> does not contain an IA </strong> model — intelligence remains on the host side.</li>
+<li>Analogy: the server is <strong>the device </strong> that we plug in.</li></ul>`
 };
 document.querySelectorAll('.mcp-box').forEach(box=>{
   box.addEventListener('click', e=>{
@@ -738,22 +748,22 @@ document.querySelectorAll('.prim-card').forEach(c=>{
 
 /* ================= Mini-quiz ================= */
 const QUIZ = [
-  {q:"Dans le patron orchestrateur/exécutants, qui décide de la décomposition de la mission ?",
-   opts:["Le développeur, dans le code, avant l'exécution","L'orchestrateur, à l'exécution","Chaque exécutant, pour sa partie","L'utilisateur final, à chaque étape"],
+  {q:"In the orchestrator/executors boss, who decides on the breakdown of the mission?",
+   opts:["The developer, in the code, before execution","The orchestrator, at execution","Each performer, for his part","The end user, at every step"],
    good:1,
-   expl:"C'est LA différence avec le pipeline : pipeline = chemin fixé d'avance par le développeur ; orchestrateur = décomposition décidée dynamiquement par un agent."},
-  {q:"MCP (Model Context Protocol) résout quel problème ?",
-   opts:["La lenteur des modèles de langage","Le coût des appels d'API (Application Programming Interface)","Les N×M intégrations sur mesure entre modèles et outils","L'hallucination des modèles"],
+   expl:"This is THE difference with the pipeline: pipeline = path fixed in advance by the developer; orchestrator = decomposition dynamically decided by an agent."},
+  {q:"MCP (Model Context Protocol) solves what problem?",
+   opts:["The slowness of language models","The cost of API (Application Programming Interface) calls","N×M tailor-made integrations between models and tools","The hallucination of models"],
    good:2,
-   expl:"Sans standard : N modèles × M outils = N×M intégrations à coder et maintenir. Avec MCP : N+M connecteurs. D'où l'analogie « USB de l'IA »."},
-  {q:"Un serveur MCP…",
-   opts:["contient obligatoirement un modèle d'IA","tourne forcément dans un datacenter","expose des Tools, Resources et Prompts — c'est un rôle, souvent un petit programme local","remplace le tool calling de la Session 5"],
+   expl:"Without standards: N models × M tools = N×M integrations to code and maintain. With MCP: N+M connectors. Hence the “USB of AI” analogy."},
+  {q:"An MCP server…",
+   opts:["must contain an AI model","necessarily runs in a data center","exposes Tools, Resources and Prompts — this is a role, often a small local program","replaces the tool calling of Session 5"],
    good:2,
-   expl:"Deux pièges déjoués : « serveur » = rôle de fournisseur (souvent un petit script local, transport stdio), et l'intelligence reste côté hôte. MCP ne remplace pas le tool calling : il le standardise."},
-  {q:"Quelle est la différence entre un Tool et une Resource MCP ?",
-   opts:["Le Tool est payant, la Resource gratuite","Le Tool est invoqué par le modèle (action) ; la Resource est contrôlée par l'application (donnée en lecture)","La Resource fonctionne uniquement à distance","Aucune différence"],
+   expl:"Two traps avoided: “server” = provider role (often a small local script, stdio transport), and the intelligence remains on the host side. MCP does not replace tool calling: it standardizes it."},
+  {q:"What is the difference between a Tool and an MCP Resource?",
+   opts:["The Tool is paid, the Resource is free","The Tool is invoked by the model (action); the Resource is controlled by the application (read data)","The Resource only works remotely","No difference"],
    good:1,
-   expl:"Tout tient au déclencheur : Tools → le modèle décide · Resources → l'application décide · Prompts → l'utilisateur choisit. Même donnée, contrôle différent — et en production, le contrôle est toute la question."}
+   expl:"It's all about the trigger: Tools → the model decides · Resources → the application decides · Prompts → the user chooses. Same data, different control — and in production, control is the whole point."}
 ];
 const quizlet = document.getElementById('quizlet');
 QUIZ.forEach((item,i)=>{
@@ -787,7 +797,7 @@ QUIZ.forEach((item,i)=>{
 renderPatternInfo();
 renderPalette();
 renderBoard();
-setStatus('Glissez les agents dans les emplacements en pointillés — ou utilisez « ✨ Placement automatique ».', '');
+setStatus("Drag agents into the dotted locations — or use “✨Autoplace”.", '');
 </script>
 </body>
 </html>

@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
+const { extractLiterals } = require('../scripts/js-literals.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
@@ -43,6 +45,36 @@ function extractBodyText(html) {
     .trim();
 }
 
+function extractScripts(html) {
+  return [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
+}
+
+function learnerFacingScriptText(script) {
+  const learnerWords = /^(?:bonjour|salut|merci|proche|choisi|choisie|indice|bravo|vrai|faux|suivant|reprendre|rejouer|terminé|chien|chiens)$/i;
+  return extractLiterals(script)
+    .map(literal => literal.value.replace(/<[^>]+>/g, ' ').trim())
+    .filter(value => learnerWords.test(value)
+      || /\s|<[^>]+>/.test(value)
+      || (value.length >= 4 && /[àâçéèêëîïôùûüÿœ]/i.test(value) && !/^[\w.:#%-]+$/u.test(value)))
+    .join(' ');
+}
+
+test('JavaScript literal inspection is AST-aware and excludes comments, keys, selectors, events, and interpolation', () => {
+  const source = `
+    // "commentaire français"
+    const icon = "🤖";
+    const state = { "clé-technique": "Bonjour tout le monde" };
+    document.querySelector("#identifiant").addEventListener("click", () => {
+      output.innerHTML = \`Réponse pour \${state.value}\`;
+    });
+  `;
+  assert.deepEqual(extractLiterals(source).map(item => item.value), [
+    '🤖',
+    'Bonjour tout le monde',
+    'Réponse pour ',
+  ]);
+});
+
 test('canonical English mirrors 30 French sessions with five supports and translated sources', () => {
   const routes = sessionPaths('canonical/en');
   assert.equal(routes.length, 150);
@@ -51,7 +83,26 @@ test('canonical English mirrors 30 French sessions with five supports and transl
     const html = read(relativePath);
     assert.match(html, /<html\b[^>]*\blang=["']en["']/i, `${relativePath} is not lang=en`);
     assert.match(html, /hreflang=["']fr["']/i, `${relativePath} lacks a reciprocal French link`);
-    assert.doesNotMatch(extractBodyText(html), /\b(?:Retour au programme|Guide du professeur|Exercices corrigés|Vérification rapide|Débutant|Intermédiaire|Avancé)\b/i, `${relativePath} retains a French UI/body marker`);
+    assert.doesNotMatch(
+      extractBodyText(html),
+      /\b(?:Retour au programme|Guide du professeur|Exercices corrigés|Vérification rapide|Débutant|Intermédiaire|Avancé|Aux étapes|Pour l'instructeur|Version sans écran|Version avec écrans|Un mini-procès|Un workflow enchaîne|Bonne nouvelle|n'existe pas dans)\b/i,
+      `${relativePath} retains a French UI/body marker`,
+    );
+    assert.doesNotMatch(html, /\b(?:isartificial|wrongwith)\b/i, `${relativePath} contains a known lost-whitespace defect`);
+    assert.doesNotMatch(
+      html,
+      /[A-Za-z](?:<\/(?:strong|em|code|b|i)>|<(?:strong|em|code|b|i)>)[A-Za-z]/,
+      `${relativePath} loses whitespace at an inline prose tag`,
+    );
+    const scripts = extractScripts(html);
+    for (const script of scripts) {
+      assert.doesNotThrow(() => new vm.Script(script), `${relativePath} contains invalid JavaScript`);
+    }
+    assert.doesNotMatch(
+      scripts.map(learnerFacingScriptText).join(' '),
+      /\b(?:avec|pour|dans|sur|vous|votre|cette|sont|peut|doit|alors|parce|détection|réponse|indice|bravo|vrai|faux|suivant|reprendre|rejouer|terminé|exemples?|véhicules?|modèles?|données|jamais|raté|chien|chiens|pas|proche|choisi|scientifiques?|chercheurs?|atomes?|petits?|bonne|méthode|adaptée|encore|fonctionne)\b/i,
+      `${relativePath} retains learner-facing French in JavaScript`,
+    );
   }
 
   for (const level of LEVELS) {

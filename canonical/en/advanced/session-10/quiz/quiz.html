@@ -123,8 +123,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Mock exam — Advanced Level, Session 10</h1>
-<h1>« Mock exam&amp;final project »</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Format:</strong>30 MCQs (MCQ = Multiple Choice Questionnaire), exam conditions — only one correct answer per question<strong>Duration :</strong>45 minutes (i.e. 90 seconds per question, the actual pace of the exam ⚠)<strong>Threshold :</strong>22/30 (≈ 72%, aligned with the certification threshold ⚠)<strong>Weighting by domain (aligned with the official exam ⚠):</strong></p>
+<h1>« Mock exam &amp; final project »</h1>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Format:</strong> 30 MCQs (MCQ = Multiple Choice Questionnaire), exam conditions — only one correct answer per question
+<strong>Duration :</strong> 45 minutes (i.e. 90 seconds per question, the actual pace of the exam ⚠)
+<strong>Threshold :</strong> 22/30 (≈ 72%, aligned with the certification threshold ⚠)
+<strong>Weighting by domain (aligned with the official exam ⚠):</strong></p>
 <table>
 <thead>
 <tr>
@@ -135,40 +139,40 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </thead>
 <tbody>
 <tr>
-<td>D1 — Architecture&amp;agent orchestration</td>
+<td>D1 — Architecture &amp; agent orchestration</td>
 <td>27 %</td>
 <td>Q1–Q8 (8)</td>
 </tr>
 <tr>
-<td>D2 — Tool design&amp;MCP integration</td>
+<td>D2 — Tool design &amp; MCP integration</td>
 <td>18 %</td>
 <td>Q9–Q13 (5)</td>
 </tr>
 <tr>
-<td>D3 — Configuration&amp;workflows Claude Code</td>
+<td>D3 — Configuration &amp; workflows Claude Code</td>
 <td>20 %</td>
 <td>Q14–Q19 (6)</td>
 </tr>
 <tr>
-<td>D4 — Prompt engineering&amp;structured output</td>
+<td>D4 — Prompt engineering &amp; structured output</td>
 <td>20 %</td>
 <td>Q20–Q25 (6)</td>
 </tr>
 <tr>
-<td>D5 — Context management&amp;reliability</td>
+<td>D5 — Context management &amp; reliability</td>
 <td>15 %</td>
 <td>Q26–Q30 (5)</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>⚠ <strong>Volatility:</strong>The exam format (60 questions, 90 minutes, threshold 720/1000 ≈ 72%), domain weightings and API behaviors described reflect the documentation at the time of writing. Check the official Anthropic certification page before booking the exam.</p>
+<p>⚠ <strong>Volatility:</strong> The exam format (60 questions, 90 minutes, threshold 720/1000 ≈ 72%), domain weightings and API behaviors described reflect the documentation at the time of writing. Check the official Anthropic certification page before booking the exam.</p>
 </blockquote>
 <blockquote>
-<p><strong>Instructions for use:</strong>take this mock exam<strong>in real conditions</strong>— timer started, no documentation, all questions answered (no penalty for a wrong answer). Then correct with the explanations, and report the score by domain in the preparation dashboard (session web page).</p>
+<p><strong>Instructions for use:</strong> take this mock exam <strong>in real conditions </strong> — timer started, no documentation, all questions answered (no penalty for a wrong answer). Then correct with the explanations, and report the score by domain in the preparation dashboard (session web page).</p>
 </blockquote>
 <hr>
-<h2>Domain 1 — Architecture&amp;agent orchestration (Q1–Q8)</h2>
+<h2>Domain 1 — Architecture &amp; agent orchestration (Q1–Q8)</h2>
 <div class="quiz-question" data-q="1" data-answer="B">
   <h3>Q1 — Single agent or orchestrator?</h3>
   <p>A fintech company builds a support assistant that must: (1) answer questions about fees, (2) analyze PDF statements for anomalies, (3) write regulatory complaint letters. Each capability requires a lengthy system prompt and different tools. A single agent begins to confuse the instructions. Which architectural evolution is most justified?</p>
@@ -192,17 +196,17 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q1" value="D" id="q1_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">Increase<code>max_tokens</code>and upgrade to the most powerful model available</span>
+      <span class="quiz-text">Increase <code>max_tokens </code> and upgrade to the most powerful model available</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The symptom described – instructions which contaminate each other between heterogeneous capacities – is the canonical signal of division. The orchestrator-router isolates each specialty: short and clean prompt, minimal tools, testability by agent. A worsens the contamination (even longer prompt). C (consensus) responds to a problem of reliability of the same task, not heterogeneity of tasks. D treats the symptom, not the cause: the power of the model does not replace the separation of responsibilities.</p>
+    <p><strong>Answer: B.</strong> The symptom described – instructions which contaminate each other between heterogeneous capacities – is the canonical signal of division. The orchestrator-router isolates each specialty: short and clean prompt, minimal tools, testability by agent. A worsens the contamination (even longer prompt). C (consensus) responds to a problem of reliability of the same task, not heterogeneity of tasks. D treats the symptom, not the cause: the power of the model does not replace the separation of responsibilities.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="2" data-answer="B">
   <h3>Q2 — Context isolation of subagents</h3>
-  <p>A document retrieval agent launches 4 sub-agents in parallel, each exploring a different source, then synthesizes their reports. What is the benefit<strong>main</strong>of this architecture compared to a single agent who would explore the 4 sources sequentially?</p>
+  <p>A document retrieval agent launches 4 sub-agents in parallel, each exploring a different source, then synthesizes their reports. What is the benefit <strong>main </strong> of this architecture compared to a single agent who would explore the 4 sources sequentially?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -227,13 +231,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Context isolation is the central architectural benefit: the thousands of exploration tokens (pages read, dead ends, attempts) remain in the context of each sub-agent and never clutter that of the orchestrator, who reasons on dense syntheses. A is wrong — the total cost is often<em>superior</em>(4 contexts instead of one); we pay in tokens what we gain in quality and latency. This is false: a single agent can also call different models per request. D is false: parallelization does not provide any determinism.</p>
+    <p><strong>Answer: B.</strong> Context isolation is the central architectural benefit: the thousands of exploration tokens (pages read, dead ends, attempts) remain in the context of each sub-agent and never clutter that of the orchestrator, who reasons on dense syntheses. A is wrong — the total cost is often <em>superior </em> (4 contexts instead of one); we pay in tokens what we gain in quality and latency. This is false: a single agent can also call different models per request. D is false: parallelization does not provide any determinism.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="3" data-answer="B">
   <h3>Q3 — Consensus pattern</h3>
-  <p>In which case is the pattern “N agents evaluate independently, then vote/aggregate”?<strong>better</strong>justified?</p>
+  <p>In which case is the pattern “N agents evaluate independently, then vote/aggregate”? <strong>better </strong> justified?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -258,7 +262,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The consensus multiplies the cost by N; it is only justified when the cost of an error greatly exceeds the additional cost of inference, typically high-stakes decisions with an element of judgment. Described workflow, not consensus. C and D are the opposite of reality: consensus increases latency and cost.</p>
+    <p><strong>Answer: B.</strong> The consensus multiplies the cost by N; it is only justified when the cost of an error greatly exceeds the additional cost of inference, typically high-stakes decisions with an element of judgment. Described workflow, not consensus. C and D are the opposite of reality: consensus increases latency and cost.</p>
 
   </div>
 </div>
@@ -289,7 +293,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Routing is a classification: closed, high volume task, where latency and cost dominate. A simple call with constrained output on a fast model is the right tool. A is a classic exam anti-pattern: deploying an agentic loop where a call is enough. C throws the necessary semantic capacity (the tickets are in natural language). D is expensive and non-deterministic over-engineering.</p>
+    <p><strong>Answer: B.</strong> Routing is a classification: closed, high volume task, where latency and cost dominate. A simple call with constrained output on a fast model is the right tool. A is a classic exam anti-pattern: deploying an agentic loop where a call is enough. C throws the necessary semantic capacity (the tickets are in natural language). D is expensive and non-deterministic over-engineering.</p>
 
   </div>
 </div>
@@ -320,7 +324,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The architectural principle: human friction is placed at the point of no return, proportionate to the risk (amount threshold). Destroyed the usefulness of the agent (each read validated by hand). It comes too late for irreversible action — the audit completes but does not replace approval. D confuses instruction and guarantee: a prompt is never a guarantee of execution; only the code (approval gate) is one.</p>
+    <p><strong>Answer: B.</strong> The architectural principle: human friction is placed at the point of no return, proportionate to the risk (amount threshold). Destroyed the usefulness of the agent (each read validated by hand). It comes too late for irreversible action — the audit completes but does not replace approval. D confuses instruction and guarantee: a prompt is never a guarantee of execution; only the code (approval gate) is one.</p>
 
   </div>
 </div>
@@ -351,7 +355,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Graceful degradation pattern: partial results preserved, targeted retry with backoff (backoff = increasing wait between attempts), and transparency on the gap if the failure persists — the summary says what it does not cover. A wastes 5 successes. B produces a falsely exhaustive synthesis: it is the worst choice in terms of reliability (invisible gap). D degrades the experience for a partial and recoverable failure.</p>
+    <p><strong>Answer: C.</strong> Graceful degradation pattern: partial results preserved, targeted retry with backoff (backoff = increasing wait between attempts), and transparency on the gap if the failure persists — the summary says what it does not cover. A wastes 5 successes. B produces a falsely exhaustive synthesis: it is the worst choice in terms of reliability (invisible gap). D degrades the experience for a partial and recoverable failure.</p>
 
   </div>
 </div>
@@ -382,14 +386,14 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The sustainable state lives<strong>out</strong>context (database, session store) in structured form; upon recovery, we reinject the minimum useful amount. A works but explodes in tokens and latency over the steps — and ends up saturating the window. This is a fundamental factual error: the API is stateless, the model does not “remember” anything between two calls. D externalizes to the user what the architecture must guarantee.</p>
+    <p><strong>Answer: B.</strong> The sustainable state lives <strong>out </strong> context (database, session store) in structured form; upon recovery, we reinject the minimum useful amount. A works but explodes in tokens and latency over the steps — and ends up saturating the window. This is a fundamental factual error: the API is stateless, the model does not “remember” anything between two calls. D externalizes to the user what the architecture must guarantee.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="8" data-answer="C">
   <h3>Q8 — Workflow or agent?</h3>
-  <p>Which of these four tasks warrants<strong>autonomous agentic loop</strong>(the agent decides its next actions) rather than a workflow with fixed steps?</p>
-<h2>Domain 2 — Tool design&amp;MCP integration (Q9–Q13)</h2>
+  <p>Which of these four tasks warrants <strong>autonomous agentic loop </strong> (the agent decides its next actions) rather than a workflow with fixed steps?</p>
+<h2>Domain 2 — Tool design &amp; MCP integration (Q9–Q13)</h2>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -414,7 +418,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Decision rule: if the path is known in advance → workflow (deterministic, cheaper, testable); if the path depends on intermediate discoveries → agent. The breakdown diagnosis is the agent's textbook case: it is impossible to script the steps in advance. A, B and D are fixed-stage pipelines — deploying an agent there is over-engineering that is punished by review.</p>
+    <p><strong>Answer: C.</strong> Decision rule: if the path is known in advance → workflow (deterministic, cheaper, testable); if the path depends on intermediate discoveries → agent. The breakdown diagnosis is the agent's textbook case: it is impossible to script the steps in advance. A, B and D are fixed-stage pipelines — deploying an agent there is over-engineering that is punished by review.</p>
 
   </div>
 </div>
@@ -431,7 +435,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q9" value="B" id="q9_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Rewrite the<strong>descriptions</strong>tools: specific use cases, when to use it AND when not to use it, explicit distinctions between related tools</span>
+      <span class="quiz-text">Rewrite the <strong>descriptions </strong> tools: specific use cases, when to use it AND when not to use it, explicit distinctions between related tools</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q9" value="C" id="q9_C">
@@ -445,7 +449,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The tool description is the selection prompt: the model chooses based on descriptions, not implementations. Production quality descriptions include scope, contraindications (“do not use for…”) and distinctions between similar tools. It costs a lot to get around a specification defect. C reduces variance but not semantic confusion. D adds error surface instead of removing it.</p>
+    <p><strong>Answer: B.</strong> The tool description is the selection prompt: the model chooses based on descriptions, not implementations. Production quality descriptions include scope, contraindications (“do not use for…”) and distinctions between similar tools. It costs a lot to get around a specification defect. C reduces variance but not semantic confusion. D adds error surface instead of removing it.</p>
 
   </div>
 </div>
@@ -462,7 +466,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q10" value="B" id="q10_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Tool =<code>rechercher(requête)</code>(parameter action, triggered by the model); Resource = content of a document identified by URI, loaded in the context; Prompt = reusable template “summarizes this document for a client”</span>
+      <span class="quiz-text">Tool = <code>rechercher(requête)</code> (parameter action, triggered by the model); Resource = content of a document identified by URI, loaded in the context; Prompt = reusable template “summarizes this document for a client”</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q10" value="C" id="q10_C">
@@ -476,13 +480,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The canonical separation:<strong>tools</strong>= actions that can be invoked by the model with parameters (search, write);<strong>resources</strong>= contents addressable by URI (URI = Uniform Resource Identifier) ​​that the application loads in the context, for reading;<strong>prompt</strong>= reusable interaction templates exposed to the user. D exactly reverse the first two. This is false: the three primitives have different control cycles (model / application / user).</p>
+    <p><strong>Answer: B.</strong> The canonical separation: <strong>tools </strong> = actions that can be invoked by the model with parameters (search, write); <strong>resources </strong> = contents addressable by URI (URI = Uniform Resource Identifier) ​​that the application loads in the context, for reading; <strong>prompt </strong> = reusable interaction templates exposed to the user. D exactly reverse the first two. This is false: the three primitives have different control cycles (model / application / user).</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="11" data-answer="B">
   <h3>Q11 — Granularity of tools</h3>
-  <p>An internal MCP server exposes 22 tools, including<code>get_client_name</code>, <code>get_client_email</code>, <code>get_client_phone</code>, <code>get_client_address</code>… The agent makes multiple calls and saturates his context. Which redesign is best?</p>
+  <p>An internal MCP server exposes 22 tools, including <code>get_client_name </code>, <code>get_client_email </code>, <code>get_client_phone </code>, <code>get_client_address </code>… The agent makes multiple calls and saturates his context. Which redesign is best?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -493,7 +497,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q11" value="B" id="q11_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Consolidate into task-oriented tools — e.g. ex.<code>get_client_profile(client_id, champs?)</code>— which return in one call what the agent consumed in four</span>
+      <span class="quiz-text">Consolidate into task-oriented tools — e.g. ex. <code>get_client_profile(client_id, champs?)</code> — which return in one call what the agent consumed in four</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q11" value="C" id="q11_C">
@@ -503,11 +507,11 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q11" value="D" id="q11_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">Create a unique tool<code>do_anything(action, params)</code>totally generic</span>
+      <span class="quiz-text">Create a unique tool <code>do_anything(action, params)</code> totally generic</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Granularity is conceived from the point of view of<strong>agent task</strong>, not the structure of the underlying API: a tool = an intention. Consolidation reduces back and forth, tokens and opportunities for error. A does not solve the structural problem. C trades over-granularity against the risk of data injection and destruction. D destroys the value of the typed schema: the model no longer has any guidance on possible actions.</p>
+    <p><strong>Answer: B.</strong> Granularity is conceived from the point of view of <strong>agent task </strong>, not the structure of the underlying API: a tool = an intention. Consolidation reduces back and forth, tokens and opportunities for error. A does not solve the structural problem. C trades over-granularity against the risk of data injection and destruction. D destroys the value of the typed schema: the model no longer has any guidance on possible actions.</p>
 
   </div>
 </div>
@@ -538,14 +542,14 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: A.</strong>stdio (stdio = standard input/output, standard process input/output): local server, subprocess, minimal latency, security by local isolation — perfect for workstation tooling. Streamable HTTP: remote server, shared between clients, with authentication layer (e.g. OAuth) — perfect for the business. B is a fashion reflex, not an architect’s. This is false by definition of stdio. D is false: MCP primitives are transport independent. ⚠ The exact names of transports evolve with the MCP specification — check the current version.</p>
+    <p><strong>Answer: A.</strong> stdio (stdio = standard input/output, standard process input/output): local server, subprocess, minimal latency, security by local isolation — perfect for workstation tooling. Streamable HTTP: remote server, shared between clients, with authentication layer (e.g. OAuth) — perfect for the business. B is a fashion reflex, not an architect’s. This is false by definition of stdio. D is false: MCP primitives are transport independent. ⚠ The exact names of transports evolve with the MCP specification — check the current version.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="13" data-answer="B">
   <h3>Q13 — Tool errors: who should see them?</h3>
-  <p>A tool<code>reserver_salle</code>fails because the room is already taken. What design allows the agent to<strong>to recover</strong>instead of failing?</p>
-<h2>Domain 3 — Configuration&amp;workflows Claude Code (Q14–Q19)</h2>
+  <p>A tool <code>reserver_salle </code> fails because the room is already taken. What design allows the agent to <strong>to recover </strong> instead of failing?</p>
+<h2>Domain 3 — Configuration &amp; workflows Claude Code (Q14–Q19)</h2>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -566,17 +570,17 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q13" value="D" id="q13_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">Return<code>succès: true</code>with an internal note, so that the conversation remains fluid</span>
+      <span class="quiz-text">Return <code>succès: true </code> with an internal note, so that the conversation remains fluid</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Tool error is a<strong>reasoning data</strong>: returned in the result (error field or<code>is_error</code>), formulated in an actionable way, it allows the agent to replan (propose room A). Transforms a recoverable business hazard into a technical failure. C lets the model hallucinate a success or a cause. D is the worst case: lying to the model guarantees a final confidently false answer.</p>
+    <p><strong>Answer: B.</strong> Tool error is a <strong>reasoning data </strong> : returned in the result (error field or <code>is_error </code>), formulated in an actionable way, it allows the agent to replan (propose room A). Transforms a recoverable business hazard into a technical failure. C lets the model hallucinate a success or a cause. D is the worst case: lying to the model guarantees a final confidently false answer.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="14" data-answer="B">
-  <h3>Q14 — Role of<a href="http://CLAUDE.md">CLAUDE.md</a></h3>
-  <p>What should the file contain first?<code>CLAUDE.md</code>at the root of a repository for a team of 12 developers?</p>
+  <h3>Q14 — Role of <a href="http://CLAUDE.md">CLAUDE.md</a></h3>
+  <p>What should the file contain first? <code>CLAUDE.md </code> at the root of a repository for a team of 12 developers?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -601,7 +605,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong> <code>CLAUDE.md</code>is loaded automatically in the context at each session: each line costs tokens at each interaction. We put the<strong>operational contract</strong>that the agent cannot guess by reading the code — exact commands (<code>make test-unit</code>, not “run the tests”), conventions, dangerous areas. A and D dilute the signal and inflate the cost. C duplicates a document written for another audience with another level of detail.</p>
+    <p><strong>Answer: B.</strong> <code>CLAUDE.md </code> is loaded automatically in the context at each session: each line costs tokens at each interaction. We put the <strong>operational contract </strong> that the agent cannot guess by reading the code — exact commands (<code>make test-unit </code>, not “run the tests”), conventions, dangerous areas. A and D dilute the signal and inflate the cost. C duplicates a document written for another audience with another level of detail.</p>
 
   </div>
 </div>
@@ -613,17 +617,17 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q15" value="A" id="q15_A">
       <span class="quiz-letter">HAS</span>
-      <span class="quiz-text"><code>claude</code>in interactive mode, with a developer who answers questions</span>
+      <span class="quiz-text"><code>claude </code> in interactive mode, with a developer who answers questions</span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q15" value="B" id="q15_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text"><code>claude -p &quot;Analyse ce diff et liste les problèmes&quot; --output-format json</code>with explicitly bounded tool permissions for the CI environment</span>
+      <span class="quiz-text"><code>claude -p &quot;Analyse ce diff et liste les problèmes&quot; --output-format json </code> with explicitly bounded tool permissions for the CI environment</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q15" value="C" id="q15_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text"><code>claude --dangerously-skip-permissions</code>systematically, to avoid any blockage</span>
+      <span class="quiz-text"><code>claude --dangerously-skip-permissions </code> systematically, to avoid any blockage</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q15" value="D" id="q15_D">
@@ -632,13 +636,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Headless mode (<code>-p</code> / <code>--print</code>) executes a single query without interaction;<code>--output-format json</code>makes the output reliably parsable by the pipeline; and in CI, permissions are declared explicitly (tool allowlist) rather than being granted en bloc. This is the recurring security trap: bypassing all permissions in an automated environment that can execute arbitrary code. ⚠ CLI flags are changing — check<code>claude --help</code>on the installed version.</p>
+    <p><strong>Answer: B.</strong> Headless mode (<code>-p </code> / <code>--print </code>) executes a single query without interaction; <code>--output-format json </code> makes the output reliably parsable by the pipeline; and in CI, permissions are declared explicitly (tool allowlist) rather than being granted en bloc. This is the recurring security trap: bypassing all permissions in an automated environment that can execute arbitrary code. ⚠ CLI flags are changing — check <code>claude --help </code> on the installed version.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="16" data-answer="B">
-  <h3>Q16 — Slash vs commands<a href="http://CLAUDE.md">CLAUDE.md</a></h3>
-  <p>What information belongs to a<strong>slash command</strong>(file in<code>.claude/commands/</code>) rather than<code>CLAUDE.md</code> ?</p>
+  <h3>Q16 — Slash vs commands <a href="http://CLAUDE.md">CLAUDE.md</a></h3>
+  <p>What information belongs to a <strong>slash command </strong> (file in <code>.claude/commands/</code>) rather than <code>CLAUDE.md </code> ?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -649,7 +653,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q16" value="B" id="q16_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">An on-demand and configurable procedure — p. ex.<code>/release-notes v2.3</code>which generates version notes according to a precise template</span>
+      <span class="quiz-text">An on-demand and configurable procedure — p. ex. <code>/release-notes v2.3</code> which generates version notes according to a precise template</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q16" value="C" id="q16_C">
@@ -663,13 +667,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Sorting criterion: what must be<strong>knew constantly</strong>goes in<code>CLAUDE.md</code>(loaded at each session); what is<strong>invoked on demand</strong>with arguments goes into a slash command (loaded only on call — zero cost the rest of the time). A, C and D are permanent knowledge →<code>CLAUDE.md</code>. B is a one-time parameterized ritual → slash command.</p>
+    <p><strong>Answer: B.</strong> Sorting criterion: what must be <strong>knew constantly </strong> goes in <code>CLAUDE.md </code> (loaded at each session); what is <strong>invoked on demand </strong> with arguments goes into a slash command (loaded only on call — zero cost the rest of the time). A, C and D are permanent knowledge → <code>CLAUDE.md </code>. B is a one-time parameterized ritual → slash command.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="17" data-answer="B">
   <h3>Q17 — Outline mode</h3>
-  <p>In which case the plan mode of Claude Code (exploration and proposal<strong>without modification</strong>of files) provides the most value?</p>
+  <p>In which case the plan mode of Claude Code (exploration and proposal <strong>without modification </strong> of files) provides the most value?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -694,24 +698,24 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The plan mode separates the decision from the execution: the agent explores the code, proposes a complete plan, and the human arbiter<strong>Before</strong>all writing. Its value increases with the scale and irreversibility of the change (multi-files, migration). A, C, D are trivial and local modifications where the plan mode adds friction without benefit.</p>
+    <p><strong>Answer: B.</strong> The plan mode separates the decision from the execution: the agent explores the code, proposes a complete plan, and the human arbiter <strong>Before </strong> all writing. Its value increases with the scale and irreversibility of the change (multi-files, migration). A, C, D are trivial and local modifications where the plan mode adds friction without benefit.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="18" data-answer="B">
   <h3>Q18 — Team permissions</h3>
-  <p>A team wants Claude Code, on the shared repository, to always be able to run tests and linter, but never<code>git push</code>without validation. Which mechanism is the right one?</p>
+  <p>A team wants Claude Code, on the shared repository, to always be able to run tests and linter, but never <code>git push </code> without validation. Which mechanism is the right one?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q18" value="A" id="q18_A">
       <span class="quiz-letter">HAS</span>
-      <span class="quiz-text">Say it in<code>CLAUDE.md</code>: “Never push without asking”</span>
+      <span class="quiz-text">Say it in <code>CLAUDE.md </code> : “Never push without asking”</span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q18" value="B" id="q18_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">A versioned shared permissions file in the repository (<code>.claude/settings.json</code>) with explicit allowlist (test commands, lint) and approval requirement for the rest</span>
+      <span class="quiz-text">A versioned shared permissions file in the repository (<code>.claude/settings.json </code>) with explicit allowlist (test commands, lint) and approval requirement for the rest</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q18" value="C" id="q18_C">
@@ -725,14 +729,14 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Cardinal distinction of the examination:<code>CLAUDE.md</code> = <strong>order</strong>(the model may forget it or bypass it); permissions configuration =<strong>guarantee</strong>(applied by the program, not by the model). Version<code>settings.json</code>in the repository makes the policy uniform and auditable for the entire team. Confused deposit and guarantee. C produces 12 divergent policies. D destroys the main use (running the tests) to avoid a finely manageable case.</p>
+    <p><strong>Answer: B.</strong> Cardinal distinction of the examination: <code>CLAUDE.md </code> = <strong>order </strong> (the model may forget it or bypass it); permissions configuration = <strong>guarantee </strong> (applied by the program, not by the model). Version <code>settings.json </code> in the repository makes the policy uniform and auditable for the entire team. Confused deposit and guarantee. C produces 12 divergent policies. D destroys the main use (running the tests) to avoid a finely manageable case.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="19" data-answer="B">
   <h3>Q19 — PR review automation</h3>
   <p>For an automatic review of each PR (PR = Pull Request, code merger proposal), which integration is most suitable?</p>
-<h2>Domain 4 — Prompt engineering&amp;structured output (Q20–Q25)</h2>
+<h2>Domain 4 — Prompt engineering &amp; structured output (Q20–Q25)</h2>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -757,13 +761,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The canonical pattern: event triggering, non-interactive mode, targeted context (the diff, not the entire repository), exploitable structured output, and<strong>read only</strong>— the magazine informs, the human decides. A does not scale. C crosses the red line of irreversible action without humans. D explodes the context and the cost for marginal gain: the diff and its surroundings are enough for the review.</p>
+    <p><strong>Answer: B.</strong> The canonical pattern: event triggering, non-interactive mode, targeted context (the diff, not the entire repository), exploitable structured output, and <strong>read only </strong> — the magazine informs, the human decides. A does not scale. C crosses the red line of irreversible action without humans. D explodes the context and the cost for marginal gain: the diff and its surroundings are enough for the review.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="20" data-answer="B">
   <h3>Q20 — Prefilling + stop_sequences</h3>
-  <p>You end the query with the message<code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;&lt;verdict&gt;&quot;}</code>and pass<code>stop_sequences: [&quot;&lt;/verdict&gt;&quot;]</code>. The model generates “compliant</verdict>and I specify…”. What does your application receive in the response text?</p>
+  <p>You end the query with the message <code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;&lt;verdict&gt;&quot;}</code> and pass <code>stop_sequences: [&quot;&lt;/verdict&gt;&quot;]</code>. The model generates “compliant</verdict> and I specify…”. What does your application receive in the response text?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -774,7 +778,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q20" value="B" id="q20_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text"><code>conforme</code>- with<code>stop_reason: &quot;stop_sequence&quot;</code></span>
+      <span class="quiz-text"><code>conforme </code> - with <code>stop_reason: &quot;stop_sequence&quot;</code></span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q20" value="C" id="q20_C">
@@ -784,17 +788,17 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q20" value="D" id="q20_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text"><code>&lt;verdict&gt;conforme</code>- with<code>stop_reason: &quot;end_turn&quot;</code></span>
+      <span class="quiz-text"><code>&lt;verdict&gt;conforme </code> - with <code>stop_reason: &quot;end_turn&quot;</code></span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Two API behaviors to know by heart: (1) the prefill text (prefilling of the start of the response) is not<strong>not repeated</strong>in the exit — the generation picks up after him; (2) the triggered shutdown sequence is not<strong>not included</strong>in the flipped text, and everything that followed is cut off;<code>stop_reason</code>worth<code>&quot;stop_sequence&quot;</code>. Result: the application receives exactly the useful value, without tags or chatter. This is the canonical deterministic extraction pattern. ⚠ Volatile behavior: check current API documentation.</p>
+    <p><strong>Answer: B.</strong> Two API behaviors to know by heart: (1) the prefill text (prefilling of the start of the response) is not <strong>not repeated </strong> in the exit — the generation picks up after him; (2) the triggered shutdown sequence is not <strong>not included </strong> in the flipped text, and everything that followed is cut off; <code>stop_reason </code> worth <code>&quot;stop_sequence&quot;</code>. Result: the application receives exactly the useful value, without tags or chatter. This is the canonical deterministic extraction pattern. ⚠ Volatile behavior: check current API documentation.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="21" data-answer="B">
   <h3>Q21 — Counterproductive Chain of Thought</h3>
-  <p>On which task does the addition of step-by-step reasoning (CoT — Chain of Thought) risk<strong>degrade</strong>performance?</p>
+  <p>On which task does the addition of step-by-step reasoning (CoT — Chain of Thought) risk <strong>degrade </strong> performance?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -819,13 +823,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The CoT helps tasks where the answer<em>results</em>intermediate steps (A, C, D). On a verbatim copy, the “think” step invites the model to reformulate, standardize or paraphrase — exactly what we don’t want. Architect’s reflex: the CoT is a measurable tool, not a reflex; it is activated when the evaluation shows a gain.</p>
+    <p><strong>Answer: B.</strong> The CoT helps tasks where the answer <em>results </em> intermediate steps (A, C, D). On a verbatim copy, the “think” step invites the model to reformulate, standardize or paraphrase — exactly what we don’t want. Architect’s reflex: the CoT is a measurable tool, not a reflex; it is activated when the evaluation shows a gain.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="22" data-answer="B">
   <h3>Q22 — Guarantee schema-compliant JSON</h3>
-  <p>Your downstream pipeline crashes at the slightest invalid JSON. What approach gives the<strong>strongest guarantee</strong>structural compliance?</p>
+  <p>Your downstream pipeline crashes at the slightest invalid JSON. What approach gives the <strong>strongest guarantee </strong> structural compliance?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -850,7 +854,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The use of a tool as a structured output “mold” is the most restrictive mechanism offered by the API: the generation of arguments is guided by the schema (types, required fields, enumerations), and<code>tool_choice</code>forces the call. Downstream programmatic validation remains mandatory (belt + suspenders guarantee). A and C improve the probability without guarantee. D adds cost and latency and can introduce new errors. ⚠ Structured output mechanisms are evolving quickly — check common API options.</p>
+    <p><strong>Answer: B.</strong> The use of a tool as a structured output “mold” is the most restrictive mechanism offered by the API: the generation of arguments is guided by the schema (types, required fields, enumerations), and <code>tool_choice </code> forces the call. Downstream programmatic validation remains mandatory (belt + suspenders guarantee). A and C improve the probability without guarantee. D adds cost and latency and can introduce new errors. ⚠ Structured output mechanisms are evolving quickly — check common API options.</p>
 
   </div>
 </div>
@@ -881,7 +885,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The few-shot examples teach<strong>decision boundaries</strong>, not the center of the distribution: the model already handles easy cases well. The clear-cut borderline cases show where the line passes; the case of refusal defines the perimeter. A and D waste the budget on what is already acquired. C leaves the composition to chance — the selection of examples is a design decision, not sampling.</p>
+    <p><strong>Answer: B.</strong> The few-shot examples teach <strong>decision boundaries </strong>, not the center of the distribution: the model already handles easy cases well. The clear-cut borderline cases show where the line passes; the case of refusal defines the perimeter. A and D waste the budget on what is already acquired. C leaves the composition to chance — the selection of examples is a design decision, not sampling.</p>
 
   </div>
 </div>
@@ -898,7 +902,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q24" value="B" id="q24_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">The long document at the top of the prompt (ideally in structuring tags), the question<strong>at the end</strong>, and first ask the model to extract relevant quotes before responding</span>
+      <span class="quiz-text">The long document at the top of the prompt (ideally in structuring tags), the question <strong>at the end </strong>, and first ask the model to extract relevant quotes before responding</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q24" value="C" id="q24_C">
@@ -912,14 +916,14 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Three long context best practices combined: large documents in<strong>high</strong>of the prompt, request in<strong>END</strong>(final instructions are best followed after extensive context), and citation anchoring (“cite relevant passages first”) forces the model to rely on the actual text before concluding. Reverses the optimal placement. C fragments without benefit. D is false: position in context has a measurable effect.</p>
+    <p><strong>Answer: B.</strong> Three long context best practices combined: large documents in <strong>high </strong> of the prompt, request in <strong>END </strong> (final instructions are best followed after extensive context), and citation anchoring (“cite relevant passages first”) forces the model to rely on the actual text before concluding. Reverses the optimal placement. C fragments without benefit. D is false: position in context has a measurable effect.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="25" data-answer="A">
   <h3>Q25 — Design an evaluation harness</h3>
   <p>To continuously evaluate an invoice data extraction pipeline, which harness is best designed?</p>
-<h2>Domain 5 — Context management&amp;reliability (Q26–Q30)</h2>
+<h2>Domain 5 — Context management &amp; reliability (Q26–Q30)</h2>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -944,7 +948,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: A.</strong>The four pillars of a harness: annotated and versioned reference set, metrics<strong>programmatic</strong>when the ground truth is objective (the extraction is: an amount is right or wrong), automation (the evaluation runs like a CI test), and historical (detecting regressions). The LLM-judge (B) reserves subjective qualities (tone, usefulness) — and calibrates itself against human judgments. C has no coverage or reproducibility. D measures everything except what matters.</p>
+    <p><strong>Answer: A.</strong> The four pillars of a harness: annotated and versioned reference set, metrics <strong>programmatic </strong> when the ground truth is objective (the extraction is: an amount is right or wrong), automation (the evaluation runs like a CI test), and historical (detecting regressions). The LLM-judge (B) reserves subjective qualities (tone, usefulness) — and calibrates itself against human judgments. C has no coverage or reproducibility. D measures everything except what matters.</p>
 
   </div>
 </div>
@@ -975,13 +979,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Compaction is the standard pattern of long-running agents: context is a managed resource, not an infinite log. The summary retains the essential decision-making elements; raw details remain accessible out of context (files, database) if necessary. A loses information without control over<em>which</em>. C throws 2 hours of work. D is a caricature of A.</p>
+    <p><strong>Answer: B.</strong> Compaction is the standard pattern of long-running agents: context is a managed resource, not an infinite log. The summary retains the essential decision-making elements; raw details remain accessible out of context (files, database) if necessary. A loses information without control over <em>which </em>. C throws 2 hours of work. D is a caricature of A.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="27" data-answer="A">
   <h3>Q27 — Prompt caching: invalidation</h3>
-  <p>Your application uses the prompt cache (prompt caching: paid reuse at a reduced price ⚠ of the prompt prefixes already processed). What modification<strong>invalid</strong>the cache of a marked prefix?</p>
+  <p>Your application uses the prompt cache (prompt caching: paid reuse at a reduced price ⚠ of the prompt prefixes already processed). What modification <strong>invalid </strong> the cache of a marked prefix?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -1006,7 +1010,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: A.</strong>The cache works by<strong>exact prefix</strong>: any modification upstream of the cache point (a word, a tool, an order of blocks) changes the prefix, therefore invalidates the cache. B is precisely the intended use: the stable prefix is ​​reused, only the sequence varies. C describes the typical freshness window (≈5 minutes⚠, recharged on each access), not an invalidation. D does not invalidate: the cache is linked to the account/prefix, not to the machine. Architectural consequence: content<strong>stable in the lead</strong>(system, tools, documents), content<strong>variable in tail</strong>. ⚠ Volatile durations and prices.</p>
+    <p><strong>Answer: A.</strong> The cache works by <strong>exact prefix </strong> : any modification upstream of the cache point (a word, a tool, an order of blocks) changes the prefix, therefore invalidates the cache. B is precisely the intended use: the stable prefix is ​​reused, only the sequence varies. C describes the typical freshness window (≈5 minutes⚠, recharged on each access), not an invalidation. D does not invalidate: the cache is linked to the account/prefix, not to the machine. Architectural consequence: content <strong>stable in the lead </strong> (system, tools, documents), content <strong>variable in tail </strong>. ⚠ Volatile durations and prices.</p>
 
   </div>
 </div>
@@ -1037,7 +1041,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Triple defense:<strong>exit door</strong>(allowing admission of ignorance reduces the pressure to invent), the<strong>anchoring</strong>(obligatory citations from sources), and the<strong>programmatic verification</strong>(a non-existent citation is detectable by code — this is a guarantee, not an instruction). Reduced the variance, not the invention: a hallucination at temperature 0 is simply reproducible. It is an instruction without a mechanism. D can make it worse (more noise, diluted context).</p>
+    <p><strong>Answer: B.</strong> Triple defense: <strong>exit door </strong> (allowing admission of ignorance reduces the pressure to invent), the <strong>anchoring </strong> (obligatory citations from sources), and the <strong>programmatic verification </strong> (a non-existent citation is detectable by code — this is a guarantee, not an instruction). Reduced the variance, not the invention: a hallucination at temperature 0 is simply reproducible. It is an instruction without a mechanism. D can make it worse (more noise, diluted context).</p>
 
   </div>
 </div>
@@ -1054,7 +1058,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q29" value="B" id="q29_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Retry with exponential backoff and jitter (jitter = randomness added to delays to desynchronize clients), retry ceiling, respect of the header<code>retry-after</code>if present, and queue upstream to smooth out peaks</span>
+      <span class="quiz-text">Retry with exponential backoff and jitter (jitter = randomness added to delays to desynchronize clients), retry ceiling, respect of the header <code>retry-after </code> if present, and queue upstream to smooth out peaks</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q29" value="C" id="q29_C">
@@ -1068,13 +1072,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The complete resilience pattern: exponential backoff (immediate retries worsen congestion - A is a self-inflicted denial of service), jitter against the herd effect, ceiling to avoid looping endlessly, respect for server indications, and upstream traffic smoothing. This is a disproportionate strategic decision for a transitional and normal phenomenon. D confuses slowness with refusal: a 429 responds quickly, extending the timeout changes nothing.</p>
+    <p><strong>Answer: B.</strong> The complete resilience pattern: exponential backoff (immediate retries worsen congestion - A is a self-inflicted denial of service), jitter against the herd effect, ceiling to avoid looping endlessly, respect for server indications, and upstream traffic smoothing. This is a disproportionate strategic decision for a transitional and normal phenomenon. D confuses slowness with refusal: a 429 responds quickly, extending the timeout changes nothing.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="30" data-answer="B">
   <h3>Q30 — Traceability and provenance in production</h3>
-  <p>For an AI system subject to regulatory audit, what should be logged as a minimum to reconstruct<strong>Why</strong>the system produced a given response?</p>
+  <p>For an AI system subject to regulatory audit, what should be logged as a minimum to reconstruct <strong>Why </strong> the system produced a given response?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -1099,7 +1103,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Provenance requires being able to replay the causal chain: what (versioned) prompt, what model, what context, what tool actions, what output. Without the prompt version and entries, an incident is undiagnosable. Data protection applies to the logs themselves (PII — Personally Identifiable Information — minimized, encrypted, purged when due). A does not allow any causal diagnosis. This is ultimately illegal (unlimited retention of personal data) and unusable. D confuses bit by bit reproducibility and traceability: we can always trace what was provided and decided.</p>
+    <p><strong>Answer: B.</strong> Provenance requires being able to replay the causal chain: what (versioned) prompt, what model, what context, what tool actions, what output. Without the prompt version and entries, an incident is undiagnosable. Data protection applies to the logs themselves (PII — Personally Identifiable Information — minimized, encrypted, purged when due). A does not allow any causal diagnosis. This is ultimately illegal (unlimited retention of personal data) and unusable. D confuses bit by bit reproducibility and traceability: we can always trace what was provided and decided.</p>
 
   </div>
 </div>

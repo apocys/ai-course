@@ -11,17 +11,18 @@
 </style></head><body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-05/slides/slides.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a><div class="bespoke-marp-osc"><button data-bespoke-marp-osc="prev" tabindex="-1" title="Previous slide">Previous slide</button><span data-bespoke-marp-osc="page"></span><button data-bespoke-marp-osc="next" tabindex="-1" title="Next slide">Next slide</button><button data-bespoke-marp-osc="fullscreen" tabindex="-1" title="Toggle fullscreen (f)">Toggle fullscreen</button><button data-bespoke-marp-osc="overview" tabindex="-1" title="Toggle overview view (o)">Toggle overview view</button><button data-bespoke-marp-osc="presenter" tabindex="-1" title="Open presenter view (p)">Open presenter view</button></div><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="1" data-paginate="true" data-class="lead" data-theme="spawnkit" lang="fr-FR" class="lead" data-marpit-pagination="1" style="--paginate:true;--class:lead;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="applied-ai--niveau-avanc%C3%A9">Applied AI — Advanced Level</h1>
 <h2 id="session-5--mcp-en-profondeur">Session 5: MCP in depth</h2>
-<p><strong>Yann Isola</strong>— Professional training in AI<br />Preparation<em>Claude Certified Architect</em></p>
-<p><img class="emoji" draggable="false" alt="🎯" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f3af.svg" data-marp-twemoji=""/>Architecture · Transport · Primitives · Servers&amp;Customers · Security</p>
+<p><strong>Yann Isola </strong> — Professional training in AI<br />
+Preparation <em>Claude Certified Architect </em></p>
+<p><img class="emoji" draggable="false" alt="🎯" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f3af.svg" data-marp-twemoji=""/> Architecture · Transport · Primitives · Servers &amp; Customers · Security</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="2" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="objectifs-de-la-session">Session Objectives</h1>
 <ol>
-<li>Mastering architecture<strong>Host<img class="emoji" draggable="false" alt="↔" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2194.svg" data-marp-twemoji=""/>Customer<img class="emoji" draggable="false" alt="↔" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2194.svg" data-marp-twemoji=""/>Server</strong>and JSON-RPC 2.0</li>
-<li>Choose one<strong>transportation</strong>: stdio vs Streamable HTTP</li>
-<li>Distinguish<strong>Tools / Resources / Prompts</strong>by their<em>controller</em>← review point #1</li>
-<li><strong>Build</strong>an MCP server and client (Python SDK)</li>
-<li>Apply the<strong>security model</strong>and advanced patterns</li>
+<li>Mastering architecture <strong>Host <img class="emoji" draggable="false" alt="↔" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2194.svg" data-marp-twemoji=""/> Customer <img class="emoji" draggable="false" alt="↔" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2194.svg" data-marp-twemoji=""/> Server </strong> and JSON-RPC 2.0</li>
+<li>Choose one <strong>transportation </strong> : stdio vs Streamable HTTP</li>
+<li>Distinguish <strong>Tools / Resources / Prompts </strong> by their <em>controller </em> ← review point #1</li>
+<li><strong>Build </strong> an MCP server and client (Python SDK)</li>
+<li>Apply the <strong>security model </strong> and advanced patterns</li>
 </ol>
 <blockquote>
 <p>3:30 a.m.: 2 hours of lessons + 90 minutes of exercises + quizzes</p>
@@ -29,19 +30,20 @@
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="3" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="le-probl%C3%A8me-m%C3%97n">The M×N problem</h1>
-<p><strong>Before MCP:</strong>each AI application × each tool = a specific connector</p>
+<p><strong>Before MCP:</strong> each AI application × each tool = a specific connector</p>
 <ul>
-<li>10 applications × 20 tools =<strong>200 integrations</strong>to write and maintain</li>
+<li>10 applications × 20 tools = <strong>200 integrations </strong> to write and maintain</li>
 <li>Each publisher reinvents authentication, schemes, errors</li>
 </ul>
-<p><strong>With MCP:</strong>M+N</p>
+<p><strong>With MCP:</strong> M+N</p>
 <ul>
-<li>Each tool exposes<strong>A</strong>MCP server</li>
-<li>Each application implements<strong>A</strong>MCP client</li>
+<li>Each tool exposes <strong>A </strong> MCP server</li>
+<li>Each application implements <strong>A </strong> MCP client</li>
 <li>Any server works with any compatible host</li>
 </ul>
 <blockquote>
-<p><strong>Official analogy: MCP is to AI what USB-C is to hardware — a universal port.</strong><br />MCP =<em>Model Context Protocol</em>(model context protocol), open standard initiated by Anthropic<img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> <em>(rapidly evolving ecosystem)</em></p>
+<p><strong>Official analogy: MCP is to AI what USB-C is to hardware — a universal port.</strong><br />
+MCP = <em>Model Context Protocol </em> (model context protocol), open standard initiated by Anthropic <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> <em>(rapidly evolving ecosystem)</em></p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="4" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -56,7 +58,7 @@
     │filesystem│     │  GitHub  │     │PostgreSQL│
     └──────────┘     └──────────┘     └──────────┘
 </code></pre>
-<p><strong>Golden rule: 1 client<img class="emoji" draggable="false" alt="↔" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2194.svg" data-marp-twemoji=""/>1 server.</strong>3 servers ⇒ 3 clients.</p>
+<p><strong>Golden rule: 1 client <img class="emoji" draggable="false" alt="↔" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2194.svg" data-marp-twemoji=""/> 1 server.</strong> 3 servers ⇒ 3 clients.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="5" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="r%C3%B4les-pr%C3%A9cis">Specific roles</h1>
@@ -69,21 +71,21 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Host</strong></td>
-<td>Embeds the model, chooses servers, applies consent&amp;security policies</td>
+<td><strong>Host </strong></td>
+<td>Embeds the model, chooses servers, applies consent &amp; security policies</td>
 </tr>
 <tr>
-<td><strong>Customer</strong></td>
+<td><strong>Customer </strong></td>
 <td>SDK-managed · session · capacity negotiation · message routing</td>
 </tr>
 <tr>
-<td><strong>Server</strong></td>
+<td><strong>Server </strong></td>
 <td>Independent process · expose Tools, Resources, Prompts</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><img class="emoji" draggable="false" alt="❗" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2757.svg" data-marp-twemoji=""/>Classic mistake: believing that a client connects to several servers.<strong>No.</strong>It is the host who multiplies the customers.</p>
+<p><img class="emoji" draggable="false" alt="❗" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2757.svg" data-marp-twemoji=""/> Classic mistake: believing that a client connects to several servers. <strong>No.</strong> It is the host who multiplies the customers.</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="6" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -93,7 +95,7 @@
 <thead>
 <tr>
 <th>Kind</th>
-<th><code>id</code> ?</th>
+<th><code>id </code> ?</th>
 <th>Expected response?</th>
 </tr>
 </thead>
@@ -105,7 +107,7 @@
 </tr>
 <tr>
 <td>Answer</td>
-<td><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/>(the same)</td>
+<td><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> (the same)</td>
 <td>—</td>
 </tr>
 <tr>
@@ -123,11 +125,11 @@
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="7" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="cycle-de-vie-dune-session">Session lifecycle</h1>
 <ol>
-<li><strong><code>initialize</code></strong>— client → server: version +<strong>abilities</strong></li>
+<li><strong><code>initialize </code></strong> — client → server: version + <strong>abilities </strong></li>
 <li>Server → client: its own capabilities (tools, resources, prompts, subscriptions...)</li>
-<li><strong><code>notifications/initialized</code></strong>— open session</li>
-<li><strong>Discovery</strong> : <code>tools/list</code> · <code>resources/list</code> · <code>prompts/list</code></li>
-<li><strong>Operations</strong> : <code>tools/call</code> · <code>resources/read</code> · <code>prompts/get</code></li>
+<li><strong><code>notifications/initialized </code></strong> — open session</li>
+<li><strong>Discovery </strong> : <code>tools/list </code> · <code>resources/list </code> · <code>prompts/list </code></li>
+<li><strong>Operations </strong> : <code>tools/call </code> · <code>resources/read </code> · <code>prompts/get </code></li>
 <li>Clean transport closure</li>
 </ol>
 </section>
@@ -135,21 +137,22 @@
 <h1 id="n%C3%A9gociation-de-capacit%C3%A9s--pourquoi">Capacity negotiation — why?</h1>
 <p><strong>Guaranteed exam question.</strong></p>
 <ul>
-<li>Each party declares<strong>what she can do</strong>handshake</li>
-<li>We only use<strong>the intersection</strong>abilities</li>
+<li>Each party declares <strong>what she can do </strong> handshake</li>
+<li>We only use <strong>the intersection </strong> abilities</li>
 <li>A server never sends a notification that the client has not declared to support</li>
 </ul>
 <blockquote>
-<p><img class="emoji" draggable="false" alt="🎓" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f393.svg" data-marp-twemoji=""/>Purpose:<strong>evolution of the protocol without breaking compatibility.</strong><br />Old client + recent server = cooperation on the common base.</p>
+<p><img class="emoji" draggable="false" alt="🎓" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f393.svg" data-marp-twemoji=""/> Purpose: <strong>evolution of the protocol without breaking compatibility.</strong><br />
+Old client + recent server = cooperation on the common base.</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="9" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="transport-1--stdio">Transport 1: stdio</h1>
-<p>The server =<strong>subprocess</strong>of the host. JSON-RPC to stdin/stdout.</p>
+<p>The server = <strong>subprocess </strong> of the host. JSON-RPC to stdin/stdout.</p>
 <ul>
-<li><img class="emoji" draggable="false" alt="⚡" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a1.svg" data-marp-twemoji=""/>Minimum latency, zero network</li>
-<li><img class="emoji" draggable="false" alt="🔒" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f512.svg" data-marp-twemoji=""/>No open ports · permissions inherited from the OS</li>
-<li><img class="emoji" draggable="false" alt="🔁" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f501.svg" data-marp-twemoji=""/>Host-related life cycle</li>
+<li><img class="emoji" draggable="false" alt="⚡" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a1.svg" data-marp-twemoji=""/> Minimum latency, zero network</li>
+<li><img class="emoji" draggable="false" alt="🔒" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f512.svg" data-marp-twemoji=""/> No open ports · permissions inherited from the OS</li>
+<li><img class="emoji" draggable="false" alt="🔁" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f501.svg" data-marp-twemoji=""/> Host-related life cycle</li>
 <li><img class="emoji" draggable="false" alt="📓" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f4d3.svg" data-marp-twemoji=""/> <strong>Logs to stderr — never stdout!</strong></li>
 </ul>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;mcpServers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;commandes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -165,22 +168,22 @@
     ...
 </code></pre>
 <ul>
-<li><code>print()</code>written on<strong>stdout</strong>→ corrupts the JSON-RPC stream</li>
+<li><code>print()</code> written on <strong>stdout </strong> → corrupts the JSON-RPC stream</li>
 <li>Client fails to parse messages → broken session</li>
 </ul>
-<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/>Solution :<code>logging</code>configured to<strong>stderr</strong>, or file.</p>
+<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> Solution : <code>logging </code> configured to <strong>stderr </strong>, or file.</p>
 <blockquote>
 <p>Classic exam trick question.</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="11" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="transport-2--streamable-http">Transport 2: Streamable HTTP</h1>
-<p><strong>Replaces SSE (deprecated)</strong>for remote servers.</p>
+<p><strong>Replaces SSE (deprecated)</strong> for remote servers.</p>
 <ul>
-<li><code>POST</code>JSON-RPC messages to a single endpoint (<code>/mcp</code>)</li>
-<li>The server can respond in simple JSON<strong>Or</strong>open a feed (progressive results, notifications)</li>
-<li>Sessions via header<code>Mcp-Session-Id</code>, resumed after interruption</li>
-<li><img class="emoji" draggable="false" alt="🔐" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f510.svg" data-marp-twemoji=""/>Web authentication:<strong>OAuth 2.1</strong>, tokens<em>bearer</em></li>
+<li><code>POST </code> JSON-RPC messages to a single endpoint (<code>/mcp </code>)</li>
+<li>The server can respond in simple JSON <strong>Or </strong> open a feed (progressive results, notifications)</li>
+<li>Sessions via header <code>Mcp-Session-Id </code>, resumed after interruption</li>
+<li><img class="emoji" draggable="false" alt="🔐" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f510.svg" data-marp-twemoji=""/> Web authentication: <strong>OAuth 2.1</strong>, tokens <em>bearer </em></li>
 </ul>
 <p>A deployment → thousands of clients.</p>
 </section>
@@ -212,7 +215,7 @@
 </tr>
 <tr>
 <td>Local files</td>
-<td><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/>direct</td>
+<td><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> direct</td>
 <td><img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/></td>
 </tr>
 <tr>
@@ -223,13 +226,14 @@
 </tbody>
 </table>
 <blockquote>
-<p><img class="emoji" draggable="false" alt="🎓" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f393.svg" data-marp-twemoji=""/> <strong>Pocket rule:</strong>single-user local → stdio · authenticated shared service → Streamable HTTP ·<strong>SSE alone → wrong answer.</strong></p>
+<p><img class="emoji" draggable="false" alt="🎓" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f393.svg" data-marp-twemoji=""/> <strong>Pocket rule:</strong> single-user local → stdio · authenticated shared service → Streamable HTTP · <strong>SSE alone → wrong answer.</strong></p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-class="lead" data-theme="spawnkit" lang="fr-FR" class="lead" data-marpit-pagination="13" style="--paginate:true;--class:lead;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="les-trois-primitives">The three primitives</h1>
 <h2 id="le-c%C5%93ur-de-la-certification">The heart of certification</h2>
-<p><strong>The right question is not “what does she do?” »<br />but “WHO decides to invoke it?” »</strong></p>
+<p><strong>The right question is not “what does she do?” »<br />
+but “WHO decides to invoke it?” »</strong></p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="14" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="le-tableau-%C3%A0-m%C3%A9moriser">The table to memorize</h1>
@@ -244,33 +248,33 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Tool</strong></td>
-<td><img class="emoji" draggable="false" alt="🤖" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f916.svg" data-marp-twemoji=""/> <strong>The model</strong></td>
+<td><strong>Tool </strong></td>
+<td><img class="emoji" draggable="false" alt="🤖" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f916.svg" data-marp-twemoji=""/> <strong>The model </strong></td>
 <td>The LLM decides during its reasoning</td>
 <td>hands</td>
 </tr>
 <tr>
-<td><strong>Resource</strong></td>
-<td><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f5a5.svg" data-marp-twemoji=""/> <strong>The app</strong></td>
+<td><strong>Resource </strong></td>
+<td><img class="emoji" draggable="false" alt="🖥️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f5a5.svg" data-marp-twemoji=""/> <strong>The app </strong></td>
 <td>The host chooses what to inject into the context</td>
 <td>Eyes (read only)</td>
 </tr>
 <tr>
-<td><strong>Prompt</strong></td>
-<td><img class="emoji" draggable="false" alt="👤" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f464.svg" data-marp-twemoji=""/> <strong>The user</strong></td>
+<td><strong>Prompt </strong></td>
+<td><img class="emoji" draggable="false" alt="👤" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f464.svg" data-marp-twemoji=""/> <strong>The user </strong></td>
 <td>Explicit slash menu/command</td>
 <td>Pre-filled form</td>
 </tr>
 </tbody>
 </table>
-<p><em>model-controlled · application-controlled · user-controlled</em></p>
+<p><em>model-controlled · application-controlled · user-controlled </em></p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="15" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="tools--invoqu%C3%A9s-par-le-mod%C3%A8le">Tools — invoked by the model</h1>
 <ul>
-<li>Entrance :<strong>JSON Schema</strong>— the model knows what arguments to provide</li>
-<li>Output: structured content blocks (<code>text</code>, <code>image</code>, embedded resource)</li>
-<li><strong>Authorized side effects</strong>⇒ user consent required</li>
+<li>Entrance : <strong>JSON Schema </strong> — the model knows what arguments to provide</li>
+<li>Output: structured content blocks (<code>text </code>, <code>image </code>, embedded resource)</li>
+<li><strong>Authorized side effects </strong> ⇒ user consent required</li>
 </ul>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rembourser_commande&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Rembourse une commande. Refusé &gt; 500 $.&quot;</span><span class="hljs-punctuation">,</span>
@@ -283,19 +287,19 @@
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="16" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="resources--expos%C3%A9es-par-lapplication">Resources — exposed by the application</h1>
 <ul>
-<li>Identified by<strong>URI</strong> : <code>file:///rapports/q2.pdf</code> · <code>db://clients/12345</code> · <code>api://meteo/paris</code></li>
-<li><strong>Read only</strong>— if it modifies a state, it's a Tool</li>
-<li><strong>Templates</strong> : <code>db://commandes/{numero}</code>— resource families</li>
-<li><strong>Subscriptions</strong> : <code>resources/subscribe</code> → <code>notifications/resources/updated</code></li>
+<li>Identified by <strong>URI </strong> : <code>file:///rapports/q2.pdf </code> · <code>db://clients/12345</code> · <code>api://meteo/paris </code></li>
+<li><strong>Read only </strong> — if it modifies a state, it's a Tool</li>
+<li><strong>Templates </strong> : <code>db://commandes/{numero}</code> — resource families</li>
+<li><strong>Subscriptions </strong> : <code>resources/subscribe </code> → <code>notifications/resources/updated </code></li>
 </ul>
 <blockquote>
-<p>Why “application-controlled”? The host filters what enters the context: window protection<strong>And</strong>confidentiality.</p>
+<p>Why “application-controlled”? The host filters what enters the context: window protection <strong>And </strong> confidentiality.</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="17" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="prompts--d%C3%A9clench%C3%A9s-par-lutilisateur">Prompts — triggered by the user</h1>
 <ul>
-<li>Prompt templates<strong>parameterized</strong>: name, description, arguments</li>
+<li>Prompt templates <strong>parameterized </strong> : name, description, arguments</li>
 <li>Presented by host: slash command, drop-down menu</li>
 <li>Use cases: repeatable and structured flows</li>
 </ul>
@@ -309,21 +313,21 @@
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="18" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="le-pi%C3%A8ge-dexamen-n%C2%B0-1">Exam Trap #1</h1>
 <blockquote>
-<p>“A basic search is a<strong>reading</strong>, so it is a<strong>Resource</strong> » — <strong>FAKE</strong> <img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/></p>
+<p>“A basic search is a <strong>reading </strong>, so it is a <strong>Resource </strong> » — <strong>FAKE </strong> <img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/></p>
 </blockquote>
 <ul>
-<li>If<strong>the model</strong>dynamically decides to search ⇒<strong>Tool</strong>(even when reading)</li>
-<li>If<strong>the app</strong>pre-selects the data to be injected ⇒<strong>Resource</strong></li>
+<li>If <strong>the model </strong> dynamically decides to search ⇒ <strong>Tool </strong> (even when reading)</li>
+<li>If <strong>the app </strong> pre-selects the data to be injected ⇒ <strong>Resource </strong></li>
 </ul>
 <p><strong>The boundary is through the controller, not through read/write.</strong></p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="19" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="arbre-de-d%C3%A9cision">Decision tree</h1>
 <ol>
-<li>Side effect / state modification? →<strong>Tool</strong></li>
-<li>Data to be read, injected upon decision of the<strong>application</strong> ? → <strong>Resource</strong></li>
-<li>Flow triggered explicitly by<strong>human</strong>, with parameters? →<strong>Prompt</strong></li>
-<li>THE<strong>model</strong>must decide alone to go looking? →<strong>Tool</strong>, even when reading</li>
+<li>Side effect / state modification? → <strong>Tool </strong></li>
+<li>Data to be read, injected upon decision of the <strong>application </strong> ? → <strong>Resource </strong></li>
+<li>Flow triggered explicitly by <strong>human </strong>, with parameters? → <strong>Prompt </strong></li>
+<li>THE <strong>model </strong> must decide alone to go looking? → <strong>Tool </strong>, even when reading</li>
 </ol>
 <p><em>(Interactive selector in the session web page)</em></p>
 </section>
@@ -359,14 +363,15 @@ mcp.run()   <span class="hljs-comment"># stdio par défaut</span>
     <span class="hljs-keyword">return</span> { <span class="hljs-string">&quot;statut&quot;</span>: <span class="hljs-string">&quot;effectue&quot;</span>, ... }
 </code></pre>
 <blockquote>
-<p><img class="emoji" draggable="false" alt="🛡️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f6e1.svg" data-marp-twemoji=""/>In the<strong>prompt</strong>: a<em>suggestion</em>, bypassable by injection.<br />In the<strong>server</strong>: a<em>law</em>, which holds even if the model is manipulated.<br />
-<strong>Defense in depth</strong>— exam question.</p>
+<p><img class="emoji" draggable="false" alt="🛡️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f6e1.svg" data-marp-twemoji=""/> In the <strong>prompt </strong> : a <em>suggestion </em>, bypassable by injection.<br />
+In the <strong>server </strong> : a <em>law </em>, which holds even if the model is manipulated.<br />
+<strong>Defense in depth </strong> — exam question.</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="22" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="normalisation-%C3%A0-la-fronti%C3%A8re">Standardization at the border</h1>
 <p>Two MCP servers, two date formats:<br />
-<code>15/03/2026</code>(internal) ·<code>27 Mar 2026</code>(carrier)</p>
+<code>15/03/2026</code> (internal) · <code>27 Mar 2026</code> (carrier)</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">normaliser_date</span>(<span class="hljs-params">valeur: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>:
     <span class="hljs-keyword">for</span> fmt <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;%Y-%m-%d&quot;</span>, <span class="hljs-string">&quot;%d/%m/%Y&quot;</span>, <span class="hljs-string">&quot;%d %b %Y&quot;</span>):
         <span class="hljs-keyword">try</span>:
@@ -375,8 +380,8 @@ mcp.run()   <span class="hljs-comment"># stdio par défaut</span>
     <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">f&quot;Format inconnu : <span class="hljs-subst">{valeur!r}</span>&quot;</span>)
 </code></pre>
 <blockquote>
-<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/>ISO 8601 everywhere, in<strong>code</strong>, at the border.<br />
-<img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/>Never “the model will guess” — ambiguity 03/04 = April 3 or March 4?</p>
+<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> ISO 8601 everywhere, in <strong>code </strong>, at the border.<br />
+<img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/> Never “the model will guess” — ambiguity 03/04 = April 3 or March 4?</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="23" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -390,85 +395,86 @@ mcp.run()   <span class="hljs-comment"># stdio par défaut</span>
             {<span class="hljs-string">&quot;numero&quot;</span>: <span class="hljs-string">&quot;CMD-1&quot;</span>, <span class="hljs-string">&quot;montant&quot;</span>: <span class="hljs-number">750.0</span>})
 </code></pre>
 <ul>
-<li>There<code>ClientSession</code>manages handshake,<code>id</code>, request/response correlation</li>
-<li>Multiple servers ⇒ multiple sessions +<strong>name-spacing</strong>tools<br />
-(<code>nordcommerce.rechercher</code> / <code>transporteur.statut</code>)</li>
+<li>There <code>ClientSession </code> manages handshake, <code>id </code>, request/response correlation</li>
+<li>Multiple servers ⇒ multiple sessions + <strong>name-spacing </strong> tools<br />
+(<code>nordcommerce.rechercher </code> / <code>transporteur.statut </code>)</li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="24" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="mod%C3%A8le-de-s%C3%A9curit%C3%A9--3-piliers">Security model — 3 pillars</h1>
 <ol>
-<li><strong>Server isolation</strong>— separate processes, 1:1 dedicated client,<strong>no inter-server leaks</strong>: they never speak to each other, only the host sees everything</li>
-<li><strong>User consent</strong>— any call for side effect tools is presented and approved</li>
-<li><strong>Least privilege</strong>— reduced-scope tokens, explicitly allowed directories</li>
+<li><strong>Server isolation </strong> — separate processes, 1:1 dedicated client, <strong>no inter-server leaks </strong> : they never speak to each other, only the host sees everything</li>
+<li><strong>User consent </strong> — any call for side effect tools is presented and approved</li>
+<li><strong>Least privilege </strong> — reduced-scope tokens, explicitly allowed directories</li>
 </ol>
 <blockquote>
-<p>Third party tool outputs =<strong>unreliable data</strong>, never instructions (anti-prompt injection).</p>
+<p>Third party tool outputs = <strong>unreliable data </strong>, never instructions (anti-prompt injection).</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="25" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="l%C3%A9cosyst%C3%A8me">The ecosystem</h1>
-<p><strong>50+ community servers</strong> <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> <em>(rapid growth — check)</em></p>
+<p><strong>50+ community servers </strong> <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> <em>(rapid growth — check)</em></p>
 <p>filesystem · GitHub · Slack · PostgreSQL · Google Drive · browser · memory...</p>
 <blockquote>
-<p><img class="emoji" draggable="false" alt="🧭" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f9ed.svg" data-marp-twemoji=""/>Architect's reflex:<br />
-<strong>look for an existing server before writing one.</strong><br />We develop for our internal business systems, not for generic integrations.</p>
+<p><img class="emoji" draggable="false" alt="🧭" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f9ed.svg" data-marp-twemoji=""/> Architect's reflex:<br />
+<strong>look for an existing server before writing one.</strong><br />
+We develop for our internal business systems, not for generic integrations.</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="26" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="patrons-avanc%C3%A9s-12">Advanced Patterns (1/2)</h1>
-<p><strong>Dynamic tool registration</strong></p>
+<p><strong>Dynamic tool registration </strong></p>
 <ul>
 <li>Server adds/removes tools in session</li>
-<li>Emits<code>notifications/tools/list_changed</code>→ the client follows up<code>tools/list</code></li>
-<li>Case: admin tools exposed<strong>After</strong>authentication</li>
+<li>Emits <code>notifications/tools/list_changed </code> → the client follows up <code>tools/list </code></li>
+<li>Case: admin tools exposed <strong>After </strong> authentication</li>
 </ul>
-<p><strong>Subscription to resources</strong></p>
+<p><strong>Subscription to resources </strong></p>
 <ul>
-<li><code>resources/subscribe</code> → <code>notifications/resources/updated</code></li>
+<li><code>resources/subscribe </code> → <code>notifications/resources/updated </code></li>
 <li>Case: monitored configuration, evolving ticket, dashboard</li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="27" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="patrons-avanc%C3%A9s-22">Advanced bosses (2/2)</h1>
-<p><strong>Prompt chaining</strong></p>
+<p><strong>Prompt chaining </strong></p>
 <ul>
 <li>A Prompt MCP orchestrates a sequence: research → verification → proposal → escalation</li>
 </ul>
-<p><strong>Standardization at the border</strong></p>
+<p><strong>Standardization at the border </strong></p>
 <ul>
 <li>The server/client converts dates, currencies, units to a canon (ISO 8601)</li>
-<li>The MCP server =<strong>anti-corruption layer</strong>between heterogeneous systems</li>
+<li>The MCP server = <strong>anti-corruption layer </strong> between heterogeneous systems</li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="28" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="synth%C3%A8se-certification--7-r%C3%A9flexes">Certification summary — 7 reflexes</h1>
 <ol>
-<li>Client:Server =<strong>1:1</strong>, the orchestra host</li>
-<li>Everything is<strong>JSON-RPC 2.0</strong>(request/response/notification)</li>
-<li><strong>stdio</strong>= local ·<strong>HTTP streamable</strong>= remote · SSE = deprecated</li>
-<li><strong>Tool = model · Resource = application · Prompt = user</strong></li>
-<li>Capacity negotiation =<strong>scalable compatibility</strong></li>
-<li>Business safeguards<strong>server side</strong>(the $500!)</li>
-<li>Tool outputs = data<strong>unreliable</strong>+ consent for side effects</li>
+<li>Client:Server = <strong>1:1</strong>, the orchestra host</li>
+<li>Everything is <strong>JSON-RPC 2.0</strong> (request/response/notification)</li>
+<li><strong>stdio </strong> = local · <strong>HTTP streamable </strong> = remote · SSE = deprecated</li>
+<li><strong>Tool = model · Resource = application · Prompt = user </strong></li>
+<li>Capacity negotiation = <strong>scalable compatibility </strong></li>
+<li>Business safeguards <strong>server side </strong> (the $500!)</li>
+<li>Tool outputs = data <strong>unreliable </strong> + consent for side effects</li>
 </ol>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-class="lead" data-theme="spawnkit" lang="fr-FR" class="lead" data-marpit-pagination="29" style="--paginate:true;--class:lead;--theme:spawnkit;" data-marpit-pagination-total="30">
-<h1 id="%C3%A0-vous-de-jouer-%F0%9F%9B%A0%EF%B8%8F">Up to you<img class="emoji" draggable="false" alt="🛠️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f6e0.svg" data-marp-twemoji=""/></h1>
-<p><strong>Exercise 1</strong>— Build the NordCommerce server (40 min)<br />
-<em>Tools + guardrail $500 + date normalization + Resource + Prompt</em></p>
-<p><strong>Exercise 2</strong>— Multi-server client (30 min)<br />
-<em>2 sessions, namespacing, data fusion, ISO 8601 everywhere</em></p>
-<p><strong>Exercise 3</strong>— Tools/Resources/Prompts decision workshop (20 min)</p>
-<p>Then :<strong>validation quiz (10 multiple choice questions)</strong>— certification threshold: 8/10</p>
+<h1 id="%C3%A0-vous-de-jouer-%F0%9F%9B%A0%EF%B8%8F">Up to you <img class="emoji" draggable="false" alt="🛠️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f6e0.svg" data-marp-twemoji=""/></h1>
+<p><strong>Exercise 1</strong> — Build the NordCommerce server (40 min)<br />
+<em>Tools + guardrail $500 + date normalization + Resource + Prompt </em></p>
+<p><strong>Exercise 2</strong> — Multi-server client (30 min)<br />
+<em>2 sessions, namespacing, data fusion, ISO 8601 everywhere </em></p>
+<p><strong>Exercise 3</strong> — Tools/Resources/Prompts decision workshop (20 min)</p>
+<p>Then : <strong>validation quiz (10 multiple choice questions)</strong> — certification threshold: 8/10</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="30" data-paginate="true" data-class="lead" data-theme="spawnkit" lang="fr-FR" class="lead" data-marpit-pagination="30" style="--paginate:true;--class:lead;--theme:spawnkit;" data-marpit-pagination-total="30">
-<h1 id="session-5--termin%C3%A9e-%E2%9C%85">Session 5 — completed<img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/></h1>
-<p><strong>Next session:</strong>MCP integration into production agent architectures</p>
-<p><img class="emoji" draggable="false" alt="📄" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f4c4.svg" data-marp-twemoji=""/>Complete guide:<code>doc-prof/guide.md</code><br />
-<img class="emoji" draggable="false" alt="🌐" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f310.svg" data-marp-twemoji=""/>Interactive demo:<code>webpage/index.html</code><br />
-<img class="emoji" draggable="false" alt="❓" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2753.svg" data-marp-twemoji=""/>Quiz:<code>quiz/quiz.md</code></p>
-<p><em>Applied AI — Yann Isola</em></p>
+<h1 id="session-5--termin%C3%A9e-%E2%9C%85">Session 5 — completed <img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/></h1>
+<p><strong>Next session:</strong> MCP integration into production agent architectures</p>
+<p><img class="emoji" draggable="false" alt="📄" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f4c4.svg" data-marp-twemoji=""/> Complete guide: <code>doc-prof/guide.md </code><br />
+<img class="emoji" draggable="false" alt="🌐" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f310.svg" data-marp-twemoji=""/> Interactive demo: <code>webpage/index.html </code><br />
+<img class="emoji" draggable="false" alt="❓" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2753.svg" data-marp-twemoji=""/> Quiz: <code>quiz/quiz.md </code></p>
+<p><em>Applied AI — Yann Isola </em></p>
 </section>
 <script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{container;containerSize;containerObserver;svg;svgComputedStyle;svgPreserveAspectRatio="xMinYMid meet";wrapper;wrapperSize;wrapperObserver;constructor(){super();const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()})}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${e}]`)??void 0;const t=this.svg;this.svg=this.wrapper?.querySelector(`svg[${i}]`)??void 0,this.svg!==t&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${n}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame(()=>{t.style.display=""}))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){let t=Math.ceil(this.containerSize?.width??0);const e=Math.ceil(this.containerSize?.height??0);void 0!==this.dataset.downscaleOnly&&(t=Math.max(t,this.wrapperSize?.width??0));const i=this.svg?.querySelector(":scope > foreignObject");if(i?.setAttribute("width",`${t}`),i?.setAttribute("height",`${e}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${t} ${e}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=t<=0||e<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const r=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(t){if(!(t instanceof Error&&"NotSupportedError"===t.name))throw t}return this.shadowRoot}_update(){const t=this._shadow();if(t){const e=i?`<style>:host { ${i} }</style>`:"";let n="<slot></slot>";const{autoScaling:s}=this.dataset;if(void 0!==s){n=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===s?"data-downscale-only":""}>${n}</marp-auto-scaling>`}t.innerHTML=e+n}}};let o;const a=Symbol(),l=()=>o??(o=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),o);let c;const d="marpitSVGPolyfill:setZoomFactor,",h=Symbol(),g=Symbol();const p=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[v]:[],i={then:e=>(t?(async()=>{if(void 0===c){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise(t=>{i.addEventListener("load",()=>t())});i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),c=e.getImageData(5,5,1,1).data[3]<128}return c})().then(t=>{null==e||e(t?[v]:[])}):null==e||e([]),i)};return Object.assign(e,i)};let m,u;function v(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[g]||(Object.defineProperty(window,g,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(d)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(u=i)}}catch(t){console.error(t)}}));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),t=>{var e,s,r,o;t.style.transform||(t.style.transform="translateZ(0)");const a=i||u||t.currentScale||1;m!==a&&(m=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(o=null===(r=n.y)||void 0===r?void 0:r.baseVal.value)&&void 0!==o?o:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}}),!1!==n&&Array.from(e.querySelectorAll("iframe"),({contentWindow:t})=>{null==t||t.postMessage(`${d}${n}`,"null"===window.origin?"*":window.origin)})}function w({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[h])return t[h];let e=!0;const i=()=>{e=!1,delete t[h]};Object.defineProperty(t,h,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await p()}finally{s=!0}})();const r=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(r)};return r(),i}(e);return t?(i(),()=>{}):i}m=1,u=void 0;const b=Symbol(),y=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[a];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,o=t[n].proto();l()&&o!==HTMLElement?i||customElements.define(s,r(o,{style:t[n].style}),{extends:n}):(i||customElements.define(s,r(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach(t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)}))}window[a]=!0})(e),e[b])return e[b];const i=w({target:e}),n=()=>{i(),delete e[b]},o=Object.assign(n,{cleanup:n,update:()=>y(e)});return Object.defineProperty(e,b,{configurable:!0,value:o}),o},f=document.currentScript;y(f?f.getRootNode():document)}();
 </script></foreignobject></svg></div><script>/*!! License: https://unpkg.com/@marp-team/marp-cli@4.4.0/lib/bespoke.js.LICENSE.txt */

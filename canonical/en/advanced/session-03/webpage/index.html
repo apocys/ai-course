@@ -164,7 +164,7 @@
 <body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-03/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
 
 <header>
-  <h1>🧩 Claude Agent SDK — Architecture&amp;Simulator</h1>
+  <h1>🧩 Claude Agent SDK — Architecture &amp; Simulator</h1>
   <p>Applied AI · Advanced level · Session 3 · Yann Isola</p>
   <span class="badge">Preparation Claude Certified Architect</span>
 </header>
@@ -196,7 +196,7 @@ composable. Click on a skill to display its role and an example of executable Py
 <!-- ================= SECTION 2 : SIMULATOR ================= -->
 <h2>2. Multi-agent flow simulator — step by step</h2>
 <p class="intro">Scenario: a customer of a tokenization platform writes to support. Follow the message through
-guardrails, yard,<b>handoff</b>, tool calls and hooks. Click<b>Next step</b>to move forward.</p>
+guardrails, yard, <b>handoff </b>, tool calls and hooks. Click <b>Next step </b> to move forward.</p>
 
 <div class="sim-wrap">
   <div class="sim-controls">
@@ -216,17 +216,17 @@ guardrails, yard,<b>handoff</b>, tool calls and hooks. Click<b>Next step</b>to m
     </div>
     <div>
       <div class="transcript" id="transcript"></div>
-      <div class="sim-explain" id="explain">Click on<b>Next step</b>to start the simulation.</div>
+      <div class="sim-explain" id="explain">Click on <b>Next step </b> to start the simulation.</div>
     </div>
   </div>
 
   <div class="legend">
-    <span><span class="dot" style="background:#1A2230"></span>User</span>
-    <span><span class="dot" style="background:#E9F6F3; border:1px solid #0F7A6C"></span>Agent</span>
-    <span><span class="dot" style="background:#fff; border:1px dashed #9AB0AC"></span>Tool</span>
-    <span><span class="dot" style="background:#FBF1E9; border:1px solid #B4612A"></span>Handoff</span>
-    <span><span class="dot" style="background:#FDECEC; border:1px solid #C0392B"></span>Guardrail</span>
-    <span><span class="dot" style="background:#EEF2F1"></span>Hook (audit)</span>
+    <span><span class="dot" style="background:#1A2230"></span> User</span>
+    <span><span class="dot" style="background:#E9F6F3; border:1px solid #0F7A6C"></span> Agent</span>
+    <span><span class="dot" style="background:#fff; border:1px dashed #9AB0AC"></span> Tool</span>
+    <span><span class="dot" style="background:#FBF1E9; border:1px solid #B4612A"></span> Handoff</span>
+    <span><span class="dot" style="background:#FDECEC; border:1px solid #C0392B"></span> Guardrail</span>
+    <span><span class="dot" style="background:#EEF2F1"></span> Hook (audit)</span>
   </div>
 </div>
 
@@ -238,120 +238,120 @@ guardrails, yard,<b>handoff</b>, tool calls and hooks. Click<b>Next step</b>to m
 /* ============ SECTION 1 : detail panel ============ */
 const DETAILS = {
   agent: {
-    title: "🤖 Agent — la configuration déclarative",
-    tag: "Un agent = identité + modèle + contrat comportemental + capacités.",
-    body: `<p>La classe <code class="inline">Agent</code> ne fait rien par elle-même : elle <b>déclare</b>. C'est le
-    <code class="inline">Runner</code> qui exécute. Les <code class="inline">instructions</code> sont le system prompt —
-    le contrat comportemental complet de l'agent.</p>`,
+    title: "🤖 Agent — declarative configuration",
+    tag: "An agent = identity + model + behavioral contract + capabilities.",
+    body: `<p>The class <code class="inline">Agent </code> does nothing by itself: it <b>declares </b>. This is the
+<code class="inline">Runner </code> which executes. The <code class="inline">instructions </code> are the system prompt —
+the complete behavioral contract of the agent.</p>`,
     code: `<span class="k">from</span> claude_agent_sdk <span class="k">import</span> Agent
 
 agent_support = Agent(
-    name=<span class="s">"support-client"</span>,          <span class="c"># identifiant : logs, routage, handoffs</span>
-    model=<span class="s">"claude-sonnet-4-5"</span>,       <span class="c"># ⚠ identifiant de modèle volatile</span>
-    instructions=(
-        <span class="s">"Tu es l'agent support d'Acme. Réponds en français. "</span>
-        <span class="s">"Cite toujours la source interne. Remboursement → transfert facturation."</span>
-    ),
-    tools=[chercher_kb, creer_ticket],  <span class="c"># fonctions décorées @tool</span>
+name=<span class="s"> "customer-support"</span>, <span class="c"># identifier: logs, routing, handoffs</span>
+model=<span class="s">"claude-sonnet-4-5"</span>, <span class="c"># ⚠ model identifier volatile</span>
+instructions=(
+<span class="s">"You are the Acme support agent. Answer in French. "</span>
+<span class="s">"Always cite the internal source. Reimbursement → billing transfer."</span>
+),
+tools=[search_kb, create_ticket], <span class="c"># decorated functions @tool</span>
 )`
   },
   runner: {
-    title: "🔁 Runner — la boucle agentique",
-    tag: "Envoie · détecte les tool calls · exécute · réinjecte · itère.",
-    body: `<p><code class="inline">Runner.run()</code> boucle jusqu'à : réponse finale, handoff, ou plafond
-    <code class="inline">max_turns</code>. Variante <code class="inline">run_async()</code> pour asyncio et
-    l'exécution parallèle. <span class="warn">Piège certification :</span> choisir sync vs async selon le scénario.</p>`,
+    title: "🔁 Runner — the agentic loop",
+    tag: "Send · detect tool calls · execute · reinject · iterate.",
+    body: `<p><code class="inline">Runner.run()</code> loop until: final response, handoff, or ceiling
+<code class="inline">max_turns </code>. Variant <code class="inline">run_async()</code> for asyncio and
+parallel execution. <span class="warn">Certification trap:</span> choose sync vs async depending on the scenario.</p>`,
     code: `<span class="k">from</span> claude_agent_sdk <span class="k">import</span> Runner
 
-<span class="c"># Synchrone — script simple</span>
-res = Runner.run(agent_support, <span class="s">"Facturé deux fois ce mois-ci."</span>, max_turns=<span class="d">20</span>)
+<span class="c"># Synchronous — simple script</span>
+res = Runner.run(agent_support, <span class="s">"Billed twice this month."</span>, max_turns=<span class="d">20</span>)
 <span class="f">print</span>(res.final_output)
 
-<span class="c"># Asynchrone — requis pour le parallèle</span>
+<span class="c"># Asynchronous — required for parallel</span>
 res = <span class="k">await</span> Runner.run_async(agent_support, message)`
   },
   tools: {
-    title: "🔧 Outils — le décorateur @tool",
-    tag: "Docstring = description envoyée au modèle. Type hints = schéma JSON.",
-    body: `<p>Trois règles d'or : <b>1)</b> la docstring dit <i>quand</i> utiliser l'outil (c'est du prompt engineering) ;
-    <b>2)</b> une erreur <i>métier</i> se retourne en texte actionnable, une erreur <i>technique</i> se lève en exception ;
-    <b>3)</b> toujours borner (limites, timeouts).</p>`,
+    title: "🔧 Tools — the decorator @tool",
+    tag: "Docstring = description sent to the model. Type hints = JSON schema.",
+    body: `<p>Three golden rules: <b>1)</b> the docstring says <i>when </i> use the tool (it's prompt engineering);
+<b>2)</b> an error <i>business </i> returns in actionable text, an error <i>technical </i> is raised as an exception;
+<b>3)</b> always bound (limits, timeouts).</p>`,
     code: `<span class="k">from</span> claude_agent_sdk <span class="k">import</span> tool
 
 <span class="d">@tool</span>
-<span class="k">def</span> <span class="f">chercher_kb</span>(requete: <span class="k">str</span>, max_resultats: <span class="k">int</span> = <span class="d">5</span>) -&gt; <span class="k">str</span>:
-    <span class="s">"""Recherche dans la base de connaissances interne d'Acme.
+<span class="k">def</span> <span class="f">search_kb</span>(query: <span class="k">str</span>, max_results: <span class="k">int</span> = <span class="d">5</span>) -&gt; <span class="k">str</span>:
+<span class="s">"""Search Acme's internal knowledge base.
 
-    À utiliser pour toute question produit ou procédure.
+Use for any product or procedure questions.
 
-    Args:
-        requete: termes de recherche en langage naturel.
-        max_resultats: nombre maximal de documents retournés.
-    """</span>
-    docs = kb.search(requete, limit=max_resultats)
-    <span class="k">if</span> <span class="k">not</span> docs:
-        <span class="k">return</span> <span class="s">"Aucun résultat. Reformuler avec d'autres termes."</span>  <span class="c"># erreur métier → texte</span>
-    <span class="k">return</span> <span class="s">"\\n---\\n"</span>.join(d.snippet <span class="k">for</span> d <span class="k">in</span> docs)`
+Args:
+query: natural language search terms.
+max_results: maximum number of documents returned.
+"""</span>
+docs = kb.search(query, limit=max_results)
+<span class="k">if</span> <span class="k">not</span> docs:
+<span class="k">return</span> <span class="s">"No results. Rephrase with other terms."</span> <span class="c"># business error → text</span>
+<span class="k">return</span> <span class="s">"\\n---\\n"</span>.join(d.snippet <span class="k">for</span> d <span class="k">in</span> docs)`
   },
   handoffs: {
-    title: "🤝 Handoffs — transfert de contrôle",
-    tag: "L'agent cible reprend LA conversation, avec l'historique complet.",
-    body: `<p>Différence clé avec l'appel d'outil : après un handoff, <b>l'agent cible garde la main</b> (pas de retour
-    automatique). Le modèle voit chaque handoff comme un pseudo-outil <code class="inline">transfer_to_X</code> :
-    c'est lui qui décide de router, d'où l'importance des instructions du triage.
-    <span class="warn">Anti-boucle :</span> borner avec <code class="inline">max_turns</code>.</p>`,
+    title: "🤝 Handoffs — transfer of control",
+    tag: "The target agent resumes THE conversation, with the complete history.",
+    body: `<p>Key difference with tool call: after a handoff, <b>the target agent keeps control </b> (no return
+automatic). The model sees each handoff as a pseudo-tool <code class="inline">transfer_to_X </code> :
+it is he who decides to route, hence the importance of the triage instructions.
+<span class="warn">Anti-loop:</span> terminal with <code class="inline">max_turns </code>.</p>`,
     code: `<span class="k">from</span> claude_agent_sdk <span class="k">import</span> Agent, handoff
 
-agent_triage = Agent(
-    name=<span class="s">"triage"</span>,
-    model=<span class="s">"claude-haiku-4-5"</span>,  <span class="c"># ⚠ router = tâche simple → modèle léger</span>
-    instructions=<span class="s">"Route vers le bon spécialiste. Ne résous JAMAIS toi-même."</span>,
-    handoffs=[
-        handoff(agent_facturation, on_handoff=log_transfert),
-        handoff(agent_conformite),
-    ],
+triage_agent = Agent(
+name=<span class="s">"triage"</span>,
+model=<span class="s">"claude-haiku-4-5"</span>, <span class="c"># ⚠ router = simple task → light model</span>
+instructions=<span class="s">"Direct to the right specialist. NEVER solve it yourself."</span>,
+handoffs=[
+handoff(billing_agent, on_handoff=log_transfer),
+handoff(compliance_agent),
+],
 )`
   },
   gin: {
-    title: "🛡️ Guardrail d'entrée",
-    tag: "Code déterministe qui valide le message AVANT le modèle.",
-    body: `<p>Un tripwire déclenché <b>interrompt le run</b> et lève
-    <code class="inline">InputGuardrailTripwireTriggered</code> — l'application intercepte et répond proprement.
-    Optimisation : les input guardrails peuvent tourner en parallèle du premier appel modèle.</p>`,
+    title: "🛡️ Entrance guardrail",
+    tag: "Deterministic code that validates the message BEFORE the model.",
+    body: `<p>A tripwire tripped <b>interrupts the run </b> and raises
+<code class="inline">InputGuardrailTripwireTriggered </code> — the application intercepts and responds properly.
+Optimization: input guardrails can run in parallel with the first model call.</p>`,
     code: `<span class="k">from</span> claude_agent_sdk <span class="k">import</span> input_guardrail, GuardrailTripwire
 
 <span class="d">@input_guardrail</span>
-<span class="k">def</span> <span class="f">bloquer_pan</span>(ctx, agent, message: <span class="k">str</span>):
-    <span class="s">"""Refuse tout numéro de carte bancaire (PAN)."""</span>
-    <span class="k">if</span> re.search(<span class="s">r"\\b(?:\\d[ -]?){15}\\d\\b"</span>, message):
-        <span class="k">return</span> GuardrailTripwire(triggered=<span class="k">True</span>,
-            message=<span class="s">"Utilisez le portail sécurisé pour les données de carte."</span>)
-    <span class="k">return</span> GuardrailTripwire(triggered=<span class="k">False</span>)`
+<span class="k">def</span> <span class="f">block_pan</span>(ctx, agent, message: <span class="k">str</span>):
+<span class="s">"""Refuses any bank card number (PAN)."""</span>
+<span class="k">if</span> re.search(<span class="s">r"\\b(?:\\d[ -]?){15}\\d\\b"</span>, message):
+<span class="k">return</span> GuardrailTripwire(triggered=<span class="k">True</span>,
+message=<span class="s">"Use the secure portal for card data."</span>)
+<span class="k">return</span> GuardrailTripwire(triggered=<span class="k">False</span>)`
   },
   gout: {
-    title: "🛡️ Guardrail de sortie",
-    tag: "Valide la réponse APRÈS le modèle, avant l'utilisateur.",
-    body: `<p>Deux styles : <b>règles/regex</b> (rapide, gratuit, faux négatifs) ou <b>LLM-as-judge</b> (un modèle léger
-    classifie la sortie — plus précis, +latence/coût ⚠). En production : défense en profondeur, règles en première
-    ligne + juge en seconde.</p>`,
+    title: "🛡️ Exit guardrail",
+    tag: "Validates the response AFTER the model, before the user.",
+    body: `<p>Two styles: <b>rules/regex </b> (fast, free, false negatives) or <b>LLM-as-judge </b> (a lightweight model
+classifies the output — more precise, +latency/cost ⚠). In production: defense in depth, rules first
+line + second judge.</p>`,
     code: `<span class="d">@output_guardrail</span>
-<span class="k">def</span> <span class="f">bloquer_engagement</span>(ctx, agent, sortie: <span class="k">str</span>):
-    <span class="s">"""Bloque toute promesse ferme de remboursement."""</span>
-    verdict = juge_llm_leger(sortie)   <span class="c"># pattern LLM-as-judge</span>
-    <span class="k">return</span> GuardrailTripwire(triggered=(verdict == <span class="s">"engagement_ferme"</span>))
+<span class="k">def</span> <span class="f">block_engagement</span>(ctx, agent, output: <span class="k">str</span>):
+<span class="s">"""Blocks any firm promise of reimbursement."""</span>
+verdict = judge_llm_leger(output) <span class="c"># pattern LLM-as-judge</span>
+<span class="k">return</span> GuardrailTripwire(triggered=(verdict == <span class="s">"firm_commitment"</span>))
 
-<span class="c"># Côté application :</span>
+<span class="c"># Application side:</span>
 <span class="k">try</span>:
-    res = Runner.run(agent, msg)
+res = Runner.run(agent, msg)
 <span class="k">except</span> OutputGuardrailTripwireTriggered:
-    res = <span class="s">"Validation manuelle requise — un conseiller vous recontacte."</span>`
+res = <span class="s">"Manual validation required — an advisor will contact you."</span>`
   },
   hooks: {
-    title: "🪝 Hooks — cycle de vie et audit",
-    tag: "Observer ≠ bloquer : le hook instrumente, le guardrail contrôle.",
-    body: `<p>Callbacks : <code class="inline">on_agent_start/end</code>, <code class="inline">on_tool_start/end</code>,
-    <code class="inline">on_handoff</code>. Usages : logs d'audit réglementaire, métriques latence/coût, kill-switch.
-    <span class="warn">Distinction certification :</span> la logique de sécurité principale va dans les guardrails, pas les hooks.</p>`,
+    title: "🪝 Hooks — lifecycle and audit",
+    tag: "Observe ≠ block: the hook instruments, the guardrail controls.",
+    body: `<p>Callbacks: <code class="inline">on_agent_start/end </code>, <code class="inline">on_tool_start/end </code>,
+<code class="inline">on_handoff </code>. Uses: regulatory audit logs, latency/cost metrics, kill-switch.
+<span class="warn"> Certification distinction: </span> the main security logic goes into the guardrails, not the hooks. </p>`,
     code: `<span class="k">from</span> claude_agent_sdk <span class="k">import</span> RunHooks
 
 <span class="k">class</span> <span class="f">HooksAudit</span>(RunHooks):
@@ -363,23 +363,23 @@ agent_triage = Agent(
 res = Runner.run(agent_triage, message, hooks=HooksAudit())`
   },
   ctx: {
-    title: "📦 Variables de contexte — état typé partagé",
-    tag: "Partagé entre agents/outils/hooks, JAMAIS envoyé au modèle.",
-    body: `<p><span class="warn">Règle de sécurité d'examen :</span> l'identité de l'utilisateur vient du contexte
-    applicatif (session authentifiée), jamais d'un paramètre rempli par le modèle — sinon une injection de prompt
-    peut lire les données d'autrui. Seul ce que les outils <i>retournent</i> atteint le modèle.</p>`,
+    title: "📦 Context variables — shared typed state",
+    tag: "Shared between agents/tools/hooks, NEVER sent to model.",
+    body: `<p><span class="warn">Exam security rule:</span> user identity comes from context
+application (authenticated session), never a parameter filled by the model — otherwise a prompt injection
+can read other people's data. Only what the <i> tools return </i> reaches the model.</p>`,
     code: `<span class="d">@dataclass</span>
-<span class="k">class</span> <span class="f">ContexteClient</span>:
-    client_id: <span class="k">str</span>
-    tier: <span class="k">str</span>            <span class="c"># "standard" | "premium"</span>
+<span class="k">class</span> <span class="f">ContextClient</span>:
+client_id: <span class="k">str</span>
+tier: <span class="k">str</span> <span class="c"># "standard" | "premium"</span>
 
 <span class="d">@tool</span>
-<span class="k">def</span> <span class="f">consulter_factures</span>(ctx: RunContextWrapper[ContexteClient]) -&gt; <span class="k">str</span>:
-    <span class="s">"""Liste les factures du client authentifié."""</span>
-    <span class="k">return</span> api.factures(ctx.context.client_id)  <span class="c"># jamais demandé au modèle !</span>
+<span class="k">def</span> <span class="f">consulter_invoices</span>(ctx: RunContextWrapper[ClientContext]) -&gt; <span class="k">str</span>:
+<span class="s">"""List the authenticated customer's invoices."""</span>
+<span class="k">return</span> api.facts(ctx.context.client_id) <span class="c"># never asked for model !</span>
 
-agent = Agent[ContexteClient](name=<span class="s">"support"</span>, ...)
-Runner.run(agent, msg, context=ContexteClient(<span class="s">"C-4812"</span>, <span class="s">"premium"</span>))`
+agent = Agent[ClientContext](name=<span class="s">"support"</span>, ...)
+Runner.run(agent, msg, context=ClientContext(<span class="s">"C-4812"</span>, <span class="s">"premium"</span>))`
   }
 };
 
@@ -397,30 +397,30 @@ document.querySelectorAll(".node[data-key]").forEach(n => {
 
 /* ============ SECTION 2 : simulator ============ */
 const STEPS = [
-  {chip:null, cls:"m-user", who:"Client", text:"Bonjour, ma vérification d'identité est bloquée depuis 3 jours. Mon numéro de carte est 4539 1488 0343 6467 si besoin.",
-   ex:"<b>Étape 1 —</b> Le message entre dans l'application. Il contient un numéro de carte (PAN) : voyons ce que fait le guardrail d'entrée."},
-  {chip:"chip-guard", cls:"m-guard", who:"🛡️ Guardrail d'entrée · bloquer_pan", text:"TRIPWIRE DÉCLENCHÉ — numéro de carte détecté. Run interrompu. Message de repli : « Ne transmettez jamais de numéro de carte ici, utilisez le portail sécurisé. »",
-   ex:"<b>Étape 2 —</b> Le guardrail est du <b>code déterministe</b> : il bloque AVANT tout appel au modèle. L'application intercepte l'exception <code>InputGuardrailTripwireTriggered</code> et répond proprement."},
+  {chip:null, cls:"m-user", who:"Client", text:"Hello, my identity verification has been blocked for 3 days. My card number is 4539 1488 0343 6467 if needed.",
+   ex:"<b>Step 1 —</b> The message enters the application. It contains a card number (PAN): let's see what the entry guardrail does."},
+  {chip:"chip-guard", cls:"m-guard", who:"🛡️ Entrance guardrail · block_pan", text:"TRIPWIRE TRIGGERED — card number detected. Run interrupted. Fallback message: “Never transmit a card number here, use the secure portal. »",
+   ex:"<b>Step 2 —</b> The guardrail is <b>deterministic code </b> : it blocks BEFORE any call to the model. The application catches the <code>InputGuardrailTripwireTriggered </code> exception and responds properly."},
   {chip:"chip-hooks", cls:"m-hook", who:"", text:'audit.jsonl ← {"evt":"guardrail_tripwire","guard":"bloquer_pan","ts":"…"}',
-   ex:"<b>Étape 3 —</b> Le hook d'audit journalise l'incident. Hook = observation, guardrail = contrôle : ne pas confondre (question type de certification)."},
-  {chip:null, cls:"m-user", who:"Client (2ᵉ message)", text:"D'accord, sans la carte alors : ma vérification d'identité est bloquée depuis 3 jours. Client C-1024.",
-   ex:"<b>Étape 4 —</b> Nouveau message, sain cette fois. Le guardrail d'entrée laisse passer, le Runner démarre la boucle avec l'agent de triage."},
-  {chip:"chip-triage", cls:"m-agent", who:"🚦 Triage (haiku ⚠)", text:"Analyse : demande liée à la vérification d'identité → domaine conformité/KYC (Know Your Customer). Je transfère au spécialiste.",
-   ex:"<b>Étape 5 —</b> Le triage utilise un <b>modèle léger</b> : router est une tâche simple. Ses instructions lui interdisent de résoudre lui-même."},
-  {chip:"chip-triage", cls:"m-handoff", who:"🤝 Handoff", text:"transfer_to_conformite — l'agent conformité reçoit LE CONTRÔLE + l'historique complet de la conversation.",
-   ex:"<b>Étape 6 —</b> Handoff ≠ appel d'outil : le triage ne reprendra PAS la main. Le modèle a « appelé » le pseudo-outil <code>transfer_to_conformite</code> ; le SDK bascule l'agent actif."},
+   ex:"<b>Step 3 —</b> The audit hook logs the incident. Hook = observation, guardrail = control: do not confuse (standard certification question)."},
+  {chip:null, cls:"m-user", who:"Client (2ᵉ message)", text:"Okay, without the card then: my identity verification has been blocked for 3 days. Customer C-1024.",
+   ex:"<b>Step 4 —</b> New message, healthy this time. The entry guardrail allows passage, the Runner starts the loop with the yard agent."},
+  {chip:"chip-triage", cls:"m-agent", who:"🚦 Triage (haiku ⚠)", text:"Analysis: request related to identity verification → compliance/KYC (Know Your Customer) area. I transfer to the specialist.",
+   ex:"<b>Step 5 —</b> Triage uses a lightweight model <b></b> : routing is a simple task. His instructions forbid him from solving it himself."},
+  {chip:"chip-triage", cls:"m-handoff", who:"🤝 Handoff", text:"transfer_to_conformite — the compliance officer receives CONTROL + the complete history of the conversation.",
+   ex:"<b>Step 6 —</b> Handoff ≠ tool call: yard will NOT take over. The model “called” the pseudo-tool <code>transfer_to_conformite </code> ; the SDK switches the active agent."},
   {chip:"chip-hooks", cls:"m-hook", who:"", text:'audit.jsonl ← {"evt":"handoff","source":"triage","cible":"conformite"}',
-   ex:"<b>Étape 7 —</b> <code>on_handoff</code> trace le transfert — indispensable pour déboguer un système multi-agents en production."},
-  {chip:"chip-conf", cls:"m-agent", who:"🧾 Conformité (sonnet ⚠)", text:"Je dispose de l'historique : client C-1024, blocage depuis 3 jours. Je consulte le dossier KYC — sans redemander ces informations.",
-   ex:"<b>Étape 8 —</b> L'agent cible <b>hérite de l'historique</b> : il ne re-questionne pas le client. Un spécialiste qui redemande tout = symptôme d'un handoff mal configuré."},
-  {chip:"chip-tools", cls:"m-tool", who:"🔧 verifier_dossier_kyc(client_id=\"C-1024\")", text:"→ \"Dossier C-1024 : pièce d'identité expirée, à renouveler.\"",
-   ex:"<b>Étape 9 —</b> Appel d'outil classique : le Runner exécute la fonction Python et <b>réinjecte le résultat</b> dans la boucle. L'agent conformité garde la main."},
+   ex:"<b>Step 7 —</b> <code>on_handoff </code> traces the transfer — essential for debugging a multi-agent system in production."},
+  {chip:"chip-conf", cls:"m-agent", who:"🧾 Compliance (sonnet ⚠)", text:"I have the history: client C-1024, blocked for 3 days. I consult the KYC file — without asking for this information again.",
+   ex:"<b>Step 8 —</b> The target agent <b>inherits the history </b> : it does not re-question the client. A specialist who asks for everything again = symptom of a poorly configured handoff."},
+  {chip:"chip-tools", cls:"m-tool", who:"🔧 verifier_dossier_kyc(client_id=\"C-1024\")", text:"→ “File C-1024: expired identity document, to be renewed.”",
+   ex:"<b>Step 9 —</b> Classic tool call: the Runner executes the Python function and <b>feeds the result </b> back into the loop. The compliance officer keeps control."},
   {chip:"chip-hooks", cls:"m-hook", who:"", text:'audit.jsonl ← {"evt":"tool_end","tool":"verifier_dossier_kyc","latence_ms":112}',
-   ex:"<b>Étape 10 —</b> <code>on_tool_start</code>/<code>on_tool_end</code> mesurent chaque outil : latence, arguments, erreurs. La base de l'observabilité."},
-  {chip:"chip-conf", cls:"m-agent", who:"🧾 Conformité", text:"Votre pièce d'identité a expiré, ce qui bloque la vérification. Téléversez une pièce en cours de validité dans Espace client → Documents ; le traitement prend généralement 24 h ouvrées.",
-   ex:"<b>Étape 11 —</b> Réponse finale rédigée. Elle est <b>informative et conditionnelle</b> (« généralement ») — pas d'engagement ferme. Dernier contrôle avant l'utilisateur…"},
-  {chip:"chip-guard", cls:"m-guard", who:"🛡️ Guardrail de sortie · bloquer_engagement", text:"Verdict du juge LLM : « information » → tripwire NON déclenché. La réponse est délivrée au client. ✔",
-   ex:"<b>Étape 12 —</b> Fin du run. Chaîne complète : guardrail entrée → triage → handoff → outil → guardrail sortie, avec audit à chaque étape. C'est l'architecture certifiable : chaque échec possible a un comportement défini."}
+   ex:"<b>Step 10 —</b> <code>on_tool_start </code>/<code>on_tool_end </code> measure each tool: latency, arguments, errors. The basis of observability."},
+  {chip:"chip-conf", cls:"m-agent", who:"🧾 Compliance", text:"Your ID has expired, blocking verification. Upload a valid document in Customer Area → Documents; Processing generally takes 24 business hours.",
+   ex:"<b>Step 11 —</b> Final response written. It is <b>informative and conditional </b> (“generally”) — no firm commitment. Last check before the user…"},
+  {chip:"chip-guard", cls:"m-guard", who:"🛡️ Exit guardrail · block_engagement", text:"Verdict of the LLM judge: “information” → tripwire NOT triggered. The response is delivered to the client. ✔",
+   ex:"<b>Step 12 —</b> End of run. Complete chain: guardrail entry → sorting → handoff → tool → guardrail exit, with audit at each stage. This is the certifiable architecture: each possible failure has a defined behavior."}
 ];
 
 let idx = 0, timer = null;
@@ -444,8 +444,8 @@ function renderStep(){
   transcript.scrollTop = transcript.scrollHeight;
   explain.innerHTML = s.ex;
   idx++;
-  stepCount.textContent = `Étape ${idx} / ${STEPS.length}`;
-  if(idx >= STEPS.length){ btnNext.disabled = true; stopAuto(); explain.innerHTML += " <b>— Simulation terminée.</b>"; }
+  stepCount.textContent = `Stage ${idx} / ${STEPS.length}`;
+  if(idx >= STEPS.length){ btnNext.disabled = true; stopAuto(); explain.innerHTML += " <b>—Simulation completed.</b>"; }
 }
 function stopAuto(){ if(timer){ clearInterval(timer); timer = null; btnAuto.textContent = "⏩ Lecture auto"; } }
 btnNext.addEventListener("click", renderStep);
@@ -457,8 +457,8 @@ btnAuto.addEventListener("click", () => {
 btnReset.addEventListener("click", () => {
   stopAuto(); idx = 0; transcript.innerHTML = ""; btnNext.disabled = false;
   chips.forEach(c => document.getElementById(c).classList.remove("live"));
-  explain.innerHTML = "Cliquez sur <b>Étape suivante</b> pour lancer la simulation.";
-  stepCount.textContent = "Étape 0 / 12";
+  explain.innerHTML = "Click <b>Next step </b> to start the simulation.";
+  stepCount.textContent = "Step 0 / 12";
 });
 </script>
 </body>

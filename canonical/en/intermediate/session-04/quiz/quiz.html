@@ -123,11 +123,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Quiz — Session 4: RAG, giving memory to the model</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola · Intermediate level<strong>10 questions · only one correct answer per question · answer key commented at the end of the document</strong></p>
-<p>Reminder: RAG =<em>Retrieval-Augmented Generation</em>, that is to say Generation Augmented by Recovery.</p>
+<p><strong>Program :</strong> Applied AI — Yann Isola · Intermediate level
+<strong>10 questions · only one correct answer per question · answer key commented at the end of the document </strong></p>
+<p>Reminder: RAG = <em>Retrieval-Augmented Generation </em>, that is to say Generation Augmented by Recovery.</p>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="D">
-  <h3>Question 1 — Among the following statements about knowledge of an LLM (Large Language Model) used<strong>without</strong>RAG, which one is FALSE?</h3>
+  <h3>Question 1 — Among the following statements about knowledge of an LLM (Large Language Model) used <strong>without </strong> RAG, which one is FALSE?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -152,7 +153,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: D.</strong>Knowledge is stored<em>with losses</em>(lossy): the model retains the general idea, not the exact text – like you after a book read ten years ago. A, B, C are precisely the three limits seen in progress (fixed, public, with losses).</p>
+    <p><strong>Answer: D.</strong> Knowledge is stored <em>with losses </em> (lossy): the model retains the general idea, not the exact text – like you after a book read ten years ago. A, B, C are precisely the three limits seen in progress (fixed, public, with losses).</p>
 
   </div>
 </div>
@@ -182,12 +183,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The LLM alone passes the memory exam; the RAG authorizes him to bring the correct documents. We do not replace the © model and we do not re-train it (D): we enrich its prompt at the time of the question.</p>
+    <p><strong>Answer: B.</strong> The LLM alone passes the memory exam; the RAG authorizes him to bring the correct documents. We do not replace the © model and we do not re-train it (D): we enrich its prompt at the time of the question.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="3" data-answer="B">
-  <h3>Question 3 — What is the correct pipeline sequence?<strong>ingestion</strong>(offline)?</h3>
+  <h3>Question 3 — What is the correct pipeline sequence?<strong>ingestion </strong> (offline)?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -212,12 +213,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Ingestion: cut → vectorize each chunk (the meaning becomes geometry, see Session 1) → index the vectors. Answer D describes the pipeline<em>request</em>, no ingestion.</p>
+    <p><strong>Answer: B.</strong> Ingestion: cut → vectorize each chunk (the meaning becomes geometry, see Session 1) → index the vectors. Answer D describes the pipeline <em>request </em>, no ingestion.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="4" data-answer="C">
-  <h3>Question 4 — In the pipeline<strong>request</strong>(online), why do we vectorize the question with the<strong>same embedding model</strong>than the one used for chunks?</h3>
+  <h3>Question 4 — In the pipeline <strong>request </strong> (online), why do we vectorize the question with the <strong>same embedding model </strong> than the one used for chunks?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -242,7 +243,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Searching for the “k chunks closest to the question” only makes sense if everyone is in the same space. Two different embedding models produce incompatible spaces: the distances mean nothing.</p>
+    <p><strong>Answer: C.</strong> Searching for the “k chunks closest to the question” only makes sense if everyone is in the same space. Two different embedding models produce incompatible spaces: the distances mean nothing.</p>
 
   </div>
 </div>
@@ -272,12 +273,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: A.</strong>A catch-all chunk has an “average” embedding that does not strongly resemble any specific question. It also wastes the context window on generation. The good range is typically 300–800 tokens ⚠, cut out on the structure.</p>
+    <p><strong>Answer: A.</strong> A catch-all chunk has an “average” embedding that does not strongly resemble any specific question. It also wastes the context window on generation. The good range is typically 300–800 tokens ⚠, cut out on the structure.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="6" data-answer="B">
-  <h3>Question 6 — Why do we add a<strong>overlap</strong>(overlap) between consecutive chunks?</h3>
+  <h3>Question 6 — Why do we add a <strong>overlap </strong> (overlap) between consecutive chunks?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -302,12 +303,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Without overlap (typically 10–20% ⚠), a key phrase straddling two chunks may not be complete in either of them — therefore not found.</p>
+    <p><strong>Answer: B.</strong> Without overlap (typically 10–20% ⚠), a key phrase straddling two chunks may not be complete in either of them — therefore not found.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="7" data-answer="C">
-  <h3>Question 7 — When dividing, the rule concerning<strong>paintings</strong>East :</h3>
+  <h3>Question 7 — When dividing, the rule concerning <strong>paintings </strong> East :</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -332,7 +333,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>« €130 / night | Nominative invoice” without the header or the “Type of expense” column is unusable. The entire table + its introductory sentence = a chunk.</p>
+    <p><strong>Answer: C.</strong> « €130 / night | Nominative invoice” without the header or the “Type of expense” column is unusable. The entire table + its introductory sentence = a chunk.</p>
 
   </div>
 </div>
@@ -362,7 +363,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong> <code>REF-2024-8812</code>is an arbitrary string: semantically close to any other code. Lexical search (by keywords, type BM25) finds it exactly. Hence the search<strong>hybrid</strong>: vectors for the meaning, keywords for the exact.</p>
+    <p><strong>Answer: B.</strong> <code>REF-2024-8812</code> is an arbitrary string: semantically close to any other code. Lexical search (by keywords, type BM25) finds it exactly. Hence the search <strong>hybrid </strong> : vectors for the meaning, keywords for the exact.</p>
 
   </div>
 </div>
@@ -392,7 +393,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Reflex #1 in RAG debugging: inspect the chunks. Here the proof is in — it’s recovery. Changing the model (A) would be useless: the cook can't do anything if the clerk brings the wrong ingredients.</p>
+    <p><strong>Answer: B.</strong> Reflex #1 in RAG debugging: inspect the chunks. Here the proof is in — it’s recovery. Changing the model (A) would be useless: the cook can't do anything if the clerk brings the wrong ingredients.</p>
 
   </div>
 </div>
@@ -422,7 +423,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>This framing greatly reduces hallucinations and makes it possible to<strong>elegant refusal</strong>: “I can’t find this information in the documents provided” is a good answer — much better than a credible invention. D is the exact opposite of the desired behavior.</p>
+    <p><strong>Answer: C.</strong> This framing greatly reduces hallucinations and makes it possible to <strong>elegant refusal </strong> : “I can’t find this information in the documents provided” is a good answer — much better than a credible invention. D is the exact opposite of the desired behavior.</p>
 
   </div>
 </div>

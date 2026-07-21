@@ -263,7 +263,7 @@
 <!-- ============ TAB 1: ATELIER ============ -->
 <section class="panel active" id="atelier">
   <h2>🔬 The prompt workshop</h2>
-  <p class="lead">Write a prompt below: the workshop checks if it contains the<strong>5 ingredients</strong>and gives you a score out of 5 with advice!</p>
+  <p class="lead">Write a prompt below: the workshop checks if it contains the <strong>5 ingredients </strong> and gives you a score out of 5 with advice!</p>
 
   <div class="card">
     <h3>✍️ Your prompt</h3>
@@ -297,14 +297,14 @@
 
   <div class="card" style="background:var(--mint);">
     <h3>i️ How does it work?</h3>
-    <p>This workshop works<strong>without Internet</strong>: it looks for clues in your text (words like “you are…”, “list”, “in 3 sentences”…). It's not real AI — it's a<strong>coach</strong>! He can make mistakes with original formulations: the important thing is to follow the 5 ingredients reflex. 🧠</p>
+    <p>This workshop works <strong>without Internet </strong> : it looks for clues in your text (words like “you are…”, “list”, “in 3 sentences”…). It's not real AI — it's a <strong>coach </strong> ! He can make mistakes with original formulations: the important thing is to follow the 5 ingredients reflex. 🧠</p>
   </div>
 </section>
 
 <!-- ============ TAB 2: GALERIE ============ -->
 <section class="panel" id="galerie">
   <h2>🖼️ The Before / After gallery</h2>
-  <p class="lead">Same subject, two prompts. Switch between prompt<strong>wave</strong>🤒 and the prompt<strong>neat</strong>✨ and compare the (simulated) responses of the AI!</p>
+  <p class="lead">Same subject, two prompts. Switch between prompt <strong>wave </strong> 🤒 and the prompt <strong>neat </strong> ✨ and compare the (simulated) responses of the AI!</p>
   <div id="galleryContainer"></div>
 </section>
 
@@ -381,7 +381,7 @@
     </div>
 
     <div class="assembled" id="assembledBox">
-      <em>🧾 Your assembled prompt</em>
+      <em>🧾 Your assembled prompt </em>
       <span id="assembledText">Choose ingredients above...your prompt will appear here!</span>
     </div>
     <button class="btn amber" id="copyBtn">📋 Copy prompt</button>
@@ -391,7 +391,7 @@
 
   <div class="card" style="background:var(--mint);">
     <h3>🎯 Mission</h3>
-    <p>Assemble a prompt with<strong>at least 4 ingredients</strong>, copy it, then test it in a real AI (ChatGPT, Le Chat, Claude, Gemini…). Compare with the same question asked alone. Verdict?</p>
+    <p>Assemble a prompt with <strong>at least 4 ingredients </strong>, copy it, then test it in a real AI (ChatGPT, Le Chat, Claude, Gemini…). Compare with the same question asked alone. Verdict?</p>
   </div>
 </section>
 
@@ -415,33 +415,33 @@ document.querySelectorAll('nav.tabs button').forEach(btn => {
 const detectors = {
   contexte: {
     test: t => /\b(je suis|je prépare|je veux|je dois|j'ai (un|une)|pour (ma|mon|notre) (classe|exposé|projet|école|famille)|je débute|je découvre|j'apprends|nous sommes|c'est pour|dans le cadre)\b/i.test(t),
-    tip: "🌍 Ajoutez du <strong>contexte</strong> : qui êtes-vous, pourquoi cette demande ? Ex. : « Je suis en 5ème et je prépare un exposé… »"
+    tip: "🌍 Add <strong>context </strong> : who are you, why this request? Ex.: “I’m in 5th grade and I’m preparing a presentation…”"
   },
   role: {
     test: t => /\b(tu es|tu joues|agis (comme|en tant que)|comporte[- ]toi comme|en tant que|imagine que tu es|fais comme si tu étais|joue le rôle)\b/i.test(t),
-    tip: "🎭 Donnez un <strong>rôle</strong> à l'IA : « Tu es un professeur de 6ème », « Tu es un guide de musée »… Ça change tout le ton de la réponse !"
+    tip: "🎭 Give a <strong>role </strong> to the AI: “You are a 6th grade teacher”, “You are a museum guide”… It changes the entire tone of the answer!"
   },
   tache: {
     test: t => /\b(explique|résume|liste|donne|décris|compare|corrige|traduis|invente|propose|rédige|écris|crée|imagine|raconte|présente|analyse|trouve|classe|calcule|montre|détaille|conseille|aide[- ]moi à)\b/i.test(t),
-    tip: "🎯 Précisez la <strong>tâche</strong> avec un verbe d'action : explique, résume, compare, liste, invente…"
+    tip: "🎯 Specify the <strong>task </strong> with an action verb: explains, summarizes, compares, lists, invents…"
   },
   format: {
     test: t => /\b(liste|tableau|étapes?( numérotées)?|points?|colonnes?|numérot|puces?|paragraphes?|questions?[- ]réponses?|dialogue|plan|schéma|histoire|poème|titre)\b/i.test(t),
-    tip: "📐 Demandez un <strong>format</strong> : « sous forme de liste », « dans un tableau », « en 5 étapes numérotées »…"
+    tip: "📐 Request a <strong>format </strong> : “in list form”, “in a table”, “in 5 numbered steps”…"
   },
   contraintes: {
     test: t => /\b(maximum|minimum|au plus|au moins|en \d+ (phrases?|lignes?|mots?|points?)|\d+ (phrases?|lignes?|mots?) (maximum|max)|pour un enfant|simple(s|ment)?|sans mots compliqués|court(e|es)?|bref|ton (drôle|sérieux|léger|amical)|avec (des|un) emoji|niveau|facile à comprendre|vocabulaire)\b/i.test(t),
-    tip: "🚧 Ajoutez des <strong>contraintes</strong> : « en 3 phrases », « pour un enfant de 10 ans », « avec des emojis »…"
+    tip: "🚧 Add <strong>constraints </strong> : “in 3 sentences”, “for a 10 year old child”, “with emojis”…"
   }
 };
 
 const scoreLabels = [
-  "🤒 Prompt tout nu ! L'IA va devoir deviner… ajoutez des ingrédients !",
-  "🌱 Un début ! Ajoutez encore des ingrédients pour guider l'IA.",
-  "👍 Pas mal ! Encore un ou deux ingrédients et ce sera du solide.",
-  "💪 Bon prompt ! L'IA sait déjà bien quoi faire.",
-  "✨ Très bon prompt ! Précis et bien guidé.",
-  "🏆 Prompt 5 étoiles ! Vous êtes un·e vrai·e chuchoteur·se d'IA !"
+  "🤒 Prompt naked! The AI ​​will have to guess… add ingredients!",
+  "🌱 A start! Add more ingredients to guide the AI.",
+  "👍 Not bad! One or two more ingredients and it will be solid.",
+  "💪 Good prompt! The AI ​​already knows well what to do.",
+  "✨ Very good prompt! Precise and well guided.",
+  "🏆 Prompt 5 stars! You are a true AI whisperer!"
 ];
 
 document.getElementById('analyzeBtn').addEventListener('click', () => {
@@ -449,7 +449,7 @@ document.getElementById('analyzeBtn').addEventListener('click', () => {
   const card = document.getElementById('resultCard');
   if (!text) {
     card.style.display = 'none';
-    alert("Écrivez d'abord un prompt dans la zone de texte ! ✍️");
+    alert("Write a prompt in the text box first! ✍️");
     return;
   }
   card.style.display = 'block';
@@ -460,7 +460,7 @@ document.getElementById('analyzeBtn').addEventListener('click', () => {
     const ok = detectors[key].test(text);
     el.classList.toggle('ok', ok);
     el.classList.toggle('missing', !ok);
-    el.querySelector('.status').textContent = ok ? '✅ Détecté !' : '❌ Manquant';
+    el.querySelector('.status').textContent = ok ? "✅ Detected!" : '❌ Manquant';
     if (ok) score++;
     else tips.push(detectors[key].tip);
   });
@@ -487,32 +487,32 @@ document.querySelectorAll('.chip[data-ex]').forEach(chip => {
 // ---------- Galerie ----------
 const gallery = [
   {
-    title: "🌋 Les volcans",
-    bad: "Parle-moi des volcans.",
-    badResp: "Les volcans sont des formations géologiques résultant de la remontée de magma à travers la croûte terrestre. Il en existe plusieurs types, effusifs ou explosifs, répartis principalement le long des frontières des plaques tectoniques. Leur activité varie… (et ça continue longtemps, de façon très générale, sans savoir ce qui vous intéresse vraiment).",
-    good: "Tu es un guide de musée qui parle à des enfants de 10 ans. Explique comment un volcan entre en éruption, en 4 étapes numérotées, avec une comparaison amusante par étape. Maximum 8 lignes.",
-    goodResp: "1️⃣ Sous terre, la roche fond et devient du magma — comme du chocolat qui fond au micro-ondes !\n2️⃣ Le magma remonte car il est plus léger — comme les bulles dans une limonade.\n3️⃣ La pression monte, monte… comme quand on secoue une bouteille de soda fermée !\n4️⃣ BOUM : le volcan explose et le magma jaillit — le bouchon de la bouteille saute ! 🌋"
+    title: "🌋 Volcanoes",
+    bad: "Tell me about volcanoes.",
+    badResp: "Volcanoes are geological formations resulting from the rise of magma through the earth's crust. There are several types, effusive or explosive, distributed mainly along the boundaries of tectonic plates. Their activity varies… (and it continues for a long time, in a very general way, without knowing what really interests you).",
+    good: "You are a museum guide who talks to 10 year old children. Explains how a volcano erupts, in 4 numbered steps, with a fun comparison per step. Maximum 8 lines.",
+    goodResp: "1️⃣ Underground, rock melts and becomes magma — like chocolate melting in the microwave! \n2️⃣ The magma rises because it is lighter — like bubbles in lemonade. \n3️⃣ The pressure builds, builds... like when you shake a closed bottle of soda! \n4️⃣ BOOM: the volcano explodes and magma gushes out — the bottle cap pops! 🌋"
   },
   {
-    title: "🎂 Un anniversaire à organiser",
-    bad: "Donne-moi des idées pour un anniversaire.",
-    badResp: "Voici quelques idées pour un anniversaire : organiser une fête à thème, prévoir un gâteau, inviter des amis, préparer des jeux, choisir de la musique, décorer la salle… (des idées valables pour n'importe qui, de 5 à 95 ans, sans budget ni contexte).",
-    good: "J'organise l'anniversaire de ma sœur qui aura 12 ans, avec 8 invités et un budget de 40 €. Propose 3 thèmes de fête dans un tableau avec les colonnes : thème, activité principale, idée de gâteau. Reste simple et réalisable à la maison.",
-    goodResp: "| Thème | Activité principale | Idée de gâteau |\n|---|---|---|\n| 🕵️ Enquête mystère | Chasse au trésor à indices dans la maison | Gâteau « coffre au trésor » au chocolat |\n| 🎬 Soirée cinéma | Projection + quiz sur ses films préférés | Gâteau pop-corn et caramel |\n| 🧪 Savant fou | Petites expériences rigolotes (volcan de bicarbonate !) | Gâteau arc-en-ciel « potion magique » |\n\nLes trois tiennent dans un budget de 40 € pour 8 invités. 🎉"
+    title: "🎂 A birthday to organize",
+    bad: "Give me ideas for a birthday.",
+    badResp: "Here are some ideas for a birthday: organize a themed party, plan a cake, invite friends, prepare games, choose music, decorate the room... (ideas valid for anyone, from 5 to 95 years old, without budget or context).",
+    good: "I am organizing the birthday of my sister who will be 12 years old, with 8 guests and a budget of €40. Offers 3 party themes in a table with columns: theme, main activity, cake idea. Keep it simple and doable at home.",
+    goodResp: "| Theme | Main activity | Cake idea | \n|---|---|---| \n| 🕵️ Mystery investigation | Scavenger hunt for clues around the house | Chocolate “treasure chest” cake | \n| 🎬 Movie night | Screening + quiz on his favorite films | Popcorn and caramel cake | \n| 🧪 Mad scientist | Funny little experiments (bicarbonate volcano!) | Rainbow cake “magic potion” | \n\nAll three fit into a budget of €40 for 8 guests. 🎉"
   },
   {
-    title: "📖 Réviser une leçon d'histoire",
-    bad: "C'est quoi la Révolution française ?",
-    badResp: "La Révolution française est une période majeure de l'histoire de France qui s'étend de 1789 à 1799. Elle marque la fin de l'Ancien Régime et bouleverse profondément les structures politiques, sociales et économiques du pays. Ses causes sont multiples : crise financière, inégalités… (un long article encyclopédique difficile à retenir pour réviser).",
-    good: "Je révise pour un contrôle d'histoire en 4ème. Tu es un professeur d'histoire qui adore les moyens mnémotechniques. Résume la Révolution française en 5 dates clés, sous forme de liste, avec pour chaque date une phrase simple et une astuce pour la retenir.",
-    goodResp: "📅 Tes 5 dates clés :\n1. 1789 (14 juillet) — Prise de la Bastille. Astuce : 14/07 = jour de la fête nationale, facile !\n2. 1789 (26 août) — Déclaration des droits de l'homme. Astuce : la même année, tout s'accélère.\n3. 1792 — La France devient une République. Astuce : 92 comme « Roi Zéro ».\n4. 1793 — Louis XVI est guillotiné. Astuce : 93 juste après la République, logique.\n5. 1799 — Napoléon prend le pouvoir. Astuce : 99, la fin du siècle ET de la Révolution. 💪 Bon courage pour le contrôle !"
+    title: "📖 Review a history lesson",
+    bad: "What is the French Revolution?",
+    badResp: "The French Revolution is a major period in the history of France which extends from 1789 to 1799. It marks the end of the Ancien Régime and profoundly disrupts the political, social and economic structures of the country. Its causes are multiple: financial crisis, inequalities, etc. (a long encyclopedic article that is difficult to remember to revise).",
+    good: "I'm studying for a 4th grade history test. You are a history teacher who loves mnemonics. Summarizes the French Revolution in 5 key dates, in list form, with a simple sentence for each date and a tip for remembering it.",
+    goodResp: "📅 Your 5 key dates: \n1. 1789 (July 14) — Storming of the Bastille. Tip: 07/14 = National Day, easy! \n2. 1789 (August 26) — Declaration of the Rights of Man. Tip: in the same year, everything accelerates. \n3. 1792 — France becomes a Republic. Tip: 92 as “King Zero”. \n4. 1793 — Louis XVI is guillotined. Tip: 93 just after the Republic, logical. \n5. 1799 — Napoleon takes power. Tip: 99, the end of the century AND the Revolution. 💪 Good luck with the check!"
   },
   {
-    title: "🍝 Cuisiner ce soir",
-    bad: "Une recette de pâtes.",
-    badResp: "Voici une recette de pâtes à la carbonara traditionnelle : il vous faut du guanciale, du pecorino romano, des œufs frais… (Des ingrédients que vous n'avez peut-être pas, un niveau peut-être trop advanced, et ce n'est même pas sûr que vous aimiez la carbonara.)",
-    good: "Je suis beginner en cuisine et j'ai seulement : des pâtes, des tomates, du fromage râpé et un oignon. Tu es un chef sympa et encourageant. Propose-moi une recette avec UNIQUEMENT ces ingrédients, en étapes numérotées très simples, pour 2 personnes, prête en moins de 25 minutes.",
-    goodResp: "🍝 Pâtes express aux tomates fondantes (2 pers., ~20 min)\n1. Fais bouillir une grande casserole d'eau salée, plonge 200 g de pâtes.\n2. Pendant ce temps : coupe l'oignon en petits morceaux, fais-le dorer 3 min dans une poêle avec un peu d'huile.\n3. Ajoute les tomates coupées en dés, laisse mijoter 10 min. \n4. Égoutte les pâtes, mélange-les à la sauce.\n5. Couvre de fromage râpé et sers bien chaud. Tu vas te régaler, chef ! 👨‍🍳"
+    title: "🍝 Cooking tonight",
+    bad: "A pasta recipe.",
+    badResp: "Here is a recipe for traditional carbonara pasta: you need guanciale, pecorino romano, fresh eggs… (Ingredients that you may not have, a level may be too advanced, and it's not even sure that you like carbonara.)",
+    good: "I'm a beginner in cooking and I only have: pasta, tomatoes, grated cheese and an onion. You are a nice and encouraging boss. Suggest me a recipe with ONLY these ingredients, in very simple numbered steps, for 2 people, ready in less than 25 minutes.",
+    goodResp: "🍝 Express pasta with melting tomatoes (2 people, ~20 min) \n1. Boil a large pot of salted water, add 200 g of pasta. \n2. Meanwhile: cut the onion into small pieces, brown it for 3 minutes in a pan with a little oil. \n3. Add the diced tomatoes, let simmer for 10 min. \n4. Drain the pasta, mix it with the sauce. \n5. Cover with grated cheese and serve hot. You're in for a treat, boss! 👨‍🍳"
   }
 ];
 
@@ -524,10 +524,10 @@ gallery.forEach((item, i) => {
     <h3>${item.title}</h3>
     <div class="toggle-row">
       <button class="bad-active" data-i="${i}" data-mode="bad">🤒 Prompt vague</button>
-      <button data-i="${i}" data-mode="good">✨ Prompt soigné</button>
-    </div>
-    <div class="prompt-box bad" id="pb-${i}">« ${item.bad} »</div>
-    <div class="response-box" id="rb-${i}"><span class="rlabel">🤖 Réponse simulée de l'IA</span>${item.badResp}</div>
+      <button data-i="${i}" data-mode="good">✨ Prompt neat</button>
+</div>
+<div class="prompt-box bad" id="pb-${i}">« ${item.bad} »</div>
+    <div class="response-box" id="rb-${i}"><span class="rlabel">🤖 Simulated response from IA</span>${item.badResp}</div>
   `;
   galleryContainer.appendChild(div);
 });
@@ -545,12 +545,12 @@ galleryContainer.addEventListener('click', e => {
     btn.classList.add('bad-active');
     pb.className = 'prompt-box bad';
     pb.textContent = '« ' + item.bad + ' »';
-    rb.innerHTML = '<span class="rlabel">🤖 Réponse simulée de l\'IA</span>' + item.badResp;
+    rb.innerHTML = "<span class=\"rlabel\">🤖 Simulated response from IA</span>" + item.badResp;
   } else {
     btn.classList.add('good-active');
     pb.className = 'prompt-box good';
     pb.textContent = '« ' + item.good + ' »';
-    rb.innerHTML = '<span class="rlabel">🤖 Réponse simulée de l\'IA</span>' + item.goodResp;
+    rb.innerHTML = "<span class=\"rlabel\">🤖 Simulated response from IA</span>" + item.goodResp;
   }
 });
 
@@ -571,10 +571,10 @@ function assemble() {
     if (con) t += ', ' + con;
     parts.push(t + '.');
   } else if (fmt || con) {
-    parts.push('(Écrivez votre tâche à l\'étape 3 pour y accrocher le format et les contraintes !)');
+    parts.push("(Write your task in step 3 to attach the format and constraints!)");
   }
   const out = document.getElementById('assembledText');
-  out.textContent = parts.length ? parts.join(' ') : 'Choisissez des ingrédients ci-dessus… votre prompt apparaîtra ici !';
+  out.textContent = parts.length ? parts.join(' ') : "Choose ingredients above...your prompt will appear here!";
 }
 builderInputs.forEach(id => {
   const el = document.getElementById(id);
@@ -585,8 +585,8 @@ builderInputs.forEach(id => {
 document.getElementById('copyBtn').addEventListener('click', () => {
   const txt = document.getElementById('assembledText').textContent;
   const msg = document.getElementById('copiedMsg');
-  if (txt.startsWith('Choisissez')) { msg.textContent = '⚠️ Rien à copier encore !'; setTimeout(()=>msg.textContent='',2000); return; }
-  const done = () => { msg.textContent = '✅ Copié !'; setTimeout(() => msg.textContent = '', 2000); };
+  if (txt.startsWith('Choisissez')) { msg.textContent = "⚠️ Nothing to copy yet!"; setTimeout(()=>msg.textContent='',2000); return; }
+  const done = () => { msg.textContent = "✅ Copied!"; setTimeout(() => msg.textContent = '', 2000); };
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
   } else { fallbackCopy(txt, done); }
@@ -600,7 +600,7 @@ function fallbackCopy(txt, done) {
 
 document.getElementById('sendToLab').addEventListener('click', () => {
   const txt = document.getElementById('assembledText').textContent;
-  if (txt.startsWith('Choisissez')) { alert('Assemblez d\'abord un prompt ! 🧑‍🍳'); return; }
+  if (txt.startsWith('Choisissez')) { alert("First assemble a prompt! 🧑‍🍳"); return; }
   document.getElementById('promptInput').value = txt;
   document.querySelector('nav.tabs button[data-tab="atelier"]').click();
   document.getElementById('analyzeBtn').click();

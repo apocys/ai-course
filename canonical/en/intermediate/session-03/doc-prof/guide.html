@@ -83,43 +83,46 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Teacher guide — Session 3 (Intermediate level)</h1>
-<h1>Structured output, temperature&amp;evaluations</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Duration :</strong>2:00 a.m.<strong>Prerequisites:</strong>Sessions 1–2 (anatomy of a prompt, context, system/user roles, API concepts — Application Programming Interface)<strong>Source module:</strong>Module 2, part 2</p>
+<h1>Structured output, temperature &amp; evaluations</h1>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Duration :</strong> 2:00 a.m.
+<strong>Prerequisites:</strong> Sessions 1–2 (anatomy of a prompt, context, system/user roles, API concepts — Application Programming Interface)
+<strong>Source module:</strong> Module 2, part 2</p>
 <hr>
 <h2>1. Educational objectives</h2>
 <p>At the end of the session, each participant should be able to:</p>
 <ol>
-<li><strong>Explain</strong>why a “generally valid” JSON (JavaScript Object Notation, structured data exchange format) output is unacceptable in production, and cite the mechanism that guarantees syntactic validity (function calling / structured output constrained by schema).</li>
-<li><strong>Distinguish</strong>error<em>syntactic</em>(malformed JSON) and error<em>semantics</em>(valid JSON but false content), and associate the correct parade with each.</li>
-<li><strong>Debunking</strong>temperature: temperature 0 = deterministic, PAS = correct. It controls variability, not veracity.</li>
-<li><strong>Describe</strong>the 4-level evaluation stack: assertions → golden set → LLM (Large Language Model) judge → human evaluation.</li>
-<li><strong>Build</strong>a robust extraction prompt that survives edge cases (amounts in letters, injection attempts, empty strings) — this is the lab of the session.</li>
+<li><strong>Explain </strong> why a “generally valid” JSON (JavaScript Object Notation, structured data exchange format) output is unacceptable in production, and cite the mechanism that guarantees syntactic validity (function calling / structured output constrained by schema).</li>
+<li><strong>Distinguish </strong> error <em>syntactic </em> (malformed JSON) and error <em>semantics </em> (valid JSON but false content), and associate the correct parade with each.</li>
+<li><strong>Debunking </strong> temperature: temperature 0 = deterministic, PAS = correct. It controls variability, not veracity.</li>
+<li><strong>Describe </strong> the 4-level evaluation stack: assertions → golden set → LLM (Large Language Model) judge → human evaluation.</li>
+<li><strong>Build </strong> a robust extraction prompt that survives edge cases (amounts in letters, injection attempts, empty strings) — this is the lab of the session.</li>
 </ol>
-<p><strong>Central thesis of the session (to be hammered out):</strong> <em>“The evaluation suite IS the specification. »</em>An AI product without evaluations is a product whose real behavior no one knows. “It looked good in the demo” is the #1 killer of AI products.</p>
+<p><strong>Central thesis of the session (to be hammered out):</strong> <em>“The evaluation suite IS the specification. »</em> An AI product without evaluations is a product whose real behavior no one knows. “It looked good in the demo” is the #1 killer of AI products.</p>
 <hr>
 <h2>2. Material</h2>
 <ul>
-<li>Video projector + slides (<code>slides/slides.md</code>)</li>
-<li>Interactive page (<code>webpage/index.html</code>) — works<strong>offline</strong>, to open in a browser; contains the JSON schema validator, the evaluation dashboard simulator and the temperature comparator</li>
-<li>Printed or shared worksheets (<code>exercises/exercises.md</code>)</li>
+<li>Video projector + slides (<code>slides/slides.md </code>)</li>
+<li>Interactive page (<code>webpage/index.html </code>) — works <strong>offline </strong>, to open in a browser; contains the JSON schema validator, the evaluation dashboard simulator and the temperature comparator</li>
+<li>Printed or shared worksheets (<code>exercises/exercises.md </code>)</li>
 <li>Access to an LLM playground (Claude, ChatGPT, Mistral… whatever) for the lab — 1 station for 2 participants is enough</li>
-<li>Quiz (<code>quiz/quiz.md</code>) — to be done at the end of the session or asynchronously</li>
+<li>Quiz (<code>quiz/quiz.md </code>) — to be done at the end of the session or asynchronously</li>
 </ul>
 <hr>
 <h2>3. Timed course (120 min)</h2>
 <h3>Block A — Hook: the JSON that breaks everything (0:00 → 0:15, 15 min)</h3>
-<p><strong>Shock opening (5 min).</strong>Tell the typical story: A team deploys an invoice extractor. In demo, the model returns perfect JSON 50 times in a row. In production, on the 3,412th invoice, it returns:</p>
+<p><strong>Shock opening (5 min).</strong> Tell the typical story: A team deploys an invoice extractor. In demo, the model returns perfect JSON 50 times in a row. In production, on the 3,412th invoice, it returns:</p>
 <pre><code>Voici le JSON demandé :
 ```json
 {&quot;montant&quot;: 1250, &quot;devise&quot;: &quot;EUR&quot;
 </code></pre>
-<p>Missing comma, wordy preamble, unclosed code block. The parser crashes, the pipeline stops at 2 a.m.<strong>Question to the room:</strong>“Who has ever seen an LLM add text before JSON when they were told “ONLY answer in JSON”? » (Hands go up — it’s universal.)</p>
-<p><strong>Key message (10 min).</strong>“Generally valid” × volume = certain failure. If the model produces JSON valid 99% of the time and you process 10,000 documents/day, you have<strong>~100 crashes per day</strong>⚠ (illustrative figure — the actual rate varies depending on model and prompt). The solution is not a better prompt, it’s a<strong>structural constraint</strong>.</p>
+<p>Missing comma, wordy preamble, unclosed code block. The parser crashes, the pipeline stops at 2 a.m. <strong>Question to the room:</strong> “Who has ever seen an LLM add text before JSON when they were told “ONLY answer in JSON”? » (Hands go up — it’s universal.)</p>
+<p><strong>Key message (10 min).</strong> “Generally valid” × volume = certain failure. If the model produces JSON valid 99% of the time and you process 10,000 documents/day, you have <strong>~100 crashes per day </strong> ⚠ (illustrative figure — the actual rate varies depending on model and prompt). The solution is not a better prompt, it’s a <strong>structural constraint </strong>.</p>
 <blockquote>
-<p><strong>Teacher note:</strong>Resist the temptation to show the solution right away. Let the participants suggest their usual fixes (regex, blind retry, “I’ll ask him again nicely”). You will dismantle them in Block B.</p>
+<p><strong>Teacher note:</strong> Resist the temptation to show the solution right away. Let the participants suggest their usual fixes (regex, blind retry, “I’ll ask him again nicely”). You will dismantle them in Block B.</p>
 </blockquote>
 <hr>
-<h3>Block B — Structured output: function calling&amp;diagrams (0:15 → 0:45, 30 min)</h3>
+<h3>Block B — Structured output: function calling &amp; diagrams (0:15 → 0:45, 30 min)</h3>
 <p><strong>B1. Patches and why they leak (5 min).</strong></p>
 <ul>
 <li>Regex to extract JSON from text → fragile, breaks on nested JSON.</li>
@@ -127,7 +130,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li>Blind retry → costs tokens, does not always converge.</li>
 </ul>
 <p><strong>B2. The real solution: tool_use / function calling (15 min).</strong></p>
-<p>Explain the mechanism: instead of requesting text “that looks like JSON”, we declare a<strong>tool</strong>(tool) with a<strong>JSON schema</strong>(JSON Schema: standard for describing the expected structure — types, mandatory fields, enumerations). The model supplier<strong>constrains decoding</strong>: the generated tokens can only form a document conforming to the schema. The syntactic error becomes structurally impossible.</p>
+<p>Explain the mechanism: instead of requesting text “that looks like JSON”, we declare a <strong>tool </strong> (tool) with a <strong>JSON schema </strong> (JSON Schema: standard for describing the expected structure — types, mandatory fields, enumerations). The model supplier <strong>constrains decoding </strong> : the generated tokens can only form a document conforming to the schema. The syntactic error becomes structurally impossible.</p>
 <p>Example to project (expense report extraction):</p>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;extraire_note_de_frais&quot;,
@@ -146,20 +149,20 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </code></pre>
 <p>Points of emphasis:</p>
 <ul>
-<li><code>enum</code>: the model CANNOT invent an off-list category.</li>
-<li><code>required</code>: mandatory fields will be present (syntactically).</li>
-<li>All major providers offer a variation:<em>tool use</em>(Anthropic),<em>function calling</em>And<em>structured outputs</em>(OpenAI),<em>function calling</em>(Google, Mistral). The names differ, the principle is the same.</li>
+<li><code>enum </code> : the model CANNOT invent an off-list category.</li>
+<li><code>required </code> : mandatory fields will be present (syntactically).</li>
+<li>All major providers offer a variation: <em>tool use </em> (Anthropic), <em>function calling </em> And <em>structured outputs </em> (OpenAI), <em>function calling </em> (Google, Mistral). The names differ, the principle is the same.</li>
 </ul>
 <p><strong>B3. The fundamental limit (10 min) — transition to block C.</strong></p>
 <p>Write on the board, large:</p>
 <blockquote>
 <p><strong>The diagram guarantees the FORM, never the SUBSTANCE.</strong></p>
 </blockquote>
-<p>Concrete example: the receipt says “forty-two euros”. The model returns<code>{&quot;montant&quot;: 402, &quot;devise&quot;: &quot;EUR&quot;, ...}</code>— JSON<strong>perfectly valid</strong>, content<strong>fake</strong>. It's a<strong>semantic error</strong>. The schema validator will never see it.</p>
-<p><strong>Interactive demo:</strong>open<code>webpage/index.html</code>, “Schema Validator” tab. Validate a syntactically correct but semantically wrong JSON — the validator says<input type="checkbox" id="cb1" checked>. Guaranteed effect.</p>
+<p>Concrete example: the receipt says “forty-two euros”. The model returns <code>{&quot;montant&quot;: 402, &quot;devise&quot;: &quot;EUR&quot;, ...}</code> — JSON <strong>perfectly valid </strong>, content <strong>fake </strong>. It's a <strong>semantic error </strong>. The schema validator will never see it.</p>
+<p><strong>Interactive demo:</strong> open <code>webpage/index.html </code>, “Schema Validator” tab. Validate a syntactically correct but semantically wrong JSON — the validator says <input type="checkbox" id="cb1" checked>. Guaranteed effect.</p>
 <hr>
 <h3>Block C — Semantic errors: validate, retry, correct (0:45 → 1:05, 20 min)</h3>
-<p><strong>C1. Taxonomy (5 min).</strong>Two-column table:</p>
+<p><strong>C1. Taxonomy (5 min).</strong> Two-column table:</p>
 <table>
 <thead>
 <tr>
@@ -170,17 +173,17 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </thead>
 <tbody>
 <tr>
-<td><strong>Example</strong></td>
+<td><strong>Example </strong></td>
 <td>Missing comma, missing field</td>
 <td>False amount, hallucinated date, plausible but erroneous category</td>
 </tr>
 <tr>
-<td><strong>Detection</strong></td>
+<td><strong>Detection </strong></td>
 <td>Schema parser/validator</td>
 <td>Business rules, cross-checking, LLM judge, human</td>
 </tr>
 <tr>
-<td><strong>Parade</strong></td>
+<td><strong>Parade </strong></td>
 <td>Function calling (structural elimination)</td>
 <td>Validation + retry with feedback + business safeguards</td>
 </tr>
@@ -200,25 +203,25 @@ si erreurs:
 </code></pre>
 <p>Key points:</p>
 <ul>
-<li>The feedback must be<strong>specific</strong>(“the amount 402 does not match any number in the document”) — a blind retry without feedback almost never converges.</li>
-<li><strong>Always</strong>an attempt cap (2–3) and a human climbing route. Infinite loop = infinite API bill.</li>
+<li>The feedback must be <strong>specific </strong> (“the amount 402 does not match any number in the document”) — a blind retry without feedback almost never converges.</li>
+<li><strong>Always </strong> an attempt cap (2–3) and a human climbing route. Infinite loop = infinite API bill.</li>
 <li>Business validations are classic, deterministic, free code: they catch a huge share of semantic errors (negative amounts, future dates, inconsistent totals).</li>
 </ul>
-<p><strong>C3. Quick mini-exercise (5 min).</strong>Orally: “For an expense report extractor, cite 3 business validation rules. » Expected: amount&gt;0 ; date not in the future; date not earlier than N years; currency ∈ allowed list; VAT ≤ amount including tax; etc.</p>
+<p><strong>C3. Quick mini-exercise (5 min).</strong> Orally: “For an expense report extractor, cite 3 business validation rules. » Expected: amount &gt; 0 ; date not in the future; date not earlier than N years; currency ∈ allowed list; VAT ≤ amount including tax; etc.</p>
 <hr>
 <h3>BREAK (1:05 ​​→ 1:15, 10 mins)</h3>
 <hr>
 <h3>Block D — Temperature: determinism ≠ accuracy (1:15 → 1:30, 15 min)</h3>
 <p><strong>D1. What Temperature Really Does (7 min).</strong></p>
-<p>The model produces a probability distribution on the next token. The temperature<strong>reshapes this distribution</strong> :</p>
+<p>The model produces a probability distribution on the next token. The temperature <strong>reshapes this distribution </strong> :</p>
 <ul>
-<li><strong>T = 0</strong>: we (almost) always take the most probable token → very reproducible outputs.</li>
-<li><strong>High T (0.8–1.2)</strong>: less probable tokens are drawn more → variety, creativity, but also drift.</li>
+<li><strong>T = 0</strong> : we (almost) always take the most probable token → very reproducible outputs.</li>
+<li><strong>High T (0.8–1.2)</strong> : less probable tokens are drawn more → variety, creativity, but also drift.</li>
 </ul>
-<p><strong>The trap to destroy (to say word for word):</strong>“Temperature 0 does not make the model smarter or more factual. If the most likely token is false, T = 0 gives you<strong>the same mistake, every time, with perfect regularity</strong>. You get a repeatable lie, not a truth. »</p>
-<p>The temperature controls the<strong>variability</strong>, not the<strong>exactness</strong>.</p>
+<p><strong>The trap to destroy (to say word for word):</strong> “Temperature 0 does not make the model smarter or more factual. If the most likely token is false, T = 0 gives you <strong>the same mistake, every time, with perfect regularity </strong>. You get a repeatable lie, not a truth. »</p>
+<p>The temperature controls the <strong>variability </strong>, not the <strong>exactness </strong>.</p>
 <blockquote>
-<p><strong>Teacher note:</strong>also specify that even at T = 0, absolute determinism is not guaranteed by all suppliers (GPU parallelism — Graphics Processing Unit, graphics processor —, model updates). “Quasi-deterministic” is the honest term.</p>
+<p><strong>Teacher note:</strong> also specify that even at T = 0, absolute determinism is not guaranteed by all suppliers (GPU parallelism — Graphics Processing Unit, graphics processor —, model updates). “Quasi-deterministic” is the honest term.</p>
 </blockquote>
 <p><strong>D2. Practical settings (3 min).</strong></p>
 <table>
@@ -243,32 +246,33 @@ si erreurs:
 </tr>
 </tbody>
 </table>
-<p><strong>D3. Demo (5 mins).</strong>Open the “Temperature comparator” tab of the interactive page: same prompt simulated at T = 0 (3 identical outputs, including one error reproduced 3 times) vs T = 1 (3 different outputs). Ask: “What do you notice about the error at T = 0? »</p>
+<p><strong>D3. Demo (5 mins).</strong> Open the “Temperature comparator” tab of the interactive page: same prompt simulated at T = 0 (3 identical outputs, including one error reproduced 3 times) vs T = 1 (3 different outputs). Ask: “What do you notice about the error at T = 0? »</p>
 <hr>
 <h3>Block E — Evaluations: the series of evaluations IS the spec (1:30 → 1:50, 20 min)</h3>
 <p><strong>E1. The thesis (5 min).</strong></p>
-<p>In traditional software, the spec says what the code must do, and the tests verify it. With LLMs, behavior is<strong>non-deterministic and non-specifiable by code</strong>: the only operational definition of “it works” is<strong>the evaluation suite</strong>. Hence the thesis:</p>
+<p>In traditional software, the spec says what the code must do, and the tests verify it. With LLMs, behavior is <strong>non-deterministic and non-specifiable by code </strong> : the only operational definition of “it works” is <strong>the evaluation suite </strong>. Hence the thesis:</p>
 <blockquote>
-<p><strong>“The suite of tests IS the spec. »</strong>If a behavior isn't covered by an evaluation, you don't know if it works. “It looked good in the demo” = you tested 5 cases chosen by the person who wanted it to work.</p>
+<p><strong>“The suite of tests IS the spec. »</strong>
+If a behavior isn't covered by an evaluation, you don't know if it works. “It looked good in the demo” = you tested 5 cases chosen by the person who wanted it to work.</p>
 </blockquote>
 <p><strong>E2. The 4-story evaluation stack (10 min).</strong></p>
 <ol>
-<li><strong>Assertions</strong>(code, free, instant): does JSON parse? Are the required fields there? Is the amount&gt;0? → catches the coarse, rotates on each commit.</li>
-<li><strong>Golden set</strong>(50 to 500 examples ⚠ usual order of magnitude): expected input → output pairs, validated by a human. Deliberately includes<strong>borderline cases</strong>and the<strong>adverse cases</strong>. We measure a success rate; any modification of prompt or model reverts the golden set.</li>
-<li><strong>LLM Judge (LLM-as-judge)</strong>: a second model rates the outputs according to a grid (fidelity, completeness, tone). Scalable, but the judge has his own biases → it is necessary<strong>calibrate the judge against human judgments</strong>before trusting him.</li>
-<li><strong>Human evaluation</strong>: regular sampling in production, review of escalated cases. Expensive, slow, but it’s the ground truth that recalibrates everything else.</li>
+<li><strong>Assertions </strong> (code, free, instant): does JSON parse? Are the required fields there? Is the amount &gt; 0? → catches the coarse, rotates on each commit.</li>
+<li><strong>Golden set </strong> (50 to 500 examples ⚠ usual order of magnitude): expected input → output pairs, validated by a human. Deliberately includes <strong>borderline cases </strong> and the <strong>adverse cases </strong>. We measure a success rate; any modification of prompt or model reverts the golden set.</li>
+<li><strong>LLM Judge (LLM-as-judge)</strong> : a second model rates the outputs according to a grid (fidelity, completeness, tone). Scalable, but the judge has his own biases → it is necessary <strong>calibrate the judge against human judgments </strong> before trusting him.</li>
+<li><strong>Human evaluation </strong> : regular sampling in production, review of escalated cases. Expensive, slow, but it’s the ground truth that recalibrates everything else.</li>
 </ol>
 <p><strong>E3. Metrics according to system type (5 min).</strong></p>
 <ul>
-<li><strong>RAG (Retrieval-Augmented Generation)</strong> : <strong>loyalty</strong> (<em>faithfulness</em>) — is the answer supported by the documents recovered, without invention?</li>
-<li><strong>Agents</strong> : <strong>task completion rate</strong>— is the task actually completed, not just “a response was produced”?</li>
-<li><strong>Human-in-the-loop systems</strong> : <strong>escalation rate</strong>— what proportion goes to a human? Too high = useless system; too low = check that it does not swallow cases that it should climb.</li>
+<li><strong>RAG (Retrieval-Augmented Generation)</strong> : <strong>loyalty </strong> (<em>faithfulness </em>) — is the answer supported by the documents recovered, without invention?</li>
+<li><strong>Agents </strong> : <strong>task completion rate </strong> — is the task actually completed, not just “a response was produced”?</li>
+<li><strong>Human-in-the-loop systems </strong> : <strong>escalation rate </strong> — what proportion goes to a human? Too high = useless system; too low = check that it does not swallow cases that it should climb.</li>
 </ul>
-<p><strong>Demo:</strong>“Evals Dashboard” tab of the interactive page. Run the v1 (naive) prompt against the test set: edge cases fail. Switch to the v3 (hardened) prompt: the rate increases. The message:<strong>we don't compare impressions, we compare success rates on the same test set.</strong></p>
+<p><strong>Demo:</strong> “Evals Dashboard” tab of the interactive page. Run the v1 (naive) prompt against the test set: edge cases fail. Switch to the v3 (hardened) prompt: the rate increases. The message: <strong>we don't compare impressions, we compare success rates on the same test set.</strong></p>
 <hr>
 <h3>Block F — Lab: the indestructible expense report extractor (1:50 → 2:00, 10 min session + continuation of exercises)</h3>
 <p>Start exercise 3 (lab). In session: presentation of the trapped test game (amounts in letters, injection, empty string) and first round of iteration. The rest is done independently or at the start of the next session.</p>
-<p><strong>Closing (2 mins).</strong>The 3 sentences to remember:</p>
+<p><strong>Closing (2 mins).</strong> The 3 sentences to remember:</p>
 <ol>
 <li>The diagram guarantees the form, never the substance.</li>
 <li>Temperature 0 = reproducible, not correct.</li>
@@ -276,13 +280,13 @@ si erreurs:
 </ol>
 <p>Distribute the quiz (or link) + exit tickets.</p>
 <hr>
-<h2>4. Teaching notes&amp;common pitfalls</h2>
+<h2>4. Teaching notes &amp; common pitfalls</h2>
 <ul>
-<li><strong>Trap 1:</strong>of participants conclude “with function calling, no need to validate”. False — immediately reframe with the example “forty-two → 402”.</li>
-<li><strong>Trap 2:</strong>confusion temperature / top-p / top-k. Stay on temperature; just mention that other sampling parameters exist and that we do not accumulate them randomly.</li>
-<li><strong>Trap 3:</strong>“50–500 examples is too much work.” Answer: Start at 20, enrich with each production bug. A living golden set is better than a perfect golden set never built.</li>
-<li><strong>Trap 4:</strong>the LLM judge presented as an oracle. Remember: an uncalibrated judge is an automated opinion.</li>
-<li><strong>Heterogeneous audience:</strong>non-developers can do the entire lab in a playground without writing code — the diagram is pasted into the tool interface, business validations are done on paper.</li>
+<li><strong>Trap 1:</strong> of participants conclude “with function calling, no need to validate”. False — immediately reframe with the example “forty-two → 402”.</li>
+<li><strong>Trap 2:</strong> confusion temperature / top-p / top-k. Stay on temperature; just mention that other sampling parameters exist and that we do not accumulate them randomly.</li>
+<li><strong>Trap 3:</strong> “50–500 examples is too much work.” Answer: Start at 20, enrich with each production bug. A living golden set is better than a perfect golden set never built.</li>
+<li><strong>Trap 4:</strong> the LLM judge presented as an oracle. Remember: an uncalibrated judge is an automated opinion.</li>
+<li><strong>Heterogeneous audience:</strong> non-developers can do the entire lab in a playground without writing code — the diagram is pasted into the tool interface, business validations are done on paper.</li>
 </ul>
 <hr>
 <h2>5. Exit tickets (5 questions, 5 min at the end of the session)</h2>
@@ -293,7 +297,7 @@ si erreurs:
 <em>Expected: at high volume, 1% failure = daily outages; only the schema constraint (function calling) eliminates the error class.</em></p>
 </li>
 <li>
-<p><strong>The model returns<code>{&quot;montant&quot;: 402}</code>for a receipt of “forty-two euros”. Syntactic or semantic? What parade?</strong>
+<p><strong>The model returns <code>{&quot;montant&quot;: 402}</code> for a receipt of “forty-two euros”. Syntactic or semantic? What parade?</strong>
 <em>Expected: semantics; business validation / cross-checking + retry with specific feedback, human escalation if repeated failure.</em></p>
 </li>
 <li>
@@ -312,9 +316,9 @@ si erreurs:
 <hr>
 <h2>6. Links with the rest of the program</h2>
 <ul>
-<li><strong>Session 2</strong>(context&amp;prompts): prompt techniques remain necessary — the diagram constrains the form, the prompt guides the substance.</li>
-<li><strong>Session 4</strong>(RAG): the fidelity metric introduced here becomes central.</li>
-<li><strong>Agent sessions</strong>: the task completion rate and escalation will be instrumented in practice.</li>
+<li><strong>Session 2</strong> (context &amp; prompts): prompt techniques remain necessary — the diagram constrains the form, the prompt guides the substance.</li>
+<li><strong>Session 4</strong> (RAG): the fidelity metric introduced here becomes central.</li>
+<li><strong>Agent sessions </strong> : the task completion rate and escalation will be instrumented in practice.</li>
 </ul>
 
 </div>

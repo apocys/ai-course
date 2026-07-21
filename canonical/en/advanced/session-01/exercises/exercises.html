@@ -84,27 +84,30 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Exercises — Advanced Level, Session 1</h1>
 <h1>“Claude API: Deep Dive”</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Audience :</strong>Solution architects (preparation<em>Claude Certified Architect</em>)
-<strong>Estimated total duration:</strong>2:30 – 3 hours (outside of class or in a supervised workshop)<strong>Prerequisites:</strong>Python 3.10+, SDK (SDK = Software Development Kit)<code>anthropic</code>installed, test API (API = Application Programming Interface) key.</p>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Audience :</strong> Solution architects (preparation <em>Claude Certified Architect </em>)
+<strong>Estimated total duration:</strong> 2:30 – 3 hours (outside of class or in a supervised workshop)
+<strong>Prerequisites:</strong> Python 3.10+, SDK (SDK = Software Development Kit) <code>anthropic </code> installed, test API (API = Application Programming Interface) key.</p>
 <blockquote>
-<p>⚠ All model names, prices and limits cited are<strong>volatile</strong>: check the official documentation (<a href="http://docs.anthropic.com">docs.anthropic.com</a>) before hardcoding anything.</p>
+<p>⚠ All model names, prices and limits cited are <strong>volatile </strong> : check the official documentation (<a href="http://docs.anthropic.com">docs.anthropic.com</a>) before hardcoding anything.</p>
 </blockquote>
 <hr>
 <h2>Exercise 1 — API request construction: the robust client (60 min)</h2>
 <h3>Context</h3>
-<p>You are an architect at a tokenized instruments broker. The product team wants a Python module<code>claude_client.py</code>reusable by all internal services. Your mission: design the reference call function, with all the parameters controlled and all the<code>stop_reason</code>managed.</p>
+<p>You are an architect at a tokenized instruments broker. The product team wants a Python module <code>claude_client.py </code> reusable by all internal services. Your mission: design the reference call function, with all the parameters controlled and all the <code>stop_reason </code> managed.</p>
 <h3>Instructions</h3>
 <p><strong>Part A — The complete request (20 min)</strong></p>
-<p>Write a function<code>appeler_claude()</code>Who :</p>
+<p>Write a function <code>appeler_claude()</code> Who :</p>
 <ol>
-<li>Accept:<code>question: str</code>, <code>persona: str</code>, <code>format_json: bool = False</code>, <code>max_tokens: int = 1024</code>.</li>
-<li>Build the query with:<ul>
-<li>A<strong>system prompt</strong>(privileged channel: persona + exit rules — never in a message<code>user</code>) ;</li>
-<li><code>temperature=0.2</code>(technical task);</li>
-<li>if<code>format_json=True</code>: A<strong>prefilling</strong> <code>assistant</code>with<code>&quot;{&quot;</code>to force the opening of JSON (JSON = JavaScript Object Notation), and a<code>stop_sequences=[&quot;```&quot;]</code>security.</li>
+<li>Accept: <code>question: str </code>, <code>persona: str </code>, <code>format_json: bool = False </code>, <code>max_tokens: int = 1024</code>.</li>
+<li>Build the query with:
+<ul>
+<li>A <strong>system prompt </strong> (privileged channel: persona + exit rules — never in a message <code>user </code>) ;</li>
+<li><code>temperature=0.2</code> (technical task);</li>
+<li>if <code>format_json=True </code> : A <strong>prefilling </strong> <code>assistant </code> with <code>&quot;{&quot;</code> to force the opening of JSON (JSON = JavaScript Object Notation), and a <code>stop_sequences=[&quot;```&quot;]</code> security.</li>
 </ul>
 </li>
-<li>Return a structured object<code>ReponseClaude(texte, stop_reason, input_tokens, output_tokens, cout_estime)</code>.</li>
+<li>Return a structured object <code>ReponseClaude(texte, stop_reason, input_tokens, output_tokens, cout_estime)</code>.</li>
 </ol>
 <p>Starting skeleton:</p>
 <pre><code class="language-python">from dataclasses import dataclass
@@ -128,24 +131,24 @@ def appeler_claude(question: str, persona: str,
     # ... à compléter ...
 </code></pre>
 <p><strong>Part B — The guard stop_reason (20 min)</strong></p>
-<p>Complete the function to process<strong>each</strong>of the four<code>stop_reason</code> :</p>
+<p>Complete the function to process <strong>each </strong> of the four <code>stop_reason </code> :</p>
 <ul>
-<li><code>end_turn</code>→ nominal return;</li>
-<li><code>max_tokens</code>→ lift<code>ReponseTronqueeError</code>by including the partial text AND the token count (the calling client will decide to restart);</li>
-<li><code>stop_sequence</code>→ nominal return + log of the sequence encountered (<code>response.stop_sequence</code>) ;</li>
-<li><code>tool_use</code>→ lift<code>NotImplementedError(&quot;tool loop hors périmètre session 1&quot;)</code>.</li>
+<li><code>end_turn </code> → nominal return;</li>
+<li><code>max_tokens </code> → lift <code>ReponseTronqueeError </code> by including the partial text AND the token count (the calling client will decide to restart);</li>
+<li><code>stop_sequence </code> → nominal return + log of the sequence encountered (<code>response.stop_sequence </code>) ;</li>
+<li><code>tool_use </code> → lift <code>NotImplementedError(&quot;tool loop hors périmètre session 1&quot;)</code>.</li>
 </ul>
-<p>Remember: if<code>format_json=True</code>, <strong>re-prefix</strong>THE<code>&quot;{&quot;</code>of the prefill (it is not included in the response).</p>
+<p>Remember: if <code>format_json=True </code>, <strong>re-prefix </strong> THE <code>&quot;{&quot;</code> of the prefill (it is not included in the response).</p>
 <p><strong>Part C — The pre-count (20 min)</strong></p>
-<p>Before the actual call, use the endpoint<code>client.messages.count_tokens(...)</code>For :</p>
+<p>Before the actual call, use the endpoint <code>client.messages.count_tokens(...)</code> For :</p>
 <ol>
 <li>Count the input tokens of the complete request (system + messages).</li>
-<li>If<code>input_tokens + max_tokens &gt; 200_000</code>⚠ (context window), raise<code>ContexteDebordeError</code> <strong>without consuming a generation call</strong>.</li>
-<li>Log the cost estimate<strong>Before</strong>the call.</li>
+<li>If <code>input_tokens + max_tokens &gt; 200_000</code> ⚠ (context window), raise <code>ContexteDebordeError </code> <strong>without consuming a generation call </strong>.</li>
+<li>Log the cost estimate <strong>Before </strong> the call.</li>
 </ol>
 <h3>Deliverables</h3>
 <ul>
-<li><code>claude_client.py</code>complete and executable.</li>
+<li><code>claude_client.py </code> complete and executable.</li>
 <li>A block of manual tests (<code>if __name__ == &quot;__main__&quot;:</code>) demonstrating: a roll call, a JSON call with prefill, a truncation caused (<code>max_tokens=20</code>).</li>
 </ul>
 <h3>Evaluation criteria</h3>
@@ -162,7 +165,7 @@ def appeler_claude(question: str, persona: str,
 <td>/6</td>
 </tr>
 <tr>
-<td>The 4<code>stop_reason</code>treated correctly</td>
+<td>The 4 <code>stop_reason </code> treated correctly</td>
 <td>/6</td>
 </tr>
 <tr>
@@ -178,20 +181,20 @@ def appeler_claude(question: str, persona: str,
 <td>/2</td>
 </tr>
 <tr>
-<td><strong>Total</strong></td>
+<td><strong>Total </strong></td>
 <td><strong>/20</strong></td>
 </tr>
 </tbody>
 </table>
 <h3>Trap to avoid (hint)</h3>
-<p><code>stop_reason: &quot;max_tokens&quot;</code>arrives with a<strong>HTTP200</strong>. If your error handling only looks at HTTP exceptions, you will deliver truncated JSON to production.</p>
+<p><code>stop_reason: &quot;max_tokens&quot;</code> arrives with a <strong>HTTP200</strong>. If your error handling only looks at HTTP exceptions, you will deliver truncated JSON to production.</p>
 <hr>
 <h2>Exercise 2 — Implementing SSE streaming (50 min)</h2>
 <h3>Context</h3>
-<p>The front-end of your platform displays responses from Claude in real time. You must implement the stream consumer on the server side, processing the<strong>raw events</strong>SSE (SSE = Server-Sent Events) — not just the high-level helper — because the certification requires it and your front-end team needs fine-grained metadata.</p>
+<p>The front-end of your platform displays responses from Claude in real time. You must implement the stream consumer on the server side, processing the <strong>raw events </strong> SSE (SSE = Server-Sent Events) — not just the high-level helper — because the certification requires it and your front-end team needs fine-grained metadata.</p>
 <h3>Instructions</h3>
 <p><strong>Part A — The Event Consumer (25 min)</strong></p>
-<p>Implement<code>streamer_reponse()</code>which consumes the low-level flow and maintains a complete state:</p>
+<p>Implement <code>streamer_reponse()</code> which consumes the low-level flow and maintains a complete state:</p>
 <pre><code class="language-python">def streamer_reponse(client, question: str) -&gt; dict:
     &quot;&quot;&quot;Consomme le flux SSE et retourne l'état final :
     {texte, stop_reason, output_tokens, evenements_recus (liste des types), ttft_ms}
@@ -213,22 +216,22 @@ def appeler_claude(question: str, persona: str,
 </code></pre>
 <p>Requirements:</p>
 <ol>
-<li><code>message_start</code>→ capture the<code>id</code>of the message.</li>
-<li><code>content_block_delta</code>(subtype<code>text_delta</code>) → accumulate the text; At<strong>first</strong>delta, record the TTFT (TTFT = Time To First Token) in milliseconds.</li>
-<li><code>message_delta</code>→ capture<code>stop_reason</code>And<code>output_tokens</code>(reminder: they ONLY happen in this event).</li>
-<li><code>message_stop</code>→ close properly.</li>
-<li>Ignore the<code>ping</code>without planting; on an event<code>error</code>, throw an exception with the detail.</li>
+<li><code>message_start </code> → capture the <code>id </code> of the message.</li>
+<li><code>content_block_delta </code> (subtype <code>text_delta </code>) → accumulate the text; At <strong>first </strong> delta, record the TTFT (TTFT = Time To First Token) in milliseconds.</li>
+<li><code>message_delta </code> → capture <code>stop_reason </code> And <code>output_tokens </code> (reminder: they ONLY happen in this event).</li>
+<li><code>message_stop </code> → close properly.</li>
+<li>Ignore the <code>ping </code> without planting; on an event <code>error </code>, throw an exception with the detail.</li>
 </ol>
 <p><strong>Part B — The sequence assertion (15 min)</strong></p>
-<p>Write<code>verifier_sequence(evenements: list[str]) -&gt; bool</code>which validates the canonical order:</p>
+<p>Write <code>verifier_sequence(evenements: list[str]) -&gt; bool </code> which validates the canonical order:</p>
 <pre><code>message_start
   → (content_block_start → content_block_delta* → content_block_stop)+
   → message_delta
   → message_stop
 </code></pre>
-<p>Test it on the list<code>evenements_recus</code>from part A. This function serves as an integration test: if Anthropic changes the protocol or if your parser loses events, it fails loudly.</p>
+<p>Test it on the list <code>evenements_recus </code> from part A. This function serves as an integration test: if Anthropic changes the protocol or if your parser loses events, it fails loudly.</p>
 <p><strong>Part C — Question of architecture (10 min, written)</strong></p>
-<p>In 10 lines max: your front-end is behind a reverse proxy (nginx) which<strong>buffer</strong>HTTP responses. What is the impact on your streaming, what symptom will the user observe, and what configuration guidelines correct the problem? (Hint :<code>proxy_buffering</code>, <code>X-Accel-Buffering</code>, <code>text/event-stream</code>.)</p>
+<p>In 10 lines max: your front-end is behind a reverse proxy (nginx) which <strong>buffer </strong> HTTP responses. What is the impact on your streaming, what symptom will the user observe, and what configuration guidelines correct the problem? (Hint : <code>proxy_buffering </code>, <code>X-Accel-Buffering </code>, <code>text/event-stream </code>.)</p>
 <h3>Evaluation criteria</h3>
 <table>
 <thead>
@@ -259,30 +262,30 @@ def appeler_claude(question: str, persona: str,
 <td>/2</td>
 </tr>
 <tr>
-<td><strong>Total</strong></td>
+<td><strong>Total </strong></td>
 <td><strong>/20</strong></td>
 </tr>
 </tbody>
 </table>
 <h3>Trap to avoid (hint)</h3>
-<p>Seek<code>stop_reason</code>In<code>message_start</code>Or<code>message_stop</code>= 0 points on criterion 3. Reread the sequence.</p>
+<p>Seek <code>stop_reason </code> In <code>message_start </code> Or <code>message_stop </code> = 0 points on criterion 3. Reread the sequence.</p>
 <hr>
 <h2>Exercise 3 — Designing a batch process (Batches API) (60 min)</h2>
 <h3>Context</h3>
-<p>Your company must classify<strong>80,000 customer emails</strong>archived (compliance): category, sentiment, presence of regulatory complaint. No latency requirements — reporting is monthly. Tight budget. This is a textbook case for<strong>API batches</strong>: asynchronous processing,<strong>−50 % ⚠</strong>on costs, SLA (SLA = Service Level Agreement) of<strong>24 hours ⚠</strong>, until<strong>100,000 requests ⚠</strong>per batch.</p>
+<p>Your company must classify <strong>80,000 customer emails </strong> archived (compliance): category, sentiment, presence of regulatory complaint. No latency requirements — reporting is monthly. Tight budget. This is a textbook case for <strong>API batches </strong> : asynchronous processing, <strong>−50 % ⚠</strong> on costs, SLA (SLA = Service Level Agreement) of <strong>24 hours ⚠</strong>, until <strong>100,000 requests ⚠</strong> per batch.</p>
 <h3>Instructions</h3>
 <p><strong>Part A — Design document (25 min, written)</strong></p>
 <p>Produce an architectural note (1–2 pages) covering:</p>
 <ol>
-<li><strong>Cutting</strong>: a single batch of 80k or several? Justify (limits ⚠: 100k requests / ~256 MB ⚠ per batch; error recovery granularity).</li>
-<li><strong>Diagram of<code>custom_id</code></strong>: propose a traceable format (e.g.<code>mail-{lot}-{id_source}</code>) and explain why the correlation by<code>custom_id</code>East<strong>OBLIGATORY</strong>(results do not return in order).</li>
-<li><strong>Model choice</strong>: which model for simple classification with 80k copies, and why? (cost vs capacity)</li>
-<li><strong>Cumulative caching + batch</strong>: your classification prompt contains 3,000 identical taxonomy tokens for the 80k queries. Explain how<code>cache_control</code>combines with the batch and estimate the additional saving (hits not guaranteed ⚠).</li>
-<li><strong>End state management</strong> : <code>succeeded</code>, <code>errored</code>, <code>expired</code>, <code>canceled</code>— replay policy for everyone.</li>
-<li><strong>Complete cost estimate</strong>: with input ~3,300 tokens/request and output ~150 tokens/request, calculate the total cost with and without batch, with and without cache (prices ⚠ from today's grid, show your calculations).</li>
+<li><strong>Cutting </strong> : a single batch of 80k or several? Justify (limits ⚠: 100k requests / ~256 MB ⚠ per batch; error recovery granularity).</li>
+<li><strong>Diagram of <code>custom_id </code></strong> : propose a traceable format (e.g. <code>mail-{lot}-{id_source}</code>) and explain why the correlation by <code>custom_id </code> East <strong>OBLIGATORY </strong> (results do not return in order).</li>
+<li><strong>Model choice </strong> : which model for simple classification with 80k copies, and why? (cost vs capacity)</li>
+<li><strong>Cumulative caching + batch </strong> : your classification prompt contains 3,000 identical taxonomy tokens for the 80k queries. Explain how <code>cache_control </code> combines with the batch and estimate the additional saving (hits not guaranteed ⚠).</li>
+<li><strong>End state management </strong> : <code>succeeded </code>, <code>errored </code>, <code>expired </code>, <code>canceled </code> — replay policy for everyone.</li>
+<li><strong>Complete cost estimate </strong> : with input ~3,300 tokens/request and output ~150 tokens/request, calculate the total cost with and without batch, with and without cache (prices ⚠ from today's grid, show your calculations).</li>
 </ol>
 <p><strong>Part B — Pipeline Implementation (35 min)</strong></p>
-<p>Code<code>pipeline_batch.py</code>with four functions:</p>
+<p>Code <code>pipeline_batch.py </code> with four functions:</p>
 <pre><code class="language-python">def construire_requetes(emails: list[dict]) -&gt; list[dict]:
     &quot;&quot;&quot;Génère les requêtes batch avec custom_id traçables,
     system prompt de taxonomie marqué cache_control,
@@ -304,8 +307,8 @@ def recolter(client, batch_id: str) -&gt; tuple[list, list]:
 </code></pre>
 <p>Requirements:</p>
 <ol>
-<li>The results<code>errored</code>are written in<code>rejeu.jsonl</code>, ready to be resubmitted in a corrective batch.</li>
-<li>Each answer<code>succeeded</code>is validated: JSON parsable AND<code>stop_reason == &quot;end_turn&quot;</code>(a classification truncated by<code>max_tokens</code>is a<strong>silent failure</strong>to intercept).</li>
+<li>The results <code>errored </code> are written in <code>rejeu.jsonl </code>, ready to be resubmitted in a corrective batch.</li>
+<li>Each answer <code>succeeded </code> is validated: JSON parsable AND <code>stop_reason == &quot;end_turn&quot;</code> (a classification truncated by <code>max_tokens </code> is a <strong>silent failure </strong> to intercept).</li>
 <li>Polling uses an increasing interval (60 s → 120 s → 300 s max): a batch can last hours, there is no need to poll every second.</li>
 </ol>
 <h3>Evaluation criteria</h3>
@@ -338,7 +341,7 @@ def recolter(client, batch_id: str) -&gt; tuple[list, list]:
 <td>/3</td>
 </tr>
 <tr>
-<td><strong>Total</strong></td>
+<td><strong>Total </strong></td>
 <td><strong>/20</strong></td>
 </tr>
 </tbody>
@@ -369,7 +372,7 @@ def recolter(client, batch_id: str) -&gt; tuple[list, list]:
 </tr>
 </tbody>
 </table>
-<p><strong>Session validation threshold:</strong>60%. The standard answers are provided by the trainer after submission.</p>
+<p><strong>Session validation threshold:</strong> 60%. The standard answers are provided by the trainer after submission.</p>
 
 </div>
 <footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>

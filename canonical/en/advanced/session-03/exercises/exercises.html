@@ -84,24 +84,26 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Exercises — Session 3 (Advanced): Claude Agent SDK</h1>
 <blockquote>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Audience :</strong>solutions architects — preparation<em>Claude Certified Architect</em>
-<strong>Technical prerequisites:</strong>Python ≥ 3.10,<code>pip install claude-agent-sdk</code>⚠ (check the exact package name in the official documentation), valid API (Application Programming Interface) key.</p>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Audience :</strong> solutions architects — preparation <em>Claude Certified Architect </em>
+<strong>Technical prerequisites:</strong> Python ≥ 3.10, <code>pip install claude-agent-sdk </code> ⚠ (check the exact package name in the official documentation), valid API (Application Programming Interface) key.</p>
 </blockquote>
-<p>Each exercise includes: business context, specifications, constraints, evaluation criteria, and commented answer key.<strong>Only read the answer key after your attempt.</strong></p>
+<p>Each exercise includes: business context, specifications, constraints, evaluation criteria, and commented answer key. <strong>Only read the answer key after your attempt.</strong></p>
 <hr>
 <h2>Exercise 1 — Building an agent with tools (≈ 45 min)</h2>
 <h3>Context</h3>
 <p>You equip the internal support of a broker with tokenized financial instruments. The agent must answer operators' questions on the status of settlements by querying two internal systems (simulated here by Python functions).</p>
 <h3>Specifications</h3>
 <ol>
-<li>Create two tools with the decorator<code>@tool</code> :
+<li>Create two tools with the decorator <code>@tool </code> :
 <ul>
-<li><code>statut_reglement(reference: str) -&gt; str</code>— returns the status of an operation (simulate with a dictionary:<code>&quot;SETL-001&quot;: &quot;réglée&quot;</code>, <code>&quot;SETL-002&quot;: &quot;en attente de collatéral&quot;</code>, <code>&quot;SETL-003&quot;: &quot;suspens — incident dépositaire&quot;</code>).</li>
-<li><code>lister_suspens(gravite: str = &quot;toutes&quot;) -&gt; str</code>— lists pending operations, filterable by severity (<code>&quot;critique&quot;</code> / <code>&quot;mineure&quot;</code> / <code>&quot;toutes&quot;</code>).</li>
+<li><code>statut_reglement(reference: str) -&gt; str </code> — returns the status of an operation (simulate with a dictionary: <code>&quot;SETL-001&quot;: &quot;réglée&quot;</code>, <code>&quot;SETL-002&quot;: &quot;en attente de collatéral&quot;</code>, <code>&quot;SETL-003&quot;: &quot;suspens — incident dépositaire&quot;</code>).</li>
+<li><code>lister_suspens(gravite: str = &quot;toutes&quot;) -&gt; str </code> — lists pending operations, filterable by severity (<code>&quot;critique&quot;</code> / <code>&quot;mineure&quot;</code> / <code>&quot;toutes&quot;</code>).</li>
 </ul>
 </li>
-<li>Create a<code>Agent</code>appointed<code>ops-settlement</code>with<code>instructions</code>imposing: response in French, systematic citation of the operation reference, polite refusal of any question outside the payment-delivery scope.</li>
-<li>Run via<code>Runner.run()</code>on three test requests:<ul>
+<li>Create a <code>Agent </code> appointed <code>ops-settlement </code> with <code>instructions </code> imposing: response in French, systematic citation of the operation reference, polite refusal of any question outside the payment-delivery scope.</li>
+<li>Run via <code>Runner.run()</code> on three test requests:
+<ul>
 <li>“Where is SETL-002?” »</li>
 <li>“List me the critical suspenses. »</li>
 <li>“What is the weather like in Geneva? » (must be refused)</li>
@@ -110,9 +112,9 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </ol>
 <h3>Quality constraints (evaluated)</h3>
 <ul>
-<li><strong>Tool docstrings</strong>: each docstring must indicate<em>When</em>use the tool and describe each parameter. A vague one-line docstring = failure of the criterion.</li>
-<li><strong>Complete typing</strong>: annotations on all parameters and feedback.</li>
-<li><strong>Boundaries</strong> : <code>lister_suspens</code>must validate<code>gravite</code>and return an actionable textual error message if the value is invalid (no exception for a business error).</li>
+<li><strong>Tool docstrings </strong> : each docstring must indicate <em>When </em> use the tool and describe each parameter. A vague one-line docstring = failure of the criterion.</li>
+<li><strong>Complete typing </strong> : annotations on all parameters and feedback.</li>
+<li><strong>Boundaries </strong> : <code>lister_suspens </code> must validate <code>gravite </code> and return an actionable textual error message if the value is invalid (no exception for a business error).</li>
 </ul>
 <h3>Evaluation criteria (10 pts)</h3>
 <table>
@@ -213,31 +215,31 @@ for question in [&quot;Où en est SETL-002 ?&quot;,
 </code></pre>
 <p><strong>Correction points to discuss:</strong></p>
 <ul>
-<li>The validation of<code>gravite</code>returns a text: the model can then reformulate its request — self-correcting behavior impossible with a raw exception.</li>
-<li>The out-of-scope refusal is carried out by the<code>instructions</code>; in production we would add an output guardrail (exercise 3) to guarantee this.</li>
+<li>The validation of <code>gravite </code> returns a text: the model can then reformulate its request — self-correcting behavior impossible with a raw exception.</li>
+<li>The out-of-scope refusal is carried out by the <code>instructions </code> ; in production we would add an output guardrail (exercise 3) to guarantee this.</li>
 </ul>
 <hr>
 <h2>Exercise 2 — Implementing handoffs (≈ 60 min)</h2>
 <h3>Context</h3>
-<p>One-stop shop for support of a tokenization platform: requests arrive mixed (technical, compliance/KYC — Know Your Customer, billing). You must build a<strong>yard officer</strong>which routes by handoff to three specialists.</p>
+<p>One-stop shop for support of a tokenization platform: requests arrive mixed (technical, compliance/KYC — Know Your Customer, billing). You must build a <strong>yard officer </strong> which routes by handoff to three specialists.</p>
 <h3>Specifications</h3>
 <ol>
-<li>Three specialist agents:<code>tech</code>, <code>conformite</code>, <code>facturation</code>— each with<code>instructions</code>clean and<strong>at least one dummy tool</strong>relevant.</li>
-<li>An agent<code>triage</code> :
+<li>Three specialist agents: <code>tech </code>, <code>conformite </code>, <code>facturation </code> — each with <code>instructions </code> clean and <strong>at least one dummy tool </strong> relevant.</li>
+<li>An agent <code>triage </code> :
 <ul>
-<li>light model (eg.<code>claude-haiku-4-5</code> ⚠),</li>
-<li><code>handoffs</code>towards the three specialists,</li>
+<li>light model (eg. <code>claude-haiku-4-5</code> ⚠),</li>
+<li><code>handoffs </code> towards the three specialists,</li>
 <li>instructions explicitly prohibiting it from resolving itself.</li>
 </ul>
 </li>
-<li>A callback<code>on_handoff</code>(via the handoff option or a hook) which logs each transfer:<code>triage → conformite (raison)</code>.</li>
-<li>Tests: three requests, one per specialty, plus one request<strong>ambiguous</strong>(“My identity verification is blocked and on top of that I was billed twice”) — observe and comment on the choice of model.</li>
+<li>A callback <code>on_handoff </code> (via the handoff option or a hook) which logs each transfer: <code>triage → conformite (raison)</code>.</li>
+<li>Tests: three requests, one per specialty, plus one request <strong>ambiguous </strong> (“My identity verification is blocked and on top of that I was billed twice”) — observe and comment on the choice of model.</li>
 </ol>
 <h3>Constraints</h3>
 <ul>
 <li>The target agent must exploit the history: the specialist must NOT repeat what the user has already said (check in the output).</li>
-<li>Provide a<strong>handoff return</strong>: each specialist can transfer back to triage if they are outside their perimeter.</li>
-<li>Bound the run (<code>max_turns</code>) to avoid ping-pong triage ↔ specialist.</li>
+<li>Provide a <strong>handoff return </strong> : each specialist can transfer back to triage if they are outside their perimeter.</li>
+<li>Bound the run (<code>max_turns </code>) to avoid ping-pong triage ↔ specialist.</li>
 </ul>
 <h3>Evaluation criteria (10 pts)</h3>
 <table>
@@ -329,25 +331,26 @@ print(res.final_output)
 </code></pre>
 <p><strong>Correction points:</strong></p>
 <ul>
-<li><strong>Circular reference</strong>: triage ↔ specialists refer to each other; we wire the return handoff<em>After</em>instantiation. Question of classical architecture.</li>
-<li><strong>Ambiguous case</strong>: there is no single “right” answer — what we evaluate is that the candidate has<em>anticipated</em>ambiguity in triage instructions (“most blocking first, mention the other subject”). Defensible alternative: ask the user for clarification before routing.</li>
-<li><strong><code>max_turns=12</code></strong>: without limit, a poorly educated specialist can retransfer indefinitely.</li>
+<li><strong>Circular reference </strong> : triage ↔ specialists refer to each other; we wire the return handoff <em>After </em> instantiation. Question of classical architecture.</li>
+<li><strong>Ambiguous case </strong> : there is no single “right” answer — what we evaluate is that the candidate has <em>anticipated </em> ambiguity in triage instructions (“most blocking first, mention the other subject”). Defensible alternative: ask the user for clarification before routing.</li>
+<li><strong><code>max_turns=12</code></strong> : without limit, a poorly educated specialist can retransfer indefinitely.</li>
 </ul>
 <hr>
 <h2>Exercise 3 — Designing guardrails (≈ 60 min)</h2>
 <h3>Context</h3>
-<p>Your agent<code>facturation</code>of exercise 2 goes into production in a regulated context. Risk management: “no card data must enter, no promise of financial commitment must go out, and everything must be auditable”.</p>
+<p>Your agent <code>facturation </code> of exercise 2 goes into production in a regulated context. Risk management: “no card data must enter, no promise of financial commitment must go out, and everything must be auditable”.</p>
 <h3>Specifications</h3>
 <ol>
-<li><strong>Input guardrail</strong> <code>bloquer_pan</code>: detects a PAN (Primary Account Number — bank card number, 16 digits possibly separated by spaces/hyphens) in the incoming message and triggers the tripwire with a message directing to the secure channel.</li>
-<li><strong>Output guardrail</strong> <code>bloquer_engagement</code>: blocks any output containing a firm promise of reimbursement or a guaranteed amount. Two implementations to deliver and compare:<ul>
+<li><strong>Input guardrail </strong> <code>bloquer_pan </code> : detects a PAN (Primary Account Number — bank card number, 16 digits possibly separated by spaces/hyphens) in the incoming message and triggers the tripwire with a message directing to the secure channel.</li>
+<li><strong>Output guardrail </strong> <code>bloquer_engagement </code> : blocks any output containing a firm promise of reimbursement or a guaranteed amount. Two implementations to deliver and compare:
+<ul>
 <li>v1: rules/regex (trigger words: “I guarantee you”, “you will be reimbursed for”, amounts + “within X days”…);</li>
-<li>v2: LLM-as-judge — a lightweight model classifies the output (<code>engagement_ferme</code> / <code>information</code>), with a judge's prompt that you write.</li>
+<li>v2: LLM-as-judge — a lightweight model classifies the output (<code>engagement_ferme </code> / <code>information </code>), with a judge's prompt that you write.</li>
 </ul>
 </li>
-<li><strong>Audit hooks</strong>: class<code>RunHooks</code>journaling<code>on_tool_start/end</code>and guardrails triggers (timestamp, agent name, reason) in a JSONL file (JSON Lines — one JSON object per line).</li>
-<li><strong>Application management</strong>: catch tripwire exceptions and return a clean fallback message to the user (never stack trace).</li>
-<li><strong>Test set</strong>: ≥ 6 cases — 2 inputs with PAN (different formats), 1 healthy input, 2 engaging outputs, 1 informative output. Measure false positives/false negatives of v1 vs v2.</li>
+<li><strong>Audit hooks </strong> : class <code>RunHooks </code> journaling <code>on_tool_start/end </code> and guardrails triggers (timestamp, agent name, reason) in a JSONL file (JSON Lines — one JSON object per line).</li>
+<li><strong>Application management </strong> : catch tripwire exceptions and return a clean fallback message to the user (never stack trace).</li>
+<li><strong>Test set </strong> : ≥ 6 cases — 2 inputs with PAN (different formats), 1 healthy input, 2 engaging outputs, 1 informative output. Measure false positives/false negatives of v1 vs v2.</li>
 </ol>
 <h3>Evaluation criteria (10 pts)</h3>
 <table>
@@ -462,7 +465,7 @@ def repondre(agent, message):
 <tbody>
 <tr>
 <td>v1 rules</td>
-<td>Means (blocks “you will be reimbursed<em>if</em>fraud is confirmed)</td>
+<td>Means (blocks “you will be reimbursed <em>if </em> fraud is confirmed)</td>
 <td>High (paraphrases not listed)</td>
 <td>~0ms</td>
 <td>0</td>
@@ -476,14 +479,14 @@ def repondre(agent, message):
 </tr>
 </tbody>
 </table>
-<p><strong>Typical recommendation (to be argued):</strong>v1 on the front line (fast, free)<strong>AND</strong>v2 in second line on the outputs that v1 lets pass — defense in depth, judge cost paid only when necessary. Any answer justifying another arbitration (e.g. v2 alone for a low volume flow) is acceptable if the cost/latency/risk reasoning is explicit.</p>
+<p><strong>Typical recommendation (to be argued):</strong> v1 on the front line (fast, free) <strong>AND </strong> v2 in second line on the outputs that v1 lets pass — defense in depth, judge cost paid only when necessary. Any answer justifying another arbitration (e.g. v2 alone for a low volume flow) is acceptable if the cost/latency/risk reasoning is explicit.</p>
 <hr>
 <h2>Overall scale</h2>
 <ul>
 <li>Exercise 1: /10 — Exercise 2: /10 — Exercise 3: /10.</li>
 <li>≥ 24/30: expected level for certification in this area.</li>
 <li>Between 18 and 23: review handoffs and guardrails (sequences 3–4 of the course).</li>
-<li>&lt;18: repeat exercise 1 with the hidden answer key, then progress.</li>
+<li>&lt; 18: repeat exercise 1 with the hidden answer key, then progress.</li>
 </ul>
 
 </div>

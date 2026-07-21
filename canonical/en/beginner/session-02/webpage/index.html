@@ -150,22 +150,22 @@
 <section id="tab-nn" class="tab visible">
   <div class="card">
     <h2>🕸️ The neural network visualizer</h2>
-    <p>This mini-network must decide:<strong>“Is it a cat?” »</strong>🐱 He receives 3 clues (the<em>entries</em>), passes them through a layer of small calculators (the<em>neurons</em>), and gives a verdict.</p>
-    <p>Each connection has a<strong>weight</strong>: the stronger it is, the more the signal matters.<strong>Learning means adjusting these weights.</strong>It's up to you to play with the sliders!</p>
+    <p>This mini-network must decide: <strong>“Is it a cat?” »</strong> 🐱 He receives 3 clues (the <em>entries </em>), passes them through a layer of small calculators (the <em>neurons </em>), and gives a verdict.</p>
+    <p>Each connection has a <strong>weight </strong> : the stronger it is, the more the signal matters. <strong>Learning means adjusting these weights.</strong> It's up to you to play with the sliders!</p>
 
     <canvas id="nnCanvas" width="920" height="430"></canvas>
 
     <div class="sliders">
       <div class="sliderBox">
-        <label>👂 Pointed ears<span class="val" id="inV0">1.0</span></label>
+        <label>👂 Pointed ears <span class="val" id="inV0">1.0</span></label>
         <input type="range" id="in0" min="0" max="1" step="0.05" value="1">
       </div>
       <div class="sliderBox">
-        <label>〰️ Mustaches<span class="val" id="inV1">1.0</span></label>
+        <label>〰️ Mustaches <span class="val" id="inV1">1.0</span></label>
         <input type="range" id="in1" min="0" max="1" step="0.05" value="1">
       </div>
       <div class="sliderBox">
-        <label>🔊 Barks loudly<span class="val" id="inV2">0.0</span></label>
+        <label>🔊 Barks loudly <span class="val" id="inV2">0.0</span></label>
         <input type="range" id="in2" min="0" max="1" step="0.05" value="0">
       </div>
     </div>
@@ -173,26 +173,26 @@
     <h3>🎛️ Network weights (the importance of each index)</h3>
     <div class="sliders">
       <div class="sliderBox">
-        <label>Weight “ears”<span class="val" id="wV0">+0.5</span></label>
+        <label>Weight “ears” <span class="val" id="wV0">+0.5</span></label>
         <input type="range" id="w0" min="-1" max="1" step="0.05" value="0.5">
       </div>
       <div class="sliderBox">
-        <label>“Whisker” weight<span class="val" id="wV1">+0.5</span></label>
+        <label>“Whisker” weight <span class="val" id="wV1">+0.5</span></label>
         <input type="range" id="w1" min="-1" max="1" step="0.05" value="0.5">
       </div>
       <div class="sliderBox">
-        <label>“bark” weight<span class="val" id="wV2">+0.5</span></label>
+        <label>“bark” weight <span class="val" id="wV2">+0.5</span></label>
         <input type="range" id="w2" min="-1" max="1" step="0.05" value="0.5">
       </div>
     </div>
 
     <div class="outRow">
       <div class="outBox">
-        <strong>🐱 “Cat” score</strong>
+        <strong>🐱 “Cat” score </strong>
         <div class="meter"><div id="mCat" style="width:50%"></div></div>
       </div>
       <div class="outBox">
-        <strong>🐶 “Not cat” score</strong>
+        <strong>🐶 “Not cat” score </strong>
         <div class="meter"><div id="mDog" class="orange" style="width:50%"></div></div>
       </div>
     </div>
@@ -203,8 +203,8 @@
       <button class="btn ghost" id="btnReset">↩️ Reset</button>
     </div>
 
-    <div class="hint">💡 <strong>Challenge :</strong>adjust the weights by hand so that the network says “CAT” when ears + whiskers are turned up, and “NO CAT” as soon as there is barking. Then click “Autotrain”: the AI ​​finds the setting on its own — that’s exactly what learning is. Tip: a weight can be<em>negative</em>(the clue plays AGAINST the cat).</div>
-    <div class="hint orange">⚠️ Real AI does the same… with<strong>billion</strong>of sliders, automatically adjusted millions of times.</div>
+    <div class="hint">💡 <strong>Challenge :</strong> adjust the weights by hand so that the network says “CAT” when ears + whiskers are turned up, and “NO CAT” as soon as there is barking. Then click “Autotrain”: the AI ​​finds the setting on its own — that’s exactly what learning is. Tip: a weight can be <em>negative </em> (the clue plays AGAINST the cat).</div>
+    <div class="hint orange">⚠️ Real AI does the same… with <strong>billion </strong> of sliders, automatically adjusted millions of times.</div>
   </div>
 </section>
 
@@ -212,7 +212,7 @@
 <section id="tab-sim" class="tab">
   <div class="card">
     <h2>👩‍🏫 The supervised learning simulator</h2>
-    <p>Train your own AI to distinguish between<strong>animals</strong>🐾<strong>vehicles</strong>🚗. Give him examples<em>labeled</em>, train her, then test her on things she doesn't have<strong>never seen before</strong>.</p>
+    <p>Train your own AI to distinguish between <strong>animals </strong> 🐾 <strong>vehicles </strong> 🚗. Give him examples <em>labeled </em>, train her, then test her on things she doesn't have <strong>never seen before </strong>.</p>
 
     <div class="stage">
       <div class="panel">
@@ -242,7 +242,7 @@
       </div>
     </div>
 
-    <div class="hint">💡 <strong>Experience to do:</strong>① train with only 4 examples → test (often average). ② Add up to 16-20 examples → test (much better:<strong>more data = better learning</strong>). ③ Check “low variation data”, reset and start again → the model misses dogs and planes:<strong>he's never seen anything like it!</strong>Diversity matters as much as quantity.</div>
+    <div class="hint">💡 <strong>Experience to do:</strong> ① train with only 4 examples → test (often average). ② Add up to 16-20 examples → test (much better: <strong>more data = better learning </strong>). ③ Check “low variation data”, reset and start again → the model misses dogs and planes: <strong>he's never seen anything like it!</strong> Diversity matters as much as quantity.</div>
   </div>
 </section>
 
@@ -250,7 +250,7 @@
 <section id="tab-of" class="tab">
   <div class="card">
     <h2>📉 The overfitting demo: the student who learns by heart</h2>
-    <p>We train an AI and we follow<strong>two notes</strong>: his success on the exercises<span style="color:var(--teal);font-weight:800">déjà vu (training)</span>and on exercises<span style="color:var(--copper);font-weight:800">kept secret (test)</span>. Drag the time slider…and watch the curves separate.</p>
+    <p>We train an AI and we follow <strong>two notes </strong> : his success on the exercises <span style="color:var(--teal);font-weight:800">déjà vu (training)</span> and on exercises <span style="color:var(--copper);font-weight:800">kept secret (test)</span>. Drag the time slider…and watch the curves separate.</p>
 
     <canvas id="ofCanvas" width="920" height="420"></canvas>
     <div class="legend">
@@ -260,7 +260,7 @@
 
     <div class="ofControls">
       <div class="sliderBox" style="flex:2">
-        <label>⏱️ Training duration<span class="val" id="epV">0</span></label>
+        <label>⏱️ Training duration <span class="val" id="epV">0</span></label>
         <input type="range" id="epSlider" min="0" max="100" step="1" value="0">
       </div>
       <button class="btn" id="btnPlay">▶️ Start training</button>
@@ -269,14 +269,17 @@
 
     <div class="diag ok" id="ofDiag">🌱 Training has not started. Click ▶️!</div>
 
-    <div class="hint">💡 <strong>The million dollar question:</strong>When should you STOP training? Look for the top of the orange curve — the pros call it<em>early termination</em>. After this point, the AI ​​no longer learns: it<strong>recite</strong>.</div>
-    <div class="hint orange">🧠 <strong>Human translation:</strong>the student who repeats the same exercises 50 times ends up knowing the<em>answers</em>by heart (green curve at the top)… and fails the test with new exercises (orange curve which dips).</div>
+    <div class="hint">💡 <strong>The million dollar question:</strong> When should you STOP training? Look for the top of the orange curve — the pros call it <em>early termination </em>. After this point, the AI ​​no longer learns: it <strong>recite </strong>.</div>
+    <div class="hint orange">🧠 <strong>Human translation:</strong> the student who repeats the same exercises 50 times ends up knowing the <em>answers </em> by heart (green curve at the top)… and fails the test with new exercises (orange curve which dips).</div>
   </div>
 </section>
 
 </main>
 
-<footer>Applied AI — Yann Isola · Session 2: How does AI learn? · 🟢 Beginner Level<br>Page 100% autonomous (no connection required) · ⚠ The figures on real AI are changing quickly: check them regularly.</footer>
+<footer>
+  Applied AI — Yann Isola · Session 2: How does AI learn? · 🟢 Beginner Level<br>
+  Page 100% autonomous (no connection required) · ⚠ The figures on real AI are changing quickly: check them regularly.
+</footer>
 
 <script>
 "use strict";
@@ -370,16 +373,16 @@ function drawNN(){
   layers[2].forEach(n=>drawNode(n,34,"#26314a"));
   // titres colonnes
   ctx.fillStyle="#8fb5ae";ctx.font="bold 13px sans-serif";ctx.textAlign="center";
-  ctx.fillText("ENTRÉES (indices)",110,24);
-  ctx.fillText("COUCHE CACHÉE (calculateurs)",440,24);
-  ctx.fillText("SORTIE (verdict)",790,24);
+  ctx.fillText("ENTRIES (clues)",110,24);
+  ctx.fillText("HIDDEN LAYER (calculators)",440,24);
+  ctx.fillText("EXIT (verdict)",790,24);
   // barres + verdict DOM
   document.getElementById("mCat").style.width=Math.round(cat*100)+"%";
   document.getElementById("mDog").style.width=Math.round((1-cat)*100)+"%";
   const v=document.getElementById("nnVerdict");
-  if(cat>0.62) v.textContent="😺 Verdict : c'est un CHAT ! ("+Math.round(cat*100)+"% sûr)";
-  else if(cat<0.38) v.textContent="🐶 Verdict : PAS un chat ("+Math.round((1-cat)*100)+"% sûr)";
-  else v.textContent="🤔 Le réseau hésite… ("+Math.round(cat*100)+"% chat)";
+  if(cat>0.62) v.textContent="😺 Verdict: it’s a CAT! ("+Math.round(cat*100)+"% on)";
+  else if(cat<0.38) v.textContent="🐶 Verdict: NOT a cat ("+Math.round((1-cat)*100)+"% on)";
+  else v.textContent="🤔 The network hesitates… ("+Math.round(cat*100)+"% cat)";
   requestAnimationFrame(drawNN);
 }
 
@@ -398,7 +401,7 @@ function showW(i){
 document.getElementById("btnTrain").addEventListener("click",()=>{
   if(nn.training)return; nn.training=true;
   const btn=document.getElementById("btnTrain");
-  btn.disabled=true;btn.textContent="🏋️ Entraînement en cours…";
+  btn.disabled=true;btn.textContent="🏋️ Training in progress…";
   let steps=0;
   const iv=setInterval(()=>{
     steps++;
@@ -409,7 +412,7 @@ document.getElementById("btnTrain").addEventListener("click",()=>{
     }
     if(steps>=60){
       clearInterval(iv);nn.training=false;
-      btn.disabled=false;btn.textContent="⚡ Entraînement auto (regardez les poids se régler !)";
+      btn.disabled=false;btn.textContent="⚡ Self-training (watch the weights adjust!)";
     }
   },60);
 });
@@ -434,8 +437,8 @@ const $=id=>document.getElementById(id);
 function simRefresh(){
   $("btnTrainSim").disabled = sim.examples.length===0;
   $("simStatus").textContent = sim.trained
-    ? "✅ Modèle entraîné ("+sim.examples.length+" exemples, force ≈ "+Math.round(sim.strength*100)+"%)"
-    : "En attente d'entraînement… ("+sim.examples.length+" exemple"+(sim.examples.length>1?"s":"")+")";
+    ? "✅ Trained model ("+sim.examples.length+" examples, force ≈ "+Math.round(sim.strength*100)+"%)"
+    : "Waiting for training… ("+sim.examples.length+" example"+(sim.examples.length>1?"s":"")+")";
 }
 $("btnFeed").addEventListener("click",()=>{
   const narrow=$("chkNarrow").checked;
@@ -445,7 +448,7 @@ $("btnFeed").addEventListener("click",()=>{
       const e=pool[Math.floor(Math.random()*pool.length)];
       sim.examples.push({e,lbl});
       const d=document.createElement("div");d.className="exCard";
-      d.innerHTML=e+'<span class="lbl '+lbl+'">'+(lbl==="A"?"ANIMAL":"VÉHICULE")+"</span>";
+      d.innerHTML=e+'<span class="lbl '+lbl+'">'+(lbl==="A"?"ANIMAL":"VEHICLE")+"</span>";
       $("trainCards").appendChild(d);
     });
   }
@@ -458,7 +461,7 @@ $("btnTrainSim").addEventListener("click",()=>{
   let p=0;
   const iv=setInterval(()=>{
     p+=5;$("learnBar").style.width=p+"%";
-    $("simStatus").textContent="🏋️ Entraînement… ajustement des poids ("+p+"%)";
+    $("simStatus").textContent="🏋️ Training… weight adjustment ("+p+"%)";
     if(p>=100){
       clearInterval(iv);brain.classList.remove("thinking");brain.textContent="🧠";
       sim.trained=true;
@@ -483,13 +486,13 @@ $("btnTest").addEventListener("click",()=>{
       const d=document.createElement("div");
       d.className="exCard "+(good?"good":"bad");
       d.innerHTML=e+'<span class="guess" style="color:'+(good?"#0F7A6C":"#c0392b")+'">'
-        +(guess==="A"?"« animal »":"« véhicule »")+" "+(good?"✔":"✘")+"</span>";
+        +(guess==="A"?"« animal »":"\" vehicle \"")+" "+(good?"✔":"✘")+"</span>";
       $("testCards").appendChild(d);
       done++;
       if(done===TEST_SET.length){
         const pct=Math.round(100*correct/TEST_SET.length);
-        $("testScore").textContent="Score sur du JAMAIS-VU : "+correct+"/"+TEST_SET.length+" ("+pct+"%)"
-          +(pct>=80?" 🏆":pct>=60?" 🙂":" 😬 → plus d'exemples, plus variés !");
+        $("testScore").textContent="Score on NEVER SEEN: "+correct+"/"+TEST_SET.length+" ("+pct+"%)"
+          +(pct>=80?" 🏆":pct>=60?" 🙂":" 😬 → more examples, more varied!");
       }
     },idx*350);
   });
@@ -520,7 +523,7 @@ function ofDraw(){
     ofx.beginPath();ofx.moveTo(L,y);ofx.lineTo(R,y);ofx.stroke();
     ofx.fillText(s+"%",L-8,y+4);
   }
-  ofx.textAlign="center";ofx.fillText("⏱️ Temps d'entraînement →",(L+R)/2,H-14);
+  ofx.textAlign="center";ofx.fillText("⏱️ Training time →",(L+R)/2,H-14);
   ofx.strokeStyle="#1A2230";ofx.lineWidth=2;
   ofx.beginPath();ofx.moveTo(L,T);ofx.lineTo(L,B);ofx.lineTo(R,B);ofx.stroke();
   const X=t=>L+(t/EPOCH_MAX)*(R-L), Y=s=>B-(Math.max(50,Math.min(100,s))-50)/50*(B-T);
@@ -541,7 +544,7 @@ function ofDraw(){
   if(ofT>=BEST){
     ofx.fillStyle="#B4612A";ofx.beginPath();ofx.arc(X(BEST),Y(testCurve(BEST)),7,0,7);ofx.fill();
     ofx.fillStyle="#1A2230";ofx.font="bold 13px sans-serif";ofx.textAlign="center";
-    ofx.fillText("⭐ moment idéal pour s'arrêter",X(BEST),Y(testCurve(BEST))-16);
+    ofx.fillText("⭐ perfect time to stop",X(BEST),Y(testCurve(BEST))-16);
   }
   // curseurs de fin de courbe
   if(ofT>0){
@@ -553,26 +556,26 @@ function ofDraw(){
   }
   // diagnostic
   const d=$("ofDiag");
-  if(ofT===0){d.className="diag ok";d.textContent="🌱 L'entraînement n'a pas commencé. Cliquez sur ▶️ !";}
-  else if(ofT<BEST-8){d.className="diag ok";d.textContent="📈 Tout va bien : l'IA progresse sur le connu ET sur le nouveau. Elle comprend !";}
-  else if(ofT<=BEST+8){d.className="diag warn";d.textContent="⭐ Zone idéale : le score sur le jamais-vu est au sommet. C'est ICI qu'il faudrait s'arrêter (arrêt anticipé).";}
-  else{d.className="diag bad";d.textContent="🚨 OVERFITTING ! Le score d'entraînement monte encore ("+Math.round(trainCurve(ofT))+"%) mais le score de test s'effondre ("+Math.round(testCurve(ofT))+"%). L'IA récite par cœur au lieu de comprendre.";}
+  if(ofT===0){d.className="diag ok";d.textContent="🌱 Training has not started. Click ▶️!";}
+  else if(ofT<BEST-8){d.className="diag ok";d.textContent="📈 Everything is going well: AI is progressing on the known AND on the new. She understands!";}
+  else if(ofT<=BEST+8){d.className="diag warn";d.textContent="⭐ Ideal zone: the score on the never-seen before is at the top. THIS is where we should stop (early stop).";}
+  else{d.className="diag bad";d.textContent="🚨 OVERFITTING! The training score goes up again ("+Math.round(trainCurve(ofT))+"%) but the test score collapses ("+Math.round(testCurve(ofT))+"%). The AI ​​recites by heart instead of understanding.";}
   $("epV").textContent=ofT;$("epSlider").value=ofT;
 }
-$("epSlider").addEventListener("input",e=>{ofT=+e.target.value;ofPlaying=false;$("btnPlay").textContent="▶️ Lancer l'entraînement";ofDraw();});
+$("epSlider").addEventListener("input",e=>{ofT=+e.target.value;ofPlaying=false;$("btnPlay").textContent="▶️ Start training";ofDraw();});
 $("btnPlay").addEventListener("click",()=>{
-  if(ofPlaying){ofPlaying=false;$("btnPlay").textContent="▶️ Reprendre";return;}
+  if(ofPlaying){ofPlaying=false;$("btnPlay").textContent="▶️ Resume";return;}
   if(ofT>=EPOCH_MAX)ofT=0;
   ofPlaying=true;$("btnPlay").textContent="⏸️ Pause";
   const step=()=>{
     if(!ofPlaying)return;
     ofT++;ofDraw();
     if(ofT<EPOCH_MAX)ofAnim=setTimeout(step,70);
-    else{ofPlaying=false;$("btnPlay").textContent="▶️ Rejouer";}
+    else{ofPlaying=false;$("btnPlay").textContent="▶️ Play again";}
   };
   step();
 });
-$("btnOfReset").addEventListener("click",()=>{ofPlaying=false;ofT=0;$("btnPlay").textContent="▶️ Lancer l'entraînement";ofDraw();});
+$("btnOfReset").addEventListener("click",()=>{ofPlaying=false;ofT=0;$("btnPlay").textContent="▶️ Start training";ofDraw();});
 ofDraw();
 </script>
 </body>

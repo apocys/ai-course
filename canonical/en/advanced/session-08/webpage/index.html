@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Session 8 — Context, reliability&amp;provenance · Applied AI</title>
+<title>Session 8 — Context, reliability &amp; provenance · Applied AI</title>
 <style>
   :root{
     --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A;
@@ -89,7 +89,7 @@
 <body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-08/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
 
 <header>
-  <h1>Context, reliability&amp;provenance</h1>
+  <h1>Context, reliability &amp; provenance</h1>
   <div class="sub">Applied AI — Advanced Level · Session 8 · Yann Isola</div>
   <div class="badge">Preparation Claude Certified Architect</div>
 </header>
@@ -107,18 +107,18 @@
 <!-- ============================================================= -->
 <section class="tab visible" id="tab-ctx">
   <h2>Context Window Viewer</h2>
-  <p class="intro">Simulate an agent investigation<strong>ComplianceScan</strong>turn after turn and watch the context window fill up. Then apply a management strategy — filtering tool results (PostToolUse hook), sliding window, summary, hybrid — and compare the consumed tokens and the saturation round. Reminder: the API is<em>stateless</em>— all context is returned (and charged) each round.</p>
+  <p class="intro">Simulate an agent investigation <strong>ComplianceScan </strong> turn after turn and watch the context window fill up. Then apply a management strategy — filtering tool results (PostToolUse hook), sliding window, summary, hybrid — and compare the consumed tokens and the saturation round. Reminder: the API is <em>stateless </em> — all context is returned (and charged) each round.</p>
 
   <div class="row">
     <div class="card" style="max-width:340px">
       <h3>Settings</h3>
-      <label>Context window (tokens)<span class="muted">⚠ volatile</span></label>
+      <label>Context window (tokens) <span class="muted">⚠ volatile</span></label>
       <select id="ctx-window">
         <option value="200000" selected>200 000</option>
         <option value="100000">100 000</option>
         <option value="500000">500 000</option>
       </select>
-      <label>Raw tool/lathe result:<span class="stat" id="ctx-tool-val">2 500</span>tokens</label>
+      <label>Raw tool/lathe result: <span class="stat" id="ctx-tool-val">2 500</span> tokens</label>
       <input type="range" id="ctx-tool" min="500" max="6000" step="100" value="2500">
       <label>Context strategy</label>
       <select id="ctx-strategy">
@@ -137,7 +137,7 @@
     </div>
 
     <div class="card">
-      <h3>Context window — tower<span class="stat" id="ctx-turn">0</span></h3>
+      <h3>Context window — tower <span class="stat" id="ctx-turn">0</span></h3>
       <div class="gauge-wrap"><div class="gauge" id="ctx-gauge">
         <div class="seg-sys" title="System prompt"></div>
         <div class="seg-tools" title="Tool definitions"></div>
@@ -165,7 +165,7 @@
   </div>
 
   <div class="card">
-    <h3>Strategy comparison table<button class="btn small ghost" id="ctx-compare">Compare the 5 strategies (150 rounds)</button></h3>
+    <h3>Strategy comparison table <button class="btn small ghost" id="ctx-compare">Compare the 5 strategies (150 rounds)</button></h3>
     <table id="ctx-table">
       <thead><tr>
         <th>Strategy</th><th class="num">Saturation Tower</th><th class="num">Final context (tk)</th>
@@ -173,7 +173,7 @@
       </tr></thead>
       <tbody><tr><td colspan="6" class="muted">Click “Compare” to complete the table.</td></tr></tbody>
     </table>
-    <div class="volatile">⚠ Window sizes are volatile and depend on the model: check the official Anthropic documentation. The educational point —<em>saturation arithmetic and the gap between strategies</em>— remains valid whatever the size.</div>
+    <div class="volatile">⚠ Window sizes are volatile and depend on the model: check the official Anthropic documentation. The educational point — <em>saturation arithmetic and the gap between strategies </em> — remains valid whatever the size.</div>
   </div>
 </section>
 
@@ -182,7 +182,7 @@
 <!-- ============================================================= -->
 <section class="tab" id="tab-prov">
   <h2>Provenance Chain Builder</h2>
-  <p class="intro">A ComplianceScan report states:<em>“Customer profile C-4471 is high risk requiring manual review. »</em>Trace the chain of provenance: from the final assertion to the primary sources, including tool calls and prompt version. Click on each link to inspect it — then play the role of auditor with the<strong>citation checker</strong>.</p>
+  <p class="intro">A ComplianceScan report states: <em>“Customer profile C-4471 is high risk requiring manual review. »</em> Trace the chain of provenance: from the final assertion to the primary sources, including tool calls and prompt version. Click on each link to inspect it — then play the role of auditor with the <strong>citation checker </strong>.</p>
 
   <div class="grid2">
     <div class="card">
@@ -196,7 +196,7 @@
       </div>
       <div class="card">
         <h3>Citation checker (mock audit)</h3>
-        <p class="muted">Each statement in the report carries a pointer<code>call_id + record_id</code>. The verifier resolves them against the audit log. One of the three quotes was<strong>hallucinated</strong>by the model — will you know which one before you run the check?</p>
+        <p class="muted">Each statement in the report carries a pointer <code>call_id + record_id </code>. The verifier resolves them against the audit log. One of the three quotes was <strong>hallucinated </strong> by the model — will you know which one before you run the check?</p>
         <div id="prov-claims"></div>
         <button class="btn copper" id="prov-verify">🔍 Check 3 quotes against the newspaper</button>
         <div class="verdict" id="prov-verdict"></div>
@@ -207,11 +207,11 @@
   <div class="card">
     <h3>The two provenances — architect’s checklist</h3>
     <table>
-      <thead><tr><th>Dimension</th><th>Origin of<strong>data</strong></th><th>Origin of<strong>generator</strong></th></tr></thead>
+      <thead><tr><th>Dimension</th><th>Origin of <strong>data </strong></th><th>Origin of <strong>generator </strong></th></tr></thead>
       <tbody>
         <tr><td>Question</td><td>“Where does this statement come from? »</td><td>“What produced it?” »</td></tr>
         <tr><td>Content</td><td>tool, call_id, record_id, source document</td><td>prompt version (hash), model id, temperature, timestamp</td></tr>
-        <tr><td>Verification</td><td>resolution of pointer against result<em>raw</em>in the newspaper</td><td>manifest + full log (raw/ctx)</td></tr>
+        <tr><td>Verification</td><td>resolution of pointer against result <em>raw </em> in the newspaper</td><td>manifest + full log (raw/ctx)</td></tr>
         <tr><td>Trap</td><td>plausible hallucinatory quote → obligatory mechanical verification</td><td>promise bit-by-bit regeneration: outputs are “deterministic-ish”, the guarantee is the log</td></tr>
       </tbody>
     </table>
@@ -230,7 +230,7 @@
       <h3>Settings</h3>
       <label>Number of requests</label>
       <input type="number" id="b-count" value="80000" min="1" step="1000">
-      <label>Model<span class="muted">⚠ indicative prices, volatile</span></label>
+      <label>Model <span class="muted">⚠ indicative prices, volatile</span></label>
       <select id="b-model">
         <option value="haiku" selected>Claude Haiku — 1 $ / 5 $ by Mtk ⚠</option>
         <option value="sonnet">Claude Sonnet — 3 $ / 15 $ by Mtk ⚠</option>
@@ -242,14 +242,14 @@
       <input type="number" id="b-in" value="900" min="0" step="50">
       <label>Output per query (tokens)</label>
       <input type="number" id="b-out" value="350" min="0" step="50">
-      <div class="toggle-line"><input type="checkbox" id="b-batch" checked><label style="display:inline;margin:0">API Batches (−50% input&amp;exit ⚠)</label></div>
+      <div class="toggle-line"><input type="checkbox" id="b-batch" checked><label style="display:inline;margin:0">API Batches (−50% input &amp; exit ⚠)</label></div>
       <div class="toggle-line"><input type="checkbox" id="b-cache" checked><label style="display:inline;margin:0">System prompt cache (read ×0.1; write ×1.25 ⚠)</label></div>
       <button class="btn" id="b-calc">Calculate</button>
     </div>
 
     <div class="card">
       <h3>Result</h3>
-      <div style="margin:8px 0">Estimated total cost:<span class="big-num" id="b-total">—</span> <span class="muted" id="b-vs"></span></div>
+      <div style="margin:8px 0">Estimated total cost: <span class="big-num" id="b-total">—</span> <span class="muted" id="b-vs"></span></div>
       <table>
         <thead><tr><th>Job</th><th class="num">Tokens</th><th class="num">Effective price ($/Mtk)</th><th class="num">Cost ($)</th></tr></thead>
         <tbody id="b-detail"><tr><td colspan="4" class="muted">Click “Calculate”.</td></tr></tbody>
@@ -266,10 +266,10 @@
   <div class="card">
     <h3>Architect reminders</h3>
     <ul style="padding-left:20px;font-size:.9rem">
-      <li><strong>custom_id</strong>— your only correlation key: the order of the results is not guaranteed. It also carries the idempotence of recovery and the audit chain.</li>
-      <li><strong>ended ≠ everything was successful</strong>— break down query by query:<code>succeeded / errored / canceled / expired</code>. Retry of stranded items at your expense.</li>
-      <li><strong>24 hour ALS ⚠</strong>— most batches finish in less than an hour, but the downstream architecture must tolerate the entire day. Anti-case: anything that has a human waiting.</li>
-      <li><strong>Batch + cache are cumulative ⚠</strong>— exact terms: check the official price list for the day, date it and source it in your figures.</li>
+      <li><strong>custom_id </strong> — your only correlation key: the order of the results is not guaranteed. It also carries the idempotence of recovery and the audit chain.</li>
+      <li><strong>ended ≠ everything was successful </strong> — break down query by query: <code>succeeded / errored / canceled / expired </code>. Retry of stranded items at your expense.</li>
+      <li><strong>24 hour ALS ⚠</strong> — most batches finish in less than an hour, but the downstream architecture must tolerate the entire day. Anti-case: anything that has a human waiting.</li>
+      <li><strong>Batch + cache are cumulative ⚠</strong> — exact terms: check the official price list for the day, date it and source it in your figures.</li>
     </ul>
     <div class="volatile">⚠ All prices on this page are educational orders of magnitude fixed at the editorial office. For all actual costing: official Anthropic price list, dated and sourced.</div>
   </div>
@@ -323,13 +323,13 @@ function makeSim(windowSize, toolRaw, strategy){
         let droppedTk=this.summary; for(const e of dropped) droppedTk+=e.turn+e.res;
         this.billed+=droppedTk+500; // compression input (+small instr)
         this.summary=CFG.summarySize;
-        this.events.push({t:this.turn,msg:`Compression au tour ${this.turn} : ${fmt(droppedTk)} tk résumés → ${fmt(CFG.summarySize)} tk (coût de l'appel compté)`,cls:"warn"});
+        this.events.push({t:this.turn,msg:`Compression au tour ${this.turn} : ${fmt(droppedTk)} tk summaries → ${fmt(CFG.summarySize)} tk (call cost counted)`,cls:"warn"});
       }
       const cur=this.current();
       this.billed+=cur; // whole context billed as input this turn
       if(cur+CFG.outReserve>this.windowSize){
         this.saturatedAt=this.turn;
-        this.events.push({t:this.turn,msg:`✖ SATURATION au tour ${this.turn} : ${fmt(cur)} + ${fmt(CFG.outReserve)} de réserve > ${fmt(this.windowSize)}. Requête impossible.`,cls:"err"});
+        this.events.push({t:this.turn,msg:`✖ SATURATION au tour ${this.turn} : ${fmt(cur)} + ${fmt(CFG.outReserve)} reserve > ${fmt(this.windowSize)}. Request impossible.`,cls:"err"});
         return false;
       }
       return true;
@@ -341,7 +341,7 @@ let sim=null;
 const $=id=>document.getElementById(id);
 function ctxParams(){ return { w:+$("ctx-window").value, t:+$("ctx-tool").value, s:$("ctx-strategy").value }; }
 function ctxEnsure(){ if(!sim){ const p=ctxParams(); sim=makeSim(p.w,p.t,p.s); } return sim; }
-function ctxResetSim(){ sim=null; renderCtx(); $("ctx-log").innerHTML="Prêt. Choisissez une stratégie et lancez la simulation."; }
+function ctxResetSim(){ sim=null; renderCtx(); $("ctx-log").innerHTML="Ready. Choose a strategy and run the simulation."; }
 ["ctx-window","ctx-tool","ctx-strategy"].forEach(id=>$(id).addEventListener("change",ctxResetSim));
 $("ctx-tool").addEventListener("input",()=>{ $("ctx-tool-val").textContent=fmt(+$("ctx-tool").value); });
 
@@ -377,19 +377,19 @@ $("ctx-run").addEventListener("click",()=>{
   $("ctx-log").innerHTML="";
   for(let i=0;i<150;i++){ if(!s.step()) break; }
   s.events.forEach(e=>ctxLog(e.msg,e.cls));
-  if(s.saturatedAt===null) ctxLog(`✓ 150 tours atteints. Contexte final : ${fmt(s.current())} tk. Entrée cumulée facturée : ${fmt(s.billed)} tk.`,"ok");
-  else ctxLog(`L'investigation exige 150 tours ; l'agent est mort au tour ${s.saturatedAt}. Changez de stratégie.`,"err");
+  if(s.saturatedAt===null) ctxLog(`✓ 150 tours atteints. Contexte final : ${fmt(s.current())} tk. Cumulative entry charged: ${fmt(s.billed)} tk.`,"ok");
+  else ctxLog(`L'investigation exige 150 tours ; l'agent est mort au tour ${s.saturatedAt}. Change your strategy.`,"err");
   renderCtx();
 });
 $("ctx-reset").addEventListener("click",ctxResetSim);
 
 $("ctx-compare").addEventListener("click",()=>{
   const p=ctxParams();
-  const rows=[["none","Aucune (brut)","Aucune (tout est là… jusqu'à la mort)"],
-              ["hook","Hook PostToolUse","Aucune au contexte utile ; le brut va au journal"],
-              ["sliding","Fenêtre glissante (10)","Amnésie totale au-delà de 10 tours"],
-              ["summary","Résumé par paliers","Perte lossy : dépend des consignes de conservation"],
-              ["hybrid","Hybride (recommandée)","Perte lossy maîtrisée + détail récent verbatim"]];
+  const rows=[["none","Aucune (brut)","None (it’s all there…until death)"],
+              ["hook","Hook PostToolUse","None with useful context; the crude goes to the newspaper"],
+              ["sliding","Sliding window (10)","Total amnesia beyond 10 turns"],
+              ["summary","Summary by stages","Lossy loss: depends on storage instructions"],
+              ["hybrid","Hybrid (recommended)","Lossy loss controlled + recent verbatim detail"]];
   const tb=$("ctx-table").querySelector("tbody"); tb.innerHTML="";
   for(const [key,name,loss] of rows){
     const s=makeSim(p.w,p.t,key);
@@ -410,35 +410,35 @@ renderCtx();
    TAB 2 — PROVENANCE CHAIN
    ============================================================ */
 const CHAIN=[
- {t:"📄 Affirmation finale (rapport)",d:"« Le profil du client C-4471 présente un risque élevé nécessitant une revue manuelle. »",
-  detail:`<strong>Sortie structurée du rapport.</strong> L'enveloppe porte la provenance du <em>générateur</em> :
-   <pre>{
-  "prompt_version": "compliance-scan/v3.2.1",
-  "prompt_hash": "sha256:9f2ac…",
-  "model": "claude-sonnet-4-5",   // ⚠ volatil
-  "temperature": 0,
-  "investigation_id": "inv-8842",
-  "timestamp": "2026-07-02T02:14:09Z"
-}</pre>Chaque <code>finding</code> ci-dessous porte la provenance des <em>données</em>.`},
- {t:"🧩 Findings avec pointeurs de source",d:"3 affirmations, chacune avec {tool, call_id, record_id, confidence}",
-  detail:`Chaque affirmation factuelle est un objet :
-   <pre>{ "claim": "…",
-  "source": {"tool":"…","call_id":"…","record_id":"…"},
-  "confidence": "établi | à vérifier | inféré" }</pre>
-  <strong>Règle du prompt :</strong> aucune affirmation sans pointeur ; sans source ⇒ <code>inféré</code> + justification. Mais attention : <em>le modèle peut halluciner un pointeur plausible</em> — d'où le maillon suivant.`},
+ {t:"📄 Affirmation finale (rapport)",d:"“Customer profile C-4471 is high risk requiring manual review. »",
+  detail:`<strong>Structured output of the report.</strong> The envelope bears the origin of the <em>generator </em> :
+<pre>{
+"prompt_version": "compliance-scan/v3.2.1",
+“prompt_hash”: “sha256:9f2ac…”,
+"model": "claude-sonnet-4-5", // ⚠ volatile
+"temperature": 0,
+"investigation_id": "inv-8842",
+"timestamp": "2026-07-02T02:14:09Z"
+}</pre>Each <code>finding </code> below bears the provenance of the <em>data </em>.`},
+ {t:"🧩 Findings with source pointers",d:"3 statements, each with {tool, call_id, record_id, confidence}",
+  detail:`Every factual statement is an object:
+<pre>{ "claim": "…",
+"source": {"tool":"...","call_id":"...","record_id":"..."},
+"confidence": "established | to verify | inferred" }</pre>
+<strong>Prompt rule:</strong> no assertion without pointer; without source ⇒ <code>inferred </code> + justification. But be careful: <em>the model can hallucinate a plausible pointer </em> — hence the next link.`},
  {t:"⚙️ Appels d'outils (journal : args / raw / ctx)",d:"check_sanctions (call_0042) · search_transactions (call_0057)",
-  detail:`Le journal d'audit conserve, pour chaque appel, le <strong>triplet</strong> :
-   <pre>002a_tool_call_0042_args.json  ← arguments envoyés
-002b_tool_call_0042_raw.json   ← résultat BRUT de l'outil
-002c_tool_call_0042_ctx.json   ← ce qui est entré au contexte
-                                  (après hook PostToolUse)</pre>
-  L'auditeur vérifie : (1) le record_id cité existe dans le <em>raw</em> ; (2) le <em>ctx</em> n'a pas altéré le sens du <em>raw</em>. Le hook filtre le contexte, <strong>jamais</strong> le journal.`},
- {t:"🗄️ Sources primaires",d:"Registre de sanctions (SANC-2211-08) · base transactions (TX-99120, TX-99245)",
-  detail:`Les enregistrements réels des systèmes sources, avec leurs propres identifiants et horodatages. C'est le bout de la chaîne : l'auditeur peut ouvrir <code>SANC-2211-08</code> dans le registre des sanctions et confronter la donnée primaire à l'affirmation du rapport.
-  <br><br><strong>Test de complétude :</strong> de n'importe quelle phrase du rapport, on doit atteindre ce maillon en moins de 5 minutes, uniquement avec le journal.`},
- {t:"📜 Manifeste & reproductibilité",d:"manifest.json : modèle, paramètres, hashes de prompts, chaîne d'horodatages",
-  detail:`Le manifeste fige tout ce qui a produit le rapport. <strong>Honnêteté d'architecte :</strong> même avec température 0 + version épinglée + seed ⚠, la regénération est <em>quasi</em> déterministe, pas garantie bit à bit (infrastructure d'inférence).
-  <br><br>⇒ La garantie de conformité n'est pas « on peut le reproduire », c'est <strong>« on a journalisé exactement ce qui a été produit, et tout ce que le modèle a vu »</strong>.`}
+  detail:`The audit log keeps, for each call, the <strong>triplet </strong> :
+<pre>002a_tool_call_0042_args.json ← arguments sent
+002b_tool_call_0042_raw.json ← RAW result of the tool
+002c_tool_call_0042_ctx.json ← what is entered in context
+(after PostToolUse hook)</pre>
+The auditor checks: (1) the cited record_id exists in <em>raw </em> ; (2) <em>ctx </em> did not alter the meaning of <em>raw </em>. The hook filters the context, <strong>never </strong> the log.`},
+ {t:"🗄️ Sources primaires",d:"Sanctions register (SANC-2211-08) · transaction database (TX-99120, TX-99245)",
+  detail:`The actual records from the source systems, with their own IDs and timestamps. This is the end of the chain: the auditor can open <code>SANC-2211-08</code> in the sanctions register and compare the primary data with the assertion in the report.
+<br><br><strong>Completeness test: </strong> of any sentence in the report, we must reach this link in less than 5 minutes, only with the newspaper.`},
+ {t:"📜 Manifesto & reproducibility",d:"manifest.json: model, parameters, prompt hashes, timestamp string",
+  detail:`The manifesto freezes everything that produced the report. <strong>Architect honesty:</strong> even with temperature 0 + pinned version + seed ⚠, the regeneration is <em>quasi </em> deterministic, not guaranteed bit by bit (inference infrastructure).
+<br><br>⇒ The conformance guarantee is not “we can reproduce it”, it is <strong> “we logged exactly what was produced, and everything the model saw” </strong>.`}
 ];
 const chainEl=$("prov-chain");
 CHAIN.forEach((n,i)=>{
@@ -460,9 +460,9 @@ const AUDIT_LOG={
   "call_0057":{tool:"search_transactions", records:["TX-99120","TX-99245","TX-99301"]}
 };
 const CLAIMS=[
- {claim:"Le client apparaît sur la liste de sanctions X ⚠",call:"call_0042",rec:"SANC-2211-08"},
- {claim:"Trois transactions au motif incohérent avec l'activité déclarée",call:"call_0057",rec:"TX-99245"},
- {claim:"Le client a été signalé par la cellule anti-fraude en 2024",call:"call_0058",rec:"FRD-2024-117"} // hallucinated
+ {claim:"The customer appears on the X sanctions list ⚠",call:"call_0042",rec:"SANC-2211-08"},
+ {claim:"Three transactions with reasons inconsistent with the declared activity",call:"call_0057",rec:"TX-99245"},
+ {claim:"The customer was reported by the anti-fraud unit in 2024",call:"call_0058",rec:"FRD-2024-117"} // hallucinated
 ];
 const claimsEl=$("prov-claims");
 CLAIMS.forEach((c,i)=>{
@@ -470,7 +470,7 @@ CLAIMS.forEach((c,i)=>{
    `<div style="border:1px solid #dde7e4;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.85rem" id="claim-${i}">
      <strong>Affirmation ${i+1} :</strong> ${c.claim}<br>
      <code style="font-size:.78rem">source: {call_id: "${c.call}", record_id: "${c.rec}"}</code>
-     <span class="pill neutral" id="claim-pill-${i}" style="float:right">à vérifier</span></div>`);
+     <span class="pill neutral" id="claim-pill-${i}" style="float:right">to be verified</span></div>`);
 });
 $("prov-verify").addEventListener("click",()=>{
   let bad=0;
@@ -478,14 +478,14 @@ $("prov-verify").addEventListener("click",()=>{
     const pill=$("claim-pill-"+i); const box=$("claim-"+i);
     const entry=AUDIT_LOG[c.call];
     if(!entry){ pill.className="pill err"; pill.textContent="✖ call_id inexistant"; box.style.borderColor="var(--danger)"; bad++; }
-    else if(!entry.records.includes(c.rec)){ pill.className="pill err"; pill.textContent="✖ record_id absent du raw"; box.style.borderColor="var(--danger)"; bad++; }
-    else { pill.className="pill ok"; pill.textContent="✓ résolue"; box.style.borderColor="var(--ok)"; }
+    else if(!entry.records.includes(c.rec)){ pill.className="pill err"; pill.textContent="✖ record_id missing from raw"; box.style.borderColor="var(--danger)"; bad++; }
+    else { pill.className="pill ok"; pill.textContent="✓ resolved"; box.style.borderColor="var(--ok)"; }
   });
   const v=$("prov-verdict");
   if(bad>0){
     v.className="verdict err";
-    v.innerHTML=`✖ ${bad} citation(s) orpheline(s) détectée(s) — l'affirmation 3 cite <code>call_0058</code>, qui <strong>n'existe pas dans le journal</strong>. Le modèle a halluciné un pointeur parfaitement plausible (bon format, mauvais contenu). C'est exactement pourquoi la citation est un <em>pointeur à résoudre</em>, pas une preuve : sans vérification machinale, cette phrase serait partie chez le régulateur.`;
-  } else { v.className="verdict ok"; v.textContent="✓ Toutes les citations sont résolues contre le journal."; }
+    v.innerHTML=`✖ ${bad} Orphan citation(s) detected — Statement 3 cites <code>call_0058</code>, which <strong> does not exist in journal </strong>. The model hallucinated a perfectly plausible pointer (good format, bad content). This is exactly why the quote is a <em>pointer to resolve </em>, not proof: without mechanical verification, this sentence would have gone to the regulator.`;
+  } else { v.className="verdict ok"; v.textContent="✓ All citations are resolved against the journal."; }
 });
 
 /* ============================================================
@@ -500,13 +500,13 @@ function batchCost(count,model,sysTk,inTk,outTk,useBatch,useCache){
   const rows=[]; let total=0;
   const add=(label,tokens,rate)=>{ const c=tokens/1e6*rate; total+=c; rows.push({label,tokens,rate,c}); };
   if(useCache && sysTk>0){
-    add("Système — écriture cache (1 req.)", sysTk, p.in*CACHE_WRITE*bf);
-    add("Système — lectures cache ("+fmt(count-1)+" req.)", sysTk*(count-1), p.in*CACHE_READ*bf);
+    add("System — write cache (1 request)", sysTk, p.in*CACHE_WRITE*bf);
+    add("System — cache reads ("+fmt(count-1)+" req.)", sysTk*(count-1), p.in*CACHE_READ*bf);
   } else if(sysTk>0){
-    add("Système — entrée ("+fmt(count)+" req.)", sysTk*count, p.in*bf);
+    add("System — entry ("+fmt(count)+" req.)", sysTk*count, p.in*bf);
   }
-  add("Entrée variable", inTk*count, p.in*bf);
-  add("Sortie", outTk*count, p.out*bf);
+  add("Variable input", inTk*count, p.in*bf);
+  add("Exit", outTk*count, p.out*bf);
   return {rows,total};
 }
 function money(x){ return x.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" $"; }
@@ -518,20 +518,20 @@ $("b-calc").addEventListener("click",()=>{
   const r=batchCost(count,model,sys,inTk,outTk,ub,uc);
   $("b-total").textContent=money(r.total);
   const base=batchCost(count,model,sys,inTk,outTk,false,false).total;
-  $("b-vs").textContent = (ub||uc) ? `au lieu de ${money(base)} en synchrone sans cache (−${((1-r.total/base)*100).toFixed(1).replace(".",",")} %)` : "";
+  $("b-vs").textContent = (ub||uc) ? `instead of ${money(base)} synchronously without cache (−${((1-r.total/base)*100).toFixed(1).replace(".",",")} %)` : "";
   $("b-detail").innerHTML=r.rows.map(x=>
     `<tr><td>${x.label}</td><td class="num">${fmt(x.tokens)}</td><td class="num">${x.rate.toFixed(3).replace(".",",")}</td><td class="num">${money(x.c)}</td></tr>`).join("")
     + `<tr><th colspan="3">Total</th><th class="num">${money(r.total)}</th></tr>`;
 
   const configs=[
-    ["Synchrone, sans cache",false,false],["Synchrone + cache",false,true],
-    ["Batch, sans cache",true,false],["Batch + cache (optimal)",true,true]];
+    ["Synchronous, cacheless",false,false],["Synchrone + cache",false,true],
+    ["Batch, without cache",true,false],["Batch + cache (optimal)",true,true]];
   const results=configs.map(([n,b,c])=>({n,total:batchCost(count,model,sys,inTk,outTk,b,c).total}));
   const max=results[0].total;
   $("b-bars").innerHTML=results.map(x=>
     `<div class="savings-bar" style="width:${Math.max(8,x.total/max*100)}%;background:${x.n.includes("optimal")?"var(--copper)":"var(--teal)"}">${x.n} — ${money(x.total)}</div>`).join("");
   $("b-compare").innerHTML=results.map(x=>
-    `<tr><td>${x.n}${x.n.includes("optimal")?' <span class="pill warn">recommandé</span>':""}</td>
+    `<tr><td>${x.n}${x.n.includes("optimal")?" <span class=\"pill warn\">recommended</span>":""}</td>
      <td class="num">${money(x.total)}</td>
      <td class="num">${x.total===max?"—":"−"+((1-x.total/max)*100).toFixed(1).replace(".",",")+" %"}</td></tr>`).join("");
 });

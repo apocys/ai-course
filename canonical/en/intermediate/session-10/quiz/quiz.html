@@ -123,7 +123,9 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Final quiz — Session 10: complete program evaluation</h1>
-<p><strong>Program :</strong>Applied AI — Intermediate Level — Instructor: Yann Isola<strong>Format:</strong>12 MCQ (multiple choice questionnaire) — only one correct answer per question — recommended duration: 12 minutes.<strong>Special feature:</strong>this final quiz covers<strong>all 10 sessions</strong>of the program. One question per session, in the order of the course.</p>
+<p><strong>Program :</strong> Applied AI — Intermediate Level — Instructor: Yann Isola
+<strong>Format:</strong> 12 MCQ (multiple choice questionnaire) — only one correct answer per question — recommended duration: 12 minutes.
+<strong>Special feature:</strong> this final quiz covers <strong>all 10 sessions </strong> of the program. One question per session, in the order of the course.</p>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="B">
   <h3>Question 1 — [Session 1 — Foundations] Why might an LLM (Large Language Model) fail to count the letters of the word “unconstitutionally”?</h3>
@@ -137,7 +139,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q1" value="B" id="q1_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Because the model does not see letters but<strong>tokens</strong>(text division units): the word is divided into a few fragments, and the individual letters do not exist in its representation</span>
+      <span class="quiz-text">Because the model does not see letters but <strong>tokens </strong> (text division units): the word is divided into a few fragments, and the individual letters do not exist in its representation</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q1" value="C" id="q1_C">
@@ -151,7 +153,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The model manipulates tokens, not characters. “Unconstitutionally” becomes 3–6 tokens ⚠ depending on the tokenizer: asking to count your letters is like asking to count the bricks of a wall while only seeing whole sections. (Session 1 — this was the very first “surprise” of the course.)</p>
+    <p><strong>Answer: B.</strong> The model manipulates tokens, not characters. “Unconstitutionally” becomes 3–6 tokens ⚠ depending on the tokenizer: asking to count your letters is like asking to count the bricks of a wall while only seeing whole sections. (Session 1 — this was the very first “surprise” of the course.)</p>
 
   </div>
 </div>
@@ -181,12 +183,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Role + specific task + constraints (length, tone) + variables + examples (few-shot, learning by examples): the complete recipe. A is empty, B confuses politeness and context, D maximizes unpredictability where we want control. (Session 2.)</p>
+    <p><strong>Answer: C.</strong> Role + specific task + constraints (length, tone) + variables + examples (few-shot, learning by examples): the complete recipe. A is empty, B confuses politeness and context, D maximizes unpredictability where we want control. (Session 2.)</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="3" data-answer="B">
-  <h3>Question 3 — [Session 3 — Structured output&amp;temperature] You build a pipeline that extracts invoice amounts into automatically processed JSON (JavaScript Object Notation, structured data format). Which setting is most suitable?</h3>
+  <h3>Question 3 — [Session 3 — Structured output &amp; temperature] You build a pipeline that extracts invoice amounts into automatically processed JSON (JavaScript Object Notation, structured data format). Which setting is most suitable?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -197,7 +199,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q3" value="B" id="q3_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Low temperature (≈ 0) + structured output scheme imposed, because we want<strong>reproducibility</strong>and a guaranteed machine-usable format</span>
+      <span class="quiz-text">Low temperature (≈ 0) + structured output scheme imposed, because we want <strong>reproducibility </strong> and a guaranteed machine-usable format</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q3" value="C" id="q3_C">
@@ -211,7 +213,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Automated pipeline = reproducibility and guaranteed format. “Creativity” (high temperature) is a fault here: an ambiguous invoice must be<strong>reported</strong>, not interpreted with imagination. (Session 3.)</p>
+    <p><strong>Answer: B.</strong> Automated pipeline = reproducibility and guaranteed format. “Creativity” (high temperature) is a fault here: an ambiguous invoice must be <strong>reported </strong>, not interpreted with imagination. (Session 3.)</p>
 
   </div>
 </div>
@@ -227,7 +229,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q4" value="B" id="q4_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Search, at the time of the question, the relevant passages in a documentary database, then<strong>inject into prompt</strong>for the model to respond from these sources</span>
+      <span class="quiz-text">Search, at the time of the question, the relevant passages in a documentary database, then <strong>inject into prompt </strong> for the model to respond from these sources</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q4" value="C" id="q4_C">
@@ -241,7 +243,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The RAG does not modify the model (unlike A): it enriches the prompt at the time of the request with the passages retrieved. This is why it is continuously updatable and traceable (sources can be cited). (Session 4.)</p>
+    <p><strong>Answer: B.</strong> The RAG does not modify the model (unlike A): it enriches the prompt at the time of the request with the passages retrieved. This is why it is continuously updatable and traceable (sources can be cited). (Session 4.)</p>
 
   </div>
 </div>
@@ -262,7 +264,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q5" value="C" id="q5_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text"><strong>Your application code</strong>: the model only issues a structured request, and you execute (or deny) the call, with your permissions and logging</span>
+      <span class="quiz-text"><strong>Your application code </strong> : the model only issues a structured request, and you execute (or deny) the call, with your permissions and logging</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q5" value="D" id="q5_D">
@@ -271,7 +273,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>The model<strong>request</strong>, your code<strong>has</strong>. This is the foundation of tool security: validation, permissions and logging remain on your side. (Session 5 — and this is also the basis of “responsibility” seen in Session 10.)</p>
+    <p><strong>Answer: C.</strong> The model <strong>request </strong>, your code <strong>has </strong>. This is the foundation of tool security: validation, permissions and logging remain on your side. (Session 5 — and this is also the basis of “responsibility” seen in Session 10.)</p>
 
   </div>
 </div>
@@ -287,7 +289,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q6" value="B" id="q6_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">An agent operates in<strong>loop</strong>: he observes the result of his actions, decides what to do next, and starts again until he reaches the objective or a stopping condition - hence the importance of limits (iteration budget, human in the loop)</span>
+      <span class="quiz-text">An agent operates in <strong>loop </strong> : he observes the result of his actions, decides what to do next, and starts again until he reaches the objective or a stopping condition - hence the importance of limits (iteration budget, human in the loop)</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q6" value="C" id="q6_C">
@@ -301,12 +303,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The observation → decision → action loop is the definition of the agent. Corollary: without limits (iterations, budget, human validation for irreversible actions), a loop can get out of control. (Session 6.)</p>
+    <p><strong>Answer: B.</strong> The observation → decision → action loop is the definition of the agent. Corollary: without limits (iterations, budget, human validation for irreversible actions), a loop can get out of control. (Session 6.)</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="7" data-answer="B">
-  <h3>Question 7 — [Session 7 — Multi-agents&amp;MCP] What is Model Context Protocol (MCP) used for?</h3>
+  <h3>Question 7 — [Session 7 — Multi-agents &amp; MCP] What is Model Context Protocol (MCP) used for?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -331,7 +333,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>MCP standardizes the tool/data connection: “a universal port” instead of tailor-made integration by client-tool pair. (Session 7.)</p>
+    <p><strong>Answer: B.</strong> MCP standardizes the tool/data connection: “a universal port” instead of tailor-made integration by client-tool pair. (Session 7.)</p>
 
   </div>
 </div>
@@ -352,7 +354,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q8" value="C" id="q8_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">You exceed the<strong>rate limit</strong>(rate limit); you have to slow down and try again with an exponential backoff (waiting which doubles with each attempt), and ultimately smooth or distribute the load</span>
+      <span class="quiz-text">You exceed the <strong>rate limit </strong> (rate limit); you have to slow down and try again with an exponential backoff (waiting which doubles with each attempt), and ultimately smooth or distribute the load</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q8" value="D" id="q8_D">
@@ -361,7 +363,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>429 = “Too Many Requests”, rate limit signal, no failure. Engineer response: retry with exponential backoff + load smoothing. Confusing 429 with server failure leads to poor architectural decisions. (Session 8.)</p>
+    <p><strong>Answer: C.</strong> 429 = “Too Many Requests”, rate limit signal, no failure. Engineer response: retry with exponential backoff + load smoothing. Confusing 429 with server failure leads to poor architectural decisions. (Session 8.)</p>
 
   </div>
 </div>
@@ -377,7 +379,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q9" value="B" id="q9_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Because 5 tests chosen by the developer measure neither variability, nor edge cases, nor performance<strong>by segment</strong>: you need a representative evaluation game, defined metrics and an explicit decision threshold</span>
+      <span class="quiz-text">Because 5 tests chosen by the developer measure neither variability, nor edge cases, nor performance <strong>by segment </strong> : you need a representative evaluation game, defined metrics and an explicit decision threshold</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q9" value="C" id="q9_C">
@@ -391,7 +393,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>An evaluation worthy of the name: representative case set, explicit metrics, go/no-go threshold, and — final lesson of Session 10 — segmentation by group to uncover the biases that the average hides. (Session 9.)</p>
+    <p><strong>Answer: B.</strong> An evaluation worthy of the name: representative case set, explicit metrics, go/no-go threshold, and — final lesson of Session 10 — segmentation by group to uncover the biases that the average hides. (Session 9.)</p>
 
   </div>
 </div>
@@ -412,7 +414,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q10" value="C" id="q10_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text"><strong>High risk</strong>: recruitment is included in sensitive areas — reinforced obligations (risk management, data quality, documentation, human supervision)</span>
+      <span class="quiz-text"><strong>High risk </strong> : recruitment is included in sensitive areas — reinforced obligations (risk management, data quality, documentation, human supervision)</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q10" value="D" id="q10_D">
@@ -421,7 +423,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Recruitment is explicitly in the areas to be<strong>high risk</strong>of the AI ​​Act ⚠: authorized, but subject to heavy obligations, including human supervision. Neither forbidden (D), nor harmless (A, B). The amounts of sanctions and the application timetable are changing ⚠: check the state of the law at the time of the project. (Session 10.)</p>
+    <p><strong>Answer: C.</strong> Recruitment is explicitly in the areas to be <strong>high risk </strong> of the AI ​​Act ⚠: authorized, but subject to heavy obligations, including human supervision. Neither forbidden (D), nor harmless (A, B). The amounts of sanctions and the application timetable are changing ⚠: check the state of the law at the time of the project. (Session 10.)</p>
 
   </div>
 </div>
@@ -451,7 +453,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: A.</strong>Model liquidity is a strategic insurance: it transforms the supplier into a replaceable component. It requires stable input/output contracts, comparable evaluations and a model-agnostic application layer.</p>
+    <p><strong>Answer: A.</strong> Model liquidity is a strategic insurance: it transforms the supplier into a replaceable component. It requires stable input/output contracts, comparable evaluations and a model-agnostic application layer.</p>
 
   </div>
 </div>
@@ -481,7 +483,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Models are becoming commonplace; the business context accumulates. The ontology, permissions, workflows, audit trails and human corrections form the flywheel that the company must have.</p>
+    <p><strong>Answer: C.</strong> Models are becoming commonplace; the business context accumulates. The ontology, permissions, workflows, audit trails and human corrections form the flywheel that the company must have.</p>
 
   </div>
 </div>

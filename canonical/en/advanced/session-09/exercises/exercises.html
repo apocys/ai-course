@@ -84,28 +84,30 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Exercises — Advanced Level, Session 9</h1>
 <h1>“Certification scenarios”</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Audience :</strong>Solution architects — preparation<em>Claude Certified Architect</em>
-<strong>Estimated total duration:</strong>3 h to 4 h (individual or pair work; exercise 2 benefits a lot from being done in adversarial pair)<strong>Prerequisites:</strong>sessions 1 to 8 of the advanced level. No API key is essential (design exercises on paper/Markdown), but an Anthropic key allows you to validate the points marked<em>(optional: validate by code)</em>.</p>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Audience :</strong> Solution architects — preparation <em>Claude Certified Architect </em>
+<strong>Estimated total duration:</strong> 3 h to 4 h (individual or pair work; exercise 2 benefits a lot from being done in adversarial pair)
+<strong>Prerequisites:</strong> sessions 1 to 8 of the advanced level. No API key is essential (design exercises on paper/Markdown), but an Anthropic key allows you to validate the points marked <em>(optional: validate by code)</em>.</p>
 <blockquote>
-<p>⚠ All exam parameters cited (60 questions, 90 minutes, threshold 72%, domain weightings) are<strong>volatile</strong>: check the official certification page before the exam. Model names in code examples are also volatile.</p>
+<p>⚠ All exam parameters cited (60 questions, 90 minutes, threshold 72%, domain weightings) are <strong>volatile </strong> : check the official certification page before the exam. Model names in code examples are also volatile.</p>
 </blockquote>
 <hr>
 <h2>Exercise 1 — Design the complete architecture for Scenario 1: Customer Support Agent (75-90 min)</h2>
 <h3>Context</h3>
-<p>You are the architect of a customer support agent for an e-retailer (500,000 orders/year). The agent, built on the<strong>Claude Agent SDK</strong>(SDK = Software Development Kit), must manage: product returns, billing disputes, account problems. It has MCP tools (MCP = Model Context Protocol):<code>get_customer</code>, <code>lookup_order</code>, <code>process_refund</code>, <code>escalate_to_human</code>.</p>
+<p>You are the architect of a customer support agent for an e-retailer (500,000 orders/year). The agent, built on the <strong>Claude Agent SDK </strong> (SDK = Software Development Kit), must manage: product returns, billing disputes, account problems. It has MCP tools (MCP = Model Context Protocol): <code>get_customer </code>, <code>lookup_order </code>, <code>process_refund </code>, <code>escalate_to_human </code>.</p>
 <p><strong>Contractual objectives:</strong></p>
 <ul>
-<li>First Contact Resolution&gt; 80 %</li>
-<li>Zero reimbursement without verified identity (requirement of the fraud team —<strong>non-negotiable</strong>)</li>
-<li>Refunds&gt;€200: human validation required (internal policy)</li>
-<li>Explicit request from a human: transfer&lt;30 seconds</li>
+<li>First Contact Resolution &gt; 80 %</li>
+<li>Zero reimbursement without verified identity (requirement of the fraud team — <strong>non-negotiable </strong>)</li>
+<li>Refunds &gt; €200: human validation required (internal policy)</li>
+<li>Explicit request from a human: transfer &lt; 30 seconds</li>
 </ul>
-<p>It is<strong>Exactly</strong>the scope of Scenario 1 of the exam. Your production will also serve as a revision sheet.</p>
+<p>It is <strong>Exactly </strong> the scope of Scenario 1 of the exam. Your production will also serve as a revision sheet.</p>
 <h3>Work requested</h3>
-<p>Produce an architectural document (<code>architecture-s1.md</code>) containing the following 6 sections.</p>
-<p><strong>1. Flowchart (in text or Mermaid).</strong>The journey of a request, from receipt to resolution or escalation. Make it appear explicitly: the identity verification point, the escalation decision point, the agentic loop (<code>stop_reason: &quot;tool_use&quot;</code>→ execution → return results).</p>
-<p><strong>2. Tool contracts.</strong>For each of the 4 tools, write the<strong>full description</strong>as it will be provided to the model: role, input format with examples, what the tool returns, when to use it<strong>and when not to use it</strong>(explicit differentiation<code>get_customer</code>vs.<code>lookup_order</code>), borderline cases. Constraint: a proofreader who ONLY reads the 4 descriptions must be able to predict which tool the agent will choose for 5 typical requests that you provide.</p>
-<p><strong>3. Deterministic guarantees vs. probabilistic guidance.</strong>Classify each of the 4 contractual requirements in one of the two columns, and justify:</p>
+<p>Produce an architectural document (<code>architecture-s1.md </code>) containing the following 6 sections.</p>
+<p><strong>1. Flowchart (in text or Mermaid).</strong> The journey of a request, from receipt to resolution or escalation. Make it appear explicitly: the identity verification point, the escalation decision point, the agentic loop (<code>stop_reason: &quot;tool_use&quot;</code> → execution → return results).</p>
+<p><strong>2. Tool contracts.</strong> For each of the 4 tools, write the <strong>full description </strong> as it will be provided to the model: role, input format with examples, what the tool returns, when to use it <strong>and when not to use it </strong> (explicit differentiation <code>get_customer </code> vs. <code>lookup_order </code>), borderline cases. Constraint: a proofreader who ONLY reads the 4 descriptions must be able to predict which tool the agent will choose for 5 typical requests that you provide.</p>
+<p><strong>3. Deterministic guarantees vs. probabilistic guidance.</strong> Classify each of the 4 contractual requirements in one of the two columns, and justify:</p>
 <table>
 <thead>
 <tr>
@@ -121,48 +123,48 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <td>?</td>
 </tr>
 <tr>
-<td>Human validation&gt; 200 €</td>
+<td>Human validation &gt; 200 €</td>
 <td>?</td>
 <td>?</td>
 </tr>
 <tr>
-<td>First Contact Resolution&gt; 80 %</td>
+<td>First Contact Resolution &gt; 80 %</td>
 <td>?</td>
 <td>?</td>
 </tr>
 <tr>
-<td>Transfer&lt;30 s on explicit request</td>
+<td>Transfer &lt; 30 s on explicit request</td>
 <td>?</td>
 <td>?</td>
 </tr>
 </tbody>
 </table>
-<p>Then write it<strong>hook pseudo-code</strong> <code>PreToolUse</code>which blocks<code>process_refund</code>if (a) none<code>customer_id</code>verified does not exist in the session, or (b) the amount exceeds €200 — in this case redirecting to<code>escalate_to_human</code>accompanied by a structured pattern.<em>(optional: validate by code — implement the actual hook in the SDK.)</em></p>
-<p><strong>4. Escalation Policy.</strong>Write the “escalation” section of the system prompt: explicit criteria (at least 4 triggers), 3 few-shot examples including<strong>1 case where you should NOT climb</strong>despite a dissatisfied customer, and the<strong>transfer summary format</strong>(handoff): Client ID, reason, actions attempted, recommended action. Prohibition on using sentiment analysis or self-assessed confidence as an escalation criterion — explain why in 3 lines (this is an exam question).</p>
-<p><strong>5. Tool error management.</strong>Define the error response format of your MCP tools:<code>errorCategory</code>(transient / validation / business / permission),<code>isRetryable</code>, readable message. Give a complete JSON example for each category, including the trap case:<code>lookup_order</code>who does not find<strong>no order</strong>(valid empty result — how to distinguish it from an access failure?).</p>
-<p><strong>6. Self-attack.</strong>Write 3 certification questions (situation + 4 options + justified answer) that trap YOUR architecture. At least one must use a distractor from the “magic prompt” family and one from the “over-engineered” family.</p>
+<p>Then write it <strong>hook pseudo-code </strong> <code>PreToolUse </code> which blocks <code>process_refund </code> if (a) none <code>customer_id </code> verified does not exist in the session, or (b) the amount exceeds €200 — in this case redirecting to <code>escalate_to_human </code> accompanied by a structured pattern. <em>(optional: validate by code — implement the actual hook in the SDK.)</em></p>
+<p><strong>4. Escalation Policy.</strong> Write the “escalation” section of the system prompt: explicit criteria (at least 4 triggers), 3 few-shot examples including <strong>1 case where you should NOT climb </strong> despite a dissatisfied customer, and the <strong>transfer summary format </strong> (handoff): Client ID, reason, actions attempted, recommended action. Prohibition on using sentiment analysis or self-assessed confidence as an escalation criterion — explain why in 3 lines (this is an exam question).</p>
+<p><strong>5. Tool error management.</strong> Define the error response format of your MCP tools: <code>errorCategory </code> (transient / validation / business / permission), <code>isRetryable </code>, readable message. Give a complete JSON example for each category, including the trap case: <code>lookup_order </code> who does not find <strong>no order </strong> (valid empty result — how to distinguish it from an access failure?).</p>
+<p><strong>6. Self-attack.</strong> Write 3 certification questions (situation + 4 options + justified answer) that trap YOUR architecture. At least one must use a distractor from the “magic prompt” family and one from the “over-engineered” family.</p>
 <h3>Success criteria</h3>
 <ul>
-<li class="task-list-item"><input type="checkbox" id="cb1">The diagram shows the identity precondition<strong>Before</strong>any refund, out of the “prompt” path</li>
-<li class="task-list-item"><input type="checkbox" id="cb2">The 4 tool descriptions allow routing prediction on the 5 typical requests</li>
-<li class="task-list-item"><input type="checkbox" id="cb3">The deterministic/probabilistic table is correctly filled (fraud requirements and €200 → hooks; resolution rate and tone → prompt)</li>
-<li class="task-list-item"><input type="checkbox" id="cb4">The hook pseudo-code handles both conditions and produces a structured pattern</li>
-<li class="task-list-item"><input type="checkbox" id="cb5">The escalation policy contains the counterexample “disgruntled ≠ escalation”</li>
-<li class="task-list-item"><input type="checkbox" id="cb6">The 4 error categories are illustrated, empty result ≠ access failure</li>
-<li class="task-list-item"><input type="checkbox" id="cb7">The 3 self-attack questions respect the exam format</li>
+<li class="task-list-item"><input type="checkbox" id="cb1"> The diagram shows the identity precondition <strong>Before </strong> any refund, out of the “prompt” path</li>
+<li class="task-list-item"><input type="checkbox" id="cb2"> The 4 tool descriptions allow routing prediction on the 5 typical requests</li>
+<li class="task-list-item"><input type="checkbox" id="cb3"> The deterministic/probabilistic table is correctly filled (fraud requirements and €200 → hooks; resolution rate and tone → prompt)</li>
+<li class="task-list-item"><input type="checkbox" id="cb4"> The hook pseudo-code handles both conditions and produces a structured pattern</li>
+<li class="task-list-item"><input type="checkbox" id="cb5"> The escalation policy contains the counterexample “disgruntled ≠ escalation”</li>
+<li class="task-list-item"><input type="checkbox" id="cb6"> The 4 error categories are illustrated, empty result ≠ access failure</li>
+<li class="task-list-item"><input type="checkbox" id="cb7"> The 3 self-attack questions respect the exam format</li>
 </ul>
 <h3>Trap to avoid</h3>
-<p>Put the rule “zero reimbursement without identity” in the prompt system “because we also have the hook, belt and suspenders”. This is acceptable in practice — but on examination, if the question asks "what mechanism<strong>guarantees</strong>the rule”, the only valid answer is the programmatic mechanism. The prompt does not guarantee anything: it makes it probable.</p>
+<p>Put the rule “zero reimbursement without identity” in the prompt system “because we also have the hook, belt and suspenders”. This is acceptable in practice — but on examination, if the question asks "what mechanism <strong>guarantees </strong> the rule”, the only valid answer is the programmatic mechanism. The prompt does not guarantee anything: it makes it probable.</p>
 <hr>
 <h2>Exercise 2 — Compare three approaches for Scenario 3: multi-agent search (60-75 min, pair recommended)</h2>
 <h3>Context</h3>
-<p>An analysis firm must produce monitoring reports on broad issues (“impact of the MiCA regulation on European stablecoin issuers”, “adoption of generative AI in the banking sector”). Each report requires: complete coverage of the subject,<strong>quotes for each statement</strong>, management of contradictory sources, delay&lt;2 a.m.</p>
-<p>Three architectures are on the table. Your job: compare them<strong>rigorously</strong>, like a multiple exam question would do.</p>
-<p><strong>Approach A — Single agent equipped.</strong>A single agent with web research, document reading and writing. No subagents.</p>
-<p><strong>Approach B — Fixed pipeline (prompt chaining).</strong>Four hard-coded sequential steps: (1) exhaustive web search → (2) analysis of collected documents → (3) synthesis → (4) formatting of the report. Each step is an independent call receiving the output of the previous one.</p>
-<p><strong>Approach C — Coordinator + dynamic subagents (hub-and-spoke).</strong>A coordinator decomposes the subject, generates parallel search sub-agents (via<code>Task</code>), evaluates the coverage, raises the sub-agents on the gaps, then delegates the synthesis.</p>
+<p>An analysis firm must produce monitoring reports on broad issues (“impact of the MiCA regulation on European stablecoin issuers”, “adoption of generative AI in the banking sector”). Each report requires: complete coverage of the subject, <strong>quotes for each statement </strong>, management of contradictory sources, delay &lt; 2 a.m.</p>
+<p>Three architectures are on the table. Your job: compare them <strong>rigorously </strong>, like a multiple exam question would do.</p>
+<p><strong>Approach A — Single agent equipped.</strong> A single agent with web research, document reading and writing. No subagents.</p>
+<p><strong>Approach B — Fixed pipeline (prompt chaining).</strong> Four hard-coded sequential steps: (1) exhaustive web search → (2) analysis of collected documents → (3) synthesis → (4) formatting of the report. Each step is an independent call receiving the output of the previous one.</p>
+<p><strong>Approach C — Coordinator + dynamic subagents (hub-and-spoke).</strong> A coordinator decomposes the subject, generates parallel search sub-agents (via <code>Task </code>), evaluates the coverage, raises the sub-agents on the gaps, then delegates the synthesis.</p>
 <h3>Work requested</h3>
-<p><strong>1. Comparison grid.</strong>Complete (with justification of one sentence per cell):</p>
+<p><strong>1. Comparison grid.</strong> Complete (with justification of one sentence per cell):</p>
 <table>
 <thead>
 <tr>
@@ -223,45 +225,45 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>2. The three breakdowns, three diagnoses.</strong>For each incident below, indicate which approach(es) are most vulnerable to it, the root cause, and the fix — in exam response format (2-4 sentences):</p>
+<p><strong>2. The three breakdowns, three diagnoses.</strong> For each incident below, indicate which approach(es) are most vulnerable to it, the root cause, and the fix — in exam response format (2-4 sentences):</p>
 <ul>
-<li><strong>Incident 1:</strong>The “AI in Banking” report only covers customer service chatbots, ignoring fraud detection, credit scoring and compliance.</li>
-<li><strong>Incident 2:</strong>At the 60th tool call, the agent begins referring to “typical industry practices” instead of the documents actually collected, and two citations point to documents never opened.</li>
-<li><strong>Incident 3:</strong>a web search timeout in step 1 causes the entire report to fail, even though 80% of the sources were already collected.</li>
+<li><strong>Incident 1:</strong> The “AI in Banking” report only covers customer service chatbots, ignoring fraud detection, credit scoring and compliance.</li>
+<li><strong>Incident 2:</strong> At the 60th tool call, the agent begins referring to “typical industry practices” instead of the documents actually collected, and two citations point to documents never opened.</li>
+<li><strong>Incident 3:</strong> a web search timeout in step 1 causes the entire report to fail, even though 80% of the sources were already collected.</li>
 </ul>
-<p><strong>3. The question of consensus.</strong>In approach C, two sub-agents return contradictory figures (AI adoption: 40% according to a 2025 government report, 12% according to a 2023 sector study). Write it<strong>reconciliation rule</strong>that you give to the coordinator (5-8 prompt lines). It must cover: conservation of the two values, attribution, taking into account dates, and what appears in the final report. Then explain in 3 lines why “having 3 sub-agents vote and take the majority” is a false consensus for<strong>documentary facts</strong>(hint: consensus applies to judgments, not to sourced facts — 3 agents can read the same bad source).</p>
-<p><strong>4. Argued verdict.</strong>Recommend an approach (or a hybrid) for this firm, in 10 lines max, in the format: recommendation → 3 arguments → 1 residual risk assumed → confidence (🟢/🟡/🔴). In pairs: one defends B, the other C, 10 minutes of adversarial proceedings before writing the joint verdict.</p>
+<p><strong>3. The question of consensus.</strong> In approach C, two sub-agents return contradictory figures (AI adoption: 40% according to a 2025 government report, 12% according to a 2023 sector study). Write it <strong>reconciliation rule </strong> that you give to the coordinator (5-8 prompt lines). It must cover: conservation of the two values, attribution, taking into account dates, and what appears in the final report. Then explain in 3 lines why “having 3 sub-agents vote and take the majority” is a false consensus for <strong>documentary facts </strong> (hint: consensus applies to judgments, not to sourced facts — 3 agents can read the same bad source).</p>
+<p><strong>4. Argued verdict.</strong> Recommend an approach (or a hybrid) for this firm, in 10 lines max, in the format: recommendation → 3 arguments → 1 residual risk assumed → confidence (🟢/🟡/🔴). In pairs: one defends B, the other C, 10 minutes of adversarial proceedings before writing the joint verdict.</p>
 <h3>Success criteria</h3>
 <ul>
-<li class="task-list-item"><input type="checkbox" id="cb8">The grid is filled with justifications, not impressions (“C parallelizes via multiple<code>Task</code>in one lap” and not “It’s faster”)</li>
-<li class="task-list-item"><input type="checkbox" id="cb9">Incident 1 → decomposition too narrow © or search prompt too vague (A/B) — the diagnosis points to the<strong>contractor</strong>, not the performers</li>
-<li class="task-list-item"><input type="checkbox" id="cb10">Incident 2 → context degradation/saturation (especially A); correction: isolated context subagents + scratchpad + obligatory structured quotes</li>
-<li class="task-list-item"><input type="checkbox" id="cb11">Incident 3 → error propagation (especially B, pipeline without recovery); correction: structured error context + partial results</li>
-<li class="task-list-item"><input type="checkbox" id="cb12">Reconciliation rule keeps both values ​​with attribution and dates</li>
-<li class="task-list-item"><input type="checkbox" id="cb13">The verdict distinguishes between sourced facts (provenance) and judgments (possible consensus)</li>
+<li class="task-list-item"><input type="checkbox" id="cb8"> The grid is filled with justifications, not impressions (“C parallelizes via multiple <code>Task </code> in one lap” and not “It’s faster”)</li>
+<li class="task-list-item"><input type="checkbox" id="cb9"> Incident 1 → decomposition too narrow © or search prompt too vague (A/B) — the diagnosis points to the <strong>contractor </strong>, not the performers</li>
+<li class="task-list-item"><input type="checkbox" id="cb10"> Incident 2 → context degradation/saturation (especially A); correction: isolated context subagents + scratchpad + obligatory structured quotes</li>
+<li class="task-list-item"><input type="checkbox" id="cb11"> Incident 3 → error propagation (especially B, pipeline without recovery); correction: structured error context + partial results</li>
+<li class="task-list-item"><input type="checkbox" id="cb12"> Reconciliation rule keeps both values ​​with attribution and dates</li>
+<li class="task-list-item"><input type="checkbox" id="cb13"> The verdict distinguishes between sourced facts (provenance) and judgments (possible consensus)</li>
 </ul>
 <h3>Trap to avoid</h3>
-<p>Conclude “It’s always better”. Fixed pipeline B is the<strong>Good</strong>review response when the steps are predictable and identical from one execution to another (standardized multi-aspect review). It is justified when the decomposition<strong>depends on what we discover</strong>. An exam question may well make B the correct answer.</p>
+<p>Conclude “It’s always better”. Fixed pipeline B is the <strong>Good </strong> review response when the steps are predictable and identical from one execution to another (standardized multi-aspect review). It is justified when the decomposition <strong>depends on what we discover </strong>. An exam question may well make B the correct answer.</p>
 <hr>
 <h2>Exercise 3 — Evaluation grid for Scenario 6: extraction of structured data (60 min)</h2>
 <h3>Context</h3>
-<p>Your company deploys an extraction pipeline on 3 types of documents:<strong>supplier invoices</strong>(native PDFs and scans),<strong>service contracts</strong>(10-40 pages) and<strong>delivery notes</strong>(semi-structured, heterogeneous formats). Volume: 12,000 documents/month. Management asks: “When can we automate without human review?” »</p>
-<p>Your job as an architect: build the<strong>evaluation grid</strong>which answers this question — that is, defining what we measure, how, with what thresholds, and what triggers a human review. This is the heart of Domain 5 applied to Scenario 6.</p>
+<p>Your company deploys an extraction pipeline on 3 types of documents: <strong>supplier invoices </strong> (native PDFs and scans), <strong>service contracts </strong> (10-40 pages) and <strong>delivery notes </strong> (semi-structured, heterogeneous formats). Volume: 12,000 documents/month. Management asks: “When can we automate without human review?” »</p>
+<p>Your job as an architect: build the <strong>evaluation grid </strong> which answers this question — that is, defining what we measure, how, with what thresholds, and what triggers a human review. This is the heart of Domain 5 applied to Scenario 6.</p>
 <h3>Work requested</h3>
-<p><strong>1. Annotated extraction diagram.</strong>Define the JSON schema for extracting<strong>invoices</strong>(8-12 fields: supplier, number, dates, lines, totals excluding VAT/VAT/VAT, currency, IBAN — IBAN = International Bank Account Number). For each field, annotate:</p>
+<p><strong>1. Annotated extraction diagram.</strong> Define the JSON schema for extracting <strong>invoices </strong> (8-12 fields: supplier, number, dates, lines, totals excluding VAT/VAT/VAT, currency, IBAN — IBAN = International Bank Account Number). For each field, annotate:</p>
 <ul>
-<li>required / optional /<strong>nullable</strong>(and why - reminder: a required field on information that is sometimes absent forces hallucination);</li>
-<li>validation type<strong>syntactic</strong>(regex IBAN, date format) vs<strong>semantics</strong>(Σ lines = total excluding tax; excluding tax + VAT = including tax);</li>
+<li>required / optional / <strong>nullable </strong> (and why - reminder: a required field on information that is sometimes absent forces hallucination);</li>
+<li>validation type <strong>syntactic </strong> (regex IBAN, date format) vs <strong>semantics </strong> (Σ lines = total excluding tax; excluding tax + VAT = including tax);</li>
 <li>business criticality (an IBAN error ≠ a wording error).</li>
 </ul>
-<p>Include self-verification fields<code>calculated_total</code> / <code>stated_total</code>and explain in 2 lines their role.</p>
-<p><strong>2. Evaluation game.</strong>Specify the composition of a test set of 150 labeled documents. Constraints:</p>
+<p>Include self-verification fields <code>calculated_total </code> / <code>stated_total </code> and explain in 2 lines their role.</p>
+<p><strong>2. Evaluation game.</strong> Specify the composition of a test set of 150 labeled documents. Constraints:</p>
 <ul>
-<li>stratification by<strong>document type</strong>(3 types) and by<strong>difficulty</strong>(clean native / degraded scan / edge case);</li>
-<li>at least 15<strong>named borderline cases</strong>: multi-currency invoice, credit note (negative amount), multiple VAT, invoice without IBAN, illegible document, invoice in English, duplicate number, voluntary inconsistent total, “on the back” field missing from the scan, etc. — complete the list;</li>
-<li>for each limiting case: the<strong>expected behavior</strong>(extract, extract with<code>null</code>, mark<code>unclear</code>, reject for human review).</li>
+<li>stratification by <strong>document type </strong> (3 types) and by <strong>difficulty </strong> (clean native / degraded scan / edge case);</li>
+<li>at least 15 <strong>named borderline cases </strong> : multi-currency invoice, credit note (negative amount), multiple VAT, invoice without IBAN, illegible document, invoice in English, duplicate number, voluntary inconsistent total, “on the back” field missing from the scan, etc. — complete the list;</li>
+<li>for each limiting case: the <strong>expected behavior </strong> (extract, extract with <code>null </code>, mark <code>unclear </code>, reject for human review).</li>
 </ul>
-<p><strong>3. Metrics and thresholds.</strong>Define the decision grid:</p>
+<p><strong>3. Metrics and thresholds.</strong> Define the decision grid:</p>
 <table>
 <thead>
 <tr>
@@ -285,7 +287,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <td></td>
 </tr>
 <tr>
-<td>Rate of<code>null</code>correct vs hallucinations</td>
+<td>Rate of <code>null </code> correct vs hallucinations</td>
 <td></td>
 <td></td>
 <td></td>
@@ -304,30 +306,30 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p>Rule imposed:<strong>no single global threshold</strong>. Explain in 5 lines why “97% overall accuracy” is a tricky criterion (masking minority document types and weak fields — this is THE exam question for Domain 5).</p>
-<p><strong>4. Trust and routing policy.</strong>Design the mechanism:</p>
+<p>Rule imposed: <strong>no single global threshold </strong>. Explain in 5 lines why “97% overall accuracy” is a tricky criterion (masking minority document types and weak fields — this is THE exam question for Domain 5).</p>
+<p><strong>4. Trust and routing policy.</strong> Design the mechanism:</p>
 <ul>
-<li>confidence scores<strong>at field level</strong>(how to obtain them: self-assessment calibrated on the labeled set — and why uncalibrated raw self-assessment is not enough);</li>
-<li>3 routing rules for human review (e.g.: critical field trust&lt;threshold ; semantic reconciliation failure; type of document never seen);</li>
-<li>the retry loop with feedback: when it applies (correctable validation error) and when it is<strong>useless</strong>(information missing from the source) — give an example of each;</li>
-<li>L'<strong>continuous stratified sampling</strong>post-automation: what to sample, how often, to detect what (derived from supplier formats).</li>
+<li>confidence scores <strong>at field level </strong> (how to obtain them: self-assessment calibrated on the labeled set — and why uncalibrated raw self-assessment is not enough);</li>
+<li>3 routing rules for human review (e.g.: critical field trust &lt; threshold ; semantic reconciliation failure; type of document never seen);</li>
+<li>the retry loop with feedback: when it applies (correctable validation error) and when it is <strong>useless </strong> (information missing from the source) — give an example of each;</li>
+<li>L'<strong>continuous stratified sampling </strong> post-automation: what to sample, how often, to detect what (derived from supplier formats).</li>
 </ul>
-<p><strong>5. Return to management.</strong>Write the answer to “when do we automate?” » in 10 lines: criteria for entry into automation by segment (type of doc × field criticality), residual share of human review assumed, and monitoring system. Decision format, not course format.</p>
+<p><strong>5. Return to management.</strong> Write the answer to “when do we automate?” » in 10 lines: criteria for entry into automation by segment (type of doc × field criticality), residual share of human review assumed, and monitoring system. Decision format, not course format.</p>
 <h3>Success criteria</h3>
 <ul>
-<li class="task-list-item"><input type="checkbox" id="cb14">The diagram distinguishes nullable/required with anti-hallucination justification</li>
-<li class="task-list-item"><input type="checkbox" id="cb15">Syntactic and semantic validation clearly separated (the schema guarantees the syntax, never the semantics)</li>
-<li class="task-list-item"><input type="checkbox" id="cb16">The test set is stratified and the 15 borderline cases each have an expected behavior</li>
-<li class="task-list-item"><input type="checkbox" id="cb17">No single global threshold; metrics by type × field</li>
-<li class="task-list-item"><input type="checkbox" id="cb18">Routing policy covers low trust, semantic failure and novelty</li>
-<li class="task-list-item"><input type="checkbox" id="cb19">The “unnecessary retry” case is correctly identified (information absent ≠ extraction failed)</li>
-<li class="task-list-item"><input type="checkbox" id="cb20">Restitution is a segmented decision, not a global yes/no</li>
+<li class="task-list-item"><input type="checkbox" id="cb14"> The diagram distinguishes nullable/required with anti-hallucination justification</li>
+<li class="task-list-item"><input type="checkbox" id="cb15"> Syntactic and semantic validation clearly separated (the schema guarantees the syntax, never the semantics)</li>
+<li class="task-list-item"><input type="checkbox" id="cb16"> The test set is stratified and the 15 borderline cases each have an expected behavior</li>
+<li class="task-list-item"><input type="checkbox" id="cb17"> No single global threshold; metrics by type × field</li>
+<li class="task-list-item"><input type="checkbox" id="cb18"> Routing policy covers low trust, semantic failure and novelty</li>
+<li class="task-list-item"><input type="checkbox" id="cb19"> The “unnecessary retry” case is correctly identified (information absent ≠ extraction failed)</li>
+<li class="task-list-item"><input type="checkbox" id="cb20"> Restitution is a segmented decision, not a global yes/no</li>
 </ul>
 <h3>Trap to avoid</h3>
-<p>Propose “we try 3 times then we escalate” as a universal policy. Retry with error feedback corrects extractions<strong>poorly done</strong>; it will never reveal any information<strong>missing from the document</strong>. A typical exam question sets this trap for you with a statement like “the due date is only in the general conditions, separate document”.</p>
+<p>Propose “we try 3 times then we escalate” as a universal policy. Retry with error feedback corrects extractions <strong>poorly done </strong> ; it will never reveal any information <strong>missing from the document </strong>. A typical exam question sets this trap for you with a statement like “the due date is only in the general conditions, separate document”.</p>
 <hr>
 <h2>Delivery</h2>
-<p>Drop<code>architecture-s1.md</code>, <code>comparaison-s3.md</code>And<code>evaluation-s6.md</code>in the session's shared folder. Cross-correction at the opening of session 10: each pair rereads the production of another pair with the criteria grid above, in certification review format (what is reported, what is ignored, seriousness).</p>
+<p>Drop <code>architecture-s1.md </code>, <code>comparaison-s3.md </code> And <code>evaluation-s6.md </code> in the session's shared folder. Cross-correction at the opening of session 10: each pair rereads the production of another pair with the criteria grid above, in certification review format (what is reported, what is ignored, seriousness).</p>
 
 </div>
 <footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>

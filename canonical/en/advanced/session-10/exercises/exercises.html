@@ -83,19 +83,21 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Exercises — Advanced Level, Session 10</h1>
-<h1>« Mock exam&amp;final project »</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Content :</strong>detailed evaluation grid for the final project (/100) + 3 mini architectural challenges for warm-up<strong>Usage:</strong>the mini-challenges are done at the opening of the session or in individual review (10 min each); The grid is used for defenses of block 3 and for upstream self-assessment.</p>
+<h1>« Mock exam &amp; final project »</h1>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Content :</strong> detailed evaluation grid for the final project (/100) + 3 mini architectural challenges for warm-up
+<strong>Usage:</strong> the mini-challenges are done at the opening of the session or in individual review (10 min each); The grid is used for defenses of block 3 and for upstream self-assessment.</p>
 <blockquote>
 <p>⚠ Exam figures (60 questions, 90 min, threshold 72%, weightings) and API rates/limits quoted are volatile: check official Anthropic sources.</p>
 </blockquote>
 <hr>
 <h1>Part 1 — The final project: framework and evaluation grid</h1>
 <h2>The expected deliverable</h2>
-<p>Each participant presents<strong>the complete architecture of an AI system responding to a real problem</strong>— ideally from its professional context — designed and refined over sessions 4 to 9. The deliverable includes:</p>
+<p>Each participant presents <strong>the complete architecture of an AI system responding to a real problem </strong> — ideally from its professional context — designed and refined over sessions 4 to 9. The deliverable includes:</p>
 <ol>
-<li><strong>An architectural file</strong>(4–8 pages or slide equivalent) submitted before the session.</li>
-<li><strong>A 4 minute defense</strong>+ 2 minutes of questions.</li>
-<li><strong>An architectural diagram</strong>mandatory (flows, components, human checkpoints).</li>
+<li><strong>An architectural file </strong> (4–8 pages or slide equivalent) submitted before the session.</li>
+<li><strong>A 4 minute defense </strong> + 2 minutes of questions.</li>
+<li><strong>An architectural diagram </strong> mandatory (flows, components, human checkpoints).</li>
 </ol>
 <p>The four families of projects worked on in the course are valid bases (to be personalized):</p>
 <ul>
@@ -105,7 +107,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li>Document processing pipeline with full assessment harness</li>
 </ul>
 <h2>Evaluation grid — /100</h2>
-<h3>Criterion 1 — Problem&amp;business framework (15 points)</h3>
+<h3>Criterion 1 — Problem &amp; business framework (15 points)</h3>
 <table>
 <thead>
 <tr>
@@ -118,7 +120,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <td>Excellent</td>
 <td>13–15</td>
-<td>Real, quantified problem (volume, current cost, issue); explicit perimeter with what is<em>excluded</em>and why; Measurable success criteria defined before the architecture.</td>
+<td>Real, quantified problem (volume, current cost, issue); explicit perimeter with what is <em>excluded </em> and why; Measurable success criteria defined before the architecture.</td>
 </tr>
 <tr>
 <td>Solid</td>
@@ -137,9 +139,9 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>Related jury question:</strong>“How will you know, with supporting figures, that the system is worth its cost? »</p>
-<h3>Criterion 2 — Architecture&amp;justification of choices (30 points)</h3>
-<p>The heart of the note. We evaluate the<strong>correctness of complexity level</strong>as much as the design itself.</p>
+<p><strong>Related jury question:</strong> “How will you know, with supporting figures, that the system is worth its cost? »</p>
+<h3>Criterion 2 — Architecture &amp; justification of choices (30 points)</h3>
+<p>The heart of the note. We evaluate the <strong>correctness of complexity level </strong> as much as the design itself.</p>
 <table>
 <thead>
 <tr>
@@ -155,24 +157,24 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <td>Each stage (single call → chain → agent → multi-agents) is justified by a demonstrated insufficiency of the lower stage. Over-engineering is penalized in the same way as under-engineering.</td>
 </tr>
 <tr>
-<td>2b. Cutting&amp;responsibilities</td>
+<td>2b. Cutting &amp; responsibilities</td>
 <td>8</td>
 <td>Single responsibility components; clear boundaries; isolated contexts where useful; the diagram corresponds to the speech.</td>
 </tr>
 <tr>
-<td>2c. Choice of models&amp;routing</td>
+<td>2c. Choice of models &amp; routing</td>
 <td>6</td>
 <td>Fast/economical model for closed tasks, powerful model where the reasoning justifies it; request routing is explicit.</td>
 </tr>
 <tr>
-<td>2d. State management&amp;sessions</td>
+<td>2d. State management &amp; sessions</td>
 <td>6</td>
 <td>Sustainable state out of context (the API is stateless); recovery strategy; compaction planned for long sessions.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Related jury questions:</strong>“Why not a simple workflow here? » · “What breaks if you double the volume?” »</p>
-<h3>Criterion 3 — Tool design&amp;integrations (15 points)</h3>
+<p><strong>Related jury questions:</strong> “Why not a simple workflow here? » · “What breaks if you double the volume?” »</p>
+<h3>Criterion 3 — Tool design &amp; integrations (15 points)</h3>
 <table>
 <thead>
 <tr>
@@ -204,7 +206,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<h3>Criterion 4 — Reliability, security&amp;human supervision (20 points)</h3>
+<h3>Criterion 4 — Reliability, security &amp; human supervision (20 points)</h3>
 <table>
 <thead>
 <tr>
@@ -217,7 +219,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <td>4a. Deposit vs. guarantee</td>
 <td>6</td>
-<td>Everything that is critical (exit validation, permissions, action limits) is applied by<strong>code</strong>, not just asked in a prompt. The deposit/guarantee confusion eliminates excellence.</td>
+<td>Everything that is critical (exit validation, permissions, action limits) is applied by <strong>code </strong>, not just asked in a prompt. The deposit/guarantee confusion eliminates excellence.</td>
 </tr>
 <tr>
 <td>4b. Human in the loop</td>
@@ -236,8 +238,8 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>Red flag (to be sanctioned):</strong>“the model is intelligent, it will manage. »</p>
-<h3>Criterion 5 — Costs, evaluation&amp;exploitation (10 points)</h3>
+<p><strong>Red flag (to be sanctioned):</strong> “the model is intelligent, it will manage. »</p>
+<h3>Criterion 5 — Costs, evaluation &amp; exploitation (10 points)</h3>
 <table>
 <thead>
 <tr>
@@ -320,7 +322,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 <tr>
 <td>50–69</td>
-<td>Foundations in place — rework the criteria&lt;60% before any use in production.</td>
+<td>Foundations in place — rework the criteria &lt; 60% before any use in production.</td>
 </tr>
 <tr>
 <td>&lt; 50</td>
@@ -328,46 +330,46 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>Scoring method during the session:</strong>cross-assessment (2 peers per project) + trainer’s note; indicative score = average of the three. The gap between prior self-assessment and grade received is in itself a lesson — the chronic under-estimator and the chronic over-confident both have a bias to correct before the exam.</p>
+<p><strong>Scoring method during the session:</strong> cross-assessment (2 peers per project) + trainer’s note; indicative score = average of the three. The gap between prior self-assessment and grade received is in itself a lesson — the chronic under-estimator and the chronic over-confident both have a bias to correct before the exam.</p>
 <hr>
 <h1>Part 2 — Three mini architecture challenges (warm-up)</h1>
 <p>Format: 10 minutes per challenge, alone or in pairs. Produce: (1) an architectural choice in one sentence, (2) three justifications, (3) the main residual risk. Then compare to the answer key.</p>
 <hr>
 <h2>Challenge A — “Claims triage”</h2>
-<p><strong>Statement.</strong>An insurer receives 30,000 claims reports per day (free form + photos). You must: classify the type of claim (7 categories), estimate the urgency (3 levels), extract the key fields in JSON, and transmit the cases “maximum urgency + estimated amount&gt;€10k” to a human manager. Target latency:&lt;5 sec. The team offers a multi-agent system with an orchestrator and seven specialized agents (one per disaster category).</p>
-<p><strong>Question.</strong>Validate or counter-propose, justifying.</p>
+<p><strong>Statement.</strong> An insurer receives 30,000 claims reports per day (free form + photos). You must: classify the type of claim (7 categories), estimate the urgency (3 levels), extract the key fields in JSON, and transmit the cases “maximum urgency + estimated amount &gt; €10k” to a human manager. Target latency: &lt; 5 sec. The team offers a multi-agent system with an orchestrator and seven specialized agents (one per disaster category).</p>
+<p><strong>Question.</strong> Validate or counter-propose, justifying.</p>
 <details>
 <summary>Corrected</summary>
-<p><strong>Counter-proposal: no multi-agents.</strong>It's a<strong>fixed-stage pipeline</strong>— the path is known in advance (classify → estimate → extract → route), nothing depends on intermediate discoveries.</p>
-<p>Target architecture:<strong>a single multimodal call</strong>(text + photos) with structured output forced by tool diagram (enumerated category, urgency, extracted fields, estimated amount) on a quick model; Then<strong>programmatic rule</strong>(not a prompt!) for climbing “max emergency +&gt;10 k€ → human queue”. Possibly a second verification call on escalated cases only (low volume, high stakes).</p>
-<p>Justifications: (1) high volume + closed task → latency and cost dominate, one call is enough; (2) climbing is a<strong>critical threshold</strong>→ guaranteed by code, never by deposit; (3) the scheme forces the structure → the downstream pipeline does not break.</p>
+<p><strong>Counter-proposal: no multi-agents.</strong> It's a <strong>fixed-stage pipeline </strong> — the path is known in advance (classify → estimate → extract → route), nothing depends on intermediate discoveries.</p>
+<p>Target architecture: <strong>a single multimodal call </strong> (text + photos) with structured output forced by tool diagram (enumerated category, urgency, extracted fields, estimated amount) on a quick model; Then <strong>programmatic rule </strong> (not a prompt!) for climbing “max emergency + &gt; 10 k€ → human queue”. Possibly a second verification call on escalated cases only (low volume, high stakes).</p>
+<p>Justifications: (1) high volume + closed task → latency and cost dominate, one call is enough; (2) climbing is a <strong>critical threshold </strong> → guaranteed by code, never by deposit; (3) the scheme forces the structure → the downstream pipeline does not break.</p>
 <p>Residual risk: ambiguous cases between categories — are handled by a few-shot of borderline cases + evaluation on golden set, not by additional agents.</p>
-<p><strong>Trap avoided:</strong>“7 categories = 7 agents” — the business taxonomy does not dictate the system topology.</p>
+<p><strong>Trap avoided:</strong> “7 categories = 7 agents” — the business taxonomy does not dictate the system topology.</p>
 </details>
 <hr>
 <h2>Challenge B — “The Investigation Assistant”</h2>
-<p><strong>Statement.</strong>An SRE team (SRE = Site Reliability Engineering) wants an assistant who, in the event of an incident, explores on its own: logs, metrics, recent changes (deployments, merged PRs), and offers a diagnosis with the evidence. The causes are by nature unpredictable. The assistant has read access to the observability systems and the Git repository. The team hesitates: scripted workflow or autonomous agent? And should we give it the right to restart the services?</p>
-<p><strong>Question.</strong>Cut the two points, with the guardrails.</p>
+<p><strong>Statement.</strong> An SRE team (SRE = Site Reliability Engineering) wants an assistant who, in the event of an incident, explores on its own: logs, metrics, recent changes (deployments, merged PRs), and offers a diagnosis with the evidence. The causes are by nature unpredictable. The assistant has read access to the observability systems and the Git repository. The team hesitates: scripted workflow or autonomous agent? And should we give it the right to restart the services?</p>
+<p><strong>Question.</strong> Cut the two points, with the guardrails.</p>
 <details>
 <summary>Corrected</summary>
-<p><strong>Point 1: agent.</strong>Case study — each clue determines the next investigation, the path is unknowable in advance. A scripted workflow would only cover previously seen failures. Agent safeguards: capped iteration budget, context compaction for long investigations, monitoring tools<strong>read only</strong>with descriptions including contraindications, obligation to cite the evidence (log extracts, deployment identifiers) — the verifiable citation is the anti-hallucination of the diagnosis.</p>
-<p><strong>Point 2: no to standalone reboot — but yes to reboot<em>propose</em>.</strong>Restarting is an action with side effects on production: point of no return → human approval. Design: the agent produces a structured proposal (action, target, justification, risk), a human approves in one click, execution is done by the system with complete logging. The read/write boundary is enforced by the<strong>permissions</strong>(guarantee), not by the prompt (deposit).</p>
+<p><strong>Point 1: agent.</strong> Case study — each clue determines the next investigation, the path is unknowable in advance. A scripted workflow would only cover previously seen failures. Agent safeguards: capped iteration budget, context compaction for long investigations, monitoring tools <strong>read only </strong> with descriptions including contraindications, obligation to cite the evidence (log extracts, deployment identifiers) — the verifiable citation is the anti-hallucination of the diagnosis.</p>
+<p><strong>Point 2: no to standalone reboot — but yes to reboot <em>propose </em>.</strong> Restarting is an action with side effects on production: point of no return → human approval. Design: the agent produces a structured proposal (action, target, justification, risk), a human approves in one click, execution is done by the system with complete logging. The read/write boundary is enforced by the <strong>permissions </strong> (guarantee), not by the prompt (deposit).</p>
 <p>Residual risk: injection via the logs themselves (an attacker can write disguised instructions in the logs) → treat all log content as unreliable data, never as instructions.</p>
 </details>
 <hr>
 <h2>Challenge C — “Team knowledge in Claude Code”</h2>
-<p><strong>Statement.</strong>A team of 15 developers adopts Claude Code on a monorepo (monorepo = single repository containing several projects). Findings after 3 weeks: the agent offers false build commands, ignores team conventions, and an incident occurred — a developer let the agent run a basic migration on the staging environment without proofreading. Propose the complete governance system.</p>
-<p><strong>Question.</strong>What files, what mechanisms, what deposit/guarantee distribution?</p>
+<p><strong>Statement.</strong> A team of 15 developers adopts Claude Code on a monorepo (monorepo = single repository containing several projects). Findings after 3 weeks: the agent offers false build commands, ignores team conventions, and an incident occurred — a developer let the agent run a basic migration on the staging environment without proofreading. Propose the complete governance system.</p>
+<p><strong>Question.</strong> What files, what mechanisms, what deposit/guarantee distribution?</p>
 <details>
 <summary>Corrected</summary>
 <p><strong>Three layers:</strong></p>
 <ol>
-<li><strong><code>CLAUDE.md</code>versioned at the root (+ per sub-project of the monorepo)</strong>- there<em>standing order</em>: exact build/test commands per subproject, code conventions, folder architecture, known pitfalls. Short and dense: loaded at each session, each line costs tokens. Reviewed in code review like any file.</li>
-<li><strong><code>.claude/settings.json</code>versioned</strong>- there<em>shared guarantee</em>: allowlist of commands always authorized (tests, lint, build), approval required for the rest,<strong>explicit ban</strong>migration commands and everything related to staging/production. This is what would have prevented the incident — a<code>CLAUDE.md</code>saying “do not migrate without proofreading” would not have<em>not</em>prevented (bypassable/forgettable instruction).</li>
-<li><strong><code>.claude/commands/</code></strong>- THE<em>rituals on demand</em> : <code>/revue-pr</code>, <code>/notes-version</code>, <code>/verif-migration</code>(which prepares and verifies a migration without executing it). Charged only on call: zero permanent cost.</li>
+<li><strong><code>CLAUDE.md </code> versioned at the root (+ per sub-project of the monorepo)</strong> - there <em>standing order </em> : exact build/test commands per subproject, code conventions, folder architecture, known pitfalls. Short and dense: loaded at each session, each line costs tokens. Reviewed in code review like any file.</li>
+<li><strong><code>.claude/settings.json </code> versioned </strong> - there <em>shared guarantee </em> : allowlist of commands always authorized (tests, lint, build), approval required for the rest, <strong>explicit ban </strong> migration commands and everything related to staging/production. This is what would have prevented the incident — a <code>CLAUDE.md </code> saying “do not migrate without proofreading” would not have <em>not </em> prevented (bypassable/forgettable instruction).</li>
+<li><strong><code>.claude/commands/</code></strong> - THE <em>rituals on demand </em> : <code>/revue-pr </code>, <code>/notes-version </code>, <code>/verif-migration </code> (which prepares and verifies a migration without executing it). Charged only on call: zero permanent cost.</li>
 </ol>
-<p>Add-ons: default plan mode recommended for any multi-file change; automatic headless review in CI (<code>claude -p … --output-format json</code>⚠, read only); the incident becomes a post-mortem which fuels<code>CLAUDE.md</code>(known trap) AND<code>settings.json</code>(prohibition).</p>
-<p><strong>Distribution to remember:</strong>what the agent must<em>know</em> → <code>CLAUDE.md</code>; what the agent should not<em>power</em> → <code>settings.json</code>; what we ask of him<em>Sometimes</em>→ slash commands.</p>
+<p>Add-ons: default plan mode recommended for any multi-file change; automatic headless review in CI (<code>claude -p … --output-format json </code> ⚠, read only); the incident becomes a post-mortem which fuels <code>CLAUDE.md </code> (known trap) AND <code>settings.json </code> (prohibition).</p>
+<p><strong>Distribution to remember:</strong> what the agent must <em>know </em> → <code>CLAUDE.md </code> ; what the agent should not <em>power </em> → <code>settings.json </code> ; what we ask of him <em>Sometimes </em> → slash commands.</p>
 </details>
 <hr>
 <h2>After the challenges</h2>

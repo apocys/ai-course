@@ -82,21 +82,25 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   <a class="src" href="/en/intermediate/session-01/exercises/exercises.md">📄 Source .md</a>
 </div>
 <div class="content">
-<h1>Exercises — Session 1: Fundamentals: Transformers&amp;Tokenization</h1>
-<p><strong>Program :</strong>Applied AI — Intermediate Level<strong>Instructor:</strong>Yann Isola<strong>Session :</strong>1 / Module 1</p>
+<h1>Exercises — Session 1: Fundamentals: Transformers &amp; Tokenization</h1>
+<p><strong>Program :</strong> Applied AI — Intermediate Level
+<strong>Instructor:</strong> Yann Isola
+<strong>Session :</strong> 1 / Module 1</p>
 <p>Four exercises of increasing difficulty. Detailed answers appear after each exercise – only consult them after searching!</p>
 <hr>
 <h2>Exercise 1 — Safari tokens 🔍 (practice)</h2>
 <p><strong>Difficulty:</strong> ★☆☆
-<strong>Duration :</strong>10 minutes (8 min of exploration + 2 min of sharing)<strong>Material :</strong>the interactive web page of the session (“Tokenizer” tab) or an online tokenizer.<strong>Format:</strong>individually or in pairs.</p>
+<strong>Duration :</strong> 10 minutes (8 min of exploration + 2 min of sharing)
+<strong>Material :</strong> the interactive web page of the session (“Tokenizer” tab) or an online tokenizer.
+<strong>Format:</strong> individually or in pairs.</p>
 <h3>Instructions</h3>
 <p>You'll explore how a model actually cuts text. Type each of the following entries into the tokenizer and record your observations in the table.</p>
 <ol>
-<li><code>le chat</code></li>
-<li><code>anticonstitutionnellement</code></li>
-<li><code>ChatGPT</code></li>
-<li><code>2024</code>Then<code>20240115</code></li>
-<li><code>bonjour</code>Then<code>bonjuor</code>(with typo)</li>
+<li><code>le chat </code></li>
+<li><code>anticonstitutionnellement </code></li>
+<li><code>ChatGPT </code></li>
+<li><code>2024</code> Then <code>20240115</code></li>
+<li><code>bonjour </code> Then <code>bonjuor </code> (with typo)</li>
 <li>A phrase from your profession (jargon included) — for example a technical term from your sector.</li>
 </ol>
 <p>For each entry, complete:</p>
@@ -117,11 +121,11 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tbody>
 </table>
 <h3>Summary questions</h3>
-<p><strong>Q1.</strong>What types of text produce FEW tokens per character? Which ones produce A LOT?</p>
-<p><strong>Q2.</strong>A colleague tells you: “I asked the model to write “unconstitutionally” backwards, he made a mistake. This AI sucks. » What do you answer, in one or two sentences, using what you have just observed?</p>
-<p><strong>Q3.</strong>(Bonus) Your company pays for the API (application programming interface) of an AI provider in token. You write your prompts in French. What budgetary conclusion do you draw from your observations?</p>
+<p><strong>Q1.</strong> What types of text produce FEW tokens per character? Which ones produce A LOT?</p>
+<p><strong>Q2.</strong> A colleague tells you: “I asked the model to write “unconstitutionally” backwards, he made a mistake. This AI sucks. » What do you answer, in one or two sentences, using what you have just observed?</p>
+<p><strong>Q3.</strong> (Bonus) Your company pays for the API (application programming interface) of an AI provider in token. You write your prompts in French. What budgetary conclusion do you draw from your observations?</p>
 <hr>
-<h3><input type="checkbox" id="cb1" checked>Answer key — Exercise 1</h3>
+<h3><input type="checkbox" id="cb1" checked> Answer key — Exercise 1</h3>
 <p><strong>Expected observations:</strong></p>
 <table>
 <thead>
@@ -132,23 +136,23 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </thead>
 <tbody>
 <tr>
-<td><code>le chat</code></td>
+<td><code>le chat </code></td>
 <td>Approximately 2 tokens — very frequent words = 1 token each (the space is often included in the following token).</td>
 </tr>
 <tr>
-<td><code>anticonstitutionnellement</code></td>
-<td>Rare and long word → broken into several fragments (e.g.<code>anti</code> / <code>constitution</code> / <code>nelle</code> / <code>ment</code>— the exact division varies depending on the tokenizer ⚠).</td>
+<td><code>anticonstitutionnellement </code></td>
+<td>Rare and long word → broken into several fragments (e.g. <code>anti </code> / <code>constitution </code> / <code>nelle </code> / <code>ment </code> — the exact division varies depending on the tokenizer ⚠).</td>
 </tr>
 <tr>
-<td><code>ChatGPT</code></td>
-<td>Often 2–3 tokens (e.g.<code>Chat</code> / <code>G</code> / <code>PT</code>): recent proper nouns or upper/lower case mixtures are fragmented.</td>
+<td><code>ChatGPT </code></td>
+<td>Often 2–3 tokens (e.g. <code>Chat </code> / <code>G </code> / <code>PT </code>): recent proper nouns or upper/lower case mixtures are fragmented.</td>
 </tr>
 <tr>
-<td><code>2024</code>vs.<code>20240115</code></td>
-<td><code>2024</code>can be 1 token (common);<code>20240115</code>is cut into arbitrary fragments (<code>2024</code> / <code>01</code> / <code>15</code>or other). Explains errors when manipulating strings of numbers.</td>
+<td><code>2024</code> vs. <code>20240115</code></td>
+<td><code>2024</code> can be 1 token (common); <code>20240115</code> is cut into arbitrary fragments (<code>2024</code> / <code>01</code> / <code>15</code> or other). Explains errors when manipulating strings of numbers.</td>
 </tr>
 <tr>
-<td><code>bonjour</code>vs.<code>bonjuor</code></td>
+<td><code>bonjour </code> vs. <code>bonjuor </code></td>
 <td>The correct word = 1 token; the typo explodes into 2–4 fragments. The tokenizer only “knows” frequent sequences.</td>
 </tr>
 <tr>
@@ -157,16 +161,18 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>Q1 — Model answer:</strong>Few tokens: current text, frequent words of the language, standard English. Lots of tokens: rare words, jargon, typos, sequences of numbers, code, languages ​​poorly represented in the training data.</p>
-<p><strong>Q2 — Model answer:</strong>“The model does not see letters: it sees blocks of several characters (tokens). Reversing a word letter by letter requires access to individual characters that it doesn't natively have — it's a structural limitation of tokenization, not a sign of general "stupidity." On tasks where tokens are sufficient (summarizing, writing, translating), the same model excels. »</p>
-<p><strong>Q3 — Model answer (bonus):</strong>French is generally divided into more tokens than English for equivalent content (the tokenizers are optimized on predominantly English-speaking corpora ⚠). Consequences: higher API cost for equal content, and context window consumed faster. Avenues: concise prompts, possibly system components in English when acceptable, and monitoring of actual token consumption.</p>
-<p><strong>Success criteria:</strong>the exercise is successful if the participant has observed for himself (1) that frequency ⇒ fewer tokens, (2) that the same content can cost very different numbers of tokens, (3) and knows how to relate the failed letter count to the opacity of the tokens.</p>
+<p><strong>Q1 — Model answer:</strong> Few tokens: current text, frequent words of the language, standard English. Lots of tokens: rare words, jargon, typos, sequences of numbers, code, languages ​​poorly represented in the training data.</p>
+<p><strong>Q2 — Model answer:</strong> “The model does not see letters: it sees blocks of several characters (tokens). Reversing a word letter by letter requires access to individual characters that it doesn't natively have — it's a structural limitation of tokenization, not a sign of general "stupidity." On tasks where tokens are sufficient (summarizing, writing, translating), the same model excels. »</p>
+<p><strong>Q3 — Model answer (bonus):</strong> French is generally divided into more tokens than English for equivalent content (the tokenizers are optimized on predominantly English-speaking corpora ⚠). Consequences: higher API cost for equal content, and context window consumed faster. Avenues: concise prompts, possibly system components in English when acceptable, and monitoring of actual token consumption.</p>
+<p><strong>Success criteria:</strong> the exercise is successful if the participant has observed for himself (1) that frequency ⇒ fewer tokens, (2) that the same content can cost very different numbers of tokens, (3) and knows how to relate the failed letter count to the opacity of the tokens.</p>
 <hr>
 <h2>Exercise 2 — The vector analogies game 🧭 (conceptual)</h2>
 <p><strong>Difficulty:</strong> ★★☆
-<strong>Duration :</strong>8 minutes (6 min in pairs + 2 min of collective correction)<strong>Material :</strong>paper/pen. No computer needed.<strong>Format:</strong>pairs.</p>
+<strong>Duration :</strong> 8 minutes (6 min in pairs + 2 min of collective correction)
+<strong>Material :</strong> paper/pen. No computer needed.
+<strong>Format:</strong> pairs.</p>
 <h3>Reminder of the principle</h3>
-<p>In the space of embeddings, the meaning relations are<strong>directions</strong> : <code>roi − homme + femme ≈ reine</code>means that the “arrow” which goes from<em>man</em>has<em>women</em>is the same as that which goes from<em>king</em>has<em>queen</em>.</p>
+<p>In the space of embeddings, the meaning relations are <strong>directions </strong> : <code>roi − homme + femme ≈ reine </code> means that the “arrow” which goes from <em>man </em> has <em>women </em> is the same as that which goes from <em>king </em> has <em>queen </em>.</p>
 <h3>Part A — Complete the analogies</h3>
 <p>For each line, find the missing word AND name the “direction of meaning” used (e.g.: masculine→feminine, country→capital, etc.).</p>
 <ol>
@@ -177,71 +183,80 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li><code>Berlin − Allemagne + Italie ≈ ?</code></li>
 </ol>
 <h3>Part B — Create your own analogies</h3>
-<p>Invent<strong>two</strong>analogies of form<code>A − B + C ≈ D</code> :</p>
+<p>Invent <strong>two </strong> analogies of form <code>A − B + C ≈ D </code> :</p>
 <ul>
 <li>one from everyday language;</li>
 <li>one from YOUR professional field (finance, law, health, marketing, etc.).</li>
 </ul>
 <p>For each, name the direction of meaning.</p>
 <h3>Part C — The trick question</h3>
-<p><code>avocat − tribunal + salade ≈ ?</code>… Does this “equation” make sense? What does this case teach us about the limits of embeddings?<strong>static</strong>(a unique vector per word) and on the interest of<strong>attention</strong>current view?</p>
+<p><code>avocat − tribunal + salade ≈ ?</code> … Does this “equation” make sense? What does this case teach us about the limits of embeddings? <strong>static </strong> (a unique vector per word) and on the interest of <strong>attention </strong> current view?</p>
 <hr>
-<h3><input type="checkbox" id="cb2" checked>Answer key — Exercise 2</h3>
+<h3><input type="checkbox" id="cb2" checked> Answer key — Exercise 2</h3>
 <p><strong>Part A:</strong></p>
 <ol>
-<li><strong>Tokyo</strong>— direction: country → capital.</li>
-<li><strong>eat</strong> <em>(or “eats” depending on the interpretation)</em>— direction: conjugated form → infinitive (morphological relationship). Accepted answer: any form showing that the direction “conjugated→infinitive” applied to “eat” gives “eat”.</li>
-<li><strong>puppy</strong>— direction: adult → young of the animal.</li>
-<li><strong>captain</strong> <em>(or “sailor/skipper”, accept if justified)</em>— direction: vehicle → person who drives it.</li>
-<li><strong>Rome</strong>— direction: country → capital (same direction as in 1 and 5: this is the key point — THE SAME arrow works for all country/capital pairs).</li>
+<li><strong>Tokyo </strong> — direction: country → capital.</li>
+<li><strong>eat </strong> <em>(or “eats” depending on the interpretation)</em> — direction: conjugated form → infinitive (morphological relationship). Accepted answer: any form showing that the direction “conjugated→infinitive” applied to “eat” gives “eat”.</li>
+<li><strong>puppy </strong> — direction: adult → young of the animal.</li>
+<li><strong>captain </strong> <em>(or “sailor/skipper”, accept if justified)</em> — direction: vehicle → person who drives it.</li>
+<li><strong>Rome </strong> — direction: country → capital (same direction as in 1 and 5: this is the key point — THE SAME arrow works for all country/capital pairs).</li>
 </ol>
 <p><strong>Part B—examples of valid answers:</strong></p>
 <ul>
-<li>Common language:<code>voir − vu + pris ≈ prendre</code>(participle→infinitive);<code>grand − plus grand + plus petit ≈ petit</code>(comparative).</li>
-<li>Professional :<code>action − dividende + obligation ≈ coupon</code>(instrument → associated income);<code>diagnostic − médecin + avocat ≈ consultation juridique</code>(professional → act);<code>prospect − marketing + recrutement ≈ candidat</code>(domain → target).</li>
-<li><strong>Correction criterion:</strong>the answer is correct if the SAME relationship links A→B and D→C. Have management verbalize: this is the targeted skill.</li>
+<li>Common language: <code>voir − vu + pris ≈ prendre </code> (participle→infinitive); <code>grand − plus grand + plus petit ≈ petit </code> (comparative).</li>
+<li>Professional : <code>action − dividende + obligation ≈ coupon </code> (instrument → associated income); <code>diagnostic − médecin + avocat ≈ consultation juridique </code> (professional → act); <code>prospect − marketing + recrutement ≈ candidat </code> (domain → target).</li>
+<li><strong>Correction criterion:</strong> the answer is correct if the SAME relationship links A→B and D→C. Have management verbalize: this is the targeted skill.</li>
 </ul>
-<p><strong>Part C — Model answer:</strong>The equation is shaky because “lawyer” has two meanings (job / fruit): an embedding<strong>static</strong>can only give ONE vector, which mixes the two meanings - the result is a blur between the legal field and the food field. This is precisely what the<strong>attention</strong>in transformers: the representation of “lawyer” becomes<strong>contextual</strong>— drawn towards the fruit if “salad” is in the context, towards the lawyer if “court” is. Morality: embeddings = starting position; attention = adjustment to context.</p>
-<p><strong>Success criteria:</strong>the participant knows how to (1) resolve an analogy by identifying the direction, (2) construct one, (3) explain why lexical ambiguity requires attention.</p>
+<p><strong>Part C — Model answer:</strong> The equation is shaky because “lawyer” has two meanings (job / fruit): an embedding <strong>static </strong> can only give ONE vector, which mixes the two meanings - the result is a blur between the legal field and the food field. This is precisely what the <strong>attention </strong> in transformers: the representation of “lawyer” becomes <strong>contextual </strong> — drawn towards the fruit if “salad” is in the context, towards the lawyer if “court” is. Morality: embeddings = starting position; attention = adjustment to context.</p>
+<p><strong>Success criteria:</strong> the participant knows how to (1) resolve an analogy by identifying the direction, (2) construct one, (3) explain why lexical ambiguity requires attention.</p>
 <hr>
 <h2>Exercise 3 — Triage: which stage of the pipeline? 🏗️ (app)</h2>
 <p><strong>Difficulty:</strong> ★★★
-<strong>Duration :</strong>15 minutes (10 min in small groups + 5 min for correction) — can be given as homework if time is short.<strong>Material :</strong>paper/pen.<strong>Format:</strong>groups of 3–4.</p>
+<strong>Duration :</strong> 15 minutes (10 min in small groups + 5 min for correction) — can be given as homework if time is short.
+<strong>Material :</strong> paper/pen.
+<strong>Format:</strong> groups of 3–4.</p>
 <h3>Context</h3>
-<p>You are an AI consultant. Six clients explain their situation to you. For each, determine<strong>what concept of the course</strong>is in play and<strong>what answer</strong>you give it to them. The concepts that can be used:<em>pre-training, post-training/RLHF (reinforcement learning from human feedback), fine-tuning, inference&amp;memory bandwidth, tokenization, scaling laws.</em></p>
-<p><strong>Scenario 1.</strong>A legal firm: “The general model writes well, but it never uses our in-house contractual formulations or our standard plan. Should we train our own model from scratch? »</p>
-<p><strong>Scenario 2.</strong>A bank: “Our chatbot responds correctly but TOO SLOWLY during peak hours. Our service provider offers to double the computing power of the servers. Good idea? »</p>
-<p><strong>Scenario 3.</strong>A startup: “Our assistant sometimes gives factually good but curt answers, sometimes bordering on unpleasant with customers. The knowledge is there, the tone is wrong. »</p>
-<p><strong>Scenario 4.</strong>An e-retailer: “The model fails to validate our product references such as “REF-88472-XL-2024”: it reverses numbers, forgets them. Yet he writes impeccable product sheets! »</p>
-<p><strong>Scenario 5.</strong>An innovation director: “Suppliers are releasing ever larger models and announcing their performance in advance. How can they promise results on a model that has not yet been trained? Deceptive marketing? »</p>
-<p><strong>Scenario 6.</strong>International customer service: “Our API costs have increased by 40% since we switched our prompts from English to French and Polish, for the same volume of requests. Is the supplier sneakily billing us? »</p>
+<p>You are an AI consultant. Six clients explain their situation to you. For each, determine <strong>what concept of the course </strong> is in play and <strong>what answer </strong> you give it to them. The concepts that can be used: <em>pre-training, post-training/RLHF (reinforcement learning from human feedback), fine-tuning, inference &amp; memory bandwidth, tokenization, scaling laws.</em></p>
+<p><strong>Scenario 1.</strong> A legal firm: “The general model writes well, but it never uses our in-house contractual formulations or our standard plan. Should we train our own model from scratch? »</p>
+<p><strong>Scenario 2.</strong> A bank: “Our chatbot responds correctly but TOO SLOWLY during peak hours. Our service provider offers to double the computing power of the servers. Good idea? »</p>
+<p><strong>Scenario 3.</strong> A startup: “Our assistant sometimes gives factually good but curt answers, sometimes bordering on unpleasant with customers. The knowledge is there, the tone is wrong. »</p>
+<p><strong>Scenario 4.</strong> An e-retailer: “The model fails to validate our product references such as “REF-88472-XL-2024”: it reverses numbers, forgets them. Yet he writes impeccable product sheets! »</p>
+<p><strong>Scenario 5.</strong> An innovation director: “Suppliers are releasing ever larger models and announcing their performance in advance. How can they promise results on a model that has not yet been trained? Deceptive marketing? »</p>
+<p><strong>Scenario 6.</strong> International customer service: “Our API costs have increased by 40% since we switched our prompts from English to French and Polish, for the same volume of requests. Is the supplier sneakily billing us? »</p>
 <h3>For each scenario, produce:</h3>
 <ol>
-<li>There<strong>concept of the course</strong>concerned (one line).</li>
-<li>THE<strong>diagnosis</strong>in 1–2 sentences.</li>
-<li>There<strong>recommendation</strong>concrete in 1–2 sentences.</li>
+<li>There <strong>concept of the course </strong> concerned (one line).</li>
+<li>THE <strong>diagnosis </strong> in 1–2 sentences.</li>
+<li>There <strong>recommendation </strong> concrete in 1–2 sentences.</li>
 </ol>
 <hr>
-<h3><input type="checkbox" id="cb3" checked>Answer key — Exercise 3</h3>
+<h3><input type="checkbox" id="cb3" checked> Answer key — Exercise 3</h3>
 <p><strong>Scenario 1 — Fine-tuning.</strong>
-<em>Diagnosis:</em>the model already has the general skill (acquired in pre-training); it lacks in-house specialization – a textbook case of fine-tuning (“corporate onboarding”).<em>Recommendation :</em>especially NO training from scratch (cost of tens to hundreds of millions ⚠, massive data required). Options by increasing cost: (a) instructions + examples in the prompt, (b) fine-tuning of an existing model on a corpus of in-house contracts. Start with (a), move to (b) if insufficient.</p>
-<p><strong>Scenario 2 — Inference&amp;memory bandwidth.</strong>
-<em>Diagnosis:</em>inference is governed by memory bandwidth (each generated token requires passing all model parameters), not by computing power. Doubling the calculation risks changing almost nothing.<em>Recommendation :</em>Instead, consider: a smaller model for simple requests (fewer parameters to move = faster), faster memory hardware (HBM — High Bandwidth Memory), shorter responses, or inference optimization techniques offered by the service provider. Require the service provider to diagnose the real bottleneck before paying.</p>
+<em>Diagnosis:</em> the model already has the general skill (acquired in pre-training); it lacks in-house specialization – a textbook case of fine-tuning (“corporate onboarding”).
+<em>Recommendation :</em> especially NO training from scratch (cost of tens to hundreds of millions ⚠, massive data required). Options by increasing cost: (a) instructions + examples in the prompt, (b) fine-tuning of an existing model on a corpus of in-house contracts. Start with (a), move to (b) if insufficient.</p>
+<p><strong>Scenario 2 — Inference &amp; memory bandwidth.</strong>
+<em>Diagnosis:</em> inference is governed by memory bandwidth (each generated token requires passing all model parameters), not by computing power. Doubling the calculation risks changing almost nothing.
+<em>Recommendation :</em> Instead, consider: a smaller model for simple requests (fewer parameters to move = faster), faster memory hardware (HBM — High Bandwidth Memory), shorter responses, or inference optimization techniques offered by the service provider. Require the service provider to diagnose the real bottleneck before paying.</p>
 <p><strong>Scenario 3 — Post-training / RLHF.</strong>
-<em>Diagnosis:</em>typical problem of behavioral alignment, not knowledge: this is the role of post-training (the “finishing school”). RLHF (reinforcement learning from human feedback) shapes tone, usefulness and politeness based on human preferences.<em>Recommendation :</em>on a client level: first correct via system instructions (expected tone, examples of good answers); if insufficient, choose a model whose post-training better corresponds to the use, or refine on preferred pairs of responses if the supplier allows it.</p>
+<em>Diagnosis:</em> typical problem of behavioral alignment, not knowledge: this is the role of post-training (the “finishing school”). RLHF (reinforcement learning from human feedback) shapes tone, usefulness and politeness based on human preferences.
+<em>Recommendation :</em> on a client level: first correct via system instructions (expected tone, examples of good answers); if insufficient, choose a model whose post-training better corresponds to the use, or refine on preferred pairs of responses if the supplier allows it.</p>
 <p><strong>Scenario 4 — Tokenization.</strong>
-<em>Diagnosis:</em>“REF-88472-XL-2024” is split into arbitrary tokens; the model manipulates opaque blocks, not characters — hence inversions and omissions on reference type strings, while the writing (task at the token level) remains excellent.<em>Recommendation :</em>do not entrust character-by-character validation to the model alone: ​​delegate it to classic code (regular expression, exact comparison) and reserve the model for editing. General rule: anything that requires precision down to the last character is a programmatic tool.</p>
+<em>Diagnosis:</em> “REF-88472-XL-2024” is split into arbitrary tokens; the model manipulates opaque blocks, not characters — hence inversions and omissions on reference type strings, while the writing (task at the token level) remains excellent.
+<em>Recommendation :</em> do not entrust character-by-character validation to the model alone: ​​delegate it to classic code (regular expression, exact comparison) and reserve the model for editing. General rule: anything that requires precision down to the last character is a programmatic tool.</p>
 <p><strong>Scenario 5 — Scaling laws.</strong>
-<em>Diagnosis:</em>not misleading marketing: the laws of scaling show that performance (measured by prediction quality) evolves regularly and predictably with parameters, data and calculation. Laboratories extrapolate these curves before training.<em>Recommendation :</em>explain to the director that the prediction concerns aggregated statistical metrics; the appearance of specific capabilities is less predictable (emergence in stages) and advertising benchmarks always deserve verification on YOUR use cases.</p>
+<em>Diagnosis:</em> not misleading marketing: the laws of scaling show that performance (measured by prediction quality) evolves regularly and predictably with parameters, data and calculation. Laboratories extrapolate these curves before training.
+<em>Recommendation :</em> explain to the director that the prediction concerns aggregated statistical metrics; the appearance of specific capabilities is less predictable (emergence in stages) and advertising benchmarks always deserve verification on YOUR use cases.</p>
 <p><strong>Scenario 6 — Tokenization (multilingual efficiency).</strong>
-<em>Diagnosis:</em>no hidden billing: the tokenizers, optimized on predominantly English-speaking corpora, cut French and especially Polish into more tokens of equal content (⚠ variable ratio depending on the tokenizers). Billed by token, the same volume therefore costs more.<em>Recommendation :</em>measure the ratio of tokens/real word per language, compress system instructions (or even keep them in English if acceptable), compare suppliers — some recent tokenizers are more efficient on European languages ​​(⚠ scalable).</p>
-<p><strong>Indicative scale (for group correction):</strong>1 point per correctly identified concept, 1 point per exact diagnosis, 1 point per actionable recommendation — 18 points in total. From 13/18: very good mastery of the module.</p>
+<em>Diagnosis:</em> no hidden billing: the tokenizers, optimized on predominantly English-speaking corpora, cut French and especially Polish into more tokens of equal content (⚠ variable ratio depending on the tokenizers). Billed by token, the same volume therefore costs more.
+<em>Recommendation :</em> measure the ratio of tokens/real word per language, compress system instructions (or even keep them in English if acceptable), compare suppliers — some recent tokenizers are more efficient on European languages ​​(⚠ scalable).</p>
+<p><strong>Indicative scale (for group correction):</strong> 1 point per correctly identified concept, 1 point per exact diagnosis, 1 point per actionable recommendation — 18 points in total. From 13/18: very good mastery of the module.</p>
 <hr>
 <h2>Exercise 4 — Sorting the web 🍷 (application · Part E-bis)</h2>
 <p><strong>Difficulty:</strong> ★★☆
-<strong>Duration :</strong>8 minutes (5 mins sorting + 3 mins pooling) — can be done as homework.<strong>Format:</strong>in pairs.</p>
+<strong>Duration :</strong> 8 minutes (5 mins sorting + 3 mins pooling) — can be done as homework.
+<strong>Format:</strong> in pairs.</p>
 <h3>Context</h3>
-<p>You are a data curator at an AI laboratory. The FineWeb type pipeline seen in Part E-bis has just crawled the 5 documents below. For each, decide:<strong>KEEP</strong>, <strong>FILTER</strong>(specifying which filter rejects it), or<strong>DEDUPLICATE</strong>. Justify in one sentence.</p>
+<p>You are a data curator at an AI laboratory. The FineWeb type pipeline seen in Part E-bis has just crawled the 5 documents below. For each, decide: <strong>KEEP </strong>, <strong>FILTER </strong> (specifying which filter rejects it), or <strong>DEDUPLICATE </strong>. Justify in one sentence.</p>
 <p><strong>Paper 1</strong></p>
 <blockquote>
 <p>Home | Products | About | Contact | Login | Cart (0) | Legal notices | Cookie policy | Accept | Refuse | Configure</p>
@@ -252,7 +267,8 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </blockquote>
 <p><strong>Paper 3</strong></p>
 <blockquote>
-<p>Photosynthesis is the process by which plants convert light energy into chemical energy. In chloroplasts, chlorophyll absorbs light, which triggers a chain of reactions transforming water and CO2 into glucose and oxygen.<em>(published on an aggregator, different source from Document 2)</em></p>
+<p>Photosynthesis is the process by which plants convert light energy into chemical energy. In chloroplasts, chlorophyll absorbs light, which triggers a chain of reactions transforming water and CO2 into glucose and oxygen.
+<em>(published on an aggregator, different source from Document 2)</em></p>
 </blockquote>
 <p><strong>Paper 4</strong></p>
 <blockquote>
@@ -262,13 +278,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <blockquote>
 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. { padding: 0; margin: 0; } function initCarousel() { return true; }</p>
 </blockquote>
-<h3><input type="checkbox" id="cb4" checked>Answer key — Exercise 4</h3>
-<p><strong>Document 1 — FILTER (quality filter / heuristics).</strong>Pure navigation boilerplate: very short lines, no terminal punctuation, no informative content. This is exactly what WARC + trafilatura extraction and “short line fraction” type filters eliminate — and what WET files let through (hence their 25% excess tokens).</p>
-<p><strong>Document 2 — KEEP.</strong>Informative, well-formed, autonomous text — and with high educational value: a FineWeb-Edu type classifier would rate it ≥ 3/5. This is the page profile that brings up MMLU and ARC.</p>
-<p><strong>Document 3 — DEDUPLICATE.</strong>Near copy of Document 2 (some accents and “CO2” changed): similarity well above the ~75% threshold targeted by MinHash, which compares fuzzy 5-gram fingerprints — precisely to catch copies<em>imperfect</em>that an exact comparison would miss. We keep ONE copy (the 2nd), we remove the other.</p>
-<p><strong>Document 4 — FILTER (quality/repetition filter).</strong>SEO spam: list of keywords without sentences, massive repetition of the same term, no punctuation. Rejected by repetition and terminal punctuation filters — the very type of content that visual inspection of low-quality data reveals (“ads, lists of keywords”).</p>
-<p><strong>Document 5 — FILTER (C4 type filters).</strong>“Lorem ipsum” and curly braces<code>{</code>are two explicit filters inherited from C4: filler text and code/CSS do not learn anything useful to a LANGUAGE model in a general corpus (the code is trained separately, on dedicated corpora).</p>
-<p><strong>Bonus question for sharing:</strong>“Why not just have humans sort?” » → At 15,000 billion tokens, this is physically impossible: hence the heuristics, then the next step — AI classifiers trained on a small annotated sample (500,000 pages for FineWeb-Edu) and applied to the entire corpus.</p>
+<h3><input type="checkbox" id="cb4" checked> Answer key — Exercise 4</h3>
+<p><strong>Document 1 — FILTER (quality filter / heuristics).</strong> Pure navigation boilerplate: very short lines, no terminal punctuation, no informative content. This is exactly what WARC + trafilatura extraction and “short line fraction” type filters eliminate — and what WET files let through (hence their 25% excess tokens).</p>
+<p><strong>Document 2 — KEEP.</strong> Informative, well-formed, autonomous text — and with high educational value: a FineWeb-Edu type classifier would rate it ≥ 3/5. This is the page profile that brings up MMLU and ARC.</p>
+<p><strong>Document 3 — DEDUPLICATE.</strong> Near copy of Document 2 (some accents and “CO2” changed): similarity well above the ~75% threshold targeted by MinHash, which compares fuzzy 5-gram fingerprints — precisely to catch copies <em>imperfect </em> that an exact comparison would miss. We keep ONE copy (the 2nd), we remove the other.</p>
+<p><strong>Document 4 — FILTER (quality/repetition filter).</strong> SEO spam: list of keywords without sentences, massive repetition of the same term, no punctuation. Rejected by repetition and terminal punctuation filters — the very type of content that visual inspection of low-quality data reveals (“ads, lists of keywords”).</p>
+<p><strong>Document 5 — FILTER (C4 type filters).</strong> “Lorem ipsum” and curly braces <code>{</code> are two explicit filters inherited from C4: filler text and code/CSS do not learn anything useful to a LANGUAGE model in a general corpus (the code is trained separately, on dedicated corpora).</p>
+<p><strong>Bonus question for sharing:</strong> “Why not just have humans sort?” » → At 15,000 billion tokens, this is physically impossible: hence the heuristics, then the next step — AI classifiers trained on a small annotated sample (500,000 pages for FineWeb-Edu) and applied to the entire corpus.</p>
 <hr>
 <p><em>Exercises — Applied AI, Intermediate Level, Session 1. © Yann Isola. Version 1.0.</em></p>
 

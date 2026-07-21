@@ -124,15 +124,17 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Quiz — Advanced Level, Session 7</h1>
 <h1>“Advanced prompt engineering”</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Format:</strong>10 MCQs (MCQ = Multiple Choice Questionnaire), certification level<em>Claude Certified Architect</em>
-<strong>Duration :</strong>20 minutes — only one correct answer per question unless otherwise stated<strong>Threshold :</strong> 7/10</p>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Format:</strong> 10 MCQs (MCQ = Multiple Choice Questionnaire), certification level <em>Claude Certified Architect </em>
+<strong>Duration :</strong> 20 minutes — only one correct answer per question unless otherwise stated
+<strong>Threshold :</strong> 7/10</p>
 <blockquote>
 <p>⚠ The API behaviors described (prefilling, extended thinking, stop_sequences) reflect the documentation at the time of writing and are volatile: check the official Anthropic documentation.</p>
 </blockquote>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="B">
   <h3>Q1 — When the Chain of Thought harms</h3>
-  <p>One team adds “Think step by step” to a prompt that<strong>verbatim copy</strong>an IBAN number (IBAN = International Bank Account Number) from a document. Accuracy drops. What is the most likely explanation?</p>
+  <p>One team adds “Think step by step” to a prompt that <strong>verbatim copy </strong> an IBAN number (IBAN = International Bank Account Number) from a document. Accuracy drops. What is the most likely explanation?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -153,11 +155,11 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q1" value="D" id="q1_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">CoT exceeds budget<code>max_tokens</code>, systematically truncating the IBAN</span>
+      <span class="quiz-text">CoT exceeds budget <code>max_tokens </code>, systematically truncating the IBAN</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The CoT helps with multi-step reasoning tasks; on a verbatim copy, the reasoning stage introduces reformulations and errors. A is false: CoT does not modify the temperature. D is possible but not “most likely” without indication of truncation. Architect's reflex: the CoT is measured, it cannot be assumed.</p>
+    <p><strong>Answer: B.</strong> The CoT helps with multi-step reasoning tasks; on a verbatim copy, the reasoning stage introduces reformulations and errors. A is false: CoT does not modify the temperature. D is possible but not “most likely” without indication of truncation. Architect's reflex: the CoT is measured, it cannot be assumed.</p>
 
   </div>
 </div>
@@ -188,13 +190,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>The model already handles nominal cases well; it is on the borderline cases that he needs to be guided, and the case of refusal defines the border of the perimeter. Varying the surface attributes avoids spurious biases (e.g. “transfer → P1”). Overlearns the easy case; B ignores ambiguities; D is false — redundancy adds nothing and inflates the cost of prompt.</p>
+    <p><strong>Answer: C.</strong> The model already handles nominal cases well; it is on the borderline cases that he needs to be guided, and the case of refusal defines the border of the perimeter. Varying the surface attributes avoids spurious biases (e.g. “transfer → P1”). Overlearns the easy case; B ignores ambiguities; D is false — redundancy adds nothing and inflates the cost of prompt.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="3" data-answer="B">
   <h3>Q3 — Prefilling: exact API behavior</h3>
-  <p>You send<code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;&lt;resultat&gt;&quot;}</code>in last message with<code>stop_sequences: [&quot;&lt;/resultat&gt;&quot;]</code>. The model generates<code>42&lt;/resultat&gt;…</code>. What does it contain<code>response.content</code>and what is worth<code>stop_reason</code> ?</p>
+  <p>You send <code>{&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;&lt;resultat&gt;&quot;}</code> in last message with <code>stop_sequences: [&quot;&lt;/resultat&gt;&quot;]</code>. The model generates <code>42&lt;/resultat&gt;…</code>. What does it contain <code>response.content </code> and what is worth <code>stop_reason </code> ?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -219,13 +221,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The prefill text<strong>is not repeated</strong>in the output (the response starts after it), and the stop_sequence triggered<strong>is not included</strong>in the returned text;<code>stop_reason</code>worth<code>&quot;stop_sequence&quot;</code>and the field<code>stop_sequence</code>of the response indicates which one triggered. This is the canonical extraction pattern: the output contains only the useful value.</p>
+    <p><strong>Answer: B.</strong> The prefill text <strong>is not repeated </strong> in the output (the response starts after it), and the stop_sequence triggered <strong>is not included </strong> in the returned text; <code>stop_reason </code> worth <code>&quot;stop_sequence&quot;</code> and the field <code>stop_sequence </code> of the response indicates which one triggered. This is the canonical extraction pattern: the output contains only the useful value.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="4" data-answer="B">
   <h3>Q4 — Prefill trap</h3>
-  <p>Which of these prefills causes a<strong>API error</strong> ?</p>
+  <p>Which of these prefills causes a <strong>API error </strong> ?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -250,7 +252,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>A prefill cannot end with a<strong>final space</strong>(trailing whitespace): the API rejects the request. The other three are valid. Recurring certification pitfall — and a sneaky bug in production, because the space is invisible on proofreading.</p>
+    <p><strong>Answer: B.</strong> A prefill cannot end with a <strong>final space </strong> (trailing whitespace): the API rejects the request. The other three are valid. Recurring certification pitfall — and a sneaky bug in production, because the space is invisible on proofreading.</p>
 
   </div>
 </div>
@@ -272,7 +274,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q5" value="C" id="q5_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">Documents tagged in XML at the beginning; critical instruction stated at the beginning<strong>And</strong>repeated at the end</span>
+      <span class="quiz-text">Documents tagged in XML at the beginning; critical instruction stated at the beginning <strong>And </strong> repeated at the end</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q5" value="D" id="q5_D">
@@ -281,7 +283,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Attention favors the beginning (primacy) and the end (recency) of the prompt; the middle is the weak zone (“lost in the middle”). Placing large documents at the top (bonus: maximizes prompt caching hits on stable blocks) and doubling the start + end critical setpoint is the recommended practice. B places the setpoint in the weakest zone; D is factually false.</p>
+    <p><strong>Answer: C.</strong> Attention favors the beginning (primacy) and the end (recency) of the prompt; the middle is the weak zone (“lost in the middle”). Placing large documents at the top (bonus: maximizes prompt caching hits on stable blocks) and doubling the start + end critical setpoint is the recommended practice. B places the setpoint in the weakest zone; D is factually false.</p>
 
   </div>
 </div>
@@ -312,13 +314,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Examples show, instructions describe — and in cases of conflict, demonstration frequently trumps description. First reflex when auditing a faulty prompt: check the consistency of examples/instructions. A is false; B will reduce the variance but not the bias learned from the examples; D is the anti-patron of “incantation”.</p>
+    <p><strong>Answer: C.</strong> Examples show, instructions describe — and in cases of conflict, demonstration frequently trumps description. First reflex when auditing a faulty prompt: check the consistency of examples/instructions. A is false; B will reduce the variance but not the bias learned from the examples; D is the anti-patron of “incantation”.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="7" data-answer="B">
   <h3>Q7 — Canonical production pattern</h3>
-  <p>In the boss<code>classification → routage → génération spécialisée → validation</code>, which statement is correct?</p>
+  <p>In the boss <code>classification → routage → génération spécialisée → validation </code>, which statement is correct?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -329,7 +331,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q7" value="B" id="q7_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">The routing is deterministic code (switch on the structured output of the classification); you don't pay a model for one<code>if</code></span>
+      <span class="quiz-text">The routing is deterministic code (switch on the structured output of the classification); you don't pay a model for one <code>if </code></span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q7" value="C" id="q7_C">
@@ -343,7 +345,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The classification produces a structured output; the routing that consumes it is a simple software connection — deterministic, free, testable. This is false: validation combines programmatic rules (JSON schema, regex) for the mechanically verifiable and LLM judges for the qualitative (tone, contractual commitment). D is false: adapting the model by link (fast to classify, capable of generating) is precisely an advantage of chaining. ⚠ Volatile model names.</p>
+    <p><strong>Answer: B.</strong> The classification produces a structured output; the routing that consumes it is a simple software connection — deterministic, free, testable. This is false: validation combines programmatic rules (JSON schema, regex) for the mechanically verifiable and LLM judges for the qualitative (tone, contractual commitment). D is false: adapting the model by link (quick to classify, capable of generating) is precisely an advantage of chaining. ⚠ Volatile model names.</p>
 
   </div>
 </div>
@@ -374,7 +376,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Negative prompting is not useless, but it is renowned<strong>less reliable</strong>than the positive equivalent: prohibiting without proposing an alternative lets the model choose the fallback behavior itself. Practical rule: every “don’t do X” is accompanied by a “do Y instead”. A and C are false; D contradicts the evaluation observations.</p>
+    <p><strong>Answer: B.</strong> Negative prompting is not useless, but it is renowned <strong>less reliable </strong> than the positive equivalent: prohibiting without proposing an alternative lets the model choose the fallback behavior itself. Practical rule: every “don’t do X” is accompanied by a “do Y instead”. A and C are false; D contradicts the evaluation observations.</p>
 
   </div>
 </div>
@@ -405,7 +407,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The temperature also diversifies the reasoning paths: in extraction/classification we want it low for reproducibility. Self-consistency deliberately exploits this diversity (N samples, vote), at the cost of N times the cost. C and D confuse sampling determinism and utility of the reasoning space. Classic certification trap.</p>
+    <p><strong>Answer: B.</strong> The temperature also diversifies the reasoning paths: in extraction/classification we want it low for reproducibility. Self-consistency deliberately exploits this diversity (N samples, vote), at the cost of N times the cost. C and D confuse sampling determinism and utility of the reasoning space. Classic certification trap.</p>
 
   </div>
 </div>
@@ -436,7 +438,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The “system prompt as contract” specifies the behavior as you specify an API: what the component does (rules), what it produces (format), what it refuses (with the exact wording — an improvised refusal is a legal and brand risk), and when it hands over (escalation). C confuses prompt and API parameters. D is false: the explicit refusal policy is precisely a mandatory clause in the contract.</p>
+    <p><strong>Answer: B.</strong> The “system prompt as contract” specifies the behavior as you specify an API: what the component does (rules), what it produces (format), what it refuses (with the exact wording — an improvised refusal is a legal and brand risk), and when it hands over (escalation). C confuses prompt and API parameters. D is false: the explicit refusal policy is precisely a mandatory clause in the contract.</p>
 
   </div>
 </div>

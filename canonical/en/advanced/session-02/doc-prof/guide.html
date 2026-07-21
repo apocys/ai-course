@@ -84,18 +84,21 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Teacher Guide — Advanced Level, Session 2</h1>
 <h1>“Advanced tool use”</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Audience :</strong>Solutions architects preparing for Claude Certified Architect certification<strong>Duration :</strong>2 hours<strong>Prerequisites:</strong>Session 1 (Messages API architecture, context management), intermediate Python, basic JSON Schema</p>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Audience :</strong> Solutions architects preparing for Claude Certified Architect certification
+<strong>Duration :</strong> 2 hours
+<strong>Prerequisites:</strong> Session 1 (Messages API architecture, context management), intermediate Python, basic JSON Schema</p>
 <hr>
 <h2>Educational objectives</h2>
 <p>At the end of the session, each participant should be able to:</p>
 <ol>
-<li><strong>Describe the complete life cycle</strong>of a tool call (tool use): user message → block<code>tool_use</code>→ client-side execution → message<code>tool_result</code>→ continuation of the model.</li>
-<li><strong>Design a definition of a certification quality tool</strong>: naming, prompt-description,<code>input_schema</code>documented field by field.</li>
-<li><strong>Choose the right one<code>tool_choice</code></strong> (<code>auto</code>, <code>any</code>, <code>tool</code>targeted) depending on the use case.</li>
-<li><strong>Force a structured exit</strong>via the “fake tool” pattern.</li>
-<li><strong>Distinguish and deal with syntactic and semantic errors</strong>, including via<code>is_error: true</code>.</li>
-<li><strong>Apply advanced patterns</strong>: tool chaining, conditional selection, results caching.</li>
-<li><strong>Answer certification questions</strong>on<code>stop_reason: &quot;tool_use&quot;</code>and edge cases of message flow.</li>
+<li><strong>Describe the complete life cycle </strong> of a tool call (tool use): user message → block <code>tool_use </code> → client-side execution → message <code>tool_result </code> → continuation of the model.</li>
+<li><strong>Design a definition of a certification quality tool </strong> : naming, prompt-description, <code>input_schema </code> documented field by field.</li>
+<li><strong>Choose the right one <code>tool_choice </code></strong> (<code>auto </code>, <code>any </code>, <code>tool </code> targeted) depending on the use case.</li>
+<li><strong>Force a structured exit </strong> via the “fake tool” pattern.</li>
+<li><strong>Distinguish and deal with syntactic and semantic errors </strong>, including via <code>is_error: true </code>.</li>
+<li><strong>Apply advanced patterns </strong> : tool chaining, conditional selection, results caching.</li>
+<li><strong>Answer certification questions </strong> on <code>stop_reason: &quot;tool_use&quot;</code> and edge cases of message flow.</li>
 </ol>
 <hr>
 <h2>Session plan (120 min)</h2>
@@ -130,7 +133,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <td>3</td>
 <td>10 mins</td>
-<td><code>tool_choice</code>: the three modes</td>
+<td><code>tool_choice </code> : the three modes</td>
 <td>Slides + mini-demo</td>
 </tr>
 <tr>
@@ -142,13 +145,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <td>5</td>
 <td>15 mins</td>
-<td>Error management (syntactic, semantic,<code>is_error</code>)</td>
+<td>Error management (syntactic, semantic, <code>is_error </code>)</td>
 <td>Slides + demo</td>
 </tr>
 <tr>
 <td>—</td>
 <td>5 mins</td>
-<td><strong>Break</strong></td>
+<td><strong>Break </strong></td>
 <td>—</td>
 </tr>
 <tr>
@@ -171,12 +174,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p>The exercises (file<code>exercises.md</code>) are given in guided work or at home depending on the time remaining. The quiz closes the session or serves as an asynchronous assessment.</p>
+<p>The exercises (file <code>exercises.md </code>) are given in guided work or at home depending on the time remaining. The quiz closes the session or serves as an asynchronous assessment.</p>
 <hr>
 <h2>Block 1 — The tool_use life cycle (20 min)</h2>
 <h3>Key message to convey</h3>
 <blockquote>
-<p><strong>The model never executes anything.</strong>He<em>request</em>an execution producing a block of content<code>tool_use</code>. It is YOUR code, with YOUR identifiers and YOUR permissions, that executes. The model only sees what you send back to it.</p>
+<p><strong>The model never executes anything.</strong> He <em>request </em> an execution producing a block of content <code>tool_use </code>. It is YOUR code, with YOUR identifiers and YOUR permissions, that executes. The model only sees what you send back to it.</p>
 </blockquote>
 <p>This is the most important safety point of the entire session — and an almost certain question in certification.</p>
 <h3>The 5-step cycle (to draw on the board)</h3>
@@ -192,11 +195,11 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 └─────────────┘   stop_reason:&quot;end_turn&quot;      └─────────────┘
 </code></pre>
 <ol>
-<li><strong>Request</strong>: you send the messages + the table<code>tools</code>(definitions).</li>
-<li><strong>Model decision</strong>: if the model wants to use a tool, the response contains a block<code>tool_use</code>and the field<code>stop_reason</code>worth<code>&quot;tool_use&quot;</code>.</li>
-<li><strong>Client-side execution</strong>: your code reads<code>name</code>And<code>input</code>of the block, executes the corresponding function.</li>
-<li><strong>Returning the result</strong>: you add a message to the conversation<code>role: &quot;user&quot;</code>containing a block<code>tool_result</code>with the<code>tool_use_id</code>corresponding.</li>
-<li><strong>Pursuit</strong>: the model integrates the result and responds (or requests another tool — loop).</li>
+<li><strong>Request </strong> : you send the messages + the table <code>tools </code> (definitions).</li>
+<li><strong>Model decision </strong> : if the model wants to use a tool, the response contains a block <code>tool_use </code> and the field <code>stop_reason </code> worth <code>&quot;tool_use&quot;</code>.</li>
+<li><strong>Client-side execution </strong> : your code reads <code>name </code> And <code>input </code> of the block, executes the corresponding function.</li>
+<li><strong>Returning the result </strong> : you add a message to the conversation <code>role: &quot;user&quot;</code> containing a block <code>tool_result </code> with the <code>tool_use_id </code> corresponding.</li>
+<li><strong>Pursuit </strong> : the model integrates the result and responds (or requests another tool — loop).</li>
 </ol>
 <h3>Live demo — Raw API (JSON)</h3>
 <p>Show the HTTP (Application Programming Interface) request in REST format:</p>
@@ -251,9 +254,9 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </code></pre>
 <p><strong>Points of attention to be verbalized:</strong></p>
 <ul>
-<li><code>stop_reason: &quot;tool_use&quot;</code>— this is THE signal that your loop must detect.</li>
-<li>The block<code>content</code>may contain text<strong>Before</strong>the block<code>tool_use</code>(visible chain of thought). Never assume that<code>content[0]</code>is the<code>tool_use</code>.</li>
-<li>L'<code>id</code>of the block<code>tool_use</code> (<code>toolu_...</code>) is mandatory to correlate the result.</li>
+<li><code>stop_reason: &quot;tool_use&quot;</code> — this is THE signal that your loop must detect.</li>
+<li>The block <code>content </code> may contain text <strong>Before </strong> the block <code>tool_use </code> (visible chain of thought). Never assume that <code>content[0]</code> is the <code>tool_use </code>.</li>
+<li>L'<code>id </code> of the block <code>tool_use </code> (<code>toolu_...</code>) is mandatory to correlate the result.</li>
 </ul>
 <p>Then returning the result:</p>
 <pre><code class="language-json">{
@@ -267,7 +270,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   ]
 }
 </code></pre>
-<p><strong>Certification trap:</strong>THE<code>tool_result</code>is sent in a message<code>role: &quot;user&quot;</code>, NOT<code>role: &quot;tool&quot;</code>(unlike the OpenAI API). The wizard message containing the<code>tool_use</code>must be returned as is in the history, otherwise error 400.</p>
+<p><strong>Certification trap:</strong> THE <code>tool_result </code> is sent in a message <code>role: &quot;user&quot;</code>, NOT <code>role: &quot;tool&quot;</code> (unlike the OpenAI API). The wizard message containing the <code>tool_use </code> must be returned as is in the history, otherwise error 400.</p>
 <h3>Live demo — Python SDK</h3>
 <p>SDK = Software Development Kit.</p>
 <pre><code class="language-python">import anthropic
@@ -333,25 +336,25 @@ print(response.content[0].text)
 </code></pre>
 <p><strong>To highlight:</strong></p>
 <ul>
-<li>The loop<code>while</code>: it is the skeleton of any agent. The model can perform several turns of the tool before responding.</li>
-<li><code>for block in response.content</code>: natively manages the multi-tool case.</li>
-<li>All the<code>tool_result</code>in the same turn go in<strong>only one</strong>message<code>user</code>.</li>
+<li>The loop <code>while </code> : it is the skeleton of any agent. The model can perform several turns of the tool before responding.</li>
+<li><code>for block in response.content </code> : natively manages the multi-tool case.</li>
+<li>All the <code>tool_result </code> in the same turn go in <strong>only one </strong> message <code>user </code>.</li>
 </ul>
 <hr>
 <h2>Block 2 — Anatomy of a tool definition (20 min)</h2>
 <h3>The description IS a prompt</h3>
-<p>To insist heavily: the<code>description</code>is not documentation for humans, it is a<strong>prompt injected into template context</strong>. It conditions:</p>
+<p>To insist heavily: the <code>description </code> is not documentation for humans, it is a <strong>prompt injected into template context </strong>. It conditions:</p>
 <ul>
-<li><strong>When</strong>the model chooses the tool (trigger),</li>
-<li><strong>how</strong>it fulfills the parameters,</li>
-<li>what he<strong>wait</strong>in return.</li>
+<li><strong>When </strong> the model chooses the tool (trigger),</li>
+<li><strong>how </strong> it fulfills the parameters,</li>
+<li>what he <strong>wait </strong> in return.</li>
 </ul>
 <p>Good writing heuristic (3-4 sentences):</p>
 <ol>
-<li><strong>What the tool does</strong>(a sentence, action verb).</li>
-<li><strong>When to use it</strong>(explicit triggers, including indirect wording).</li>
-<li><strong>When NOT to use it</strong>(borders with other tools).</li>
-<li><strong>What it returns</strong>(format, units, empty cases).</li>
+<li><strong>What the tool does </strong> (a sentence, action verb).</li>
+<li><strong>When to use it </strong> (explicit triggers, including indirect wording).</li>
+<li><strong>When NOT to use it </strong> (borders with other tools).</li>
+<li><strong>What it returns </strong> (format, units, empty cases).</li>
 </ol>
 <h3>Counterexample vs good example (collective code review)</h3>
 <p>Bad :</p>
@@ -365,7 +368,7 @@ print(response.content[0].text)
   }
 }
 </code></pre>
-<p>Problems to be identified by the group: generic name (searching for what?), unnecessary description, parameter<code>q</code>undocumented (what syntax? what language? Boolean operators?).</p>
+<p>Problems to be identified by the group: generic name (searching for what?), unnecessary description, parameter <code>q </code> undocumented (what syntax? what language? Boolean operators?).</p>
 <p>Good :</p>
 <pre><code class="language-json">{
   &quot;name&quot;: &quot;search_client_contracts&quot;,
@@ -394,16 +397,16 @@ print(response.content[0].text)
 </code></pre>
 <h3>Design principles (to be retained for certification)</h3>
 <ol>
-<li><strong>Single responsibility</strong>: one tool = one action. No<code>manage_database(action, ...)</code>catch-all: the model is wrong more often on polymorphic tools.</li>
-<li><strong>Clear naming</strong> : <code>snake_case</code>, verb + object (<code>create_invoice</code>, <code>get_user_profile</code>). The name alone should be enough to guess the function.</li>
-<li><strong>Document borderline cases</strong>: what happens if empty, if too many results, if the entity does not exist? The model manages better what it anticipates.</li>
-<li><strong>Minimum fields<code>required</code></strong>: each mandatory field is an opportunity for error or hallucination of value. Make anything with a reasonable defect optional — and document that defect.</li>
-<li><strong><code>enum</code>and JSON Schema constraints</strong> (<code>minimum</code>, <code>maximum</code>, <code>format</code>) rather than instructions in prose: the diagram constrains better than the description.</li>
+<li><strong>Single responsibility </strong> : one tool = one action. No <code>manage_database(action, ...)</code> catch-all: the model is wrong more often on polymorphic tools.</li>
+<li><strong>Clear naming </strong> : <code>snake_case </code>, verb + object (<code>create_invoice </code>, <code>get_user_profile </code>). The name alone should be enough to guess the function.</li>
+<li><strong>Document borderline cases </strong> : what happens if empty, if too many results, if the entity does not exist? The model manages better what it anticipates.</li>
+<li><strong>Minimum fields <code>required </code></strong> : each mandatory field is an opportunity for error or hallucination of value. Make anything with a reasonable defect optional — and document that defect.</li>
+<li><strong><code>enum </code> and JSON Schema constraints </strong> (<code>minimum </code>, <code>maximum </code>, <code>format </code>) rather than instructions in prose: the diagram constrains better than the description.</li>
 </ol>
 <h3>JSON Schema — express callback</h3>
-<p>JSON Schema (JavaScript Object Notation Schema — JSON data description schema):<code>input_schema</code>must be an object (<code>&quot;type&quot;: &quot;object&quot;</code>) at the root level. Useful subset in certification:<code>type</code>, <code>properties</code>, <code>required</code>, <code>enum</code>, <code>description</code>, <code>items</code>(arrays), nested objects,<code>minimum</code>/<code>maximum</code>, <code>format</code>(indicative, not strictly validated).</p>
+<p>JSON Schema (JavaScript Object Notation Schema — JSON data description schema): <code>input_schema </code> must be an object (<code>&quot;type&quot;: &quot;object&quot;</code>) at the root level. Useful subset in certification: <code>type </code>, <code>properties </code>, <code>required </code>, <code>enum </code>, <code>description </code>, <code>items </code> (arrays), nested objects, <code>minimum </code>/<code>maximum </code>, <code>format </code> (indicative, not strictly validated).</p>
 <hr>
-<h2>Block 3 —<code>tool_choice</code>: the three modes (10 min)</h2>
+<h2>Block 3 — <code>tool_choice </code> : the three modes (10 min)</h2>
 <table>
 <thead>
 <tr>
@@ -415,19 +418,19 @@ print(response.content[0].text)
 </thead>
 <tbody>
 <tr>
-<td><strong>car</strong>(default)</td>
+<td><strong>car </strong> (default)</td>
 <td><code>{&quot;type&quot;: &quot;auto&quot;}</code></td>
 <td>The model decides: tool or text response</td>
 <td>General conversational assistant</td>
 </tr>
 <tr>
-<td><strong>any</strong></td>
+<td><strong>any </strong></td>
 <td><code>{&quot;type&quot;: &quot;any&quot;}</code></td>
 <td>The model MUST call a tool, but chooses which one</td>
 <td>Intent router, dispatch</td>
 </tr>
 <tr>
-<td><strong>tool</strong></td>
+<td><strong>tool </strong></td>
 <td><code>{&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;extract_data&quot;}</code></td>
 <td>The model MUST call THIS tool</td>
 <td>Structured extraction, deterministic pipeline</td>
@@ -436,18 +439,18 @@ print(response.content[0].text)
 </table>
 <p>Certification Points:</p>
 <ul>
-<li>With<code>any</code>Or<code>tool</code>, the response contains<strong>always</strong>A<code>tool_use</code>And<code>stop_reason</code>worth<code>&quot;tool_use&quot;</code>.</li>
-<li>With<code>any</code>/<code>tool</code>, the model does not produce free text reasoning before the call in the same way as in<code>auto</code>— settings can be slightly less thoughtful. For complex tasks,<code>auto</code>+ prompt directive is sometimes more reliable than<code>tool</code>strength.</li>
-<li>⚠ Interaction with extended “thinking”: forced modes (<code>any</code>, <code>tool</code>) are incompatible with extended thinking at the time of writing this guide — check current documentation.</li>
-<li>There is also<code>{&quot;type&quot;: &quot;none&quot;}</code>to prohibit any tool calls while keeping definitions in context.</li>
+<li>With <code>any </code> Or <code>tool </code>, the response contains <strong>always </strong> A <code>tool_use </code> And <code>stop_reason </code> worth <code>&quot;tool_use&quot;</code>.</li>
+<li>With <code>any </code>/<code>tool </code>, the model does not produce free text reasoning before the call in the same way as in <code>auto </code> — settings can be slightly less thoughtful. For complex tasks, <code>auto </code> + prompt directive is sometimes more reliable than <code>tool </code> strength.</li>
+<li>⚠ Interaction with extended “thinking”: forced modes (<code>any </code>, <code>tool </code>) are incompatible with extended thinking at the time of writing this guide — check current documentation.</li>
+<li>There is also <code>{&quot;type&quot;: &quot;none&quot;}</code> to prohibit any tool calls while keeping definitions in context.</li>
 </ul>
-<p>Mini-demo: same question (“Analyze this support ticket”) launched with<code>auto</code>Then<code>tool</code>forced on an extraction tool, compare the outputs.</p>
+<p>Mini-demo: same question (“Analyze this support ticket”) launched with <code>auto </code> Then <code>tool </code> forced on an extraction tool, compare the outputs.</p>
 <hr>
 <h2>Block 4 — Structured output: the “false tool” pattern (15 min)</h2>
 <h3>The problem</h3>
 <p>You want guaranteed JSON that conforms to a schema (to insert into the database, feed a pipeline, etc.). Asking “reply in JSON” in the prompt often works, but without guarantee: stray text around, missing field, renamed key.</p>
 <h3>The solution</h3>
-<p>Define a tool that<strong>does not execute anything</strong>— it only serves to constrain the shape of the output — and force its call with<code>tool_choice</code>.</p>
+<p>Define a tool that <strong>does not execute anything </strong> — it only serves to constrain the shape of the output — and force its call with <code>tool_choice </code>.</p>
 <pre><code class="language-python">extraction_tool = {
     &quot;name&quot;: &quot;record_ticket_analysis&quot;,
     &quot;description&quot;: &quot;Enregistre l'analyse structurée d'un ticket de support client.&quot;,
@@ -490,9 +493,9 @@ data = next(b for b in response.content if b.type == &quot;tool_use&quot;).input
 </code></pre>
 <p><strong>To highlight:</strong></p>
 <ul>
-<li>No need to return a<code>tool_result</code>: we don't continue the conversation, we just recover<code>input</code>. It’s a “one-way call.”</li>
-<li>The SDK parses the JSON for you —<code>block.input</code>is already a dictionary.</li>
-<li>THE<code>enum</code> + <code>minimum</code>/<code>maximum</code>give strong structural validation, but<strong>not semantic</strong>(the model can enter the wrong category while respecting the enum) → perfect transition to Block 5.</li>
+<li>No need to return a <code>tool_result </code> : we don't continue the conversation, we just recover <code>input </code>. It’s a “one-way call.”</li>
+<li>The SDK parses the JSON for you — <code>block.input </code> is already a dictionary.</li>
+<li>THE <code>enum </code> + <code>minimum </code>/<code>maximum </code> give strong structural validation, but <strong>not semantic </strong> (the model can enter the wrong category while respecting the enum) → perfect transition to Block 5.</li>
 <li>⚠ Mention that native structured output modes are rapidly evolving on the API side; the “false tool” pattern remains the portable reference technique and on the certification program.</li>
 </ul>
 <hr>
@@ -509,22 +512,22 @@ data = next(b for b in response.content if b.type == &quot;tool_use&quot;).input
 </thead>
 <tbody>
 <tr>
-<td><strong>Syntax</strong></td>
+<td><strong>Syntax </strong></td>
 <td>Output violates expected format</td>
-<td>JSON truncated (<code>max_tokens</code>too low), required field missing, incorrect type</td>
-<td><strong>Try again</strong>(retry), increase<code>max_tokens</code>, validate then re-request</td>
+<td>JSON truncated (<code>max_tokens </code> too low), required field missing, incorrect type</td>
+<td><strong>Try again </strong> (retry), increase <code>max_tokens </code>, validate then re-request</td>
 </tr>
 <tr>
-<td><strong>Semantics</strong></td>
+<td><strong>Semantics </strong></td>
 <td>The format is valid but the content is wrong</td>
 <td>Wrong category, crazy city, wrong amount</td>
-<td><strong>Refine the prompt</strong>: better description, examples, stricter enum, division of the task</td>
+<td><strong>Refine the prompt </strong> : better description, examples, stricter enum, division of the task</td>
 </tr>
 </tbody>
 </table>
-<p>Mnemonic rule:<em>syntactic → retry; semantics → rewriting</em>. A retry on a semantic error will often give the same error (the model is consistent with its understanding); rewriting the prompt on a syntactic error treats the symptom, not the cause (often<code>max_tokens</code>or diagram too complex).</p>
-<p>Common cause of syntactic error to be aware of for certification:<code>stop_reason: &quot;max_tokens&quot;</code>in the middle of a block<code>tool_use</code>→ the JSON of<code>input</code>is truncated. Detection: check<code>stop_reason</code>BEFORE parsing.</p>
-<h3>Return an error to the model:<code>is_error: true</code></h3>
+<p>Mnemonic rule: <em>syntactic → retry; semantics → rewriting </em>. A retry on a semantic error will often give the same error (the model is consistent with its understanding); rewriting the prompt on a syntactic error treats the symptom, not the cause (often <code>max_tokens </code> or diagram too complex).</p>
+<p>Common cause of syntactic error to be aware of for certification: <code>stop_reason: &quot;max_tokens&quot;</code> in the middle of a block <code>tool_use </code> → the JSON of <code>input </code> is truncated. Detection: check <code>stop_reason </code> BEFORE parsing.</p>
+<h3>Return an error to the model: <code>is_error: true </code></h3>
 <p>When YOUR tool fails (exception, 404, timeout), do not break the loop: send the error back to the model, it often knows how to recover (reformulate, change parameters, try another tool, or explain the failure to the user).</p>
 <pre><code class="language-json">{
   &quot;role&quot;: &quot;user&quot;,
@@ -550,71 +553,71 @@ except CityNotFoundError as e:
 </code></pre>
 <p><strong>Error message best practices:</strong></p>
 <ul>
-<li>Written<strong>for the model</strong>, not for a log: actionable, with suggested correction.</li>
+<li>Written <strong>for the model </strong>, not for a log: actionable, with suggested correction.</li>
 <li>Never return a complete raw stack trace (noise, wasted tokens, information leak).</li>
-<li>Always return ONE<code>tool_result</code>by<code>tool_use</code>received, even in case of failure — a<code>tool_use</code>orphan without<code>tool_result</code>causes a 400 error on the next request.</li>
+<li>Always return ONE <code>tool_result </code> by <code>tool_use </code> received, even in case of failure — a <code>tool_use </code> orphan without <code>tool_result </code> causes a 400 error on the next request.</li>
 </ul>
 <h3>Architect’s anecdote</h3>
-<p>A robust pattern in production: validate<code>block.input</code>with Pydantic (Python data validation library) BEFORE running, and return validation errors in<code>is_error: true</code>. The model corrects its parameters in the next round in the vast majority of cases.</p>
+<p>A robust pattern in production: validate <code>block.input </code> with Pydantic (Python data validation library) BEFORE running, and return validation errors in <code>is_error: true </code>. The model corrects its parameters in the next round in the vast majority of cases.</p>
 <hr>
 <h2>Block 6 — Advanced multi-tools and patterns (10 min)</h2>
 <h3>Multiple tools in one lathe</h3>
-<p>The model can emit<strong>several blocks<code>tool_use</code>in the same answer</strong>(parallel calls) or chain over several turns (sequential calls). Your code must:</p>
+<p>The model can emit <strong>several blocks <code>tool_use </code> in the same answer </strong> (parallel calls) or chain over several turns (sequential calls). Your code must:</p>
 <ul>
-<li>iterate over ALL blocks<code>tool_use</code>of the response,</li>
-<li>return ALL<code>tool_result</code>correspondents in the message<code>user</code>next, each with the correct<code>tool_use_id</code>.</li>
+<li>iterate over ALL blocks <code>tool_use </code> of the response,</li>
+<li>return ALL <code>tool_result </code> correspondents in the message <code>user </code> next, each with the correct <code>tool_use_id </code>.</li>
 </ul>
 <h3>Three architectural patterns</h3>
 <ol>
-<li><strong>Tool chaining</strong>: the output of tool A feeds the input of tool B, orchestrated by the model over several turns. Example :<code>search_client</code> → <code>get_client_contracts</code> → <code>summarize_contract</code>. Design: ensure that A's output contains exactly the identifiers that B needs (e.g. A returns<code>client_id</code>, B takes<code>client_id</code>in parameter).</li>
-<li><strong>Conditional selection</strong>: expose different tools depending on the state of the session (authenticated user or not, active module, etc.). The table<code>tools</code>is sent EACH request: you can vary it dynamically. This is client-side access control, more reliable than “don’t use it” prompt.</li>
-<li><strong>Tool result caching</strong>: memorize identical calls on the client side (same tool, same parameters) during a session. Saves latency and external API costs. Beware of invalidation (TTL — Time To Live, lifespan — short for volatile data). Do not confuse with<em>prompt caching</em>of the API, which hides the context prefix (including tool definitions) on the Anthropic side.</li>
+<li><strong>Tool chaining </strong> : the output of tool A feeds the input of tool B, orchestrated by the model over several turns. Example : <code>search_client </code> → <code>get_client_contracts </code> → <code>summarize_contract </code>. Design: ensure that A's output contains exactly the identifiers that B needs (e.g. A returns <code>client_id </code>, B takes <code>client_id </code> in parameter).</li>
+<li><strong>Conditional selection </strong> : expose different tools depending on the state of the session (authenticated user or not, active module, etc.). The table <code>tools </code> is sent EACH request: you can vary it dynamically. This is client-side access control, more reliable than “don’t use it” prompt.</li>
+<li><strong>Tool result caching </strong> : memorize identical calls on the client side (same tool, same parameters) during a session. Saves latency and external API costs. Beware of invalidation (TTL — Time To Live, lifespan — short for volatile data). Do not confuse with <em>prompt caching </em> of the API, which hides the context prefix (including tool definitions) on the Anthropic side.</li>
 </ol>
 <h3>Safety — the non-negotiable</h3>
 <ul>
-<li>The tools run<strong>in your code, with your authentications</strong>. The model holds no keys and executes nothing.</li>
-<li>Consequence:<strong>any validation, authorization and limitation must be in your code</strong>. Treat each<code>input</code>tool as unreliable input (like a web form): SQL injection, file paths (<code>../</code>), amounts, permissions.</li>
-<li>Principle of least privilege: the tool<code>get_invoice</code>queries the database with a read-only account, restricted to the tenant of the current user — not with the admin account.</li>
+<li>The tools run <strong>in your code, with your authentications </strong>. The model holds no keys and executes nothing.</li>
+<li>Consequence: <strong>any validation, authorization and limitation must be in your code </strong>. Treat each <code>input </code> tool as unreliable input (like a web form): SQL injection, file paths (<code>../</code>), amounts, permissions.</li>
+<li>Principle of least privilege: the tool <code>get_invoice </code> queries the database with a read-only account, restricted to the tenant of the current user — not with the admin account.</li>
 <li>Irreversible actions (payment, deletion, email sending): human confirmation (human-in-the-loop) on the client side before execution.</li>
 </ul>
 <hr>
 <h2>Block 7 — Workshop: flow debugger (15 min)</h2>
-<p>Open<code>webpage/index.html</code>(works offline). Two modules:</p>
+<p>Open <code>webpage/index.html </code> (works offline). Two modules:</p>
 <ol>
-<li><strong>Flow debugger tool_use</strong>: participants advance step by step in a complete conversation (request →<code>tool_use</code>→ execution →<code>tool_result</code>→ final answer), see the exact JSON at each step, and can<strong>inject errors</strong>(truncated JSON,<code>tool_use_id</code>incorrect, runtime error) to observe the expected processing.</li>
-<li><strong>Tool Schema Validator</strong>: paste a tool definition, obtain validation against the specification + quality suggestions (description too short, undocumented fields, etc.).</li>
+<li><strong>Flow debugger tool_use </strong> : participants advance step by step in a complete conversation (request → <code>tool_use </code> → execution → <code>tool_result </code> → final answer), see the exact JSON at each step, and can <strong>inject errors </strong> (truncated JSON, <code>tool_use_id </code> incorrect, runtime error) to observe the expected processing.</li>
+<li><strong>Tool Schema Validator </strong> : paste a tool definition, obtain validation against the specification + quality suggestions (description too short, undocumented fields, etc.).</li>
 </ol>
 <p>Workshop instructions: each pair must (a) carry out the nominal scenario, (b) inject the 3 errors and note for each whether it is syntactic or semantic and the remedy, © pass to the validator the diagram of exercise 1 if it is already written.</p>
 <hr>
 <h2>Block 8 — Certification points and pitfalls (5 min)</h2>
 <p>Checklist to recite:</p>
 <ul>
-<li class="task-list-item"><input type="checkbox" id="cb1"> <code>stop_reason: &quot;tool_use&quot;</code>= the model expects results from tools.</li>
-<li class="task-list-item"><input type="checkbox" id="cb2"> <code>tool_result</code>leaves in a message<code>role: &quot;user&quot;</code>, with<code>tool_use_id</code>OBLIGATORY.</li>
-<li class="task-list-item"><input type="checkbox" id="cb3">The wizard message containing the(s)<code>tool_use</code>must be kept intact in the history.</li>
-<li class="task-list-item"><input type="checkbox" id="cb4">A<code>tool_result</code>by<code>tool_use</code>, all in the same user message, otherwise error 400.</li>
-<li class="task-list-item"><input type="checkbox" id="cb5">The tool description is a prompt;<code>input_schema</code>is JSON Schema with root<code>object</code>.</li>
-<li class="task-list-item"><input type="checkbox" id="cb6"> <code>tool_choice</code> : <code>auto</code> / <code>any</code> / <code>tool</code>target /<code>none</code> ; <code>any</code>And<code>tool</code>guarantee a call.</li>
-<li class="task-list-item"><input type="checkbox" id="cb7">Fake tool +<code>tool_choice: tool</code>= syntactically guaranteed structured output.</li>
-<li class="task-list-item"><input type="checkbox" id="cb8">Syntactic → retry; semantics → refine the prompt.</li>
-<li class="task-list-item"><input type="checkbox" id="cb9"> <code>is_error: true</code>to report an execution failure without breaking the loop.</li>
-<li class="task-list-item"><input type="checkbox" id="cb10">Security: client-side execution, least privilege, input validation, human-in-the-loop for the irreversible.</li>
+<li class="task-list-item"><input type="checkbox" id="cb1"> <code>stop_reason: &quot;tool_use&quot;</code> = the model expects results from tools.</li>
+<li class="task-list-item"><input type="checkbox" id="cb2"> <code>tool_result </code> leaves in a message <code>role: &quot;user&quot;</code>, with <code>tool_use_id </code> OBLIGATORY.</li>
+<li class="task-list-item"><input type="checkbox" id="cb3"> The wizard message containing the(s) <code>tool_use </code> must be kept intact in the history.</li>
+<li class="task-list-item"><input type="checkbox" id="cb4"> A <code>tool_result </code> by <code>tool_use </code>, all in the same user message, otherwise error 400.</li>
+<li class="task-list-item"><input type="checkbox" id="cb5"> The tool description is a prompt; <code>input_schema </code> is JSON Schema with root <code>object </code>.</li>
+<li class="task-list-item"><input type="checkbox" id="cb6"> <code>tool_choice </code> : <code>auto </code> / <code>any </code> / <code>tool </code> target / <code>none </code> ; <code>any </code> And <code>tool </code> guarantee a call.</li>
+<li class="task-list-item"><input type="checkbox" id="cb7"> Fake tool + <code>tool_choice: tool </code> = syntactically guaranteed structured output.</li>
+<li class="task-list-item"><input type="checkbox" id="cb8"> Syntactic → retry; semantics → refine the prompt.</li>
+<li class="task-list-item"><input type="checkbox" id="cb9"> <code>is_error: true </code> to report an execution failure without breaking the loop.</li>
+<li class="task-list-item"><input type="checkbox" id="cb10"> Security: client-side execution, least privilege, input validation, human-in-the-loop for the irreversible.</li>
 </ul>
 <hr>
 <h2>Material and logistics</h2>
 <ul>
-<li>Project:<code>slides/slides.md</code>(Marp format/markdown compatible).</li>
-<li>Demos: API account with test key, Python ≥ 3.10,<code>pip install anthropic pydantic</code>. ⚠ Model names and prices are changing: check<a href="https://docs.anthropic.com">https://docs.anthropic.com</a>before the session.</li>
-<li>Interactive page:<code>webpage/index.html</code>— no server required.</li>
+<li>Project: <code>slides/slides.md </code> (Marp format/markdown compatible).</li>
+<li>Demos: API account with test key, Python ≥ 3.10, <code>pip install anthropic pydantic </code>. ⚠ Model names and prices are changing: check <a href="https://docs.anthropic.com">https://docs.anthropic.com</a> before the session.</li>
+<li>Interactive page: <code>webpage/index.html </code> — no server required.</li>
 <li>Have an offline plan B: screenshots of API responses if the room network is down.</li>
 </ul>
 <h2>Frequent errors of participants (field feedback)</h2>
 <ol>
 <li>Forgot to resend the assistant message in the history → error 400 misunderstood. Reproducing the error voluntarily is the best vaccine.</li>
-<li>Seek<code>response.content[0]</code>instead of iterating over blocks.</li>
-<li>To confuse<code>is_error: true</code>(runtime error returned TO model) with Anthropic API HTTP error.</li>
+<li>Seek <code>response.content[0]</code> instead of iterating over blocks.</li>
+<li>To confuse <code>is_error: true </code> (runtime error returned TO model) with Anthropic API HTTP error.</li>
 <li>Write tool descriptions for humans (“This function allows you to…”) instead of operational prompts.</li>
-<li>Set all fields<code>required</code>“for security” — it’s the opposite of security.</li>
+<li>Set all fields <code>required </code> “for security” — it’s the opposite of security.</li>
 </ol>
 
 </div>

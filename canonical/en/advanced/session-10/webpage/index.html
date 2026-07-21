@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Applied AI — Advanced S10: Mock Exam&amp;final project</title>
+<title>Applied AI — Advanced S10: Mock Exam &amp; final project</title>
 <style>
   :root{
     --ink:#1A2230; --teal:#0F7A6C; --copper:#B4612A;
@@ -118,7 +118,7 @@
 </head>
 <body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-10/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
 <header>
-  <h1>🎓 Session 10 — Mock exam&amp;final project</h1>
+  <h1>🎓 Session 10 — Mock exam &amp; final project</h1>
   <p>Applied AI · Advanced Level · Yann Isola — the capstone of the course</p>
   <span class="badge">Preparation Claude Certified Architect</span>
 </header>
@@ -131,19 +131,19 @@
 <!-- ============ PANEL 1 : EXAMEN ============ -->
 <section class="panel visible" id="panel-exam">
   <h2>Exam simulator — 30 questions · 45 minutes</h2>
-  <p class="intro">Actual conditions: stopwatch, no documentation, all questions answered (no penalty ⚠). The proposals are<strong>mixed up with each attempt</strong>. At the end: overall score, breakdown by domain and review mode with explanations.<span class="volatile">⚠ Format aligned with the exam at the time of writing (60 q / 90 min / threshold 72%) — check the official Anthropic page.</span></p>
+  <p class="intro">Actual conditions: stopwatch, no documentation, all questions answered (no penalty ⚠). The proposals are <strong>mixed up with each attempt </strong>. At the end: overall score, breakdown by domain and review mode with explanations. <span class="volatile">⚠ Format aligned with the exam at the time of writing (60 q / 90 min / threshold 72%) — check the official Anthropic page.</span></p>
 
   <div class="card" id="examStart">
     <h3>Before you start</h3>
     <table class="simple">
       <tr><th>Domain</th><th>Weight exam ⚠</th><th>Questions</th></tr>
-      <tr><td>D1 · Architecture&amp;agent orchestration</td><td>27 %</td><td>8</td></tr>
-      <tr><td>D2 · Tool design&amp;MCP</td><td>18 %</td><td>5</td></tr>
-      <tr><td>D3 · Claude Code&amp;workflows</td><td>20 %</td><td>6</td></tr>
-      <tr><td>D4 · Prompt engineering&amp;structured output</td><td>20 %</td><td>6</td></tr>
-      <tr><td>D5 · Context&amp;reliability</td><td>15 %</td><td>5</td></tr>
+      <tr><td>D1 · Architecture &amp; agent orchestration</td><td>27 %</td><td>8</td></tr>
+      <tr><td>D2 · Tool design &amp; MCP</td><td>18 %</td><td>5</td></tr>
+      <tr><td>D3 · Claude Code &amp; workflows</td><td>20 %</td><td>6</td></tr>
+      <tr><td>D4 · Prompt engineering &amp; structured output</td><td>20 %</td><td>6</td></tr>
+      <tr><td>D5 · Context &amp; reliability</td><td>15 %</td><td>5</td></tr>
     </table>
-    <p style="margin-top:14px;font-size:.9rem">Two-pass method: answer everything that is certain, mark (⚑) the doubtful ones, come back to it. Pass threshold:<strong>22/30 (≈ 72 %)</strong>.</p>
+    <p style="margin-top:14px;font-size:.9rem">Two-pass method: answer everything that is certain, mark (⚑) the doubtful ones, come back to it. Pass threshold: <strong>22/30 (≈ 72 %)</strong>.</p>
     <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn" id="btnStart">🕐 Start the exam (45:00)</button>
       <button class="btn ghost" id="btnStartFree">Training mode (without timer)</button>
@@ -152,7 +152,7 @@
 
   <div id="examLive" style="display:none">
     <div class="exam-topbar">
-      <div class="qcount"><span id="answeredCount">0</span>/30 answered ·<span id="flaggedCount">0</span>marked</div>
+      <div class="qcount"><span id="answeredCount">0</span>/30 answered · <span id="flaggedCount">0</span> marked</div>
       <div class="timer" id="timer">45:00</div>
       <button class="btn copper small" id="btnFinish">Complete the exam</button>
     </div>
@@ -180,7 +180,7 @@
     <div class="card">
       <h3>Breakdown by area</h3>
       <div class="dombars" id="domBars"></div>
-      <p style="font-size:.84rem;color:#4a5568;margin-top:10px"><strong>Ruler :</strong>any area&lt;60% is a red zone, regardless of the overall score. Report these scores in the “Preparation” tab.</p>
+      <p style="font-size:.84rem;color:#4a5568;margin-top:10px"><strong>Ruler :</strong> any area &lt; 60% is a red zone, regardless of the overall score. Report these scores in the “Preparation” tab.</p>
     </div>
     <div class="card">
       <h3>Review mode</h3>
@@ -203,7 +203,7 @@
   <p class="intro">Self-assess yourself on the 25 key skills (5 per area), cross-check with your mock exam score: the radar and the revision plan are built live. Be honest — the only loser from a flattering self-assessment is you on test day.</p>
   <div class="card">
     <h3>Self-assessment — 25 statements</h3>
-    <p style="font-size:.84rem;color:#4a5568;margin-bottom:10px">For each statement:<strong>✔ I know how to do</strong>(2 pts) ·<strong>~ To consolidate</strong>(1 pt) ·<strong>✘ To resume</strong>(0 pts)</p>
+    <p style="font-size:.84rem;color:#4a5568;margin-bottom:10px">For each statement: <strong>✔ I know how to do </strong> (2 pts) · <strong>~ To consolidate </strong> (1 pt) · <strong>✘ To resume </strong> (0 pts)</p>
     <div id="assessList"></div>
   </div>
   <div class="card">
@@ -222,7 +222,9 @@
     <p style="font-size:.84rem;color:#4a5568;margin-bottom:10px">Priority = weakness × review weight ⚠. A weak domain at 27% comes before a weak domain at 15%.</p>
     <div id="planList"><div class="plan-item green">Complete the self-assessment above.</div></div>
     <div style="margin-top:14px;padding:12px;border-radius:9px;background:var(--bg);font-size:.86rem">
-      <strong>Your decision (to write before leaving):</strong><br>“I reserve the exam for the week of ___”<em>Or</em>“I review [areas] for ___ weeks, second blank on ___, then I reserve. »</div>
+      <strong>Your decision (to write before leaving):</strong><br>
+      “I reserve the exam for the week of ___” <em>Or </em> “I review [areas] for ___ weeks, second blank on ___, then I reserve. »
+    </div>
   </div>
 </section>
 
@@ -233,9 +235,9 @@
   <div class="journey" id="journeyList"></div>
   <div class="card" style="margin-top:22px">
     <h3>The 3 meta-lessons of the journey</h3>
-    <div class="plan-item green"><strong>1 · Deposit ≠ guaranteed.</strong>A prompt request; the code requires. Everything that is critical (permissions, validation, human approval) is applied programmatically.</div>
-    <div class="plan-item green"><strong>2 · The least architectural effort.</strong>Call&lt;chain&lt;agent&lt;multi-agent. We only go up one floor if there is proof of insufficiency of the lower floor.</div>
-    <div class="plan-item green"><strong>3 · Measure before you believe.</strong>Evaluations, golden sets, provenance logs: intuition initiates, measurement decides.</div>
+    <div class="plan-item green"><strong>1 · Deposit ≠ guaranteed.</strong> A prompt request; the code requires. Everything that is critical (permissions, validation, human approval) is applied programmatically.</div>
+    <div class="plan-item green"><strong>2 · The least architectural effort.</strong> Call &lt; chain &lt; agent &lt; multi-agent. We only go up one floor if there is proof of insufficiency of the lower floor.</div>
+    <div class="plan-item green"><strong>3 · Measure before you believe.</strong> Evaluations, golden sets, provenance logs: intuition initiates, measurement decides.</div>
   </div>
 </section>
 </main>
@@ -247,190 +249,190 @@
    ex = explication. */
 const BANK = [
 /* ---- D1 : Architecture & orchestration (8) ---- */
-{d:1,q:"Une fintech construit un assistant qui doit répondre aux questions sur les frais, analyser des relevés PDF et rédiger des courriers réglementaires. Chaque capacité exige un prompt long et des outils différents ; un agent unique confond les consignes. Quelle évolution est la plus justifiée ?",
-opts:["Un orchestrateur-routeur qui classifie la demande puis délègue à trois agents spécialisés, chacun avec son prompt et ses outils propres",
-"Fusionner les trois prompts systèmes en un seul, plus détaillé, avec des sections XML",
-"Trois instances du même agent en parallèle, avec vote majoritaire sur la réponse finale",
-"Augmenter max_tokens et passer au modèle le plus puissant disponible"],
-ex:"Des consignes qui se contaminent entre capacités hétérogènes = signal canonique de découpage. L'orchestrateur-routeur isole chaque spécialité (prompt net, outils minimaux, testabilité). Fusionner aggrave la contamination ; le consensus répond à un problème de fiabilité d'une MÊME tâche ; la puissance du modèle ne remplace pas la séparation des responsabilités."},
-{d:1,q:"Un agent de recherche lance 4 sous-agents en parallèle, chacun explorant une source, puis synthétise leurs rapports. Quel est le bénéfice PRINCIPAL par rapport à un agent unique séquentiel ?",
-opts:["Chaque sous-agent travaille dans un contexte propre et isolé ; l'orchestrateur ne reçoit que les synthèses, pas les tokens d'exploration bruts",
-"Le coût total en tokens est toujours inférieur avec des sous-agents",
-"Les sous-agents peuvent utiliser des modèles différents, ce qui est impossible autrement",
-"La parallélisation garantit des résultats déterministes"],
-ex:"L'isolation de contexte est le bénéfice central : les tokens d'exploration restent chez chaque sous-agent, l'orchestrateur raisonne sur des synthèses denses. Le coût total est souvent SUPÉRIEUR (4 contextes) ; un agent unique peut aussi varier de modèle par requête ; la parallélisation n'apporte aucun déterminisme."},
-{d:1,q:"Dans quel cas le patron « N agents évaluent indépendamment, puis vote » est-il le MIEUX justifié ?",
-opts:["Une décision à fort enjeu et critères subjectifs — p. ex. valider qu'une réponse réglementaire ne contient aucune affirmation risquée — où une erreur isolée coûte cher",
-"Pour découper une tâche longue en étapes séquentielles",
-"Pour réduire la latence d'une tâche simple",
-"Pour économiser des tokens sur des tâches à haut volume"],
-ex:"Le consensus multiplie le coût par N : il ne se justifie que si le coût d'une erreur dépasse largement le surcoût d'inférence. Étapes séquentielles = chaînage, pas consensus. Latence et coût AUGMENTENT avec le consensus."},
-{d:1,q:"Un routeur oriente chaque ticket vers l'une de 5 files, à 80 000 tickets/jour. Quelle implémentation privilégier ?",
-opts:["Un appel unique : prompt court avec définitions des 5 classes + few-shot, sortie structurée contrainte, modèle rapide et économique",
-"Un agent complet avec outils et boucle de raisonnement, pour une flexibilité maximale",
-"Un système de règles regex uniquement, l'IA étant trop coûteuse à ce volume",
-"Un orchestrateur multi-agents où chaque file possède son agent qui « réclame » les tickets"],
-ex:"Le routage est une classification : tâche fermée à haut volume où latence et coût dominent → appel simple, sortie contrainte, modèle rapide. Déployer une boucle agentique là où un appel suffit est l'anti-patron que l'examen sanctionne. Les regex jettent la capacité sémantique nécessaire."},
-{d:1,q:"Un agent de remboursements peut consulter un dossier (lecture), calculer un montant, et émettre un virement (irréversible). Où placer la validation humaine obligatoire ?",
-opts:["Uniquement avant l'action irréversible (virement), avec un seuil de montant au-delà duquel l'approbation est requise",
-"Avant chaque appel d'outil, sans exception — sécurité maximale",
-"Après le virement, sous forme d'audit a posteriori",
-"Nulle part : si le prompt système interdit les erreurs, la validation est redondante"],
-ex:"La friction humaine se place au point de non-retour, proportionnée au risque (seuil). Valider chaque lecture détruit l'utilité ; l'audit a posteriori arrive trop tard pour l'irréversible ; un prompt est une consigne, jamais une garantie — seul le code (gate d'approbation) garantit."},
-{d:1,q:"Un orchestrateur lance 6 sous-agents en parallèle ; le n°4 échoue (timeout d'un outil externe). Stratégie la plus robuste ?",
-opts:["Collecter les 5 résultats valides, relancer uniquement la branche 4 avec backoff, et si l'échec persiste, synthétiser en signalant explicitement la lacune",
-"Annuler les 6 branches et relancer l'ensemble depuis zéro",
-"Ignorer silencieusement la branche 4 et synthétiser sur 5 résultats sans le mentionner",
-"Faire échouer toute la requête utilisateur avec l'erreur brute du timeout"],
-ex:"Dégradation gracieuse : résultats partiels conservés, retry ciblé avec backoff, transparence sur la lacune. Tout relancer gaspille 5 succès ; une synthèse faussement exhaustive est le pire choix en fiabilité (lacune invisible) ; échouer entièrement dégrade l'expérience pour une panne partielle récupérable."},
-{d:1,q:"Un agent d'onboarding conduit un parcours en 12 étapes étalé sur plusieurs jours. L'utilisateur revient à l'étape 7. Approche correcte ?",
-opts:["Persister un état structuré (étape courante, données validées, décisions) hors du contexte, et réhydrater à la reprise un résumé compact + l'état structuré",
-"Rejouer l'historique complet des messages des étapes 1–6 dans le contexte à chaque reprise",
-"Compter sur la mémoire implicite du modèle entre deux appels API",
-"Demander à l'utilisateur de résumer lui-même où il en était"],
-ex:"L'état durable vit HORS du contexte, sous forme structurée ; on réinjecte le minimum utile. Rejouer tout explose en tokens et sature la fenêtre. L'API est sans état : le modèle ne « se souvient » de rien entre deux appels — erreur factuelle fondamentale."},
-{d:1,q:"Laquelle de ces tâches justifie une boucle agentique autonome plutôt qu'un workflow à étapes fixes ?",
-opts:["Diagnostiquer une panne dont la cause est inconnue, en explorant logs, métriques et code, où chaque indice détermine la prochaine investigation",
-"Extraire les champs d'une facture et les écrire en base — schéma stable, étapes connues",
-"Traduire chaque nouveau billet de blog en 3 langues, tous les jours",
-"Générer un rapport hebdomadaire à partir des mêmes 4 sources de données"],
-ex:"Règle : chemin connu d'avance → workflow (déterministe, moins cher, testable) ; chemin dépendant des découvertes → agent. Le diagnostic de panne est le cas d'école. Les trois autres sont des pipelines fixes — y déployer un agent est une sur-ingénierie sanctionnée."},
+{d:1,q:"A fintech company is building an assistant that must answer questions about fees, analyze PDF statements and write regulatory letters. Each ability requires a long prompt and different tools; a single agent confuses the instructions. Which development is most justified?",
+opts:["An orchestrator-router which classifies the request then delegates to three specialized agents, each with its own prompt and tools",
+"Merge the three prompt systems into one, more detailed, with XML sections",
+"Three instances of the same agent in parallel, with majority vote on the final response",
+"Increase max_tokens and move to the most powerful model available"],
+ex:"Instructions which contaminate each other between heterogeneous capacities = canonical division signal. The orchestrator-router isolates each specialty (net promptness, minimal tools, testability). Merging worsens contamination; consensus responds to a problem of reliability of the SAME task; the power of the model does not replace the separation of responsibilities."},
+{d:1,q:"A search agent launches 4 subagents in parallel, each exploring a source, then synthesizes their reports. What is the MAIN benefit compared to a sequential single agent?",
+opts:["Each sub-agent works in its own and isolated context; the orchestrator only receives the summaries, not the raw exploration tokens",
+"Total token cost is always lower with subagents",
+"Subagents can use different models, which is not possible otherwise",
+"Parallelization guarantees deterministic results"],
+ex:"Context isolation is the central benefit: the exploration tokens remain with each sub-agent, the orchestrator reasons on dense syntheses. The total cost is often HIGHER (4 contexts); a single agent can also vary model per request; parallelization does not provide any determinism."},
+{d:1,q:"In which case is the pattern “N agents evaluate independently, then vote” BEST justified?",
+opts:["A decision with high stakes and subjective criteria — p. ex. validate that a regulatory response does not contain any risky assertions — where an isolated error is costly",
+"To break a long task into sequential steps",
+"To reduce the latency of a simple task",
+"To save tokens on high volume tasks"],
+ex:"Consensus multiplies the cost by N: it is only justified if the cost of an error greatly exceeds the additional cost of inference. Sequential steps = chaining, not consensus. Latency and cost INCREASE with consensus."},
+{d:1,q:"A router directs each ticket to one of 5 queues, at 80,000 tickets/day. Which implementation to favor?",
+opts:["A single call: short prompt with definitions of the 5 classes + few-shot, constrained structured output, fast and economical model",
+"A complete agent with tools and reasoning loop, for maximum flexibility",
+"A system of regex rules only, AI being too expensive at this volume",
+"A multi-agent orchestrator where each queue has its agent who “claims” tickets"],
+ex:"Routing is a classification: high volume closed task where latency and cost dominate → simple call, constrained output, fast model. Deploying an agentic loop where a call is enough is the anti-pattern that the exam sanctions. The regexes throw away the necessary semantic capacity."},
+{d:1,q:"A reimbursement agent can consult a file (read), calculate an amount, and issue a transfer (irreversible). Where to place the mandatory human validation?",
+opts:["Only before the irreversible action (transfer), with an amount threshold beyond which approval is required",
+"Before each tool call, without exception — maximum safety",
+"After the transfer, in the form of a posteriori audit",
+"Nowhere: if the system prompt prohibits errors, validation is redundant"],
+ex:"Human friction is placed at the point of no return, proportionate to the risk (threshold). Validating every reading destroys utility; the a posteriori audit comes too late for the irreversible; a prompt is an instruction, never a guarantee — only the code (approval gate) guarantees."},
+{d:1,q:"An orchestrator launches 6 sub-agents in parallel; #4 fails (timeout of an external tool). Most robust strategy?",
+opts:["Collect the 5 valid results, restart only branch 4 with backoff, and if the failure persists, synthesize by explicitly signaling the gap",
+"Cancel the 6 branches and restart the whole thing from scratch",
+"Silently ignore branch 4 and summarize over 5 results without mentioning it",
+"Failing entire user request with raw timeout error"],
+ex:"Graceful degradation: partial results preserved, targeted retry with backoff, transparency on the gap. Rerolling everything wastes 5 successes; a falsely exhaustive synthesis is the worst choice in terms of reliability (invisible gap); failing entirely degrades the experience for a recoverable partial failure."},
+{d:1,q:"An onboarding agent leads a 12-step course spread over several days. User returns to step 7. Correct approach?",
+opts:["Persist a structured state (current step, validated data, decisions) out of context, and rehydrate upon resuming a compact summary + the structured state",
+"Replay the entire message history from steps 1–6 in context each time",
+"Rely on implicit model memory between two API calls",
+"Ask the user to summarize where they stood"],
+ex:"The sustainable state lives OUTSIDE the context, in structured form; we reinject the minimum useful amount. Replaying everything explodes into tokens and saturates the window. The API is stateless: the model does not “remember” anything between two calls — a fundamental factual error."},
+{d:1,q:"Which of these tasks justifies an autonomous agentic loop rather than a fixed-step workflow?",
+opts:["Diagnose a failure whose cause is unknown, by exploring logs, metrics and code, where each clue determines the next investigation",
+"Extract fields from an invoice and write them in base — stable schema, known steps",
+"Translate every new blog post into 3 languages, every day",
+"Generate a weekly report from the same 4 data sources"],
+ex:"Rule: path known in advance → workflow (deterministic, cheaper, testable); discovery-dependent path → agent. Failure diagnosis is the textbook case. The other three are fixed pipelines — deploying an agent there is punishable over-engineering."},
 /* ---- D2 : Outils & MCP (5) ---- */
-{d:2,q:"Un agent dispose de 12 outils et en choisit régulièrement un inadapté ; les schémas JSON sont corrects. Levier de correction le plus efficace en premier ?",
-opts:["Réécrire les DESCRIPTIONS des outils : cas d'usage précis, quand l'utiliser ET quand ne pas l'utiliser, distinctions entre outils voisins",
-"Passer à un modèle plus puissant",
-"Réduire la température à 0",
-"Ajouter un outil supplémentaire de « désambiguïsation »"],
-ex:"La description d'outil est le prompt de la sélection : le modèle choisit sur la foi des descriptions. Qualité production = périmètre + contre-indications + distinctions entre voisins. Changer de modèle coûte cher pour contourner un défaut de spécification ; température 0 réduit la variance, pas la confusion sémantique."},
-{d:2,q:"Dans MCP (Model Context Protocol), quelle affectation des trois primitives est correcte pour un serveur « base de connaissances interne » ?",
-opts:["Outil = rechercher(requête), action à paramètres déclenchée par le modèle ; Ressource = contenu d'un document identifié par URI, chargé dans le contexte ; Prompt = gabarit réutilisable « résume ce document pour un client »",
-"Outil = lire un document ; Ressource = exécuter une recherche ; Prompt = le document lui-même",
-"Outil, ressource et prompt sont interchangeables — choix purement stylistique",
-"Ressource = toute fonction avec effets de bord ; Outil = données en lecture seule"],
-ex:"Séparation canonique : outils = actions invocables par le MODÈLE ; ressources = contenus adressables par URI, contrôlés par l'APPLICATION ; prompts = gabarits exposés à l'UTILISATEUR. Les trois primitives ont des cycles de contrôle différents — jamais interchangeables."},
-{d:2,q:"Un serveur MCP expose 22 micro-outils (get_client_name, get_client_email, get_client_phone…). L'agent multiplie les appels et sature son contexte. Meilleure refonte ?",
-opts:["Consolider en outils orientés tâche — p. ex. get_client_profile(client_id, champs?) — qui retournent en un appel ce que l'agent consommait en quatre",
-"Conserver les 22 outils mais documenter chacun davantage",
-"Supprimer tous les outils et donner à l'agent un accès SQL brut à la base",
-"Créer un outil unique do_anything(action, params) totalement générique"],
-ex:"La granularité se conçoit du point de vue de la TÂCHE de l'agent, pas de l'API sous-jacente : un outil = une intention. Le SQL brut troque la sur-granularité contre un risque d'injection/destruction ; l'outil générique détruit le guidage du schéma typé."},
-{d:2,q:"Transport stdio ou HTTP (streamable) pour un serveur MCP : quelle affirmation est correcte ?",
-opts:["stdio convient aux serveurs locaux lancés comme sous-processus de l'application hôte ; HTTP convient aux serveurs distants, partagés, avec authentification",
-"HTTP est toujours préférable car plus moderne",
-"stdio permet le partage d'un même serveur entre plusieurs machines distantes",
-"Le transport modifie les primitives disponibles : les ressources n'existent qu'en HTTP"],
-ex:"stdio (entrée/sortie standard) : local, sous-processus, latence minimale — outillage de poste. HTTP streamable : distant, mutualisé, avec authentification (OAuth) — entreprise. Les primitives MCP sont indépendantes du transport. ⚠ Les noms exacts des transports évoluent avec la spec."},
-{d:2,q:"Un outil reserver_salle échoue : salle déjà prise. Quelle conception permet à l'agent de RÉCUPÉRER ?",
-opts:["Retourner à l'agent un résultat d'outil marqué comme erreur, avec un message actionnable — « Salle B occupée de 14 h à 15 h ; salles A et C libres » — pour qu'il ajuste sa stratégie",
-"Lever une exception côté serveur : l'appel API échoue et l'application affiche une erreur 500",
-"Retourner une chaîne vide pour ne pas perturber le modèle",
-"Retourner succès: true avec une note interne, pour que la conversation reste fluide"],
-ex:"L'erreur d'outil est une DONNÉE DE RAISONNEMENT : renvoyée dans le résultat (is_error), actionnable, elle permet de replanifier. L'exception transforme un aléa métier récupérable en panne technique ; mentir au modèle (succès fictif) garantit une réponse finale fausse avec assurance."},
+{d:2,q:"An agent has 12 tools and regularly chooses an unsuitable one; JSON schemas are correct. Most effective correction lever first?",
+opts:["Rewrite tool DESCRIPTIONS: specific use cases, when to use it AND when not to use it, distinctions between neighboring tools",
+"Upgrade to a more powerful model",
+"Reduce temperature to 0",
+"Add an additional “disambiguation” tool"],
+ex:"The tool description is the selection prompt: the model chooses based on the descriptions. Production quality = scope + contraindications + distinctions between neighbors. Changing models is expensive to get around a specification defect; temperature 0 reduces variance, not semantic confusion."},
+{d:2,q:"In MCP (Model Context Protocol), which assignment of the three primitives is correct for an \"internal knowledge base\" server?",
+opts:["Tool = search(query), parameter action triggered by the model; Resource = content of a document identified by URI, loaded in the context; Prompt = reusable template “summarizes this document for a client”",
+"Tool = read a document; Resource = run a search; Prompt = the document itself",
+"Tool, resource, and prompt are interchangeable — a purely stylistic choice",
+"Resource = any function with side effects; Tool = read-only data"],
+ex:"Canonical separation: tools = actions invokable by the MODEL; resources = contents addressable by URI, controlled by the APPLICATION; prompts = templates exposed to the USER. The three primitives have different control cycles — never interchangeable."},
+{d:2,q:"An MCP server exposes 22 micro-tools (get_client_name, get_client_email, get_client_phone…). The agent makes multiple calls and saturates his context. Best redesign?",
+opts:["Consolidate into task-oriented tools — e.g. ex. get_client_profile(client_id, fields?) — which returns in one call what the agent consumed in four",
+"Keep the 22 tools but document each one further",
+"Remove all tools and give the agent raw SQL access to the database",
+"Create a single, totally generic do_anything(action, params) tool"],
+ex:"Granularity is understood from the point of view of the agent's TASK, not the underlying API: one tool = one intention. Raw SQL trades over-granularity for a risk of injection/destruction; the generic tool destroys the guidance of the typed schema."},
+{d:2,q:"stdio or HTTP (streamable) transport for an MCP server: which statement is correct?",
+opts:["stdio is suitable for local servers launched as a subprocess of the host application; HTTP is suitable for remote, shared servers with authentication",
+"HTTP is always preferable because it is more modern",
+"stdio allows sharing of the same server between several remote machines",
+"The transport modifies the available primitives: resources only exist in HTTP"],
+ex:"stdio (standard input/output): local, subprocess, minimum latency — station tooling. Streamable HTTP: remote, shared, with authentication (OAuth) — enterprise. MCP primitives are transport independent. ⚠ The exact names of transports change with the spec."},
+{d:2,q:"A reserver_room tool fails: room already taken. What design allows the agent to RECOVER?",
+opts:["Return to the agent a tool result marked as error, with an actionable message — “Room B occupied from 2 p.m. to 3 p.m.; rooms A and C free” — so that he can adjust his strategy",
+"Throw an exception on the server side: the API call fails and the application displays a 500 error",
+"Return an empty string so as not to disrupt the model",
+"Return success: true with an internal note, to keep the conversation flowing"],
+ex:"The tool error is REASONING DATA: returned in the result (is_error), actionable, it allows rescheduling. The exception transforms a recoverable business hazard into a technical failure; lying to the model (fictitious success) guarantees a confidently false final answer."},
 /* ---- D3 : Claude Code (6) ---- */
-{d:3,q:"Que doit contenir en priorité le CLAUDE.md à la racine d'un dépôt pour une équipe de 12 développeurs ?",
-opts:["Les conventions non déductibles du code : commandes de build/test exactes, style et interdits, architecture des dossiers, pièges connus du dépôt",
-"La documentation utilisateur complète du produit",
-"Une copie du README destiné aux humains",
-"L'historique des décisions de sprint"],
-ex:"CLAUDE.md est chargé à CHAQUE session : chaque ligne coûte des tokens à chaque interaction. On y met le contrat opérationnel que l'agent ne peut pas deviner : commandes exactes, conventions, zones dangereuses. Tout le reste dilue le signal et gonfle le coût."},
-{d:3,q:"En pipeline CI, quelle invocation est correcte pour une revue automatique non interactive dont la sortie sera parsée ?",
-opts:["claude -p \"Analyse ce diff…\" --output-format json, avec des permissions d'outils explicitement bornées pour l'environnement CI",
-"claude en mode interactif, avec un développeur qui répond aux questions",
-"claude --dangerously-skip-permissions systématiquement, pour éviter tout blocage",
-"Copier le diff dans l'interface web et coller la réponse dans le pipeline"],
-ex:"Mode headless (-p) = requête unique non interactive ; --output-format json = sortie parsable ; en CI les permissions se déclarent en allowlist explicite. Contourner toutes les permissions dans un environnement automatisé est le piège sécurité récurrent de l'examen. ⚠ Drapeaux CLI volatils."},
-{d:3,q:"Quelle information appartient à une commande slash (.claude/commands/) plutôt qu'au CLAUDE.md ?",
-opts:["Une procédure à la demande et paramétrable — p. ex. /release-notes v2.3 qui génère les notes de version selon un gabarit précis",
-"La convention de nommage des branches, utile en permanence",
-"La commande pour lancer les tests unitaires",
-"La liste des dossiers à ne jamais modifier"],
-ex:"Critère de tri : su en PERMANENCE → CLAUDE.md (chargé à chaque session) ; invoqué À LA DEMANDE avec arguments → commande slash (chargée seulement à l'appel, zéro coût le reste du temps). Conventions, commandes de test et interdits sont des connaissances permanentes."},
-{d:3,q:"Dans quel cas le mode plan de Claude Code (exploration SANS modification) apporte-t-il le plus de valeur ?",
-opts:["Un refactoring qui touche 14 fichiers et une migration de schéma de base, où l'on veut valider l'approche complète avant la première écriture",
-"Corriger une coquille dans un commentaire",
-"Ajouter un test unitaire à un fichier de tests existant",
-"Renommer une variable locale dans une fonction"],
-ex:"Le mode plan sépare décision et exécution : l'agent propose un plan complet, l'humain arbitre AVANT toute écriture. Sa valeur croît avec l'ampleur et l'irréversibilité (multi-fichiers, migration). Sur les modifications triviales, il ajoute une friction sans bénéfice."},
-{d:3,q:"Une équipe veut que Claude Code puisse toujours lancer tests et linter, mais jamais git push sans validation. Mécanisme correct ?",
-opts:["Un fichier de permissions partagé versionné dans le dépôt (.claude/settings.json) avec allowlist explicite et exigence d'approbation pour le reste",
-"Le dire dans CLAUDE.md : « Ne jamais pousser sans demander »",
-"Chaque développeur configure ses permissions locales à sa convenance",
-"Interdire complètement l'outil Bash"],
-ex:"Distinction cardinale : CLAUDE.md = CONSIGNE (contournable, oubliable) ; configuration de permissions = GARANTIE (appliquée par le programme). Versionner settings.json rend la politique uniforme et auditable. Interdire Bash détruit l'usage principal (lancer les tests)."},
-{d:3,q:"Pour une revue automatique de chaque PR, quelle intégration est la plus adaptée ?",
-opts:["Un job CI à l'ouverture de la PR : mode headless, contexte = diff + description + consignes, sortie structurée postée en commentaire, permissions en lecture seule",
-"Un développeur lance Claude Code interactivement sur chaque PR et copie ses conclusions",
-"Donner à l'agent le droit de fusionner automatiquement les PR qu'il juge bonnes",
-"Faire relire l'intégralité du dépôt à chaque PR pour un maximum de contexte"],
-ex:"Patron canonique : déclenchement événementiel, non interactif, contexte ciblé (le diff, pas le dépôt entier), sortie structurée, LECTURE SEULE — la revue informe, l'humain décide. La fusion automatique franchit la ligne rouge de l'action irréversible sans humain."},
+{d:3,q:"What should CLAUDE.md contain as a priority at the root of a repository for a team of 12 developers?",
+opts:["Conventions that cannot be deduced from the code: exact build/test commands, style and prohibitions, folder architecture, known repository pitfalls",
+"Complete product user documentation",
+"A copy of the README for humans",
+"The history of sprint decisions"],
+ex:"CLAUDE.md is loaded in EACH session: each line costs tokens for each interaction. We put the operational contract there that the agent cannot guess: exact orders, conventions, dangerous areas. Anything else dilutes the signal and inflates the cost."},
+{d:3,q:"In CI pipeline, which invocation is correct for a non-interactive automatic review whose output will be parsed?",
+opts:["claude -p \"Analyze this diff...\" --output-format json, with explicitly bounded tool permissions for the CI environment",
+"claude in interactive mode, with a developer who answers questions",
+"claude --dangerously-skip-permissions systematically, to avoid any blocking",
+"Copy the diff into the web interface and paste the response into the pipeline"],
+ex:"Headless mode (-p) = single non-interactive request; --output-format json = parsable output; in CI, permissions are declared in an explicit allowlist. Bypassing all permissions in an automated environment is the recurring security pitfall of the exam. ⚠ Volatile CLI flags."},
+{d:3,q:"What information belongs to a slash command (.claude/commands/) rather than CLAUDE.md?",
+opts:["An on-demand and configurable procedure — p. ex. /release-notes v2.3 which generates release notes according to a precise template",
+"The branch naming convention, always useful",
+"The command to run unit tests",
+"The list of folders to never modify"],
+ex:"Sorting criterion: su PERMANENTLY → CLAUDE.md (loaded at each session); invoked ON DEMAND with arguments → slash command (loaded only when called, zero cost the rest of the time). Conventions, test orders and prohibitions are permanent knowledge."},
+{d:3,q:"In which case does the plan mode of Claude Code (exploration WITHOUT modification) provide the most value?",
+opts:["A refactoring that affects 14 files and a basic schema migration, where we want to validate the complete approach before the first write",
+"Correct a typo in a comment",
+"Add a unit test to an existing tests file",
+"Rename a local variable in a function"],
+ex:"The plan mode separates decision and execution: the agent proposes a complete plan, the human arbitrates BEFORE any writing. Its value increases with scale and irreversibility (multi-files, migration). On trivial changes, it adds friction without benefit."},
+{d:3,q:"One team wants Claude Code to always be able to run tests and linter, but never git push without validation. Correct mechanism?",
+opts:["A versioned shared permissions file in the repository (.claude/settings.json) with explicit allowlist and approval requirement for the rest",
+"Say it in CLAUDE.md: “Never push without asking”",
+"Each developer configures their local permissions to their convenience",
+"Ban the Bash tool completely"],
+ex:"Cardinal distinction: CLAUDE.md = INSTRUCTION (bypassable, forgettable); permissions configuration = GUARANTEE (applied by the program). Versioning settings.json makes the policy uniform and auditable. Banning Bash destroys the main use (running tests)."},
+{d:3,q:"For an automatic review of each PR, which integration is most suitable?",
+opts:["A CI job when opening the PR: headless mode, context = diff + description + instructions, structured output posted as a comment, read-only permissions",
+"A developer runs Claude Code interactively on each PR and copies its findings",
+"Give the agent the right to automatically merge the PRs it deems good",
+"Have the entire repository proofread at each PR for maximum context"],
+ex:"Canonical pattern: event triggering, non-interactive, targeted context (the diff, not the entire repository), structured output, READ ONLY — the review informs, the human decides. Automatic fusion crosses the red line of irreversible action without humans."},
 /* ---- D4 : Prompt engineering (6) ---- */
-{d:4,q:"Prefill {\"role\":\"assistant\",\"content\":\"<verdict>\"} + stop_sequences [\"</verdict>\"]. Le modèle génère « conforme</verdict> et je précise… ». Que reçoit l'application ?",
-opts:["conforme — avec stop_reason \"stop_sequence\"",
+{d:4,q:"Prefill {\"role\":\"assistant\",\"content\":\"<verdict>\"} + stop_sequences [\"</verdict>\"]. The model generates “conform</verdict> and I specify…”. What does the application receive?",
+opts:["compliant — with stop_reason \"stop_sequence\"",
 "<verdict>conforme</verdict>",
-"conforme</verdict> et je précise…",
-"<verdict>conforme — avec stop_reason \"end_turn\""],
-ex:"Deux comportements à connaître par cœur : (1) le texte du prefill n'est PAS répété dans la sortie ; (2) la séquence d'arrêt déclenchée n'est PAS incluse, tout ce qui suit est coupé, stop_reason = \"stop_sequence\". L'application reçoit exactement la valeur utile : patron d'extraction déterministe canonique. ⚠ Comportement volatil."},
-{d:4,q:"Sur quelle tâche l'ajout d'un raisonnement pas à pas (CoT, Chain of Thought) risque-t-il de DÉGRADER la performance ?",
-opts:["La copie verbatim d'un numéro de contrat depuis un document vers un champ JSON",
-"Un calcul de plan d'amortissement en 6 étapes",
-"Un diagnostic différentiel entre trois causes de panne possibles",
-"La planification d'une migration en plusieurs phases"],
-ex:"Le CoT aide quand la réponse RÉSULTE d'étapes intermediates. Sur une copie verbatim, la « réflexion » invite à reformuler ou paraphraser — exactement ce qu'on ne veut pas. Réflexe : le CoT est un outil mesurable, pas un réflexe ; on l'active quand l'éval montre un gain."},
-{d:4,q:"Votre pipeline aval plante au moindre JSON invalide. Quelle approche donne la garantie la plus forte de conformité structurelle ?",
-opts:["Définir la structure comme un outil avec schéma JSON (input_schema) et forcer son appel (tool_choice) : les arguments sont contraints par le schéma ; valider ensuite côté code",
-"Écrire « Réponds UNIQUEMENT en JSON valide » en majuscules dans le prompt",
-"Ajouter 10 exemples few-shot de JSON bien formés",
-"Faire relire la sortie par un second appel LLM qui corrige le JSON"],
-ex:"L'outil-comme-moule est le mécanisme le plus contraignant : génération guidée par le schéma (types, requis, énumérations), tool_choice force l'appel. La validation programmatique aval reste obligatoire. Instructions et few-shot améliorent la probabilité SANS garantie. ⚠ Les mécanismes de sortie structurée évoluent vite."},
-{d:4,q:"Avec un budget de 5 exemples few-shot pour un classifieur de conformité, quelle composition est la plus efficace ?",
-opts:["1 cas nominal, 3 cas limites ambigus tranchés avec justification, 1 cas hors périmètre montrant le refus attendu",
-"5 cas nominaux parfaits du cas le plus fréquent",
-"5 cas choisis au hasard dans les données de production",
-"5 variantes du même exemple avec des formulations différentes"],
-ex:"Les exemples few-shot enseignent les FRONTIÈRES de décision, pas le centre de la distribution : le modèle traite déjà bien les cas faciles. Les cas limites montrent où passe la ligne ; le cas de refus définit le périmètre. La sélection d'exemples est une décision de conception, pas un échantillonnage."},
-{d:4,q:"Vous soumettez un contrat de 80 pages et une question précise. Quelle organisation du prompt maximise la qualité ?",
-opts:["Le document long en tête (balises structurantes), la question À LA FIN, et demander d'abord d'extraire les citations pertinentes avant de répondre",
-"Question d'abord, puis le document, pour que le modèle sache quoi chercher",
-"Découper le contrat en 40 messages utilisateur successifs",
-"Mettre le contrat dans le prompt système, l'ordre interne étant sans effet"],
-ex:"Trois bonnes pratiques combinées : documents volumineux en HAUT, requête en FIN (les instructions finales sont les mieux suivies après un long contexte), ancrage par citations (forcer l'appui sur le texte réel avant de conclure). La position dans le contexte a un effet mesurable."},
-{d:4,q:"Pour évaluer en continu un pipeline d'extraction de factures, quel harnais est le mieux conçu ?",
-opts:["Un golden set de 50 factures annotées, vérifications programmatiques champ par champ, exécution automatique à chaque changement de prompt, suivi des scores dans le temps",
-"Demander chaque semaine à un LLM « ce pipeline te semble-t-il bon ? »",
-"Tester manuellement 3 factures après chaque modification",
-"Mesurer uniquement la latence et le coût, la qualité étant subjective"],
-ex:"Quatre piliers : jeu de référence annoté et versionné ; métriques PROGRAMMATIQUES quand la vérité terrain est objective (un montant est juste ou faux) ; automatisation (l'éval tourne comme un test de CI) ; historique (régressions). Le LLM-juge se réserve aux qualités subjectives, calibré contre des jugements humains."},
+"conform</verdict> and I specify…",
+"<verdict>compliant — with stop_reason \"end_turn\""],
+ex:"Two behaviors to know by heart: (1) the prefill text is NOT repeated in the output; (2) the triggered stop sequence is NOT included, everything after is cut off, stop_reason = \"stop_sequence\". The application receives exactly the useful value: canonical deterministic extraction pattern. ⚠ Volatile behavior."},
+{d:4,q:"On which task does the addition of step-by-step reasoning (CoT, Chain of Thought) risk DEGRADING performance?",
+opts:["The verbatim copy of a contract number from a document to a JSON field",
+"A depreciation plan calculation in 6 steps",
+"A differential diagnosis between three possible causes of failure",
+"Planning a multi-phase migration"],
+ex:"The CoT helps when the response RESULTS from intermediate steps. On a verbatim copy, “reflection” invites one to rephrase or paraphrase — exactly what we don’t want. Reflex: the CoT is a measurable tool, not a reflex; it is activated when the evaluation shows a gain."},
+{d:4,q:"Your downstream pipeline crashes at the slightest invalid JSON. Which approach gives the strongest guarantee of structural compliance?",
+opts:["Define the structure as a tool with JSON schema (input_schema) and force its call (tool_choice): the arguments are constrained by the schema; then validate on the code side",
+"Write “ONLY respond in valid JSON” in capital letters in the prompt",
+"Add 10 few-shot examples of well-formed JSON",
+"Reread the output with a second LLM call which corrects the JSON"],
+ex:"The tool-as-mold is the most restrictive mechanism: generation guided by the schema (types, requirements, enumerations), tool_choice forces the call. Downstream programmatic validation remains mandatory. Instructions and few-shot improve the probability WITHOUT guarantee. ⚠ Structured exit mechanisms are evolving quickly."},
+{d:4,q:"With a budget of 5 few-shot examples for a conformance classifier, which composition is the most effective?",
+opts:["1 nominal case, 3 ambiguous borderline cases decided with justification, 1 case outside the scope showing the expected refusal",
+"5 perfect nominal cases of the most frequent case",
+"5 cases randomly chosen from production data",
+"5 variations of the same example with different wording"],
+ex:"The few-shot examples teach decision BOUNDARIES, not the center of the distribution: the model already handles easy cases well. Borderline cases show where the line passes; the case of refusal defines the perimeter. Selecting examples is a design decision, not sampling."},
+{d:4,q:"You submit an 80-page contract and a specific question. What organization of the prompt maximizes quality?",
+opts:["The long document at the top (structuring tags), the question AT THE END, and ask first to extract the relevant quotes before answering",
+"Question first, then document, so the model knows what to look for",
+"Divide the contract into 40 successive user messages",
+"Put the contract in the prompt system, the internal order having no effect"],
+ex:"Three best practices combined: large documents at TOP, query at END (final instructions are best followed after a long context), anchoring by citations (force pressure on the actual text before concluding). Position in context has a measurable effect."},
+{d:4,q:"To continuously evaluate an invoice extraction pipeline, which harness is best designed?",
+opts:["A golden set of 50 annotated invoices, programmatic verifications field by field, automatic execution at each prompt change, monitoring of scores over time",
+"Ask an LLM every week “does this pipeline look good to you?” »",
+"Manually test 3 invoices after each modification",
+"Measure only latency and cost, quality is subjective"],
+ex:"Four pillars: annotated and versioned reference set; PROGRAMMATIC metrics when the ground truth is objective (an amount is right or wrong); automation (the evaluation runs like a CI test); history (regressions). The LLM-judge reserves subjective qualities, calibrated against human judgments."},
 /* ---- D5 : Contexte & fiabilité (5) ---- */
-{d:5,q:"Un agent d'analyse tourne depuis 2 heures ; son contexte approche de la limite. Stratégie de production la plus adaptée ?",
-opts:["Compacter : synthétiser l'historique en résumé structuré (décisions, état, tâches restantes), persister les détails hors contexte, repartir sur un contexte frais contenant le résumé",
-"Laisser l'API tronquer silencieusement les messages les plus anciens",
-"Arrêter l'agent et tout recommencer depuis le début",
-"Supprimer aléatoirement un message sur deux"],
-ex:"La compaction est le patron standard des agents de longue durée : le contexte est une ressource GÉRÉE. Le résumé conserve l'essentiel décisionnel ; les détails bruts restent accessibles hors contexte. La troncature silencieuse perd des informations sans contrôle sur lesquelles."},
-{d:5,q:"Votre application utilise le cache de prompt (réutilisation à prix réduit ⚠ des préfixes déjà traités). Quelle modification INVALIDE le cache d'un préfixe marqué ?",
-opts:["Changer un mot dans le prompt système, situé avant le point de cache",
-"Ajouter un nouveau message utilisateur après le préfixe mis en cache",
-"Réutiliser le même préfixe dans les 5 minutes ⚠",
-"Envoyer la même requête depuis une autre machine du même compte"],
-ex:"Le cache fonctionne par PRÉFIXE EXACT : toute modification en amont du point de cache invalide. Ajouter après le préfixe est précisément l'usage prévu. Conséquence d'architecture : contenu STABLE en tête (système, outils, documents), VARIABLE en queue. ⚠ Durées et tarifs volatils."},
-{d:5,q:"Un assistant documentaire (RAG) invente parfois des références. Combinaison de mesures la plus efficace ?",
-opts:["Autoriser « je ne sais pas » quand les documents ne couvrent pas la question, exiger des citations tirées des sources, et vérifier programmatiquement que chaque citation existe",
-"Baisser la température à 0 — cela supprime les hallucinations",
-"Ajouter « Ne jamais halluciner » dans le prompt système",
-"Augmenter le nombre de documents récupérés à chaque requête"],
-ex:"Triple défense : la porte de sortie (l'aveu d'ignorance réduit la pression à inventer), l'ancrage (citations obligatoires), la vérification PROGRAMMATIQUE (une citation inexistante est détectable par code — garantie, pas consigne). Température 0 rend l'hallucination reproductible, pas absente."},
-{d:5,q:"Votre service reçoit des erreurs 429 (limite de débit) et 529 (surcharge ⚠) aux heures de pointe. Stratégie cliente correcte ?",
-opts:["Retry avec backoff exponentiel et jitter, plafond de tentatives, respect de l'en-tête retry-after, et file d'attente amont pour lisser les pics",
-"Réessayer immédiatement en boucle serrée jusqu'au succès",
-"Basculer définitivement toutes les requêtes vers un autre fournisseur au premier 429",
-"Augmenter le timeout client à 10 minutes"],
-ex:"Patron de résilience complet : backoff exponentiel (les réessais immédiats aggravent la congestion), jitter contre l'effet troupeau, plafond, respect des indications serveur, lissage amont. Allonger le timeout confond lenteur et refus : un 429 répond vite."},
-{d:5,q:"Pour un système IA soumis à audit réglementaire, que journaliser au minimum pour reconstituer POURQUOI une réponse a été produite ?",
-opts:["Par requête : version du prompt, modèle et paramètres, contexte fourni (ou empreinte + référence), outils appelés avec arguments et résultats, réponse, horodatage — avec PII protégées (minimisation, rétention bornée)",
-"Uniquement la réponse finale envoyée à l'utilisateur",
-"Tout le trafic réseau brut, indéfiniment",
-"Rien : les sorties d'un modèle ne sont pas reproductibles, l'audit est impossible"],
-ex:"La provenance exige de rejouer la chaîne causale : quel prompt (versionné), quel modèle, quel contexte, quelles actions d'outils, quelle sortie. Sans cela, un incident est indiagnosticable. La rétention illimitée de données brutes est illégale à terme. Traçabilité ≠ reproductibilité bit à bit."}
+{d:5,q:"An analysis agent has been running for 2 hours; its context approaches the limit. Most suitable production strategy?",
+opts:["Compact: synthesize the history into a structured summary (decisions, status, remaining tasks), persist the details out of context, start again with a fresh context containing the summary",
+"Let the API silently truncate oldest messages",
+"Stop the agent and start from the beginning",
+"Randomly delete every other message"],
+ex:"Compaction is the standard pattern of long-lived agents: context is a MANAGED resource. The summary retains the decision-making essentials; raw details remain accessible out of context. Silent truncation loses information without control over which."},
+{d:5,q:"Your application uses the prompt cache (reduced reuse of prefixes already processed). Which modification INVALIDATEs the cache of a marked prefix?",
+opts:["Change a word in the system prompt, located before the cache point",
+"Add new user message after cached prefix",
+"Reuse the same prefix within 5 minutes ⚠",
+"Send the same request from another machine on the same account"],
+ex:"The cache works by EXACT PREFIX: any modification upstream of the cache point is invalid. Adding after the prefix is ​​precisely the intended usage. Architecture consequence: STABLE content at the head (system, tools, documents), VARIABLE at the tail. ⚠ Volatile durations and prices."},
+{d:5,q:"A documentary assistant (RAG) sometimes invents references. Most effective combination of measures?",
+opts:["Allow “I don’t know” when documents don’t cover the issue, require citations from sources, and programmatically verify that each citation exists",
+"Lower the temperature to 0 — this removes hallucinations",
+"Add “Never hallucinate” to the system prompt",
+"Increase the number of documents retrieved for each query"],
+ex:"Triple defense: the exit door (the admission of ignorance reduces the pressure to invent), the anchor (obligatory citations), the PROGRAMMATIC verification (a non-existent citation is detectable by code — guaranteed, not instruction). Temperature 0 makes the hallucination reproducible, not absent."},
+{d:5,q:"Your service receives errors 429 (rate limit) and 529 (overload ⚠) during peak hours. Correct customer strategy?",
+opts:["Retry with exponential backoff and jitter, retry cap, retry-after header compliance, and upstream queue to smooth out peaks",
+"Try again immediately in a tight loop until success",
+"Permanently switch all requests to another provider at first 429",
+"Increase client timeout to 10 minutes"],
+ex:"Complete resilience pattern: exponential backoff (immediate retries worsen congestion), jitter against the herd effect, ceiling, respect for server indications, upstream smoothing. Extending the timeout confuses slowness with refusal: a 429 responds quickly."},
+{d:5,q:"For an AI system subject to regulatory audit, what should be logged at least to reconstruct WHY a response was produced?",
+opts:["By request: version of the prompt, model and parameters, context provided (or fingerprint + reference), tools called with arguments and results, response, timestamp — with protected PII (minimization, bounded retention)",
+"Only the final response sent to the user",
+"All raw network traffic, indefinitely",
+"Nothing: the outputs of a model are not reproducible, auditing is impossible"],
+ex:"Provenance requires replaying the causal chain: what (versioned) prompt, what model, what context, what tool actions, what output. Without this, an incident is undiagnosable. Unlimited retention of raw data is ultimately illegal. Traceability ≠ bit-by-bit reproducibility."}
 ];
 
 /* ================= DONNÉES COMMUNES ================= */
@@ -516,8 +518,8 @@ function renderQ(){
   });
   document.getElementById('qExplain').className='explain';
   document.getElementById('btnPrev').disabled=exam.cur===0;
-  document.getElementById('btnNext').textContent=exam.cur===29?'Dernière question':'Suivante →';
-  document.getElementById('btnFlag').textContent=q.flag?'⚑ Marquée (retirer)':'⚑ Marquer pour révision';
+  document.getElementById('btnNext').textContent=exam.cur===29?"Last question":'Suivante →';
+  document.getElementById('btnFlag').textContent=q.flag?"⚑ Marked (remove)":"⚑ Mark for review";
 }
 function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
 
@@ -528,7 +530,7 @@ document.getElementById('btnNext').onclick=()=>{if(exam.cur<29){exam.cur++;rende
 document.getElementById('btnFlag').onclick=()=>{const q=exam.qs[exam.cur];q.flag=!q.flag;renderQnav();renderQ()};
 document.getElementById('btnFinish').onclick=()=>{
   const un=exam.qs.filter(q=>q.sel===null).length;
-  if(un>0 && !confirm(un+' question(s) sans réponse — aucune pénalité pour une erreur : il vaut mieux tout remplir. Terminer quand même ?'))return;
+  if(un>0 && !confirm(un+" unanswered question(s) — no penalty for an error: it is better to fill out everything. Finish anyway?"))return;
   finishExam();
 };
 document.getElementById('btnRetry').onclick=()=>{document.getElementById('examResults').style.display='none';document.getElementById('examStart').style.display='block'};
@@ -548,14 +550,14 @@ function finishExam(){
   document.getElementById('resScore').textContent=good+'/30';
   const pct=Math.round(good/30*100);
   const v=document.getElementById('resVerdict');
-  if(good>=27){v.textContent='✅ '+pct+' % — Prêt·e : réservez l\u2019examen';v.className='verdict pass';
-    document.getElementById('resAdvice').textContent='Révisez uniquement les domaines < 80 % ci-dessous, puis réservez. Rappel : le blanc fait 30 questions, le réel 60 ⚠ — raisonnez en « score ± 2 ».';}
+  if(good>=27){v.textContent='✅ '+pct+" % — Ready: book the exam";v.className='verdict pass';
+    document.getElementById('resAdvice').textContent="Review only areas < 80% below, then book. Reminder: the blank has 30 questions, the real one 60 ⚠ — think in terms of “score ± 2”.";}
   else if(good>=22){v.textContent='🟡 '+pct+' % — Au seuil, marge insuffisante';v.className='verdict pass';
-    document.getElementById('resAdvice').textContent='Vous passez, mais sans marge. Une semaine de révision ciblée sur les 2 domaines les plus faibles, puis un second examen blanc avant de réserver.';}
-  else if(good>=17){v.textContent='🟠 '+pct+' % — Écarts significatifs';v.className='verdict fail';
-    document.getElementById('resAdvice').textContent='Reprenez les sessions des domaines < 60 % et refaites les exercices PRATIQUES (pas seulement la lecture). Second blanc dans 2 semaines.';}
-  else {v.textContent='🔴 '+pct+' % — Ne pas réserver';v.className='verdict fail';
-    document.getElementById('resAdvice').textContent='Reprise structurée du parcours à partir des sessions faibles. La pratique avec de vrais appels API bat la lecture — toujours.';}
+    document.getElementById('resAdvice').textContent="You pass, but without margin. One week of revision targeted on the 2 weakest areas, then a second mock exam before booking.";}
+  else if(good>=17){v.textContent='🟠 '+pct+" % — Significant differences";v.className='verdict fail';
+    document.getElementById('resAdvice').textContent="Repeat the sessions in the areas < 60% and redo the PRACTICAL exercises (not just the reading). Second blank in 2 weeks.";}
+  else {v.textContent='🔴 '+pct+" % — Do not reserve";v.className='verdict fail';
+    document.getElementById('resAdvice').textContent="Structured resumption of the course from weak sessions. Practice with real API calls beats reading — always.";}
   // Barres par domaine
   const bars=document.getElementById('domBars'); bars.innerHTML='';
   lastDomScores={};
@@ -599,7 +601,7 @@ function showReview(i){
     div.className=cls;
     let mark='';
     if(pos===q.correct)mark=' ✅';
-    else if(pos===q.sel)mark=' ❌ (votre réponse)';
+    else if(pos===q.sel)mark=" ❌ (your answer)";
     div.innerHTML='<span class="ol">'+letters[pos]+'.</span><span>'+esc(bank.opts[oi])+mark+'</span>';
     box.appendChild(div);
   });
@@ -609,31 +611,31 @@ function showReview(i){
 
 /* ================= AUTO-ÉVALUATION & RADAR ================= */
 const ASSESS = {
-1:["Je sais justifier le choix workflow vs agent par la prévisibilité du chemin",
-   "Je sais concevoir un orchestrateur-routeur avec des agents spécialisés aux contextes isolés",
-   "Je sais placer l'approbation humaine au point de non-retour, proportionnée au risque",
-   "Je sais concevoir la reprise sur incident d'un fan-out parallèle (retry ciblé, dégradation gracieuse)",
-   "Je sais persister l'état d'une session longue hors contexte et le réhydrater"],
-2:["Je sais écrire une description d'outil avec périmètre, contre-indications et distinctions",
-   "Je sais affecter correctement outils / ressources / prompts dans un serveur MCP",
-   "Je sais choisir la granularité des outils du point de vue de la tâche de l'agent",
-   "Je sais choisir entre transport stdio et HTTP selon le déploiement",
-   "Je sais retourner les erreurs d'outils comme données actionnables pour l'agent"],
-3:["Je sais rédiger un CLAUDE.md dense : commandes exactes, conventions, pièges",
-   "Je sais invoquer Claude Code en mode headless dans un pipeline CI avec sortie JSON",
-   "Je sais répartir consignes permanentes (CLAUDE.md) et rituels à la demande (commandes slash)",
-   "Je sais configurer des permissions d'équipe versionnées (allowlist, approbations)",
-   "Je sais concevoir une revue de PR automatisée en lecture seule"],
-4:["Je sais quand le Chain of Thought aide et quand il dégrade (copie verbatim)",
-   "Je sais composer un jeu few-shot : cas limites tranchés + cas de refus",
-   "Je connais par cœur le comportement prefill + stop_sequences de l'API ⚠",
-   "Je sais forcer une sortie structurée par schéma d'outil + tool_choice, avec validation aval",
-   "Je sais construire un harnais d'évaluation : golden set, métriques programmatiques, automatisation"],
-5:["Je sais compacter le contexte d'un agent de longue durée (résumé structuré + persistance)",
-   "Je sais organiser un prompt pour le cache : stable en tête, variable en queue ⚠",
-   "Je sais combiner porte de sortie + citations + vérification programmatique contre les hallucinations",
-   "Je sais implémenter retry avec backoff exponentiel, jitter et respect de retry-after",
-   "Je sais journaliser la provenance : version de prompt, modèle, contexte, outils, PII protégées"]
+1:["I know how to justify the choice workflow vs agent by the predictability of the path",
+   "I know how to design an orchestrator-router with specialized agents in isolated contexts",
+   "I know how to place human approval at the point of no return, proportionate to the risk",
+   "I know how to design the incident recovery of a parallel fan-out (targeted retry, graceful degradation)",
+   "I know how to persist the state of a long session out of context and rehydrate it"],
+2:["I know how to write a tool description with scope, contraindications and distinctions",
+   "I know how to correctly allocate tools / resources / prompts in an MCP server",
+   "I know how to choose the granularity of the tools from the agent's task point of view",
+   "I know how to choose between stdio and HTTP transport depending on the deployment",
+   "I know how to return tool errors as actionable data for the agent"],
+3:["I know how to write a dense CLAUDE.md: exact commands, conventions, pitfalls",
+   "I know how to invoke Claude Code in headless mode in a CI pipeline with JSON output",
+   "I know how to distribute permanent instructions (CLAUDE.md) and rituals on demand (slash commands)",
+   "I know how to configure versioned team permissions (allowlist, approvals)",
+   "I know how to design an automated read-only PR review"],
+4:["I know when the Chain of Thought helps and when it harms (verbatim copy)",
+   "I know how to compose a few-shot game: decided borderline cases + refusal cases",
+   "I know the prefill + stop_sequences behavior of the API by heart ⚠",
+   "I know how to force an output structured by tool schema + tool_choice, with downstream validation",
+   "I know how to build an evaluation harness: golden set, programmatic metrics, automation"],
+5:["I know how to compact the context of a long-lived agent (structured summary + persistence)",
+   "I know how to organize a prompt for the cache: stable at the head, variable at the tail ⚠",
+   "I know how to combine exit door + quotes + programmatic verification against hallucinations",
+   "I know how to implement retry with exponential backoff, jitter and respect for retry-after",
+   "I know how to log the provenance: prompt version, model, context, tools, protected PII"]
 };
 const assessState={};
 (function(){
@@ -641,13 +643,13 @@ const assessState={};
   for(const d of [1,2,3,4,5]){
     const D=DOMS[d];
     const wrap=document.createElement('div'); wrap.className='assess-dom';
-    wrap.innerHTML='<h3><span class="dtag '+D.cls+'">D'+d+'</span> '+D.name+' <span style="font-weight:400;color:#8a9a96;font-size:.8rem">— '+D.weight+' % de l\u2019examen ⚠</span></h3>';
+    wrap.innerHTML='<h3><span class="dtag '+D.cls+'">D'+d+'</span> '+D.name+' <span style="font-weight:400;color:#8a9a96;font-size:.8rem">— '+D.weight+" % of exam ⚠</span></h3>";
     ASSESS[d].forEach((stmt,i)=>{
       const key=d+'_'+i; assessState[key]=null;
       const row=document.createElement('div'); row.className='assess-item';
       row.innerHTML='<span class="stmt">'+stmt+'</span>';
       const tri=document.createElement('div'); tri.className='tri';
-      [['✔ Je sais faire',2],['~ À consolider',1],['✘ À reprendre',0]].forEach(([lab,val])=>{
+      [['✔ Je sais faire',2],["~ To consolidate",1],["✘ To resume",0]].forEach(([lab,val])=>{
         const b=document.createElement('button'); b.textContent=lab;
         b.onclick=()=>{
           assessState[key]=val;
@@ -700,7 +702,7 @@ function drawRadar(){
     ctx.strokeStyle='#dbe8e5'; ctx.lineWidth=1; ctx.stroke();
   }
   // axes + labels
-  ctx.font='600 11px Segoe UI, sans-serif';
+  ctx.font="600 11px Segoe UI, sans-serif";
   for(let i=0;i<N;i++){
     const a=-Math.PI/2+i*2*Math.PI/N;
     ctx.beginPath(); ctx.moveTo(cx,cy);
@@ -723,7 +725,7 @@ function drawRadar(){
   const vals=[1,2,3,4,5].map(d=>combinedScore(d));
   if(vals.every(v=>v===null)){
     ctx.fillStyle='#8a9a96'; ctx.textAlign='center';
-    ctx.fillText('Auto-évaluation et/ou examen requis',cx,cy);
+    ctx.fillText("Self-assessment and/or exam required",cx,cy);
     return;
   }
   ctx.beginPath();
@@ -749,11 +751,11 @@ function drawRadar(){
   const known=vals.filter(v=>v!==null);
   const avg=Math.round(known.reduce((a,b)=>a+b,0)/known.length);
   const weak=[1,2,3,4,5].filter(d=>vals[d-1]!==null&&vals[d-1]<60);
-  let msg='<strong>Indice global : '+avg+' %</strong> (auto-évaluation'+(lastDomScores?' + examen blanc':'')+').';
-  msg+=' Le pointillé cuivre marque le seuil de 72 % ⚠.';
+  let msg="<strong>Overall index: "+avg+" %</strong> (self-assessment"+(lastDomScores?' + examen blanc':'')+').';
+  msg+=" The copper dotted line marks the threshold of 72% ⚠.";
   if(weak.length)msg+='<br>🔴 Zones rouges (< 60 %) : '+weak.map(d=>'D'+d+' — '+DOMS[d].name).join(', ')+'.';
-  else if(avg>=80)msg+='<br>✅ Profil homogène au-dessus du seuil : vous pouvez réserver.';
-  else msg+='<br>🟡 Pas de zone rouge, mais consolidez les domaines sous 80 % avant de réserver.';
+  else if(avg>=80)msg+="<br>✅ Homogeneous profile above the threshold: you can reserve.";
+  else msg+="<br>🟡 No red zone, but consolidate domains under 80% before booking.";
   document.getElementById('prepSummary').innerHTML=msg;
 }
 
@@ -765,53 +767,53 @@ function buildPlan(){
     // priorité = (100 - score) × pondération
     items.push({d,v,prio:(100-v)*DOMS[d].weight});
   }
-  if(!items.length){list.innerHTML='<div class="plan-item green">Complétez l\u2019auto-évaluation ci-dessus.</div>';return}
+  if(!items.length){list.innerHTML="<div class=\"plan-item green\">Complete the self-assessment above.</div>";return}
   items.sort((a,b)=>b.prio-a.prio);
   const SESSIONS={1:'sessions 3 & 4',2:'sessions 2 & 5',3:'session 6',4:'sessions 1 & 7',5:'session 8'};
   list.innerHTML='';
   items.forEach((it,rank)=>{
     const cls=it.v<60?'red':it.v<80?'amber':'green';
-    const action=it.v<60?'Reprendre '+SESSIONS[it.d]+' — guide + exercices PRATIQUES (vrais appels API), puis refaire les questions du domaine dans le simulateur.'
-      :it.v<80?'Réviser '+SESSIONS[it.d]+' — relire le guide, refaire le quiz de session, cibler les explications des questions ratées.'
-      :'Entretien léger : 5 questions du domaine dans le simulateur la semaine de l\u2019examen.';
+    const action=it.v<60?"To resume "+SESSIONS[it.d]+" — guide + PRACTICAL exercises (real API calls), then repeat the domain questions in the simulator."
+      :it.v<80?"Revise "+SESSIONS[it.d]+" — reread the guide, redo the session quiz, target the explanations of the missed questions."
+      :"Light interview: 5 questions from the domain in the simulator the week of the exam.";
     const div=document.createElement('div'); div.className='plan-item '+cls;
-    div.innerHTML='<strong>Priorité '+(rank+1)+' — D'+it.d+' · '+DOMS[it.d].name+' ('+it.v+' %, pondération '+DOMS[it.d].weight+' % ⚠)</strong><br>'+action;
+    div.innerHTML="<strong>Priority "+(rank+1)+' — D'+it.d+' · '+DOMS[it.d].name+' ('+it.v+" %, weighting "+DOMS[it.d].weight+' % ⚠)</strong><br>'+action;
     list.appendChild(div);
   });
 }
 
 /* ================= CARTE DU PARCOURS ================= */
 const JOURNEY=[
-{n:1,t:"Claude API : plongée en profondeur",c:["Appels bruts","Paramètres & max_tokens","Streaming","Vision","Gestion d'erreurs"],
- r:"L'API est sans état : tout ce que le modèle « sait », c'est vous qui l'avez mis dans le contexte.",
- l:"Fondation de tout le parcours — S7 (prefill, stop_sequences) et S8 (résilience 429/529) s'appuient directement dessus.",dom:"D4/D5"},
-{n:2,t:"Tool use advanced",c:["Schémas JSON","Descriptions d'outils","Orchestration d'appels","Erreurs d'outils","tool_choice"],
- r:"La description d'outil est un prompt. L'erreur d'outil est une donnée de raisonnement.",
- l:"Prépare S5 (MCP standardise ce que S2 conçoit) et S4 (les agents ne valent que ce que valent leurs outils).",dom:"D2"},
-{n:3,t:"Claude Agent SDK",c:["Boucle agentique","Sessions & état","Budgets d'itérations","Workflow vs agent"],
- r:"Workflow si le chemin est connu ; agent s'il dépend des découvertes.",
- l:"La règle de décision centrale du domaine D1 (27 % ⚠). S4 en est le prolongement multi-agents.",dom:"D1"},
-{n:4,t:"Architecture multi-agents",c:["Orchestrateur-routeur","Sous-agents & isolation de contexte","Consensus","Fan-out & reprise","Humain dans la boucle"],
- r:"On découpe pour isoler les contextes, pas pour faire joli sur un schéma.",
- l:"Cœur du domaine D1. Le projet final (S10) est né ici : l'architecture défendue aujourd'hui a démarré en S4.",dom:"D1"},
-{n:5,t:"MCP en profondeur",c:["Outils / ressources / prompts","Transports stdio & HTTP","Authentification","Granularité orientée tâche"],
- r:"MCP standardise la connexion ; la qualité des descriptions reste votre travail.",
- l:"Généralise S2 à l'échelle de l'écosystème. Utilisé par S6 (serveurs MCP dans Claude Code).",dom:"D2"},
-{n:6,t:"Claude Code & CI/CD",c:["CLAUDE.md","Commandes slash","Mode plan","Headless & CI","Permissions d'équipe"],
- r:"CLAUDE.md est une consigne ; settings.json est une garantie.",
- l:"Domaine D3 entier (20 % ⚠). La distinction consigne/garantie irrigue aussi D1 (approbations) et D5 (validations).",dom:"D3"},
-{n:7,t:"Prompt engineering advanced",c:["Chain of Thought","Few-shot & cas limites","Prefill + stop_sequences","Chaînes de prompts","Évals & A/B"],
- r:"Un prompt est un composant logiciel : versionné, testé, mesuré.",
- l:"Domaine D4 avec S1. Le harnais d'évaluation construit ici sert le critère 5 du projet final.",dom:"D4"},
-{n:8,t:"Contexte, fiabilité & provenance",c:["Compaction","Cache de prompt ⚠","Anti-hallucination","Backoff & jitter","Journalisation de provenance"],
- r:"Le contexte est une ressource gérée. La confiance se journalise.",
- l:"Domaine D5. Ferme la boucle production : tout ce que S1–S7 construit doit survivre au réel.",dom:"D5"},
-{n:9,t:"Scénarios de certification",c:["Format d'examen ⚠","8 scénarios","Grille cause racine / moindre effort / garantie","Plan de révision pondéré"],
- r:"Penser comme l'auteur de la question : cause racine, moindre effort, garantie.",
- l:"Assemble S1–S8 sous l'angle exact de l'examen. Le simulateur d'aujourd'hui applique sa méthode.",dom:"Tous"},
-{n:10,t:"Examen blanc & projet final — capstone",c:["30 questions en conditions réelles","Soutenance /100","Radar de préparation","Décision : réserver ou réviser"],
- r:"Une architecture qu'on ne peut pas défendre en 4 minutes n'est pas comprise.",
- l:"Fin du parcours. La suite : pratique hebdomadaire, veille mensuelle (changelog API, Claude Code, spec MCP ⚠), certification.",dom:"Tous"}
+{n:1,t:"Claude API: Deep Dive",c:["Appels bruts","Parameters & max_tokens","Streaming","Vision","Gestion d'erreurs"],
+ r:"The API is stateless: everything the model “knows” is put into context by you.",
+ l:"Foundation of the entire journey — S7 (prefill, stop_sequences) and S8 (resilience 429/529) build directly on it.",dom:"D4/D5"},
+{n:2,t:"Advanced tool use",c:["JSON Schemas","Descriptions d'outils","Orchestration d'appels","Erreurs d'outils","tool_choice"],
+ r:"The tool description is a prompt. Tool error is reasoning data.",
+ l:"Prepare S5 (MCP standardizes what S2 designs) and S4 (agents are only as good as their tools).",dom:"D2"},
+{n:3,t:"Claude Agent SDK",c:["Boucle agentique","Sessions & state","Iteration budgets","Workflow vs agent"],
+ r:"Workflow if the path is known; agent if it depends on the findings.",
+ l:"The central decision rule of domain D1 (27% ⚠). S4 is the multi-agent extension.",dom:"D1"},
+{n:4,t:"Architecture multi-agents",c:["Orchestrateur-routeur","Subagents & context isolation","Consensus","Fan-out & reprise","Human in the loop"],
+ r:"We cut to isolate contexts, not to look pretty on a diagram.",
+ l:"Heart of domain D1. The final project (S10) was born here: the architecture defended today started in S4.",dom:"D1"},
+{n:5,t:"MCP en profondeur",c:["Outils / ressources / prompts","Transports stdio & HTTP","Authentification","Task-oriented granularity"],
+ r:"MCP standardizes the connection; the quality of the descriptions remains your job.",
+ l:"Generalizes S2 at the ecosystem level. Used by S6 (MCP servers in Claude Code).",dom:"D2"},
+{n:6,t:"Claude Code & CI/CD",c:["CLAUDE.md","Commandes slash","Mode plan","Headless & CI","Team permissions"],
+ r:"CLAUDE.md is an instruction; settings.json is a guarantee.",
+ l:"Entire D3 domain (20% ⚠). The deposit/guarantee distinction also permeates D1 (approvals) and D5 (validations).",dom:"D3"},
+{n:7,t:"Advanced prompt engineering",c:["Chain of Thought","Few-shot & cas limites","Prefill + stop_sequences","Prompt chains","Evaluations & A/B"],
+ r:"A prompt is a software component: versioned, tested, measured.",
+ l:"Domain D4 with S1. The evaluation harness constructed here serves criterion 5 of the final project.",dom:"D4"},
+{n:8,t:"Context, reliability & provenance",c:["Compaction","Prompt cache ⚠","Anti-hallucination","Backoff & jitter","Provenance logging"],
+ r:"Context is a managed resource. Confidence is journalized.",
+ l:"Domain D5. Closes the production loop: everything that S1–S7 builds must survive in reality.",dom:"D5"},
+{n:9,t:"Certification scenarios",c:["Format d'examen ⚠","8 scenarios","Grille cause racine / moindre effort / garantie","Weighted revision plan"],
+ r:"Think like the questioner: root cause, least effort, guaranteed.",
+ l:"Assembles S1–S8 from the exact examination angle. Today's simulator applies its method.",dom:"Tous"},
+{n:10,t:"Examen blanc & projet final — capstone",c:["30 questions in real conditions","Soutenance /100","Readiness Radar","Decision: reserve or revise"],
+ r:"An architecture that cannot be defended in 4 minutes is not understood.",
+ l:"End of the route. The rest: weekly practice, monthly monitoring (API changelog, Claude Code, MCP spec ⚠), certification.",dom:"Tous"}
 ];
 (function(){
   const box=document.getElementById('journeyList');

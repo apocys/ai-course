@@ -289,7 +289,7 @@
 <!-- ============ PANEL 1 : CARTE ============ -->
 <section class="panel active" id="panel-map">
   <h2>🗺 The AI ​​world map</h2>
-  <p class="lead">AI is already working across the planet.<strong>Click on each point</strong>to discover 3 real examples in this sector. Objective: visit the 8 stops!</p>
+  <p class="lead">AI is already working across the planet. <strong>Click on each point </strong> to discover 3 real examples in this sector. Objective: visit the 8 stops!</p>
 
   <div class="map-progress" id="mapProgress">Stopovers visited: 0/8</div>
 
@@ -321,14 +321,14 @@
 
   <div class="card" id="mapDone" style="display:none; border: 3px solid var(--teal); background: var(--mint);">
     <h3>🏆 Complete world tour!</h3>
-    <p>You have visited all 8 stops. Did you notice?<strong>Everywhere, the same pattern:</strong>the AI ​​processes the repetitive, the massive and the rapid… and the human keeps the context, the emotion and the decision. Now switch to the tab<strong>🛠 Design your AI</strong>to create yours!</p>
+    <p>You have visited all 8 stops. Did you notice? <strong>Everywhere, the same pattern:</strong> the AI ​​processes the repetitive, the massive and the rapid… and the human keeps the context, the emotion and the decision. Now switch to the tab <strong>🛠 Design your AI </strong> to create yours!</p>
   </div>
 </section>
 
 <!-- ============ PANEL 2 : DESIGN TON IA ============ -->
 <section class="panel" id="panel-lab">
   <h2>🛠 Design your AI</h2>
-  <p class="lead">AI application creators always follow the same recipe:<strong>a problem → data → a method → ​​a result</strong>. It's your turn: assemble your AI and see if it works!</p>
+  <p class="lead">AI application creators always follow the same recipe: <strong>a problem → data → a method → ​​a result </strong>. It's your turn: assemble your AI and see if it works!</p>
 
   <div class="steps">
     <div class="step-dot" id="sd1">1️⃣ Problem</div>
@@ -344,7 +344,7 @@
 
   <div class="card" id="labStep2" style="display:none;">
     <h3>Step 2 — What data to learn from?</h3>
-    <p style="font-size:0.9rem;color:#5a6673;">Reminder: an AI learns from<strong>examples</strong>. Choose the data that is most useful for your problem.</p>
+    <p style="font-size:0.9rem;color:#5a6673;">Reminder: an AI learns from <strong>examples </strong>. Choose the data that is most useful for your problem.</p>
     <div class="choice-grid" id="dataGrid"></div>
   </div>
 
@@ -363,14 +363,17 @@
 <!-- ============ PANEL 3 : IMPACT-MÈTRE ============ -->
 <section class="panel" id="panel-impact">
   <h2>⚖ The impact meter</h2>
-  <p class="lead">For each task, place the cursor: is this the kingdom of<strong style="color:var(--teal)">AI</strong>(repetitive, massive, rapid) or that of<strong style="color:var(--amber)">the human</strong>(context, emotion, unpublished)? Then click “Check” and compare with the experts’ opinions.</p>
+  <p class="lead">For each task, place the cursor: is this the kingdom of <strong style="color:var(--teal)">AI </strong> (repetitive, massive, rapid) or that of <strong style="color:var(--amber)">the human </strong> (context, emotion, unpublished)? Then click “Check” and compare with the experts’ opinions.</p>
   <div id="impactList"></div>
   <div class="impact-score" id="impactScore"></div>
 </section>
 
 </main>
 
-<footer>Applied AI — Session 7 ·<span>Yann Isola</span>· Works 100% offline 🎭<br>“AI assists. Humans decide. »</footer>
+<footer>
+  Applied AI — Session 7 · <span>Yann Isola</span> · Works 100% offline 🎭<br>
+  “AI assists. Humans decide. »
+</footer>
 
 <script>
 /* ================= Onglets ================= */
@@ -388,51 +391,51 @@ document.querySelectorAll('nav.tabs button').forEach(btn => {
 const SECTORS = [
   { id:'sante', ico:'🏥', name:'Santé', x:190, y:140,
     ex:[
-      ['Détection de cancers sur des radios', "L'IA a appris sur des centaines de milliers de radios étiquetées par des médecins. Elle signale les zones suspectes — le médecin décide toujours."],
-      ['AlphaFold et la découverte de médicaments', "Ce système a prédit la forme 3D de plus de 200 millions de protéines — un casse-tête vieux de 50 ans, résolu. Prix Nobel de chimie 2024. Il accélère la recherche de médicaments dans le monde entier."],
-      ['Montres connectées et suivi de patients', "Détection d'anomalies du rythme cardiaque, alerte de l'équipe soignante avant une dégradation, détection de chutes chez les personnes âgées."]
+      ["Detection of cancers on x-rays", "The AI ​​learned on hundreds of thousands of X-rays labeled by doctors. She points out suspicious areas — the doctor always decides."],
+      ["AlphaFold and drug discovery", "This system predicted the 3D shape of more than 200 million proteins — a 50-year-old puzzle, solved. Nobel Prize in Chemistry 2024. It accelerates drug research around the world."],
+      ["Connected watches and patient monitoring", "Detection of heart rhythm abnormalities, alert of the healthcare team before a deterioration, detection of falls in the elderly."]
     ]},
   { id:'transport', ico:'🚗', name:'Transports', x:495, y:105,
     ex:[
-      ['Voitures autonomes (niveaux 1 à 5)', "Niveau 1 : simple assistance. Niveau 5 : conduite totale partout — il n'existe pas encore ! Les « autopilotes » actuels sont surtout de niveau 2 : l'humain reste responsable."],
-      ['Waze et les feux intelligents', "Des millions de téléphones envoient leur vitesse en temps réel : l'IA en déduit les bouchons et recalcule les itinéraires. Chaque conducteur est un capteur !"],
-      ['Livraison par drones', "Zipline livre du sang et des vaccins par drone au Rwanda et au Ghana depuis 2016 — dans des zones difficiles d'accès. Encore limité ailleurs (réglementation, sécurité, météo)."]
+      ["Self-driving cars (levels 1 to 5)", "Level 1: simple assistance. Level 5: total driving everywhere — it doesn't exist yet! Current “autopilots” are mainly level 2: the human remains responsible."],
+      ["Waze and smart lights", "Millions of phones send their speed in real time: AI deduces traffic jams and recalculates routes. Each driver is a sensor!"],
+      ["Delivery by drones", "Zipline has been delivering blood and vaccines by drone to Rwanda and Ghana since 2016 — in hard-to-reach areas. Still limited elsewhere (regulations, safety, weather)."]
     ]},
   { id:'education', ico:'🎓', name:'Éducation', x:520, y:210,
     ex:[
-      ['Tutorat personnalisé', "Un « prof particulier » IA disponible 24h/24, qui réexplique sans jamais s'agacer et adapte son niveau à l'élève. Le luxe du cours particulier, pour tous."],
-      ['Correction automatique', "QCM corrigés instantanément, aide à la correction de rédactions. Le professeur gagne du temps sur le répétitif — et le réinvestit dans l'humain."],
-      ["Détection des difficultés d'apprentissage", "En analysant les réponses, l'IA repère TÔT qu'un élève bloque sur une notion précise (ex : les fractions) et alerte l'enseignant avant que le retard s'installe."]
+      ["Personalized tutoring", "An AI “private teacher” available 24 hours a day, who re-explains without ever getting annoyed and adapts his level to the student. The luxury of private lessons, for everyone."],
+      ['Correction automatique', "MCQs corrected instantly, help in correcting essays. The teacher saves time on the repetitive — and reinvests it in the human."],
+      ["Detection of learning difficulties", "By analyzing the responses, the AI ​​identifies EARLY that a student is stuck on a specific concept (e.g. fractions) and alerts the teacher before the delay sets in."]
     ]},
   { id:'agriculture', ico:'🌾', name:'Agriculture', x:250, y:340,
     ex:[
-      ['Drones qui surveillent les cultures', "Ils photographient les champs, l'IA analyse : ici il manque d'eau, là une zone jaunit. L'agriculteur agit exactement où il faut — moins d'eau, moins de pesticides."],
-      ['Prédiction des récoltes', "Météo + état des sols + images satellite : l'IA estime la récolte à l'avance. Utile pour planifier, vendre au bon moment et anticiper les pénuries."],
-      ['Détection des maladies des plantes', "Une photo de feuille malade avec un simple téléphone → diagnostic par l'IA. Précieux dans les régions sans agronome à des kilomètres à la ronde."]
+      ["Drones that monitor crops", "They photograph the fields, the AI ​​analyzes: here there is a lack of water, there an area is turning yellow. The farmer acts exactly where it is needed — less water, fewer pesticides."],
+      ["Harvest prediction", "Weather + soil condition + satellite images: AI estimates the harvest in advance. Useful for planning, selling at the right time and anticipating shortages."],
+      ["Plant disease detection", "A photo of a sick leaf with a simple phone → AI diagnosis. Valuable in regions without an agronomist for miles around."]
     ]},
   { id:'divertissement', ico:'🎬', name:'Divertissement', x:700, y:150,
     ex:[
-      ['Recommandations Netflix / Spotify / TikTok', "L'IA observe ce que vous regardez, aimez, passez… et prédit ce qui vous plaira. Pratique — mais attention aux bulles de filtre (session 6) !"],
-      ['Jeux vidéo', "Personnages non-joueurs plus malins, difficulté qui s'adapte à vous, et même des mondes, textures et dialogues générés par IA."],
-      ['Effets spéciaux au cinéma', "Rajeunissement d'acteurs, foules numériques, doublages où les lèvres suivent la nouvelle langue. Spectaculaire — et parfois proche du deepfake, d'où les débats."]
+      ['Recommandations Netflix / Spotify / TikTok', "The AI ​​observes what you watch, like, spend... and predicts what you will like. Practical — but watch out for filter bubbles (session 6)!"],
+      ["Video games", "Smarter non-player characters, difficulty that adapts to you, and even AI-generated worlds, textures and dialogue."],
+      ["Special effects in cinema", "Rejuvenation of actors, digital crowds, dubbing where the lips follow the new language. Spectacular — and sometimes close to deepfake, hence the debates."]
     ]},
   { id:'science', ico:'🔬', name:'Science', x:820, y:255,
     ex:[
-      ['Nouvelles molécules et matériaux', "L'IA propose des candidats pour de meilleures batteries ou des panneaux solaires plus efficaces — les chercheurs ne testent que les plus prometteurs."],
-      ['Analyse du changement climatique', "L'IA digère des montagnes de données (satellites, océans, atmosphère) pour affiner les modèles climatiques et mieux prévoir les événements extrêmes."],
-      ['Exploration spatiale', "Tri automatique de millions d'images de télescopes (des exoplanètes ont été trouvées dans des données déjà examinées par des humains !), rovers martiens qui choisissent leur trajet."]
+      ["New molecules and materials", "AI suggests candidates for better batteries or more efficient solar panels — researchers only test the most promising ones."],
+      ["Climate change analysis", "AI digests mountains of data (satellites, oceans, atmosphere) to refine climate models and better predict extreme events."],
+      ['Exploration spatiale', "Automatic sorting of millions of images from telescopes (exoplanets have been found in data already examined by humans!), Martian rovers which choose their route."]
     ]},
   { id:'finance', ico:'💰', name:'Finance', x:465, y:118,
     ex:[
-      ['Détection de fraude', "L'IA connaît VOS habitudes de paiement. Une opération inhabituelle (montant, pays, heure) est repérée en quelques millisecondes. L'une des plus anciennes applications de l'IA !"],
-      ['Trading algorithmique', "Une grande partie des ordres en bourse est passée par des programmes, en fractions de seconde. Revers : des « krachs éclair » quand les algos s'emballent. Vitesse ≠ sagesse."],
-      ['Chatbots bancaires', "Réponses 24h/24 aux questions simples (« quel est mon solde ? »). Utile pour le répétitif, frustrant pour le compliqué — d'où le bouton « parler à un conseiller »."]
+      ["Fraud detection", "AI knows YOUR payment habits. An unusual transaction (amount, country, time) is detected within a few milliseconds. One of the oldest applications of AI!"],
+      ['Trading algorithmique', "A large part of stock market orders are placed by programs, in fractions of a second. Reverse: “flash crashes” when the algorithms run out of control. Speed ​​≠ wisdom."],
+      ['Chatbots bancaires', "24/7 answers to simple questions (“what is my balance?”). Useful for the repetitive, frustrating for the complicated — hence the “talk to an advisor” button."]
     ]},
   { id:'environnement', ico:'🌍', name:'Environnement', x:600, y:320,
     ex:[
-      ['Surveillance de la déforestation', "Les satellites photographient les forêts en continu ; l'IA compare les images et alerte quasi en temps réel quand des arbres disparaissent. Avant : des mois de retard."],
-      ['Prévisions météo améliorées', "Les modèles d'IA récents prédisent la météo à 10 jours plus vite — et souvent mieux — que les superordinateurs classiques. Mieux anticiper les cyclones sauve des vies."],
-      ['Optimisation énergétique', "L'IA ajuste le refroidissement des data centers (−40 % d'énergie chez Google), équilibre les réseaux électriques et intègre mieux solaire et éolien. Nuance : l'IA consomme aussi beaucoup d'énergie elle-même !"]
+      ["Deforestation Monitoring", "Satellites photograph forests continuously; AI compares images and alerts in near real time when trees disappear. Before: months late."],
+      ["Improved weather forecast", "Recent AI models predict the 10-day weather faster — and often better — than traditional supercomputers. Better anticipation of cyclones saves lives."],
+      ["Energy optimization", "AI adjusts the cooling of data centers (−40% energy at Google), balances electrical networks and better integrates solar and wind power. Nuance: AI also consumes a lot of energy itself!"]
     ]}
 ];
 
@@ -456,7 +459,7 @@ SECTORS.forEach(s => {
   d.className = 'card sector-detail';
   d.id = 'det-' + s.id;
   d.innerHTML = `
-    <div class="sector-head"><span class="ico">${s.ico}</span><h3>${s.name} — 3 exemples réels</h3></div>
+    <div class="sector-head"><span class="ico">${s.ico}</span><h3>${s.name} — 3 real examples</h3></div>
     ${s.ex.map(e => `<div class="example"><strong>${e[0]}</strong><span class="why">${e[1]}</span></div>`).join('')}`;
   detailsBox.appendChild(d);
 });
@@ -468,32 +471,32 @@ function openSector(id) {
   det.scrollIntoView({behavior:'smooth', block:'nearest'});
   document.querySelector(`.sector-pin[data-id="${id}"]`).classList.add('visited');
   visited.add(id);
-  document.getElementById('mapProgress').textContent = `Escales visitées : ${visited.size} / 8`;
+  document.getElementById('mapProgress').textContent = `Stopovers visited: ${visited.size} / 8`;
   if (visited.size === 8) document.getElementById('mapDone').style.display = 'block';
 }
 
 /* ================= Design ton IA ================= */
 const PROBLEMS = [
-  { id:'plante', ico:'🍃', t:'Maladies des plantes', d:"Aider les agriculteurs à identifier une maladie à partir d'une feuille", data:'images', meth:'vision',
-    win:"Votre appli « FeuilleDoc » fonctionne ! L'agriculteur photographie une feuille, votre IA (entraînée sur des milliers de photos de feuilles malades) identifie la maladie et suggère un traitement. C'est exactement le principe d'applis réelles utilisées dans le monde entier. 🌾" },
-  { id:'trafic', ico:'🚦', t:'Bouchons en ville', d:"Prévoir les embouteillages et proposer de meilleurs itinéraires", data:'capteurs', meth:'prediction',
-    win:"Votre appli « FluidVille » fonctionne ! Les positions et vitesses de milliers de véhicules alimentent votre IA, qui apprend les motifs du trafic et prédit les bouchons avant qu'ils se forment. C'est le principe de Waze et Google Maps. 🚗" },
-  { id:'soustitres', ico:'💬', t:'Sous-titres automatiques', d:"Sous-titrer les vidéos pour les personnes sourdes et malentendantes", data:'audio', meth:'vocal',
-    win:"Votre appli « SousTitrePro » fonctionne ! Entraînée sur d'énormes quantités d'enregistrements audio accompagnés de leur transcription, votre IA convertit la parole en texte en direct. C'est le principe des sous-titres YouTube — et un vrai outil d'accessibilité. 💚" },
-  { id:'fraude', ico:'🛡', t:'Fraude bancaire', d:"Repérer les paiements suspects avant qu'il soit trop tard", data:'historique', meth:'prediction',
-    win:"Votre appli « GardeFou » fonctionne ! En apprenant les habitudes de paiement de chaque client (montants, lieux, horaires), votre IA repère en quelques millisecondes l'opération qui « ne ressemble pas » au client. C'est ce que font les banques depuis des années. 💰" }
+  { id:'plante', ico:'🍃', t:"Plant diseases", d:"Helping farmers identify a disease from a leaf", data:'images', meth:'vision',
+    win:"Your “FeuilleDoc” app works! The farmer photographs a leaf, your AI (trained on thousands of photos of diseased leaves) identifies the disease and suggests treatment. This is exactly the principle of real apps used all over the world. 🌾" },
+  { id:'trafic', ico:'🚦', t:'Bouchons en ville', d:"Predict traffic jams and suggest better routes", data:'capteurs', meth:'prediction',
+    win:"Your “FluidVille” app works! The locations and speeds of thousands of vehicles feed your AI, which learns traffic patterns and predicts traffic jams before they form. This is the principle of Waze and Google Maps. 🚗" },
+  { id:'soustitres', ico:'💬', t:'Sous-titres automatiques', d:"Subtitle videos for deaf and hard of hearing people", data:'audio', meth:'vocal',
+    win:"Your “SousTitrePro” app works! Trained on huge quantities of audio recordings along with their transcription, your AI converts speech into live text. This is the principle of YouTube subtitles — and a real accessibility tool. 💚" },
+  { id:'fraude', ico:'🛡', t:'Fraude bancaire', d:"Spot suspicious payments before it's too late", data:'historique', meth:'prediction',
+    win:"Your “GardeFou” app works! By learning the payment habits of each customer (amounts, locations, times), your AI identifies in a few milliseconds the transaction that “does not look like” the customer. This is what banks have been doing for years. 💰" }
 ];
 const DATAS = [
-  { id:'images', ico:'📸', t:'Des photos étiquetées', d:'Des milliers d\'images avec leur description (ex : « feuille malade / saine »)' },
-  { id:'audio', ico:'🎙', t:'Des enregistrements audio', d:'Des heures de parole accompagnées de leur texte exact' },
-  { id:'capteurs', ico:'📡', t:'Des données de capteurs en temps réel', d:'Positions, vitesses, mesures envoyées par des milliers d\'appareils' },
-  { id:'historique', ico:'📊', t:'Des historiques de comportement', d:'Des millions d\'opérations passées, normales et anormales' }
+  { id:'images', ico:'📸', t:"Labeled photos", d:"Thousands of images with their description (e.g. “sick/healthy leaf”)" },
+  { id:'audio', ico:'🎙', t:"Audio recordings", d:"Hours of speech accompanied by their exact text" },
+  { id:'capteurs', ico:'📡', t:"Real-time sensor data", d:"Positions, speeds, measurements sent by thousands of devices" },
+  { id:'historique', ico:'📊', t:"Behavior histories", d:"Millions of past operations, normal and abnormal" }
 ];
 const METHS = [
-  { id:'vision', ico:'👁', t:'Vision par ordinateur', d:'L\'IA apprend à reconnaître des motifs dans des images' },
-  { id:'vocal', ico:'👂', t:'Reconnaissance vocale', d:'L\'IA transforme la parole en texte' },
-  { id:'prediction', ico:'🔮', t:'Prédiction sur données', d:'L\'IA apprend les motifs du passé pour prévoir ou détecter des anomalies' },
-  { id:'generation', ico:'✍', t:'Génération de texte', d:'L\'IA rédige des réponses (type chatbot)' }
+  { id:'vision', ico:'👁', t:"Computer vision", d:"AI learns to recognize patterns in images" },
+  { id:'vocal', ico:'👂', t:'Reconnaissance vocale', d:"AI transforms speech into text" },
+  { id:'prediction', ico:'🔮', t:"Prediction on data", d:"AI learns past patterns to predict or detect anomalies" },
+  { id:'generation', ico:'✍', t:"Text generation", d:"AI writes responses (chatbot type)" }
 ];
 
 let labState = { prob:null, data:null, meth:null };
@@ -553,20 +556,20 @@ function showLabResult() {
   const dName = DATAS.find(x => x.id === labState.data).t;
   const mName = METHS.find(x => x.id === labState.meth).t;
   const recap = `
-    <p class="recap-line">🎯 Problème : <b>${p.t}</b></p>
-    <p class="recap-line">📦 Données choisies : <b>${dName}</b></p>
-    <p class="recap-line">⚙ Méthode choisie : <b>${mName}</b></p><br>`;
+    <p class="recap-line">🎯 Problem: <b>${p.t}</b></p>
+<p class="recap-line">📦 Selected data: <b>${dName}</b></p>
+<p class="recap-line">⚙ Selected method: <b>${mName}</b></p><br>`;
   if (dOk && mOk) {
     res.className = 'lab-result show win';
-    res.innerHTML = `<h3>🎉 Ça marche ! Votre IA est née !</h3>${recap}<p>${p.win}</p>
-      <p style="margin-top:0.6rem;"><strong>Et n'oubliez pas :</strong> dans la vraie vie, un humain garde toujours la décision finale. 😉</p>`;
+    res.innerHTML = `<h3>🎉 It works! Your AI is born!</h3>${recap}<p>${p.win}</p>
+<p style="margin-top:0.6rem;"><strong>And don't forget:</strong> in real life, a human always keeps the final decision. 😉</p>`;
   } else {
     let why = '';
-    if (!dOk) why += `<p>❌ <strong>Problème de données :</strong> pour « ${p.t} », il fallait <strong>${DATAS.find(x=>x.id===p.data).t.toLowerCase()}</strong>. Une IA n'apprend QUE ce que ses données lui montrent — avec les mauvais exemples, elle n'apprend rien d'utile. C'est la règle « données d'abord » de la session 3 !</p>`;
-    if (!mOk) why += `<p>❌ <strong>Problème de méthode :</strong> « ${mName} » n'est pas adaptée ici. Pour « ${p.t} », la bonne approche est <strong>${METHS.find(x=>x.id===p.meth).t.toLowerCase()}</strong>.</p>`;
+    if (!dOk) why += `<p>❌ <strong>Data issue:</strong> for “ ${p.t} ”, it was necessary <strong>${DATAS.find(x=>x.id===p.data).t.toLowerCase()}</strong>. An AI ONLY learns what its data shows it — with bad examples, it learns nothing useful. This is the “data first” rule of session 3!</p>`;
+    if (!mOk) why += `<p>❌ <strong>Method problem:</strong> « ${mName} » is not suitable here. For " ${p.t} ", the correct approach is <strong>${METHS.find(x=>x.id===p.meth).t.toLowerCase()}</strong>.</p>`;
     res.className = 'lab-result show fail';
-    res.innerHTML = `<h3>💥 Oups… votre IA ne fonctionne pas (encore) !</h3>${recap}${why}
-      <p style="margin-top:0.6rem;">Pas grave — les vrais ingénieurs se trompent aussi, puis recommencent. Cliquez sur « Créer une autre IA » ! 💪</p>`;
+    res.innerHTML = `<h3>💥 Oops… your AI is not working (yet)!</h3>${recap}${why}
+      <p style="margin-top:0.6rem;">No big deal — real engineers make mistakes too, then start again. Click “Create another AI”! 💪</p>`;
   }
   document.getElementById('labReset').style.display = 'inline-block';
   res.scrollIntoView({behavior:'smooth', block:'nearest'});
@@ -577,26 +580,26 @@ labInit();
 
 /* ================= Impact-mètre ================= */
 const IMPACT_TASKS = [
-  { t:'📸 Analyser 10 000 radios en une journée sans fatiguer', expert:8,
-    exp:"Royaume de l'IA : massif, répétitif, rapide. Elle garde la même attention à la 10 000ᵉ image. (Le médecin valide ensuite les cas signalés !)" },
-  { t:'🤝 Consoler un patient qui vient d\'apprendre une mauvaise nouvelle', expert:95,
-    exp:"Royaume de l'humain : empathie réelle, présence, histoire personnelle. Une IA peut aligner des mots gentils — elle ne ressent rien." },
-  { t:'⛅ Prévoir la météo à 10 jours', expert:15,
-    exp:"L'IA excelle : montagnes de données, motifs à repérer. Les modèles d'IA récents rivalisent avec les superordinateurs. L'humain météorologue garde l'interprétation des cas ambigus." },
-  { t:'🚧 Conduire dans une rue en travaux où un agent fait des gestes', expert:85,
-    exp:"L'imprévu et le contexte : le point faible de l'IA. Comprendre un geste humain improvisé dans une situation jamais vue — l'humain gagne haut la main." },
-  { t:'🛡 Repérer 1 paiement frauduleux parmi 10 millions', expert:10,
-    exp:"Massif + rapide = IA. Aucun humain ne peut vérifier des millions d'opérations en temps réel. (Le conseiller humain gère ensuite le client, avec tact.)" },
-  { t:'✍ Écrire un poème sincère sur sa propre grand-mère', expert:88,
-    exp:"L'IA peut produire un poème correct… mais « sincère » suppose des souvenirs vécus et des émotions réelles. La sincérité ne se calcule pas." },
-  { t:'🌳 Surveiller toutes les forêts du monde en continu', expert:12,
-    exp:"Échelle planétaire, images satellite en continu : seule une IA peut suivre. L'humain décide ensuite quoi faire des alertes (protection, sanctions, politiques)." },
-  { t:'🎨 Inventer un genre artistique totalement nouveau', expert:90,
-    exp:"L'IA recombine brillamment ce qui existe déjà dans ses données. Créer un genre que personne n'a jamais vu — l'étincelle de l'inédit — reste humaine." },
-  { t:'🎓 Corriger 500 QCM en une minute', expert:5,
-    exp:"Répétitif et mécanique : l'IA (ou même un simple programme) est imbattable. Le professeur réinvestit ce temps dans l'accompagnement des élèves." },
-  { t:'⚖ Décider seule d\'un traitement médical', expert:92,
-    exp:"Piège ! L'IA peut aider au diagnostic, mais la DÉCISION médicale doit rester humaine : responsabilité, cas rares, dialogue avec le patient. L'IA assiste — le médecin décide." }
+  { t:"📸 Analyze 10,000 radios in one day without tiring", expert:8,
+    exp:"Realm of AI: massive, repetitive, fast. She keeps the same attention to the 10,000th image. (The doctor then validates the reported cases!)" },
+  { t:"🤝 Console a patient who has just heard bad news", expert:95,
+    exp:"Realm of the human: real empathy, presence, personal history. An AI can line up kind words — it feels nothing." },
+  { t:"⛅ Forecast the weather for 10 days", expert:15,
+    exp:"AI excels: mountains of data, patterns to spot. Recent AI models rival supercomputers. The human meteorologist keeps the interpretation of cases ambiguous." },
+  { t:"🚧 Driving on a street under construction where an officer is gesturing", expert:85,
+    exp:"The unexpected and the context: the weak point of AI. Understanding an improvised human gesture in a never-before-seen situation — the human wins hands down." },
+  { t:"🛡 Spot 1 fraudulent payment among 10 million", expert:10,
+    exp:"Massive + fast = AI. No human can verify millions of transactions in real time. (The human advisor then handles the client, tactfully.)" },
+  { t:"✍ Write a heartfelt poem about your own grandmother", expert:88,
+    exp:"AI can produce a decent poem… but “sincere” implies lived memories and real emotions. Sincerity cannot be calculated." },
+  { t:"🌳 Monitor all the world's forests continuously", expert:12,
+    exp:"Planetary scale, continuous satellite images: only AI can follow. The human then decides what to do with the alerts (protection, sanctions, policies)." },
+  { t:"🎨 Invent a completely new artistic genre", expert:90,
+    exp:"AI brilliantly recombines what already exists in its data. Creating a genre that no one has ever seen — the spark of the unprecedented — remains human." },
+  { t:"🎓 Correct 500 MCQs in one minute", expert:5,
+    exp:"Repetitive and mechanical: AI (or even a simple program) is unbeatable. The teacher reinvests this time in supporting the students." },
+  { t:"⚖ Decide on medical treatment alone", expert:92,
+    exp:"Trap ! AI can help with diagnosis, but medical DECISION must remain human: responsibility, rare cases, dialogue with the patient. AI assists — the doctor decides." }
 ];
 
 const impactList = document.getElementById('impactList');
@@ -610,10 +613,10 @@ IMPACT_TASKS.forEach((task, i) => {
     <div class="slider-row">
       <span class="end left">🤖 L'IA<br>excelle</span>
       <input type="range" min="0" max="100" value="50" id="sl${i}">
-      <span class="end right">🧑 L'humain<br>irremplaçable</span>
-    </div>
-    <div style="text-align:center;"><button class="btn" id="ck${i}" style="margin-top:0.6rem;padding:0.45rem 1.2rem;font-size:0.9rem;">Vérifier</button></div>
-    <div class="impact-feedback" id="fb${i}"></div>`;
+<span class="end right">🧑 Human<br>irreplaceable</span>
+</div>
+<div style="text-align:center;"><button class="btn" id="ck${i}" style="margin-top:0.6rem;padding:0.45rem 1.2rem;font-size:0.9rem;">Check</button></div>
+<div class="impact-feedback" id="fb${i}"></div>`;
   impactList.appendChild(div);
 
   div.querySelector('#ck' + i).addEventListener('click', () => {
@@ -628,15 +631,15 @@ IMPACT_TASKS.forEach((task, i) => {
     if (diff <= 25) {
       impactGood++;
       fb.className = 'impact-feedback show good';
-      fb.innerHTML = `✅ <strong>Bien vu !</strong> (les experts placent le curseur vers ${task.expert}/100 côté humain)<br>${task.exp}`;
+      fb.innerHTML = `✅ <strong>Good point!</strong> (experts place the cursor towards ${task.expert}/100 human side)<br>${task.exp}`;
     } else {
       fb.className = 'impact-feedback show far';
-      fb.innerHTML = `🤔 <strong>Pas tout à fait…</strong> les experts placent le curseur vers ${task.expert}/100 côté humain.<br>${task.exp}`;
+      fb.innerHTML = `🤔 <strong>Not quite…</strong> the experts place the cursor towards ${task.expert}/100 human side.<br>${task.exp}`;
     }
     if (impactChecked === IMPACT_TASKS.length) {
-      const msg = impactGood >= 8 ? '🏆 Excellent ! Vous savez exactement où l\'IA aide et où l\'humain reste roi.'
-                : impactGood >= 5 ? '💪 Bon sens du placement ! Relisez les cas ratés — souvent, ce sont les pièges « émotion » ou « décision ».'
-                : '📚 Refaites un tour de la carte de l\'IA, puis retentez : le motif « répétitif → IA, émotion/inédit → humain » va s\'installer.';
+      const msg = impactGood >= 8 ? "🏆 Excellent! You know exactly where AI helps and where humans remain king."
+                : impactGood >= 5 ? "💪 Good sense of placement! Reread the failed cases — often, these are the “emotion” or “decision” traps."
+                : "📚 Take another look at the AI ​​map, then try again: the “repetitive → AI, emotion/unprecedented → human” pattern will set in.";
       document.getElementById('impactScore').innerHTML = `Score : ${impactGood} / ${IMPACT_TASKS.length} — ${msg}`;
     }
   });

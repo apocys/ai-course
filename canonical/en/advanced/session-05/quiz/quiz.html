@@ -124,7 +124,10 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Applied AI — Advanced Level — Session 5</h1>
 <h1>Validation quiz: MCP in depth</h1>
-<p><strong>Instructor:</strong>Yann Isola<strong>Format:</strong>10 MCQs (multiple choice questions) — only one correct answer per question.<strong>Recommended passing threshold:</strong>8/10 (certification level).<strong>Duration :</strong>15 mins.</p>
+<p><strong>Instructor:</strong> Yann Isola
+<strong>Format:</strong> 10 MCQs (multiple choice questions) — only one correct answer per question.
+<strong>Recommended passing threshold:</strong> 8/10 (certification level).
+<strong>Duration :</strong> 15 mins.</p>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="B">
   <h3>Question 1 — In MCP architecture, what is the relationship between clients and servers?</h3>
@@ -152,7 +155,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>1:1 isolation is a deliberate security choice: each server is a separate process with its dedicated client; only the host has the overview. (A describes the role of the host, not the client; C is explicitly prohibited by the security model; D confuses stdio-subprocess with process merging.)</p>
+    <p><strong>Answer: B.</strong> 1:1 isolation is a deliberate security choice: each server is a separate process with its dedicated client; only the host has the overview. (A describes the role of the host, not the client; C is explicitly prohibited by the security model; D confuses stdio-subprocess with process merging.)</p>
 
   </div>
 </div>
@@ -182,12 +185,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>All MCP messages are JSON-RPC 2.0: requests (with<code>id</code>), responses (even<code>id</code>, <code>result</code>Or<code>error</code>) and notifications (without<code>id</code>).</p>
+    <p><strong>Answer: C.</strong> All MCP messages are JSON-RPC 2.0: requests (with <code>id </code>), responses (even <code>id </code>, <code>result </code> Or <code>error </code>) and notifications (without <code>id </code>).</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="3" data-answer="B">
-  <h3>Question 3 — A developer adds<code>print(&quot;étape 2 OK&quot;)</code>in its MCP server in stdio transport, to debug. Consequence?</h3>
+  <h3>Question 3 — A developer adds <code>print(&quot;étape 2 OK&quot;)</code> in its MCP server in stdio transport, to debug. Consequence?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -212,7 +215,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>In stdio, stdout is reserved for the JSON-RPC stream (one JSON message per line). Any parasitic writing corrupts it. stderr remains available for logging.</p>
+    <p><strong>Answer: B.</strong> In stdio, stdout is reserved for the JSON-RPC stream (one JSON message per line). Any parasitic writing corrupts it. stderr remains available for logging.</p>
 
   </div>
 </div>
@@ -242,7 +245,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Streamable HTTP is the common remote transport: POST to a single endpoint, response stream possible, sessions via<code>Mcp-Session-Id</code>, standard web authentication. SSE alone is depreciated (trap B). stdio (A) is reserved for single-user local.</p>
+    <p><strong>Answer: C.</strong> Streamable HTTP is the common remote transport: POST to a single endpoint, response stream possible, sessions via <code>Mcp-Session-Id </code>, standard web authentication. SSE alone is depreciated (trap B). stdio (A) is reserved for single-user local.</p>
 
   </div>
 </div>
@@ -272,7 +275,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>This is THE discriminating criterion:<em>model-controlled</em> / <em>application-controlled</em> / <em>user-controlled</em>. D is the attractive trap: read/write is a frequent correlation, not the criterion — a search triggered by the model is a Tool even though it is reading.</p>
+    <p><strong>Answer: B.</strong> This is THE discriminating criterion: <em>model-controlled </em> / <em>application-controlled </em> / <em>user-controlled </em>. D is the attractive trap: read/write is a frequent correlation, not the criterion — a search triggered by the model is a Tool even though it is reading.</p>
 
   </div>
 </div>
@@ -302,12 +305,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Classic exam trap: “reading ⇒ Resource” is wrong. The criterion is the controller: here the model decides during the reasoning ⇒ Tool, with a JSON Schema describing the argument<code>nom</code>.</p>
+    <p><strong>Answer: C.</strong> Classic exam trap: “reading ⇒ Resource” is wrong. The criterion is the controller: here the model decides during the reasoning ⇒ Tool, with a JSON Schema describing the argument <code>nom </code>.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="7" data-answer="B">
-  <h3>Question 7 — What is the purpose of negotiating capabilities during the handshake?<code>initialize</code> ?</h3>
+  <h3>Question 7 — What is the purpose of negotiating capabilities during the handshake? <code>initialize </code> ?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -332,12 +335,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Client and server each declare their capabilities (tools, resources, prompts, subscriptions, sampling, etc.). The protocol can thus evolve: each person only uses what the other has declared. Neither encryption (A), nor authentication (D) — these come under transport.</p>
+    <p><strong>Answer: B.</strong> Client and server each declare their capabilities (tools, resources, prompts, subscriptions, sampling, etc.). The protocol can thus evolve: each person only uses what the other has declared. Neither encryption (A), nor authentication (D) — these come under transport.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="8" data-answer="C">
-  <h3>Question 8 — An MCP server exposes<code>rembourser_commande</code>. The business requirement: block any reimbursement greater than $500. Where to place this control so that it resists a prompt injection?</h3>
+  <h3>Question 8 — An MCP server exposes <code>rembourser_commande </code>. The business requirement: block any reimbursement greater than $500. Where to place this control so that it resists a prompt injection?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -362,7 +365,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Defense in depth: a check in the prompt or description (A, B) is only a suggestion, which can be bypassed if the model is manipulated. The server-side guardrail is applied mechanically. (A and B remain useful as a complement, never alone.)</p>
+    <p><strong>Answer: C.</strong> Defense in depth: a check in the prompt or description (A, B) is only a suggestion, which can be bypassed if the model is manipulated. The server-side guardrail is applied mechanically. (A and B remain useful as a complement, never alone.)</p>
 
   </div>
 </div>
@@ -373,12 +376,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q9" value="A" id="q9_A">
       <span class="quiz-letter">HAS</span>
-      <span class="quiz-text">Ask<code>resources/read</code>looping every second (polling)</span>
+      <span class="quiz-text">Ask <code>resources/read </code> looping every second (polling)</span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q9" value="B" id="q9_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Subscribe via<code>resources/subscribe</code>; the server issues<code>notifications/resources/updated</code>and the host rereads the resource</span>
+      <span class="quiz-text">Subscribe via <code>resources/subscribe </code> ; the server issues <code>notifications/resources/updated </code> and the host rereads the resource</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q9" value="C" id="q9_C">
@@ -388,16 +391,16 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q9" value="D" id="q9_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">To use<code>notifications/tools/list_changed</code></span>
+      <span class="quiz-text">To use <code>notifications/tools/list_changed </code></span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>This is the resource subscription pattern — provided that the client has declared the corresponding capacity in the handshake. A (polling) wastes; C entrusts the model with infrastructure responsibility; D is about dynamic tool registration, not resources.</p>
+    <p><strong>Answer: B.</strong> This is the resource subscription pattern — provided that the client has declared the corresponding capacity in the handshake. A (polling) wastes; C entrusts the model with infrastructure responsibility; D is about dynamic tool registration, not resources.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="10" data-answer="B">
-  <h3>Question 10 — Your client aggregates two MCP servers: one returns dates in the format<code>15/03/2026</code>, the other<code>27 Mar 2026</code>. What is good architectural practice?</h3>
+  <h3>Question 10 — Your client aggregates two MCP servers: one returns dates in the format <code>15/03/2026</code>, the other <code>27 Mar 2026</code>. What is good architectural practice?</h3>
   <h2>Scale and remediation</h2>
 <table>
 <thead>
@@ -421,7 +424,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>The most discriminating questions for the exam:</strong>Q5, Q6 (primitive controller) and Q4 (transport). Any errors on these three should trigger a focused review.</p>
+<p><strong>The most discriminating questions for the exam:</strong> Q5, Q6 (primitive controller) and Q4 (transport). Any errors on these three should trigger a focused review.</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -446,7 +449,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The standardization of heterogeneous data (dates, currencies, units) is done in code, at the border — the MCP server plays the role of anti-corruption layer. Counting on model (A) introduces silent errors (ambiguity 03/04: April 3 or March 4?); This is unrealistic with third-party servers; D degrades readability without addressing the substance.</p>
+    <p><strong>Answer: B.</strong> The standardization of heterogeneous data (dates, currencies, units) is done in code, at the border — the MCP server plays the role of anti-corruption layer. Counting on model (A) introduces silent errors (ambiguity 03/04: April 3 or March 4?); This is unrealistic with third-party servers; D degrades readability without addressing the substance.</p>
 
   </div>
 </div>

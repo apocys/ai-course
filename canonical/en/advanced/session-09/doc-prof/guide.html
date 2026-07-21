@@ -84,21 +84,24 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Trainer's Guide — Advanced Level, Session 9</h1>
 <h1>“Certification scenarios”</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Audience :</strong>Solutions architects preparing for certification<em>Claude Certified Architect</em>
-<strong>Duration :</strong>2:00 a.m. (+ 10 min recommended break halfway through)<strong>Prerequisites:</strong>Sessions 1 to 8 of the advanced level (API Claude, tool use, MCP, Claude Code, advanced prompt engineering, context&amp;reliability). This session<strong>does not present any new concept</strong>: it assembles everything that has been seen, from the exact angle of the examination.<strong>Material :</strong>interactive web page of the session (<code>webpage/index.html</code>— scenario analyzer, domain coverage tracker, timed exam simulator), projector, score sheet per participant.</p>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Audience :</strong> Solutions architects preparing for certification <em>Claude Certified Architect </em>
+<strong>Duration :</strong> 2:00 a.m. (+ 10 min recommended break halfway through)
+<strong>Prerequisites:</strong> Sessions 1 to 8 of the advanced level (API Claude, tool use, MCP, Claude Code, advanced prompt engineering, context &amp; reliability). This session <strong>does not present any new concept </strong> : it assembles everything that has been seen, from the exact angle of the examination.
+<strong>Material :</strong> interactive web page of the session (<code>webpage/index.html </code> — scenario analyzer, domain coverage tracker, timed exam simulator), projector, score sheet per participant.</p>
 <hr>
 <h2>Educational objectives</h2>
 <p>At the end of the session, each participant knows:</p>
 <ol>
-<li><strong>Describe</strong>the format of the exam: 60 questions, 90 minutes ⚠, MCQ (MCQ = Multiple Choice Questionnaire) and questions based on scenarios, success threshold 72% ⚠ (i.e. 720 on a scale of 100 to 1000), 4 scenarios drawn from 8, no penalty for a wrong answer.</li>
-<li><strong>Map</strong>the 5 areas of the exam and their weighting: Architecture&amp;agent orchestration (27%), tool design&amp;MCP integration (18%), Configuration&amp;workflows Claude Code (20%), Prompt engineering&amp;structured output (20%), Context management&amp;reliability (15%).</li>
-<li><strong>Analyze</strong>each of the 8 scenarios of the exam: identify the expected architectural decisions, the recurring pitfalls and the areas called for.</li>
-<li><strong>Apply</strong>the “root cause → least effort → guarantee required” reading grid to eliminate distractors from a certification multiple choice question.</li>
-<li><strong>Self-assess</strong>its coverage of the 5 areas and build a revision plan prioritized by weighting.</li>
-<li><strong>Manage</strong>exam time: 90 seconds per question on average ⚠, marking and second pass strategy.</li>
+<li><strong>Describe </strong> the format of the exam: 60 questions, 90 minutes ⚠, MCQ (MCQ = Multiple Choice Questionnaire) and questions based on scenarios, success threshold 72% ⚠ (i.e. 720 on a scale of 100 to 1000), 4 scenarios drawn from 8, no penalty for a wrong answer.</li>
+<li><strong>Map </strong> the 5 areas of the exam and their weighting: Architecture &amp; agent orchestration (27%), tool design &amp; MCP integration (18%), Configuration &amp; workflows Claude Code (20%), Prompt engineering &amp; structured output (20%), Context management &amp; reliability (15%).</li>
+<li><strong>Analyze </strong> each of the 8 scenarios of the exam: identify the expected architectural decisions, the recurring pitfalls and the areas called for.</li>
+<li><strong>Apply </strong> the “root cause → least effort → guarantee required” reading grid to eliminate distractors from a certification multiple choice question.</li>
+<li><strong>Self-assess </strong> its coverage of the 5 areas and build a revision plan prioritized by weighting.</li>
+<li><strong>Manage </strong> exam time: 90 seconds per question on average ⚠, marking and second pass strategy.</li>
 </ol>
 <blockquote>
-<p>⚠ <strong>Session convention:</strong>all figures marked ⚠ (exam format, number of questions, duration, threshold, weightings) are<strong>volatile</strong>. They reflect the exam guide at the time of writing. Absolute reflex: check the official Anthropic certification page before booking the exam.</p>
+<p>⚠ <strong>Session convention:</strong> all figures marked ⚠ (exam format, number of questions, duration, threshold, weightings) are <strong>volatile </strong>. They reflect the exam guide at the time of writing. Absolute reflex: check the official Anthropic certification page before booking the exam.</p>
 </blockquote>
 <hr>
 <h2>Timed plan</h2>
@@ -122,22 +125,22 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <td>Anatomy of a certification question, method of elimination</td>
 </tr>
 <tr>
-<td>2. Scenarios 1&amp;8 — Customer support&amp;agentic tools</td>
+<td>2. Scenarios 1 &amp; 8 — Customer support &amp; agentic tools</td>
 <td>20 mins</td>
 <td>Routing, escalation, preconditions, tool selection and chaining</td>
 </tr>
 <tr>
-<td>3. Scenarios 3&amp;7 — Multi-agents&amp;Conversational AI</td>
+<td>3. Scenarios 3 &amp; 7 — Multi-agents &amp; Conversational AI</td>
 <td>20 mins</td>
 <td>Coordinator/subagents, consensus, stateful sessions, memory</td>
 </tr>
 <tr>
-<td><strong>Break</strong></td>
+<td><strong>Break </strong></td>
 <td>10 mins</td>
 <td></td>
 </tr>
 <tr>
-<td>4. Scenarios 2, 4&amp;5 — Claude Code (dev, productivity, CI/CD)</td>
+<td>4. Scenarios 2, 4 &amp; 5 — Claude Code (dev, productivity, CI/CD)</td>
 <td>25 mins</td>
 <td><a href="http://CLAUDE.md">CLAUDE.md</a>, slash commands, plan mode, headless, PR review</td>
 </tr>
@@ -152,7 +155,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <td>Timed mini-exam (web page), collective correction</td>
 </tr>
 <tr>
-<td>7. Revision plan&amp;fence</td>
+<td>7. Revision plan &amp; fence</td>
 <td>5 mins</td>
 <td>Domain tracker, prioritization, review logistics</td>
 </tr>
@@ -160,7 +163,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </table>
 <hr>
 <h2>Block 0 — Opening (5 min)</h2>
-<p><strong>Tagline message:</strong>“You have eight sessions of material in your head. The exam won't ask you to recite it: it will put you in the shoes of an architect facing a dysfunctional system, with four plausible fixes — three of which are well-constructed traps. Today, we learn to think like the author of the question. »</p>
+<p><strong>Tagline message:</strong> “You have eight sessions of material in your head. The exam won't ask you to recite it: it will put you in the shoes of an architect facing a dysfunctional system, with four plausible fixes — three of which are well-constructed traps. Today, we learn to think like the author of the question. »</p>
 <h3>The format, black on white</h3>
 <p>Project and comment on this table (volatile figures ⚠):</p>
 <table>
@@ -185,11 +188,11 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 <tr>
 <td>Rating</td>
-<td>Scale 100–1000, threshold<strong>720</strong> (≈ 72 %)</td>
+<td>Scale 100–1000, threshold <strong>720</strong> (≈ 72 %)</td>
 </tr>
 <tr>
 <td>Penalty for error</td>
-<td><strong>None</strong>— answer all questions, always</td>
+<td><strong>None </strong> — answer all questions, always</td>
 </tr>
 <tr>
 <td>Scenarios</td>
@@ -199,9 +202,9 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </table>
 <p><strong>Three practical consequences to hammer home:</strong></p>
 <ol>
-<li><strong>No penalty</strong>→ we never leave a question empty. Even at random, there is a 25% chance of winning.</li>
-<li><strong>4 scenarios out of 8</strong>→ we cannot make a dead end. Each scenario must be mastered, because we don't know which ones will fall.</li>
-<li><strong>72% threshold</strong>→ we are entitled to ~16 errors out of 60. This is comfortable if the 3 heaviest areas (27 + 20 + 20 = 67% of the exam) are solid.</li>
+<li><strong>No penalty </strong> → we never leave a question empty. Even at random, there is a 25% chance of winning.</li>
+<li><strong>4 scenarios out of 8</strong> → we cannot make a dead end. Each scenario must be mastered, because we don't know which ones will fall.</li>
+<li><strong>72% threshold </strong> → we are entitled to ~16 errors out of 60. This is comfortable if the 3 heaviest areas (27 + 20 + 20 = 67% of the exam) are solid.</li>
 </ol>
 <h3>The 5 areas and their weight</h3>
 <table>
@@ -214,43 +217,43 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </thead>
 <tbody>
 <tr>
-<td>1. Architecture&amp;agent orchestration</td>
+<td>1. Architecture &amp; agent orchestration</td>
 <td>27 %</td>
 <td>~16</td>
 </tr>
 <tr>
-<td>2. Tool design&amp;MCP integration</td>
+<td>2. Tool design &amp; MCP integration</td>
 <td>18 %</td>
 <td>~11</td>
 </tr>
 <tr>
-<td>3. Setup&amp;workflows Claude Code</td>
+<td>3. Setup &amp; workflows Claude Code</td>
 <td>20 %</td>
 <td>~12</td>
 </tr>
 <tr>
-<td>4. Prompt engineering&amp;structured output</td>
+<td>4. Prompt engineering &amp; structured output</td>
 <td>20 %</td>
 <td>~12</td>
 </tr>
 <tr>
-<td>5. Context management&amp;reliability</td>
+<td>5. Context management &amp; reliability</td>
 <td>15 %</td>
 <td>~9</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Strategy point:</strong>Domain 1 weighs almost twice as much as Domain 5. An hour of review on agent orchestration “returns” statistically more than an hour on context management — but be careful, the domains intersect in the scenarios: a “customer support” question can evaluate Domain 5 (escalation).</p>
+<p><strong>Strategy point:</strong> Domain 1 weighs almost twice as much as Domain 5. An hour of review on agent orchestration “returns” statistically more than an hour on context management — but be careful, the domains intersect in the scenarios: a “customer support” question can evaluate Domain 5 (escalation).</p>
 <hr>
 <h2>Block 1 — The MCQ reading grid (10 min)</h2>
 <h3>1.1 Anatomy of a certification question</h3>
 <p>Each question follows the same skeleton:</p>
 <ol>
-<li><strong>Situation</strong>— a system in production with a measured symptom (“in 12% of cases, the agent jumps<code>get_customer</code>… ») ;</li>
-<li><strong>Question</strong>— almost always some variation of “what change is<strong>the most effective</strong>? » or “what is the<strong>first</strong>stage ? » ;</li>
-<li><strong>Four options</strong>— one correct, three distractors constructed according to identifiable recipes.</li>
+<li><strong>Situation </strong> — a system in production with a measured symptom (“in 12% of cases, the agent jumps <code>get_customer </code>… ») ;</li>
+<li><strong>Question </strong> — almost always some variation of “what change is <strong>the most effective </strong> ? » or “what is the <strong>first </strong> stage ? » ;</li>
+<li><strong>Four options </strong> — one correct, three distractors constructed according to identifiable recipes.</li>
 </ol>
-<p><strong>Emphasize the trap words in the statement:</strong>“most effective”, “the first step”, “with the least effort”, “the best”. These are not ornaments: they mean that<strong>several options may be technically valid</strong>, and which is decided by the cost/impact ratio or by the logical order of intervention.</p>
+<p><strong>Emphasize the trap words in the statement:</strong> “most effective”, “the first step”, “with the least effort”, “the best”. These are not ornaments: they mean that <strong>several options may be technically valid </strong>, and which is decided by the cost/impact ratio or by the logical order of intervention.</p>
 <h3>1.2 The four families of distractors</h3>
 <p>Have the room build this table (she saw enough questions in previous sessions to fill it):</p>
 <table>
@@ -263,22 +266,22 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </thead>
 <tbody>
 <tr>
-<td><strong>The magic prompt</strong></td>
+<td><strong>The magic prompt </strong></td>
 <td>Solve by prompt which requires a deterministic guarantee</td>
 <td>“Improve the prompt system” in the face of a critical business rule</td>
 </tr>
 <tr>
-<td><strong>Over-engineering</strong></td>
+<td><strong>Over-engineering </strong></td>
 <td>A heavy component (ML classifier, routing layer) for a simple problem</td>
 <td>“Train a separate classifier” when explicit criteria are sufficient</td>
 </tr>
 <tr>
-<td><strong>The invented functionality</strong></td>
+<td><strong>The invented functionality </strong></td>
 <td>A flag, variable or file that does not exist</td>
-<td><code>CLAUDE_HEADLESS=true</code>, <code>--batch</code>, <code>.claude/config.json</code></td>
+<td><code>CLAUDE_HEADLESS=true </code>, <code>--batch </code>, <code>.claude/config.json </code></td>
 </tr>
 <tr>
-<td><strong>The symptom, not the cause</strong></td>
+<td><strong>The symptom, not the cause </strong></td>
 <td>A plausible fix that addresses another problem</td>
 <td>“Sentiment Analysis” for an escalation calibration problem</td>
 </tr>
@@ -287,16 +290,16 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <h3>1.3 The reading grid in three questions</h3>
 <p>To be applied systematically, in order:</p>
 <ol>
-<li><strong>What is the root cause?</strong>(not the symptom - reread the situation, the numerical data points to the cause)</li>
-<li><strong>Does the rule require a deterministic guarantee or is probabilistic compliance sufficient?</strong>(deterministic → programmatic hooks/preconditions; probabilistic → prompt/few-shot)</li>
-<li><strong>Of the options that address the cause, which has the best effort/impact ratio?</strong>(certification rewards the simplest correction that resolves the problem)</li>
+<li><strong>What is the root cause?</strong> (not the symptom - reread the situation, the numerical data points to the cause)</li>
+<li><strong>Does the rule require a deterministic guarantee or is probabilistic compliance sufficient?</strong> (deterministic → programmatic hooks/preconditions; probabilistic → prompt/few-shot)</li>
+<li><strong>Of the options that address the cause, which has the best effort/impact ratio?</strong> (certification rewards the simplest correction that resolves the problem)</li>
 </ol>
-<p><strong>Chalkboard demo</strong>with Question 1 of the exam guide (preconditions blocking<code>process_refund</code>): unfold the grid step by step. Response A (programmatic precondition) comes out in 30 seconds, because the situation says “incorrect reimbursements” = critical business rule = deterministic guarantee required = prompt options (B, C) fall automatically.</p>
+<p><strong>Chalkboard demo </strong> with Question 1 of the exam guide (preconditions blocking <code>process_refund </code>): unfold the grid step by step. Response A (programmatic precondition) comes out in 30 seconds, because the situation says “incorrect reimbursements” = critical business rule = deterministic guarantee required = prompt options (B, C) fall automatically.</p>
 <hr>
-<h2>Block 2 — Scenarios 1&amp;8: Customer support&amp;agentic tools (20 min)</h2>
+<h2>Block 2 — Scenarios 1 &amp; 8: Customer support &amp; agentic tools (20 min)</h2>
 <h3>2.1 Scenario 1 — Customer Support Agent</h3>
-<p><strong>The guide’s statement:</strong>agent built with the Claude Agent SDK (SDK = Software Development Kit) to manage returns, billing disputes and account issues. MCP tools (MCP = Model Context Protocol):<code>get_customer</code>, <code>lookup_order</code>, <code>process_refund</code>, <code>escalate_to_human</code>. Objective: resolution at first contact&gt;80% with appropriate escalation.</p>
-<p><strong>Domains summoned:</strong>1 (orchestration, preconditions), 2 (tool descriptions, structured errors), 5 (escalation, ambiguity).</p>
+<p><strong>The guide’s statement:</strong> agent built with the Claude Agent SDK (SDK = Software Development Kit) to manage returns, billing disputes and account issues. MCP tools (MCP = Model Context Protocol): <code>get_customer </code>, <code>lookup_order </code>, <code>process_refund </code>, <code>escalate_to_human </code>. Objective: resolution at first contact &gt; 80% with appropriate escalation.</p>
+<p><strong>Domains summoned:</strong> 1 (orchestration, preconditions), 2 (tool descriptions, structured errors), 5 (escalation, ambiguity).</p>
 <p><strong>The expected architectural decisions — to be displayed on the board:</strong></p>
 <table>
 <thead>
@@ -309,45 +312,45 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tbody>
 <tr>
 <td>Agent skips ID verification before refund</td>
-<td><strong>Programmatic precondition</strong>(hook) which blocks<code>process_refund</code>as long as<code>get_customer</code>did not return a verified ID</td>
+<td><strong>Programmatic precondition </strong> (hook) which blocks <code>process_refund </code> as long as <code>get_customer </code> did not return a verified ID</td>
 <td>The prompt = probabilistic conformity; money demands determinism</td>
 </tr>
 <tr>
-<td>Bad routing between<code>get_customer</code>And<code>lookup_order</code></td>
-<td><strong>Enrich tool descriptions</strong>: input formats, examples, limitations, when to use one vs the other</td>
+<td>Bad routing between <code>get_customer </code> And <code>lookup_order </code></td>
+<td><strong>Enrich tool descriptions </strong> : input formats, examples, limitations, when to use one vs the other</td>
 <td>Descriptions are the #1 selection mechanism; the few-shot comes after</td>
 </tr>
 <tr>
 <td>Poorly calibrated escalation (escalates simple cases, keeps complex cases)</td>
-<td><strong>Explicit escalation criteria + few-shot examples</strong>in the system prompt</td>
+<td><strong>Explicit escalation criteria + few-shot examples </strong> in the system prompt</td>
 <td>Self-perceived confidence is unreliable; the feeling ≠ complexity</td>
 </tr>
 <tr>
 <td>Multiple customer matches for one name</td>
-<td><strong>Request additional credentials</strong>to the user</td>
+<td><strong>Request additional credentials </strong> to the user</td>
 <td>No heuristic assumptions about identity</td>
 </tr>
 <tr>
 <td>Explicit request to speak to a human</td>
-<td><strong>Immediate escalation</strong>, without prior investigation</td>
+<td><strong>Immediate escalation </strong>, without prior investigation</td>
 <td>Delaying an explicit request degrades satisfaction and violates the escalation contract</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Point of attention feeling:</strong>the scenario mentions sentiment analysis. On examination, it almost always appears<strong>distractor</strong>: the feeling (anger, frustration) is a tone signal, not a reliable indicator of the complexity of the case nor an escalation criterion in itself. An irate customer may have a trivial problem; a calm customer, an inextricable political exception. Good practice: feeling can modulate<strong>your</strong>of the response, but the escalation is decided on<strong>explicit policy criteria</strong>.</p>
-<p><strong>Transfer protocol (handoff):</strong>when escalating, produce a structured summary — client ID, reason, actions already attempted, recommended action. A classic exam question opposes “transferring the raw conversation” (bad: the human must reread everything) to “structured summary” (good).</p>
+<p><strong>Point of attention feeling:</strong> the scenario mentions sentiment analysis. On examination, it almost always appears <strong>distractor </strong> : the feeling (anger, frustration) is a tone signal, not a reliable indicator of the complexity of the case nor an escalation criterion in itself. An irate customer may have a trivial problem; a calm customer, an inextricable political exception. Good practice: feeling can modulate <strong>your </strong> of the response, but the escalation is decided on <strong>explicit policy criteria </strong>.</p>
+<p><strong>Transfer protocol (handoff):</strong> when escalating, produce a structured summary — client ID, reason, actions already attempted, recommended action. A classic exam question opposes “transferring the raw conversation” (bad: the human must reread everything) to “structured summary” (good).</p>
 <h3>2.2 Scenario 8 — Agentic AI tools</h3>
-<p><strong>Honest context to give:</strong>this scenario is reported by candidates but less documented in community guides ⚠. It covers three transversal skills:<strong>tool selection, chaining, error recovery</strong>. Good news: everything is already covered by Domains 1 and 2 — it’s a recombination.</p>
+<p><strong>Honest context to give:</strong> this scenario is reported by candidates but less documented in community guides ⚠. It covers three transversal skills: <strong>tool selection, chaining, error recovery </strong>. Good news: everything is already covered by Domains 1 and 2 — it’s a recombination.</p>
 <p><strong>Tool selection — the rules to know by heart:</strong></p>
 <ul>
-<li>Too many tools per agent<strong>reduced</strong>the reliability of the selection (the canonical example: 18 tools instead of 4-5). The exam answer: Restrict the toolset to the scope of the role.</li>
-<li>Ambiguous or overlapping descriptions → poor routing. First correction: rewrite/rename (<code>analyze_content</code> → <code>extract_web_results</code>).</li>
-<li><code>tool_choice</code> : <code>&quot;auto&quot;</code>(the model can respond in text),<code>&quot;any&quot;</code>(must call a tool, any tool),<code>{&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;...&quot;}</code>(forced tool). Typical question: “guarantee structured output when multiple schemas exist” →<code>&quot;any&quot;</code>; “guarantee a precise tool first” → forced selection.</li>
+<li>Too many tools per agent <strong>reduced </strong> the reliability of the selection (the canonical example: 18 tools instead of 4-5). The exam answer: Restrict the toolset to the scope of the role.</li>
+<li>Ambiguous or overlapping descriptions → poor routing. First correction: rewrite/rename (<code>analyze_content </code> → <code>extract_web_results </code>).</li>
+<li><code>tool_choice </code> : <code>&quot;auto&quot;</code> (the model can respond in text), <code>&quot;any&quot;</code> (must call a tool, any tool), <code>{&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;...&quot;}</code> (forced tool). Typical question: “guarantee structured output when multiple schemas exist” → <code>&quot;any&quot;</code> ; “guarantee a precise tool first” → forced selection.</li>
 </ul>
 <p><strong>Chaining — two patterns:</strong></p>
 <ul>
-<li><strong>Chaining imposed by the software</strong>(preconditions, hooks) when the order is a business rule;</li>
-<li><strong>Prompt-guided chaining</strong>when order is a preference. The exam tests the ability to choose the right one.</li>
+<li><strong>Chaining imposed by the software </strong> (preconditions, hooks) when the order is a business rule;</li>
+<li><strong>Prompt-guided chaining </strong> when order is a preference. The exam tests the ability to choose the right one.</li>
 </ul>
 <p><strong>Error recovery — the taxonomy to recite:</strong></p>
 <table>
@@ -364,7 +367,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <td>Transient</td>
 <td>timeout, service unavailable</td>
 <td>Yes</td>
-<td><code>errorCategory: &quot;transient&quot;</code>, <code>isRetryable: true</code></td>
+<td><code>errorCategory: &quot;transient&quot;</code>, <code>isRetryable: true </code></td>
 </tr>
 <tr>
 <td>Validation</td>
@@ -375,8 +378,8 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <td>Job</td>
 <td>reimbursement above policy threshold</td>
-<td><strong>No</strong></td>
-<td><code>retryable: false</code>+ readable explanation</td>
+<td><strong>No </strong></td>
+<td><code>retryable: false </code> + readable explanation</td>
 </tr>
 <tr>
 <td>Permission</td>
@@ -386,18 +389,18 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>The gold trap of Domain 2:</strong>distinguish “access failure” (you have to decide whether to retry or escalate) from “valid empty result” (the search worked, there are just no matches). A tool that returns an empty set in case of timeout<strong>masks failure as success</strong>— definite anti-model under examination.</p>
+<p><strong>The gold trap of Domain 2:</strong> distinguish “access failure” (you have to decide whether to retry or escalate) from “valid empty result” (the search worked, there are just no matches). A tool that returns an empty set in case of timeout <strong>masks failure as success </strong> — definite anti-model under examination.</p>
 <hr>
-<h2>Block 3 — Scenarios 3&amp;7: Multi-agents&amp;Conversational AI (20 min)</h2>
+<h2>Block 3 — Scenarios 3 &amp; 7: Multi-agents &amp; Conversational AI (20 min)</h2>
 <h3>3.1 Scenario 3 — Multi-agent search system</h3>
-<p><strong>The guide’s statement:</strong>coordinator who delegates to specialized sub-agents (web search, document analysis, synthesis, report generation). Output: full reports<strong>with quotes</strong>.</p>
-<p><strong>Domains summoned:</strong>1 (heavily — this is the heart of the 27%), 2 (tool allocation), 5 (error propagation, provenance).</p>
+<p><strong>The guide’s statement:</strong> coordinator who delegates to specialized sub-agents (web search, document analysis, synthesis, report generation). Output: full reports <strong>with quotes </strong>.</p>
+<p><strong>Domains summoned:</strong> 1 (heavily — this is the heart of the 27%), 2 (tool allocation), 5 (error propagation, provenance).</p>
 <p><strong>Hub-and-spoke architecture — the invariants:</strong></p>
 <ol>
-<li><strong>The coordinator owns all the communication</strong>inter-agents: decomposition, delegation, aggregation, error management. The subagents do not speak directly to each other (observability).</li>
-<li><strong>Subagents have an isolated context</strong>: they do not inherit<strong>not</strong>of the coordinator’s history. Any necessary context must be<strong>explicitly included in their prompt</strong>. Recurring review question: a sub-agent produces an off-topic result → probable cause: the context of the previous phases was not transmitted to it.</li>
-<li><strong>Parallelism</strong>: several calls<code>Task</code>in a single turn of the coordinator generate parallel sub-agents. THE<code>allowedTools</code>of the coordinator must include<code>&quot;Task&quot;</code>.</li>
-<li><strong>Prompts of the coordinator in objectives and quality criteria</strong>, not in step-by-step instructions (otherwise we lose the adaptivity which justifies multi-agents).</li>
+<li><strong>The coordinator owns all the communication </strong> inter-agents: decomposition, delegation, aggregation, error management. The subagents do not speak directly to each other (observability).</li>
+<li><strong>Subagents have an isolated context </strong> : they do not inherit <strong>not </strong> of the coordinator’s history. Any necessary context must be <strong>explicitly included in their prompt </strong>. Recurring review question: a sub-agent produces an off-topic result → probable cause: the context of the previous phases was not transmitted to it.</li>
+<li><strong>Parallelism </strong> : several calls <code>Task </code> in a single turn of the coordinator generate parallel sub-agents. THE <code>allowedTools </code> of the coordinator must include <code>&quot;Task&quot;</code>.</li>
+<li><strong>Prompts of the coordinator in objectives and quality criteria </strong>, not in step-by-step instructions (otherwise we lose the adaptivity which justifies multi-agents).</li>
 </ol>
 <p><strong>The three classic failures of scenario 3 — and their diagnosis:</strong></p>
 <table>
@@ -411,27 +414,27 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tbody>
 <tr>
 <td>The report only covers part of the subject</td>
-<td><strong>Too narrow decomposition by the coordinator</strong>(he divided “creative industries” into 3 visual sub-themes)</td>
+<td><strong>Too narrow decomposition by the coordinator </strong> (he divided “creative industries” into 3 visual sub-themes)</td>
 <td>Review the coordinator's decomposition prompt — the sub-agents did what they were asked to do</td>
 </tr>
 <tr>
 <td>Subagent timeout → entire workflow fails or generic status</td>
 <td>Poorly designed error propagation</td>
-<td><strong>Structured error context</strong>: type of failure, query attempted, partial results, alternatives — the coordinator decides</td>
+<td><strong>Structured error context </strong> : type of failure, query attempted, partial results, alternatives — the coordinator decides</td>
 </tr>
 <tr>
 <td>Latency +40% due to back and forth verification</td>
 <td>The summary is passed back by the coordinator for each simple check</td>
-<td><strong>Graduated Least Privilege</strong>: give synthesis a tool<code>verify_fact</code>limited for the 85% of simple cases, keep the coordinator path for the complex</td>
+<td><strong>Graduated Least Privilege </strong> : give synthesis a tool <code>verify_fact </code> limited for the 85% of simple cases, keep the coordinator path for the complex</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Consensus and contradictions — the expected pattern:</strong>two credible sources give contradictory figures (40% vs 12%). The correct exam answer is not<strong>Never</strong>to choose heuristically, neither to escalate by blocking everything, nor to transmit without marking the conflict. It is :<strong>keep both values, explicitly annotate the conflict with source attribution, and let the coordinator reconcile</strong>. Add publication dates (a “contradiction” is often a temporal difference).</p>
-<p><strong>Quotes and provenance:</strong>the attribution is lost in the summary if we do not preserve the “affirmation → source” correspondences. Require structured output from subagents: assertion, URL/document name, citation, date. Refer to session 8 for full chain of provenance.</p>
+<p><strong>Consensus and contradictions — the expected pattern:</strong> two credible sources give contradictory figures (40% vs 12%). The correct exam answer is not <strong>Never </strong> to choose heuristically, neither to escalate by blocking everything, nor to transmit without marking the conflict. It is : <strong>keep both values, explicitly annotate the conflict with source attribution, and let the coordinator reconcile </strong>. Add publication dates (a “contradiction” is often a temporal difference).</p>
+<p><strong>Quotes and provenance:</strong> the attribution is lost in the summary if we do not preserve the “affirmation → source” correspondences. Require structured output from subagents: assertion, URL/document name, citation, date. Refer to session 8 for full chain of provenance.</p>
 <h3>3.2 Scenario 7 — Conversational AI architectural models</h3>
-<p><strong>The guide’s statement:</strong>multi-turn conversational systems — context window management, persistence of instructions across turns, memory strategies, design of tools for safe execution, ambiguous or contradictory inputs.</p>
-<p><strong>Domains summoned:</strong>5 (heavily), 1, 4.</p>
-<p><strong>Structuring reminder #1 (the most tested):</strong>the API is<strong>stateless</strong>(stateless). Each query must return all necessary history. There is no "server-side session" in the Core Messages API. Stateful sessions are a<strong>application responsibility</strong>(or a feature of the SDK/Claude Code:<code>--resume</code>, <code>fork_session</code>).</p>
+<p><strong>The guide’s statement:</strong> multi-turn conversational systems — context window management, persistence of instructions across turns, memory strategies, design of tools for safe execution, ambiguous or contradictory inputs.</p>
+<p><strong>Domains summoned:</strong> 5 (heavily), 1, 4.</p>
+<p><strong>Structuring reminder #1 (the most tested):</strong> the API is <strong>stateless </strong> (stateless). Each query must return all necessary history. There is no "server-side session" in the Core Messages API. Stateful sessions are a <strong>application responsibility </strong> (or a feature of the SDK/Claude Code: <code>--resume </code>, <code>fork_session </code>).</p>
 <p><strong>Memory strategies — the decision board:</strong></p>
 <table>
 <thead>
@@ -459,21 +462,21 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <td>Progressive summary</td>
 <td>Summarizing ancient tricks</td>
 <td>Long sessions</td>
-<td>THE<strong>numerical values, dates, amounts</strong>dissolve into vague summaries</td>
+<td>THE <strong>numerical values, dates, amounts </strong> dissolve into vague summaries</td>
 </tr>
 <tr>
 <td>Hybrid (summary + recent verbatim + block of facts)</td>
-<td>Old summary + N verbatim rounds +<strong>persistent “case facts”</strong>excluding summary</td>
+<td>Old summary + N verbatim rounds + <strong>persistent “case facts”</strong> excluding summary</td>
 <td>Serious production</td>
 <td>Implementation complexity</td>
 </tr>
 </tbody>
 </table>
-<p><strong>The “case facts” pattern is the reflex response:</strong>extract transactional facts (order number, amounts, decisions taken, commitments) in a persistent block<strong>never summarized</strong>, injected at each turn. This is the #1 risk avoidance of the progressive summary.</p>
-<p><strong>Persistence of instructions:</strong>the instructions of the system prompt are diluted in very long conversations (“lost in the middle” effect: the model handles the beginning and the end well, less the middle). Parades: reinject critical constraints near the end of the context, structure with XML tags (XML = eXtensible Markup Language) separating system / data / instructions.</p>
-<p><strong>Ambiguous or contradictory entries:</strong>ask for clarification when the ambiguity relates to an irreversible action; for multi-aspect requests, explicitly break it down into separate elements and handle them one by one.</p>
+<p><strong>The “case facts” pattern is the reflex response:</strong> extract transactional facts (order number, amounts, decisions taken, commitments) in a persistent block <strong>never summarized </strong>, injected at each turn. This is the #1 risk avoidance of the progressive summary.</p>
+<p><strong>Persistence of instructions:</strong> the instructions of the system prompt are diluted in very long conversations (“lost in the middle” effect: the model handles the beginning and the end well, less the middle). Parades: reinject critical constraints near the end of the context, structure with XML tags (XML = eXtensible Markup Language) separating system / data / instructions.</p>
+<p><strong>Ambiguous or contradictory entries:</strong> ask for clarification when the ambiguity relates to an irreversible action; for multi-aspect requests, explicitly break it down into separate elements and handle them one by one.</p>
 <hr>
-<h2>Block 4 — Scenarios 2, 4&amp;5: Claude Code (25 min)</h2>
+<h2>Block 4 — Scenarios 2, 4 &amp; 5: Claude Code (25 min)</h2>
 <p>This is the densest block: three scenarios for Domain 3 (20%) plus part of Domain 1. Announce the structure: configuration (S2) → productivity (S4) → CI/CD (S5).</p>
 <h3>4.1 Scenario 2 — Code generation with Claude Code</h3>
 <p><strong>The four configuration mechanisms — hierarchy to know by heart:</strong></p>
@@ -488,43 +491,43 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </thead>
 <tbody>
 <tr>
-<td><a href="http://CLAUDE.md">CLAUDE.md</a>user</td>
-<td><code>~/.claude/CLAUDE.md</code></td>
-<td>All sessions of<strong>this user</strong></td>
-<td><strong>No</strong></td>
+<td><a href="http://CLAUDE.md">CLAUDE.md</a> user</td>
+<td><code>~/.claude/CLAUDE.md </code></td>
+<td>All sessions of <strong>this user </strong></td>
+<td><strong>No </strong></td>
 </tr>
 <tr>
-<td><a href="http://CLAUDE.md">CLAUDE.md</a>project</td>
-<td><code>CLAUDE.md</code>root or<code>.claude/CLAUDE.md</code></td>
+<td><a href="http://CLAUDE.md">CLAUDE.md</a> project</td>
+<td><code>CLAUDE.md </code> root or <code>.claude/CLAUDE.md </code></td>
 <td>The whole team on this repository</td>
-<td><strong>Yes</strong></td>
+<td><strong>Yes </strong></td>
 </tr>
 <tr>
-<td><a href="http://CLAUDE.md">CLAUDE.md</a>directory</td>
+<td><a href="http://CLAUDE.md">CLAUDE.md</a> directory</td>
 <td>project subdirectory</td>
 <td>Files in this subtree</td>
 <td>Yes</td>
 </tr>
 <tr>
 <td>Targeted rules</td>
-<td><code>.claude/rules/*.md</code>with frontmatter<code>paths:</code>(global patterns)</td>
-<td>Loaded<strong>uniquely</strong>by editing corresponding files</td>
+<td><code>.claude/rules/*.md </code> with frontmatter <code>paths:</code> (global patterns)</td>
+<td>Loaded <strong>uniquely </strong> by editing corresponding files</td>
 <td>Yes</td>
 </tr>
 </tbody>
 </table>
-<p><strong>The classic examination diagnosis:</strong>“a new member of the team does not have the conventions” → they are at the level<strong>user</strong>instead of the level<strong>project</strong>. Variant: “testing conventions must apply to files<code>**/*.test.tsx</code>scattered everywhere » →<code>.claude/rules/</code>with glob pattern,<strong>not</strong>A<a href="http://CLAUDE.md">CLAUDE.md</a>by directory (the files concerned are in too many directories),<strong>not</strong>everything in the<a href="http://CLAUDE.md">CLAUDE.md</a>root (constant context load).</p>
-<p><strong>Modularization:</strong>syntax<code>@path</code> (<code>@./standards/coding-style.md</code>) to include external files;<code>.claude/rules/</code>themes (<a href="http://testing.md">testing.md</a>, <a href="http://api-conventions.md">api-conventions.md</a>) rather than a<a href="http://CLAUDE.md">CLAUDE.md</a>monolithic.</p>
+<p><strong>The classic examination diagnosis:</strong> “a new member of the team does not have the conventions” → they are at the level <strong>user </strong> instead of the level <strong>project </strong>. Variant: “testing conventions must apply to files <code>**/*.test.tsx </code> scattered everywhere » → <code>.claude/rules/</code> with glob pattern, <strong>not </strong> A <a href="http://CLAUDE.md">CLAUDE.md</a> by directory (the files concerned are in too many directories), <strong>not </strong> everything in the <a href="http://CLAUDE.md">CLAUDE.md</a> root (constant context load).</p>
+<p><strong>Modularization:</strong> syntax <code>@path </code> (<code>@./standards/coding-style.md </code>) to include external files; <code>.claude/rules/</code> themes (<a href="http://testing.md">testing.md</a>, <a href="http://api-conventions.md">api-conventions.md</a>) rather than a <a href="http://CLAUDE.md">CLAUDE.md</a> monolithic.</p>
 <p><strong>Slash Commands and Skills:</strong></p>
 <ul>
-<li>Orders of<strong>project</strong> : <code>.claude/commands/</code>(versioned, the whole team); orders<strong>personal</strong> : <code>~/.claude/commands/</code>.</li>
-<li>Skills:<code>.claude/skills/</code>with frontmatter<code>SKILL.md</code> — <code>context: fork</code>(execution in an isolated context, does not pollute the main session — reflex response for verbose skills),<code>allowed-tools</code>(tool restriction),<code>argument-hint</code>(parameter guidance).</li>
+<li>Orders of <strong>project </strong> : <code>.claude/commands/</code> (versioned, the whole team); orders <strong>personal </strong> : <code>~/.claude/commands/</code>.</li>
+<li>Skills: <code>.claude/skills/</code> with frontmatter <code>SKILL.md </code> — <code>context: fork </code> (execution in an isolated context, does not pollute the main session — reflex response for verbose skills), <code>allowed-tools </code> (tool restriction), <code>argument-hint </code> (parameter guidance).</li>
 </ul>
 <p><strong>Planning mode vs. direct execution — the decision rule:</strong></p>
 <ul>
-<li><strong>Outline mode</strong>: significant changes, several viable approaches, architectural decisions (restructuring a monolith, migration affecting dozens of files). Allows safe exploration before modification.</li>
-<li><strong>Direct execution</strong>: simple and well understood change (a validation to add, a bug with clear stack trace in a single file).</li>
-<li>The subagent<strong>Explore</strong>isolates verbose discovery output (context protection).</li>
+<li><strong>Outline mode </strong> : significant changes, several viable approaches, architectural decisions (restructuring a monolith, migration affecting dozens of files). Allows safe exploration before modification.</li>
+<li><strong>Direct execution </strong> : simple and well understood change (a validation to add, a bug with clear stack trace in a single file).</li>
+<li>The subagent <strong>Explore </strong> isolates verbose discovery output (context protection).</li>
 <li>The answer “start live and switch to plan when things get stuck” is a distraction: it’s reactive, we’re already paying for the recovery.</li>
 </ul>
 <h3>4.2 Scenario 4 — Developer productivity tools</h3>
@@ -539,39 +542,39 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </thead>
 <tbody>
 <tr>
-<td><strong>grep</strong></td>
-<td>Search in the<strong>content</strong>files (function names, error messages, imports)</td>
+<td><strong>grep </strong></td>
+<td>Search in the <strong>content </strong> files (function names, error messages, imports)</td>
 <td>Glob (filenames)</td>
 </tr>
 <tr>
-<td><strong>Globe</strong></td>
-<td>Find files by<strong>name/extension patterns</strong></td>
+<td><strong>Globe </strong></td>
+<td>Find files by <strong>name/extension patterns </strong></td>
 <td>Grep (content)</td>
 </tr>
 <tr>
-<td><strong>Read/Write</strong></td>
+<td><strong>Read/Write </strong></td>
 <td>Read/write whole file</td>
 <td>Edit (targeted modification)</td>
 </tr>
 <tr>
-<td><strong>Edit</strong></td>
-<td>Precise change by text match<strong>unique</strong>; if not unique → fail → fallback Read + Write</td>
+<td><strong>Edit </strong></td>
+<td>Precise change by text match <strong>unique </strong> ; if not unique → fail → fallback Read + Write</td>
 <td></td>
 </tr>
 <tr>
-<td><strong>bash</strong></td>
+<td><strong>bash </strong></td>
 <td>Shell commands (tests, build, git)</td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p><strong>The exploration pattern of an unknown code base:</strong>Grep entry points → Read to trace flows → build understanding<strong>incrementally</strong>. On exam: “the agent must understand how function X is used through wrapper modules” → Grep on the name, then Read call sites.</p>
+<p><strong>The exploration pattern of an unknown code base:</strong> Grep entry points → Read to trace flows → build understanding <strong>incrementally </strong>. On exam: “the agent must understand how function X is used through wrapper modules” → Grep on the name, then Read call sites.</p>
 <p><strong>MCP in Claude Code:</strong></p>
 <ul>
-<li>Scope<strong>project</strong> : <code>.mcp.json</code>(shared, for the team); scope<strong>user</strong> : <code>~/.claude.json</code>(personal experiences).</li>
-<li>Secrets: Substitution of environment variables in<code>.mcp.json</code> (<code>${GITHUB_TOKEN}</code>) — <strong>Never</strong>token in plain text in a versioned file.</li>
-<li>THE<strong>MCP resources</strong>serve as “content catalogs” (database schemas, summaries) to avoid repeated calls to exploratory tools.</li>
-<li>Prefer MCP servers<strong>community</strong>to in-house servers for standard integrations (GitHub, databases).</li>
+<li>Scope <strong>project </strong> : <code>.mcp.json </code> (shared, for the team); scope <strong>user </strong> : <code>~/.claude.json </code> (personal experiences).</li>
+<li>Secrets: Substitution of environment variables in <code>.mcp.json </code> (<code>${GITHUB_TOKEN}</code>) — <strong>Never </strong> token in plain text in a versioned file.</li>
+<li>THE <strong>MCP resources </strong> serve as “content catalogs” (database schemas, summaries) to avoid repeated calls to exploratory tools.</li>
+<li>Prefer MCP servers <strong>community </strong> to in-house servers for standard integrations (GitHub, databases).</li>
 </ul>
 <h3>4.3 Scenario 5 — Claude Code for continuous integration</h3>
 <p><strong>Headless mode (headless = headless, non-interactive) — the exact flags:</strong></p>
@@ -583,81 +586,81 @@ claude -p &quot;Revue de sécurité de ce diff&quot; \
   --output-format json \
   --json-schema review_schema.json
 </code></pre>
-<p>Recurring distractors:<code>CLAUDE_HEADLESS=true</code>, <code>--batch</code>, stdin redirection —<strong>Non-existent features or workarounds</strong>. The documented answer is<code>-p</code> / <code>--print</code> ⚠.</p>
+<p>Recurring distractors: <code>CLAUDE_HEADLESS=true </code>, <code>--batch </code>, stdin redirection — <strong>Non-existent features or workarounds </strong>. The documented answer is <code>-p </code> / <code>--print </code> ⚠.</p>
 <p><strong>Architecture of an automated PR review (PR = Pull Request, merge request):</strong></p>
 <ol>
-<li><strong>Independent body for the review</strong>: the session which generated the code is less effective in revising it (it keeps its reasoning context and does not question its own decisions). Revise = new instance without generation context.</li>
-<li><strong><a href="http://CLAUDE.md">CLAUDE.md</a>as CI context</strong>: testing standards, review criteria, available fixtures — this is what makes the review relevant to THIS project.</li>
-<li><strong>Minimize false positives</strong>: criteria<strong>explicit and categorical</strong>(“report: bugs, security; ignore: minor style”) rather than “be more conservative” (ineffective generic guidance). High false positive rates in one category undermine confidence in all others → temporarily disable noisy categories.</li>
-<li><strong>Re-execution after new commits</strong>: include previous review results to only report new/uncorrected.</li>
-<li><strong>Great PR</strong>: passes per file + inter-file integration pass (dilution of attention in a single pass — see session 8). The distractor: “take a model with a larger context window” — a larger window does not correct the quality of attention.</li>
+<li><strong>Independent body for the review </strong> : the session which generated the code is less effective in revising it (it keeps its reasoning context and does not question its own decisions). Revise = new instance without generation context.</li>
+<li><strong><a href="http://CLAUDE.md">CLAUDE.md</a> as CI context </strong> : testing standards, review criteria, available fixtures — this is what makes the review relevant to THIS project.</li>
+<li><strong>Minimize false positives </strong> : criteria <strong>explicit and categorical </strong> (“report: bugs, security; ignore: minor style”) rather than “be more conservative” (ineffective generic guidance). High false positive rates in one category undermine confidence in all others → temporarily disable noisy categories.</li>
+<li><strong>Re-execution after new commits </strong> : include previous review results to only report new/uncorrected.</li>
+<li><strong>Great PR </strong> : passes per file + inter-file integration pass (dilution of attention in a single pass — see session 8). The distractor: “take a model with a larger context window” — a larger window does not correct the quality of attention.</li>
 </ol>
-<p><strong>Batch vs real time in CI:</strong>verification<strong>blocking</strong>before merge → Synchronous API (developers wait); report of<strong>night</strong>(technical debt, weekly audit) → Message Batches API (−50% ⚠, processing window up to 24 hours ⚠, no latency SLA — SLA = Service Level Agreement, service level commitment). The Batch API does not support multi-turn tool calls in a query ⚠; correlation by<code>custom_id</code>; in case of partial failure, resubmit only the failed elements.</p>
+<p><strong>Batch vs real time in CI:</strong> verification <strong>blocking </strong> before merge → Synchronous API (developers wait); report of <strong>night </strong> (technical debt, weekly audit) → Message Batches API (−50% ⚠, processing window up to 24 hours ⚠, no latency SLA — SLA = Service Level Agreement, service level commitment). The Batch API does not support multi-turn tool calls in a query ⚠; correlation by <code>custom_id </code> ; in case of partial failure, resubmit only the failed elements.</p>
 <hr>
 <h2>Block 5 — Scenario 6: Extraction of structured data (15 min)</h2>
-<p><strong>The guide’s statement:</strong>extract information from unstructured documents (invoices, contracts, semi-structured documents), validate using JSON schemas (JSON = JavaScript Object Notation), maintain high precision, manage edge cases.</p>
-<p><strong>Domains summoned:</strong>4 (heavily), 5 (trusted calibration, human supervision).</p>
+<p><strong>The guide’s statement:</strong> extract information from unstructured documents (invoices, contracts, semi-structured documents), validate using JSON schemas (JSON = JavaScript Object Notation), maintain high precision, manage edge cases.</p>
+<p><strong>Domains summoned:</strong> 4 (heavily), 5 (trusted calibration, human supervision).</p>
 <h3>5.1 The Reliable Extraction Stack — From Bottom to Top</h3>
 <ol>
-<li><strong><code>tool_use</code>+ JSON schema</strong>= the most reliable way to guarantee output conforming to the schematic. Eliminate errors from<strong>syntax</strong>JSON. With<code>tool_choice: &quot;any&quot;</code>or forced, the model cannot respond in free text.</li>
-<li><strong>But the schema does not prevent semantic errors</strong>: totals that do not reconcile, value in the wrong field. Certain point of review: “we have a strict schema, why are there still errors?” » → the diagram validates the<strong>shape</strong>, not the<strong>sense</strong>.</li>
-<li><strong>Design of the scheme against hallucination:</strong>fields<strong>optional/nullable</strong>when the source may not contain the information (a required field forces the model to invent); enums with<code>&quot;other&quot;</code>/<code>&quot;unclear&quot;</code>+ detail field for extensibility.</li>
-<li><strong>Semantic self-check:</strong>extract at once<code>calculated_total</code>(sum of rows) and<code>stated_total</code>(total displayed) to detect differences by programmatic comparison.</li>
-<li><strong>Retry with error feedback:</strong>return the original document + the incorrect extraction + the<strong>precise validation errors</strong>. Absolute limit: retry is<strong>ineffective if the information is absent from the source</strong>(it is in an external document) — detect it and route through human review, not loop.</li>
-<li><strong>Few-shot for ambiguous cases:</strong>2-4 examples showing correct extraction on documents<strong>different structures</strong>— the few-shot reduces extraction hallucinations.</li>
+<li><strong><code>tool_use </code> + JSON schema </strong> = the most reliable way to guarantee output conforming to the schematic. Eliminate errors from <strong>syntax </strong> JSON. With <code>tool_choice: &quot;any&quot;</code> or forced, the model cannot respond in free text.</li>
+<li><strong>But the schema does not prevent semantic errors </strong> : totals that do not reconcile, value in the wrong field. Certain point of review: “we have a strict schema, why are there still errors?” » → the diagram validates the <strong>shape </strong>, not the <strong>sense </strong>.</li>
+<li><strong>Design of the scheme against hallucination:</strong> fields <strong>optional/nullable </strong> when the source may not contain the information (a required field forces the model to invent); enums with <code>&quot;other&quot;</code>/<code>&quot;unclear&quot;</code> + detail field for extensibility.</li>
+<li><strong>Semantic self-check:</strong> extract at once <code>calculated_total </code> (sum of rows) and <code>stated_total </code> (total displayed) to detect differences by programmatic comparison.</li>
+<li><strong>Retry with error feedback:</strong> return the original document + the incorrect extraction + the <strong>precise validation errors </strong>. Absolute limit: retry is <strong>ineffective if the information is absent from the source </strong> (it is in an external document) — detect it and route through human review, not loop.</li>
+<li><strong>Few-shot for ambiguous cases:</strong> 2-4 examples showing correct extraction on documents <strong>different structures </strong> — the few-shot reduces extraction hallucinations.</li>
 </ol>
 <h3>5.2 Calibration and human supervision (Domain 5 in scenario 6)</h3>
-<p><strong>The trap of aggregated metrics:</strong>“97% overall accuracy” can hide 60% on a minority document type or on a specific field. Exam Answers:</p>
+<p><strong>The trap of aggregated metrics:</strong> “97% overall accuracy” can hide 60% on a minority document type or on a specific field. Exam Answers:</p>
 <ul>
-<li><strong>Stratified random sampling</strong>high-confidence extractions (detect new error patterns);</li>
-<li><strong>Accuracy by document type and field</strong>before automating anything;</li>
-<li><strong>Field-level confidence scores</strong>, calibrated on a labeled validation set;</li>
-<li><strong>Human Review Routing</strong>low confidence or ambiguous source extractions.</li>
+<li><strong>Stratified random sampling </strong> high-confidence extractions (detect new error patterns);</li>
+<li><strong>Accuracy by document type and field </strong> before automating anything;</li>
+<li><strong>Field-level confidence scores </strong>, calibrated on a labeled validation set;</li>
+<li><strong>Human Review Routing </strong> low confidence or ambiguous source extractions.</li>
 </ul>
-<p><strong>Expected production release sequence:</strong>sample → prompt iteration on the sample → stratified validation → calibrated confidence thresholds → automation with continuous sampling. Any exam option that automates 100% from “overall accuracy is good” is a distractor.</p>
+<p><strong>Expected production release sequence:</strong> sample → prompt iteration on the sample → stratified validation → calibrated confidence thresholds → automation with continuous sampling. Any exam option that automates 100% from “overall accuracy is good” is a distractor.</p>
 <hr>
 <h2>Block 6 — Exam simulator (20 min)</h2>
 <p><strong>Unfolded:</strong></p>
 <ol>
-<li>Open session web page, tab<strong>Exam simulator</strong>. 12 questions, 18 timed minutes (real pace: 90 seconds/question).</li>
+<li>Open session web page, tab <strong>Exam simulator </strong>. 12 questions, 18 timed minutes (real pace: 90 seconds/question).</li>
 <li>Each participant works alone, under examination conditions (no documentation).</li>
 <li>At the end: individual score + collective correction of the 3 most failed questions (the page displays the room statistics if the trainer records the scores by show of hands).</li>
 </ol>
-<p><strong>During the correction, hammer out the method, not the answer:</strong>for each failed question, have people verbalize: “Which distractor family got me?” » (magic prompt / over-engineering / invented feature / symptom). The objective is for everyone to leave with the awareness of<strong>her</strong>dominant bias.</p>
+<p><strong>During the correction, hammer out the method, not the answer:</strong> for each failed question, have people verbalize: “Which distractor family got me?” » (magic prompt / over-engineering / invented feature / symptom). The objective is for everyone to leave with the awareness of <strong>her </strong> dominant bias.</p>
 <p><strong>Time strategy to transmit:</strong></p>
 <ul>
-<li>First pass: respond to everything that comes out&lt;60 sec,<strong>mark</strong>the rest ;</li>
+<li>First pass: respond to everything that comes out &lt; 60 sec, <strong>mark </strong> the rest ;</li>
 <li>Second passage: the marked questions, with the remaining time;</li>
-<li>Last minute:<strong>no empty questions</strong>(no penalty);</li>
-<li>Scenario-based questions take longer to read: read the<strong>question</strong>before the situation to know what to look for.</li>
+<li>Last minute: <strong>no empty questions </strong> (no penalty);</li>
+<li>Scenario-based questions take longer to read: read the <strong>question </strong> before the situation to know what to look for.</li>
 </ul>
 <hr>
-<h2>Block 7 — Revision plan&amp;closing (5 mins)</h2>
+<h2>Block 7 — Revision plan &amp; closing (5 mins)</h2>
 <ol>
-<li><strong>Domain tracker</strong>(web page, dedicated tab): each participant self-evaluates on the skills of the 5 areas with a level of confidence (🟢 mastered / 🟡 to review / 🔴 gap). The page calculates a readiness score<strong>weighted by exam weights</strong>.</li>
-<li><strong>Prioritization rule:</strong>first revise the 🔴 of the heavy domains (D1 27%, D3 20%, D4 20%), then the 🟡. A 🔴 in D1 statistically costs ~4 questions; a 🔴 in D5, ~1.5.</li>
-<li><strong>Logistics :</strong>check the official Anthropic page ⚠ for up-to-date terms and conditions (registration, monitoring, language, ironing policy). Remember that<strong>all numbers this session are volatile</strong>.</li>
-<li><strong>Exit ticket:</strong>each participant notes their weakest scenario and their revision window. Announce the exercises (S1 architecture design, S3 comparison of approaches, S6 evaluation grid) and session 10.</li>
+<li><strong>Domain tracker </strong> (web page, dedicated tab): each participant self-evaluates on the skills of the 5 areas with a level of confidence (🟢 mastered / 🟡 to review / 🔴 gap). The page calculates a readiness score <strong>weighted by exam weights </strong>.</li>
+<li><strong>Prioritization rule:</strong> first revise the 🔴 of the heavy domains (D1 27%, D3 20%, D4 20%), then the 🟡. A 🔴 in D1 statistically costs ~4 questions; a 🔴 in D5, ~1.5.</li>
+<li><strong>Logistics :</strong> check the official Anthropic page ⚠ for up-to-date terms and conditions (registration, monitoring, language, ironing policy). Remember that <strong>all numbers this session are volatile </strong>.</li>
+<li><strong>Exit ticket:</strong> each participant notes their weakest scenario and their revision window. Announce the exercises (S1 architecture design, S3 comparison of approaches, S6 evaluation grid) and session 10.</li>
 </ol>
 <hr>
 <h2>Certification pitfalls — trainer’s cheat sheet</h2>
 <p>To distribute or project at the end of the session. The most profitable “quirks”:</p>
 <ol>
-<li><strong>Deterministic vs probabilistic</strong>: critical business rule (money, identity, compliance) → hooks/preconditions, never the prompt alone.</li>
-<li><strong>Tool descriptions</strong>= selection mechanism n°1. First correction in case of bad routing, before few-shot or routing layer.</li>
-<li><strong>Subagents = isolated context.</strong>Nothing is inherited; everything happens explicitly in the prompt.</li>
-<li><strong>Decomposition too narrow</strong>: when coverage of a report is partial, suspect the coordinator, not the subagents.</li>
-<li><strong>Structured error&gt;generic status</strong>; access failure ≠ valid empty result; never mask failure as success.</li>
-<li><strong><code>-p</code> / <code>--print</code></strong>for headless;<code>--output-format json</code> + <code>--json-schema</code>for the IC.<code>CLAUDE_HEADLESS</code>, <code>--batch</code>: do not exist ⚠.</li>
-<li><strong><code>.claude/commands/</code></strong>= team (versioned);<strong><code>~/.claude/commands/</code></strong>= personal. Same logic for<code>.mcp.json</code>(project) vs<code>~/.claude.json</code>(user).</li>
-<li><strong><code>.claude/rules/</code>+ glob patterns</strong>when conventions apply per file type across the entire code base.</li>
-<li><strong>JSON schema = syntax guaranteed, semantics not guaranteed.</strong>Nullable field against hallucination; useless retry if the information is missing from the source.</li>
-<li><strong>Batch</strong>: −50% ⚠, ≤ 24 h ⚠, no SLA → never for blocking;<code>custom_id</code>to correlate; resubmit only failures.</li>
-<li><strong>Low self-review</strong>: independent body to review; passes per file + integration pass for large PRs; “larger context window” does not repair attention.</li>
-<li><strong>Feeling ≠ complexity; self-rated confidence ≠ reliable.</strong>Escalation on explicit criteria; explicit human request = immediate escalation.</li>
-<li><strong>Progressive summary dilutes the numbers</strong>→ “case facts” block persisting outside the summary.</li>
-<li><strong>Aggregated metrics lie</strong>→ stratify by document type and field; confidence at field level.</li>
-<li><strong>No penalty on the exam</strong>→ respond to everything, always.</li>
+<li><strong>Deterministic vs probabilistic </strong> : critical business rule (money, identity, compliance) → hooks/preconditions, never the prompt alone.</li>
+<li><strong>Tool descriptions </strong> = selection mechanism n°1. First correction in case of bad routing, before few-shot or routing layer.</li>
+<li><strong>Subagents = isolated context.</strong> Nothing is inherited; everything happens explicitly in the prompt.</li>
+<li><strong>Decomposition too narrow </strong> : when coverage of a report is partial, suspect the coordinator, not the subagents.</li>
+<li><strong>Structured error &gt; generic status </strong> ; access failure ≠ valid empty result; never mask failure as success.</li>
+<li><strong><code>-p </code> / <code>--print </code></strong> for headless; <code>--output-format json </code> + <code>--json-schema </code> for the IC. <code>CLAUDE_HEADLESS </code>, <code>--batch </code> : do not exist ⚠.</li>
+<li><strong><code>.claude/commands/</code></strong> = team (versioned); <strong><code>~/.claude/commands/</code></strong> = personal. Same logic for <code>.mcp.json </code> (project) vs <code>~/.claude.json </code> (user).</li>
+<li><strong><code>.claude/rules/</code> + glob patterns </strong> when conventions apply per file type across the entire code base.</li>
+<li><strong>JSON schema = syntax guaranteed, semantics not guaranteed.</strong> Nullable field against hallucination; useless retry if the information is missing from the source.</li>
+<li><strong>Batch </strong> : −50% ⚠, ≤ 24 h ⚠, no SLA → never for blocking; <code>custom_id </code> to correlate; resubmit only failures.</li>
+<li><strong>Low self-review </strong> : independent body to review; passes per file + integration pass for large PRs; “larger context window” does not repair attention.</li>
+<li><strong>Feeling ≠ complexity; self-rated confidence ≠ reliable.</strong> Escalation on explicit criteria; explicit human request = immediate escalation.</li>
+<li><strong>Progressive summary dilutes the numbers </strong> → “case facts” block persisting outside the summary.</li>
+<li><strong>Aggregated metrics lie </strong> → stratify by document type and field; confidence at field level.</li>
+<li><strong>No penalty on the exam </strong> → respond to everything, always.</li>
 </ol>
 <hr>
 <h2>Appendix — Correspondence scenarios × domains</h2>
@@ -740,7 +743,7 @@ claude -p &quot;Revue de sécurité de ce diff&quot; \
 </tbody>
 </table>
 <p>(●●● = dominant domain, ●● = strongly present, ● = present)</p>
-<p><strong>Strategic reading:</strong>D1 and D3 are everywhere — impossible to be weak there. D2 focuses on S1/S4/S8. D4 is mainly played on S5/S6. D5 is diffuse but peaks on S7.</p>
+<p><strong>Strategic reading:</strong> D1 and D3 are everywhere — impossible to be weak there. D2 focuses on S1/S4/S8. D4 is mainly played on S5/S6. D5 is diffuse but peaks on S7.</p>
 
 </div>
 <footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>

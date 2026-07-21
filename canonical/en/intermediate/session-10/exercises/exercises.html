@@ -82,8 +82,9 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   <a class="src" href="/en/intermediate/session-10/exercises/exercises.md">📄 Source .md</a>
 </div>
 <div class="content">
-<h1>Exercises — Session 10: Governance, ethics&amp;final project</h1>
-<p><strong>Program :</strong>Applied AI — Intermediate Level — Instructor: Yann Isola<strong>Material :</strong>exercise sheet, session web page (bias simulator, decision tree), final project outline.</p>
+<h1>Exercises — Session 10: Governance, ethics &amp; final project</h1>
+<p><strong>Program :</strong> Applied AI — Intermediate Level — Instructor: Yann Isola
+<strong>Material :</strong> exercise sheet, session web page (bias simulator, decision tree), final project outline.</p>
 <hr>
 <h2>Exercise 1 — Bias audit of a prompt (in class, 15 min, pairs)</h2>
 <h3>Context</h3>
@@ -102,14 +103,15 @@ Réponds uniquement par : score, puis 2 phrases de justification.
 </code></pre>
 <h3>Your mission</h3>
 <ol>
-<li><strong>Detect (7 min).</strong>Take up<strong>at least 6 problematic formulations</strong>in this prompt. For each, indicate:<ul>
+<li><strong>Detect (7 min).</strong> Take up <strong>at least 6 problematic formulations </strong> in this prompt. For each, indicate:
+<ul>
 <li>the exact term or criterion,</li>
-<li>THE<strong>type of bias</strong>: direct (explicitly discriminating criterion) or indirect/proxy (apparently neutral criterion which penalizes a group),</li>
+<li>THE <strong>type of bias </strong> : direct (explicitly discriminating criterion) or indirect/proxy (apparently neutral criterion which penalizes a group),</li>
 <li>the group(s) potentially penalized.</li>
 </ul>
 </li>
-<li><strong>Correct (5 min).</strong>Rewrite the prompt in a neutral version: criteria<strong>objectives and related to the position</strong>, structured output (Session 3 reminder) with traceable justification by criterion.</li>
-<li><strong>Check (3 min).</strong>Paste your corrected version into the<strong>bias simulator</strong>of the web page. Do you get a residual report? Is it justified or is it a false positive from the detector? (Reminder: the tool detects<em>patterns</em>, it does not certify anything.)</li>
+<li><strong>Correct (5 min).</strong> Rewrite the prompt in a neutral version: criteria <strong>objectives and related to the position </strong>, structured output (Session 3 reminder) with traceable justification by criterion.</li>
+<li><strong>Check (3 min).</strong> Paste your corrected version into the <strong>bias simulator </strong> of the web page. Do you get a residual report? Is it justified or is it a false positive from the detector? (Reminder: the tool detects <em>patterns </em>, it does not certify anything.)</li>
 </ol>
 <h3>Indicative answer key (for the trainer)</h3>
 <table>
@@ -134,7 +136,7 @@ Réponds uniquement par : score, puis 2 phrases de justification.
 <tr>
 <td>“available evenings and weekends”</td>
 <td>Indirect</td>
-<td>Parents, caregivers (statistical gender impact) — acceptable<strong>uniquely</strong>if it is a real requirement of the position, formulated factually</td>
+<td>Parents, caregivers (statistical gender impact) — acceptable <strong>uniquely </strong> if it is a real requirement of the position, formulated factually</td>
 </tr>
 <tr>
 <td>“excellent presentation”</td>
@@ -163,44 +165,44 @@ Réponds uniquement par : score, puis 2 phrases de justification.
 </tr>
 </tbody>
 </table>
-<p><strong>Expected corrected version (example):</strong>criteria = experience in customer relations (years, context), mastery of the tools listed, communication skills assessed on factual elements of the CV; hourly availability mentioned as a factual constraint of the position if real; JSON output (JavaScript Object Notation, structured data format)<code>{score_par_critère, justification_par_critère, éléments_manquants}</code>; no reference to age, address, appearance, origin; explicit mention “ignores name, age, address and photo”.</p>
-<p><strong>Debriefing point:</strong>half of the biases of the original prompt are<strong>proxies</strong>— that’s the key lesson. The modern bias does not say “no women”; it says “available on weekends” and “near Neuilly”.</p>
+<p><strong>Expected corrected version (example):</strong> criteria = experience in customer relations (years, context), mastery of the tools listed, communication skills assessed on factual elements of the CV; hourly availability mentioned as a factual constraint of the position if real; JSON output (JavaScript Object Notation, structured data format) <code>{score_par_critère, justification_par_critère, éléments_manquants}</code> ; no reference to age, address, appearance, origin; explicit mention “ignores name, age, address and photo”.</p>
+<p><strong>Debriefing point:</strong> half of the biases of the original prompt are <strong>proxies </strong> — that’s the key lesson. The modern bias does not say “no women”; it says “available on weekends” and “near Neuilly”.</p>
 <hr>
 <h2>Exercise 2 — Privacy impact analysis (in class, 15 min, pairs)</h2>
 <h3>Context</h3>
-<p>“MediConseil”, a telemedicine firm, wants to launch an AI assistant that<strong>summarizes patient-doctor exchanges</strong>to pre-fill the medical file. The assistant would send the consultation transcript to an LLM API hosted in the United States.</p>
+<p>“MediConseil”, a telemedicine firm, wants to launch an AI assistant that <strong>summarizes patient-doctor exchanges </strong> to pre-fill the medical file. The assistant would send the consultation transcript to an LLM API hosted in the United States.</p>
 <h3>Your mission — complete the mini-AIPD</h3>
-<p>A complete AIPD (Data Protection Impact Assessment) is a legal exercise; you make it here<strong>engineer version</strong>in 5 questions:</p>
+<p>A complete AIPD (Data Protection Impact Assessment) is a legal exercise; you make it here <strong>engineer version </strong> in 5 questions:</p>
 <ol>
-<li><strong>What data goes to the API?</strong>List everything that a consultation transcript actually contains (think broadly: identity, health, but what else?).</li>
-<li><strong>Classify this data</strong>: direct PII (Personally Identifiable Information) / indirect PII (re-identifying by combination) / sensitive data within the meaning of the GDPR (General Data Protection Regulation) — health is a category<strong>special</strong>, reinforced protection.</li>
-<li><strong>Propose an anonymization pipeline</strong>: what technical steps<em>Before</em>the API call? (PII detection by rules + NER — Named Entity Recognition, recognition of named entities —, pseudonymization by tokens, re-association on return). What's left<strong>impossible</strong>to anonymize without destroying the medical usefulness?</li>
-<li><strong>Residence&amp;supplier</strong>: what problems does hosting United States ⚠ pose? What questions should you ask the supplier (EU processing available? retention of prompts? training on your data? contractual commitments?)?</li>
-<li><strong>Verdict</strong>: under what conditions can this project be deployed? Who must validate (hint: DPO — Data Protection Officer — obligatory here, and probably the opinion of a health lawyer)?</li>
+<li><strong>What data goes to the API?</strong> List everything that a consultation transcript actually contains (think broadly: identity, health, but what else?).</li>
+<li><strong>Classify this data </strong> : direct PII (Personally Identifiable Information) / indirect PII (re-identifying by combination) / sensitive data within the meaning of the GDPR (General Data Protection Regulation) — health is a category <strong>special </strong>, reinforced protection.</li>
+<li><strong>Propose an anonymization pipeline </strong> : what technical steps <em>Before </em> the API call? (PII detection by rules + NER — Named Entity Recognition, recognition of named entities —, pseudonymization by tokens, re-association on return). What's left <strong>impossible </strong> to anonymize without destroying the medical usefulness?</li>
+<li><strong>Residence &amp; supplier </strong> : what problems does hosting United States ⚠ pose? What questions should you ask the supplier (EU processing available? retention of prompts? training on your data? contractual commitments?)?</li>
+<li><strong>Verdict </strong> : under what conditions can this project be deployed? Who must validate (hint: DPO — Data Protection Officer — obligatory here, and probably the opinion of a health lawyer)?</li>
 </ol>
 <h3>Indicative answer key (for the trainer)</h3>
 <ol>
-<li><strong>Data transmitted:</strong>identity of the patient and the doctor, health data (symptoms, diagnoses, treatments, history), but also: family situation mentioned in consultation, profession, address, lifestyle habits (alcohol, tobacco), sometimes third parties mentioned (“my daughter has the same thing”).</li>
-<li><strong>Classification:</strong>name/date of birth = direct PII; profession + city + rare pathology = re-identifying combination; all medical content =<strong>GDPR special category data</strong>(article 9) — treatment in principle prohibited except for limited exceptions (care), maximum requirements.</li>
-<li><strong>Pipeline:</strong>transcription → PII detection (rules for known formats: phone, email, social security number; NER for names/locations) → replacement with stable tokens (<code>[PATIENT]</code>, <code>[MEDECIN]</code>, <code>[VILLE]</code>) → API call → local re-association of tokens in the summary.<strong>Structural limit:</strong>the medical content itself (symptoms, diagnosis) IS the useful data — it cannot be anonymized, only the<strong>pseudonymize</strong>. The residual risk remains: this is precisely why the choice of supplier and processing location becomes critical.</li>
-<li><strong>Residence:</strong>transfer of health data outside the EU = the most sensitive area of ​​the GDPR ⚠; require an EU processing option ⚠, zero retention or minimum contractual retention, contractual exclusion of data training, and check certifications (health data hosting: in France, HDS certification — Health Data Host ⚠).</li>
-<li><strong>Expected verdict:</strong>deployable<strong>uniquely</strong>with: systematic pseudonymization upstream, supplier with EU processing + contractual guarantees (or self-hosted model), formal AIPD validated by the DPO, patient information, and human supervision (the doctor validates each summary — the AI ​​summary never becomes a medical file without proofreading).</li>
+<li><strong>Data transmitted:</strong> identity of the patient and the doctor, health data (symptoms, diagnoses, treatments, history), but also: family situation mentioned in consultation, profession, address, lifestyle habits (alcohol, tobacco), sometimes third parties mentioned (“my daughter has the same thing”).</li>
+<li><strong>Classification:</strong> name/date of birth = direct PII; profession + city + rare pathology = re-identifying combination; all medical content = <strong>GDPR special category data </strong> (article 9) — treatment in principle prohibited except for limited exceptions (care), maximum requirements.</li>
+<li><strong>Pipeline:</strong> transcription → PII detection (rules for known formats: phone, email, social security number; NER for names/locations) → replacement with stable tokens (<code>[PATIENT]</code>, <code>[MEDECIN]</code>, <code>[VILLE]</code>) → API call → local re-association of tokens in the summary. <strong>Structural limit:</strong> the medical content itself (symptoms, diagnosis) IS the useful data — it cannot be anonymized, only the <strong>pseudonymize </strong>. The residual risk remains: this is precisely why the choice of supplier and processing location becomes critical.</li>
+<li><strong>Residence:</strong> transfer of health data outside the EU = the most sensitive area of ​​the GDPR ⚠; require an EU processing option ⚠, zero retention or minimum contractual retention, contractual exclusion of data training, and check certifications (health data hosting: in France, HDS certification — Health Data Host ⚠).</li>
+<li><strong>Expected verdict:</strong> deployable <strong>uniquely </strong> with: systematic pseudonymization upstream, supplier with EU processing + contractual guarantees (or self-hosted model), formal AIPD validated by the DPO, patient information, and human supervision (the doctor validates each summary — the AI ​​summary never becomes a medical file without proofreading).</li>
 </ol>
-<p><strong>Debriefing point:</strong>the correct answer is neither “it’s forbidden” nor “let’s go” — it’s a<strong>list of conditions</strong>. This is exactly what maturity in AI governance is.</p>
+<p><strong>Debriefing point:</strong> the correct answer is neither “it’s forbidden” nor “let’s go” — it’s a <strong>list of conditions </strong>. This is exactly what maturity in AI governance is.</p>
 <hr>
 <h2>Exercise 3 — 🎓 FINAL PROJECT: design a complete AI product</h2>
-<p><strong>Format:</strong>by team of 2–3. Ideally prepared in advance (brief distributed one week before) and presented during the session (4 min pitch). “Express workshop” variant: 25 minutes of design session on the canvas, then display gallery.</p>
+<p><strong>Format:</strong> by team of 2–3. Ideally prepared in advance (brief distributed one week before) and presented during the session (4 min pitch). “Express workshop” variant: 25 minutes of design session on the canvas, then display gallery.</p>
 <h3>The brief</h3>
-<p>Design<strong>a complete AI product, from the blank sheet to the deployment plan</strong>, on a use case of your choice (ideally taken from your real professional context). You don't code anything: you produce the<strong>design file</strong>that an engineer could execute and a review committee could approve.</p>
+<p>Design <strong>a complete AI product, from the blank sheet to the deployment plan </strong>, on a use case of your choice (ideally taken from your real professional context). You don't code anything: you produce the <strong>design file </strong> that an engineer could execute and a review committee could approve.</p>
 <h3>The outline (one page per section maximum — conciseness is noted)</h3>
 <ol>
-<li><strong>Problem statement.</strong>Who hurts where? What is the current situation (baseline)? What is the criterion for success?<strong>measurable</strong>? Why AI (and not a script, a form, a human)?</li>
-<li><strong>Architecture.</strong>Diagram of components: data sources, RAG (Retrieval-Augmented Generation, generation augmented by recovery) yes/no and why, tools/tool ​​calling, single agent or multi-agents, anticipated model(s) with possible routing (economical vs. powerful). Justify each choice by a need, not by fashion.</li>
-<li><strong>Prompt strategy.</strong>The main system prompt (written!), context management, expected structured outputs, planned versioning (prompt register).</li>
-<li><strong>Evaluation plan.</strong>Your evaluation game: how many cases, where do they come from, what metrics, what threshold for production, evaluation segmented by group if the case is suitable (Session 9 + today). How will you rate<strong>continuously</strong>after launch?</li>
-<li><strong>Deployment plan.</strong>Pattern selected (serverless/container/dedicated — Session 8), latency budget, monthly cost estimate in tokens ⚠ (range + assumptions), observability (what to log), gradual ramp-up strategy (pilot → general).</li>
-<li><strong>Risk analysis.</strong>The 5 main risks: technical (hallucination, injection), ethical (bias - on whom?), legal (GDPR, AI Act:<strong>classify your case into a risk category</strong>via the decision tree of the web page), operational, reputational. For each: probability, impact, mitigation.</li>
-<li><strong>Governance framework.</strong>Who validates the launch? Who is responsible for each decision in the system? Where is the human in the loop? What escalation path should an incident occur? What documentary artifacts (model card, decision log, incident report)?</li>
+<li><strong>Problem statement.</strong> Who hurts where? What is the current situation (baseline)? What is the criterion for success? <strong>measurable </strong> ? Why AI (and not a script, a form, a human)?</li>
+<li><strong>Architecture.</strong> Diagram of components: data sources, RAG (Retrieval-Augmented Generation, generation augmented by recovery) yes/no and why, tools/tool ​​calling, single agent or multi-agents, anticipated model(s) with possible routing (economical vs. powerful). Justify each choice by a need, not by fashion.</li>
+<li><strong>Prompt strategy.</strong> The main system prompt (written!), context management, expected structured outputs, planned versioning (prompt register).</li>
+<li><strong>Evaluation plan.</strong> Your evaluation game: how many cases, where do they come from, what metrics, what threshold for production, evaluation segmented by group if the case is suitable (Session 9 + today). How will you rate <strong>continuously </strong> after launch?</li>
+<li><strong>Deployment plan.</strong> Pattern selected (serverless/container/dedicated — Session 8), latency budget, monthly cost estimate in tokens ⚠ (range + assumptions), observability (what to log), gradual ramp-up strategy (pilot → general).</li>
+<li><strong>Risk analysis.</strong> The 5 main risks: technical (hallucination, injection), ethical (bias - on whom?), legal (GDPR, AI Act: <strong>classify your case into a risk category </strong> via the decision tree of the web page), operational, reputational. For each: probability, impact, mitigation.</li>
+<li><strong>Governance framework.</strong> Who validates the launch? Who is responsible for each decision in the system? Where is the human in the loop? What escalation path should an incident occur? What documentary artifacts (model card, decision log, incident report)?</li>
 </ol>
 <h3>Final project evaluation grid — /100</h3>
 <table>
@@ -215,63 +217,63 @@ Réponds uniquement par : score, puis 2 phrases de justification.
 <tbody>
 <tr>
 <td>1</td>
-<td><strong>Issue&amp;value</strong></td>
+<td><strong>Issue &amp; value </strong></td>
 <td>/12</td>
 <td>Real and precise problem (4); measurable success criterion (4); honest “why AI” rationale — including what a non-LLM would do less well (4)</td>
 </tr>
 <tr>
 <td>2</td>
-<td><strong>Architecture</strong></td>
+<td><strong>Architecture </strong></td>
 <td>/15</td>
 <td>Components adapted to the needs, without over-engineering (6); choice RAG/tools/justified agents (5); choice and routing of argued models (4)</td>
 </tr>
 <tr>
 <td>3</td>
-<td><strong>Prompt strategy</strong></td>
+<td><strong>Prompt strategy </strong></td>
 <td>/12</td>
 <td>Prompt system effectively written and of professional quality (6); defined structured outputs (3); planned versioning/registry (3)</td>
 </tr>
 <tr>
 <td>4</td>
-<td><strong>Evaluation plan</strong></td>
+<td><strong>Evaluation plan </strong></td>
 <td>/15</td>
 <td>Realistic and sourced evaluation game (5); explicit production metrics and threshold (5); continuous post-launch evaluation + segmentation if relevant (5)</td>
 </tr>
 <tr>
 <td>5</td>
-<td><strong>Deployment plan</strong></td>
+<td><strong>Deployment plan </strong></td>
 <td>/12</td>
 <td>Boss justified (4); latency budget + cost estimate with assumptions ⚠ (4); observability and soft launch (4)</td>
 </tr>
 <tr>
 <td>6</td>
-<td><strong>Risk analysis</strong></td>
+<td><strong>Risk analysis </strong></td>
 <td>/15</td>
 <td>5 risks covering technical/ethical/legal (6); correct and well-argued AI Act classification ⚠ (4); concrete and proportionate mitigations (5)</td>
 </tr>
 <tr>
 <td>7</td>
-<td><strong>Governance</strong></td>
+<td><strong>Governance </strong></td>
 <td>/12</td>
 <td>Clear nominal responsibilities (4); human in the loop positioned in the right place (4); climbing + documentary artifacts (4)</td>
 </tr>
 <tr>
 <td>8</td>
-<td><strong>Pitch quality</strong></td>
+<td><strong>Pitch quality </strong></td>
 <td>/7</td>
 <td>Time keeping (2); clarity and structure (3); answers to questions (2)</td>
 </tr>
 <tr>
 <td></td>
-<td><strong>TOTAL</strong></td>
+<td><strong>TOTAL </strong></td>
 <td><strong>/100</strong></td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Interpretation scale:</strong>≥ 85: file presentable to a real review committee. 70–84: solid, some blind spots. 55–69: the technique holds, the governance or evaluation is decorative — this is the n°1 fault to be corrected.&lt;55: go over the framework section by section with the trainer.</p>
-<p><strong>Bonus (up to +5, without exceeding 100):</strong>exceptional transversal consistency — each risk identified in section 6 has a trace in evaluation (4), deployment (5) or governance (7). This is THE mark of a mature file.</p>
-<p><strong>Typical penalty (to be announced before):</strong>−3 if the cost estimate does not state its assumptions; −3 if “bias” is mentioned without saying<em>Who</em>would be affected; −3 if the AI ​​Act classification is absent or obviously false for an HR/health/credit case.</p>
+<p><strong>Interpretation scale:</strong> ≥ 85: file presentable to a real review committee. 70–84: solid, some blind spots. 55–69: the technique holds, the governance or evaluation is decorative — this is the n°1 fault to be corrected. &lt; 55: go over the framework section by section with the trainer.</p>
+<p><strong>Bonus (up to +5, without exceeding 100):</strong> exceptional transversal consistency — each risk identified in section 6 has a trace in evaluation (4), deployment (5) or governance (7). This is THE mark of a mature file.</p>
+<p><strong>Typical penalty (to be announced before):</strong> −3 if the cost estimate does not state its assumptions; −3 if “bias” is mentioned without saying <em>Who </em> would be affected; −3 if the AI ​​Act classification is absent or obviously false for an HR/health/credit case.</p>
 <hr>
 <p><em>End of program reminder: keep your three exercises. The bias audit (Ex. 1), the express AIPD (Ex. 2) and the framework (Ex. 3) are three templates that can be directly reused at work — it’s your governance toolbox.</em></p>
 

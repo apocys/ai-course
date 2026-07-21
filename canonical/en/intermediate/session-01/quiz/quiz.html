@@ -122,8 +122,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   <a class="src" href="/en/intermediate/session-01/quiz/quiz.md">📄 Source .md</a>
 </div>
 <div class="content">
-<h1>Quiz — Session 1: Fundamentals: Transformers&amp;Tokenization</h1>
-<p><strong>Program :</strong>Applied AI — Intermediate Level<strong>Instructor:</strong>Yann Isola<strong>Format:</strong>12 multiple choice questions — only one correct answer per question.<strong>Recommended duration:</strong>18 minutes independently, or 4–5 questions selected by show of hands at the end of the session.<strong>Recommended threshold for success:</strong> 8/12.</p>
+<h1>Quiz — Session 1: Fundamentals: Transformers &amp; Tokenization</h1>
+<p><strong>Program :</strong> Applied AI — Intermediate Level
+<strong>Instructor:</strong> Yann Isola
+<strong>Format:</strong> 12 multiple choice questions — only one correct answer per question.
+<strong>Recommended duration:</strong> 18 minutes independently, or 4–5 questions selected by show of hands at the end of the session.
+<strong>Recommended threshold for success:</strong> 8/12.</p>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="B">
   <h3>Question 1 — (Memorization) The innovation of 2017</h3>
@@ -133,27 +137,27 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q1" value="A" id="q1_A">
       <span class="quiz-letter">HAS</span>
-      <span class="quiz-text"><em>ImageNet Classification with Deep Convolutional Neural Networks</em></span>
+      <span class="quiz-text"><em>ImageNet Classification with Deep Convolutional Neural Networks </em></span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q1" value="B" id="q1_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text"><em>Attention Is All You Need</em></span>
+      <span class="quiz-text"><em>Attention Is All You Need </em></span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q1" value="C" id="q1_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text"><em>Playing Atari with Deep Reinforcement Learning</em></span>
+      <span class="quiz-text"><em>Playing Atari with Deep Reinforcement Learning </em></span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q1" value="D" id="q1_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text"><em>Language Models are Few-Shot Learners</em></span>
+      <span class="quiz-text"><em>Language Models are Few-Shot Learners </em></span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: B.</strong>
-<strong>Explanation :</strong>The article<em>Attention Is All You Need</em>(Google, 2017) introduced the transformer, an architecture based entirely on the attention mechanism and fully parallelizable. A is the AlexNet article (2012, computer vision); C concerns reinforcement learning; D is the article by GPT-3 (2020), later.</p>
+<strong>Explanation :</strong> The article <em>Attention Is All You Need </em> (Google, 2017) introduced the transformer, an architecture based entirely on the attention mechanism and fully parallelizable. A is the AlexNet article (2012, computer vision); C concerns reinforcement learning; D is the article by GPT-3 (2020), later.</p>
 
   </div>
 </div>
@@ -185,7 +189,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: C.</strong>
-<strong>Explanation :</strong>The text is cut by a tokenizer into fragments (tokens) from a fixed vocabulary (~100,000 entries, variable order of magnitude depending on the models ⚠). Frequent words fit into one token, rare words are assembled from several fragments. Neither individual letters nor systematic whole words.</p>
+<strong>Explanation :</strong> The text is cut by a tokenizer into fragments (tokens) from a fixed vocabulary (~100,000 entries, variable order of magnitude depending on the models ⚠). Frequent words fit into one token, rare words are assembled from several fragments. Neither individual letters nor systematic whole words.</p>
 
   </div>
 </div>
@@ -217,7 +221,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: B.</strong>
-<strong>Explanation :</strong>“strawberry” is a common word that the model “knows” very well statistically (A is wrong). But he sees it as a few blocks (e.g. [str][aw][berry]), not as 10 letters: counting characters requires a granularity that tokenization hides. This is a structural limitation — one that recent models sometimes get around by spelling out the word ⚠ first.</p>
+<strong>Explanation :</strong> “strawberry” is a common word that the model “knows” very well statistically (A is wrong). But he sees it as a few blocks (e.g. [str][aw][berry]), not as 10 letters: counting characters requires a granularity that tokenization hides. This is a structural limitation — one that recent models sometimes get around by spelling out the word ⚠ first.</p>
 
   </div>
 </div>
@@ -249,7 +253,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: B.</strong>
-<strong>Explanation :</strong>Each token is converted into a vector (list of numbers); nearby senses occupy nearby positions. Vector arithmetic reveals that relationships like masculine→feminine or country→capital form regular directions of space. Nothing is coded by hand: these regularities emerge from training.</p>
+<strong>Explanation :</strong> Each token is converted into a vector (list of numbers); nearby senses occupy nearby positions. Vector arithmetic reveals that relationships like masculine→feminine or country→capital form regular directions of space. Nothing is coded by hand: these regularities emerge from training.</p>
 
   </div>
 </div>
@@ -281,7 +285,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: B.</strong>
-<strong>Explanation :</strong>Attention assigns to each pair of tokens a relevance weight, dynamically recalculated according to the context: in “The lawyer eats an avocado”, the second “avocado” is pulled towards the meaning “fruit” by “eats”. It is this mechanism that resolves long-distance dependencies (e.g. attaching a pronoun to its distant antecedent).</p>
+<strong>Explanation :</strong> Attention assigns to each pair of tokens a relevance weight, dynamically recalculated according to the context: in “The lawyer eats an avocado”, the second “avocado” is pulled towards the meaning “fruit” by “eats”. It is this mechanism that resolves long-distance dependencies (e.g. attaching a pronoun to its distant antecedent).</p>
 
   </div>
 </div>
@@ -313,7 +317,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: C.</strong>
-<strong>Explanation :</strong>Fine-tuning specializes a model already trained in a specific area, tone or format - like a new hire who has already graduated and is trained in in-house procedures. Pre-training (A) builds general knowledge; post-training/RLHF (B, Reinforcement Learning from Human Feedback) shapes assistant behavior.</p>
+<strong>Explanation :</strong> Fine-tuning specializes a model already trained in a specific area, tone or format - like a new hire who has already graduated and is trained in in-house procedures. Pre-training (A) builds general knowledge; post-training/RLHF (B, Reinforcement Learning from Human Feedback) shapes assistant behavior.</p>
 
   </div>
 </div>
@@ -345,7 +349,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: C.</strong>
-<strong>Explanation :</strong>All the model's knowledge comes from a seemingly trivial task: guessing the next token out of trillions of text tokens ⚠. To predict well, the model is forced to absorb grammar, facts, styles and basics of reasoning. “Question answering” behaviors (A) come next, post-training.</p>
+<strong>Explanation :</strong> All the model's knowledge comes from a seemingly trivial task: guessing the next token out of trillions of text tokens ⚠. To predict well, the model is forced to absorb grammar, facts, styles and basics of reasoning. “Question answering” behaviors (A) come next, post-training.</p>
 
   </div>
 </div>
@@ -377,7 +381,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: A.</strong>
-<strong>Explanation :</strong>For each token produced, all the parameters (tens to hundreds of gigabytes ⚠) must flow from the memory to the calculation units. Calculation awaits memory – analogy from the course: the star chef (calculation) waits for the warehouse shuttle (memory). Real levers: faster memory (HBM — High Bandwidth Memory), smaller model, inference optimizations.</p>
+<strong>Explanation :</strong> For each token produced, all the parameters (tens to hundreds of gigabytes ⚠) must flow from the memory to the calculation units. Calculation awaits memory – analogy from the course: the star chef (calculation) waits for the warehouse shuttle (memory). Real levers: faster memory (HBM — High Bandwidth Memory), smaller model, inference optimizations.</p>
 
   </div>
 </div>
@@ -409,7 +413,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: B.</strong>
-<strong>Explanation :</strong>Scaling laws are empirical regularities: the quality of prediction improves according to regular curves when we increase the three ingredients in a balanced way. This is what allows laboratories to predict the performance of a future model before training it – and justifies their massive investments. Nuance: they predict a statistical metric, not the appearance of specific abilities.</p>
+<strong>Explanation :</strong> Scaling laws are empirical regularities: the quality of prediction improves according to regular curves when we increase the three ingredients in a balanced way. This is what allows laboratories to predict the performance of a future model before training it – and justifies their massive investments. Nuance: they predict a statistical metric, not the appearance of specific abilities.</p>
 
   </div>
 </div>
@@ -441,7 +445,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: C.</strong>
-<strong>Explanation :</strong>This is the structural summary of the session: attention = each token accesses the entire context, even distant ones (long memory); parallelism = all tokens are calculated at the same time, allowing thousands of GPUs (Graphics Processing Unit) to be exploited and reaching current model sizes. The hallucinations and biases (D) were NOT resolved by the transformers - we will talk about them again in the following sessions.</p>
+<strong>Explanation :</strong> This is the structural summary of the session: attention = each token accesses the entire context, even distant ones (long memory); parallelism = all tokens are calculated at the same time, allowing thousands of GPUs (Graphics Processing Unit) to be exploited and reaching current model sizes. The hallucinations and biases (D) were NOT resolved by the transformers - we will talk about them again in the following sessions.</p>
 
   </div>
 </div>
@@ -473,7 +477,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: B.</strong>
-<strong>Explanation :</strong>We start from web crawls (CommonCrawl: 200–400 TiB of HTML per crawl ⚠), we extract the useful text from the HTML, we filter (URL blocklist, language, quality heuristics), then we deduplicate (MinHash). Result for FineWeb: 15,000 billion tokens, 44 TB. Tokenization occurs afterwards, when preparing the training; and no page-by-page human annotation is possible at this scale.</p>
+<strong>Explanation :</strong> We start from web crawls (CommonCrawl: 200–400 TiB of HTML per crawl ⚠), we extract the useful text from the HTML, we filter (URL blocklist, language, quality heuristics), then we deduplicate (MinHash). Result for FineWeb: 15,000 billion tokens, 44 TB. Tokenization occurs afterwards, when preparing the training; and no page-by-page human annotation is possible at this scale.</p>
 
   </div>
 </div>
@@ -505,7 +509,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>✅ Answer: C.</strong>
-<strong>Explanation :</strong>Counterintuitive result verified by ablations (small twin models compared on the same benchmarks): the global dedup (4,000 billion tokens) produced worse models than the dedup per crawl (20,000 billion), because on the old crawls it mainly retained content of poor quality — the 10% “kept” there were worse than the 90% deleted. Lesson from Part E-bis: in data curation, we don't trust intuition, we measure.</p>
+<strong>Explanation :</strong> Counterintuitive result verified by ablations (small twin models compared on the same benchmarks): the global dedup (4,000 billion tokens) produced worse models than the dedup per crawl (20,000 billion), because on the old crawls it mainly retained content of poor quality — the 10% “kept” there were worse than the 90% deleted. Lesson from Part E-bis: in data curation, we don't trust intuition, we measure.</p>
 
   </div>
 </div>

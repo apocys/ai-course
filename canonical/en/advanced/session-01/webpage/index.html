@@ -107,49 +107,49 @@
 <!-- ============ PANEL 1 : REQUEST BUILDER ============ -->
 <section id="builder" class="panel visible">
   <h2>API Request Builder</h2>
-  <p class="intro">Assemble a query<code>POST /v1/messages</code>complete. The JSON (JavaScript Object Notation) updates live, along with a simulated response illustrating the<code>stop_reason</code>expected.<span class="volatile">⚠ Model names and prices volatile — check docs.anthropic.com.</span></p>
+  <p class="intro">Assemble a query <code>POST /v1/messages </code> complete. The JSON (JavaScript Object Notation) updates live, along with a simulated response illustrating the <code>stop_reason </code> expected. <span class="volatile">⚠ Model names and prices volatile — check docs.anthropic.com.</span></p>
 
   <div class="grid2">
     <div class="card">
-      <label>Model<span class="volatile">⚠</span></label>
+      <label>Model <span class="volatile">⚠</span></label>
       <select id="bModel" onchange="buildJSON()">
         <option value="claude-sonnet-4-5">claude-sonnet-4-5 — balanced</option>
         <option value="claude-opus-4-6">claude-opus-4-6 — max capacity</option>
         <option value="claude-haiku-4-5">claude-haiku-4-5 — fast/economical</option>
       </select>
 
-      <label>max_tokens<span class="hint">— generation cap (mandatory, not a target)</span></label>
+      <label>max_tokens <span class="hint">— generation cap (mandatory, not a target)</span></label>
       <div class="row">
         <div style="flex:3"><input type="range" id="bMaxTok" min="16" max="8192" step="16" value="1024" oninput="buildJSON()"></div>
         <div style="flex:1"><span class="rangeval" id="bMaxTokVal">1024</span></div>
       </div>
 
-      <label>temperature<span class="hint">— 0–0.3: extraction · 0.7–1: creativity</span></label>
+      <label>temperature <span class="hint">— 0–0.3: extraction · 0.7–1: creativity</span></label>
       <div class="row">
         <div style="flex:3"><input type="range" id="bTemp" min="0" max="1" step="0.05" value="0.2" oninput="buildJSON()"></div>
         <div style="flex:1"><span class="rangeval" id="bTempVal">0.2</span></div>
       </div>
 
-      <label>System prompt<span class="hint">— preferred channel: persona, rules, exit policy</span></label>
+      <label>System prompt <span class="hint">— preferred channel: persona, rules, exit policy</span></label>
       <textarea id="bSystem" rows="3" oninput="buildJSON()">You are a senior financial analyst. Answer in French, in a concise and structured manner.</textarea>
 
       <label>User message</label>
       <textarea id="bUser" rows="3" oninput="buildJSON()">Summarizes the three main risks of a commodity-backed stablecoin.</textarea>
 
-      <label>stop_sequences<span class="hint">— separated by commas (optional)</span></label>
+      <label>stop_sequences <span class="hint">— separated by commas (optional)</span></label>
       <input type="text" id="bStop" placeholder="END_REPORT, ###" oninput="buildJSON()">
 
       <div class="checkline">
         <input type="checkbox" id="bPrefill" onchange="buildJSON()">
-        <span><strong>Prefilling</strong>— add a turn<code>assistant</code>partial<code>"{"</code>(forces JSON)</span>
+        <span><strong>Prefilling </strong> — add a turn <code>assistant </code> partial <code>"{"</code> (forces JSON)</span>
       </div>
       <div class="checkline">
         <input type="checkbox" id="bCache" onchange="buildJSON()">
-        <span><strong>cache_control</strong>— set a cache breakpoint on the system prompt (−90% reading<span class="volatile">⚠</span>)</span>
+        <span><strong>cache_control </strong> — set a cache breakpoint on the system prompt (−90% reading <span class="volatile">⚠</span>)</span>
       </div>
       <div class="checkline">
         <input type="checkbox" id="bStream" onchange="buildJSON()">
-        <span><strong>stream:true</strong>— SSE flow response (Server-Sent Events)</span>
+        <span><strong>stream:true </strong> — SSE flow response (Server-Sent Events)</span>
       </div>
 
       <label>Simulation of the response's stop_reason</label>
@@ -163,12 +163,12 @@
 
     <div class="card">
       <div class="row" style="justify-content:space-between">
-        <strong>JSON query</strong>
+        <strong>JSON query </strong>
         <button class="btn ghost" style="padding:6px 14px;font-size:.8rem" onclick="copyReq()">📋 Copy</button>
       </div>
       <pre class="code" id="bRequest"></pre>
 
-      <div style="margin-top:16px"><strong>Simulated response</strong></div>
+      <div style="margin-top:16px"><strong>Simulated response </strong></div>
       <pre class="code" id="bResponse"></pre>
 
       <div class="note" id="bAdvice"></div>
@@ -176,7 +176,7 @@
   </div>
 
   <div class="card">
-    <strong>Curl equivalent</strong>
+    <strong>Curl equivalent </strong>
     <pre class="code" id="bCurl"></pre>
   </div>
 </section>
@@ -184,7 +184,7 @@
 <!-- ============ PANEL 2 : STREAMING VISUALIZER ============ -->
 <section id="stream" class="panel">
   <h2>SSE Streaming Viewer</h2>
-  <p class="intro">SSE = Server-Sent Events: unidirectional HTTP flow<code>text/event-stream</code>. Run the simulation and watch each event happen — this is exactly the sequence your code should parse.<strong>Certification trick question:</strong>in what event happens<code>stop_reason</code>final?</p>
+  <p class="intro">SSE = Server-Sent Events: unidirectional HTTP flow <code>text/event-stream </code>. Run the simulation and watch each event happen — this is exactly the sequence your code should parse. <strong>Certification trick question:</strong> in what event happens <code>stop_reason </code> final?</p>
 
   <div class="card">
     <div class="row">
@@ -201,7 +201,7 @@
   <div class="stream-wrap">
     <div>
       <div class="card" style="padding:12px">
-        <strong style="font-size:.85rem">SSE Event Log</strong>
+        <strong style="font-size:.85rem">SSE Event Log </strong>
         <div id="eventLog"></div>
       </div>
     </div>
@@ -216,15 +216,15 @@
           <div class="stat copper"><div class="v" id="statStop">—</div><div class="l">stop_reason (via message_delta)</div></div>
         </div>
       </div>
-      <div class="note" id="sLesson">The canonical sequence:<code>message_start → content_block_start → content_block_delta× n → content_block_stop → message_delta → message_stop</code>. THE<code>ping</code>interspersed are keep-alives to be ignored.</div>
+      <div class="note" id="sLesson">The canonical sequence: <code>message_start → content_block_start → content_block_delta× n → content_block_stop → message_delta → message_stop </code>. THE <code>ping </code> interspersed are keep-alives to be ignored.</div>
     </div>
   </div>
 </section>
 
 <!-- ============ PANEL 3 : TOKEN COUNTER ============ -->
 <section id="tokens" class="panel">
-  <h2>Token counter&cost calculator</h2>
-  <p class="intro">Paste a text: estimation of the number of tokens (local heuristic — in production, use the endpoint<code>count_tokens</code>of the API, each family of models having its own tokenizer) and calculation of the cost per model.<span class="volatile">⚠ Indicative and volatile prices.</span></p>
+  <h2>Token counter & cost calculator</h2>
+  <p class="intro">Paste a text: estimation of the number of tokens (local heuristic — in production, use the endpoint <code>count_tokens </code> of the API, each family of models having its own tokenizer) and calculation of the cost per model. <span class="volatile">⚠ Indicative and volatile prices.</span></p>
 
   <div class="card">
     <label>Your text (prompt entry)</label>
@@ -241,11 +241,11 @@
       </div>
       <div class="checkline" style="margin-top:28px">
         <input type="checkbox" id="tCache" onchange="countTokens()">
-        <span><strong>Prompt caching</strong>(stable prefix)</span>
+        <span><strong>Prompt caching </strong> (stable prefix)</span>
       </div>
       <div class="checkline" style="margin-top:28px">
         <input type="checkbox" id="tBatch" onchange="countTokens()">
-        <span><strong>API batches</strong> (−50 % <span class="volatile">⚠</span>)</span>
+        <span><strong>API batches </strong> (−50 % <span class="volatile">⚠</span>)</span>
       </div>
     </div>
 
@@ -261,7 +261,7 @@
       <tbody id="tTable"></tbody>
     </table>
 
-    <div class="note warn" id="tNote">Heuristic: ~3.8 characters/token on average (French tokenizes a little denser than English; code and JSON vary). Alone<code>count_tokens</code>is authentic for the model actually called.</div>
+    <div class="note warn" id="tNote">Heuristic: ~3.8 characters/token on average (French tokenizes a little denser than English; code and JSON vary). Alone <code>count_tokens </code> is authentic for the model actually called.</div>
   </div>
 </section>
 
@@ -324,12 +324,12 @@ function buildJSON(){
   const prefill=document.getElementById('bPrefill').checked;
   let content, extra='';
   if(sr==='tool_use'){
-    content=[{type:"text",text:"Je vais consulter les données de marché."},
+    content=[{type:"text",text:"I'll look at the market data."},
              {type:"tool_use",id:"toolu_01A2B3",name:"get_market_data",input:{asset:"XNI"}}];
   }else if(sr==='max_tokens'){
-    content=[{type:"text",text:(prefill?'"risques": ["dépeg':'Les trois principaux risques sont : 1) le risque de dépeg lié à la vola')}];
+    content=[{type:"text",text:(prefill?"\"risks\": [\"dépeg":"The three main risks are: 1) the risk of depeg linked to theft")}];
   }else{
-    content=[{type:"text",text:(prefill?'"risques": ["dépeg", "liquidité du sous-jacent", "conservation physique"]}':'Les trois risques principaux : 1) dépeg en cas de choc sur le sous-jacent ; 2) liquidité du marché physique ; 3) risque de conservation/audit des réserves.')}];
+    content=[{type:"text",text:(prefill?"\"risks\": [\"dépeg\", \"liquidity of the underlying\", \"physical conservation\"]}":"The three main risks: 1) depeg in the event of a shock to the underlying; 2) liquidity of the physical market; 3) risk of conservation/audit of reserves.")}];
   }
   const resp={
     id:"msg_01SIMUL4T3D",type:"message",role:"assistant",
@@ -343,10 +343,10 @@ function buildJSON(){
 
   // conseil pédagogique
   const advice={
-    end_turn:"✅ <strong>end_turn</strong> — cas nominal. Le modèle a terminé son tour naturellement. Traitez la réponse."+(prefill?" N'oubliez pas de <strong>re-préfixer</strong> le <code>{</code> du prefill : il n'est pas dans la sortie !":""),
-    max_tokens:"⚠️ <strong>max_tokens</strong> — la réponse est <strong>TRONQUÉE</strong> et pourtant le HTTP est 200 ! Notez que <code>usage.output_tokens = max_tokens</code>. Votre code DOIT détecter ce cas : relance avec un plafond supérieur, ou continuation avec prefill de la sortie partielle.",
-    stop_sequence:"ℹ️ <strong>stop_sequence</strong> — une de vos séquences d'arrêt a été générée. Le champ <code>stop_sequence</code> de la réponse indique laquelle. La séquence n'apparaît PAS dans le texte retourné.",
-    tool_use:"🔧 <strong>tool_use</strong> — le modèle demande l'exécution d'un outil. <code>content</code> contient un bloc <code>tool_use</code> (id, name, input). Votre code exécute l'outil puis renvoie un <code>tool_result</code> dans un nouveau message <code>user</code>, et reboucle."
+    end_turn:"✅ <strong>end_turn </strong> — nominal case. The model finished its turn naturally. Process the response."+(prefill?" Don't forget to <strong>re-prefix </strong> the <code>{</code> of the prefill: it is not in the output!":""),
+    max_tokens:"⚠️ <strong>max_tokens </strong> — the answer is <strong>TRUNCATE </strong> and yet the HTTP is 200! Note that <code>usage.output_tokens = max_tokens </code>. Your code MUST detect this case: relaunch with a higher ceiling, or continuation with prefill of the partial exit.",
+    stop_sequence:"ℹ️ <strong>stop_sequence </strong> — one of your stop sequences has been generated. The <code>stop_sequence </code> field in the response indicates which one. The sequence does NOT appear in the returned text.",
+    tool_use:"🔧 <strong>tool_use </strong> — the template requests a tool to run. <code>content </code> contains a block <code>tool_use </code> (id, name, input). Your code runs the tool then returns a <code>tool_result </code> in a new message <code>user </code>, and loops back."
   };
   document.getElementById('bAdvice').innerHTML=advice[sr];
 
@@ -366,7 +366,7 @@ function copyReq(){
 }
 
 /* ================= PANEL 2 : STREAMING ================= */
-const DEMO_TEXT="Le protocole FIX (Financial Information eXchange) est un standard de messagerie électronique utilisé par les acteurs des marchés financiers pour échanger des ordres, exécutions et données de marché en temps réel, de manière normalisée et indépendante des plateformes.";
+const DEMO_TEXT="The FIX (Financial Information eXchange) protocol is an electronic messaging standard used by financial market participants to exchange orders, executions and market data in real time, in a standardized and platform-independent manner.";
 let streamTimer=null, streamRunning=false;
 
 function logEvent(type,payload){
@@ -382,7 +382,7 @@ function logEvent(type,payload){
 function resetStream(){
   clearTimeout(streamTimer);streamRunning=false;
   document.getElementById('eventLog').innerHTML='';
-  document.getElementById('streamText').innerHTML='<span style="color:#8a9995">— en attente du flux —</span>';
+  document.getElementById('streamText').innerHTML="<span style=\"color:#8a9995\">—waiting for stream—</span>";
   document.getElementById('statTTFT').textContent='—';
   document.getElementById('statEvents').textContent='0';
   document.getElementById('statTokens').textContent='0';
@@ -433,15 +433,15 @@ function startStream(truncate=false){
       document.getElementById('statStop').textContent=stopReason;
       const lesson=document.getElementById('sLesson');
       if(truncate){
-        lesson.innerHTML='⚠️ <strong>Troncature détectée !</strong> Le flux s\'est terminé proprement (message_stop suit) mais <code>message_delta</code> porte <code>stop_reason: "max_tokens"</code> : la réponse est incomplète. Un client qui ne parse pas <code>message_delta</code> livrerait ce texte tronqué comme s\'il était complet. C\'est LE piège de certification.';
+        lesson.innerHTML="⚠️ <strong>Truncation detected!</strong> The flow ended properly (message_stop follows) but <code>message_delta </code> carries <code>stop_reason: \"max_tokens\"</code> : The response is incomplete. A client that does not parse <code>message_delta </code> would deliver this truncated text as if it were complete. This is THE certification trap.";
         lesson.className='note warn';
       }else{
-        lesson.innerHTML='✅ <strong>Flux complet.</strong> Notez que <code>stop_reason</code> et le décompte final <code>output_tokens</code> sont arrivés dans <strong>message_delta</strong> — pas dans message_start (usage d\'entrée seulement) ni dans message_stop (simple clôture).';
+        lesson.innerHTML="✅ <strong>Full feed.</strong> Note that <code>stop_reason </code> and final count <code>output_tokens </code> arrived in <strong>message_delta </strong> — not in message_start (entry use only) nor in message_stop (simple closing).";
         lesson.className='note';
       }
       setTimeout(()=>{
         logEvent('message_stop','');
-        textEl.innerHTML=esc(acc)+(truncate?' <span style="color:var(--copper);font-weight:700">✂ [TRONQUÉ]</span>':'');
+        textEl.innerHTML=esc(acc)+(truncate?" <span style=\"color:var(--copper);font-weight:700\">✂ [TRUNCATED]</span>":'');
         streamRunning=false;
         document.getElementById('sBtn').disabled=false;
       },baseDelay*3);
@@ -516,11 +516,11 @@ function countTokens(){
   });
 
   const note=document.getElementById('tNote');
-  let msg="Heuristique : ~3,8 caractères/token. Seul l'endpoint <code>count_tokens</code> fait foi (tokenizer propre à chaque famille de modèles).";
-  if(useCache&&calls>1) msg+=" <strong>Caching :</strong> 1 écriture (×1,25 ⚠) + "+(calls-1).toLocaleString('fr-FR')+" lectures (×0,10 ⚠) — moyenné par appel. Rentable dès 2 appels dans la fenêtre TTL.";
-  if(useCache&&calls<=1) msg+=" <strong>⚠ Cache avec 1 seul appel : vous payez le surcoût d'écriture (+25 %) sans aucune lecture — plus cher que sans cache !</strong>";
-  if(useBatch) msg+=" <strong>Batch :</strong> −50 % ⚠ entrée + sortie, SLA 24 h ⚠.";
-  if(inTok>CONTEXT_WINDOW) msg="🚨 <strong>Dépassement de la fenêtre de contexte (200k ⚠) !</strong> L'appel échouera. Résumez, découpez, ou utilisez un modèle à fenêtre étendue.";
+  let msg="Heuristic: ~3.8 characters/token. Only the endpoint <code>count_tokens </code> is authentic (tokenizer specific to each model family).";
+  if(useCache&&calls>1) msg+=" <strong>Caching:</strong> 1 write (×1.25 ⚠) + "+(calls-1).toLocaleString('fr-FR')+" readings (×0.10 ⚠) — averaged per call. Profitable from 2 calls in the TTL window.";
+  if(useCache&&calls<=1) msg+=" <strong>⚠ Cache with only 1 call: you pay the write overhead (+25%) without any reading — more expensive than without cache!</strong>";
+  if(useBatch) msg+=" <strong>Batch:</strong> −50% ⚠ input + output, 24-hour SLA ⚠.";
+  if(inTok>CONTEXT_WINDOW) msg="🚨 <strong>Context window overflow (200k ⚠)!</strong> The call will fail. Summarize, chunk, or use an extended window template.";
   note.innerHTML=msg;
 }
 

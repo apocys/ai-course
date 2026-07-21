@@ -123,11 +123,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Quiz — Advanced Level, Session 8</h1>
-<h1>“Context, reliability&amp;provenance »</h1>
-<p><strong>Program :</strong>Applied AI — Yann Isola<strong>Format:</strong>10 MCQs (MCQ = Multiple Choice Questionnaire), certification level<em>Claude Certified Architect</em>
-<strong>Duration :</strong>20 minutes — only one correct answer per question unless otherwise stated<strong>Threshold :</strong> 7/10</p>
+<h1>“Context, reliability &amp; provenance »</h1>
+<p><strong>Program :</strong> Applied AI — Yann Isola
+<strong>Format:</strong> 10 MCQs (MCQ = Multiple Choice Questionnaire), certification level <em>Claude Certified Architect </em>
+<strong>Duration :</strong> 20 minutes — only one correct answer per question unless otherwise stated
+<strong>Threshold :</strong> 7/10</p>
 <blockquote>
-<p>⚠ Figures cited (context windows, 50% batch reduction, 100,000 request limit, 24-hour SLA) reflect documentation at the time of writing and are<strong>volatile</strong>: check the official Anthropic documentation. SLA = Service Level Agreement.</p>
+<p>⚠ Figures cited (context windows, 50% batch reduction, 100,000 request limit, 24-hour SLA) reflect documentation at the time of writing and are <strong>volatile </strong> : check the official Anthropic documentation. SLA = Service Level Agreement.</p>
 </blockquote>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="B">
@@ -148,7 +150,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q1" value="C" id="q1_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">You must activate the option<code>memory: true</code>in the query parameters</span>
+      <span class="quiz-text">You must activate the option <code>memory: true </code> in the query parameters</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q1" value="D" id="q1_D">
@@ -157,7 +159,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The Messages API is stateless: no server-side history. A and C invent non-existent mechanisms. D confuses cache and memory: the cache reduces the<strong>cost</strong>reprocessing of an identical prefix returned by the client — it never exempts from resending it.</p>
+    <p><strong>Answer: B.</strong> The Messages API is stateless: no server-side history. A and C invent non-existent mechanisms. D confuses cache and memory: the cache reduces the <strong>cost </strong> reprocessing of an identical prefix returned by the client — it never exempts from resending it.</p>
 
   </div>
 </div>
@@ -188,7 +190,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>(200,000 − 7,000 − 8,000) / 3,300 ≈ 56. D is the central trap: the API does not eliminate anything automatically — if the context exceeds the window, the query fails; any truncation/compression strategy is applicable. Architect’s reflex: this calculation is done<strong>Before</strong>to write the agent.</p>
+    <p><strong>Answer: B.</strong> (200,000 − 7,000 − 8,000) / 3,300 ≈ 56. D is the central trap: the API does not eliminate anything automatically — if the context exceeds the window, the query fails; any truncation/compression strategy is applicable. Architect’s reflex: this calculation is done <strong>Before </strong> to write the agent.</p>
 
   </div>
 </div>
@@ -215,11 +217,11 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q3" value="D" id="q3_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">Increase<code>max_tokens</code>to enlarge the context window</span>
+      <span class="quiz-text">Increase <code>max_tokens </code> to enlarge the context window</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>The hybrid preserves the overview (summary) and recent detail (verbatim). A loses old decisions (amnesia). B destroys the accuracy of recent rounds and costs a compression call each round. D is a vocabulary trap:<code>max_tokens</code>cap it<strong>exit</strong>, it does not enlarge the context window.</p>
+    <p><strong>Answer: C.</strong> The hybrid preserves the overview (summary) and recent detail (verbatim). A loses old decisions (amnesia). B destroys the accuracy of recent rounds and costs a compression call each round. D is a vocabulary trap: <code>max_tokens </code> cap it <strong>exit </strong>, it does not enlarge the context window.</p>
 
   </div>
 </div>
@@ -250,13 +252,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>A generated summary is intrinsically lossy and fallible — it can be controlled (conservation instructions: identifiers, decisions, open leads) but cannot be certified. A and C confuse inference parameters and fidelity guarantees. D is the opposite of the goal: reinjecting the crude cancels the compression.</p>
+    <p><strong>Answer: B.</strong> A generated summary is intrinsically lossy and fallible — it can be controlled (conservation instructions: identifiers, decisions, open leads) but cannot be certified. A and C confuse inference parameters and fidelity guarantees. D is the opposite of the goal: reinjecting the crude cancels the compression.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="5" data-answer="B">
   <h3>Q5 — PostToolUse hook and context pollution</h3>
-  <p>A tool<code>search_transactions</code>returns 40 fields per transaction and up to 10,000 rows. The agent uses 4 fields and a few flagged lines. What is the best practice?</p>
+  <p>A tool <code>search_transactions </code> returns 40 fields per transaction and up to 10,000 rows. The agent uses 4 fields and a few flagged lines. What is the best practice?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -281,13 +283,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Double gesture: raw → newspaper (origin), filtered + capped → context (hygiene). A is the definition of context pollution — irrelevant information<strong>degrades</strong>performance (less is more) and is re-invoiced at each turn. C destroys the chain of provenance: the listener must be able to compare raw and ctx. D lets noise consume tokens and attention.</p>
+    <p><strong>Answer: B.</strong> Double gesture: raw → newspaper (origin), filtered + capped → context (hygiene). A is the definition of context pollution — irrelevant information <strong>degrades </strong> performance (less is more) and is re-invoiced at each turn. C destroys the chain of provenance: the listener must be able to compare raw and ctx. D lets noise consume tokens and attention.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="6" data-answer="C">
   <h3>Q6 — Scratchpad pattern</h3>
-  <p>What is the decisive advantage of the boss?<a href="http://investigation-scratchpad.md">investigation-scratchpad.md</a>» (persistent external memory) compared to the summary in context alone?</p>
+  <p>What is the decisive advantage of the boss? <a href="http://investigation-scratchpad.md">investigation-scratchpad.md</a> » (persistent external memory) compared to the summary in context alone?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -312,13 +314,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Persistence out of context + inspectability + transmissibility: this is what the summary (ephemeral, regenerated, in context) does not give. A is false: the two complement each other (different roles). B is wrong: the scratchpad is written<strong>by</strong>the model – hence the requirement to attach the sources of “established facts” to it. D invents a mechanism: the API does not know this file; proofreading and updating are application-based (tools).</p>
+    <p><strong>Answer: C.</strong> Persistence out of context + inspectability + transmissibility: this is what the summary (ephemeral, regenerated, in context) does not give. A is false: the two complement each other (different roles). B is wrong: the scratchpad is written <strong>by </strong> the model – hence the requirement to attach the sources of “established facts” to it. D invents a mechanism: the API does not know this file; proofreading and updating are application-based (tools).</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="7" data-answer="C">
   <h3>Q7 — Verification of provenance</h3>
-  <p>A generated report cites<code>{&quot;tool&quot;: &quot;check_sanctions&quot;, &quot;call_id&quot;: &quot;call_0042&quot;, &quot;record_id&quot;: &quot;SANC-2211-08&quot;}</code>. What should the application do before considering the assertion as sourced?</p>
+  <p>A generated report cites <code>{&quot;tool&quot;: &quot;check_sanctions&quot;, &quot;call_id&quot;: &quot;call_0042&quot;, &quot;record_id&quot;: &quot;SANC-2211-08&quot;}</code>. What should the application do before considering the assertion as sourced?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -329,12 +331,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q7" value="B" id="q7_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Check that the format of the<code>record_id</code>respects the expected regular expression</span>
+      <span class="quiz-text">Check that the format of the <code>record_id </code> respects the expected regular expression</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q7" value="C" id="q7_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">Resolve pointer against audit log: the<code>call_id</code>exists, and the<code>record_id</code>appears well in the raw result of this call</span>
+      <span class="quiz-text">Resolve pointer against audit log: the <code>call_id </code> exists, and the <code>record_id </code> appears well in the raw result of this call</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q7" value="D" id="q7_D">
@@ -343,7 +345,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>A model can hallucinate a plausible quote (good format, bad content): the quote is a<strong>pointer to resolve</strong>, not proof. A and B are fooled by surface plausibility. D has the forger check it out himself — a second call can confidently confirm a made-up quote. A provenance chain without mechanical verification of pointers is compliance theater.</p>
+    <p><strong>Answer: C.</strong> A model can hallucinate a plausible quote (good format, bad content): the quote is a <strong>pointer to resolve </strong>, not proof. A and B are fooled by surface plausibility. D has the forger check it out himself — a second call can confidently confirm a made-up quote. A provenance chain without mechanical verification of pointers is compliance theater.</p>
 
   </div>
 </div>
@@ -374,13 +376,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>“Deterministic-ish”: setting temperature, version and seed reduces the variance but the inference infrastructure (parallelism, server batching) introduces residual variations. Compliance is based on what has been<strong>journaled</strong>, not on what we could regenerate. A over-promises (classic contractual error), B over-reacts, D invents a property of the Batches API.</p>
+    <p><strong>Answer: C.</strong> “Deterministic-ish”: setting temperature, version and seed reduces the variance but the inference infrastructure (parallelism, server batching) introduces residual variations. Compliance is based on what has been <strong>journaled </strong>, not on what we could regenerate. A over-promises (classic contractual error), B over-reacts, D invents a property of the Batches API.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="9" data-answer="B">
   <h3>Q9 — API batches: analysis</h3>
-  <p>Your batch of 80,000 requests displays<code>processing_status: &quot;ended&quot;</code>. Which statement is correct?</p>
+  <p>Your batch of 80,000 requests displays <code>processing_status: &quot;ended&quot;</code>. Which statement is correct?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -391,7 +393,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q9" value="B" id="q9_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Each request has an individual status (<code>succeeded</code>, <code>errored</code>, <code>canceled</code>, <code>expired</code>) and the order of the results is not guaranteed: the counting is done query by query, correlated by<code>custom_id</code></span>
+      <span class="quiz-text">Each request has an individual status (<code>succeeded </code>, <code>errored </code>, <code>canceled </code>, <code>expired </code>) and the order of the results is not guaranteed: the counting is done query by query, correlated by <code>custom_id </code></span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q9" value="C" id="q9_C">
@@ -405,7 +407,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong> <code>ended</code>means that batch processing is complete, not that everything was successful. THE<code>custom_id</code>, provided by you at submission, is the only reliable correlation key (non-guaranteed order) — and it also serves the recovery idempotency and audit chain. C and D invent automation: retry and counting are your responsibility.</p>
+    <p><strong>Answer: B.</strong> <code>ended </code> means that batch processing is complete, not that everything was successful. THE <code>custom_id </code>, provided by you at submission, is the only reliable correlation key (non-guaranteed order) — and it also serves the recovery idempotency and audit chain. C and D invent automation: retry and counting are your responsibility.</p>
 
   </div>
 </div>
@@ -427,7 +429,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q10" value="C" id="q10_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">API batches with the system block in<code>cache_control</code>: the batch reduction of 50% ⚠ (input and output) combines with the reduced rate of cache reads on the shared prefix</span>
+      <span class="quiz-text">API batches with the system block in <code>cache_control </code> : the batch reduction of 50% ⚠ (input and output) combines with the reduced rate of cache reads on the shared prefix</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q10" value="D" id="q10_D">
@@ -436,7 +438,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>The two levers combine: −50% batch overall, plus the cache discount on the common prefix — this is the “batch + cache” pattern of maximum optimization for the non-interactive mass. A is false (the cache can be used in batches ⚠ — check the current doc for the details). B leaves money on the table: out of 80,000 requests, the shared prefix weighs heavily. D reverses reality: the batch is cheaper precisely because it gives up real time.</p>
+    <p><strong>Answer: C.</strong> The two levers combine: −50% batch overall, plus the cache discount on the common prefix — this is the “batch + cache” pattern of maximum optimization for the non-interactive mass. A is false (the cache can be used in batches ⚠ — check the current doc for the details). B leaves money on the table: out of 80,000 requests, the shared prefix weighs heavily. D reverses reality: the batch is cheaper precisely because it gives up real time.</p>
 
   </div>
 </div>

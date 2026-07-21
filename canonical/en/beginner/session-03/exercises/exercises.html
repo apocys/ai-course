@@ -83,10 +83,11 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Exercises — Session 3: The language of machines 🟢</h1>
-<p><strong>Program :</strong>Applied AI — Beginner Level · Instructor: Yann Isola<strong>Material :</strong>paper + pencil. For exercise 3: the interactive page of the session or a chatbot.</p>
+<p><strong>Program :</strong> Applied AI — Beginner Level · Instructor: Yann Isola
+<strong>Material :</strong> paper + pencil. For exercise 3: the interactive page of the session or a chatbot.</p>
 <hr>
 <h2>Exercise 1 — The human tokenizer ✂️ (15 min)</h2>
-<p>The AI ​​cuts the text into<strong>tokens</strong>: pieces of words. Today, YOU are the tokenizer!</p>
+<p>The AI ​​cuts the text into <strong>tokens </strong> : pieces of words. Today, YOU are the tokenizer!</p>
 <h3>Part A — Cut like a machine</h3>
 <p>Cut each word into “logical” pieces, like an AI would do. Rules of the game: frequent pieces (prefixes, suffixes, small common words) remain intact; rare words get cut out.</p>
 <table>
@@ -142,31 +143,32 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li>Did your neighbor cut out the same as you? What does this tell us about different AI models?</li>
 </ol>
 <h3>Part C — LEGO Challenge 🧱</h3>
-<p>With these 6 tokens:<code>re</code> + <code>faire</code> + <code>dé</code> + <code>mont</code> + <code>er</code> + <code>able</code>How many French words can you make by combining them? (Examples to get started:<em>redo</em>, <em>disassemble</em>…)</p>
+<p>With these 6 tokens: <code>re </code> + <code>faire </code> + <code>dé</code> + <code>mont </code> + <code>er </code> + <code>able </code>
+How many French words can you make by combining them? (Examples to get started: <em>redo </em>, <em>disassemble </em>…)</p>
 <blockquote>
-<p>💡 <strong>To remember:</strong>tokens are reusable bricks. This is what allows AI to process even words it has never seen.</p>
+<p>💡 <strong>To remember:</strong> tokens are reusable bricks. This is what allows AI to process even words it has never seen.</p>
 </blockquote>
-<h3><input type="checkbox" id="cb1" checked>Answer key (for the teacher)</h3>
-<p><strong>Part A</strong>— cutouts<em>plausible</em>(⚠ each model has its own, accept any consistent answer):</p>
+<h3><input type="checkbox" id="cb1" checked> Answer key (for the teacher)</h3>
+<p><strong>Part A </strong> — cutouts <em>plausible </em> (⚠ each model has its own, accept any consistent answer):</p>
 <ul>
-<li>cat →<code>chat</code> (1)</li>
-<li>chatbot →<code>chat</code> + <code>bot</code> (2)</li>
-<li>intelligence →<code>intelli</code> + <code>gence</code>Or<code>intel</code> + <code>ligence</code> (2)</li>
-<li>today →<code>aujourd</code> + <code>'</code> + <code>hui</code> (3)</li>
-<li>incredibly →<code>in</code> + <code>croyable</code> + <code>ment</code> (3)</li>
-<li>unconstitutionally →<code>anti</code> + <code>constitution</code> + <code>nelle</code> + <code>ment</code>(4, between 3 and 6 acceptable)</li>
-<li>smurfology → invented word, very cut up:<code>sch</code> + <code>troumpf</code> + <code>ologie</code> (3–6)</li>
+<li>cat → <code>chat </code> (1)</li>
+<li>chatbot → <code>chat </code> + <code>bot </code> (2)</li>
+<li>intelligence → <code>intelli </code> + <code>gence </code> Or <code>intel </code> + <code>ligence </code> (2)</li>
+<li>today → <code>aujourd </code> + <code>'</code> + <code>hui </code> (3)</li>
+<li>incredibly → <code>in </code> + <code>croyable </code> + <code>ment </code> (3)</li>
+<li>unconstitutionally → <code>anti </code> + <code>constitution </code> + <code>nelle </code> + <code>ment </code> (4, between 3 and 6 acceptable)</li>
+<li>smurfology → invented word, very cut up: <code>sch </code> + <code>troumpf </code> + <code>ologie </code> (3–6)</li>
 </ul>
-<p><strong>Part B</strong>: 1. Rare/invented words cost more. 2. Too many possible forms (conjugations, plurals, new words): the vocabulary would explode; the pieces recombine. 3. Different cuts = normal, each model learns its own cut.</p>
-<p><strong>Part C</strong>: redo, dismantle, reassemble, assemble, dismantle, reassemble, make, assemble… (accept any valid word).</p>
+<p><strong>Part B </strong> : 1. Rare/invented words cost more. 2. Too many possible forms (conjugations, plurals, new words): the vocabulary would explode; the pieces recombine. 3. Different cuts = normal, each model learns its own cut.</p>
+<p><strong>Part C </strong> : redo, dismantle, reassemble, assemble, dismantle, reassemble, make, assemble… (accept any valid word).</p>
 <hr>
 <h2>Exercise 2 — Hallucination hunter 🕵️ (15 min)</h2>
-<p>An AI answered the questions below.<strong>Each answer contains at least one hallucination</strong>(invented or false information) slipped among true information. It's up to you to flush them out!</p>
+<p>An AI answered the questions below. <strong>Each answer contains at least one hallucination </strong> (invented or false information) slipped among true information. It's up to you to flush them out!</p>
 <h3>Answer #1 — History</h3>
 <blockquote>
 <p>“The Eiffel Tower was built for the 1889 Universal Exhibition by Gustave Eiffel. It measures approximately 330 meters and was painted blue-white-red for the 1924 Olympic Games. It was to be dismantled after 20 years. »</p>
 </blockquote>
-<p><strong>TRUE<input type="checkbox" id="cb2" checked>or invented ❌?</strong>Underline the suspicious passage(s): ____________________</p>
+<p><strong>TRUE <input type="checkbox" id="cb2" checked> or invented ❌?</strong> Underline the suspicious passage(s): ____________________</p>
 <h3>Answer #2 — Sciences</h3>
 <blockquote>
 <p>“The Moon is the natural satellite of the Earth. It is approximately 384,000 km from us. Its hidden side is home to the Poincaré-Dumas crater, discovered in 1897 by the French astronomer Élise Chantereine using the first liquid mirror telescope. »</p>
@@ -174,7 +176,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <p><strong>Suspicious passage(s):</strong> ____________________</p>
 <h3>Answer #3 — Literature</h3>
 <blockquote>
-<p>“Antoine de Saint-Exupéry wrote<em>The Little Prince</em>, published in 1943. He also wrote<em>Night flight</em>and the famous novel<em>Desert Stars</em>, who received the Goncourt prize in 1938.</p>
+<p>“Antoine de Saint-Exupéry wrote <em>The Little Prince </em>, published in 1943. He also wrote <em>Night flight </em> and the famous novel <em>Desert Stars </em>, who received the Goncourt prize in 1938.</p>
 </blockquote>
 <p><strong>Suspicious passage(s):</strong> ____________________</p>
 <h3>Questions for reflection</h3>
@@ -183,26 +185,26 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li>Name 2 reflexes to check an AI response.</li>
 <li>Why does AI invent instead of saying “I don’t know”?</li>
 </ol>
-<h3><input type="checkbox" id="cb3" checked>Answer key (for the teacher)</h3>
+<h3><input type="checkbox" id="cb3" checked> Answer key (for the teacher)</h3>
 <ul>
-<li><strong>No. 1:</strong>❌ “painted blue-white-red for the 1924 Olympic Games” — invented. The rest is true (1889, Gustave Eiffel, ~330 m, dismantling planned after 20 years).</li>
-<li><strong>No. 2:</strong>❌ The “Poincaré-Dumas crater”, “Élise Chantereine” and the “liquid mirror telescope of 1897” are invented. The hidden side was only observed in 1959 (Soviet Luna 3 probe) — impossible to discover a crater there in 1897! Distance ~384,000 km: true.</li>
-<li><strong>#3:</strong> ❌ <em>Desert Stars</em>does not exist and Saint-Exupéry did not receive the Goncourt in 1938 ⚠ (he received other prizes, including the Grand Prix du roman from the Académie française for<em>Land of men</em>in 1939).<em>The Little Prince</em>(1943) and<em>Night flight</em>: true.</li>
+<li><strong>No. 1:</strong> ❌ “painted blue-white-red for the 1924 Olympic Games” — invented. The rest is true (1889, Gustave Eiffel, ~330 m, dismantling planned after 20 years).</li>
+<li><strong>No. 2:</strong> ❌ The “Poincaré-Dumas crater”, “Élise Chantereine” and the “liquid mirror telescope of 1897” are invented. The hidden side was only observed in 1959 (Soviet Luna 3 probe) — impossible to discover a crater there in 1897! Distance ~384,000 km: true.</li>
+<li><strong>#3:</strong> ❌ <em>Desert Stars </em> does not exist and Saint-Exupéry did not receive the Goncourt in 1938 ⚠ (he received other prizes, including the Grand Prix du roman from the Académie française for <em>Land of men </em> in 1939). <em>The Little Prince </em> (1943) and <em>Night flight </em> : true.</li>
 </ul>
-<p><strong>Reflection :</strong>1. The true/false mix + the precise details (names, dates) + the assured tone. 2. Check elsewhere, ask for sources and check them, be wary of being too precise, cross-reference several sources. 3. It calculates the most text<em>plausible</em>, not the most<em>TRUE</em>; “I don’t know” is rarely the most likely outcome.</p>
+<p><strong>Reflection :</strong> 1. The true/false mix + the precise details (names, dates) + the assured tone. 2. Check elsewhere, ask for sources and check them, be wary of being too precise, cross-reference several sources. 3. It calculates the most text <em>plausible </em>, not the most <em>TRUE </em> ; “I don’t know” is rarely the most likely outcome.</p>
 <hr>
 <h2>Exercise 3 — The temperature experiment 🌡️ (20 min)</h2>
-<p>There<strong>temperature</strong>regulates the randomness of the answers: low = wise and predictable, high = creative and surprising.</p>
+<p>There <strong>temperature </strong> regulates the randomness of the answers: low = wise and predictable, high = creative and surprising.</p>
 <h3>Material</h3>
 <p>The interactive session page (“Temperature Lab” tab), or a real chatbot giving it style instructions.</p>
 <h3>Protocol</h3>
-<p><strong>Step 1.</strong>Choose ONE starting question:</p>
+<p><strong>Step 1.</strong> Choose ONE starting question:</p>
 <ul>
 <li>“Tell me a story that begins: Once upon a time there was a robot…”</li>
 <li>“Give me an idea for a name for a science club.” »</li>
 <li>“Describe the ideal breakfast. »</li>
 </ul>
-<p><strong>Step 2.</strong>Get 3 answers to the same question:</p>
+<p><strong>Step 2.</strong> Get 3 answers to the same question:</p>
 <table>
 <thead>
 <tr>
@@ -229,7 +231,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>Step 3.</strong>Complete the observation table:</p>
+<p><strong>Step 3.</strong> Complete the observation table:</p>
 <table>
 <thead>
 <tr>
@@ -266,14 +268,14 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>Step 4.</strong>Questions for reflection:</p>
+<p><strong>Step 4.</strong> Questions for reflection:</p>
 <ol>
-<li>For<strong>translate a text</strong>, what temperature would you choose? For what ?</li>
-<li>For<strong>invent birthday party ideas</strong>, what temperature? For what ?</li>
+<li>For <strong>translate a text </strong>, what temperature would you choose? For what ?</li>
+<li>For <strong>invent birthday party ideas </strong>, what temperature? For what ?</li>
 <li>What did you notice in very hot 🔥 mode? When does creativity become nonsense?</li>
 <li>Bonus: repeat the same question twice in 🧊 cold mode. Are the answers identical or almost identical? And in 🔥 fashion?</li>
 </ol>
-<h3><input type="checkbox" id="cb4" checked>Answer key (for the teacher)</h3>
+<h3><input type="checkbox" id="cb4" checked> Answer key (for the teacher)</h3>
 <ol>
 <li>Low: for a translation we want fidelity, not fantasy.</li>
 <li>High (or medium-high): we are looking for varied and original ideas.</li>
@@ -281,7 +283,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li>In cold: almost identical answers (the most likely token almost always wins). Hot: very different answers each time.</li>
 </ol>
 <blockquote>
-<p>💡 <strong>To remember:</strong>there is no absolute “good” temperature — there is the right temperature<strong>for a given task</strong>. ⚠ Most consumer chatbots don't allow you to adjust the temperature directly, but the style guidelines produce a comparable effect.</p>
+<p>💡 <strong>To remember:</strong> there is no absolute “good” temperature — there is the right temperature <strong>for a given task </strong>. ⚠ Most consumer chatbots don't allow you to adjust the temperature directly, but the style guidelines produce a comparable effect.</p>
 </blockquote>
 
 </div>

@@ -163,7 +163,7 @@
 <section id="p-tok" class="panel visible">
   <div class="card">
     <h2>✂️ The live tokenizer</h2>
-    <p class="lead">Type text: watch the machine cut it into<b>tokens</b>, each with its own number. This is exactly the first step when you talk to an AI.</p>
+    <p class="lead">Type text: watch the machine cut it into <b>tokens </b>, each with its own number. This is exactly the first step when you talk to an AI.</p>
     <textarea id="tokin" placeholder="Write something here… for example: Today, artificial intelligence is incredibly fascinating!">Today, artificial intelligence is incredibly fascinating!</textarea>
     <div class="chips">
       <span class="chip" data-t="Le chat mange une pizza.">The cat eats a pizza. 🐱🍕</span>
@@ -178,8 +178,8 @@
       <div class="stat"><b id="s-toks">0</b><span>tokens</span></div>
       <div class="stat"><b id="s-ratio">—</b><span>characters / token</span></div>
     </div>
-    <div class="tip">💡 <b>Observe:</b>common words often fit into 1 token, long or rare words are cut into several pieces. Invented words explode into little pieces! Each number displayed under the token is what the model “sees” for you.</div>
-    <div class="warn">⚠ This tokenizer is a<b>educational simulation</b>: real AI models each have their own division and their own numbers, learned automatically. The principle is the same.</div>
+    <div class="tip">💡 <b>Observe:</b> common words often fit into 1 token, long or rare words are cut into several pieces. Invented words explode into little pieces! Each number displayed under the token is what the model “sees” for you.</div>
+    <div class="warn">⚠ This tokenizer is a <b>educational simulation </b> : real AI models each have their own division and their own numbers, learned automatically. The principle is the same.</div>
   </div>
 </section>
 
@@ -187,14 +187,14 @@
 <section id="p-map" class="panel">
   <div class="card">
     <h2>🗺️ The embeddings explorer</h2>
-    <p class="lead">Each word becomes a<b>point on a map of meaning</b>. Words close in meaning are neighbors.<b>Grab the magnifying glass 🔍 and move it</b>: it shows you the closest words. You can also move the words themselves!</p>
+    <p class="lead">Each word becomes a <b>point on a map of meaning </b>. Words close in meaning are neighbors. <b>Grab the magnifying glass 🔍 and move it </b> : it shows you the closest words. You can also move the words themselves!</p>
     <div id="mapwrap"><canvas id="map"></canvas></div>
     <div class="maplegend">
-      <span><i class="dotleg" style="background:#0F7A6C"></i>Animals</span>
-      <span><i class="dotleg" style="background:#B4612A"></i>Food</span>
-      <span><i class="dotleg" style="background:#7048b4"></i>Royalty</span>
-      <span><i class="dotleg" style="background:#2a6ab4"></i>Emotions</span>
-      <span><i class="dotleg" style="background:#b42a5c"></i>School</span>
+      <span><i class="dotleg" style="background:#0F7A6C"></i> Animals</span>
+      <span><i class="dotleg" style="background:#B4612A"></i> Food</span>
+      <span><i class="dotleg" style="background:#7048b4"></i> Royalty</span>
+      <span><i class="dotleg" style="background:#2a6ab4"></i> Emotions</span>
+      <span><i class="dotleg" style="background:#b42a5c"></i> School</span>
     </div>
     <div id="neigh"></div>
     <div style="margin-top:10px"><button class="btn copper" id="mapreset">↺ Put the map back in order</button></div>
@@ -202,7 +202,7 @@
 
   <div class="card">
     <h3>✨ The magic equation of words</h3>
-    <p class="lead">On the map, we can make<b>math with meaning</b>! Try the most famous: king − man + woman = ?</p>
+    <p class="lead">On the map, we can make <b>math with meaning </b> ! Try the most famous: king − man + woman = ?</p>
     <div class="eq-controls">
       <select id="eqA"></select>
       <span class="bigmoji">−</span>
@@ -212,7 +212,7 @@
       <button class="btn" id="eqgo">= Calculate!</button>
     </div>
     <div id="eqresult"></div>
-    <div class="warn">⚠ This arithmetic comes from the first word models (word2vec, 2013). Modern AIs use much more complex maps — but the idea<b>“direction = position”</b>remains true.</div>
+    <div class="warn">⚠ This arithmetic comes from the first word models (word2vec, 2013). Modern AIs use much more complex maps — but the idea <b>“direction = position”</b> remains true.</div>
   </div>
 </section>
 
@@ -220,7 +220,7 @@
 <section id="p-temp" class="panel">
   <div class="card">
     <h2>🌡️ The temperature lab</h2>
-    <p class="lead">The AI ​​chooses each next token based on<b>probabilities</b>. The temperature regulates chance: 🧊 low = it almost always takes the most probable. 🔥 high = crazy options have their chance.<b>Same question, different cursor → different answer!</b></p>
+    <p class="lead">The AI ​​chooses each next token based on <b>probabilities </b>. The temperature regulates chance: 🧊 low = it almost always takes the most probable. 🔥 high = crazy options have their chance. <b>Same question, different cursor → different answer!</b></p>
 
     <h3>1. Choose a question:</h3>
     <div class="chips" id="promptchips"></div>
@@ -240,12 +240,12 @@
 
     <div class="probbox">
       <h3>🔬 In the head of the machine: a live choice</h3>
-      <p class="lead" style="font-size:.92rem">Here are the probabilities of<b>last interesting choice</b>of generation, after adjustment by temperature. The orange bar = the token that won the draw.</p>
+      <p class="lead" style="font-size:.92rem">Here are the probabilities of <b>last interesting choice </b> of generation, after adjustment by temperature. The orange bar = the token that won the draw.</p>
       <div id="probbars"><span style="opacity:.5">Generate a response to see a live choice.</span></div>
     </div>
 
-    <div class="tip">💡 <b>Experience to do:</b>generate 3 times in a row at temperature 0 → the answers are (almost) identical. Then 3 times at temperature 2 → each answer is different… and sometimes completely absurd! This is exactly exercise 3 of the worksheet.</div>
-    <div class="warn">⚠ Educational simulation: a real AI chooses from tens of thousands of tokens at each step, dozens of times per sentence. Here we simplify to<b>see</b>the mechanism. In most consumer chatbots, the temperature is not adjustable — it is set by the service.</div>
+    <div class="tip">💡 <b>Experience to do:</b> generate 3 times in a row at temperature 0 → the answers are (almost) identical. Then 3 times at temperature 2 → each answer is different… and sometimes completely absurd! This is exactly exercise 3 of the worksheet.</div>
+    <div class="warn">⚠ Educational simulation: a real AI chooses from tens of thousands of tokens at each step, dozens of times per sentence. Here we simplify to <b>see </b> the mechanism. In most consumer chatbots, the temperature is not adjustable — it is set by the service.</div>
   </div>
 </section>
 
@@ -269,20 +269,20 @@ document.querySelectorAll('nav button').forEach(b=>{
 // Vocabulaire pédagogique : morceaux fréquents du français (simulation)
 const VOCAB = [
   // mots très courants (1 token)
-  "aujourd","hui","bonjour","salut","merci","chat","chien","chats","chiens","pizza","robot","école",
-  "le","la","les","un","une","des","de","du","et","est","sont","je","tu","il","elle","nous","vous",
-  "mon","ma","mes","ton","son","ce","cette","dans","pour","avec","sur","pas","ne","que","qui","quoi",
-  "adore","aime","mange","joue","être","avoir","faire","dire","voir","très","bien","plus","tout",
-  "artificielle","artificiel","machine","ordinateur","langage","texte","mot","mots","jour","fois",
-  "chocolat","fromage","gâteau","maison","monde","temps","chose","histoire","phrase",
+  "aujourd","hui","Good morning","Hi","THANKS","cat","dog","chats","dogs","pizza","robot","school",
+  "THE","there","THE","A","a","of the","of","of","et","est","sont","je","tu","he","She","nous","YOU",
+  "mon","ma","mes","your","her","ce","this","In","For","with","on","not","ne","that","Who","quoi",
+  "adore","aime","mange","joue","be","avoir","faire","dire","voir","very","bien","plus","All",
+  "artificielle","artificiel","machine","ordinateur","langage","texte","mot","mots","day","fois",
+  "chocolat","fromage","cake","maison","world","temps","chose","histoire","phrase",
   // morceaux fréquents
   "intelli","gence","intel","ligence","in","croyable","ment","fasci","nante","nant",
   "anti","constitution","nelle","con","sti","tu","tion","tions","sion",
-  "re","dé","pré","sur","sous","inter","trans","para","pluie","auto","méta","mathé","matiques",
+  "re","of","pre","on","sous","inter","trans","para","pluie","auto","meta","math","matiques",
   "able","ible","age","iste","isme","eur","euse","ette","aire","erie","ance","ence","ique","ogie",
-  "er","ez","ais","ait","ons","ent","es","é","ée","és","ées","ant",
-  "bot","bots","pro","gramme","tech","no","logie","ologie","numé","rique",
-  "pas","sion","nante","géni","al","ale","aux","formid","extra"
+  "er","ez","ais","ait","ons","ent","es","e","ee","és","és","ant",
+  "bot","bots","pro","gramme","tech","no","logie","ologie","numbered","rique",
+  "not","sion","nante","genius","al","ale","to","formid","extra"
 ];
 // tri par longueur décroissante pour le "plus long match d'abord"
 const VOCAB_SORTED = [...new Set(VOCAB.map(v=>v.toLowerCase()))].sort((a,b)=>b.length-a.length);
@@ -414,7 +414,7 @@ function drawMap(){
     ctx.beginPath();ctx.arc(q.x,q.y,isNear?11:8,0,7);
     ctx.fillStyle=p.color;ctx.fill();
     if(isNear){ctx.strokeStyle="#B4612A";ctx.lineWidth=3;ctx.stroke();}
-    ctx.fillStyle="#1A2230";ctx.font=(isNear?"700 15px":"600 13px")+" 'Segoe UI',sans-serif";
+    ctx.fillStyle="#1A2230";ctx.font=(isNear?"700 15px":"600 13px")+" 'Segoe UI', sans-serif";
     ctx.textAlign="center";
     ctx.fillText(p.w,q.x,q.y-14);
   });
@@ -425,12 +425,12 @@ function drawMap(){
   // panneau voisins
   const nd=document.getElementById('neigh');
   const maxd=0.55;
-  nd.innerHTML="<b>Les 3 mots les plus proches de la loupe 🔍 :</b>"+near.map(n=>{
+  nd.innerHTML="<b>The 3 words closest to the magnifying glass 🔍:</b>"+near.map(n=>{
     const d=dist(n,probe);
     const w=Math.max(4,Math.round((1-Math.min(d/maxd,1))*100));
     return `<div class="neigh-row"><span style="width:110px;font-weight:700;color:${n.color}">${n.w}</span>
       <div class="neigh-bar" style="width:${w}%"></div>
-      <span class="probbar-pct">${d<0.12?"très proche !":d<0.25?"proche":"assez loin"}</span></div>`;
+      <span class="probbar-pct">${d<0.12?"very close!":d<0.25?"close":"quite far"}</span></div>`;
   }).join("");
 }
 
@@ -490,28 +490,28 @@ document.getElementById('eqgo').addEventListener('click',()=>{
 /* ================= TEMPÉRATURE ================= */
 // Chaque prompt = suite d'étapes ; chaque étape = candidats {t:texte, w:poids}
 const PROMPTS=[
- {label:"Il était une fois un robot… 🤖", steps:[
-   [{t:"Il était une fois un robot",w:1}],
-   [{t:"qui vivait",w:.55},{t:"qui travaillait",w:.25},{t:"qui rêvait",w:.15},{t:"qui dansait la samba",w:.04},{t:"qui collectionnait les chaussettes",w:.01}],
-   [{t:"dans une grande ville.",w:.5},{t:"dans une vieille usine.",w:.3},{t:"au fond de l'océan.",w:.12},{t:"dans une théière géante.",w:.05},{t:"à l'intérieur d'un croissant.",w:.03}],
-   [{t:"Chaque jour, il aidait",w:.6},{t:"Chaque nuit, il réparait",w:.25},{t:"Le mardi, il chantait pour",w:.1},{t:"En secret, il déguisait",w:.05}],
-   [{t:"les habitants du quartier.",w:.55},{t:"les machines fatiguées.",w:.3},{t:"les nuages perdus.",w:.1},{t:"des spaghettis timides.",w:.05}],
-   [{t:"Un matin, tout changea :",w:.7},{t:"Mais un soir d'orage :",w:.2},{t:"Soudain, à l'heure du goûter :",w:.1}],
-   [{t:"il découvrit qu'il pouvait apprendre.",w:.5},{t:"il rencontra un enfant curieux.",w:.3},{t:"il reçut une lettre mystérieuse.",w:.15},{t:"il devint champion de limbo.",w:.04},{t:"ses boulons se mirent à chanter l'opéra.",w:.01}]
+ {label:"Once upon a time there was a robot… 🤖", steps:[
+   [{t:"Once upon a time there was a robot",w:1}],
+   [{t:"who lived",w:.55},{t:"who worked",w:.25},{t:"who dreamed",w:.15},{t:"who danced the samba",w:.04},{t:"who collected socks",w:.01}],
+   [{t:"in a big city.",w:.5},{t:"in an old factory.",w:.3},{t:"at the bottom of the ocean.",w:.12},{t:"in a giant teapot.",w:.05},{t:"inside a crescent.",w:.03}],
+   [{t:"Every day he helped",w:.6},{t:"Every night he repaired",w:.25},{t:"On Tuesday he sang for",w:.1},{t:"In secret he disguised",w:.05}],
+   [{t:"the residents of the neighborhood.",w:.55},{t:"tired machines.",w:.3},{t:"the lost clouds.",w:.1},{t:"shy spaghetti.",w:.05}],
+   [{t:"One morning, everything changed:",w:.7},{t:"But one stormy evening:",w:.2},{t:"Suddenly, at snack time:",w:.1}],
+   [{t:"he discovered he could learn.",w:.5},{t:"he met a curious child.",w:.3},{t:"he received a mysterious letter.",w:.15},{t:"he became a limbo champion.",w:.04},{t:"his bolts began to sing opera.",w:.01}]
  ]},
- {label:"Un nom pour un club de sciences 🔬", steps:[
-   [{t:"Voici une idée de nom :",w:1}],
-   [{t:"« Les Petits",w:.5},{t:"« Les Super",w:.3},{t:"« Les Mystérieux",w:.12},{t:"« Les Improbables",w:.08}],
-   [{t:"Scientifiques »",w:.45},{t:"Chercheurs »",w:.3},{t:"Atomes »",w:.15},{t:"Axolotls Quantiques »",w:.07},{t:"Sandwichs de l'Espace »",w:.03}],
-   [{t:"— un nom simple et efficace",w:.6},{t:"— facile à retenir",w:.25},{t:"— qui intrigue tout le monde",w:.1},{t:"— totalement inexplicable, donc parfait",w:.05}],
-   [{t:"pour votre club !",w:.8},{t:"pour recruter des curieux !",w:.15},{t:"pour conquérir la galaxie !",w:.05}]
+ {label:"A name for a science club 🔬", steps:[
+   [{t:"Here's an idea for a name:",w:1}],
+   [{t:"“The Little Ones",w:.5},{t:"“The Super",w:.3},{t:"“The Mysterious",w:.12},{t:"“The Improbables",w:.08}],
+   [{t:"Scientists \"",w:.45},{t:"Researchers »",w:.3},{t:"Atoms »",w:.15},{t:"Quantum Axolotls »",w:.07},{t:"Space Sandwiches »",w:.03}],
+   [{t:"— a simple and effective name",w:.6},{t:"— easy to remember",w:.25},{t:"— which intrigues everyone",w:.1},{t:"— totally inexplicable, therefore perfect",w:.05}],
+   [{t:"for your club!",w:.8},{t:"to recruit curious people!",w:.15},{t:"to conquer the galaxy!",w:.05}]
  ]},
- {label:"Le petit-déjeuner idéal 🥐", steps:[
-   [{t:"Le petit-déjeuner idéal, c'est",w:1}],
-   [{t:"des tartines avec du jus d'orange,",w:.5},{t:"un bol de céréales avec des fruits,",w:.3},{t:"des crêpes tièdes au chocolat,",w:.15},{t:"une soupe de nuages caramélisés,",w:.04},{t:"un cactus grillé sauce arc-en-ciel,",w:.01}],
-   [{t:"pris tranquillement",w:.6},{t:"partagé en famille",w:.25},{t:"dévoré en pyjama",w:.1},{t:"servi par un pingouin majordome",w:.05}],
-   [{t:"avant de commencer la journée.",w:.65},{t:"en regardant le soleil se lever.",w:.25},{t:"sur le toit d'un sous-marin.",w:.07},{t:"pendant un concert de kazoo.",w:.03}],
-   [{t:"Simple et parfait !",w:.7},{t:"Le bonheur, tout simplement.",w:.2},{t:"Qui dit mieux ?",w:.07},{t:"La routine des champions intergalactiques.",w:.03}]
+ {label:"The ideal breakfast 🥐", steps:[
+   [{t:"The ideal breakfast is",w:1}],
+   [{t:"toast with orange juice,",w:.5},{t:"a bowl of cereal with fruit,",w:.3},{t:"warm chocolate pancakes,",w:.15},{t:"a soup of caramelized clouds,",w:.04},{t:"a grilled cactus with rainbow sauce,",w:.01}],
+   [{t:"taken quietly",w:.6},{t:"shared with family",w:.25},{t:"devoured in pajamas",w:.1},{t:"served by a penguin butler",w:.05}],
+   [{t:"before starting the day.",w:.65},{t:"watching the sun rise.",w:.25},{t:"on the roof of a submarine.",w:.07},{t:"during a kazoo concert.",w:.03}],
+   [{t:"Simple and perfect!",w:.7},{t:"Simply happiness.",w:.2},{t:"Who says better?",w:.07},{t:"The routine of intergalactic champions.",w:.03}]
  ]}
 ];
 let curPrompt=0;
@@ -579,7 +579,7 @@ function showProbs(r){
     return `<div class="probbar-row">
       <span class="probbar-label">${p.t.length>22?p.t.slice(0,22)+"…":p.t}</span>
       <div class="probbar ${won?"won":""}" style="width:${Math.max(2,p.p*100*0.6)}%"></div>
-      <span class="probbar-pct">${(p.p*100).toFixed(0)} %${won?" 🏆 choisi":""}</span>
+      <span class="probbar-pct">${(p.p*100).toFixed(0)} %${won?" 🏆 chosen":""}</span>
     </div>`;
   }).join("");
 }

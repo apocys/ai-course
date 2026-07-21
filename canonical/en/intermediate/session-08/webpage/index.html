@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Session 8 — Infrastructure&amp;Deployment | Applied AI</title>
+<title>Session 8 — Infrastructure &amp; Deployment | Applied AI</title>
 <style>
 :root{
   --ink:#1A2230;
@@ -105,7 +105,7 @@ footer{text-align:center;padding:26px;color:#8A94A0;font-size:.82rem}
 
 <header>
   <span class="badge">APPLIED AI — LEVEL INTERMEDIATE</span>
-  <h1>Session 8 — Infrastructure&amp;Deployment</h1>
+  <h1>Session 8 — Infrastructure &amp; Deployment</h1>
   <p>From notebook to 10,000 users · Yann Isola · Works 100% offline</p>
 </header>
 
@@ -120,8 +120,12 @@ footer{text-align:center;padding:26px;color:#8A94A0;font-size:.82rem}
 <!-- ==================== TAB 1 : COST CALCULATOR ==================== -->
 <section id="cout" class="tab-panel active">
   <h2>💸 Token cost calculator</h2>
-  <div class="intro">The cost of an LLM (Large Language Model) application is calculated as follows:<strong>entry tokens × entry price + exit tokens × exit price</strong>.
-Play with the pattern, volume,<strong>prompt caching</strong>(prompt caching) and the<strong>template routing</strong>to see the bill melt away.<br><span class="warn-note">⚠ Price list<em>fictional</em>, inspired by orders of magnitude by mid-2026. In production, always check your supplier's daily schedule.</span>
+  <div class="intro">
+    The cost of an LLM (Large Language Model) application is calculated as follows:
+    <strong>entry tokens × entry price + exit tokens × exit price </strong>.
+Play with the pattern, volume, <strong>prompt caching </strong> (prompt caching) and the
+    <strong>template routing </strong> to see the bill melt away.
+    <br><span class="warn-note">⚠ Price list <em>fictional </em>, inspired by orders of magnitude by mid-2026. In production, always check your supplier's daily schedule.</span>
   </div>
 
   <div class="grid2">
@@ -134,28 +138,28 @@ Play with the pattern, volume,<strong>prompt caching</strong>(prompt caching) an
         <option value="small">Small model — 0.25 $ / 1,25 $ per M tokens</option>
       </select>
 
-      <label for="reqs">Requests per day:<strong id="reqsVal">10 000</strong></label>
+      <label for="reqs">Requests per day: <strong id="reqsVal">10 000</strong></label>
       <input type="range" id="reqs" min="100" max="100000" step="100" value="10000" oninput="calc()">
 
-      <label for="tinStable">Entry tokens<em>stable</em>per request (system prompt, tools, docs):<strong id="tinStableVal">6 000</strong></label>
+      <label for="tinStable">Entry tokens <em>stable </em> per request (system prompt, tools, docs): <strong id="tinStableVal">6 000</strong></label>
       <input type="range" id="tinStable" min="0" max="50000" step="500" value="6000" oninput="calc()">
 
-      <label for="tinVar">Entry tokens<em>variables</em>per request (question, RAG context):<strong id="tinVarVal">1 500</strong></label>
+      <label for="tinVar">Entry tokens <em>variables </em> per request (question, RAG context): <strong id="tinVarVal">1 500</strong></label>
       <input type="range" id="tinVar" min="100" max="20000" step="100" value="1500" oninput="calc()">
 
-      <label for="tout">Output tokens per request:<strong id="toutVal">500</strong></label>
+      <label for="tout">Output tokens per request: <strong id="toutVal">500</strong></label>
       <input type="range" id="tout" min="50" max="4000" step="50" value="500" oninput="calc()">
 
       <div class="toggle-row">
         <input type="checkbox" id="cache" onchange="calc()">
-        <label for="cache">Activate the<strong>prompt caching</strong>(stable tokens move to the “cache” rate — up to 90% savings ⚠ on this portion)</label>
+        <label for="cache">Activate the <strong>prompt caching </strong> (stable tokens move to the “cache” rate — up to 90% savings ⚠ on this portion)</label>
       </div>
       <div class="toggle-row">
         <input type="checkbox" id="routing" onchange="calc()">
-        <label for="routing">Activate the<strong>template routing</strong>(share of simple traffic served by the small model)</label>
+        <label for="routing">Activate the <strong>template routing </strong> (share of simple traffic served by the small model)</label>
       </div>
       <div id="routingSlider" style="display:none">
-        <label for="routePct">Share of traffic routed to the small model:<strong id="routePctVal">80 %</strong></label>
+        <label for="routePct">Share of traffic routed to the small model: <strong id="routePctVal">80 %</strong></label>
         <input type="range" id="routePct" min="0" max="100" step="5" value="80" oninput="calc()">
       </div>
     </div>
@@ -164,7 +168,7 @@ Play with the pattern, volume,<strong>prompt caching</strong>(prompt caching) an
       <h3>📊 Result</h3>
       <table>
         <tr><th>Job</th><th class="num">$ / day</th></tr>
-        <tr><td>Entry — stable tokens<span id="cacheTag"></span></td><td class="num" id="cStable">—</td></tr>
+        <tr><td>Entry — stable tokens <span id="cacheTag"></span></td><td class="num" id="cStable">—</td></tr>
         <tr><td>Input — variable tokens</td><td class="num" id="cVar">—</td></tr>
         <tr><td>Exit</td><td class="num" id="cOut">—</td></tr>
         <tr><th>Daily total</th><th class="num" id="cDay">—</th></tr>
@@ -173,8 +177,8 @@ Play with the pattern, volume,<strong>prompt caching</strong>(prompt caching) an
       <p class="big-cost" id="cMonth">—</p>
       <div id="compareBlock" style="display:none">
         <h3>Comparison with the naive scenario (large model, without caching or routing)</h3>
-        <div class="bar-wrap"><div class="bar naive" id="barNaive" style="width:100%">naive :<span id="naiveLabel"></span></div></div>
-        <div class="bar-wrap"><div class="bar opt" id="barOpt" style="width:100%">your config:<span id="optLabel"></span></div></div>
+        <div class="bar-wrap"><div class="bar naive" id="barNaive" style="width:100%">naive : <span id="naiveLabel"></span></div></div>
+        <div class="bar-wrap"><div class="bar opt" id="barOpt" style="width:100%">your config: <span id="optLabel"></span></div></div>
         <p class="savings" id="savingsLabel"></p>
       </div>
       <p class="hint" id="costHint">💡 Tip: activate caching then routing, and observe the invoice. This is Exercise 1 of the session.</p>
@@ -184,9 +188,9 @@ Play with the pattern, volume,<strong>prompt caching</strong>(prompt caching) an
   <div class="card">
     <h3>🧠 What this calculator teaches</h3>
     <ul style="padding-left:22px;font-size:.93rem">
-      <li><strong>The exit costs 3 to 5× the entrance ⚠</strong>— shortening responses is a cost AND latency lever.</li>
-      <li><strong>Caching only works if the prompt is well structured</strong>: stable content at the beginning, variable at the end. A dynamic timestamp at the head of the prompt = cache invalidated.</li>
-      <li><strong>Routing is often the biggest lever</strong>: the majority of requests from a support assistant are simple.</li>
+      <li><strong>The exit costs 3 to 5× the entrance ⚠</strong> — shortening responses is a cost AND latency lever.</li>
+      <li><strong>Caching only works if the prompt is well structured </strong> : stable content at the beginning, variable at the end. A dynamic timestamp at the head of the prompt = cache invalidated.</li>
+      <li><strong>Routing is often the biggest lever </strong> : the majority of requests from a support assistant are simple.</li>
     </ul>
   </div>
 </section>
@@ -194,8 +198,10 @@ Play with the pattern, volume,<strong>prompt caching</strong>(prompt caching) an
 <!-- ==================== TAB 2 : ARCHITECTURE BUILDER ==================== -->
 <section id="archi" class="tab-panel">
   <h2>🏗️ Deployment Architecture Builder</h2>
-  <div class="intro">Drag and drop (or click) components to assemble a request's path from client to response.
-The latency estimate adjusts, and the checker reports dangerous omissions (exposed API key, absence of logging, etc.).<br><span class="warn-note">⚠ Indicative latencies, for educational purposes.</span>
+  <div class="intro">
+    Drag and drop (or click) components to assemble a request's path from client to response.
+The latency estimate adjusts, and the checker reports dangerous omissions (exposed API key, absence of logging, etc.).
+    <br><span class="warn-note">⚠ Indicative latencies, for educational purposes.</span>
   </div>
 
   <div class="card">
@@ -220,10 +226,10 @@ The latency estimate adjusts, and the checker reports dangerous omissions (expos
   <div class="card">
     <h3>🧠 Reminders for proper assembly</h3>
     <ul style="padding-left:22px;font-size:.93rem">
-      <li>There<strong>API key</strong>lives in the backend, never in the client → a backend is mandatory between client and LLM provider.</li>
-      <li>There<strong>logging</strong>costs almost nothing in latency and saves every diagnosis.</li>
-      <li>THE<strong>answer cache</strong>serves frequently asked questions without calling the model: latency ~10 ms instead of several seconds.</li>
-      <li>There<strong>queue</strong>(queue) is the pattern of massive asynchronous loads — it “breaks” the synchronous path: the user does not receive the response immediately.</li>
+      <li>There <strong>API key </strong> lives in the backend, never in the client → a backend is mandatory between client and LLM provider.</li>
+      <li>There <strong>logging </strong> costs almost nothing in latency and saves every diagnosis.</li>
+      <li>THE <strong>answer cache </strong> serves frequently asked questions without calling the model: latency ~10 ms instead of several seconds.</li>
+      <li>There <strong>queue </strong> (queue) is the pattern of massive asynchronous loads — it “breaks” the synchronous path: the user does not receive the response immediately.</li>
     </ul>
   </div>
 </section>
@@ -231,9 +237,11 @@ The latency estimate adjusts, and the checker reports dangerous omissions (expos
 <!-- ==================== TAB 3 : MONITORING DASHBOARD ==================== -->
 <section id="monitoring" class="tab-panel">
   <h2>🔭 Monitoring dashboard — SupportBot in production</h2>
-  <div class="intro">Mock-up of a production dashboard with animated metrics: latency in percentiles
+  <div class="intro">
+    Mock-up of a production dashboard with animated metrics: latency in percentiles
 (p50 / p95 / p99), TTFT (Time To First Token), error rate, token budget,
-cache rate. Use the button<strong>“Simulate an incident”</strong>to see the alerts trigger.</div>
+cache rate. Use the button <strong>“Simulate an incident”</strong> to see the alerts trigger.
+  </div>
 
   <div class="controls-row">
     <button class="btn copper" id="incidentBtn" onclick="toggleIncident()">🔥 Simulate an incident (peak 429)</button>
@@ -251,21 +259,21 @@ cache rate. Use the button<strong>“Simulate an incident”</strong>to see the 
       <div class="status-dot dot-ok" id="dotErr"></div>
       <h4>Error rate (5 min)</h4>
       <div class="val" id="mErr">0,4 %</div>
-      <div class="sub">alert if&gt;2% for 5 min</div>
+      <div class="sub">alert if &gt; 2% for 5 min</div>
       <div class="sparkline" id="sparkErr"></div>
     </div>
     <div class="metric">
       <div class="status-dot dot-ok" id="dotLat"></div>
       <h4>Latency</h4>
       <div class="val" id="mP95">2.1s</div>
-      <div class="sub">p50<strong id="mP50">1.1 sec</strong>· p95 above · p99<strong id="mP99">4.2 sec</strong>— ALS: p95&lt;3 sec</div>
+      <div class="sub">p50 <strong id="mP50">1.1 sec </strong> · p95 above · p99 <strong id="mP99">4.2 sec </strong> — ALS: p95 &lt; 3 sec</div>
       <div class="sparkline" id="sparkLat"></div>
     </div>
     <div class="metric">
       <div class="status-dot dot-ok" id="dotTtft"></div>
       <h4>TTFT p95 (streaming)</h4>
       <div class="val" id="mTtft">640ms</div>
-      <div class="sub">first token — objective&lt;1000ms</div>
+      <div class="sub">first token — objective &lt; 1000ms</div>
     </div>
     <div class="metric">
       <div class="status-dot dot-ok" id="dotBudget"></div>
@@ -301,9 +309,9 @@ cache rate. Use the button<strong>“Simulate an incident”</strong>to see the 
   <div class="card" style="margin-top:18px">
     <h3>🧠 How to read this dashboard</h3>
     <ul style="padding-left:22px;font-size:.93rem">
-      <li><strong>The average lies</strong>: look at the p95 and the p99, not the average. SLAs (Service Level Agreement) are written in percentiles.</li>
-      <li><strong>Each alert has a documented action</strong>: “IF error rate&gt;2% FOR 5 min THEN penalty notified DOES check supplier status, activate degraded mode”.</li>
-      <li><strong>This dashboard does not see the quality of the responses</strong>— this requires continuous evaluations and user feedback 👍/👎 (Session 9!).</li>
+      <li><strong>The average lies </strong> : look at the p95 and the p99, not the average. SLAs (Service Level Agreement) are written in percentiles.</li>
+      <li><strong>Each alert has a documented action </strong> : “IF error rate &gt; 2% FOR 5 min THEN penalty notified DOES check supplier status, activate degraded mode”.</li>
+      <li><strong>This dashboard does not see the quality of the responses </strong> — this requires continuous evaluations and user feedback 👍/👎 (Session 9!).</li>
     </ul>
   </div>
 </section>
@@ -323,9 +331,9 @@ function showTab(id, btn){
 
 /* ============ TAB 1 : COST CALCULATOR ============ */
 const PRICES = { // ⚠ grille fictive, $ par million de tokens
-  big:  {in:3.00, out:15.00, cached:0.30, label:"Grand modèle"},
-  mid:  {in:1.00, out:5.00,  cached:0.10, label:"Modèle intermediate"},
-  small:{in:0.25, out:1.25,  cached:0.025,label:"Petit modèle"}
+  big:  {in:3.00, out:15.00, cached:0.30, label:"Large model"},
+  mid:  {in:1.00, out:5.00,  cached:0.10, label:"Intermediate model"},
+  small:{in:0.25, out:1.25,  cached:0.025,label:"Small model"}
 };
 const fmtN = n => n.toLocaleString('fr-FR');
 const fmt$ = n => n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' $';
@@ -382,22 +390,22 @@ function calc(){
     document.getElementById('barOpt').style.width = Math.max(6, oM/nM*100) + '%';
     const sav = nM>0 ? (1 - oM/nM)*100 : 0;
     document.getElementById('savingsLabel').textContent =
-      sav > 0.5 ? '💰 Économie : ' + sav.toFixed(0) + ' % vs scénario naïf ('+fmt$(nM-oM)+'/mois économisés)'
-                : 'Configuration équivalente ou plus coûteuse que le scénario naïf.';
+      sav > 0.5 ? "💰 Economy: " + sav.toFixed(0) + " % vs naive scenario ("+fmt$(nM-oM)+"/month saved)"
+                : "Configuration equivalent or more expensive than the naive scenario.";
   }
 }
 calc();
 
 /* ============ TAB 2 : ARCHITECTURE BUILDER ============ */
 const COMPONENTS = [
-  {id:'client',  name:'👤 Client (navigateur/mobile)', lat:0,    desc:'point de départ'},
-  {id:'gateway', name:'🚪 Passerelle API',            lat:15,   desc:'auth, limitation de débit'},
-  {id:'backend', name:'⚙️ Backend applicatif',        lat:30,   desc:'clé API, retry, routage'},
-  {id:'cache',   name:'⚡ Cache de réponses',          lat:10,   desc:'questions fréquentes sans LLM'},
-  {id:'queue',   name:'📥 File d\u2019attente + workers', lat:0, desc:'asynchrone — casse le chemin direct'},
-  {id:'db',      name:'🗄️ Base de données',           lat:20,   desc:'contexte, historique, résultats'},
-  {id:'llm',     name:'🧠 Fournisseur LLM (API)',      lat:1800, desc:'la génération domine la latence'},
-  {id:'log',     name:'📝 Journalisation / monitoring',lat:5,    desc:'chaque requête tracée'}
+  {id:'client',  name:'👤 Client (navigateur/mobile)', lat:0,    desc:"starting point"},
+  {id:'gateway', name:'🚪 Passerelle API',            lat:15,   desc:"auth, rate limiting"},
+  {id:'backend', name:'⚙️ Backend applicatif',        lat:30,   desc:"API key, retry, routing"},
+  {id:'cache',   name:'⚡ Cache de réponses',          lat:10,   desc:"frequently asked questions without LLM"},
+  {id:'queue',   name:'📥 File d\u2019attente + workers', lat:0, desc:"asynchronous — breaks direct path"},
+  {id:'db',      name:'🗄️ Base de données',           lat:20,   desc:"context, history, results"},
+  {id:'llm',     name:'🧠 Fournisseur LLM (API)',      lat:1800, desc:"generation dominates latency"},
+  {id:'log',     name:'📝 Journalisation / monitoring',lat:5,    desc:"each query traced"}
 ];
 let pipeline = [];
 
@@ -409,7 +417,7 @@ function renderPalette(){
     el.className = 'comp' + (pipeline.find(p=>p.id===c.id)?' used':'');
     el.draggable = true;
     el.textContent = c.name;
-    el.title = c.desc + ' — latence indicative : ' + (c.id==='llm' ? '~1,8 s ⚠ (génération)' : '+'+c.lat+' ms');
+    el.title = c.desc + ' — latence indicative : ' + (c.id==='llm' ? "~1.8 s ⚠ (generation)" : '+'+c.lat+' ms');
     el.ondragstart = e => e.dataTransfer.setData('text/plain', c.id);
     el.onclick = () => addComp(c.id);
     pal.appendChild(el);
@@ -432,7 +440,7 @@ function removeComp(idx){
 }
 function resetPipeline(){ pipeline = []; renderPipeline(); }
 function loadPreset(kind){
-  const ids = kind==='chat'
+  const ids = kind==="cat"
     ? ['client','gateway','backend','cache','llm','log']
     : ['client','gateway','backend','queue','llm','db','log'];
   pipeline = ids.map(id=>COMPONENTS.find(c=>c.id===id));
@@ -442,7 +450,7 @@ function renderPipeline(){
   const pl = document.getElementById('pipeline');
   pl.innerHTML = '';
   if(pipeline.length===0){
-    pl.innerHTML = '<span class="hint">Déposez ici votre premier composant… (commencez par le Client 😉)</span>';
+    pl.innerHTML = "<span class=\"hint\">Drop your first component here… (start with the Client 😉)</span>";
   } else {
     pipeline.forEach((c,i)=>{
       if(i>0){ const a=document.createElement('span'); a.className='arrow'; a.textContent='→'; pl.appendChild(a); }
@@ -468,11 +476,11 @@ function analyse(){
   // latency
   const total = pipeline.reduce((s,c)=>s+c.lat,0);
   if(async){
-    L.textContent = '⏱️ Mode asynchrone : réponse immédiate « tâche acceptée » (~60 ms) — résultat livré plus tard par les workers';
+    L.textContent = "⏱️ Asynchronous mode: immediate response “task accepted” (~60 ms) — result delivered later by the workers";
   } else if(has('llm')){
-    L.textContent = '⏱️ Latence totale estimée : ~' + (total/1000).toFixed(1) + ' s — avec streaming SSE, premier token perçu à ~0,8 s';
+    L.textContent = "⏱️ Estimated total latency: ~" + (total/1000).toFixed(1) + " s — with SSE streaming, first token collected at ~0.8 s";
   } else {
-    L.textContent = '⏱️ Latence estimée : ~' + total + ' ms (aucun appel LLM dans le pipeline)';
+    L.textContent = "⏱️ Estimated latency: ~" + total + " ms (no LLM calls in the pipeline)";
   }
 
   const verdicts = [];
@@ -480,19 +488,19 @@ function analyse(){
   if(has('client') && has('llm')){
     const between = pipeline.slice(idx('client')+1, idx('llm')).some(c=>['backend','gateway','queue'].includes(c.id));
     if(idx('client') < idx('llm') && !between){
-      verdicts.push(['bad','🚨 <strong>Clé API exposée !</strong> Le client appelle le fournisseur LLM directement : la clé serait visible dans le navigateur (F12 → Réseau). Insérez un backend ou une passerelle entre les deux.']);
+      verdicts.push(['bad',"🚨 <strong>API key exposed!</strong> The client calls the LLM provider directly: the key would be visible in the browser (F12 → Network). Insert a backend or gateway in between."]);
     }
   }
-  if(!has('client')) verdicts.push(['warn','🤔 Pas de client : qui envoie les requêtes ? Ajoutez le point de départ.']);
-  if(!has('llm')) verdicts.push(['warn','🧠 Pas de fournisseur LLM : votre pipeline ne génère aucune réponse IA.']);
-  if(has('llm') && !has('log')) verdicts.push(['warn','🔭 <strong>Aucune journalisation</strong> : au premier « ça marche pas », vous serez aveugle. Ajoutez le monitoring (+5 ms seulement).']);
-  if(has('client') && has('llm') && idx('client')>0) verdicts.push(['warn','↩️ Le client devrait être le premier composant du chemin.']);
-  if(has('cache') && has('llm') && idx('cache') > idx('llm')) verdicts.push(['warn','⚡ Le cache de réponses placé APRÈS le LLM ne court-circuite rien : placez-le avant pour servir les questions fréquentes sans appel modèle.']);
-  if(async) verdicts.push(['good','📥 Architecture asynchrone : la file absorbe les pics et lisse la consommation face aux rate limits. Parfait pour le traitement par lots — mais l\u2019utilisateur ne reçoit pas la réponse en direct.']);
-  if(has('gateway')) verdicts.push(['good','🚪 Passerelle API présente : authentification et limitation de débit par utilisateur au bon endroit.']);
-  if(has('cache') && has('llm') && idx('cache') < idx('llm') && idx('cache') > 0) verdicts.push(['good','⚡ Cache bien placé : les questions fréquentes répondent en ~10 ms sans consommer un seul token.']);
+  if(!has('client')) verdicts.push(['warn',"🤔 No client: who sends the requests? Add the starting point."]);
+  if(!has('llm')) verdicts.push(['warn',"🧠 No LLM provider: your pipeline does not generate any AI responses."]);
+  if(has('llm') && !has('log')) verdicts.push(['warn',"🔭 <strong>No logging </strong> : at the first \"it doesn't work\", you will be blind. Add monitoring (+5 ms only)."]);
+  if(has('client') && has('llm') && idx('client')>0) verdicts.push(['warn',"↩️ The customer should be the first component of the path."]);
+  if(has('cache') && has('llm') && idx('cache') > idx('llm')) verdicts.push(['warn',"⚡ The answer cache placed AFTER the LLM does not short-circuit anything: place it before to serve frequently asked questions without a model call."]);
+  if(async) verdicts.push(['good',"📥 Asynchronous architecture: the queue absorbs peaks and smoothes consumption in the face of rate limits. Perfect for batch processing — but the user doesn't receive the response live."]);
+  if(has('gateway')) verdicts.push(['good',"🚪 API gateway present: authentication and rate limiting per user in the right place."]);
+  if(has('cache') && has('llm') && idx('cache') < idx('llm') && idx('cache') > 0) verdicts.push(['good',"⚡ Well-placed cache: frequently asked questions are answered in ~10 ms without consuming a single token."]);
   if(has('client') && has('llm') && has('backend') && has('log') && !verdicts.some(v=>v[0]==='bad')){
-    verdicts.push(['good','✅ Architecture saine : clé API côté serveur, observabilité en place. Prêt pour l\u2019Exercice 2 !']);
+    verdicts.push(['good',"✅ Healthy architecture: server-side API key, observability in place. Ready for Exercise 2!"]);
   }
   verdicts.forEach(([cls,txt])=>{
     const d=document.createElement('div'); d.className='verdict '+cls; d.innerHTML=txt; V.appendChild(d);
@@ -537,17 +545,17 @@ function renderSpark(id, data, threshold){
 function toggleIncident(){
   incident = !incident;
   const btn=document.getElementById('incidentBtn');
-  btn.textContent = incident ? '🧯 Résoudre l\u2019incident' : '🔥 Simuler un incident (pic de 429)';
+  btn.textContent = incident ? "🧯 Resolve the incident" : "🔥 Simulate an incident (peak 429)";
   logMsg(incident?'t-bad':'t-ok', incident
-    ? '🔥 INCIDENT : pic de trafic — rafale d\u2019erreurs 429 chez le fournisseur LLM'
-    : '🧯 Incident résolu — backoff exponentiel + lissage : métriques en retour à la normale');
+    ? "🔥 INCIDENT: traffic spike — burst of 429 errors at the LLM provider"
+    : "🧯 Incident resolved — exponential backoff + smoothing: metrics back to normal");
 }
 function resetDash(){
   incident=false; budget=42; tick=0; lastAlerts={};
   errHist = Array.from({length:24},()=>Math.random()*0.8+0.1);
   latHist = Array.from({length:24},()=>1.8+Math.random()*0.7);
-  document.getElementById('incidentBtn').textContent='🔥 Simuler un incident (pic de 429)';
-  logEl.innerHTML='<div class="t-ok">'+fmtTime()+' ✅ Journée réinitialisée — toutes métriques nominales</div>';
+  document.getElementById('incidentBtn').textContent="🔥 Simulate an incident (peak 429)";
+  logEl.innerHTML='<div class="t-ok">'+fmtTime()+" ✅ Day reset — all nominal metrics</div>";
 }
 function tickDash(){
   tick++;
@@ -594,13 +602,13 @@ function tickDash(){
   renderSpark('sparkLat', latHist, 3);
 
   // alerts
-  if(err>2) logMsg('t-bad','🚨 ALERTE : taux d\u2019erreur '+err.toFixed(1)+' % > 2 % — action : vérifier statut fournisseur, activer mode dégradé','err');
-  if(p95>3) logMsg('t-bad','🚨 ALERTE SLA : latence p95 '+p95.toFixed(1)+' s > 3 s — action : vérifier TTFT et longueur des sorties','lat');
-  if(r429>20) logMsg('t-warn','⚠️ Rafale de 429 ('+r429+'/h) — backoff exponentiel actif, envisager lissage / hausse de quota','429');
-  if(budget>=80 && budget<100) logMsg('t-warn','⚠️ Budget tokens à '+Math.round(budget)+' % — préparer la bascule vers le petit modèle','b80',60);
+  if(err>2) logMsg('t-bad','🚨 ALERTE : taux d\u2019erreur '+err.toFixed(1)+" % > 2% — action: check supplier status, activate degraded mode",'err');
+  if(p95>3) logMsg('t-bad','🚨 ALERTE SLA : latence p95 '+p95.toFixed(1)+" s > 3 s — action: check TTFT and output length",'lat');
+  if(r429>20) logMsg('t-warn',"⚠️ Burst of 429 ("+r429+"/h) — active exponential backoff, consider smoothing / quota increase",'429');
+  if(budget>=80 && budget<100) logMsg('t-warn',"⚠️ Budget tokens "+Math.round(budget)+" % — prepare the switch to the small model",'b80',60);
   if(budget>=50 && budget<80) logMsg('t-warn','ℹ️ Budget tokens : seuil 50 % franchi','b50',9999);
-  if(budget>=100) logMsg('t-bad','🚨 Budget tokens épuisé — dégradation gracieuse : 100 % du trafic sur le petit modèle','b100',60);
-  if(!incident && tick%15===0) logMsg('t-ok','✅ Toutes métriques nominales — p95 '+p95.toFixed(1)+' s · erreurs '+err.toFixed(1)+' %','nom',14);
+  if(budget>=100) logMsg('t-bad',"🚨 Budget tokens exhausted — graceful degradation: 100% of traffic on the small model",'b100',60);
+  if(!incident && tick%15===0) logMsg('t-ok',"✅ All nominal metrics — p95 "+p95.toFixed(1)+' s · erreurs '+err.toFixed(1)+' %',"name",14);
 }
 setInterval(tickDash, 2000);
 tickDash();

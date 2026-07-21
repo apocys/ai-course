@@ -209,15 +209,15 @@
 <!-- ================= PANEL 1 : LOOP VISUALIZER ================= -->
 <section id="p-loop" class="panel visible">
   <h2>The Visualizer: TripDesk in action</h2>
-  <p class="lead">TripDesk is a<strong>travel reservation agent</strong>. Go step by step and observe each beat of the loop:<span class="tag">Perceive</span> <span class="tag">To reflect on</span> <span class="tag copper">Act</span> <span class="tag">Observe</span>. You will also see a human checkpoint, a breakdown… and the shutdown decision made by the agent itself.</p>
+  <p class="lead">TripDesk is a <strong>travel reservation agent </strong>. Go step by step and observe each beat of the loop: <span class="tag">Perceive</span> <span class="tag">To reflect on</span> <span class="tag copper">Act</span> <span class="tag">Observe</span>. You will also see a human checkpoint, a breakdown… and the shutdown decision made by the agent itself.</p>
 
   <div class="mission-box">
-    <strong>🎯 Mission entrusted to TripDesk:</strong>“Find me a Paris → Lisbon flight the week of the 14th, compatible with my schedule, book it and send me the confirmation. »<br>
-    <strong>🧰 Tools:</strong> <code>chercher_vols</code> · <code>consulter_agenda</code> · <code>reserver_vol</code>(irreversible!)<code>envoyer_confirmation</code>
+    <strong>🎯 Mission entrusted to TripDesk:</strong> “Find me a Paris → Lisbon flight the week of the 14th, compatible with my schedule, book it and send me the confirmation. »<br>
+    <strong>🧰 Tools:</strong> <code>chercher_vols </code> · <code>consulter_agenda </code> · <code>reserver_vol </code> (irreversible!) <code>envoyer_confirmation </code>
   </div>
 
   <div class="cycle" id="cycle">
-    <div class="step" data-phase="perceive"><div class="num">1</div><div class="name">👁️ Perceive</div><div class="desc">read mission&amp;context</div></div>
+    <div class="step" data-phase="perceive"><div class="num">1</div><div class="name">👁️ Perceive</div><div class="desc">read mission &amp; context</div></div>
     <div class="arrow">→</div>
     <div class="step" data-phase="think"><div class="num">2</div><div class="name">🧠 Think</div><div class="desc">decide the next action</div></div>
     <div class="arrow">→</div>
@@ -267,14 +267,16 @@
 
   <div class="card">
     <h3>💡 Three things to notice</h3>
-    <p>1️⃣ The<strong>counters</strong>top: max iterations and budget cap — two guardrails that prevent a loop from running infinitely.<br>2️⃣ The<strong>notepad</strong>(scratchpad) which is enriched: it is the working memory — the history reread at each iteration. She is<span class="warn">erased</span>at the end of the execution.<br>3️⃣ The<strong>END</strong>: no one stops TripDesk — it itself assesses that the goal has been achieved. This is THE difference with a chatbot.</p>
+    <p>1️⃣ The <strong>counters </strong> top: max iterations and budget cap — two guardrails that prevent a loop from running infinitely.<br>
+    2️⃣ The <strong>notepad </strong> (scratchpad) which is enriched: it is the working memory — the history reread at each iteration. She is <span class="warn">erased</span> at the end of the execution.<br>
+    3️⃣ The <strong>END </strong> : no one stops TripDesk — it itself assesses that the goal has been achieved. This is THE difference with a chatbot.</p>
   </div>
 </section>
 
 <!-- ================= PANEL 2 : DECISION TREE ================= -->
 <section id="p-tree" class="panel">
   <h2>Do you really need an agent?</h2>
-  <p class="lead">Agents are powerful… and expensive: each iteration = one call to the model = cost + latency + risk. Answer the questions to find<strong>the simplest architecture that is enough</strong>. Golden rule:<em>prompt&lt;unique tool&lt;fixed workflow&lt;agent</em>.</p>
+  <p class="lead">Agents are powerful… and expensive: each iteration = one call to the model = cost + latency + risk. Answer the questions to find <strong>the simplest architecture that is enough </strong>. Golden rule: <em>prompt &lt; unique tool &lt; fixed workflow &lt; agent </em>.</p>
 
   <div class="examples-row">
     <span style="font-size:.85rem;color:#7A8894;align-self:center">Try with:</span>
@@ -300,17 +302,17 @@
   <div class="card">
     <h3>The definition in one sentence</h3>
     <p class="lead" style="color:var(--teal);font-weight:700">An agent = a language model in a loop, with tools, and the right to decide when it's finished.</p>
-    <p>It is not a “smarter” model: it is often<strong>exactly the same model</strong>than a chatbot, placed in a different architecture. Agency is a property of<em>system</em>.</p>
+    <p>It is not a “smarter” model: it is often <strong>exactly the same model </strong> than a chatbot, placed in a different architecture. Agency is a property of <em>system </em>.</p>
   </div>
 
   <div class="card">
     <h3>Chatbot vs agent</h3>
     <table>
       <tr><th></th><th>Chatbot</th><th>Agent</th></tr>
-      <tr><td><strong>Functioning</strong></td><td>One turn: question → answer → stop</td><td>A loop, until the end of the task</td></tr>
-      <tr><td><strong>Stop</strong></td><td>Mechanics, after the answer</td><td><strong>Decided by agent</strong>when the goal is achieved</td></tr>
-      <tr><td><strong>Production</strong></td><td>Text</td><td>Actions (tools) + text</td></tr>
-      <tr><td><strong>Error</strong></td><td>Wrong answer</td><td>Failed action → possible recovery</td></tr>
+      <tr><td><strong>Functioning </strong></td><td>One turn: question → answer → stop</td><td>A loop, until the end of the task</td></tr>
+      <tr><td><strong>Stop </strong></td><td>Mechanics, after the answer</td><td><strong>Decided by agent </strong> when the goal is achieved</td></tr>
+      <tr><td><strong>Production </strong></td><td>Text</td><td>Actions (tools) + text</td></tr>
+      <tr><td><strong>Error </strong></td><td>Wrong answer</td><td>Failed action → possible recovery</td></tr>
     </table>
   </div>
 
@@ -319,18 +321,18 @@
     <table>
       <tr><th>Brick</th><th>Role</th><th>TripDesk example</th></tr>
       <tr><td>🔁 Loop</td><td>Perceive → reflect → act → observe, in cycle</td><td>5 iterations from mission to confirmation</td></tr>
-      <tr><td>🛠️ Tools</td><td>The agent’s “hands” = the “act” step (tool calling, Session 5)</td><td><code>chercher_vols</code>, <code>reserver_vol</code>…</td></tr>
-      <tr><td>🗺️ Planning</td><td>Break down the goal into sub-steps — plan<em>revisable</em></td><td>Plan changes when agenda conflict is discovered</td></tr>
-      <tr><td>🗒️ Working memory</td><td>History/notepad reread at each iteration —<strong>deleted at the end</strong></td><td>The 3 flights found in iteration 1 remain available in iteration 4</td></tr>
-      <tr><td>🚧 Guardrails</td><td>Max iterations · budget ceiling ⚠ · human validation of irreversible actions</td><td>Max 15 iterations, €0.50 ⚠, validation before<code>reserver_vol</code></td></tr>
-      <tr><td>🩹 Error recovery</td><td>Read error → adapt → try again<em>differently</em></td><td>“Full flight” → choose the alternative, not the same flight</td></tr>
+      <tr><td>🛠️ Tools</td><td>The agent’s “hands” = the “act” step (tool calling, Session 5)</td><td><code>chercher_vols </code>, <code>reserver_vol </code>…</td></tr>
+      <tr><td>🗺️ Planning</td><td>Break down the goal into sub-steps — plan <em>revisable </em></td><td>Plan changes when agenda conflict is discovered</td></tr>
+      <tr><td>🗒️ Working memory</td><td>History/notepad reread at each iteration — <strong>deleted at the end </strong></td><td>The 3 flights found in iteration 1 remain available in iteration 4</td></tr>
+      <tr><td>🚧 Guardrails</td><td>Max iterations · budget ceiling ⚠ · human validation of irreversible actions</td><td>Max 15 iterations, €0.50 ⚠, validation before <code>reserver_vol </code></td></tr>
+      <tr><td>🩹 Error recovery</td><td>Read error → adapt → try again <em>differently </em></td><td>“Full flight” → choose the alternative, not the same flight</td></tr>
     </table>
     <p style="font-size:.85rem;color:#7A8894">⚠ The amounts and numbers of iterations are orders of magnitude: the prices of APIs (Application Programming Interface) and practices evolve quickly.</p>
   </div>
 
   <div class="card">
     <h3>When NOT to use an agent</h3>
-    <p>If a single well-written prompt is enough (summary, translation), or if a single tool call is enough (weather), or if the steps are fixed and known in advance (workflow), an agent is there.<strong>over-engineering</strong>: more expensive, slower, riskier, for zero profit.</p>
+    <p>If a single well-written prompt is enough (summary, translation), or if a single tool call is enough (weather), or if the steps are fixed and known in advance (workflow), an agent is there. <strong>over-engineering </strong> : more expensive, slower, riskier, for zero profit.</p>
     <p class="lead" style="color:var(--copper);font-weight:700">“Always take the simplest weapon that accomplishes the mission. »</p>
   </div>
 </section>
@@ -354,35 +356,35 @@ document.querySelectorAll('nav button').forEach(b=>{
 /* ============ SIMULATOR DATA ============ */
 /* Each step: phase (perceive|think|act|observe|human|done), iter, text, scratch (optional note), cost (added at 'act') */
 const SCRIPT = [
- {iter:1, phase:'perceive', text:"Mission reçue : vol Paris → Lisbonne, semaine du 14, compatible agenda, réserver, confirmer. Je ne connais encore ni les vols ni l'agenda."},
- {iter:1, phase:'think',    text:"Plan : 1) chercher les vols · 2) consulter l'agenda · 3) choisir le meilleur vol sans conflit · 4) faire valider · 5) réserver · 6) confirmer. Je commence par les vols.", scratch:"Plan établi en 6 étapes"},
- {iter:1, phase:'act',      text:"Appel d'outil : <code>chercher_vols(origine=\"CDG\", destination=\"LIS\", semaine=\"14\")</code> — rappel : le modèle <em>demande</em>, c'est le code de l'application qui exécute.", cost:0.06},
- {iter:1, phase:'observe',  text:"Résultat : 3 vols trouvés — <strong>Mardi 9h05 (89 €)</strong>, <strong>Jeudi 10h20 (112 €)</strong>, <strong>Vendredi 18h40 (98 €)</strong>.", scratch:"3 vols : mar 89 € · jeu 112 € · ven 98 €"},
+ {iter:1, phase:'perceive', text:"Mission received: flight Paris → Lisbon, week of the 14th, calendar compatible, book, confirm. I don't know the flights or the schedule yet."},
+ {iter:1, phase:'think',    text:"Plan: 1) search for flights · 2) consult the agenda · 3) choose the best flight without conflict · 4) validate · 5) book · 6) confirm. I'll start with flights.", scratch:"Plan established in 6 steps"},
+ {iter:1, phase:'act',      text:"Tool call: <code>search_flights(origin=\"CDG\", destination=\"LIS\", week=\"14\")</code> — reminder: model <em>requests </em>, this is the code of the application that executes.", cost:0.06},
+ {iter:1, phase:'observe',  text:"Result: 3 flights found — <strong>Tuesday 9:05 a.m. (€89)</strong>, <strong>Thursday 10:20 a.m. (€112)</strong>, <strong>Friday 6:40 p.m. (98 €)</strong>.", scratch:"3 vols : mar 89 € · jeu 112 € · ven 98 €"},
 
- {iter:2, phase:'perceive', text:"Nouvel état : j'ai 3 vols candidats. Il me manque l'agenda pour vérifier les conflits."},
- {iter:2, phase:'think',    text:"Étape 2 du plan : consulter l'agenda de l'utilisateur sur la semaine du 14."},
+ {iter:2, phase:'perceive', text:"New state: I have 3 candidate flights. I'm missing the calendar to check the conflicts."},
+ {iter:2, phase:'think',    text:"Step 2 of the plan: consult the user's calendar for the week of the 14th."},
  {iter:2, phase:'act',      text:"Appel d'outil : <code>consulter_agenda(semaine=\"14\")</code>", cost:0.05},
- {iter:2, phase:'observe',  text:"Résultat : <strong>réunion importante mardi 8h30–11h00</strong>. Jeudi et vendredi sont libres.", scratch:"Conflit : réunion mardi matin"},
+ {iter:2, phase:'observe',  text:"Result: <strong>important meeting Tuesday 8:30–11:00</strong>. Thursday and Friday are free.", scratch:"Conflict: meeting Tuesday morning"},
 
- {iter:3, phase:'perceive', text:"Le vol de mardi 9h05 (le moins cher) est en conflit direct avec la réunion."},
- {iter:3, phase:'think',    text:"Je <strong>révise mon plan</strong> : j'écarte le vol de mardi malgré son prix. Le jeudi 10h20 arrive plus tôt dans la semaine que le vendredi soir → meilleur choix. Avant de réserver (paiement, action <em>irréversible</em>), garde-fou : validation humaine obligatoire.", scratch:"Choix : jeudi 10h20 (112 €) — mardi écarté"},
- {iter:3, phase:'human',    text:"reserver_vol — Vol de jeudi 10h20, 112 € ⚠. Paiement immédiat, non remboursable. Autorisez-vous la réservation ?"},
+ {iter:3, phase:'perceive', text:"Tuesday's 9:05 a.m. flight (the cheapest) is in direct conflict with the meeting."},
+ {iter:3, phase:'think',    text:"I <strong>revise my plan </strong> : I rule out Tuesday's flight despite its price. Thursday 10:20 a.m. arrives earlier in the week than Friday evening → better choice. Before booking (payment, action <em>irreversible </em>), safeguard: human validation required.", scratch:"Choice: Thursday 10:20 a.m. (€112) — Tuesday excluded"},
+ {iter:3, phase:'human',    text:"reserver_vol — Thursday flight 10:20 a.m., €112 ⚠. Immediate payment, non-refundable. Do you allow reservation?"},
 
- {iter:4, phase:'act',      text:"Validation accordée ✅ — Appel d'outil : <code>reserver_vol(vol=\"jeudi_1020\")</code>", cost:0.07},
- {iter:4, phase:'observe',  text:"<strong style='color:var(--err)'>❌ ERREUR : « vol complet — plus de places sur le vol de jeudi 10h20 ; d'autres vols restent disponibles. »</strong>", scratch:"Échec réservation : jeudi complet"},
- {iter:4, phase:'perceive', text:"La réservation a échoué. Le message d'erreur est explicite : ce vol précis est complet, mais d'autres restent disponibles."},
- {iter:4, phase:'think',    text:"<strong>Récupération d'erreur</strong> : inutile de réessayer le même appel à l'identique — le vol restera complet. J'adapte ma stratégie : je reprends mes résultats de recherche (bloc-notes !) et je bascule sur le vol de vendredi 18h40 (98 €), lui aussi sans conflit. Nouvelle action irréversible → nouvelle validation.", scratch:"Repli : vendredi 18h40 (98 €)"},
- {iter:4, phase:'human',    text:"reserver_vol — Le vol de jeudi est complet. Alternative : vendredi 18h40, 98 € ⚠, sans conflit d'agenda. Autorisez-vous la réservation ?"},
+ {iter:4, phase:'act',      text:"Validation granted ✅ — Tool call: <code>reserver_vol(vol=\"thursday_1020\")</code>", cost:0.07},
+ {iter:4, phase:'observe',  text:"<strong style='color:var(--err)'>❌ ERROR: “flight full — no seats on Thursday 10:20 a.m. flight; other flights remain available. »</strong>", scratch:"Failed reservation: full Thursday"},
+ {iter:4, phase:'perceive', text:"The reservation failed. The error message is explicit: this specific flight is full, but others remain available."},
+ {iter:4, phase:'think',    text:"<strong>Error recovery </strong> : No need to retry the same call in the same way — the flight will remain complete. I adapt my strategy: I take my search results (notepad!) and I switch to the Friday 6:40 p.m. flight (€98), also without conflict. New irreversible action → new validation.", scratch:"Repli : vendredi 18h40 (98 €)"},
+ {iter:4, phase:'human',    text:"reserver_vol — Thursday’s flight is full. Alternative: Friday 6:40 p.m., €98 ⚠, without calendar conflict. Do you allow reservation?"},
 
- {iter:5, phase:'act',      text:"Validation accordée ✅ — Appel d'outil : <code>reserver_vol(vol=\"vendredi_1840\")</code>", cost:0.07},
- {iter:5, phase:'observe',  text:"✅ Résultat : réservation confirmée — référence <strong>TD-88412</strong>, vendredi 18h40, 98 €.", scratch:"Réservé ! Réf. TD-88412"},
- {iter:5, phase:'think',    text:"Il reste le dernier volet de la mission : prévenir l'utilisateur."},
+ {iter:5, phase:'act',      text:"Validation granted ✅ — Tool call: <code>reserver_vol(vol=\"Friday_1840\")</code>", cost:0.07},
+ {iter:5, phase:'observe',  text:"✅ Result: reservation confirmed — reference <strong>TD-88412</strong>, Friday 6:40 p.m., €98.", scratch:"Reserve ! Ref. TD-88412"},
+ {iter:5, phase:'think',    text:"There remains the last part of the mission: warning the user."},
  {iter:5, phase:'act',      text:"Appel d'outil : <code>envoyer_confirmation(ref=\"TD-88412\")</code>", cost:0.04},
- {iter:5, phase:'observe',  text:"✅ Courriel de confirmation envoyé.", scratch:"Confirmation envoyée"},
- {iter:5, phase:'done',     text:"🏁 <strong>L'agent évalue la mission :</strong> vol trouvé ✔ · compatible agenda ✔ · réservé ✔ · confirmation envoyée ✔. <strong>Objectif atteint → je m'arrête.</strong> Personne ne l'a interrompu : c'est l'agent qui a <em>décidé</em> que c'était fini. (Et son bloc-notes sera effacé : mémoire de travail éphémère.)"}
+ {iter:5, phase:'observe',  text:"✅ Confirmation email sent.", scratch:"Confirmation sent"},
+ {iter:5, phase:'done',     text:"🏁 <strong>The agent evaluates the mission:</strong> flight found ✔ · calendar compatible ✔ · reserved ✔ · confirmation sent ✔. <strong>Objective achieved → I stop.</strong> Nobody interrupted him: it was the agent who <em>decided </em> that it was over. (And his notepad will be erased: ephemeral working memory.)"}
 ];
 
-const PHASE_LABEL = {perceive:'👁️ Percevoir', think:'🧠 Réfléchir', act:'🛠️ Agir', observe:'🔍 Observer', human:'🖐️ Contrôle humain', done:'✅ Fin décidée par l\u2019agent'};
+const PHASE_LABEL = {perceive:'👁️ Percevoir', think:"🧠 Think", act:'🛠️ Agir', observe:'🔍 Observer', human:"🖐️ Human control", done:"✅ End decided by agent"};
 
 let idx = 0, budget = 0, curIter = 0, waitingHuman = false, pendingHumanStep = null;
 
@@ -425,7 +427,7 @@ function renderStep(step){
     curIter = step.iter;
     const t = document.createElement('div');
     t.className = 'iter-title';
-    t.textContent = '🔁 Itération ' + curIter;
+    t.textContent = "🔁 Iteration " + curIter;
     logEl.appendChild(t);
   }
   const e = document.createElement('div');
@@ -449,10 +451,10 @@ btnNext.addEventListener('click', ()=>{
     // show checkpoint UI, pause
     waitingHuman = true;
     pendingHumanStep = step;
-    checkpointText.innerHTML = '⏸️ L\u2019agent est <strong>en pause</strong> avant une action irréversible : <code>' + step.text + '</code>';
+    checkpointText.innerHTML = "⏸️ The agent is <strong>paused </strong> before an irreversible action: <code>" + step.text + '</code>';
     checkpoint.classList.remove('hidden');
     btnNext.disabled = true;
-    statusLine.innerHTML = 'Garde-fou <strong>human-in-the-loop</strong> : l\u2019agent attend VOTRE décision.';
+    statusLine.innerHTML = "Guardrail <strong>human-in-the-loop </strong> : The agent is waiting for YOUR decision.";
     highlightPhase('act');
     idx++;
     return;
@@ -463,9 +465,9 @@ btnNext.addEventListener('click', ()=>{
 
   if(step.phase === 'done'){
     btnNext.disabled = true;
-    statusLine.innerHTML = '🏁 Exécution terminée en <strong>' + curIter + ' itérations</strong> pour <strong>' + budget.toFixed(2).replace('.',',') + ' €</strong> — bien en dessous des garde-fous (15 it. / 0,50 € ⚠).';
+    statusLine.innerHTML = "🏁 Execution completed in <strong>" + curIter + " iterations </strong> for <strong>" + budget.toFixed(2).replace('.',',') + " €</strong> — well below the guardrails (15 it. / €0.50 ⚠).";
   } else {
-    statusLine.innerHTML = 'Étape <strong>' + PHASE_LABEL[step.phase] + '</strong> — itération ' + curIter + '. Continuez…';
+    statusLine.innerHTML = "Step <strong>" + PHASE_LABEL[step.phase] + "</strong> — iteration " + curIter + '. Continuez…';
   }
 });
 
@@ -473,36 +475,36 @@ document.getElementById('btnApprove').addEventListener('click', ()=>{
   if(!waitingHuman) return;
   const e = document.createElement('div');
   e.className = 'log-entry human';
-  e.innerHTML = `<div class="who">🖐️ Contrôle humain</div><div>Demande : <em>${pendingHumanStep.text}</em><br><strong style="color:var(--ok)">→ Autorisation accordée par l'humain ✅</strong></div>`;
+  e.innerHTML = `<div class="who">🖐️ Human control</div><div>Request: <em>${pendingHumanStep.text}</em><br><strong style="color:var(--ok)">→ Authorization granted by human ✅</strong></div>`;
   logEl.appendChild(e);
   logEl.scrollTop = logEl.scrollHeight;
   addScratch('Validation humaine obtenue');
   checkpoint.classList.add('hidden');
   waitingHuman = false;
   btnNext.disabled = false;
-  statusLine.innerHTML = 'Autorisation accordée — la boucle reprend.';
+  statusLine.innerHTML = "Permission granted — loop resumes.";
 });
 
 document.getElementById('btnRefuse').addEventListener('click', ()=>{
   if(!waitingHuman) return;
   const e = document.createElement('div');
   e.className = 'log-entry human';
-  e.innerHTML = `<div class="who">🖐️ Contrôle humain</div><div>Demande : <em>${pendingHumanStep.text}</em><br><strong>→ Refusé par l'humain ❌.</strong> L'agent s'arrête proprement et rend compte : « Réservation non autorisée. Voici les vols trouvés et mon analyse ; dites-moi comment procéder. » Aucun paiement n'a eu lieu : <strong>c'est exactement le rôle du garde-fou.</strong></div>`;
+  e.innerHTML = `<div class="who">🖐️ Human control</div><div>Request: <em>${pendingHumanStep.text}</em><br><strong>→ Refused by human ❌.</strong> The agent shuts down properly and reports: “Reservation not authorized. Here are the flights found and my analysis; tell me how to proceed. » No payment has taken place: <strong>this is exactly the role of the safeguard.</strong></div>`;
   logEl.appendChild(e);
   logEl.scrollTop = logEl.scrollHeight;
   checkpoint.classList.add('hidden');
   waitingHuman = false;
   btnNext.disabled = true;
-  statusLine.innerHTML = '⛔ Exécution interrompue par l\u2019humain. Cliquez sur « Recommencer » pour rejouer (et autoriser, cette fois !).';
+  statusLine.innerHTML = "⛔ Execution interrupted by human. Click “Start Again” to play again (and allow, this time!).";
 });
 
 btnReset.addEventListener('click', ()=>{
   idx = 0; budget = 0; curIter = 0; waitingHuman = false; pendingHumanStep = null;
-  logEl.innerHTML = '<p class="status-line">Le journal d\u2019exécution apparaîtra ici, étape par étape…</p>';
-  scratchEl.innerHTML = '<li class="empty">Vide — l\u2019exécution n\u2019a pas commencé.</li>';
+  logEl.innerHTML = "<p class=\"status-line\">The execution log will appear here, step by step...</p>";
+  scratchEl.innerHTML = "<li class=\"empty\">Empty — execution has not started.</li>";
   checkpoint.classList.add('hidden');
   btnNext.disabled = false;
-  statusLine.textContent = 'Cliquez sur « Étape suivante » pour lancer la boucle.';
+  statusLine.textContent = "Click “Next Step” to start the loop.";
   document.querySelectorAll('#cycle .step').forEach(s=>s.classList.remove('active'));
   updateMeters();
 });
@@ -510,37 +512,37 @@ btnReset.addEventListener('click', ()=>{
 /* ============ DECISION TREE ============ */
 const TREE = {
   q1: {
-    num:'Question 1 / 4',
-    title:'La tâche exige-t-elle d\u2019AGIR sur des systèmes externes, ou de lire des données vivantes ?',
-    help:'« Agir » = réserver, envoyer, écrire, payer… « Données vivantes » = météo, cours de bourse, agenda, base de données — tout ce que le modèle seul ne peut pas connaître.',
+    num:"Question 1 / 4",
+    title:"Does the task require ACTING on external systems, or reading live data?",
+    help:"“Act” = book, send, write, pay… “Living data” = weather, stock prices, calendar, database — everything that the model alone cannot know.",
     yes:'q2', no:'r-prompt'
   },
   q2: {
-    num:'Question 2 / 4',
-    title:'Un SEUL appel d\u2019outil suffit-il ?',
-    help:'Exemple : « Quelle météo à Lisbonne ? » = un appel à l\u2019API météo, et c\u2019est réglé. Pas besoin de boucle pour un aller simple.',
+    num:"Question 2 / 4",
+    title:"Is a SINGLE tool call enough?",
+    help:"Example: “What’s the weather in Lisbon? » = a call to the weather API, and it’s done. No need for a loop for a one-way ticket.",
     yes:'r-tool', no:'q3'
   },
   q3: {
-    num:'Question 3 / 4',
-    title:'Les étapes et leur ordre sont-ils FIXES et connus d\u2019avance ?',
-    help:'Exemple : « chaque lundi : extraire → calculer → générer → envoyer », toujours dans cet ordre. Si oui, un enchaînement codé en dur est plus prévisible et moins cher qu\u2019un agent.',
+    num:"Question 3 / 4",
+    title:"Are the steps and their order FIXED and known in advance?",
+    help:"Example: “every Monday: extract → calculate → generate → send”, always in this order. If so, a hardcoded sequence is more predictable and less expensive than an agent.",
     yes:'r-flow', no:'q4'
   },
   q4: {
-    num:'Question 4 / 4 — bonus',
-    title:'Le coût d\u2019une erreur est-il élevé (paiement, envoi externe, action irréversible) ?',
-    help:'Cette question ne change pas l\u2019architecture — vous avez besoin d\u2019un agent — mais elle détermine les garde-fous.',
+    num:"Question 4/4 — bonus",
+    title:"Is the cost of an error high (payment, external sending, irreversible action)?",
+    help:"This question does not change the architecture — you need an agent — but it determines the guardrails.",
     yes:'r-agent-hitl', no:'r-agent'
   }
 };
 
 const RESULTS = {
-  'r-prompt': {cls:'r-prompt', big:'💬 Un prompt simple suffit', text:'Aucune action, aucune donnée externe : un seul appel au modèle (éventuellement avec du RAG — Retrieval-Augmented Generation, génération augmentée par récupération — si des documents sont nécessaires). Un agent ici serait de la sur-ingénierie : plus cher, plus lent, plus risqué, pour zéro bénéfice.'},
-  'r-tool':   {cls:'r-tool', big:'🛠️ Un appel d\u2019outil unique (Session 5)', text:'Le tool calling classique : le modèle demande UN appel, votre code l\u2019exécute, le modèle formule la réponse. Pas de boucle nécessaire pour un aller simple.'},
-  'r-flow':   {cls:'r-flow', big:'⛓️ Un workflow fixe', text:'Les étapes sont connues d\u2019avance : codez l\u2019enchaînement en dur, avec le modèle appelé aux étapes qui en ont besoin. Plus prévisible, moins cher, plus facile à tester qu\u2019un agent. Beaucoup de « faux agents » en production sont en réalité d\u2019excellents workflows.'},
-  'r-agent':  {cls:'r-agent', big:'🤖 Un agent', text:'Le nombre d\u2019étapes ou leur ordre dépend des résultats intermediates : il faut une boucle qui perçoit, réfléchit, agit, observe et s\u2019adapte. N\u2019oubliez pas le kit minimal : itérations max + plafond budgétaire ⚠ + journalisation.'},
-  'r-agent-hitl': {cls:'r-agent', big:'🤖🖐️ Un agent AVEC points de contrôle humains', text:'Boucle agentique indispensable, ET le coût d\u2019erreur est élevé : ajoutez une validation humaine (human-in-the-loop) obligatoire avant chaque action irréversible ou coûteuse — comme TripDesk avant reserver_vol. Plus itérations max, plafond budgétaire ⚠ et journalisation complète.'}
+  'r-prompt': {cls:'r-prompt', big:"💬 A simple prompt is enough", text:"No action, no external data: a single call to the model (possibly with RAG — Retrieval-Augmented Generation — if documents are necessary). An agent here would be over-engineered: more expensive, slower, riskier, for zero benefit."},
+  'r-tool':   {cls:'r-tool', big:"🛠️ A unique tool call (Session 5)", text:"Classic tool calling: the model requests ONE call, your code executes it, the model formulates the response. No loop needed for a one-way ticket."},
+  'r-flow':   {cls:'r-flow', big:"⛓️ A fixed workflow", text:"The steps are known in advance: hard code the sequence, with the model called at the steps that need it. More predictable, cheaper, easier to test than an agent. Many “fake agents” in production are actually excellent workflows."},
+  'r-agent':  {cls:'r-agent', big:"🤖 An agent", text:"The number of steps or their order depends on the intermediate results: you need a loop that perceives, reflects, acts, observes and adapts. Don’t forget the minimum kit: max iterations + budget cap ⚠ + logging."},
+  'r-agent-hitl': {cls:'r-agent', big:"🤖🖐️ An agent WITH human checkpoints", text:"Essential agentic loop, AND the cost of error is high: add mandatory human validation (human-in-the-loop) before each irreversible or costly action — like TripDesk before reserver_vol. Plus max iterations, budget cap ⚠ and full logging."}
 };
 
 let treePath = [];
@@ -568,7 +570,7 @@ function renderTreeNode(key){
   treeArea.querySelectorAll('button[data-next]').forEach(b=>{
     b.addEventListener('click', ()=>{
       treePath.push(q.num.split(' ')[1].split('/')[0].trim() + ':' + b.dataset.ans);
-      treeCrumb.textContent = 'Vos réponses : ' + treePath.map(p=>{const [n,a]=p.split(':');return 'Q'+n+' → '+a;}).join(' · ');
+      treeCrumb.textContent = "Your answers: " + treePath.map(p=>{const [n,a]=p.split(':');return 'Q'+n+' → '+a;}).join(' · ');
       renderTreeNode(b.dataset.next);
     });
   });

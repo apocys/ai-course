@@ -83,24 +83,29 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Teacher's Guide — Session 3: The language of machines 🟢</h1>
-<p><strong>Program :</strong>Applied AI — Beginner Level<strong>Instructor:</strong>Yann Isola<strong>Recommended duration:</strong>2 hours (adaptable 1h30 – 2h30)<strong>Audience :</strong>general public from 12 years old, no technical prerequisites<strong>Previous session:</strong>Session 2 (discovery of chatbots)<strong>Next session:</strong>Session 4</p>
+<p><strong>Program :</strong> Applied AI — Beginner Level
+<strong>Instructor:</strong> Yann Isola
+<strong>Recommended duration:</strong> 2 hours (adaptable 1h30 – 2h30)
+<strong>Audience :</strong> general public from 12 years old, no technical prerequisites
+<strong>Previous session:</strong> Session 2 (discovery of chatbots)
+<strong>Next session:</strong> Session 4</p>
 <hr>
 <h2>🎯 Educational objectives</h2>
 <p>At the end of the session, each participant should be able to:</p>
 <ol>
-<li>Explain in his own words that a computer<strong>don't understand</strong>the text: he<strong>calculate with numbers</strong>.</li>
-<li>Define what a<strong>token</strong>and cut a simple word into plausible tokens.</li>
-<li>Explain the idea of<strong>embedding</strong>: words transformed into coordinates, where words close in meaning are close on the map.</li>
-<li>Describe the<strong>context window</strong>as limited “working memory”.</li>
-<li>Recognize a<strong>hallucination</strong>of AI and cite 2 reflexes to spot it.</li>
-<li>Explain the effect of<strong>temperature</strong>on the responses of an AI.</li>
+<li>Explain in his own words that a computer <strong>don't understand </strong> the text: he <strong>calculate with numbers </strong>.</li>
+<li>Define what a <strong>token </strong> and cut a simple word into plausible tokens.</li>
+<li>Explain the idea of <strong>embedding </strong> : words transformed into coordinates, where words close in meaning are close on the map.</li>
+<li>Describe the <strong>context window </strong> as limited “working memory”.</li>
+<li>Recognize a <strong>hallucination </strong> of AI and cite 2 reflexes to spot it.</li>
+<li>Explain the effect of <strong>temperature </strong> on the responses of an AI.</li>
 </ol>
 <hr>
 <h2>🧭 Common theme of the session</h2>
 <blockquote>
-<p><strong>The big idea:</strong>when you write to an AI, it doesn’t “read” your words like you do. She cuts them into pieces, transforms them into numbers, calculates... then converts numbers back into words. All the magic — and all the limits — come from there.</p>
+<p><strong>The big idea:</strong> when you write to an AI, it doesn’t “read” your words like you do. She cuts them into pieces, transforms them into numbers, calculates... then converts numbers back into words. All the magic — and all the limits — come from there.</p>
 </blockquote>
-<p>Spinning metaphor to use throughout the session:<strong>AI is a tourist with a dictionary of numbers.</strong>She doesn't speak our language, but she has a huge book of letters and an awesome calculator.</p>
+<p>Spinning metaphor to use throughout the session: <strong>AI is a tourist with a dictionary of numbers.</strong> She doesn't speak our language, but she has a huge book of letters and an awesome calculator.</p>
 <hr>
 <h2>⏱️ Unfolded minute by minute</h2>
 <table>
@@ -169,35 +174,36 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <h3>Part 0 — Opening (0–10 min)</h3>
 <p><strong>Shocking question to ask at the start:</strong></p>
 <blockquote>
-<p>“When you text “Hello, how are you?” at ChatGPT…is it<em>bed</em>your message ? »</p>
+<p>“When you text “Hello, how are you?” at ChatGPT…is it <em>bed </em> your message ? »</p>
 </blockquote>
 <p>Leave to discuss for 2 minutes. Most will say yes. Answer to reveal:</p>
 <blockquote>
 <p>" No. He never sees your words. He sees a sequence of numbers. Today, we are discovering the secret language of machines. »</p>
 </blockquote>
-<p><strong>Express reminder session 2</strong>(2 min): we learned to chat with a chatbot. Today we open the hood.</p>
+<p><strong>Express reminder session 2</strong> (2 min): we learned to chat with a chatbot. Today we open the hood.</p>
 <hr>
 <h3>Part 1 — The computer doesn't understand anything (10–25 min)</h3>
-<p><strong>Key message:</strong>a computer only manipulates numbers. Always. The text, the images, the music: everything becomes numbers.</p>
+<p><strong>Key message:</strong> a computer only manipulates numbers. Always. The text, the images, the music: everything becomes numbers.</p>
 <p><strong>To say:</strong></p>
 <ul>
 <li>A computer, basically, is an ultra-fast calculator. He only knows numbers.</li>
-<li>When you type the letter "A", the computer actually stores a number (e.g. 65 in ASCII code —<em>American Standard Code for Information Interchange</em>, an old American standard which gives a number to each letter).</li>
-<li>AI (Artificial Intelligence) does the same, but much smarter: instead of numbering letters, it numbers<strong>pieces of words</strong>.</li>
+<li>When you type the letter "A", the computer actually stores a number (e.g. 65 in ASCII code — <em>American Standard Code for Information Interchange </em>, an old American standard which gives a number to each letter).</li>
+<li>AI (Artificial Intelligence) does the same, but much smarter: instead of numbering letters, it numbers <strong>pieces of words </strong>.</li>
 </ul>
-<p><strong>Demonstration on the board:</strong>Write “CAT” → show that the machine sees something like<code>[67, 72, 65, 84]</code>(letter codes) or, for modern AI, a single token number, e.g.<code>9846</code> ⚠ <em>(exact numbers vary between models — give this as an illustrative example, not an official value)</em>.</p>
+<p><strong>Demonstration on the board:</strong>
+Write “CAT” → show that the machine sees something like <code>[67, 72, 65, 84]</code> (letter codes) or, for modern AI, a single token number, e.g. <code>9846</code> ⚠ <em>(exact numbers vary between models — give this as an illustrative example, not an official value)</em>.</p>
 <p><strong>Analogy for 12 year olds:</strong></p>
 <blockquote>
 <p>“Imagine a friend who only speaks the language of telephone numbers. To talk to him, you have to translate each word into a number. To understand his answer, you have to translate his numbers back into words. AI is that friend. »</p>
 </blockquote>
-<p><strong>Trap to avoid:</strong>do not say “the AI ​​understands the meaning”. Say instead: “AI calculates relationships between numbers, and these relationships<em>imitate</em>understanding — often very well.”</p>
+<p><strong>Trap to avoid:</strong> do not say “the AI ​​understands the meaning”. Say instead: “AI calculates relationships between numbers, and these relationships <em>imitate </em> understanding — often very well.”</p>
 <hr>
 <h3>Part 2 — Tokens and vocabulary (25–45 min)</h3>
 <p><strong>Simple definition:</strong></p>
 <blockquote>
-<p>A<strong>token</strong>= a piece of text that the AI ​​processes at once. Sometimes a whole word, sometimes a piece of a word, sometimes just punctuation or a space.</p>
+<p>A <strong>token </strong> = a piece of text that the AI ​​processes at once. Sometimes a whole word, sometimes a piece of a word, sometimes just punctuation or a space.</p>
 </blockquote>
-<p><strong>Examples to write on the board</strong> ⚠ <em>(the exact cutouts vary depending on the model; these are illustrative and realistic)</em> :</p>
+<p><strong>Examples to write on the board </strong> ⚠ <em>(the exact cutouts vary depending on the model; these are illustrative and realistic)</em> :</p>
 <table>
 <thead>
 <tr>
@@ -208,19 +214,19 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tbody>
 <tr>
 <td>cat</td>
-<td><code>chat</code>(1 token)</td>
+<td><code>chat </code> (1 token)</td>
 </tr>
 <tr>
 <td>intelligence</td>
-<td><code>intelli</code> + <code>gence</code>(2 tokens)</td>
+<td><code>intelli </code> + <code>gence </code> (2 tokens)</td>
 </tr>
 <tr>
 <td>Today</td>
-<td><code>aujourd</code> + <code>'</code> + <code>hui</code>(3 tokens)</td>
+<td><code>aujourd </code> + <code>'</code> + <code>hui </code> (3 tokens)</td>
 </tr>
 <tr>
 <td>unconstitutionally</td>
-<td><code>anti</code> + <code>constitution</code> + <code>nellement</code>(3–5 tokens)</td>
+<td><code>anti </code> + <code>constitution </code> + <code>nellement </code> (3–5 tokens)</td>
 </tr>
 <tr>
 <td>😀</td>
@@ -228,26 +234,29 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>Why cut?</strong>Three reasons to explain:</p>
+<p><strong>Why cut?</strong> Three reasons to explain:</p>
 <ol>
-<li><strong>There are too many words.</strong>In French alone: ​​hundreds of thousands of forms (conjugations, plurals, etc.). Impossible to number them all.</li>
-<li><strong>The pieces recombine.</strong>With “anti”, “constitution” and “nelment”, we can make many other words. It's like LEGO bricks.</li>
-<li><strong>Unfamiliar words become manageable.</strong>A never-before-seen word (“smurfology”) will be cut into small known pieces.</li>
+<li><strong>There are too many words.</strong> In French alone: ​​hundreds of thousands of forms (conjugations, plurals, etc.). Impossible to number them all.</li>
+<li><strong>The pieces recombine.</strong> With “anti”, “constitution” and “nelment”, we can make many other words. It's like LEGO bricks.</li>
+<li><strong>Unfamiliar words become manageable.</strong> A never-before-seen word (“smurfology”) will be cut into small known pieces.</li>
 </ol>
 <p><strong>Vocabulary:</strong></p>
 <ul>
-<li>The AI ​​has a large list of tokens: its<strong>vocabulary</strong>. Typically between 30,000 and 200,000 tokens ⚠<em>(order of magnitude in 2025–2026, varies depending on the model)</em>.</li>
-<li>Each token has a<strong>landline number</strong>. “cat” = always the same number for a given model.</li>
+<li>The AI ​​has a large list of tokens: its <strong>vocabulary </strong>. Typically between 30,000 and 200,000 tokens ⚠ <em>(order of magnitude in 2025–2026, varies depending on the model)</em>.</li>
+<li>Each token has a <strong>landline number </strong>. “cat” = always the same number for a given model.</li>
 <li>The template NEVER sees your letters. He sees the list of numbers.</li>
 </ul>
-<p><strong>Mini-game “The human tokenizer” (8 min):</strong>In pairs, cut these words into “logical” pieces (like an AI would do):<code>ordinateur</code>, <code>incroyablement</code>, <code>parapluie</code>, <code>chatbot</code>, <code>refaire</code>Compare the divisions between pairs. Key point:<strong>there is no one right answer</strong>— each model has its own division, learned automatically according to the frequency of the pieces in its training texts.</p>
-<p><strong>Fun fact to share:</strong>French often “costs” more tokens than English to say the same thing (around 1.2× to 2× ⚠), because most models were trained mainly on English. This is why some services charge by token!</p>
-<p><strong>Transition :</strong>“OK, each token has a number. But number 9846 says nothing about the<em>sense</em>of “cat”. How does the machine know that “cat” looks more like “dog” than “wheelbarrow”? Answer: embeddings. »</p>
+<p><strong>Mini-game “The human tokenizer” (8 min):</strong>
+In pairs, cut these words into “logical” pieces (like an AI would do):
+<code>ordinateur </code>, <code>incroyablement </code>, <code>parapluie </code>, <code>chatbot </code>, <code>refaire </code>
+Compare the divisions between pairs. Key point: <strong>there is no one right answer </strong> — each model has its own division, learned automatically according to the frequency of the pieces in its training texts.</p>
+<p><strong>Fun fact to share:</strong> French often “costs” more tokens than English to say the same thing (around 1.2× to 2× ⚠), because most models were trained mainly on English. This is why some services charge by token!</p>
+<p><strong>Transition :</strong> “OK, each token has a number. But number 9846 says nothing about the <em>sense </em> of “cat”. How does the machine know that “cat” looks more like “dog” than “wheelbarrow”? Answer: embeddings. »</p>
 <hr>
 <h3>Part 3 — Embeddings: the word map (45–60 min)</h3>
 <p><strong>Simple definition:</strong></p>
 <blockquote>
-<p>A<strong>embedding</strong>(English word that can be translated as “diving” – remember above all:<strong>sense coordinates</strong>) = transform each token into a point on a map. Words with a similar meaning are<strong>neighbors on the map</strong>.</p>
+<p>A <strong>embedding </strong> (English word that can be translated as “diving” – remember above all: <strong>sense coordinates </strong>) = transform each token into a point on a map. Words with a similar meaning are <strong>neighbors on the map </strong>.</p>
 </blockquote>
 <p><strong>Analogy of the map of France:</strong></p>
 <blockquote>
@@ -261,82 +270,85 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
         • hamster            • pizza
                              • sushi
 </code></pre>
-<p><strong>The magic of word arithmetic:</strong>Write the famous equation on the board:</p>
+<p><strong>The magic of word arithmetic:</strong>
+Write the famous equation on the board:</p>
 <blockquote>
-<p><strong>king − man + woman ≈ queen</strong> 👑</p>
+<p><strong>king − man + woman ≈ queen </strong> 👑</p>
 </blockquote>
-<p>Explanation: if we take the coordinates of “king”, remove the “man” direction and add the “woman” direction, we land near “queen”. The direction “masculine → feminine” is a<strong>arrow</strong>on the card, the same for many pairs of words.</p>
+<p>Explanation: if we take the coordinates of “king”, remove the “man” direction and add the “woman” direction, we land near “queen”. The direction “masculine → feminine” is a <strong>arrow </strong> on the card, the same for many pairs of words.</p>
 <p>Other examples to guess:</p>
 <ul>
-<li>Paris − France + Italy ≈? (<strong>Rome</strong>)</li>
-<li>eat − food + drink ≈ ? (<strong>drink</strong>)</li>
+<li>Paris − France + Italy ≈? (<strong>Rome </strong>)</li>
+<li>eat − food + drink ≈ ? (<strong>drink </strong>)</li>
 </ul>
 <p>⚠ <em>Honest precision: this arithmetic works well on old word models (like word2vec, 2013) and serves as an intuition here. Modern AIs use more complex embeddings, but the idea “direction = position on a map” remains valid.</em></p>
-<p><strong>Technical point to simplify:</strong>in reality, the “map” does not have 2 dimensions but hundreds, even thousands ⚠. Say: “Imagine a map not in 2D but in 1000D. Impossible for us to visualize, easy for the machine to calculate. We crush it in 2D to look at it. »</p>
-<p><strong>Demo webpage:</strong>open<code>webpage/index.html</code>, “Word map” tab. Slide words, show groups (animals, food, royalty, emotions). Test the “magic equation” mode.</p>
+<p><strong>Technical point to simplify:</strong> in reality, the “map” does not have 2 dimensions but hundreds, even thousands ⚠. Say: “Imagine a map not in 2D but in 1000D. Impossible for us to visualize, easy for the machine to calculate. We crush it in 2D to look at it. »</p>
+<p><strong>Demo webpage:</strong> open <code>webpage/index.html </code>, “Word map” tab. Slide words, show groups (animals, food, royalty, emotions). Test the “magic equation” mode.</p>
 <hr>
 <h3>☕ Break (60–70 min)</h3>
 <hr>
 <h3>Part 4 — The context window (70–85 min)</h3>
 <p><strong>Simple definition:</strong></p>
 <blockquote>
-<p>There<strong>context window</strong>= everything that the AI ​​can “keep in mind” at once: your conversation, your documents, its own responses. Measured in tokens.</p>
+<p>There <strong>context window </strong> = everything that the AI ​​can “keep in mind” at once: your conversation, your documents, its own responses. Measured in tokens.</p>
 </blockquote>
-<p><strong>Key message:</strong>the AI ​​has NO permanent memory of your conversation. With each message, she<strong>reread the entire conversation from the beginning</strong>(everything that fits in the window) and calculates the result.</p>
+<p><strong>Key message:</strong> the AI ​​has NO permanent memory of your conversation. With each message, she <strong>reread the entire conversation from the beginning </strong> (everything that fits in the window) and calculates the result.</p>
 <p><strong>Analogy of the work table:</strong></p>
 <blockquote>
 <p>“Imagine that you are doing your homework on a small table. You can place 10 sheets maximum on it. If an 11th leaf arrives, one must fall off — usually the oldest. The context window is this table: everything that is on it, the AI ​​sees it; everything that fell, she forgot. »</p>
 </blockquote>
 <p><strong>Concrete consequences to be given:</strong></p>
 <ol>
-<li>In a<strong>very long conversation</strong>, the AI ​​may forget what you said at the beginning.</li>
-<li>If you open a<strong>new conversation</strong>, it starts from scratch (except special memory functions of certain apps ⚠).</li>
-<li>Recent models have increasingly larger windows — from a few thousand to over a million tokens ⚠<em>(figures which change very quickly, to be checked during the course)</em>. One million tokens ≈ several big novels.</li>
+<li>In a <strong>very long conversation </strong>, the AI ​​may forget what you said at the beginning.</li>
+<li>If you open a <strong>new conversation </strong>, it starts from scratch (except special memory functions of certain apps ⚠).</li>
+<li>Recent models have increasingly larger windows — from a few thousand to over a million tokens ⚠ <em>(figures which change very quickly, to be checked during the course)</em>. One million tokens ≈ several big novels.</li>
 </ol>
-<p><strong>Reverse telephone game (5 min):</strong>Ask a volunteer to memorize a list of 15 races read once. He retains ~7. Conclusion: “You have a window of context, too! That of AI is bigger, but it exists and it has a limit. »</p>
-<p><strong>Practical tip to give:</strong>if a conversation becomes very long and the AI ​​“loses the thread”, two reflexes:</p>
+<p><strong>Reverse telephone game (5 min):</strong>
+Ask a volunteer to memorize a list of 15 races read once. He retains ~7. Conclusion: “You have a window of context, too! That of AI is bigger, but it exists and it has a limit. »</p>
+<p><strong>Practical tip to give:</strong> if a conversation becomes very long and the AI ​​“loses the thread”, two reflexes:</p>
 <ul>
-<li>give him a<strong>summary</strong>important points;</li>
-<li>or open a<strong>new conversation</strong>with a good summary.</li>
+<li>give him a <strong>summary </strong> important points;</li>
+<li>or open a <strong>new conversation </strong> with a good summary.</li>
 </ul>
 <hr>
 <h3>Part 5 — Hallucinations (85–100 min)</h3>
 <p><strong>Simple definition:</strong></p>
 <blockquote>
-<p>A<strong>hallucination</strong>= when the AI ​​confidently asserts something<strong>false or invented</strong>: a false date, a book that does not exist, a fabricated quote.</p>
+<p>A <strong>hallucination </strong> = when the AI ​​confidently asserts something <strong>false or invented </strong> : a false date, a book that does not exist, a fabricated quote.</p>
 </blockquote>
 <p><strong>Why does this happen? (the explanation that follows from the whole session):</strong></p>
 <ul>
-<li>AI does not consult a fact base. She<strong>calculates the next most likely token</strong>.</li>
-<li>She is trained to produce text<em>plausible</em>, not text<em>TRUE</em>.</li>
-<li>When she doesn't know, she doesn't always say "I don't know": she produces what<em>looks like</em>most to a correct answer. Like a student who has not revised but who writes with confidence.</li>
+<li>AI does not consult a fact base. She <strong>calculates the next most likely token </strong>.</li>
+<li>She is trained to produce text <em>plausible </em>, not text <em>TRUE </em>.</li>
+<li>When she doesn't know, she doesn't always say "I don't know": she produces what <em>looks like </em> most to a correct answer. Like a student who has not revised but who writes with confidence.</li>
 </ul>
 <p><strong>Formula to remember:</strong></p>
 <blockquote>
-<p>“AI is a machine for producing<strong>plausible</strong>, not of<strong>TRUE</strong>. Often the two coincide. Not always. »</p>
+<p>“AI is a machine for producing <strong>plausible </strong>, not of <strong>TRUE </strong>. Often the two coincide. Not always. »</p>
 </blockquote>
 <p><strong>Typical examples of hallucinations to cite:</strong></p>
 <ul>
-<li>A<strong>invented bibliography</strong>: titles of books and authors that do not exist (very common).</li>
-<li>A<strong>fake quote</strong>attributed to a famous person.</li>
-<li>A<strong>distorted historical detail</strong>: good story, bad date.</li>
-<li>Of the<strong>precise numbers out of nowhere</strong>(“73.4% of French people…” without source).</li>
+<li>A <strong>invented bibliography </strong> : titles of books and authors that do not exist (very common).</li>
+<li>A <strong>fake quote </strong> attributed to a famous person.</li>
+<li>A <strong>distorted historical detail </strong> : good story, bad date.</li>
+<li>Of the <strong>precise numbers out of nowhere </strong> (“73.4% of French people…” without source).</li>
 </ul>
 <p><strong>How to spot them – the 4 reflexes to display:</strong></p>
 <ol>
-<li>🔍 <strong>Check important facts</strong>elsewhere (search engine, official source) — especially dates, figures, names, quotes.</li>
-<li>🎯 <strong>Be wary of being too specific</strong>: the more precise and unverifiable a detail is, the more we must be wary.</li>
-<li>🔗 <strong>Ask for sources</strong>: “Where does this information come from? Give me the source. » (Warning: AI can also invent sources ⚠ — you have to click and check.)</li>
-<li>⚖️ <strong>Stakes rule</strong>: the more important the decision (health, money, graded homework), the more it is necessary to check.</li>
+<li>🔍 <strong>Check important facts </strong> elsewhere (search engine, official source) — especially dates, figures, names, quotes.</li>
+<li>🎯 <strong>Be wary of being too specific </strong> : the more precise and unverifiable a detail is, the more we must be wary.</li>
+<li>🔗 <strong>Ask for sources </strong> : “Where does this information come from? Give me the source. » (Warning: AI can also invent sources ⚠ — you have to click and check.)</li>
+<li>⚖️ <strong>Stakes rule </strong> : the more important the decision (health, money, graded homework), the more it is necessary to check.</li>
 </ol>
-<p><strong>Point of nuance:</strong>hallucinations are decreasing with new models and built-in search tools ⚠, but they have not disappeared. The verification reflex remains essential.</p>
+<p><strong>Point of nuance:</strong> hallucinations are decreasing with new models and built-in search tools ⚠, but they have not disappeared. The verification reflex remains essential.</p>
 <hr>
 <h3>Part 6 — Temperature (100–110 min)</h3>
 <p><strong>Simple definition:</strong></p>
 <blockquote>
-<p>There<strong>temperature</strong>= a slider which adjusts the randomness in the choice of tokens. Low = the AI ​​almost always chooses the most likely token (wise, predictable responses). High = it gives less likely tokens a chance (surprising, creative… or incoherent answers).</p>
+<p>There <strong>temperature </strong> = a slider which adjusts the randomness in the choice of tokens. Low = the AI ​​almost always chooses the most likely token (wise, predictable responses). High = it gives less likely tokens a chance (surprising, creative… or incoherent answers).</p>
 </blockquote>
-<p><strong>End-of-Sentence Distributor Analogy:</strong>Write on the board: “The sky is…” and the imaginary probabilities:</p>
+<p><strong>End-of-Sentence Distributor Analogy:</strong>
+Write on the board: “The sky is…” and the imaginary probabilities:</p>
 <ul>
 <li>blue: 60%</li>
 <li>gray: 25%</li>
@@ -370,14 +382,14 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tbody>
 </table>
 <p>⚠ <em>Note: in most consumer chatbots, you cannot adjust the temperature directly — it is set by the service. Some developer interfaces allow this. But we can imitate it with instructions: “answer in a very classic way” vs “be bold and surprising”.</em></p>
-<p><strong>Demo webpage:</strong>“Lab temperature” tab. Same question, cursor at 0 → 1 → 2. Make the room laugh with chaotic mode.</p>
+<p><strong>Demo webpage:</strong> “Lab temperature” tab. Same question, cursor at 0 → 1 → 2. Make the room laugh with chaotic mode.</p>
 <hr>
 <h3>Final activity — The parameters laboratory (110–115 min)</h3>
 <p>In pairs, on the interactive web page (or on a real chatbot if connection available):</p>
 <ol>
 <li>Choose a question in the temperature lab.</li>
 <li>Test in cold/medium/hot. Note the preferred answer and why.</li>
-<li>In the tokenizer, find<strong>the French word that costs the most tokens</strong>.</li>
+<li>In the tokenizer, find <strong>the French word that costs the most tokens </strong>.</li>
 <li>On the word map, find the most surprising pair of words (close even though you didn't expect it).</li>
 </ol>
 <p>Flash restitution: each pair gives their favorite discovery in one sentence.</p>
@@ -385,29 +397,33 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <h3>Closing (115–120 min)</h3>
 <p><strong>The 6 sentences to remember (repeat or display):</strong></p>
 <ol>
-<li>The computer does not understand words: it<strong>calculate with numbers</strong>.</li>
-<li>The text is divided into<strong>tokens</strong>, each has a<strong>number</strong>.</li>
-<li>THE<strong>embeddings</strong>place the words on a meaning map: close in meaning = close in coordinates.</li>
-<li>There<strong>context window</strong>is the AI’s working memory — large, but limited.</li>
-<li>AI produces<strong>plausible</strong>, not of<strong>TRUE</strong>: beware of<strong>hallucinations</strong>, we check.</li>
-<li>There<strong>temperature</strong>adjusts the slider between predictable and creative.</li>
+<li>The computer does not understand words: it <strong>calculate with numbers </strong>.</li>
+<li>The text is divided into <strong>tokens </strong>, each has a <strong>number </strong>.</li>
+<li>THE <strong>embeddings </strong> place the words on a meaning map: close in meaning = close in coordinates.</li>
+<li>There <strong>context window </strong> is the AI’s working memory — large, but limited.</li>
+<li>AI produces <strong>plausible </strong>, not of <strong>TRUE </strong> : beware of <strong>hallucinations </strong>, we check.</li>
+<li>There <strong>temperature </strong> adjusts the slider between predictable and creative.</li>
 </ol>
-<p><strong>Teaser session 4:</strong>“Now that we know HOW the machine reads…next time, we learn to TALK to it to get exactly what we want.” »</p>
-<p>10 question quiz (see<code>quiz/quiz.md</code>) — in whole class or individual.</p>
+<p><strong>Teaser session 4:</strong> “Now that we know HOW the machine reads…next time, we learn to TALK to it to get exactly what we want.” »</p>
+<p>10 question quiz (see <code>quiz/quiz.md </code>) — in whole class or individual.</p>
 <hr>
 <h2>⚠️ Educational pitfalls and anticipated FAQ</h2>
-<p><strong>“But then the AI ​​doesn’t understand anything at all? »</strong>Nuanced answer: she doesn't have an understanding like ours, but her calculations capture so many relationships between words that the result<em>works</em>like understanding in many cases. The philosophical debate “is it understanding?” » is open — and it's a great question.</p>
-<p><strong>“Why did the AI ​​lie to me then? »</strong>She does not “lie” (lying presupposes an intention). It produces the most probable text. Avoid moral vocabulary; prefer “she was wrong” or “she was hallucinating”.</p>
-<p><strong>“ChatGPT remembers me every time! »</strong>Some apps add a memory function (notes stored separately and reinjected into the context) ⚠. It's not the model that remembers: it's the application that pastes notes into the window.</p>
-<p><strong>“What are the real token numbers? »</strong>They depend on the model. Emphasize: the examples in the course are illustrative. What matters is the principle.</p>
-<p><strong>Sensitivity of numbers:</strong>everything marked ⚠ (vocabulary sizes, window sizes, hallucination rate) evolves quickly. Check before each session.</p>
+<p><strong>“But then the AI ​​doesn’t understand anything at all? »</strong>
+Nuanced answer: she doesn't have an understanding like ours, but her calculations capture so many relationships between words that the result <em>works </em> like understanding in many cases. The philosophical debate “is it understanding?” » is open — and it's a great question.</p>
+<p><strong>“Why did the AI ​​lie to me then? »</strong>
+She does not “lie” (lying presupposes an intention). It produces the most probable text. Avoid moral vocabulary; prefer “she was wrong” or “she was hallucinating”.</p>
+<p><strong>“ChatGPT remembers me every time! »</strong>
+Some apps add a memory function (notes stored separately and reinjected into the context) ⚠. It's not the model that remembers: it's the application that pastes notes into the window.</p>
+<p><strong>“What are the real token numbers? »</strong>
+They depend on the model. Emphasize: the examples in the course are illustrative. What matters is the principle.</p>
+<p><strong>Sensitivity of numbers:</strong> everything marked ⚠ (vocabulary sizes, window sizes, hallucination rate) evolves quickly. Check before each session.</p>
 <hr>
 <h2>📦 Material</h2>
 <ul>
-<li>Video projector +<code>slides/slides.md</code></li>
-<li>Interactive page<code>webpage/index.html</code>(works<strong>offline</strong>, no account required)</li>
-<li>Printed or projected exercises (<code>exercises/exercises.md</code>)</li>
-<li>Quiz (<code>quiz/quiz.md</code>)</li>
+<li>Video projector + <code>slides/slides.md </code></li>
+<li>Interactive page <code>webpage/index.html </code> (works <strong>offline </strong>, no account required)</li>
+<li>Printed or projected exercises (<code>exercises/exercises.md </code>)</li>
+<li>Quiz (<code>quiz/quiz.md </code>)</li>
 <li>Whiteboard + markers for the word map and the tokenizer game</li>
 <li>Optional: access to a real chatbot for the final activity</li>
 </ul>

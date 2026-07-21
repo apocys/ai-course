@@ -94,7 +94,7 @@
 <header>
   <div class="badge">Applied AI · Intermediate level · Session 4</div>
   <h1>RAG: give memory to the model</h1>
-  <p>RAG =<em>Retrieval-Augmented Generation</em>, that is to say Generation Augmented by Recovery — each question becomes an open book exam.</p>
+  <p>RAG = <em>Retrieval-Augmented Generation </em>, that is to say Generation Augmented by Recovery — each question becomes an open book exam.</p>
 </header>
 
 <main>
@@ -109,7 +109,7 @@
   <h2>RAG pipeline simulator</h2>
   <p class="intro">Ask a question about a company's fictitious documentary base (internal regulations, teleworking agreement, expense policy, release notes). The simulator runs the 4 steps of the query pipeline, one by one.</p>
 
-  <div class="hint">💡 <b>Indexed base (ingestion already done, offline):</b>8 chunks from 4 internal documents. Ingestion — cutting, vectorizing, indexing — has taken place<em>Before</em>; you only see the query pipeline (inline) here.</div>
+  <div class="hint">💡 <b>Indexed base (ingestion already done, offline):</b> 8 chunks from 4 internal documents. Ingestion — cutting, vectorizing, indexing — has taken place <em>Before </em> ; you only see the query pipeline (inline) here.</div>
 
   <div style="margin:14px 0;">
     <input type="text" id="ragQuestion" placeholder="Ex.: How many days of teleworking per week?" />
@@ -127,23 +127,23 @@
   </div>
 
   <div class="step" id="step1">
-    <div class="step-head"><span class="step-num">1</span>Vectorization of the question (embedding)</div>
+    <div class="step-head"><span class="step-num">1</span> Vectorization of the question (embedding)</div>
     <div class="step-body" id="step1body"></div>
   </div>
   <div class="step" id="step2">
-    <div class="step-head"><span class="step-num">2</span>Recovery: the k closest chunks (here k = 3)</div>
+    <div class="step-head"><span class="step-num">2</span> Recovery: the k closest chunks (here k = 3)</div>
     <div class="step-body" id="step2body"></div>
   </div>
   <div class="step" id="step3">
-    <div class="step-head"><span class="step-num">3</span>Assembling the prompt: instruction + context + question</div>
+    <div class="step-head"><span class="step-num">3</span> Assembling the prompt: instruction + context + question</div>
     <div class="step-body" id="step3body"></div>
   </div>
   <div class="step" id="step4">
-    <div class="step-head"><span class="step-num">4</span>Generating the response</div>
+    <div class="step-head"><span class="step-num">4</span> Generating the response</div>
     <div class="step-body" id="step4body"></div>
   </div>
 
-  <div class="warn">⚠ <b>Educational simulation:</b>the displayed vectors are simplified (8 dimensions instead of hundreds or thousands ⚠) and the “generation” is simulated. In a real system, each step is supported by a real embedding model and LLM — but the pipeline logic is exactly this.</div>
+  <div class="warn">⚠ <b>Educational simulation:</b> the displayed vectors are simplified (8 dimensions instead of hundreds or thousands ⚠) and the “generation” is simulated. In a real system, each step is supported by a real embedding model and LLM — but the pipeline logic is exactly this.</div>
 </section>
 
 <!-- ==================== TAB 2 : CHUNKING ==================== -->
@@ -155,36 +155,37 @@
   <div style="margin-top:8px;"><button class="ghost" id="chunkExample">↺ Reload sample text</button></div>
 
   <div class="chunk-controls">
-    <label>Strategy :<select id="chunkStrategy">
+    <label>Strategy :
+      <select id="chunkStrategy">
         <option value="fixed">Fixed size (characters)</option>
         <option value="fixedOverlap">Fixed size + overlap</option>
         <option value="structure" selected>Structural breakdown (paragraphs)</option>
       </select>
     </label>
-    <label id="sizeCtl">Size :<input type="range" id="chunkSize" min="80" max="600" value="220" step="20"> <span id="chunkSizeVal">220</span>because.</label>
-    <label id="ovlCtl" style="display:none;">Overlap:<input type="range" id="chunkOverlap" min="0" max="40" value="15" step="5"> <span id="chunkOverlapVal">15</span> %</label>
+    <label id="sizeCtl">Size : <input type="range" id="chunkSize" min="80" max="600" value="220" step="20"> <span id="chunkSizeVal">220</span> because.</label>
+    <label id="ovlCtl" style="display:none;">Overlap: <input type="range" id="chunkOverlap" min="0" max="40" value="15" step="5"> <span id="chunkOverlapVal">15</span> %</label>
   </div>
 
   <div class="stat-row" id="chunkStats"></div>
   <div class="chunk-view" id="chunkView"></div>
 
-  <div class="hint">💡 <b>To observe:</b>in fixed size, the scale table is cut right in the middle — a line “€130 / night” without a header no longer means anything. The structural cut respects the sections and keeps the picture whole. The overlap (highlighted in<span class="cv-overlap">copper</span>) prevents a boundary phrase from disappearing from both chunks.</div>
+  <div class="hint">💡 <b>To observe:</b> in fixed size, the scale table is cut right in the middle — a line “€130 / night” without a header no longer means anything. The structural cut respects the sections and keeps the picture whole. The overlap (highlighted in <span class="cv-overlap">copper</span>) prevents a boundary phrase from disappearing from both chunks.</div>
 </section>
 
 <!-- ==================== TAB 3 : SIMILARITY ==================== -->
 <section class="panel" id="tab-similarity">
   <h2>Vector Similarity Explorer</h2>
-  <p class="intro">Reminder of Session 1:<b>meaning becomes geometry</b>. Each word is a point (here in 2 dimensions for readability; in reality hundreds ⚠). Click on<b>two words</b>to measure their similarity cosine — the cosine of the angle between their vectors.</p>
+  <p class="intro">Reminder of Session 1: <b>meaning becomes geometry </b>. Each word is a point (here in 2 dimensions for readability; in reality hundreds ⚠). Click on <b>two words </b> to measure their similarity cosine — the cosine of the angle between their vectors.</p>
 
   <canvas id="simCanvas" width="1000" height="520"></canvas>
   <div class="legend">
-    <span><i style="background:#0F7A6C"></i>Work&amp;HR</span>
-    <span><i style="background:#B4612A"></i>Finance</span>
-    <span><i style="background:#1A2230"></i>Technical</span>
-    <span><i style="background:#71808C"></i>Exact codes (⚠ traps)</span>
+    <span><i style="background:#0F7A6C"></i> Work &amp; HR</span>
+    <span><i style="background:#B4612A"></i> Finance</span>
+    <span><i style="background:#1A2230"></i> Technical</span>
+    <span><i style="background:#71808C"></i> Exact codes (⚠ traps)</span>
   </div>
   <div class="sim-result" id="simResult">
-    <div class="hint">Click on two points to compare. Suggestions:<b>leave</b>vs.<b>vacation</b>(close), then<b>ERR-4471</b>vs.<b>ERR-4472</b>(the code trap).</div>
+    <div class="hint">Click on two points to compare. Suggestions: <b>leave </b> vs. <b>vacation </b> (close), then <b>ERR-4471</b> vs. <b>ERR-4472</b> (the code trap).</div>
   </div>
 </section>
 
@@ -204,21 +205,21 @@ document.querySelectorAll('.tab-btn').forEach(b=>{
 
 /* ============ TAB 1 : Pipeline simulator ============ */
 const CORPUS = [
-  {id:"C1", source:"Accord télétravail 2025", section:"Art. 3", date:"2025-01", text:"Chaque collaborateur éligible peut effectuer jusqu'à 3 jours de télétravail par semaine, après validation du manager. Les jours sont déclarés dans l'outil RH au plus tard la veille.", kw:["télétravail","jours","semaine","manager","distance","remote","maison","domicile"]},
-  {id:"C2", source:"Accord télétravail 2025", section:"Art. 5", date:"2025-01", text:"Les nouveaux embauchés ne sont éligibles au télétravail qu'après 3 mois d'ancienneté, sauf accord exceptionnel de la direction.", kw:["télétravail","nouveaux","embauchés","ancienneté","éligible","onboarding"]},
-  {id:"C3", source:"Politique de frais v3.2", section:"§2 Barèmes", date:"2026-03", text:"Plafonds de remboursement : repas en déplacement 25 €, hôtel en France 130 €/nuit, hôtel à l'étranger 180 €/nuit, indemnité kilométrique 0,52 €/km. Justificatifs obligatoires.", kw:["plafond","remboursement","hôtel","étranger","france","frais","repas","nuit","kilométrique","berlin","déplacement","note"]},
-  {id:"C4", source:"Politique de frais v3.2", section:"§3 Invitations", date:"2026-03", text:"Les invitations de clients sont plafonnées à 60 € par convive. Au-delà de 500 € au total, validation du directeur commercial requise (formulaire REP-07).", kw:["invitation","client","convive","plafond","commercial","restaurant","repas"]},
-  {id:"C5", source:"Note de version 12.3", section:"Correctifs", date:"2026-05", text:"La version 12.3 corrige l'erreur ERR-4471 (échec de synchronisation SSO) et améliore l'export CSV des rapports. Mise à jour recommandée pour tous les clients en 12.x.", kw:["version","12.3","corrige","err-4471","sso","export","csv","correctif","synchronisation","erreur"]},
-  {id:"C6", source:"Règlement intérieur", section:"Ch. 4 Congés", date:"2022-06", text:"Les congés payés sont de 25 jours ouvrés par an, plus les jours de RTT selon l'accord en vigueur. Le congé paternité est de 28 jours calendaires.", kw:["congés","payés","paternité","rtt","jours","vacances","absence","naissance"]},
-  {id:"C7", source:"Avenant congés 2025", section:"Art. 1", date:"2025-09", text:"Le congé paternité est porté à 32 jours calendaires à compter du 1er janvier 2026, dont 10 jours obligatoires à la naissance. Cet avenant remplace le chapitre 4 du règlement intérieur sur ce point.", kw:["congé","paternité","32","jours","naissance","avenant","2026","père","enfant"]},
-  {id:"C8", source:"Guide d'onboarding", section:"Semaine 1", date:"2024-11", text:"À l'arrivée : récupération du badge et du matériel, signature de la charte informatique, présentation de l'équipe. Le parcours de formation obligatoire dure deux semaines.", kw:["onboarding","arrivée","badge","matériel","charte","formation","équipe","nouveau","intégration"]},
+  {id:"C1", source:"Teleworking agreement 2025", section:"Art. 3", date:"2025-01", text:"Each eligible employee can telework up to 3 days per week, after validation by the manager. The days are declared in the HR tool no later than the day before.", kw:["telework","jours","semaine","manager","distance","remote","maison","domicile"]},
+  {id:"C2", source:"Teleworking agreement 2025", section:"Art. 5", date:"2025-01", text:"New hires are only eligible for teleworking after 3 months of seniority, unless there is exceptional agreement from management.", kw:["telework","nouveaux","hired","seniority","eligible","onboarding"]},
+  {id:"C3", source:"Fee Policy v3.2", section:"§2 Scales", date:"2026-03", text:"Reimbursement ceilings: meals while traveling €25, hotel in France €130/night, hotel abroad €180/night, mileage allowance €0.52/km. Supporting documents required.", kw:["plafond","remboursement","hotel","stranger","france","frais","repas","nuit","kilometer","berlin","shift","note"]},
+  {id:"C4", source:"Fee Policy v3.2", section:"§3 Invitations", date:"2026-03", text:"Customer invitations are capped at €60 per guest. Beyond €500 in total, validation from the sales director required (form REP-07).", kw:["invitation","client","convive","plafond","commercial","restaurant","repas"]},
+  {id:"C5", source:"Release Note 12.3", section:"Correctifs", date:"2026-05", text:"Version 12.3 fixes error ERR-4471 (SSO synchronization failure) and improves CSV export of reports. Recommended update for all 12.x customers.", kw:["version","12.3","corrige","err-4471","sso","export","csv","correctif","synchronisation","erreur"]},
+  {id:"C6", source:"Internal regulations", section:"Ch. 4 Leaves", date:"2022-06", text:"Paid leave is 25 working days per year, plus RTT days according to the agreement in force. Paternity leave is 28 calendar days.", kw:["leave","paid","paternity","rtt","jours","vacances","absence","naissance"]},
+  {id:"C7", source:"Leave amendment 2025", section:"Art. 1", date:"2025-09", text:"Paternity leave is increased to 32 calendar days from January 1, 2026, including 10 mandatory days at birth. This amendment replaces chapter 4 of the internal regulations on this point.", kw:["leave","paternity","32","jours","naissance","avenant","2026","father","enfant"]},
+  {id:"C8", source:"Onboarding guide", section:"Semaine 1", date:"2024-11", text:"On arrival: collection of badge and equipment, signing of the IT charter, presentation of the team. The mandatory training course lasts two weeks.", kw:["onboarding","arrival","badge","material","charte","formation","team","nouveau","integration"]},
 ];
 
 const ANSWERS = {
-  "C1":"D'après l'<b>Accord télétravail 2025 (Art. 3)</b>, vous pouvez effectuer <b>jusqu'à 3 jours de télétravail par semaine</b>, après validation de votre manager. Les jours doivent être déclarés dans l'outil RH au plus tard la veille. <br><span class='cite'>Sources : Accord télétravail 2025, Art. 3 · Art. 5</span>",
-  "C3":"Selon la <b>Politique de frais v3.2 (§2 Barèmes)</b>, le plafond pour un hôtel <b>à l'étranger est de 180 € par nuit</b> (contre 130 € en France), sur présentation d'une facture nominative. <br><span class='cite'>Source : Politique de frais v3.2, §2</span>",
-  "C5":"D'après la <b>Note de version 12.3</b>, cette version <b>corrige l'erreur ERR-4471</b> (échec de synchronisation SSO — Single Sign-On, authentification unique) et améliore l'export CSV des rapports. Mise à jour recommandée pour tous les clients en 12.x. <br><span class='cite'>Source : Note de version 12.3, Correctifs</span>",
-  "C7":"Selon l'<b>Avenant congés 2025 (Art. 1)</b>, le congé paternité est de <b>32 jours calendaires</b> depuis le 1er janvier 2026, dont 10 jours obligatoires à la naissance. ⚠ Nota : le Règlement intérieur (2022) indique encore 28 jours, mais l'avenant, plus récent, le remplace sur ce point. <br><span class='cite'>Sources : Avenant congés 2025, Art. 1 (prioritaire) · Règlement intérieur, Ch. 4</span>",
+  "C1":"According to the <b>2025 Teleworking Agreement (Art. 3)</b>, you can <b>up to 3 days of teleworking per week </b>, after validation by your manager. The days must be declared in the HR tool no later than the day before. <br><span class='cite'>Sources: 2025 teleworking agreement, Art. 3 · Art. 5</span>",
+  "C3":"According to the <b>Fees policy v3.2 (§2 Scales)</b>, the ceiling for a <b> hotel abroad is €180 per night </b> (compared to €130 in France), upon presentation of a personal invoice. <br><span class='cite'>Source: Fee Policy v3.2, §2</span>",
+  "C5":"According to <b> Release Note 12.3</b>, this release <b> fixes error ERR-4471</b> (SSO — Single Sign-On synchronization failure) and improves CSV export of reports. Recommended update for all 12.x customers. <br><span class='cite'>Source: Release Note 12.3, Fixes</span>",
+  "C7":"According to <b>2025 leave amendment (Art. 1)</b>, paternity leave is <b>32 calendar days </b> since January 1, 2026, including 10 compulsory days at birth. ⚠ Note: the Internal Regulations (2022) still indicate 28 days, but the more recent amendment replaces it on this point. <br><span class='cite'>Sources: 2025 leave amendment, Art. 1 (priority) · Internal regulations, Ch. 4</span>",
 };
 
 function hashCode(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}return h;}
@@ -254,7 +255,7 @@ document.querySelectorAll('.preset').forEach(p=>p.addEventListener('click',()=>{
 
 document.getElementById('ragRun').addEventListener('click',()=>{
   const q=document.getElementById('ragQuestion').value.trim();
-  if(!q){alert("Saisissez une question (ou choisissez un exemple).");return;}
+  if(!q){alert("Enter a question (or choose an example).");return;}
   resetPipeline();
   const btn=document.getElementById('ragRun'); btn.disabled=true;
 
@@ -263,8 +264,8 @@ document.getElementById('ragRun').addEventListener('click',()=>{
     steps[0].classList.add('on');
     const v=fakeVec(q);
     document.getElementById('step1body').innerHTML=
-      `<p>La question est transformée en vecteur par le <b>même modèle d'embedding</b> que celui utilisé pour les chunks à l'ingestion — condition pour que question et chunks vivent dans le même espace géométrique.</p>
-       <div class="vec">« ${q} »<br>→ [ ${v.map(x=>x.toFixed(3)).join(", ")} ]  <span style="color:#B98">(8 dimensions affichées — en réalité des centaines ⚠)</span></div>`;
+      `<p>The question is transformed into a vector by the <b>same embedding model </b> as that used for the chunks during ingestion — condition so that question and chunks live in the same geometric space.</p>
+<div class="vec">« ${q} »<br>→ [ ${v.map(x=>x.toFixed(3)).join(", ")} ] <span style="color:#B98">(8 dimensions displayed — in reality hundreds ⚠)</span></div>`;
   },200);
 
   // Step 2 : retrieval
@@ -273,14 +274,14 @@ document.getElementById('ragRun').addEventListener('click',()=>{
   const best=top[0].s;
   setTimeout(()=>{
     steps[1].classList.add('on');
-    let html=`<p>L'index vectoriel renvoie les <b>k = 3</b> chunks dont les vecteurs sont les plus proches de celui de la question (similarité cosinus) :</p>`;
+    let html=`<p>The vector index returns the <b>k = 3</b> chunks whose vectors are closest to that of the question (cosine similarity):</p>`;
     scored.forEach(({c,s},i)=>{
       const r=i<3;
       html+=`<div class="chunk-card ${r?'retrieved':''}">
-        <div class="meta">${r?'✅ RÉCUPÉRÉ · ':''}${c.source} — ${c.section} · ${c.date}</div>
+        <div class="meta">${r?"✅ RECOVERED · ":''}${c.source} — ${c.section} · ${c.date}</div>
         <div>${c.text}</div>
         <div class="simbar"><div style="width:0%" data-w="${(s*100).toFixed(0)}"></div></div>
-        <span class="simscore">similarité ≈ ${s.toFixed(2)}</span>
+<span class="simscore">similarity ≈ ${s.toFixed(2)}</span>
       </div>`;
     });
     document.getElementById('step2body').innerHTML=html;
@@ -292,12 +293,12 @@ document.getElementById('ragRun').addEventListener('click',()=>{
     steps[2].classList.add('on');
     const ctx=top.map(({c})=>`<span class="ctx">[${c.source} — ${c.section}] ${c.text}</span>`).join("");
     document.getElementById('step3body').innerHTML=
-      `<p>Le prompt final = <b>instruction de cadrage</b> + <b>chunks récupérés</b> + <b>question</b>. C'est ce texte — et lui seul — que le modèle voit :</p>
-       <div class="promptbox">Tu es un assistant interne. Réponds <b>uniquement</b> à partir du contexte ci-dessous. Cite tes sources. Si la réponse ne s'y trouve pas, dis-le clairement.
+      `<p>The final prompt = <b>scoping statement </b> + <b>chunks retrieved </b> + <b>question </b>. It is this text — and this alone — that the model sees: </p>
+<div class="promptbox">You are an internal assistant. Answer <b>only </b> from the context below. Cite your sources. If the answer isn't there, say so clearly.
 
---- CONTEXTE ---${ctx}--- FIN DU CONTEXTE ---
+--- CONTEXT ---${ctx}--- END OF CONTEXT ---
 
-Question : ${q}</div>`;
+Question: ${q}</div>`;
   },1900);
 
   // Step 4 : generation
@@ -305,13 +306,13 @@ Question : ${q}</div>`;
     steps[3].classList.add('on');
     let html;
     if(best<0.42){
-      html=`<div class="answer refuse">🚫 <b>« Je ne trouve pas cette information dans les documents fournis. »</b><br><br>
-      Les chunks récupérés ont une similarité trop faible : l'information demandée est <b>absente de l'index</b>. Grâce à l'instruction « réponds uniquement à partir du contexte », le modèle <b>refuse élégamment</b> au lieu d'inventer une réponse plausible. <b>Ce refus est un succès, pas un échec</b> — c'est un mode d'échec de la <em>récupération</em> (document manquant), pas du modèle.</div>`;
+      html=`<div class="answer refuse">🚫 <b>“I cannot find this information in the documents provided. »</b><br><br>
+The retrieved chunks have too low a similarity: the requested information is <b> absent from the index </b>. Using the "answer only from context" instruction, the <b> model elegantly rejects </b> instead of inventing a plausible answer. <b>This rejection is a success, not a failure </b> — this is a failure mode of the <em>recovery </em> (missing document), not of the template.</div>`;
     } else {
       const key=top[0].c.id;
       const canned=ANSWERS[key];
-      html=`<div class="answer">${canned || `D'après <b>${top[0].c.source} (${top[0].c.section})</b> : ${top[0].c.text} <br><span class='cite'>Source : ${top[0].c.source}, ${top[0].c.section}</span>`}</div>
-      <p style="margin-top:10px;font-size:.85rem;color:#4A5568;">La réponse est <b>ancrée dans les chunks</b> et cite ses sources — l'utilisateur peut vérifier. C'est l'examen à livre ouvert.</p>`;
+      html=`<div class="answer">${canned || `According to <b>${top[0].c.source} (${top[0].c.section})</b> : ${top[0].c.text} <br><span class='cite'>Source : ${top[0].c.source}, ${top[0].c.section}</span>`}</div>
+<p style="margin-top:10px;font-size:.85rem;color:#4A5568;">The answer is <b>Anchored in chunks </b> and cites its sources — the user can verify. This is the open book exam.</p>`;
     }
     document.getElementById('step4body').innerHTML=html;
     document.getElementById('ragRun').disabled=false;
@@ -319,24 +320,24 @@ Question : ${q}</div>`;
 });
 
 /* ============ TAB 2 : Chunking visualizer ============ */
-const EXAMPLE_TEXT=`Politique de remboursement des frais professionnels — v3.2
+const EXAMPLE_TEXT=`Professional expense reimbursement policy — v3.2
 
-1. Principes généraux
-Tout collaborateur peut demander le remboursement des frais engagés dans le cadre de ses missions. Les demandes se font via l'outil NotaFrais dans un délai de 30 jours après la dépense. Passé ce délai, la demande est refusée sauf dérogation du manager.
+1. General principles
+Any employee can request reimbursement of expenses incurred as part of their missions. Requests are made via the NotaFrais tool within 30 days after the expense. After this period, the request is refused unless waived by the manager.
 
-2. Barèmes de remboursement
-Type de frais | Plafond | Justificatif
-Repas (déplacement) | 25 € | Ticket
-Hôtel (France) | 130 €/nuit | Facture nominative
-Hôtel (étranger) | 180 €/nuit | Facture nominative
-Kilomètres | 0,52 €/km | Relevé de trajet
-Ces plafonds sont révisés chaque année en janvier. Les dépassements doivent être validés avant la dépense.
+2. Reimbursement scales
+Fee Type | Ceiling | Proof
+Meals (travel) | €25 | Ticket
+Hotel (France) | 130 €/night | Named invoice
+Hotel (foreign) | 180 €/night | Named invoice
+Kilometers | 0.52 €/km | Trip record
+These ceilings are revised each year in January. Overruns must be validated before spending.
 
-3. Cas particuliers
-Les invitations de clients suivent une procédure distincte : le formulaire REP-07 doit être joint, avec la liste des invités. Le plafond est de 60 € par convive. Au-delà de 500 € au total, validation du directeur commercial.
+3. Special cases
+Client invitations follow a separate procedure: form REP-07 must be attached, with the list of guests. The ceiling is €60 per guest. Beyond €500 in total, validation from the sales director.
 
 4. Contact
-Service comptabilité, comptes@exemple.fr, poste 4412.`;
+Accounting department, accounts@example.fr, ext. 4412.`;
 
 const chunkTextEl=document.getElementById('chunkText');
 chunkTextEl.value=EXAMPLE_TEXT;
@@ -382,7 +383,7 @@ function renderChunks(){
       body=`<span class="cv-overlap">${esc(c.text.slice(0,c.overlapLen))}</span>${esc(c.text.slice(c.overlapLen))}`;
     } else body=esc(c.text);
     return `<div class="cv-chunk" style="border-color:${fg};background:${bg};">
-      <div class="cv-label" style="color:${fg};">Chunk ${i+1} · ${c.text.length} car.${c.overlapLen>0?` · dont ${c.overlapLen} car. de chevauchement`:''}</div>
+      <div class="cv-label" style="color:${fg};">Chunk ${i+1} · ${c.text.length} car.${c.overlapLen>0?` · dont ${c.overlapLen} because. overlap`:''}</div>
       <div style="white-space:pre-wrap;">${body}</div></div>`;
   }).join("");
 }
@@ -398,9 +399,9 @@ renderChunks();
 
 /* ============ TAB 3 : Similarity explorer ============ */
 const WORDS=[
-  {w:"congés",       x:0.80, y:0.72, g:0},
+  {w:"leave",       x:0.80, y:0.72, g:0},
   {w:"vacances",     x:0.84, y:0.66, g:0},
-  {w:"télétravail",  x:0.66, y:0.80, g:0},
+  {w:"telework",  x:0.66, y:0.80, g:0},
   {w:"salaire",      x:0.72, y:0.45, g:0},
   {w:"embauche",     x:0.60, y:0.62, g:0},
   {w:"facture",      x:0.30, y:0.30, g:1},
@@ -408,7 +409,7 @@ const WORDS=[
   {w:"budget",       x:0.24, y:0.40, g:1},
   {w:"plafond",      x:0.33, y:0.44, g:1},
   {w:"serveur",      x:-0.55, y:0.55, g:2},
-  {w:"base de données", x:-0.65, y:0.45, g:2},
+  {w:"database", x:-0.65, y:0.45, g:2},
   {w:"sauvegarde",   x:-0.48, y:0.62, g:2},
   {w:"synchronisation", x:-0.60, y:0.68, g:2},
   {w:"ERR-4471",     x:-0.20, y:-0.62, g:3},
@@ -427,7 +428,7 @@ function drawSim(){
   cx.beginPath(); cx.moveTo(cv.width/2,10); cx.lineTo(cv.width/2,cv.height-10); cx.stroke();
   cx.beginPath(); cx.moveTo(10,cv.height/2); cx.lineTo(cv.width-10,cv.height/2); cx.stroke();
   cx.fillStyle="#9BB0AB"; cx.font="12px sans-serif";
-  cx.fillText("espace sémantique (projection 2D — en réalité des centaines de dimensions ⚠)", 18, 24);
+  cx.fillText("semantic space (2D projection — in reality hundreds of dimensions ⚠)", 18, 24);
   // vectors of selected
   selected.forEach(i=>{
     const p=toPx(WORDS[i]);
@@ -463,18 +464,18 @@ cv.addEventListener('click',e=>{
     const c=cosine(a,b);
     const pct=Math.max(0,(c+1)/2*100);
     let verdict, extra="";
-    if(c>0.93) verdict="🟢 Quasi-synonymes dans cet espace : une recherche vectorielle les rapprochera fortement.";
-    else if(c>0.7) verdict="🟡 Même champ sémantique : proches, mais distinguables.";
-    else if(c>0.2) verdict="🟠 Faiblement liés.";
-    else verdict="🔴 Sens très différents (voire opposés dans cet espace).";
+    if(c>0.93) verdict="🟢 Almost synonymous in this space: a vector search will bring them very close.";
+    else if(c>0.7) verdict="🟡 Same semantic field: close, but distinguishable.";
+    else if(c>0.2) verdict="🟠 Weakly related.";
+    else verdict="🔴 Very different meanings (even opposites in this space).";
     if(a.g===3 && b.g===3){
-      extra=`<div class="warn">⚠ <b>Le piège des codes exacts :</b> « ${a.w} » et « ${b.w} » sont quasi identiques pour l'embedding (similarité ${c.toFixed(2)}) alors qu'ils désignent des choses <b>totalement différentes</b>. C'est exactement pourquoi on ajoute une <b>recherche par mots-clés</b> (recherche hybride) : elle seule distingue les chaînes exactes.</div>`;
+      extra=`<div class="warn">⚠ <b>The exact code trap:</b> « ${a.w} » et « ${b.w} » are almost identical for embedding (similarity ${c.toFixed(2)}) while they designate <b>totally different things </b>. This is exactly why we add a <b>keyword search </b> (hybrid search): it alone distinguishes the exact strings.</div>`;
     }
-    res.innerHTML=`<p><b>${a.w}</b> ↔ <b>${b.w}</b> — similarité cosinus : <b>${c.toFixed(2)}</b></p>
+    res.innerHTML=`<p><b>${a.w}</b> ↔ <b>${b.w}</b> — cosine similarity: <b>${c.toFixed(2)}</b></p>
       <div class="sim-gauge"><div style="width:${pct}%"></div><span>${c.toFixed(2)}</span></div>
       <p style="font-size:.9rem;">${verdict}</p>${extra}`;
   } else {
-    res.innerHTML=`<div class="hint">Sélectionnez un second mot pour mesurer la similarité.</div>`;
+    res.innerHTML=`<div class="hint">Select a second word to measure similarity.</div>`;
   }
 });
 drawSim();

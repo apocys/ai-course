@@ -232,7 +232,7 @@
 
 <nav>
   <a href="#decomp">1 · Breakdown of tasks</a>
-  <a href="#escalade">2 · Climbing&amp;HITL</a>
+  <a href="#escalade">2 · Climbing &amp; HITL</a>
   <a href="#breaker">3 Circuit breaker</a>
 </nav>
 
@@ -240,7 +240,7 @@
 
 <!-- ================= 1. DÉCOMPOSITION ================= -->
 <section id="decomp">
-  <h2><span class="num">1</span>Task breakdown viewer</h2>
+  <h2><span class="num">1</span> Task breakdown viewer</h2>
   <p class="lede">Choose a complex task (or enter your own), then compare how each strategy breaks it down into agents. Observe the structure, latency, and risks unique to each approach.</p>
 
   <div class="row">
@@ -266,17 +266,17 @@
   <h3>The three decision criteria</h3>
   <table class="crit-table">
     <tr><th>Criteria</th><th>Question to ask</th><th>Indicative threshold ⚠</th></tr>
-    <tr><td><strong>Complexity</strong></td><td>More than 5–7 heterogeneous steps? Does one prompt cover everything?</td><td>&gt;5–7 steps → decompose</td></tr>
-    <tr><td><strong>Token budget</strong></td><td>Does the necessary context saturate the window (~60–70%)?</td><td>Predictable saturation → break down</td></tr>
-    <tr><td><strong>Specialization</strong></td><td>Would specialized prompts measurably improve quality?</td><td>Quality gain&gt;orchestration overhead</td></tr>
+    <tr><td><strong>Complexity </strong></td><td>More than 5–7 heterogeneous steps? Does one prompt cover everything?</td><td>&gt; 5–7 steps → decompose</td></tr>
+    <tr><td><strong>Token budget </strong></td><td>Does the necessary context saturate the window (~60–70%)?</td><td>Predictable saturation → break down</td></tr>
+    <tr><td><strong>Specialization </strong></td><td>Would specialized prompts measurably improve quality?</td><td>Quality gain &gt; orchestration overhead</td></tr>
   </table>
-  <div class="hint">💡 <strong>Architect's reflex:</strong>the most robust architecture is the one that does not exist. If the task fits in a context with acceptable quality — don't break it down. The volume of executions is handled by parallelization of<em>instances</em>, not by decomposition.</div>
+  <div class="hint">💡 <strong>Architect's reflex:</strong> the most robust architecture is the one that does not exist. If the task fits in a context with acceptable quality — don't break it down. The volume of executions is handled by parallelization of <em>instances </em>, not by decomposition.</div>
 </section>
 
 <!-- ================= 2. ESCALADE ================= -->
 <section id="escalade">
-  <h2><span class="num">2</span>Escalation Flow Builder</h2>
-  <p class="lede">Design an escalation policy: add rules (trigger → pattern → priority), then test it against scenarios. HITL =<em>Human-in-the-Loop</em>, human in the loop.</p>
+  <h2><span class="num">2</span> Escalation Flow Builder</h2>
+  <p class="lede">Design an escalation policy: add rules (trigger → pattern → priority), then test it against scenarios. HITL = <em>Human-in-the-Loop </em>, human in the loop.</p>
 
   <div class="esc-grid">
     <div class="esc-panel">
@@ -290,7 +290,7 @@
         </select>
       </div>
       <div class="field" id="esc-thresh-field">
-        <label>Confidence threshold:<span id="esc-thresh-val">0.75</span></label>
+        <label>Confidence threshold: <span id="esc-thresh-val">0.75</span></label>
         <div class="slider-row">
           <input type="range" id="esc-thresh" min="0.3" max="0.95" step="0.05" value="0.75">
         </div>
@@ -306,9 +306,9 @@
       <div class="field">
         <label>SLA Priority</label>
         <select id="esc-prio">
-          <option value="P1">P1 — Critical (&lt;15 mins ⚠)</option>
-          <option value="P2" selected>P2 — Standard (&lt;4 hours ⚠)</option>
-          <option value="P3">P3 — Deferrable (&lt;48 hours ⚠)</option>
+          <option value="P1">P1 — Critical (&lt; 15 mins ⚠)</option>
+          <option value="P2" selected>P2 — Standard (&lt; 4 hours ⚠)</option>
+          <option value="P3">P3 — Deferrable (&lt; 48 hours ⚠)</option>
         </select>
       </div>
       <div class="field">
@@ -341,13 +341,13 @@
       <div id="esc-test-result"></div>
     </div>
   </div>
-  <div class="hint warn">⚠ <strong>Certification pitfall:</strong>a confident hallucination has self-reported confidence<em>high</em>. The confidence threshold alone does not catch it — hence the need for the independent “outside perimeter” trigger (defense in depth). Test scenario 3 with a policy containing only one trust rule to see this.</div>
+  <div class="hint warn">⚠ <strong>Certification pitfall:</strong> a confident hallucination has self-reported confidence <em>high </em>. The confidence threshold alone does not catch it — hence the need for the independent “outside perimeter” trigger (defense in depth). Test scenario 3 with a policy containing only one trust rule to see this.</div>
 </section>
 
 <!-- ================= 3. CIRCUIT BREAKER ================= -->
 <section id="breaker">
-  <h2><span class="num">3</span>Circuit breaker simulator (software circuit breaker)</h2>
-  <p class="lede">An orchestrator calls a subagent every 1.5 s. Toggle the failure switch and observe the state transitions:<strong>CLOSED → OPEN → SEMI-OPEN</strong>. Threshold: 5 consecutive failures · Cooling: 8 s (demonstration values ​​⚠).</p>
+  <h2><span class="num">3</span> Circuit breaker simulator (software circuit breaker)</h2>
+  <p class="lede">An orchestrator calls a subagent every 1.5 s. Toggle the failure switch and observe the state transitions: <strong>CLOSED → OPEN → SEMI-OPEN </strong>. Threshold: 5 consecutive failures · Cooling: 8 s (demonstration values ​​⚠).</p>
 
   <div class="cb-diagram">
     <div class="cb-dstate on-closed" id="cbd-closed">FARM<br><small style="font-weight:400">normal calls</small></div>
@@ -361,8 +361,8 @@
     <div>
       <div class="cb-state-box cb-closed" id="cb-box">
         <div class="cb-state-label" id="cb-state">FARM</div>
-        <div class="cb-meter">Consecutive failures:<strong id="cb-fails">0</strong> / 5</div>
-        <div class="cb-meter">Calls:<span id="cb-total">0</span>· Succeeded:<span id="cb-ok">0</span>· Failed:<span id="cb-ko">0</span>· Rejected (open circuit):<span id="cb-rej">0</span></div>
+        <div class="cb-meter">Consecutive failures: <strong id="cb-fails">0</strong> / 5</div>
+        <div class="cb-meter">Calls: <span id="cb-total">0</span> · Succeeded: <span id="cb-ok">0</span> · Failed: <span id="cb-ko">0</span> · Rejected (open circuit): <span id="cb-rej">0</span></div>
         <div class="cooldown-bar"><div class="cooldown-fill" id="cb-cool"></div></div>
         <div class="cb-meter" id="cb-cool-label" style="visibility:hidden;">Cooling before testing…</div>
       </div>
@@ -378,7 +378,7 @@
         <button class="btn-dark" id="cb-stop">⏸ Break</button>
         <button class="btn-ghost" id="cb-reset">↺ Reset</button>
       </div>
-      <div class="hint" style="margin-top:1rem;">💡 Educational scenario: start healthy, switch the failure, count the 5 failures until opening, observe the instantaneous rejections (<em>fail fast</em>), wait for cooling, then switch back to healthy<em>during</em>the semi-open state to see the closure — or leave the fault to see the return to OPEN.</div>
+      <div class="hint" style="margin-top:1rem;">💡 Educational scenario: start healthy, switch the failure, count the 5 failures until opening, observe the instantaneous rejections (<em>fail fast </em>), wait for cooling, then switch back to healthy <em>during </em> the semi-open state to see the closure — or leave the fault to see the return to OPEN.</div>
     </div>
     <div>
       <h3 style="margin-top:0;">Log (with correlation ID)</h3>
@@ -397,21 +397,21 @@
 (function () {
   const TASKS = {
     dd: {
-      label: "Due diligence d'une contrepartie",
-      domains: ["Juridique", "Financier", "Réputationnel", "Technique"],
-      steps: ["Collecter les documents", "Analyser chaque volet", "Réconcilier les contradictions", "Rédiger le mémo GO/NO-GO"]
+      label: "Due diligence of a counterparty",
+      domains: ["Juridique", "Financier", "Reputational", "Technique"],
+      steps: ["Collect documents", "Analyze each section", "Reconciling contradictions", "Write the GO/NO-GO memo"]
     },
     report: {
-      label: "Rapport trimestriel de conformité",
-      domains: ["Transactions", "KYC/AML", "Incidents", "Réglementaire"],
-      steps: ["Extraire les données", "Analyser par volet", "Contrôler la cohérence", "Assembler le rapport"]
+      label: "Quarterly Compliance Report",
+      domains: ["Transactions", "KYC/AML", "Incidents", "Regulatory"],
+      steps: ["Extract data", "Analyze by pane", "Check consistency", "Assemble the report"]
     },
     migration: {
-      label: "Migration de 4 000 documents",
-      domains: ["Classification", "Résumé", "Indexation", "Rattachement réglementaire"],
-      steps: ["Inventorier l'arborescence", "Traiter chaque dossier", "Vérifier l'exhaustivité", "Publier l'index"]
+      label: "Migrating 4,000 documents",
+      domains: ["Classification", "Summary", "Indexation", "Regulatory connection"],
+      steps: ["Inventorier l'arborescence", "Process each file", "Check completeness", "Publier l'index"]
     },
-    custom: { label: "", domains: ["Domaine A", "Domaine B", "Domaine C"], steps: ["Planifier", "Exécuter", "Vérifier"] }
+    custom: { label: "", domains: ["Domaine A", "Domaine B", "Domaine C"], steps: ["Planifier", "Execute", "Check"] }
   };
 
   const canvas = document.getElementById("decomp-canvas");
@@ -421,10 +421,10 @@
   let strat = "vertical";
 
   const EXPLAIN = {
-    vertical: "<strong>Verticale :</strong> étapes séquentielles de natures différentes — Planification → Exécution → Vérification. ✅ Prompts courts et ciblés, vérificateur indépendant (moins de biais d'auto-évaluation), plan auditable. ⚠ Latence cumulée (chaque étage attend le précédent) ; prévoir une boucle de replanification si l'environnement change.",
-    horizontal: "<strong>Horizontale :</strong> découpage par domaines de compétence, agents en <em>parallèle</em>, puis fan-in (convergence) vers un agent de synthèse. ✅ Latence ≈ celle de l'agent le plus lent ; spécialisation maximale ; isolation des pannes (3 volets sur 4 restent livrables). ⚠ Risque de contradictions inter-domaines → étape de réconciliation obligatoire.",
-    recursive: "<strong>Récursive :</strong> chaque agent peut décomposer sa sous-tâche à son tour — idéal pour les structures imprévisibles ou fractales. ⚠ Garde-fous OBLIGATOIRES : profondeur max (2–3 niveaux ⚠), budget de tokens hérité par niveau, contrat de résultat structuré (JSON : statut, artefacts, coût).",
-    none: "<strong>Aucune décomposition :</strong> la tâche tient dans un contexte avec une qualité acceptable → un agent unique. ✅ Coût et latence minimaux, zéro complexité d'orchestration. 💡 Le volume élevé (500 exécutions/jour) se traite en parallélisant des <em>instances</em> du même agent — pas en décomposant la tâche."
+    vertical: "<strong>Vertical:</strong> sequential steps of different natures — Planning → Execution → Verification. ✅ Short and targeted prompts, independent verifier (less self-assessment bias), auditable plan. ⚠ Cumulative latency (each floor waits for the previous one); provide a replanning loop if the environment changes.",
+    horizontal: "<strong>Horizontal:</strong> division by areas of expertise, agents in parallel <em></em>, then fan-in (convergence) towards a synthetic agent. ✅ Latency ≈ that of the slowest agent; maximum specialization; fault isolation (3 out of 4 components remain deliverable). ⚠ Risk of inter-domain contradictions → mandatory reconciliation step.",
+    recursive: "<strong>Recursive:</strong> each agent can decompose its subtask in turn — ideal for unpredictable or fractal structures. ⚠ MANDATORY safeguards: max depth (2–3 levels ⚠), token budget inherited by level, structured results contract (JSON: status, artifacts, cost).",
+    none: "<strong>No decomposition:</strong> the task fits in a context with acceptable quality → a single agent. ✅ Minimum cost and latency, zero orchestration complexity. 💡 High volume (500 executions/day) is handled by parallelizing <em>instances </em> of the same agent — not by breaking down the task."
   };
 
   function node(cls, txt, delay) {
@@ -433,36 +433,36 @@
 
   function render() {
     const t = TASKS[taskSel.value];
-    const title = taskSel.value === "custom" ? (customIn.value.trim() || "Votre tâche") : t.label;
-    let h = `<div class="tree-level"><em style="font-size:.85rem;color:#6b7885;">Tâche : ${title}</em></div>`;
+    const title = taskSel.value === "custom" ? (customIn.value.trim() || "Your task") : t.label;
+    let h = `<div class="tree-level"><em style="font-size:.85rem;color:#6b7885;">Task: ${title}</em></div>`;
     let d = 0;
     const D = () => (d += 90);
 
     if (strat === "vertical") {
       h += `<div class="tree-level">${node("n-plan", "🗺 Agent planificateur", D())}</div>`;
-      h += `<div class="tree-arrow">↓ plan structuré (contrat auditable)</div>`;
-      h += `<div class="tree-level">${node("n-exec", "⚙️ Agent exécutant", D())}</div>`;
+      h += `<div class="tree-arrow">↓ structured plan (auditable contract)</div>`;
+      h += `<div class="tree-level">${node("n-exec", "⚙️ Executing agent", D())}</div>`;
       h += `<div class="tree-arrow">↓ artefacts produits</div>`;
-      h += `<div class="tree-level">${node("n-verif", "🔍 Agent vérificateur", D())}</div>`;
-      h += `<div class="tree-arrow">↓ OK → livraison · KO → réparation (boucle) · 2 échecs → escalade humaine</div>`;
+      h += `<div class="tree-level">${node("n-verif", "🔍 Verifying agent", D())}</div>`;
+      h += `<div class="tree-arrow">↓ OK → delivery · KO → repair (loop) · 2 failures → human escalation</div>`;
       h += `<div class="tree-level">${t.steps.map((s, i) => node("n-subsub", s, D())).join("")}</div>`;
     } else if (strat === "horizontal") {
       h += `<div class="tree-level">${node("n-orch", "🎛 Orchestrateur", D())}</div>`;
-      h += `<div class="tree-arrow">↓ fan-out — dispatch parallèle ↓</div>`;
+      h += `<div class="tree-arrow">↓ fan-out — parallel dispatch ↓</div>`;
       h += `<div class="tree-level">${t.domains.map(x => node("n-dom", "🤖 Agent " + x, D())).join("")}</div>`;
-      h += `<div class="tree-arrow">↓ fan-in — réconciliation des contradictions ↓</div>`;
-      h += `<div class="tree-level">${node("n-exec", "📝 Agent de synthèse", D())}</div>`;
+      h += `<div class="tree-arrow">↓ fan-in — reconciliation of contradictions ↓</div>`;
+      h += `<div class="tree-level">${node("n-exec", "📝 Synthesis agent", D())}</div>`;
     } else if (strat === "recursive") {
       h += `<div class="tree-level">${node("n-orch", "🎛 Orchestrateur racine (profondeur 0)", D())}</div>`;
-      h += `<div class="tree-arrow">↓ budget hérité : 30 % du parent par enfant ↓</div>`;
+      h += `<div class="tree-arrow">↓ inherited budget: 30% from parent per child ↓</div>`;
       h += `<div class="tree-level">${node("n-dom", "🤖 Agent « " + t.domains[0] + " » (prof. 1)", D())}${node("n-dom", "🤖 Agent « " + t.domains[1] + " » (prof. 1)", D())}</div>`;
-      h += `<div class="tree-arrow">↓ chaque agent décompose ce qu'il découvre ↓</div>`;
+      h += `<div class="tree-arrow">↓ each agent breaks down what it discovers ↓</div>`;
       h += `<div class="tree-level">${node("n-sub", "Sous-agent A1 (prof. 2)", D())}${node("n-sub", "Sous-agent A2 (prof. 2)", D())}${node("n-sub", "Sous-agent B1 (prof. 2)", D())}</div>`;
-      h += `<div class="tree-arrow">⛔ max_depth = 2 atteint → délégation refusée au-delà</div>`;
-      h += `<div class="tree-level">${node("n-subsub", "Contrat de retour : {statut, artefacts, coût}", D())}</div>`;
+      h += `<div class="tree-arrow">⛔ max_depth = 2 reached → delegation refused beyond</div>`;
+      h += `<div class="tree-level">${node("n-subsub", "Return contract: {status, artifacts, cost}", D())}</div>`;
     } else {
       h += `<div class="tree-level">${node("n-orch", "🤖 Agent unique — prompt complet + outils", D())}</div>`;
-      h += `<div class="tree-arrow">↓ (volume ? → N instances parallèles du même agent) ↓</div>`;
+      h += `<div class="tree-arrow">↓ (volume ? → N parallel instances of the same agent) ↓</div>`;
       h += `<div class="tree-level">${node("n-subsub", "Instance 1", D())}${node("n-subsub", "Instance 2", D())}${node("n-subsub", "… Instance N", D())}</div>`;
     }
     canvas.innerHTML = h;
@@ -494,10 +494,10 @@
   const thresh = document.getElementById("esc-thresh");
   const threshVal = document.getElementById("esc-thresh-val");
 
-  const TRIG_LABEL = { conf: "Confiance < seuil", scope: "Hors périmètre", risk: "Risque élevé" };
+  const TRIG_LABEL = { conf: "Confiance < seuil", scope: "Outside the perimeter", risk: "High risk" };
   const TRIG_TAG = { conf: "tag-conf", scope: "tag-scope", risk: "tag-risk" };
   const PAT_LABEL = { pause: "⏸ Pause-and-ask", queue: "📥 Queue-for-review", fallback: "🤝 Fallback-to-human" };
-  const TO_LABEL = { failsafe: "fail-safe (geler)", failop: "fail-operational (défaut conservateur)", reesc: "ré-escalade n+1" };
+  const TO_LABEL = { failsafe: "fail-safe (geler)", failop: "fail-operational (conservative default)", reesc: "re-escalation n+1" };
 
   thresh.addEventListener("input", () => threshVal.textContent = thresh.value);
   triggerSel.addEventListener("change", () => {
@@ -506,7 +506,7 @@
 
   function renderRules() {
     if (!rules.length) {
-      rulesEl.innerHTML = '<em style="font-size:.85rem;color:#6b7885;">Aucune règle. Ajoutez-en ou chargez la politique type.</em>';
+      rulesEl.innerHTML = "<em style=\"font-size:.85rem;color:#6b7885;\">No rules. Add or load policy template.</em>";
       return;
     }
     rulesEl.innerHTML = rules.map((r, i) => `
@@ -542,11 +542,11 @@
   });
 
   const SCENARIOS = {
-    s1: { desc: "Question produit, confiance 0.92", conf: 0.92, scope: false, risk: false },
-    s2: { desc: "Question produit, confiance 0.55", conf: 0.55, scope: false, risk: false },
-    s3: { desc: "Conseil fiscal (hors périmètre), confiance 0.88", conf: 0.88, scope: true, risk: false },
-    s4: { desc: "Retrait 250 000 € (risque élevé), confiance 0.90", conf: 0.90, scope: false, risk: true },
-    s5: { desc: "Récupération de compte + signaux de fraude", conf: 0.80, scope: false, risk: true }
+    s1: { desc: "Product question, trust 0.92", conf: 0.92, scope: false, risk: false },
+    s2: { desc: "Product question, trust 0.55", conf: 0.55, scope: false, risk: false },
+    s3: { desc: "Tax advice (outside scope), confidence 0.88", conf: 0.88, scope: true, risk: false },
+    s4: { desc: "Withdrawal €250,000 (high risk), confidence 0.90", conf: 0.90, scope: false, risk: true },
+    s5: { desc: "Account recovery + fraud signals", conf: 0.80, scope: false, risk: true }
   };
 
   document.getElementById("esc-run").addEventListener("click", () => {
@@ -561,9 +561,9 @@
     for (const trig of order) {
       const rule = rules.find(r => r.trigger === trig);
       const label = TRIG_LABEL[trig];
-      if (!rule) { flow += `<div class="flow-step" style="opacity:.45">${label} (aucune règle)</div><span>→</span>`; continue; }
+      if (!rule) { flow += `<div class="flow-step" style="opacity:.45">${label} (no rule)</div><span>→</span>`; continue; }
       const hit = trig === "risk" ? sc.risk : trig === "scope" ? sc.scope : sc.conf < rule.threshold;
-      flow += `<div class="flow-step ${hit ? "hit" : "pass"}">${label}${trig === "conf" ? " < " + rule.threshold : ""} : ${hit ? "DÉCLENCHÉ" : "ok"}</div><span>→</span>`;
+      flow += `<div class="flow-step ${hit ? "hit" : "pass"}">${label}${trig === "conf" ? " < " + rule.threshold : ""} : ${hit ? "TRIGGERED" : "ok"}</div><span>→</span>`;
       if (hit && !matched) matched = rule;
     }
     flow += matched
@@ -572,14 +572,14 @@
 
     let verdict;
     if (matched) {
-      verdict = `<strong style="color:var(--copper);">🚨 Escalade déclenchée</strong> — <em>${sc.desc}</em><br>
-        Patron : <strong>${PAT_LABEL[matched.pattern]}</strong> · Priorité : <strong>${matched.prio}</strong> · Au timeout : ${TO_LABEL[matched.timeout]}.`;
+      verdict = `<strong style="color:var(--copper);">🚨 Escalation triggered </strong> — <em>${sc.desc}</em><br>
+        Patron : <strong>${PAT_LABEL[matched.pattern]}</strong> · Priority: <strong>${matched.prio}</strong> · Au timeout : ${TO_LABEL[matched.timeout]}.`;
       res.style.background = "#faf0e8";
     } else {
       const danger = (sc.scope || sc.risk);
-      verdict = `<strong style="color:var(--teal);">✅ Traitement autonome</strong> — <em>${sc.desc}</em>.`;
+      verdict = `<strong style="color:var(--teal);">✅ Traitement autonome </strong> — <em>${sc.desc}</em>.`;
       if (danger) {
-        verdict += `<br><strong style="color:var(--copper);">⚠ TROU DANS LA POLITIQUE :</strong> ce scénario comporte un ${sc.scope ? "signal hors périmètre" : "risque élevé"} non couvert par vos règles. C'est exactement ainsi que naissent les incidents (cf. hallucination fiscale assurée : confiance 0.88 &gt; seuil → le filtre de confiance seul ne suffit pas).`;
+        verdict += `<br><strong style="color:var(--copper);">⚠ HOLE IN THE POLICY:</strong> this scenario has a ${sc.scope ? "signal outside the perimeter" : "high risk"} not covered by your rules. This is exactly how incidents arise (see guaranteed tax hallucination: confidence 0.88 &gt; threshold → the confidence filter alone is not enough).`;
         res.style.background = "#faf0e8";
       } else {
         res.style.background = "var(--mint)";
@@ -610,14 +610,14 @@
 
   function setState(s) {
     if (state === s) return;
-    log(`ÉTAT : ${state.toUpperCase()} → ${s.toUpperCase()}`, "st");
+    log(`STATE : ${state.toUpperCase()} → ${s.toUpperCase()}`, "st");
     state = s;
     render();
   }
 
   function render() {
     const box = el("cb-box");
-    const labels = { closed: "FERMÉ", open: "OUVERT", half_open: "SEMI-OUVERT" };
+    const labels = { closed: "FARM", open: "OUVERT", half_open: "SEMI-OUVERT" };
     el("cb-state").textContent = labels[state];
     box.className = "cb-state-box " + (state === "closed" ? "cb-closed" : state === "open" ? "cb-open" : "cb-half");
     el("cb-fails").textContent = failures;
@@ -643,10 +643,10 @@
     if (state === "open") {
       if (Date.now() - openedAt >= COOLDOWN_MS) {
         setState("half_open");
-        log("Refroidissement écoulé → un appel d'essai sera autorisé", "st");
+        log("Cooling elapsed → a test call will be allowed", "st");
       } else {
         total++; rej++;
-        log("Appel REJETÉ sans tentative (fail fast, circuit ouvert)", "ko");
+        log("Call REJECTED without attempt (fail fast, open circuit)", "ko");
         render();
         return;
       }
@@ -656,26 +656,26 @@
     if (failing) {
       ko++;
       failures++;
-      log(`Appel au sous-agent → ÉCHEC (TransientError) — échecs consécutifs : ${failures}`, "ko");
+      log(`Call to subagent → FAILED (TransientError) — consecutive failures: ${failures}`, "ko");
       if (state === "half_open") {
         openedAt = Date.now();
         setState("open");
-        log("Essai raté en semi-ouvert → retour en OUVERT, nouveau refroidissement", "st");
+        log("Failed test in semi-open → return to OPEN, new cooling", "st");
       } else if (failures >= THRESHOLD) {
         openedAt = Date.now();
         setState("open");
-        log(`Seuil de ${THRESHOLD} échecs atteint → OUVERTURE du circuit (cooldown ${COOLDOWN_MS / 1000} s)`, "st");
-        log("→ L'orchestrateur active la DÉGRADATION GRACIEUSE : livraison partielle + mention explicite", "st");
+        log(`Threshold ${THRESHOLD} failures reached → OPENING of the circuit (cooldown ${COOLDOWN_MS / 1000} s)`, "st");
+        log("→ The orchestrator activates GRACIOUS DEGRADATION: partial delivery + explicit mention", "st");
       }
     } else {
       ok++;
       if (state === "half_open") {
         failures = 0;
         setState("closed");
-        log("Appel d'essai RÉUSSI → circuit refermé, service rétabli", "ok");
+        log("Test call SUCCESSFUL → circuit closed, service restored", "ok");
       } else {
         failures = 0;
-        log("Appel au sous-agent → succès", "ok");
+        log("Call to subagent → success", "ok");
       }
     }
     render();
@@ -683,11 +683,11 @@
 
   el("cb-fail-toggle").addEventListener("change", e => {
     el("cb-fail-label").textContent = e.target.checked ? "Service en panne 🔥" : "Service sain ✅";
-    log(e.target.checked ? "‼ Panne du sous-agent simulée ACTIVÉE" : "✔ Panne simulée désactivée (service réparé)", "st");
+    log(e.target.checked ? "‼ Simulated subagent failure ENABLED" : "✔ Simulated failure disabled (service repaired)", "st");
   });
   el("cb-start").addEventListener("click", () => {
     if (timer) return;
-    log("Orchestrateur démarré — un appel toutes les " + TICK_MS / 1000 + " s", "ok");
+    log("Orchestrator started — one call every " + TICK_MS / 1000 + " s", "ok");
     timer = setInterval(tick, TICK_MS);
     coolTimer = setInterval(updateCooldown, 250);
   });
@@ -702,11 +702,11 @@
     logEl.innerHTML = "";
     el("cb-fail-toggle").checked = false;
     el("cb-fail-label").textContent = "Service sain ✅";
-    log("Simulation réinitialisée — circuit FERMÉ", "st");
+    log("Simulation reset — circuit CLOSED", "st");
     render();
   });
 
-  log("Prêt. Cliquez sur ▶ Démarrer, puis basculez la panne.", "ok");
+  log("Ready. Click ▶ Start, then toggle the fault.", "ok");
   render();
 })();
 </script>

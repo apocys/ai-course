@@ -123,7 +123,8 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Quiz — Session 6: The agentic loop</h1>
-<p><strong>Program :</strong>Applied AI — Intermediate Level · Instructor: Yann Isola<strong>Format:</strong>10 multiple choice questions (MCQ). Only one correct answer per question, unless otherwise noted. Recommended scale: 1 point per question. Correction commented at the end of the document.</p>
+<p><strong>Program :</strong> Applied AI — Intermediate Level · Instructor: Yann Isola
+<strong>Format:</strong> 10 multiple choice questions (MCQ). Only one correct answer per question, unless otherwise noted. Recommended scale: 1 point per question. Correction commented at the end of the document.</p>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="B">
   <h3>Question 1</h3>
@@ -152,7 +153,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>Agency is not a question of the power of the model (often it is<em>the same</em>model, answer A wrong): it is an architecture. The chatbot makes a turn then stops mechanically; the agent chains the actions and<strong>decides for himself</strong>that the objective has been achieved.</p>
+    <p><strong>Answer: B.</strong> Agency is not a question of the power of the model (often it is <em>the same </em> model, answer A wrong): it is an architecture. The chatbot makes a turn then stops mechanically; the agent chains the actions and <strong>decides for himself </strong> that the objective has been achieved.</p>
 
   </div>
 </div>
@@ -183,7 +184,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>Perceive (read the mission and the current state) → think (decide on the next action) → act (call a tool) → observe (read the result), then the loop starts again until the agent judges the task accomplished.</p>
+    <p><strong>Answer: C.</strong> Perceive (read the mission and the current state) → think (decide on the next action) → act (call a tool) → observe (read the result), then the loop starts again until the agent judges the task accomplished.</p>
 
   </div>
 </div>
@@ -214,7 +215,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong>The tool call IS the “act” step. Without tools, the agent has no hands: its loop could only produce text. Reminder Session 5: the model<em>request</em>the call; it's the application code that actually executes it.</p>
+    <p><strong>Answer: C.</strong> The tool call IS the “act” step. Without tools, the agent has no hands: its loop could only produce text. Reminder Session 5: the model <em>request </em> the call; it's the application code that actually executes it.</p>
 
   </div>
 </div>
@@ -245,7 +246,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The plan is produced by the model itself (often encouraged by the prompt system) and lives in the context. It is not fixed: like a GPS (Global Positioning System) which recalculates the route, the agent revises its plan when observations contradict it — p. ex. an agenda conflict discovered along the way.</p>
+    <p><strong>Answer: B.</strong> The plan is produced by the model itself (often encouraged by the prompt system) and lives in the context. It is not fixed: like a GPS (Global Positioning System) which recalculates the route, the agent revises its plan when observations contradict it — p. ex. an agenda conflict discovered along the way.</p>
 
   </div>
 </div>
@@ -276,7 +277,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: D.</strong>Each tool call and each result is added to the conversation history, which the model rereads in full with each iteration. This is his working memory. Practical consequence: it is limited by the context window — an agent who is too talkative can saturate it.</p>
+    <p><strong>Answer: D.</strong> Each tool call and each result is added to the conversation history, which the model rereads in full with each iteration. This is his working memory. Practical consequence: it is limited by the context window — an agent who is too talkative can saturate it.</p>
 
   </div>
 </div>
@@ -307,13 +308,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: A.</strong>Working memory is fleeting: new mission = blank notepad. Memory<em>persistent</em>between sessions (preferences, profiles) is a separate mechanism, which must be designed explicitly. B and D are false: nothing is learned in the weights during execution.</p>
+    <p><strong>Answer: A.</strong> Working memory is fleeting: new mission = blank notepad. Memory <em>persistent </em> between sessions (preferences, profiles) is a separate mechanism, which must be designed explicitly. B and D are false: nothing is learned in the weights during execution.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="7" data-answer="A">
   <h3>Question 7</h3>
-  <p>Which of the following are typical agent safeguards?<strong>(multiple answers)</strong></p>
+  <p>Which of the following are typical agent safeguards? <strong>(multiple answers)</strong></p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -338,13 +339,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: A.</strong>, B and C.** The canonical trio: max iterations (against infinite loops), budget ceiling (against bleeding costs), human validation (against wrongly irreversible actions). D is a generation setting, not a guardrail — and more “creativity” is rarely what you want from an agent manipulating payments.</p>
+    <p><strong>Answer: A.</strong> , B and C.** The canonical trio: max iterations (against infinite loops), budget ceiling (against bleeding costs), human validation (against wrongly irreversible actions). D is a generation setting, not a guardrail — and more “creativity” is rarely what you want from an agent manipulating payments.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="8" data-answer="D">
   <h3>Question 8</h3>
-  <p>The tool<code>reserver_vol</code>returns the error “steal complete”. What is the behavior of an agent with good error recovery?</p>
+  <p>The tool <code>reserver_vol </code> returns the error “steal complete”. What is the behavior of an agent with good error recovery?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -369,7 +370,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: D.</strong>The complete reason: the tool fails → the model reads the error → adapts the strategy → tries again<strong>differently</strong>. A is the classic anti-pattern (identical repetition - this is what the max iterations guardrail stops), B gives up too early, C is dangerous (confirming a reservation that does not exist!).</p>
+    <p><strong>Answer: D.</strong> The complete reason: the tool fails → the model reads the error → adapts the strategy → tries again <strong>differently </strong>. A is the classic anti-pattern (identical repetition - this is what the max iterations guardrail stops), B gives up too early, C is dangerous (confirming a reservation that does not exist!).</p>
 
   </div>
 </div>
@@ -400,13 +401,13 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>A translation is a one-turn task: no external data, no actions, no multi-step decisions. Golden rule: prompt&lt;unique tool&lt;fixed workflow&lt;agent — always the simplest weapon that accomplishes the mission. An agent here would add cost, latency and risk for zero benefit.</p>
+    <p><strong>Answer: B.</strong> A translation is a one-turn task: no external data, no actions, no multi-step decisions. Golden rule: prompt &lt; unique tool &lt; fixed workflow &lt; agent — always the simplest weapon that accomplishes the mission. An agent here would add cost, latency and risk for zero benefit.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="10" data-answer="B">
   <h3>Question 10</h3>
-  <p>Why is the quality of<strong>error messages</strong>returned by your tools directly influence the robustness of your agent?</p>
+  <p>Why is the quality of <strong>error messages </strong> returned by your tools directly influence the robustness of your agent?</p>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
@@ -417,7 +418,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q10" value="B" id="q10_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Because the model adapts its strategy based on what it<em>bed</em>: an explicit message (“complete flight”) allows you to bounce, an opaque code (“error 500”) does not</span>
+      <span class="quiz-text">Because the model adapts its strategy based on what it <em>bed </em> : an explicit message (“complete flight”) allows you to bounce, an opaque code (“error 500”) does not</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q10" value="C" id="q10_C">
@@ -431,7 +432,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong>The “observe” step is only valuable if the observation is usable. The model can only adapt its strategy based on what is written in the context: a good error message actually contains the recovery path (“flight complete” → look for another flight; “quota exceeded, try again in 60 s” → wait). The robustness of an agent is conceived on the tools side as much as on the model side.</p>
+    <p><strong>Answer: B.</strong> The “observe” step is only valuable if the observation is usable. The model can only adapt its strategy based on what is written in the context: a good error message actually contains the recovery path (“flight complete” → look for another flight; “quota exceeded, try again in 60 s” → wait). The robustness of an agent is conceived on the tools side as much as on the model side.</p>
 
   </div>
 </div>

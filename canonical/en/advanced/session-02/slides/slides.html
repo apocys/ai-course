@@ -11,30 +11,33 @@
 </style></head><body><a class="locale-switch" hreflang="fr" href="/fr/advanced/session-02/slides/slides.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a><div class="bespoke-marp-osc"><button data-bespoke-marp-osc="prev" tabindex="-1" title="Previous slide">Previous slide</button><span data-bespoke-marp-osc="page"></span><button data-bespoke-marp-osc="next" tabindex="-1" title="Next slide">Next slide</button><button data-bespoke-marp-osc="fullscreen" tabindex="-1" title="Toggle fullscreen (f)">Toggle fullscreen</button><button data-bespoke-marp-osc="overview" tabindex="-1" title="Toggle overview view (o)">Toggle overview view</button><button data-bespoke-marp-osc="presenter" tabindex="-1" title="Open presenter view (p)">Open presenter view</button></div><div id=":$p"><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="1" data-paginate="true" data-class="lead" data-theme="spawnkit" lang="fr-FR" class="lead" data-marpit-pagination="1" style="--paginate:true;--class:lead;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h1 id="tool-use-avanc%C3%A9">Advanced tool use</h1>
 <h2 id="applied-ai--niveau-avanc%C3%A9-session-2">Applied AI — Advanced Level, Session 2</h2>
-<p><strong>Yann Isola</strong><br />Preparation Claude Certified Architect</p>
+<p><strong>Yann Isola </strong><br />
+Preparation Claude Certified Architect</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="2" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="objectifs-de-la-session">Session Objectives</h2>
 <ol>
-<li>Master the<strong>complete life cycle</strong>of a tool call</li>
-<li>Design<strong>tool definitions</strong>quality certification</li>
-<li>To use<code>tool_choice</code>wisely (<code>auto</code> / <code>any</code> / <code>tool</code>)</li>
-<li>Force one<strong>structured output</strong>with the “fake tool” pattern</li>
-<li>Dealing with errors:<strong>syntactic vs semantic</strong>, <code>is_error</code></li>
+<li>Master the <strong>complete life cycle </strong> of a tool call</li>
+<li>Design <strong>tool definitions </strong> quality certification</li>
+<li>To use <code>tool_choice </code> wisely (<code>auto </code> / <code>any </code> / <code>tool </code>)</li>
+<li>Force one <strong>structured output </strong> with the “fake tool” pattern</li>
+<li>Dealing with errors: <strong>syntactic vs semantic </strong>, <code>is_error </code></li>
 <li>Advanced patterns: chaining, conditional selection, cache</li>
-<li>Understand the<strong>security model</strong></li>
+<li>Understand the <strong>security model </strong></li>
 </ol>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="3" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="le-principe-fondateur">The founding principle</h2>
 <blockquote>
-<p><strong>The model never executes anything.</strong><br />He<em>request</em>an execution by producing a block<code>tool_use</code>.<br />It is<strong>your code</strong>, with<strong>your authentications</strong>, which executes.</p>
+<p><strong>The model never executes anything.</strong><br />
+He <em>request </em> an execution by producing a block <code>tool_use </code>.<br />
+It is <strong>your code </strong>, with <strong>your authentications </strong>, which executes.</p>
 </blockquote>
 <p>Architect consequences:</p>
 <ul>
-<li>Validation of entries:<strong>at your place</strong></li>
-<li>Access control:<strong>at your place</strong></li>
-<li>Irreversible actions: human confirmation<strong>at your place</strong></li>
+<li>Validation of entries: <strong>at your place </strong></li>
+<li>Access control: <strong>at your place </strong></li>
+<li>Irreversible actions: human confirmation <strong>at your place </strong></li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="4" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
@@ -49,10 +52,10 @@
 │             │  5. réponse finale (end_turn)  │          │
 └─────────────┘ ◄───────────────────────────── └──────────┘
 </code></pre>
-<p>Cycle 2→4 can<strong>to loop</strong>: this is the heart of every agent.</p>
+<p>Cycle 2→4 can <strong>to loop </strong> : this is the heart of every agent.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="5" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
-<h2 id="%C3%A9tape-1--la-requ%C3%AAte-avec-tools">Step 1 — The query with<code>tools</code></h2>
+<h2 id="%C3%A9tape-1--la-requ%C3%AAte-avec-tools">Step 1 — The query with <code>tools </code></h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json">POST /v1/messages
 <span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;model&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;claude-sonnet-4-5&quot;</span><span class="hljs-punctuation">,</span>
@@ -72,10 +75,10 @@
   <span class="hljs-attr">&quot;messages&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Il fait combien à Lyon ?&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
 <span class="hljs-punctuation">}</span>
 </code></pre>
-<p><img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>Volatile model name — check documentation.</p>
+<p><img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> Volatile model name — check documentation.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="6" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
-<h2 id="%C3%A9tape-2--la-r%C3%A9ponse-tool_use">Step 2 — The Answer<code>tool_use</code></h2>
+<h2 id="%C3%A9tape-2--la-r%C3%A9ponse-tool_use">Step 2 — The Answer <code>tool_use </code></h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;assistant&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;stop_reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tool_use&quot;</span><span class="hljs-punctuation">,</span>
@@ -89,9 +92,9 @@
 <span class="hljs-punctuation">}</span>
 </code></pre>
 <ul>
-<li><code>stop_reason: &quot;tool_use&quot;</code>→ the signal to detect</li>
-<li>Of<strong>text can precede</strong>the block → never read<code>content[0]</code>blindly</li>
-<li><code>id</code> (<code>toolu_...</code>): essential for correlation</li>
+<li><code>stop_reason: &quot;tool_use&quot;</code> → the signal to detect</li>
+<li>Of <strong>text can precede </strong> the block → never read <code>content[0]</code> blindly</li>
+<li><code>id </code> (<code>toolu_...</code>): essential for correlation</li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="7" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
@@ -107,9 +110,9 @@
 </code></pre>
 <p><strong>Certification pitfalls:</strong></p>
 <ul>
-<li><code>role: &quot;user&quot;</code>— no role<code>tool</code>at Anthropic (≠ OpenAI)</li>
-<li>The assistant message with the<code>tool_use</code>must stay<strong>intact in history</strong></li>
-<li>A<code>tool_use</code>without<code>tool_result</code>corresponding →<strong>error 400</strong></li>
+<li><code>role: &quot;user&quot;</code> — no role <code>tool </code> at Anthropic (≠ OpenAI)</li>
+<li>The assistant message with the <code>tool_use </code> must stay <strong>intact in history </strong></li>
+<li>A <code>tool_use </code> without <code>tool_result </code> corresponding → <strong>error 400</strong></li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="8" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
@@ -149,29 +152,29 @@
 </thead>
 <tbody>
 <tr>
-<td><code>name</code></td>
-<td><code>snake_case</code>, verb + object, self-descriptive</td>
+<td><code>name </code></td>
+<td><code>snake_case </code>, verb + object, self-descriptive</td>
 </tr>
 <tr>
-<td><code>description</code></td>
+<td><code>description </code></td>
 <td>3-4 sentences: what / when / when NOT / return</td>
 </tr>
 <tr>
-<td><code>input_schema</code></td>
-<td>JSON Schema, root<code>object</code>, each field documented</td>
+<td><code>input_schema </code></td>
+<td>JSON Schema, root <code>object </code>, each field documented</td>
 </tr>
 </tbody>
 </table>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="10" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="la-description-est-un-prompt">The description IS a prompt</h2>
-<p>It conditions:<strong>the trigger</strong>, <strong>filling parameters</strong>, <strong>the interpretation of the return</strong>.</p>
+<p>It conditions: <strong>the trigger </strong>, <strong>filling parameters </strong>, <strong>the interpretation of the return </strong>.</p>
 <p>Template in 4 sentences:</p>
 <ol>
-<li><strong>What the tool does</strong>— action verb</li>
-<li><strong>When to use it</strong>— triggers, including indirect formulations</li>
-<li><strong>When NOT to use it</strong>— borders with other tools</li>
-<li><strong>What it returns</strong>— format, units, empty case</li>
+<li><strong>What the tool does </strong> — action verb</li>
+<li><strong>When to use it </strong> — triggers, including indirect formulations</li>
+<li><strong>When NOT to use it </strong> — borders with other tools</li>
+<li><strong>What it returns </strong> — format, units, empty case</li>
 </ol>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="11" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
@@ -186,7 +189,8 @@
   <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 </code></pre>
-<p>Search for<strong>What</strong> ? <code>q</code>in what syntax? What does it return?<br />The model guesses → he guesses<strong>wrong</strong>.</p>
+<p>Search for <strong>What </strong> ? <code>q </code> in what syntax? What does it return?<br />
+The model guesses → he guesses <strong>wrong </strong>.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="12" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="version-corrig%C3%A9e">Corrected version</h2>
@@ -213,15 +217,15 @@
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="13" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="principes-de-conception-certification">Design principles (certification)</h2>
 <ol>
-<li><strong>Single responsibility</strong>— no catch-all parameter tool<code>action</code></li>
-<li><strong>Clear naming</strong>— the name alone must be enough</li>
-<li><strong>Document borderline cases</strong>— empty, not found, too many results</li>
-<li><strong>Minimum of<code>required</code></strong>— each required field = a risk of value hallucination</li>
-<li><strong>Constrain by the schema</strong> — <code>enum</code>, <code>minimum</code>, <code>maximum</code> &gt;instructions in prose</li>
+<li><strong>Single responsibility </strong> — no catch-all parameter tool <code>action </code></li>
+<li><strong>Clear naming </strong> — the name alone must be enough</li>
+<li><strong>Document borderline cases </strong> — empty, not found, too many results</li>
+<li><strong>Minimum of <code>required </code></strong> — each required field = a risk of value hallucination</li>
+<li><strong>Constrain by the schema </strong> — <code>enum </code>, <code>minimum </code>, <code>maximum </code> &gt; instructions in prose</li>
 </ol>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="14" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
-<h2 id="tool_choice--les-trois-modes"><code>tool_choice</code>— the three modes</h2>
+<h2 id="tool_choice--les-trois-modes"><code>tool_choice </code> — the three modes</h2>
 <table>
 <thead>
 <tr>
@@ -233,39 +237,40 @@
 </thead>
 <tbody>
 <tr>
-<td><code>auto</code>(default)</td>
+<td><code>auto </code> (default)</td>
 <td><code>{&quot;type&quot;:&quot;auto&quot;}</code></td>
 <td>none</td>
 <td>general assistant</td>
 </tr>
 <tr>
-<td><code>any</code></td>
+<td><code>any </code></td>
 <td><code>{&quot;type&quot;:&quot;any&quot;}</code></td>
 <td>a tool will be called</td>
 <td>intent router</td>
 </tr>
 <tr>
-<td><code>tool</code></td>
+<td><code>tool </code></td>
 <td><code>{&quot;type&quot;:&quot;tool&quot;,&quot;name&quot;:&quot;x&quot;}</code></td>
-<td><strong>this</strong>tool will be called</td>
+<td><strong>this </strong> tool will be called</td>
 <td>structured extraction</td>
 </tr>
 </tbody>
 </table>
-<p>Also :<code>{&quot;type&quot;: &quot;none&quot;}</code>— visible definitions, prohibited calls.</p>
+<p>Also : <code>{&quot;type&quot;: &quot;none&quot;}</code> — visible definitions, prohibited calls.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="15" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
-<h2 id="tool_choice--pi%C3%A8ges"><code>tool_choice</code>— traps</h2>
+<h2 id="tool_choice--pi%C3%A8ges"><code>tool_choice </code> — traps</h2>
 <ul>
-<li>With<code>any</code> / <code>tool</code> : <code>stop_reason</code>worth<strong>always</strong> <code>&quot;tool_use&quot;</code></li>
-<li>Forced modes = less prior reasoning in free text<br />→ for complex tasks,<code>auto</code>+ prompt directive can beat<code>tool</code>strength</li>
-<li><img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> <code>any</code> / <code>tool</code>incompatible with extended thinking — check current doc</li>
+<li>With <code>any </code> / <code>tool </code> : <code>stop_reason </code> worth <strong>always </strong> <code>&quot;tool_use&quot;</code></li>
+<li>Forced modes = less prior reasoning in free text<br />
+→ for complex tasks, <code>auto </code> + prompt directive can beat <code>tool </code> strength</li>
+<li><img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> <code>any </code> / <code>tool </code> incompatible with extended thinking — check current doc</li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="16" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="sortie-structur%C3%A9e--le-%C2%AB-faux-outil-%C2%BB">Structured output: the “false tool”</h2>
-<p><strong>Issue :</strong>“reply in JSON” in the prompt = no guarantee.</p>
-<p><strong>Solution :</strong>a tool<strong>never executed</strong>, which only serves to mold the output:</p>
+<p><strong>Issue :</strong> “reply in JSON” in the prompt = no guarantee.</p>
+<p><strong>Solution :</strong> a tool <strong>never executed </strong>, which only serves to mold the output:</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">resp = client.messages.create(
     model=MODEL, max_tokens=<span class="hljs-number">1024</span>,
     tools=[extraction_tool],
@@ -275,7 +280,7 @@
 data = <span class="hljs-built_in">next</span>(b <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> resp.content
             <span class="hljs-keyword">if</span> b.<span class="hljs-built_in">type</span> == <span class="hljs-string">&quot;tool_use&quot;</span>).<span class="hljs-built_in">input</span>   <span class="hljs-comment"># dict déjà parsé !</span>
 </code></pre>
-<p>No<code>tool_result</code>to return: one-way call.</p>
+<p>No <code>tool_result </code> to return: one-way call.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="17" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="le-sch%C3%A9ma-comme-moule">The diagram as a mold</h2>
@@ -288,10 +293,10 @@ data = <span class="hljs-built_in">next</span>(b <span class="hljs-keyword">for<
 <span class="hljs-punctuation">}</span>
 </code></pre>
 <ul>
-<li>Guarantee<strong>syntactic</strong>: types, enums, required fields<img class="emoji" draggable="false" alt="✔" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2714.svg" data-marp-twemoji=""/></li>
-<li>Guarantee<strong>semantics</strong>: ✘ — the model may choose the wrong enum value</li>
+<li>Guarantee <strong>syntactic </strong> : types, enums, required fields <img class="emoji" draggable="false" alt="✔" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2714.svg" data-marp-twemoji=""/></li>
+<li>Guarantee <strong>semantics </strong> : ✘ — the model may choose the wrong enum value</li>
 </ul>
-<p>→ Hence the following question:<strong>how to classify errors?</strong></p>
+<p>→ Hence the following question: <strong>how to classify errors?</strong></p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="18" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="erreurs--syntaxique-vs-s%C3%A9mantique">Errors: syntactic vs semantic</h2>
@@ -305,33 +310,33 @@ data = <span class="hljs-built_in">next</span>(b <span class="hljs-keyword">for<
 </thead>
 <tbody>
 <tr>
-<td><strong>Definition</strong></td>
+<td><strong>Definition </strong></td>
 <td>format is violated</td>
 <td>OK format, wrong content</td>
 </tr>
 <tr>
-<td><strong>Examples</strong></td>
+<td><strong>Examples </strong></td>
 <td>JSON truncated, incorrect type</td>
 <td>wrong category, wrong amount</td>
 </tr>
 <tr>
-<td><strong>Typical cause</strong></td>
-<td><code>max_tokens</code>too low, diagram too complex</td>
+<td><strong>Typical cause </strong></td>
+<td><code>max_tokens </code> too low, diagram too complex</td>
 <td>ambiguous description, poorly framed task</td>
 </tr>
 <tr>
-<td><strong>Remedy</strong></td>
-<td><strong>retry</strong>, ↑ <code>max_tokens</code>, validate then re-request</td>
-<td><strong>refine the prompt</strong>: descriptions, examples, breakdown</td>
+<td><strong>Remedy </strong></td>
+<td><strong>retry </strong>, ↑ <code>max_tokens </code>, validate then re-request</td>
+<td><strong>refine the prompt </strong> : descriptions, examples, breakdown</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>Mnemo:<em>syntactic → retry; semantics → rewriting.</em></p>
+<p>Mnemo: <em>syntactic → retry; semantics → rewriting.</em></p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="19" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
-<h2 id="le-cas-max_tokens-en-plein-tool_use">The case<code>max_tokens</code>in full tool_use</h2>
+<h2 id="le-cas-max_tokens-en-plein-tool_use">The case <code>max_tokens </code> in full tool_use</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;stop_reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;max_tokens&quot;</span><span class="hljs-punctuation">,</span>
  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span> ...<span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tool_use&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;input&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;city&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Ly```
 
@@ -344,11 +349,11 @@ if resp.stop_reason == &quot;</span>max_tokens<span class="hljs-string">&quot;:
     # NE PAS parser : relancer avec un budget plus grand
     ...
 </span></code></pre>
-<p><strong>Always check<code>stop_reason</code>before parsing.</strong></p>
+<p><strong>Always check <code>stop_reason </code> before parsing.</strong></p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="20" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="20" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
-<h2 id="erreur-dex%C3%A9cution--is_error-true">Runtime error:<code>is_error: true</code></h2>
-<p>Does your tool fail (404, timeout, exception)?<strong>Don't break the loop.</strong></p>
+<h2 id="erreur-dex%C3%A9cution--is_error-true">Runtime error: <code>is_error: true </code></h2>
+<p>Does your tool fail (404, timeout, exception)? <strong>Don't break the loop.</strong></p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tool_result&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;tool_use_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;toolu_01XyZ...&quot;</span><span class="hljs-punctuation">,</span>
@@ -361,15 +366,15 @@ if resp.stop_reason == &quot;</span>max_tokens<span class="hljs-string">&quot;:
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="21" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="r%C3%A9diger-un-bon-message-derreur">Write a good error message</h2>
-<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> <strong>For the model</strong>: actionable, with suggested correction<br />
-<img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/>Always<strong>A<code>tool_result</code>by<code>tool_use</code></strong>, even in failure<br />
-<img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/>Raw stack trace (noise, tokens, internal information leak)<br />
-<img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/> <code>tool_use</code>orphan → 400 error on next request</p>
-<p>Production pattern: validate<code>input</code>with<strong>Pydantic</strong>before executing, return validation errors in<code>is_error: true</code>.</p>
+<p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> <strong>For the model </strong> : actionable, with suggested correction<br />
+<img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> Always <strong>A <code>tool_result </code> by <code>tool_use </code></strong>, even in failure<br />
+<img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/> Raw stack trace (noise, tokens, internal information leak)<br />
+<img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/> <code>tool_use </code> orphan → 400 error on next request</p>
+<p>Production pattern: validate <code>input </code> with <strong>Pydantic </strong> before executing, return validation errors in <code>is_error: true </code>.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="22" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="plusieurs-outils-dans-un-tour">Multiple tools in one lathe</h2>
-<p>The model can emit<strong>several blocks<code>tool_use</code>in the same answer</strong> :</p>
+<p>The model can emit <strong>several blocks <code>tool_use </code> in the same answer </strong> :</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
   <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tool_use&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;toolu_A&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;convert_currency&quot;</span><span class="hljs-punctuation">,</span> ...<span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
   <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tool_use&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;toolu_B&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;get_team_budget&quot;</span><span class="hljs-punctuation">,</span> ...<span class="hljs-punctuation">}</span>
@@ -377,9 +382,9 @@ if resp.stop_reason == &quot;</span>max_tokens<span class="hljs-string">&quot;:
 </code></pre>
 <p>Rules :</p>
 <ul>
-<li>Iterate over<strong>all</strong>the blocks</li>
-<li><strong>All</strong>THE<code>tool_result</code>In<strong>only one</strong>next user message</li>
-<li>Each correlated by its<code>tool_use_id</code></li>
+<li>Iterate over <strong>all </strong> the blocks</li>
+<li><strong>All </strong> THE <code>tool_result </code> In <strong>only one </strong> next user message</li>
+<li>Each correlated by its <code>tool_use_id </code></li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="23" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
@@ -388,11 +393,11 @@ if resp.stop_reason == &quot;</span>max_tokens<span class="hljs-string">&quot;:
    (client_id)          (contract_id)
 </code></pre>
 <p>The model orchestrates over several turns of the loop.</p>
-<p><strong>Design key:</strong>the output of A contains<strong>Exactly</strong>the identifiers that B expects as input. Otherwise the model tinkers — and hallucinates.</p>
+<p><strong>Design key:</strong> the output of A contains <strong>Exactly </strong> the identifiers that B expects as input. Otherwise the model tinkers — and hallucinates.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="24" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="pattern-2--s%C3%A9lection-conditionnelle">Pattern 2 — Conditional selection</h2>
-<p>The table<code>tools</code>is sent<strong>with each request</strong>→ vary it:</p>
+<p>The table <code>tools </code> is sent <strong>with each request </strong> → vary it:</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">tools = PUBLIC_TOOLS
 <span class="hljs-keyword">if</span> session.user.is_authenticated:
     tools += ACCOUNT_TOOLS
@@ -400,7 +405,8 @@ if resp.stop_reason == &quot;</span>max_tokens<span class="hljs-string">&quot;:
     tools += ADMIN_TOOLS
 </code></pre>
 <blockquote>
-<p>Remove tool from board = access control<strong>structural</strong>.<br />“Don’t use it” in prompt = access control<strong>decorative</strong>.</p>
+<p>Remove tool from board = access control <strong>structural </strong>.<br />
+“Don’t use it” in prompt = access control <strong>decorative </strong>.</p>
 </blockquote>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="25" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="25" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
@@ -411,8 +417,8 @@ if resp.stop_reason == &quot;</span>max_tokens<span class="hljs-string">&quot;:
 </code></pre>
 <ul>
 <li>Short TTL (Time To Live) for volatile data</li>
-<li><strong>Never</strong>cache on a result<code>is_error: true</code></li>
-<li>≠ <em>prompt caching</em>API (context prefix cache, including tool definitions, Anthropic side)</li>
+<li><strong>Never </strong> cache on a result <code>is_error: true </code></li>
+<li>≠ <em>prompt caching </em> API (context prefix cache, including tool definitions, Anthropic side)</li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="26" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
@@ -443,36 +449,37 @@ if resp.stop_reason == &quot;</span>max_tokens<span class="hljs-string">&quot;:
 </tr>
 </tbody>
 </table>
-<p>Treat each<code>input</code>like a<strong>unreliable web form</strong>.</p>
+<p>Treat each <code>input </code> like a <strong>unreliable web form </strong>.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="27" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="check-list-certification">Certification checklist</h2>
 <ul>
-<li><code>stop_reason: &quot;tool_use&quot;</code>= execution request</li>
-<li><code>tool_result</code>→ message<code>role: &quot;user&quot;</code> + <code>tool_use_id</code></li>
-<li>Assistant message retained<strong>intact</strong>in history</li>
-<li>1 <code>tool_result</code>by<code>tool_use</code>, grouped, otherwise<strong>400</strong></li>
-<li><code>tool_choice</code> : <code>auto</code> / <code>any</code> / <code>tool</code> / <code>none</code></li>
-<li>Fake tool = guarantee<strong>syntactic</strong>, not semantic</li>
+<li><code>stop_reason: &quot;tool_use&quot;</code> = execution request</li>
+<li><code>tool_result </code> → message <code>role: &quot;user&quot;</code> + <code>tool_use_id </code></li>
+<li>Assistant message retained <strong>intact </strong> in history</li>
+<li>1 <code>tool_result </code> by <code>tool_use </code>, grouped, otherwise <strong>400</strong></li>
+<li><code>tool_choice </code> : <code>auto </code> / <code>any </code> / <code>tool </code> / <code>none </code></li>
+<li>Fake tool = guarantee <strong>syntactic </strong>, not semantic</li>
 <li>Syntactic → retry; semantics → rewriting</li>
-<li><code>is_error: true</code>: failure remains in the loop</li>
+<li><code>is_error: true </code> : failure remains in the loop</li>
 <li>Security: client-side execution, least privilege</li>
 </ul>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="28" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="atelier-15-min">Workshop (15 mins)</h2>
-<p>Open<code>webpage/index.html</code> :</p>
+<p>Open <code>webpage/index.html </code> :</p>
 <ol>
-<li><strong>Flow Debugger</strong>— unfold the conversation step by step, JSON at each step, then<strong>inject the 3 errors</strong>: for each, classify syntactic/semantic/protocol + remedy</li>
-<li><strong>Schema Validator</strong>— pass your definitions from exercise 1</li>
+<li><strong>Flow Debugger </strong> — unfold the conversation step by step, JSON at each step, then <strong>inject the 3 errors </strong> : for each, classify syntactic/semantic/protocol + remedy</li>
+<li><strong>Schema Validator </strong> — pass your definitions from exercise 1</li>
 </ol>
 <p>In pairs. Return: 1 trap discovered per pair.</p>
 </section>
 </foreignobject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-class="lead" data-theme="spawnkit" lang="fr-FR" class="lead" data-marpit-pagination="29" style="--paginate:true;--class:lead;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="prochaine-session">Next session</h2>
-<p><strong>Session 3 — Agents and Orchestration</strong></p>
-<p>Multi-turn loops in production, planning,<br />subagents, state management</p>
-<p><em>Assignment: exercise 3 (multi-tool pipeline) + quiz</em></p>
+<p><strong>Session 3 — Agents and Orchestration </strong></p>
+<p>Multi-turn loops in production, planning,<br />
+subagents, state management</p>
+<p><em>Assignment: exercise 3 (multi-tool pipeline) + quiz </em></p>
 <p><strong>Questions ?</strong></p>
 </section>
 <script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{container;containerSize;containerObserver;svg;svgComputedStyle;svgPreserveAspectRatio="xMinYMid meet";wrapper;wrapperSize;wrapperObserver;constructor(){super();const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()})}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${e}]`)??void 0;const t=this.svg;this.svg=this.wrapper?.querySelector(`svg[${i}]`)??void 0,this.svg!==t&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${n}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame(()=>{t.style.display=""}))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){let t=Math.ceil(this.containerSize?.width??0);const e=Math.ceil(this.containerSize?.height??0);void 0!==this.dataset.downscaleOnly&&(t=Math.max(t,this.wrapperSize?.width??0));const i=this.svg?.querySelector(":scope > foreignObject");if(i?.setAttribute("width",`${t}`),i?.setAttribute("height",`${e}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${t} ${e}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=t<=0||e<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const r=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(t){if(!(t instanceof Error&&"NotSupportedError"===t.name))throw t}return this.shadowRoot}_update(){const t=this._shadow();if(t){const e=i?`<style>:host { ${i} }</style>`:"";let n="<slot></slot>";const{autoScaling:s}=this.dataset;if(void 0!==s){n=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===s?"data-downscale-only":""}>${n}</marp-auto-scaling>`}t.innerHTML=e+n}}};let o;const a=Symbol(),l=()=>o??(o=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),o);let c;const d="marpitSVGPolyfill:setZoomFactor,",h=Symbol(),g=Symbol();const p=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[v]:[],i={then:e=>(t?(async()=>{if(void 0===c){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise(t=>{i.addEventListener("load",()=>t())});i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),c=e.getImageData(5,5,1,1).data[3]<128}return c})().then(t=>{null==e||e(t?[v]:[])}):null==e||e([]),i)};return Object.assign(e,i)};let m,u;function v(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[g]||(Object.defineProperty(window,g,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(d)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(u=i)}}catch(t){console.error(t)}}));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),t=>{var e,s,r,o;t.style.transform||(t.style.transform="translateZ(0)");const a=i||u||t.currentScale||1;m!==a&&(m=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(o=null===(r=n.y)||void 0===r?void 0:r.baseVal.value)&&void 0!==o?o:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}}),!1!==n&&Array.from(e.querySelectorAll("iframe"),({contentWindow:t})=>{null==t||t.postMessage(`${d}${n}`,"null"===window.origin?"*":window.origin)})}function w({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[h])return t[h];let e=!0;const i=()=>{e=!1,delete t[h]};Object.defineProperty(t,h,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await p()}finally{s=!0}})();const r=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(r)};return r(),i}(e);return t?(i(),()=>{}):i}m=1,u=void 0;const b=Symbol(),y=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[a];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,o=t[n].proto();l()&&o!==HTMLElement?i||customElements.define(s,r(o,{style:t[n].style}),{extends:n}):(i||customElements.define(s,r(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach(t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)}))}window[a]=!0})(e),e[b])return e[b];const i=w({target:e}),n=()=>{i(),delete e[b]},o=Object.assign(n,{cleanup:n,update:()=>y(e)});return Object.defineProperty(e,b,{configurable:!0,value:o}),o},f=document.currentScript;y(f?f.getRootNode():document)}();
