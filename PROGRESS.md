@@ -1,30 +1,30 @@
 # Rebuild progress
 
-**Status:** 🟡 bilingual repair locally verified; publication/deployment pending
+**Status:** 🟢 bilingual repair verified and deployed
 **Branch:** `fix/canonical-bilingual-systems`
 **Production baseline:** `45c7fd384e4f66d3203c0eb32cab54a11885d38b`
-**Release source:** production remains pinned to `aa6a0306685984510c93071df38127994e212a49` until repair deployment
+**Release source:** current `master` / this final tracker commit
 
-## OVERALL — 5/6 phases closed (83%)
+## OVERALL — 6/6 phases closed (100%)
 
 1. [x] Audit and reuse search
 2. [x] RED acceptance suite and immutable-byte fixture
 3. [x] Systems sessions, interactives, offline build boundary
 4. [x] Canonical English corpus, index, server, audit, and full local QA
 5. [x] Commit, push, deploy, and public parity proof
-6. [ ] AST-aware bilingual repair, publication, deployment, and public parity proof
+6. [x] AST-aware bilingual repair, publication, deployment, and public parity proof
 
-## ACTIVE PHASE — phase 6, 3/5 exit gates closed (60%)
+## ACTIVE PHASE — phase 6, 5/5 exit gates closed (100%)
 
 - [x] AST-aware JavaScript literal/template translation and regression gates
 - [x] canonical English regenerated; immutable French baseline 300/300
 - [x] full local verify/security/browser gates green
-- [ ] repair committed and branch/`master` published
-- [ ] safe production deploy, exact-SHA parity, and public browser QA green
+- [x] repair committed as `0a3bce7` and branch/`master` published
+- [x] safe production deploy, exact-SHA parity, and public browser QA green
 
 ## CURRENT STEP
 
-Commit and publish the locally verified repair while production remains on `aa6a030`.
+Mission closed. The final tracker commit is a documentation-only successor to deployed product commit `0a3bce7`.
 
 ## DONE WITH PROOF
 
@@ -47,20 +47,23 @@ Commit and publish the locally verified repair while production remains on `aa6a
 - Generator stack handling now treats void elements correctly, preventing later visible prose from being stranded inside a stale `code`/`pre` scope.
 - Fresh repair gate: `npm run verify` passed 18/18; audit reported 0 critical / 0 warnings; `npm audit --audit-level=high` found 0 vulnerabilities; `git diff --check` clean; immutable French baseline verified 300/300 with zero French-tree diffs.
 - Local Playwright repair QA passed 24/24 route/viewport checks at 1440×900 and 390×844 across `/fr/`, `/en/`, beginner sessions 01–03, all three systems EN course pages, and all four interactives, with controls exercised, no console/page errors, and no horizontal overflow.
+- Repair publication: branch `fix/canonical-bilingual-systems` and `master` both advanced to product commit `0a3bce7058254ecf61e9010674874bd8f5af6963`.
+- Preserved repair rollback: previous checkout `ac3f2635ab815afafef84729e0e14990683b6dc2` archived under `/home/apocyz_runner/ai-course-deploy-backups/ac3f2635ab815afafef84729e0e14990683b6dc2`.
+- Repair on-host gate: 18/18 tests, offline build, audit 0/0, dependency audit 0 vulnerabilities, clean checkout, and immutable French baseline 300/300 passed.
+- Repair runtime parity: checkout, `origin/master`, PM2 `APP_REVISION`, loopback `/health`, and public `/health` matched `0a3bce7058254ecf61e9010674874bd8f5af6963`; PM2 was online on `127.0.0.1:3480`.
+- Public Playwright repair QA passed 24/24 route/viewport checks with controls exercised, no console/page errors, and no horizontal overflow.
 
 ## REMAINING IN PHASE
 
-1. Commit and publish the repair branch and `master`.
-2. Deploy the exact published SHA with rollback preserved and on-host verification.
-3. Prove checkout/origin/PM2/loopback/public SHA parity and rerun public browser QA.
+None.
 
 ## BLOCKERS
 
 - Local: none.
-- Publication: pending commit/push.
-- Live: intentionally pinned to `aa6a030` pending publication and deploy gates.
+- Publication: none.
+- Live: none.
 - Editorial boundary: machine translation is checked in and structurally verified but still requires human editorial review; narrow marker checks are not line-by-line language approval or independent technical fact-checking.
 
 ## NEXT
 
-Commit the verified repair and publish the exact commit to the branch and `master`.
+Human editorial review can improve machine-translated phrasing; structural, language-marker, runtime, and deployment gates are closed, but this is not human editorial certification.
