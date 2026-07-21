@@ -469,7 +469,7 @@ cv.addEventListener('click',e=>{
     else if(c>0.2) verdict="🟠 Weakly related.";
     else verdict="🔴 Very different meanings (even opposites in this space).";
     if(a.g===3 && b.g===3){
-      extra=`<div class="warn">⚠ <b>The exact code trap:</b> « ${a.w} » et « ${b.w} » are almost identical for embedding (similarity ${c.toFixed(2)}) while they designate <b>totally different things </b>. This is exactly why we add a <b>keyword search </b> (hybrid search): it alone distinguishes the exact strings.</div>`;
+      extra=`<div class="warn">⚠ <b>The exact code trap:</b> « ${a.w} » and « ${b.w} » are almost identical for embedding (similarity ${c.toFixed(2)}) while they designate <b>totally different things </b>. This is exactly why we add a <b>keyword search </b> (hybrid search): it alone distinguishes the exact strings.</div>`;
     }
     res.innerHTML=`<p><b>${a.w}</b> ↔ <b>${b.w}</b> — cosine similarity: <b>${c.toFixed(2)}</b></p>
       <div class="sim-gauge"><div style="width:${pct}%"></div><span>${c.toFixed(2)}</span></div>

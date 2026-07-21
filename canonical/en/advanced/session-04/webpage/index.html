@@ -398,7 +398,7 @@
   const TASKS = {
     dd: {
       label: "Due diligence of a counterparty",
-      domains: ["Juridique", "Financier", "Reputational", "Technique"],
+      domains: ["Legal", "Financial", "Reputational", "Technique"],
       steps: ["Collect documents", "Analyze each section", "Reconciling contradictions", "Write the GO/NO-GO memo"]
     },
     report: {
@@ -409,9 +409,9 @@
     migration: {
       label: "Migrating 4,000 documents",
       domains: ["Classification", "Summary", "Indexation", "Regulatory connection"],
-      steps: ["Inventorier l'arborescence", "Process each file", "Check completeness", "Publier l'index"]
+      steps: ["Inventory the directory tree", "Process each file", "Check completeness", "Publier l'index"]
     },
-    custom: { label: "", domains: ["Domaine A", "Domaine B", "Domaine C"], steps: ["Planifier", "Execute", "Check"] }
+    custom: { label: "", domains: ["Domain A", "Domain B", "Domain C"], steps: ["Plan", "Execute", "Check"] }
   };
 
   const canvas = document.getElementById("decomp-canvas");
@@ -439,7 +439,7 @@
     const D = () => (d += 90);
 
     if (strat === "vertical") {
-      h += `<div class="tree-level">${node("n-plan", "🗺 Agent planificateur", D())}</div>`;
+      h += `<div class="tree-level">${node("n-plan", "🗺 Planning agent", D())}</div>`;
       h += `<div class="tree-arrow">↓ structured plan (auditable contract)</div>`;
       h += `<div class="tree-level">${node("n-exec", "⚙️ Executing agent", D())}</div>`;
       h += `<div class="tree-arrow">↓ artefacts produits</div>`;
@@ -447,17 +447,17 @@
       h += `<div class="tree-arrow">↓ OK → delivery · KO → repair (loop) · 2 failures → human escalation</div>`;
       h += `<div class="tree-level">${t.steps.map((s, i) => node("n-subsub", s, D())).join("")}</div>`;
     } else if (strat === "horizontal") {
-      h += `<div class="tree-level">${node("n-orch", "🎛 Orchestrateur", D())}</div>`;
+      h += `<div class="tree-level">${node("n-orch", "🎛 Orchestrator", D())}</div>`;
       h += `<div class="tree-arrow">↓ fan-out — parallel dispatch ↓</div>`;
       h += `<div class="tree-level">${t.domains.map(x => node("n-dom", "🤖 Agent " + x, D())).join("")}</div>`;
       h += `<div class="tree-arrow">↓ fan-in — reconciliation of contradictions ↓</div>`;
       h += `<div class="tree-level">${node("n-exec", "📝 Synthesis agent", D())}</div>`;
     } else if (strat === "recursive") {
-      h += `<div class="tree-level">${node("n-orch", "🎛 Orchestrateur racine (profondeur 0)", D())}</div>`;
+      h += `<div class="tree-level">${node("n-orch", "🎛 Root orchestrator (depth 0)", D())}</div>`;
       h += `<div class="tree-arrow">↓ inherited budget: 30% from parent per child ↓</div>`;
       h += `<div class="tree-level">${node("n-dom", "🤖 Agent « " + t.domains[0] + " » (prof. 1)", D())}${node("n-dom", "🤖 Agent « " + t.domains[1] + " » (prof. 1)", D())}</div>`;
       h += `<div class="tree-arrow">↓ each agent breaks down what it discovers ↓</div>`;
-      h += `<div class="tree-level">${node("n-sub", "Sous-agent A1 (prof. 2)", D())}${node("n-sub", "Sous-agent A2 (prof. 2)", D())}${node("n-sub", "Sous-agent B1 (prof. 2)", D())}</div>`;
+      h += `<div class="tree-level">${node("n-sub", "Sub-agent A1 (depth 2)", D())}${node("n-sub", "Sub-agent A2 (depth 2)", D())}${node("n-sub", "Sub-agent B1 (depth 2)", D())}</div>`;
       h += `<div class="tree-arrow">⛔ max_depth = 2 reached → delegation refused beyond</div>`;
       h += `<div class="tree-level">${node("n-subsub", "Return contract: {status, artifacts, cost}", D())}</div>`;
     } else {
@@ -494,7 +494,7 @@
   const thresh = document.getElementById("esc-thresh");
   const threshVal = document.getElementById("esc-thresh-val");
 
-  const TRIG_LABEL = { conf: "Confiance < seuil", scope: "Outside the perimeter", risk: "High risk" };
+  const TRIG_LABEL = { conf: "Confidence < threshold", scope: "Outside the perimeter", risk: "High risk" };
   const TRIG_TAG = { conf: "tag-conf", scope: "tag-scope", risk: "tag-risk" };
   const PAT_LABEL = { pause: "⏸ Pause-and-ask", queue: "📥 Queue-for-review", fallback: "🤝 Fallback-to-human" };
   const TO_LABEL = { failsafe: "fail-safe (geler)", failop: "fail-operational (conservative default)", reesc: "re-escalation n+1" };
@@ -682,7 +682,7 @@
   }
 
   el("cb-fail-toggle").addEventListener("change", e => {
-    el("cb-fail-label").textContent = e.target.checked ? "Service en panne 🔥" : "Service sain ✅";
+    el("cb-fail-label").textContent = e.target.checked ? "Service down 🔥" : "Service healthy ✅";
     log(e.target.checked ? "‼ Simulated subagent failure ENABLED" : "✔ Simulated failure disabled (service repaired)", "st");
   });
   el("cb-start").addEventListener("click", () => {
@@ -693,7 +693,7 @@
   });
   el("cb-stop").addEventListener("click", () => {
     clearInterval(timer); clearInterval(coolTimer); timer = coolTimer = null;
-    log("Orchestrateur en pause");
+    log("Orchestrator paused");
   });
   el("cb-reset").addEventListener("click", () => {
     clearInterval(timer); clearInterval(coolTimer); timer = coolTimer = null;
@@ -701,7 +701,7 @@
     total = ok = ko = rej = 0;
     logEl.innerHTML = "";
     el("cb-fail-toggle").checked = false;
-    el("cb-fail-label").textContent = "Service sain ✅";
+    el("cb-fail-label").textContent = "Service healthy ✅";
     log("Simulation reset — circuit CLOSED", "st");
     render();
   });

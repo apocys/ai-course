@@ -377,8 +377,8 @@ $("ctx-run").addEventListener("click",()=>{
   $("ctx-log").innerHTML="";
   for(let i=0;i<150;i++){ if(!s.step()) break; }
   s.events.forEach(e=>ctxLog(e.msg,e.cls));
-  if(s.saturatedAt===null) ctxLog(`✓ 150 tours atteints. Contexte final : ${fmt(s.current())} tk. Cumulative entry charged: ${fmt(s.billed)} tk.`,"ok");
-  else ctxLog(`L'investigation exige 150 tours ; l'agent est mort au tour ${s.saturatedAt}. Change your strategy.`,"err");
+  if(s.saturatedAt===null) ctxLog(`✓ 150 turns reached. Final context: ${fmt(s.current())} tk. Cumulative entry charged: ${fmt(s.billed)} tk.`,"ok");
+  else ctxLog(`The investigation requires 150 turns; the agent stopped at turn ${s.saturatedAt}. Change your strategy.`,"err");
   renderCtx();
 });
 $("ctx-reset").addEventListener("click",ctxResetSim);

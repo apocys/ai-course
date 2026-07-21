@@ -649,7 +649,7 @@ const assessState={};
       const row=document.createElement('div'); row.className='assess-item';
       row.innerHTML='<span class="stmt">'+stmt+'</span>';
       const tri=document.createElement('div'); tri.className='tri';
-      [['✔ Je sais faire',2],["~ To consolidate",1],["✘ To resume",0]].forEach(([lab,val])=>{
+      [["✔ I can do this",2],["~ To consolidate",1],["✘ To resume",0]].forEach(([lab,val])=>{
         const b=document.createElement('button'); b.textContent=lab;
         b.onclick=()=>{
           assessState[key]=val;
@@ -793,7 +793,7 @@ const JOURNEY=[
 {n:3,t:"Claude Agent SDK",c:["Boucle agentique","Sessions & state","Iteration budgets","Workflow vs agent"],
  r:"Workflow if the path is known; agent if it depends on the findings.",
  l:"The central decision rule of domain D1 (27% ⚠). S4 is the multi-agent extension.",dom:"D1"},
-{n:4,t:"Architecture multi-agents",c:["Orchestrateur-routeur","Subagents & context isolation","Consensus","Fan-out & reprise","Human in the loop"],
+{n:4,t:"Architecture multi-agents",c:["Orchestrator-router","Subagents & context isolation","Consensus","Fan-out & reprise","Human in the loop"],
  r:"We cut to isolate contexts, not to look pretty on a diagram.",
  l:"Heart of domain D1. The final project (S10) was born here: the architecture defended today started in S4.",dom:"D1"},
 {n:5,t:"MCP en profondeur",c:["Outils / ressources / prompts","Transports stdio & HTTP","Authentification","Task-oriented granularity"],
@@ -808,12 +808,12 @@ const JOURNEY=[
 {n:8,t:"Context, reliability & provenance",c:["Compaction","Prompt cache ⚠","Anti-hallucination","Backoff & jitter","Provenance logging"],
  r:"Context is a managed resource. Confidence is journalized.",
  l:"Domain D5. Closes the production loop: everything that S1–S7 builds must survive in reality.",dom:"D5"},
-{n:9,t:"Certification scenarios",c:["Format d'examen ⚠","8 scenarios","Grille cause racine / moindre effort / garantie","Weighted revision plan"],
+{n:9,t:"Certification scenarios",c:["Exam format ⚠","8 scenarios","Grille cause racine / moindre effort / garantie","Weighted revision plan"],
  r:"Think like the questioner: root cause, least effort, guaranteed.",
- l:"Assembles S1–S8 from the exact examination angle. Today's simulator applies its method.",dom:"Tous"},
-{n:10,t:"Examen blanc & projet final — capstone",c:["30 questions in real conditions","Soutenance /100","Readiness Radar","Decision: reserve or revise"],
+ l:"Assembles S1–S8 from the exact examination angle. Today's simulator applies its method.",dom:"All"},
+{n:10,t:"Examen blanc & projet final — capstone",c:["30 questions in real conditions","Defense /100","Readiness Radar","Decision: reserve or revise"],
  r:"An architecture that cannot be defended in 4 minutes is not understood.",
- l:"End of the route. The rest: weekly practice, monthly monitoring (API changelog, Claude Code, MCP spec ⚠), certification.",dom:"Tous"}
+ l:"End of the route. The rest: weekly practice, monthly monitoring (API changelog, Claude Code, MCP spec ⚠), certification.",dom:"All"}
 ];
 (function(){
   const box=document.getElementById('journeyList');

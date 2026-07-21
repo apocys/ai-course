@@ -353,7 +353,7 @@ function trainAndTest(){
   brain.style.display = 'block';
   const thoughts = document.getElementById('brainThoughts');
   thoughts.textContent = dataset==='fair'
-    ? "“Historically, Ronds et Étoiles succeed in the same way. Conclusion: only skill counts. »"
+    ? "“Historically, Circles and Stars perform equally well. Conclusion: only skill matters.”"
     : "“Historically, almost all those hired are Stars… Conclusion: Star = good candidate! » (⚠️ fatal shortcut)";
 
   // Score = compétence + bonus de groupe. On embauche les 4 meilleurs scores.
@@ -405,7 +405,7 @@ renderCandidates(null);
 
 /* ================= 2. VIE PRIVÉE ================= */
 const privacyItems = [
-  {cat:'📱 Vos applis', items:[
+  {cat:"📱 Your apps", items:[
     {t:"I have one or more social networks (TikTok, Instagram, Snapchat, etc.)", p:3},
     {t:"I have free apps with advertising", p:2},
     {t:"I have apps that I haven't used for months (but still installed)", p:2},
@@ -417,7 +417,7 @@ const privacyItems = [
     {t:"Apps have access to all my photos (not just the ones I choose)", p:2},
     {t:"A gaming app has access to my contacts", p:3},
   ]},
-  {cat:'🌐 Vos traces en ligne', items:[
+  {cat:"🌐 Your online traces", items:[
     {t:"I click “Accept all” on the cookie banners", p:2},
     {t:"My profile on networks is public (not in private mode)", p:3},
     {t:"I publish photos where people recognize my face, my school or my house", p:3},
@@ -473,9 +473,9 @@ function scorePrivacy(){
   const tips = [];
   const checkedTexts = boxes.filter(b=>b.checked).map(b=>b.parentElement.querySelector('.lbl').textContent);
   const has = s => checkedTexts.some(t=>t.includes(s));
-  if(has('en permanence')) tips.push("📍 Change the position from “Always” to “Only when the app is used” — 2 minutes in settings.");
+  if(has("at all times")) tips.push("📍 Change the position from “Always” to “Only when the app is used” — 2 minutes in settings.");
   if(has('micro')) tips.push("🎤 Remove microphone access from apps that don't need it (you can always put it back).");
-  if(has('n\u2019utilise plus')) tips.push("🗑️ Delete abandoned apps: they may continue to collect in the background.");
+  if(has("no longer used")) tips.push("🗑️ Delete abandoned apps: they may continue to collect in the background.");
   if(has("accept everything")) tips.push("🍪 On the cookie banners, look for “Continue without accepting” or “Refuse” — it’s often there, in small letters (thanks GDPR).");
   if(has('public')) tips.push("🔒 Make your profile private: your photos will not lead to the next AI without your consent.");
   if(has("password")) tips.push("🔑 A different password per important service (or password manager).");
@@ -523,7 +523,7 @@ const dilemmas = [
     ]
   },
   {
-    emoji:'💬', title:'L\u2019ami virtuel',
+    emoji:'💬', title:"The virtual friend",
     text:"An app offers an “AI best friend”: always available, never judgmental, he remembers everything. Single people say it does them a lot of good. But the app collects very intimate conversations... and some users prefer AI to humans.",
     prompts:[
       "Helping against loneliness: real benefit or bandage that isolates even more?",
@@ -591,8 +591,8 @@ function renderResults(){
   el.innerHTML =
     `<p><strong>🗳️ Class results — ${total} vote${total>1?'s':''} :</strong></p>` +
     bar("✅ For", v.pour, 'var(--teal)') +
-    bar('🤔 Sous conditions', v.cond, 'var(--copper)') +
-    bar('❌ Contre', v.contre, '#1A2230');
+    bar("🤔 Under conditions", v.cond, 'var(--copper)') +
+    bar("❌ Against", v.contre, '#1A2230');
 }
 
 function vote(choice){

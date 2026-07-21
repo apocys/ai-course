@@ -361,13 +361,13 @@ document.querySelectorAll('nav.tabs button').forEach(b=>{
 
 /* ================= Données ================= */
 const AGENTS = {
-  chercheur:   {ico:'🔍', name:'Chercheur',    desc:'recherche web, lecture'},
-  redacteurA:  {ico:'✍️', name:'Rédacteur A',  desc:'aucun outil'},
-  redacteurB:  {ico:'🖋️', name:'Rédacteur B',  desc:'aucun outil'},
+  chercheur:   {ico:'🔍', name:'Chercheur',    desc:"web research, reading"},
+  redacteurA:  {ico:'✍️', name:'Rédacteur A',  desc:"no tool"},
+  redacteurB:  {ico:'🖋️', name:'Rédacteur B',  desc:"no tool"},
   verificateur:{ico:'🕵️', name:'Vérificateur', desc:"research (counter-verification)"},
   publieur:    {ico:'📣', name:'Publieur',     desc:"publication (irreversible!)"},
   orchestrateur:{ico:'🎛️', name:'Orchestrateur',desc:"decompose · delegate · assemble"},
-  juge:        {ico:'⚖️', name:'Juge',         desc:'compare et tranche'}
+  juge:        {ico:'⚖️', name:'Juge',         desc:"compare and decide"}
 };
 
 /* Emplacements : positions en % du plateau (left, top), rôle attendu */
@@ -460,7 +460,7 @@ const PATTERNS = {
     slots:[
       {id:'a', x:4,  y:12, role:'redacteurA', label:"Debater A"},
       {id:'b', x:4,  y:64, role:'redacteurB', label:"Debater B"},
-      {id:'j', x:62, y:38, role:'juge',       label:'Juge — tranche'}
+      {id:'j', x:62, y:38, role:'juge',       label:"Judge — decides"}
     ],
     wires:[['a','j'],['b','j']],
     run:[

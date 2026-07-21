@@ -413,8 +413,8 @@
 <script>
 /* ==================== FRISE DU VOYAGE ==================== */
 const sessions = [
-  { n: 1, t: "C'est quoi l'IA ?", r: "A program that learns from examples. Not magic — engineering!" },
-  { n: 2, t: "Comment l'IA apprend", r: "Data → training → prediction. Mistakes are part of learning." },
+  { n: 1, t: "What is AI?", r: "A program that learns from examples. Not magic — engineering!" },
+  { n: 2, t: "How AI learns", r: "Data → training → prediction. Mistakes are part of learning." },
   { n: 3, t: "The language of machines", r: "Tokens and probabilities: AI predicts the most likely sequence of text." },
   { n: 4, t: "The art of the prompt", r: "A good prompt = context + task + format. We dialogue, we iterate!" },
   { n: 5, t: "AI that sees, hears, creates", r: "Images, sounds, videos: generative AI touches all our senses." },
@@ -442,7 +442,7 @@ const domains = [
 const capabilities = [
   "understand and generate text 📝", "recognize images 📷",
   "understand voice and sounds 🎙️", "predict from data 📈",
-  "recommander et personnaliser 🎯", "translate or summarize 🌐"
+  "recommend and personalize 🎯", "translate or summarize 🌐"
 ];
 const genResult = document.getElementById('genResult');
 function rollIdea() {
@@ -506,7 +506,7 @@ function startTimer() {
     timerSecs--;
     renderTimer();
     if (timerSecs === 30) timerMsg.textContent = "⚠ Only 30 seconds left — prepare for your fall!";
-    if (timerSecs === 0) timerMsg.textContent = "⏰ C'est fini — applaudissements ! 👏";
+    if (timerSecs === 0) timerMsg.textContent = "⏰ Time is up — applause! 👏";
     if (timerSecs <= -15) { clearInterval(timerInt); timerInt = null; }
   }, 1000);
 }
@@ -588,7 +588,7 @@ const quiz = [
     q: "8. (S8) Co-creation with an AI is:",
     opts: ["“AI creates, I watch”",
            "“I copy the first result and sign it”",
-           "« L'IA propose, je choisis, je modifie, j'apporte ma touche »",
+           "“AI proposes; I choose, edit, and add my own touch.”",
            "“Human creativity is no longer useful”"],
     good: 2,
     expl: "✅ AI is a partner of ideas. Choice, taste and intention remain human."

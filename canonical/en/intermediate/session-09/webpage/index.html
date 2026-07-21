@@ -493,7 +493,7 @@ function calcROI(){
     bkText = months<1 ? '< 1 mois' : months.toFixed(1).replace('.',',')+' mois';
     verdictClass='good';
     verdictHTML="✅ <b>Profitable project based on these assumptions.</b> Cost savings "+fmt(saving)+
-      " per month; the integration cost ("+fmt(setup)+') est amorti en '+bkText+'.'+
+      " per month; the integration cost ("+fmt(setup)+") pays for itself in "+bkText+'.'+
       " <br>⚠ Test the sensitivity: what happens to the economy if the precision drops by 10 points?";
   }else{
     bkText="Never";

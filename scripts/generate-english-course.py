@@ -81,6 +81,77 @@ GLOSSARY = {
     "Nommage": "Naming",
 }
 
+# Exact learner-visible vocabulary used by the tokenizer exercise. Translating these
+# one word at a time through a provider is ambiguous (for example, "est" can become
+# "east"), while suffix fragments such as "-ique" are technical tokens and stay put.
+JS_LITERAL_GLOSSARY = {
+    "aujourd": "to", "hui": "day", "chats": "cats", "et": "and", "est": "is",
+    "sont": "are", "je": "I", "tu": "you", "il": "he", "elle": "she", "nous": "we",
+    "vous": "you", "mon": "my", "ma": "my", "mes": "my", "ton": "your", "ta": "your",
+    "tes": "your", "son": "their", "sa": "their", "ce": "this", "quoi": "what",
+    "adore": "love", "aime": "likes", "mange": "eats", "joue": "plays", "être": "be",
+    "avoir": "have", "faire": "do", "dire": "say", "voir": "see", "bien": "well",
+    "plus": "more", "artificielle": "artificial", "artificiel": "artificial",
+    "ordinateur": "computer", "langage": "language", "texte": "text", "mot": "word",
+    "mots": "words", "fois": "times", "chocolat": "chocolate", "fromage": "cheese",
+    "maison": "house", "monde": "world", "temps": "time", "chose": "thing",
+    "histoire": "story", "phrase": "sentence",
+    "🖼 Image + 📝 Texte": "🖼 Image + 📝 Text",
+    "« Dans l’historique, Ronds et Étoiles réussissent pareil. Conclusion : seule la compétence compte. »":
+        "“Historically, Circles and Stars perform equally well. Conclusion: only skill matters.”",
+    "📱 Vos applis": "📱 Your apps", "🌐 Vos traces en ligne": "🌐 Your online traces",
+    "en permanence": "at all times", "n’utilise plus": "no longer used",
+    "L’ami virtuel": "The virtual friend", "🤔 Sous conditions": "🤔 Under conditions",
+    "❌ Contre": "❌ Against", "Sous-titres automatiques": "Automatic captions",
+    "C'est quoi l'IA ?": "What is AI?",
+    "recommander et personnaliser 🎯": "recommend and personalize 🎯",
+    "⏰ C'est fini — applaudissements ! 👏": "⏰ Time is up — applause! 👏",
+    "« L'IA propose, je choisis, je modifie, j'apporte ma touche »":
+        "“AI proposes; I choose, edit, and add my own touch.”",
+    "Ne rien inventer → tous champs null, fiable=false":
+        "Invent nothing → all fields null, reliable=false",
+    " » et « ": " » and « ", "aucun outil": "no tool", "compare et tranche": "compare and decide",
+    ") est amorti en ": ") pays for itself in ",
+    "Sous-agent A1 (prof. 2)": "Sub-agent A1 (depth 2)",
+    "Sous-agent A2 (prof. 2)": "Sub-agent A2 (depth 2)",
+    "Sous-agent B1 (prof. 2)": "Sub-agent B1 (depth 2)",
+    "L'investigation exige 150 tours ; l'agent est mort au tour ":
+        "The investigation requires 150 turns; the agent stopped at turn ",
+    "Quelle refonte est correcte ?": "Which redesign is correct?",
+    "Quelle configuration ?": "Which configuration?",
+    "Quelle analyse est correcte ?": "Which analysis is correct?",
+    "Quelle correction architecturale ?": "Which architectural fix?",
+    "✔ Je sais faire": "✔ I can do this", "Tous": "All",
+    "Bouchons en ville": "City traffic jams", "Fraude bancaire": "Bank fraud",
+    "Comment l'IA apprend": "How AI learns",
+    "Champs douteux → null + fiable=false": "Uncertain fields → null + reliable=false",
+    "Chercheur": "Researcher", "recherche web, lecture": "web research, reading",
+    "Rédacteur A": "Writer A", "Rédacteur B": "Writer B",
+    "Vérificateur": "Verifier", "Publieur": "Publisher",
+    "Orchestrateur": "Orchestrator", "Orchestrateur-routeur": "Orchestrator-router", "Juge": "Judge",
+    "Juge — tranche": "Judge — decides",
+    "Format d'examen ⚠": "Exam format ⚠", "Soutenance /100": "Defense /100",
+    "🎛 Orchestrateur": "🎛 Orchestrator",
+    "🎛 Orchestrateur racine (profondeur 0)": "🎛 Root orchestrator (depth 0)",
+    "Orchestrateur en pause": "Orchestrator paused",
+    "Juridique": "Legal", "Financier": "Financial",
+    "Inventorier l'arborescence": "Inventory the directory tree",
+    "Planifier": "Plan", "🗺 Agent planificateur": "🗺 Planning agent",
+    "⚙️ Agent exécuteur": "⚙️ Executing agent",
+    "↓ artefacts produits": "↓ produced artifacts",
+    "Domaine A": "Domain A", "Domaine B": "Domain B", "Domaine C": "Domain C",
+    "Confiance < seuil": "Confidence < threshold", "Supprimer": "Delete",
+    "🚨 ESCALADE": "🚨 ESCALATE", "✅ AUTONOME": "✅ AUTONOMOUS",
+    "Service en panne 🔥": "Service down 🔥", "Service sain ✅": "Service healthy ✅",
+    "✓ 150 tours atteints. Contexte final : ": "✓ 150 turns reached. Final context: ",
+}
+
+TECHNICAL_JS_LITERALS_BY_LESSON = {
+    ("intermediate", "session-01", "webpage/index.html"):
+        {"et", "est", "elle", "mange", "bien"},
+    ("intermediate", "session-04", "webpage/index.html"): {"maison"},
+}
+
 
 def apply_glossary(value: str) -> str:
     for source, target in GLOSSARY.items():
@@ -122,7 +193,14 @@ def preserve_inline_tag_whitespace(source: str, translated: str) -> str:
 
 def should_translate_js(value: str) -> bool:
     """Select French prose only; AST context filtering protects technical literals."""
-    return bool(FRENCH_MARKERS.search(value) or re.search(r"[àâçéèêëîïôùûüÿœ]", value, re.I))
+    return bool(value in JS_LITERAL_GLOSSARY or FRENCH_MARKERS.search(value)
+                or re.search(r"[àâçéèêëîïôùûüÿœ]", value, re.I))
+
+
+def is_protected_js_fragment(source: str, start: int, end: int, value: str) -> bool:
+    """Keep subword teaching tokens even when the same word is translated elsewhere."""
+    window = source[max(0, start - 16):min(len(source), end + 16)]
+    return value == "tu" and '"sti","tu","tion"' in window
 
 
 def extract_js_literals(source: str) -> list[dict[str, Any]]:
@@ -437,10 +515,13 @@ class VisibleHTMLTranslator(HTMLParser):
             cursor = 0
             for literal in extract_js_literals(data):
                 value = str(literal["value"])
-                if not should_translate_js(value):
-                    continue
                 start = int(literal["start"])
                 end = int(literal["end"])
+                lesson_key = (self.level, self.session, self.relative)
+                if (not should_translate_js(value)
+                        or value in TECHNICAL_JS_LITERALS_BY_LESSON.get(lesson_key, set())
+                        or is_protected_js_fragment(data, start, end, value)):
+                    continue
                 position = len(self.texts)
                 self.texts.append(value)
                 self.js_replacements[position] = str(literal["kind"])
@@ -471,12 +552,20 @@ def translate_html(source: Path, target: Path, translator: Translator, level: st
     translations = translator.many(parser.texts)
     js_positions = list(parser.js_replacements)
     if js_positions:
-        js_translations = translator.many(
-            [parser.texts[position] for position in js_positions],
-            cache_namespace="javascript-ast-v1",
-        )
-        for position, translated in zip(js_positions, js_translations):
-            translations[position] = translated
+        provider_positions = [
+            position for position in js_positions
+            if parser.texts[position] not in JS_LITERAL_GLOSSARY
+        ]
+        if provider_positions:
+            js_translations = translator.many(
+                [parser.texts[position] for position in provider_positions],
+                cache_namespace="javascript-ast-v1",
+            )
+            for position, translated in zip(provider_positions, js_translations):
+                translations[position] = translated
+        for position in js_positions:
+            if parser.texts[position] in JS_LITERAL_GLOSSARY:
+                translations[position] = JS_LITERAL_GLOSSARY[parser.texts[position]]
     residual_positions = [
         position for position, translated in enumerate(translations)
         if position not in parser.js_replacements

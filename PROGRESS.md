@@ -1,11 +1,11 @@
 # Rebuild progress
 
-**Status:** 🟢 bilingual repair verified and deployed
+**Status:** 🟡 final JavaScript language-gate correction verified locally; publication/deployment pending
 **Branch:** `fix/canonical-bilingual-systems`
 **Production baseline:** `45c7fd384e4f66d3203c0eb32cab54a11885d38b`
 **Release source:** current `master` / this final tracker commit
 
-## OVERALL — 6/6 phases closed (100%)
+## OVERALL — 6/7 phases closed (86%)
 
 1. [x] Audit and reuse search
 2. [x] RED acceptance suite and immutable-byte fixture
@@ -13,18 +13,19 @@
 4. [x] Canonical English corpus, index, server, audit, and full local QA
 5. [x] Commit, push, deploy, and public parity proof
 6. [x] AST-aware bilingual repair, publication, deployment, and public parity proof
+7. [ ] Strict all-literal JavaScript language gate, residual UI repair, publication, and live parity
 
-## ACTIVE PHASE — phase 6, 5/5 exit gates closed (100%)
+## ACTIVE PHASE — phase 7, 3/5 exit gates closed (60%)
 
-- [x] AST-aware JavaScript literal/template translation and regression gates
-- [x] canonical English regenerated; immutable French baseline 300/300
-- [x] full local verify/security/browser gates green
-- [x] repair committed as `0a3bce7` and branch/`master` published
-- [x] safe production deploy, exact-SHA parity, and public browser QA green
+- [x] stricter all-literal AST language gate fails on the historical single-word `sont` defect, then passes
+- [x] canonical English regenerated with deterministic learner-string translations and technical-literal exclusions; immutable French baseline 300/300
+- [x] full local verify/security/VM parse/browser gates green
+- [ ] correction committed and branch/`master` published
+- [ ] safe production deploy, exact-SHA parity, on-host gates, and public browser QA green
 
 ## CURRENT STEP
 
-Mission closed. The final tracker commit is a documentation-only successor to deployed product commit `0a3bce7`.
+Commit the locally verified correction, publish it, then deploy only that exact SHA through the preserved safe procedure.
 
 ## DONE WITH PROOF
 
@@ -52,18 +53,25 @@ Mission closed. The final tracker commit is a documentation-only successor to de
 - Repair on-host gate: 18/18 tests, offline build, audit 0/0, dependency audit 0 vulnerabilities, clean checkout, and immutable French baseline 300/300 passed.
 - Repair runtime parity: checkout, `origin/master`, PM2 `APP_REVISION`, loopback `/health`, and public `/health` matched `0a3bce7058254ecf61e9010674874bd8f5af6963`; PM2 was online on `127.0.0.1:3480`.
 - Public Playwright repair QA passed 24/24 route/viewport checks with controls exercised, no console/page errors, and no horizontal overflow.
+- Final correction RED: the all-literal AST gate failed on `canonical/en/beginner/session-03/webpage/index.html` because learner-visible `sont` had been hidden by the old filtering heuristic.
+- Final correction GREEN: the gate inspects all extracted string/template content, excludes bounded technical/code fixtures explicitly, and passes after deterministic translation of residual learner UI without changing selectors, keys, event names, interpolation, code fixtures, or token fragments.
+- Fresh final local gate: `npm run verify` passed 18/18; 121 extracted scripts parsed with `vm.Script` (21,864 AST literals); audit 0/0; dependency audit 0 vulnerabilities; French baseline 300/300 and zero French-tree diffs; known spacing defects 0.
+- Fresh final local Playwright QA: 24/24 route/viewport checks and 337/337 route sweep passed at 1440×900 and 390×844 with controls exercised, no console/page errors, and no horizontal overflow.
 
 ## REMAINING IN PHASE
 
-None.
+1. Commit and push the correction to the repair branch and `master`.
+2. Deploy the exact published SHA with rollback preservation.
+3. Run on-host gates and exact-SHA source/runtime/public parity proof.
+4. Run public route and Playwright QA.
 
 ## BLOCKERS
 
 - Local: none.
-- Publication: none.
-- Live: none.
+- Publication: not yet attempted for phase 7.
+- Live: production remains on prior verified `b666bf2` until phase 7 publication and deployment gates close.
 - Editorial boundary: machine translation is checked in and structurally verified but still requires human editorial review; narrow marker checks are not line-by-line language approval or independent technical fact-checking.
 
 ## NEXT
 
-Human editorial review can improve machine-translated phrasing; structural, language-marker, runtime, and deployment gates are closed, but this is not human editorial certification.
+Commit the verified phase-7 correction and publish the exact SHA.
