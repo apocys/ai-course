@@ -12,9 +12,9 @@
 4. [x] Canonical English corpus, index, server, audit, and full local QA
 5. [ ] Commit, push, deploy, and public parity proof
 
-## ACTIVE PHASE — phase 5, 0/5 exit gates closed (0%)
+## ACTIVE PHASE — phase 5, 1/5 exit gates closed (20%)
 
-- [ ] logical commits created from the verified tree
+- [x] logical implementation commit created: `19424a7`
 - [ ] branch pushed with the approved GitHub SSH identity
 - [ ] production checkout fast-forwarded to the exact pushed SHA
 - [ ] on-host verify, PM2 restart, revision parity, and route sweeps green
@@ -22,10 +22,11 @@
 
 ## CURRENT STEP
 
-Create logical commits from the verified local tree, push, then deploy the exact resulting SHA by fast-forward only.
+Record the implementation commit in the durable tracker, push the branch, then deploy the exact resulting SHA by fast-forward only.
 
 ## DONE WITH PROOF
 
+- Implementation commit: `19424a7` (`feat(course): rebuild canonical bilingual systems curriculum`).
 - Reuse search: current repo, workspace translation utilities, Kira GitHub, npm registry, and open-source options were reviewed; existing French Markdown/Marp assets, Node server, `google-translate-api-x`, and Playwright were reused.
 - RED/GREEN: canonical acceptance tests replaced the retired 129-topic academy assumptions; the reciprocal French/English route test failed before runtime link injection and passed after it.
 - Canonical inventory: 30 English sessions × 5 rendered supports = 150 HTML supports, plus 150 translated Markdown sources, all checked in.
@@ -39,7 +40,7 @@ Create logical commits from the verified local tree, push, then deploy the exact
 
 ## REMAINING IN PHASE
 
-1. Commit the verified logical units and rerun the canonical gate on the committed tree.
+1. Commit this tracker transition and rerun the canonical gate on the final committed tree.
 2. Push with `/root/.ssh/id_ed25519_lycos_github` and verify remote branch SHA.
 3. Fast-forward the production checkout and run on-host verification.
 4. Restart PM2 with `APP_REVISION=<exact SHA> --update-env`; verify loopback/public health and SHA parity.
