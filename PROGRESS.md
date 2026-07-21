@@ -1,11 +1,11 @@
 # Rebuild progress
 
-**Status:** 🟡 final JavaScript language-gate correction verified locally; publication/deployment pending
+**Status:** 🟢 strict JavaScript language-gate correction verified and deployed
 **Branch:** `fix/canonical-bilingual-systems`
 **Production baseline:** `45c7fd384e4f66d3203c0eb32cab54a11885d38b`
 **Release source:** current `master` / this final tracker commit
 
-## OVERALL — 6/7 phases closed (86%)
+## OVERALL — 7/7 phases closed (100%)
 
 1. [x] Audit and reuse search
 2. [x] RED acceptance suite and immutable-byte fixture
@@ -13,19 +13,19 @@
 4. [x] Canonical English corpus, index, server, audit, and full local QA
 5. [x] Commit, push, deploy, and public parity proof
 6. [x] AST-aware bilingual repair, publication, deployment, and public parity proof
-7. [ ] Strict all-literal JavaScript language gate, residual UI repair, publication, and live parity
+7. [x] Strict all-literal JavaScript language gate, residual UI repair, publication, and live parity
 
-## ACTIVE PHASE — phase 7, 3/5 exit gates closed (60%)
+## ACTIVE PHASE — phase 7, 5/5 exit gates closed (100%)
 
 - [x] stricter all-literal AST language gate fails on the historical single-word `sont` defect, then passes
 - [x] canonical English regenerated with deterministic learner-string translations and technical-literal exclusions; immutable French baseline 300/300
 - [x] full local verify/security/VM parse/browser gates green
-- [ ] correction committed and branch/`master` published
-- [ ] safe production deploy, exact-SHA parity, on-host gates, and public browser QA green
+- [x] correction committed as `66546ca` and branch/`master` published
+- [x] safe production deploy, exact-SHA parity, on-host gates, and public browser QA green
 
 ## CURRENT STEP
 
-Commit the locally verified correction, publish it, then deploy only that exact SHA through the preserved safe procedure.
+Mission closed. Product correction `66546caa47f0439d50bb23430703841c3159b64b` is published and verified live; this final tracker commit is documentation-only.
 
 ## DONE WITH PROOF
 
@@ -57,21 +57,23 @@ Commit the locally verified correction, publish it, then deploy only that exact 
 - Final correction GREEN: the gate inspects all extracted string/template content, excludes bounded technical/code fixtures explicitly, and passes after deterministic translation of residual learner UI without changing selectors, keys, event names, interpolation, code fixtures, or token fragments.
 - Fresh final local gate: `npm run verify` passed 18/18; 121 extracted scripts parsed with `vm.Script` (21,864 AST literals); audit 0/0; dependency audit 0 vulnerabilities; French baseline 300/300 and zero French-tree diffs; known spacing defects 0.
 - Fresh final local Playwright QA: 24/24 route/viewport checks and 337/337 route sweep passed at 1440×900 and 390×844 with controls exercised, no console/page errors, and no horizontal overflow.
+- Final publication: branch `fix/canonical-bilingual-systems` and `master` advanced to product correction `66546caa47f0439d50bb23430703841c3159b64b`.
+- Preserved final rollback: prior production `b666bf2b1642cb851fe4fe5d8e4423439eb27348` archived under `/home/apocyz_runner/ai-course-deploy-backups/b666bf2b1642cb851fe4fe5d8e4423439eb27348` before checkout changed.
+- Final on-host gate: 18/18 tests, offline build, audit 0/0, dependency audit 0 vulnerabilities, clean checkout, and immutable French baseline 300/300 passed.
+- Final live parity at product correction: checkout, `origin/master`, PM2 `APP_REVISION`, loopback `/health`, and public `/health` matched `66546caa47f0439d50bb23430703841c3159b64b`; PM2 owned `127.0.0.1:3480` and was online.
+- Final public QA: 337/337 routes and 24/24 Playwright route/viewport checks passed with controls exercised, no console/page errors, and no horizontal overflow.
 
 ## REMAINING IN PHASE
 
-1. Commit and push the correction to the repair branch and `master`.
-2. Deploy the exact published SHA with rollback preservation.
-3. Run on-host gates and exact-SHA source/runtime/public parity proof.
-4. Run public route and Playwright QA.
+None.
 
 ## BLOCKERS
 
 - Local: none.
-- Publication: not yet attempted for phase 7.
-- Live: production remains on prior verified `b666bf2` until phase 7 publication and deployment gates close.
+- Publication: none.
+- Live: none.
 - Editorial boundary: machine translation is checked in and structurally verified but still requires human editorial review; narrow marker checks are not line-by-line language approval or independent technical fact-checking.
 
 ## NEXT
 
-Commit the verified phase-7 correction and publish the exact SHA.
+Human editorial review can continue improving machine-translated phrasing; structural, language-marker, runtime, and deployment gates are closed, but this is not human editorial certification.
