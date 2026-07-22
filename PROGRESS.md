@@ -1,11 +1,11 @@
 # Rebuild progress
 
-**Status:** 🟢 strict JavaScript language-gate correction verified and deployed
+**Status:** 🔴 editorially rejected; human review gate open
 **Branch:** `fix/canonical-bilingual-systems`
 **Production baseline:** `45c7fd384e4f66d3203c0eb32cab54a11885d38b`
 **Release source:** current `master` / this final tracker commit
 
-## OVERALL — 7/7 phases closed (100%)
+## OVERALL — technical rebuild complete; editorial release incomplete
 
 1. [x] Audit and reuse search
 2. [x] RED acceptance suite and immutable-byte fixture
@@ -14,8 +14,9 @@
 5. [x] Commit, push, deploy, and public parity proof
 6. [x] AST-aware bilingual repair, publication, deployment, and public parity proof
 7. [x] Strict all-literal JavaScript language gate, residual UI repair, publication, and live parity
+8. [ ] Human editorial review and named sign-off across all 169 English learner-facing pages
 
-## ACTIVE PHASE — phase 7, 5/5 exit gates closed (100%)
+## ACTIVE PHASE — phase 8, 0/169 pages human-approved
 
 - [x] stricter all-literal AST language gate fails on the historical single-word `sont` defect, then passes
 - [x] canonical English regenerated with deterministic learner-string translations and technical-literal exclusions; immutable French baseline 300/300
@@ -25,7 +26,7 @@
 
 ## CURRENT STEP
 
-Mission closed. Product correction `66546caa47f0439d50bb23430703841c3159b64b` is published and verified live; this final tracker commit is documentation-only.
+Mission reopened. `EDITORIAL_REVIEW.md` is the authority. Live browser inspection rejected Beginner Session 01 for literal grammar, punctuation, pronoun, and idiom defects. Automated structural and language-marker gates are necessary but cannot approve copy.
 
 ## DONE WITH PROOF
 
@@ -65,15 +66,17 @@ Mission closed. Product correction `66546caa47f0439d50bb23430703841c3159b64b` is
 
 ## REMAINING IN PHASE
 
-None.
+- Human editorial review: 169/169 pages remain unapproved.
+- Beginner Session 01 requires rewrite and re-review before approval.
+- Every approval requires reviewer name, date, French meaning comparison, rendered-page review, interactive exercise, and responsive QA.
 
 ## BLOCKERS
 
 - Local: none.
 - Publication: none.
 - Live: none.
-- Editorial boundary: machine translation is checked in and structurally verified but still requires human editorial review; narrow marker checks are not line-by-line language approval or independent technical fact-checking.
+- Editorial: blocking. No named human sign-off exists; the live English corpus is not accepted.
 
 ## NEXT
 
-Human editorial review can continue improving machine-translated phrasing; structural, language-marker, runtime, and deployment gates are closed, but this is not human editorial certification.
+Prepare editorial-quality drafts session by session, then obtain and record named human approval. Do not mark the English edition complete or editorially approved from automated evidence.

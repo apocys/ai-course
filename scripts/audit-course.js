@@ -11,6 +11,21 @@ const report = { summary: { locales: 2, canonicalSessionsPerLocale: 30, supports
 function read(relativePath) { return fs.readFileSync(path.join(ROOT, relativePath), 'utf8'); }
 function exists(relativePath) { return fs.existsSync(path.join(ROOT, relativePath)); }
 function bodyText(html) { return html.replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); }
+function editorialGate() {
+  if (!exists('EDITORIAL_REVIEW.md')) return { gate: 'UNKNOWN', reviewed: '0 / 169', rejectedPacket: 'Beginner Session 01', errors: [] };
+  const ledger = read('EDITORIAL_REVIEW.md');
+  const gateLines = [...ledger.matchAll(/^(?:<!--\s*)?\*\*Release gate:\*\*\s*(.+?)(?:\s*-->)?$/gmi)].map(match => match[1].trim());
+  const reviewedLines = [...ledger.matchAll(/^(?:<!--\s*)?\*\*Reviewed:\*\*\s*(\d+\s*\/\s*\d+)\b.*?(?:\s*-->)?$/gmi)].map(match => match[1].replace(/\s+/g, ' '));
+  const errors = [];
+  if (gateLines.length !== 1) errors.push({ type: 'editorial-release-gate-count', count: gateLines.length, values: gateLines });
+  if (reviewedLines.length !== 1) errors.push({ type: 'editorial-reviewed-count', count: reviewedLines.length, values: reviewedLines });
+  return {
+    gate: gateLines.length === 1 ? gateLines[0] : 'UNKNOWN',
+    reviewed: reviewedLines.length === 1 ? reviewedLines[0] : '0 / 169',
+    rejectedPacket: 'Beginner Session 01',
+    errors,
+  };
+}
 for (const locale of ['fr', 'en']) {
   const index = `canonical/${locale}/index.html`;
   if (!exists(index)) report.critical.push({ type: 'missing-index', path: index });
@@ -61,7 +76,9 @@ for (const row of baseline) {
 report.boundaries.push('The English corpus is a checked-in machine translation intended for editorial review; the audit does not claim line-by-line human translation approval.');
 report.boundaries.push('Structural, locale, route, disclosure, dependency, and immutable-byte gates are automated. Technical statements have not received a full independent fact-check.');
 report.boundaries.push('Interactive outputs are transparent approximations, not tokenizer, benchmark, capacity, cost, latency, or quality guarantees.');
-const markdown = `# Course audit\n\n## Verified inventory\n\n- Canonical course: **30 sessions × 5 supports = 150 supports per locale**\n- English translated Markdown: **150 sources**\n- Systems path: **exactly 3 sessions × 5 supports = 15 supports per locale**\n- Interactives: **4 dependency-free HTML tools**\n- Immutable French baseline: **${baseline.length} files checked by SHA-256**\n\n## Gate\n\n- Critical defects: **${report.critical.length}**\n- Translation-review warnings: **${report.warnings.length}**\n\n## Honest boundary\n\n${report.boundaries.map(item => `- ${item}`).join('\n')}\n\n## Warning records\n\n${report.warnings.length ? report.warnings.map(item => `- ${item.type}: \`${item.path}\``).join('\n') : '- None detected by the narrow heuristic. This is not proof of human-level translation quality.'}\n`;
+const editorial = editorialGate();
+report.critical.push(...editorial.errors);
+const markdown = `# Course audit\n\n## Verified inventory\n\n- Canonical course: **30 sessions × 5 supports = 150 supports per locale**\n- English translated Markdown: **150 sources**\n- Systems path: **exactly 3 sessions × 5 supports = 15 supports per locale**\n- Interactives: **4 dependency-free HTML tools**\n- Immutable French baseline: **${baseline.length} files checked by SHA-256**\n\n## Gate\n\n- Structural critical defects: **${report.critical.length}**\n- Human editorial gate: **${editorial.gate}**\n- Human-reviewed English pages: **${editorial.reviewed}**\n- Known rejected packet: **${editorial.rejectedPacket}**\n\n## Honest boundary\n\n- The English corpus is a checked-in machine translation and is not release-approved copy.\n- Structural, locale, route, disclosure, dependency, and immutable-byte gates are automated. Technical statements have not received a full independent fact-check.\n- Interactive outputs are transparent approximations, not tokenizer, benchmark, capacity, cost, latency, or quality guarantees.\n\n## Open editorial evidence\n\nLive Beginner Session 01 inspection found examples including:\n\n- \`did this learned from examples?\`\n- \`wrong with insurance\`\n- \`an AI response is check\`\n- literal pronoun carry-over and French punctuation spacing\n\nSee \`EDITORIAL_REVIEW.md\`. Automated heuristics may report zero markers while prose remains unacceptable; they cannot close the editorial gate.\n`;
 fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'reports/course-audit.json'), `${JSON.stringify(report, null, 2)}\n`);
 fs.writeFileSync(path.join(ROOT, 'COURSE_AUDIT.md'), markdown);

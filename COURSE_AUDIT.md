@@ -10,15 +10,24 @@
 
 ## Gate
 
-- Critical defects: **0**
-- Translation-review warnings: **0**
+- Structural critical defects: **0**
+- Human editorial gate: **NOT PASSED**
+- Human-reviewed English pages: **0 / 169**
+- Known rejected packet: **Beginner Session 01**
 
 ## Honest boundary
 
-- The English corpus is a checked-in machine translation intended for editorial review; the audit does not claim line-by-line human translation approval.
+- The English corpus is a checked-in machine translation and is not release-approved copy.
 - Structural, locale, route, disclosure, dependency, and immutable-byte gates are automated. Technical statements have not received a full independent fact-check.
 - Interactive outputs are transparent approximations, not tokenizer, benchmark, capacity, cost, latency, or quality guarantees.
 
-## Warning records
+## Open editorial evidence
 
-- None detected by the narrow heuristic. This is not proof of human-level translation quality.
+Live Beginner Session 01 inspection found examples including:
+
+- `did this learned from examples?`
+- `wrong with insurance`
+- `an AI response is check`
+- literal pronoun carry-over and French punctuation spacing
+
+See `EDITORIAL_REVIEW.md`. Automated heuristics may report zero markers while prose remains unacceptable; they cannot close the editorial gate.

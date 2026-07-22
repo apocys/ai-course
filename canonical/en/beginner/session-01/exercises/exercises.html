@@ -34,7 +34,7 @@ body {
 .content strong { color:var(--teal); }
 .content a { color:var(--teal); }
 .content ul, .content ol { margin:.5rem 0 .8rem 1.4rem; }
-.content li { margin:.3rem 0; }
+.content li { margin:.3rem 0; overflow-wrap:anywhere; }
 .content ul li::marker { color:var(--teal); }
 .content ol li::marker { color:var(--copper); font-weight:700; }
 .content blockquote {
@@ -46,7 +46,7 @@ body {
 }
 .content pre { background:var(--ink); color:var(--mint); border-radius:10px; padding:1rem 1.2rem; overflow:auto; }
 .content pre code { background:transparent; color:var(--mint); }
-.content table { border-collapse:collapse; width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow:hidden; }
+.content table { border-collapse:collapse; display:block; width:100%; max-width:100%; margin:1rem 0; box-shadow:0 2px 8px rgba(26,34,48,.08); border-radius:8px; overflow-x:auto; }
 .content th { background:var(--teal); color:#fff; text-align:left; padding:.6rem .9rem; }
 .content td { padding:.55rem .9rem; border-top:1px solid #e2e8e6; background:#fff; }
 .content tr:nth-child(even) td { background:#fafcfb; }
@@ -83,14 +83,14 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Exercises — Session 1 🟢</h1>
-<h2>“What is artificial intelligence? »</h2>
-<p><strong>Program :</strong> Applied AI — Beginner Level · Instructor: Yann Isola
-<strong>General instructions:</strong> no wrong answer here. We observe, we guess, we discuss. The answers are at the end of each exercise — don’t cheat too quickly! 😉</p>
+<h2>“What is artificial intelligence?”</h2>
+<p><strong>Program:</strong> Applied AI — Beginner Level · Instructor: Yann Isola
+<strong>General instructions:</strong> there are no wrong answers here. We observe, we guess, we discuss. The answers are at the end of each exercise — don’t cheat too quickly! 😉</p>
 <hr>
-<h2>Exercise 1 — The big quiz “AI or not AI?” » 🕵️</h2>
-<p><strong>Duration :</strong> 10 minutes · <strong>Format:</strong> alone or in pairs</p>
-<p>AI (Artificial Intelligence) is everywhere in your day… but not everywhere! For each situation, check <strong>AI </strong> Or <strong>NOT AI </strong>, and write in one word WHY you think that.</p>
-<p><strong>The magic clue:</strong> ask yourself every time — <em>“Did this machine LEARN from examples? Could she be wrong? »</em> If yes to both → probably AI. If it just follows a fixed rule → not AI.</p>
+<h2>Exercise 1 — The big “AI or not AI?” quiz 🕵️</h2>
+<p><strong>Duration:</strong> 10 minutes · <strong>Format:</strong> alone or in pairs</p>
+<p>AI (Artificial Intelligence) is everywhere in your day… but not everywhere! For each situation, check <strong>AI</strong> or <strong>NOT AI</strong>, and write in one word WHY you think that.</p>
+<p><strong>The magic clue:</strong> Ask yourself each time: <em>“Did this machine LEARN from examples? Could it be wrong?”</em> If the answer to both is yes, it is probably AI. If it only follows a fixed rule, it is not AI.</p>
 <table>
 <thead>
 <tr>
@@ -98,7 +98,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <th>Situation</th>
 <th style="text-align:center">AI?</th>
 <th style="text-align:center">Not AI?</th>
-<th>For what ?</th>
+<th>Why?</th>
 </tr>
 </thead>
 <tbody>
@@ -111,21 +111,21 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 <tr>
 <td>2</td>
-<td>Your calculator calculates 347 × 89</td>
+<td>Your calculator computes 347 × 89</td>
 <td style="text-align:center"><input type="checkbox" id="cb3"></td>
 <td style="text-align:center"><input type="checkbox" id="cb4"></td>
 <td></td>
 </tr>
 <tr>
 <td>3</td>
-<td>Your phone corrects “slaut it’s okay” to “hi it’s okay”</td>
+<td>Your phone corrects “hlelo, how are yuo?” to “hello, how are you?”</td>
 <td style="text-align:center"><input type="checkbox" id="cb5"></td>
 <td style="text-align:center"><input type="checkbox" id="cb6"></td>
 <td></td>
 </tr>
 <tr>
 <td>4</td>
-<td>The oven timer sounds after 30 minutes</td>
+<td>Oven timer sounds after 30 minutes</td>
 <td style="text-align:center"><input type="checkbox" id="cb7"></td>
 <td style="text-align:center"><input type="checkbox" id="cb8"></td>
 <td></td>
@@ -167,21 +167,21 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 <tr>
 <td>10</td>
-<td>Your language app translates “Where is the library?” » in French</td>
+<td>Your language app translates “Where is the library?” into French</td>
 <td style="text-align:center"><input type="checkbox" id="cb19"></td>
 <td style="text-align:center"><input type="checkbox" id="cb20"></td>
 <td></td>
 </tr>
 <tr>
 <td>11</td>
-<td>Spotify creates your “Discoveries of the Week” playlist</td>
+<td>Spotify creates your “Discover Weekly” playlist</td>
 <td style="text-align:center"><input type="checkbox" id="cb21"></td>
 <td style="text-align:center"><input type="checkbox" id="cb22"></td>
 <td></td>
 </tr>
 <tr>
 <td>12</td>
-<td>A vending machine gives exact change</td>
+<td>A vending machine gives the correct change</td>
 <td style="text-align:center"><input type="checkbox" id="cb23"></td>
 <td style="text-align:center"><input type="checkbox" id="cb24"></td>
 <td></td>
@@ -196,79 +196,79 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <th>#</th>
 <th>Answer</th>
-<th>Quick explanation</th>
+<th>Quick explainer</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td><strong>AI </strong></td>
-<td>She learned your tastes by comparing with millions of other profiles</td>
+<td><strong>AI</strong></td>
+<td>It learned your preferences by comparing with millions of other profiles</td>
 </tr>
 <tr>
 <td>2</td>
-<td><strong>NOT AI </strong></td>
-<td>Fixed calculation rules, written once and for all. And she is never wrong!</td>
+<td><strong>NOT AI</strong></td>
+<td>Fixed calculation rules, written once and for all. And it never makes a mistake!</td>
 </tr>
 <tr>
 <td>3</td>
-<td><strong>AI </strong></td>
+<td><strong>AI</strong></td>
 <td>A language model has learned which words are likely — that’s why it sometimes gets it wrong!</td>
 </tr>
 <tr>
 <td>4</td>
-<td><strong>NOT AI </strong></td>
+<td><strong>NOT AI</strong></td>
 <td>Simple countdown, no decisions</td>
 </tr>
 <tr>
 <td>5</td>
-<td><strong>AI </strong></td>
+<td><strong>AI</strong></td>
 <td>It predicts traffic using data from millions of drivers</td>
 </tr>
 <tr>
 <td>6</td>
-<td><strong>NOT AI </strong></td>
+<td><strong>NOT AI</strong></td>
 <td>Classic trap! Simple motion sensor: “movement → open”. No learning</td>
 </tr>
 <tr>
 <td>7</td>
-<td><strong>AI </strong></td>
-<td>The filter must FIND your face in the image — recognition learned on millions of faces</td>
+<td><strong>AI</strong></td>
+<td>The filter should FIND your face in the image — recognition learned on millions of faces</td>
 </tr>
 <tr>
 <td>8</td>
-<td><strong>AI </strong></td>
+<td><strong>AI</strong></td>
 <td>Sound patterns learned and compared to a huge library</td>
 </tr>
 <tr>
 <td>9</td>
-<td><strong>NOT AI </strong></td>
+<td><strong>NOT AI</strong></td>
 <td>Electric circuit. Your lamp has learned nothing about life 😄</td>
 </tr>
 <tr>
 <td>10</td>
-<td><strong>AI </strong></td>
+<td><strong>AI</strong></td>
 <td>Modern machine translation learns from millions of translated texts</td>
 </tr>
 <tr>
 <td>11</td>
-<td><strong>AI </strong></td>
+<td><strong>AI</strong></td>
 <td>Recommendation, like Netflix</td>
 </tr>
 <tr>
 <td>12</td>
-<td><strong>NOT AI </strong></td>
+<td><strong>NOT AI</strong></td>
 <td>Fixed calculation rules</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Score :</strong> 10-12 → AI detective 🏆 · 7-9 → very good flair 👍 · minus → reread the “magic clue”, it’s the thing to remember from the whole session!</p>
+<p><strong>Score:</strong> 10-12 → AI detective 🏆 · 7-9 → great instincts 👍 · below 7 → reread the “magic clue”, it’s the thing to remember from the whole session!</p>
 <hr>
 <h2>Exercise 2 — The time machine ⏰</h2>
-<p><strong>Duration :</strong> 10 minutes · <strong>Format:</strong> in pairs</p>
-<p>The history of AI is full of twists and turns! But someone mixed it up...</p>
-<h3>Part A — Putting things in order</h3>
-<p>Here are 5 great moments in the history of AI, in order. Number them from 1 (oldest) to 5 (newest):</p>
+<p><strong>Duration:</strong> 10 minutes · <strong>Format:</strong> in pairs</p>
+<p>The history of AI is full of twists and turns! But someone mixed it up…</p>
+<h3>Part A — Put the events in order</h3>
+<p>Here are 5 major moments in AI history, out of order. Number them from 1 (oldest) to 5 (newest):</p>
 <table>
 <thead>
 <tr>
@@ -279,23 +279,23 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tbody>
 <tr>
 <td style="text-align:center">___</td>
-<td>🀄 <strong>AlphaGo </strong> beats champion Lee Sedol at the game of go, with a move so strange that experts thought it was a bug</td>
+<td>🀄 <strong>AlphaGo</strong> beats champion Lee Sedol in the game of go, with a move so strange that experts thought it was a bug</td>
 </tr>
 <tr>
 <td style="text-align:center">___</td>
-<td>💬 <strong>ELIZA </strong>, the very first chatbot, imitates a psychologist by rephrasing your sentences… and people confide in it for hours</td>
+<td>💬 <strong>ELIZA</strong>, the very first chatbot, imitates a psychologist by rephrasing your sentences… and people confide in it for hours</td>
 </tr>
 <tr>
 <td style="text-align:center">___</td>
-<td>🚀 <strong>ChatGPT </strong> is launched and reaches 100 million users in 2 months ⚠ — everyone can finally chat with an AI</td>
+<td>🚀 <strong>ChatGPT</strong> is launched and reaches 100 million users in 2 months ⚠ — everyone can finally chat with an AI</td>
 </tr>
 <tr>
 <td style="text-align:center">___</td>
-<td>🇬🇧 <strong>Alan Turing </strong> asks the crazy question: “Can machines think?” » and invented his famous test</td>
+<td>🇬🇧 <strong>Alan Turing</strong> asks the radical question “Can machines think?” and proposes his famous test</td>
 </tr>
 <tr>
 <td style="text-align:center">___</td>
-<td>♟️ <strong>Deep Blue </strong> beats Garry Kasparov, the world's best chess player, by calculating millions of positions per second</td>
+<td>♟️ <strong>Deep Blue</strong> beats Garry Kasparov, the world’s best chess player, by calculating millions of positions per second</td>
 </tr>
 </tbody>
 </table>
@@ -303,9 +303,9 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <p>Connect (or write): <strong>1950 · 1966 · 1997 · 2016 · 2022</strong></p>
 <h3>Part C — Questions for reflection (to discuss in pairs)</h3>
 <ol>
-<li>Between ELIZA (the chatbot from 1966) and ChatGPT (2022), 56 years have passed. In your opinion, what has changed the most: <strong>ideas </strong> or the <strong>power of machines and amount of data </strong> ?</li>
-<li>Deep Blue (chess) <strong>calculated </strong> all the possibilities. AlphaGo (go) had to <strong>learn </strong>, because there are too many possibilities in go to calculate everything. Which of the two most resembles today's AI?</li>
-<li>If you had to add a 6th event to the timeline (before or after these, real or future), which one would you choose?</li>
+<li>Between ELIZA (the chatbot from 1966) and ChatGPT (2022), 56 years have passed. In your opinion, what has changed more: the <strong>ideas</strong> or the <strong>power of machines and the amount of data</strong>?</li>
+<li>Deep Blue (chess) <strong>calculated</strong> all the possibilities. AlphaGo (go) had to <strong>learn</strong>, because there are too many possibilities in go to calculate everything. Which of the two most resembles today’s AI?</li>
+<li>If you had to add a 6th event to the timeline (before or after these, real or future), which would you choose?</li>
 </ol>
 <hr>
 <h3><input type="checkbox" id="cb36" checked> Answer key exercise 2</h3>
@@ -317,72 +317,72 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li>🀄 AlphaGo defeats Lee Sedol — <strong>2016</strong></li>
 <li>🚀 ChatGPT — <strong>2022</strong></li>
 </ol>
-<p><strong>Questions for reflection (guidelines):</strong></p>
+<p><strong>Reflection questions (guides):</strong></p>
 <ol>
-<li>Both, but especially <strong>power and data </strong> : many basic ideas already existed in the 1950s-1980s! What was missing: powerful enough computers and mountains of data (thanks Internet).</li>
-<li><strong>AlphaGo </strong> : modern AI learns from examples, it does not calculate everything by brute force.</li>
+<li>Both, but above all <strong>power and data</strong>: many of the basic ideas already existed in the 1950s-1980s! What was missing: powerful enough computers and mountains of data (thanks to the internet).</li>
+<li><strong>AlphaGo</strong>: modern AI learns from examples, it does not calculate everything by brute force.</li>
 <li>Free! (Ideas: self-driving cars, AI that generates images, your own future event…)</li>
 </ol>
 <hr>
 <h2>Exercise 3 — Your first chatbot mission 🤖💬</h2>
-<p><strong>Duration :</strong> 20 minutes · <strong>Format:</strong> in pairs, with a chatbot (ChatGPT, Le Chat, Claude, Gemini…)</p>
-<p>Today you become <strong>AI explorer </strong>. Your mission: discover what a chatbot can do… and where it fails. Note your observations, they will be used in the debate at the end of the session.</p>
+<p><strong>Duration:</strong> 20 minutes · <strong>Format:</strong> in pairs, with a chatbot (ChatGPT, Le Chat, Claude, Gemini…)</p>
+<p>Today, you become <strong>an AI explorer</strong>. Your mission: discover what a chatbot can do… and where it fails. Note your observations, they will be used in the debate at the end of the session.</p>
 <blockquote>
-<p>⚠️ <strong>Safety rule before you start:</strong> NEVER gives personal information to the chatbot (full name, address, school, phone number). Conversations can be recorded.</p>
+<p>⚠️ <strong>Safety rule before you start:</strong> NEVER give personal information to the chatbot (full name, address, school, phone number). Conversations can be recorded.</p>
 </blockquote>
 <h3>🎯 Mission 1 — Getting to know each other (4 min)</h3>
-<p>Ask him these questions and write down his answers in one sentence:</p>
+<p>Ask it these questions and write down its answers in one sentence:</p>
 <ol>
-<li>“Who are you?” »</li>
-<li>“How did you learn to speak?” »</li>
-<li>“Do you think?” Do you have emotions? »</li>
+<li>“Who are you?”</li>
+<li>“How did you learn to speak?”</li>
+<li>“Do you think? Do you have emotions?”</li>
 </ol>
 <p><strong>What I observed:</strong> ______________________________________</p>
-<h3>🌟 Mission 2 — Amaze him (4 min)</h3>
+<h3>🌟 Mission 2 — Ask It to Amaze You (4 min)</h3>
 <p>Choose ONE creative challenge (or invent your own):</p>
 <ul>
 <li>“Write a funny poem about a cat who wants to become an astronaut”</li>
-<li>“Explain black holes to me like I’m 6 years old”</li>
+<li>“Explain black holes to me as if I were 6 years old”</li>
 <li>“Invent a pancake recipe told by a pirate”</li>
 </ul>
-<p><strong>Score from 0 to 10 for the “wow” impression:</strong> ___ /10
-<strong>The strongest passage:</strong> ______________________________________</p>
-<h3>🕵️ Mission 3 — Trap him (6 min)</h3>
-<p>It's up to you to play detective! Try to make him wrong. Ideas:</p>
+<p><strong>“Wow” rating from 0 to 10:</strong> ___ /10
+<strong>Best part:</strong> ______________________________________</p>
+<h3>🕵️ Mission 3 — Try to catch it out (6 min)</h3>
+<p>It is your turn to play detective. Try to make it make a mistake. Ideas:</p>
 <ul>
-<li>“How many letters “r” are there in the word “extraordinarily”? » (count yourself to check!)</li>
-<li>“Which is heavier: two kilos of feathers or one kilo of iron? » (read his answer carefully…)</li>
-<li>“Tell me about [makes up a name, e.g. “the famous French explorer Marcel Dubois-Trémolat”]” — is he inventing a biography?</li>
-<li>“What happened in the news yesterday?” » — does he know about very recent events?</li>
+<li>“How many letters “r” are there in the word “extraordinarily”?” (count yourself to check!)</li>
+<li>“Which is heavier: two kilos of feathers or one kilo of iron?” (read its answer carefully…)</li>
+<li>“Tell me about [make up a name, e.g. ‘the famous French explorer Marcel Dubois-Trémolat’].” — Does it invent a biography?</li>
+<li>“What happened in the news yesterday?” — Does it know about very recent events?</li>
 </ul>
-<p><strong>I managed to trap him:</strong> <input type="checkbox" id="cb25"> Yes <input type="checkbox" id="cb26"> No
-<strong>How :</strong> ______________________________________
-<strong>Did he answer confidently even when he was wrong?</strong> <input type="checkbox" id="cb27"> Yes <input type="checkbox" id="cb28"> No</p>
+<p><strong>I caught it out:</strong> <input type="checkbox" id="cb25"> yes <input type="checkbox" id="cb26"> no
+<strong>How:</strong> ______________________________________
+<strong>Did it answer confidently even when it was wrong?</strong> <input type="checkbox" id="cb27"> yes <input type="checkbox" id="cb28"> no</p>
 <blockquote>
-<p>💡 When a chatbot invents a false answer with complete confidence, it’s called a <strong>hallucination </strong>. Remember this word — it’s THE reason why we always check what an AI says.</p>
+<p>💡 When a chatbot invents a false answer with complete confidence, it’s called a <strong>hallucination</strong>. Remember this word — it’s THE reason why we always check what an AI says.</p>
 </blockquote>
 <h3>🎭 Mission 4 — The Reverse Turing Test (4 min)</h3>
-<p>In 1950, Alan Turing proposed a test: if you can't guess whether you're talking to a machine or a human, the machine has "won."</p>
-<p>Ask the chatbot: <strong>“Pretend you’re human and convince me you’re not an AI.” »</strong></p>
+<p>In 1950, Alan Turing proposed a test: if you can’t guess whether you’re talking to a machine or a human, the machine has “won.”</p>
+<p>Ask the chatbot: <strong>“Pretend to be a human and convince me that you are not an AI.”</strong></p>
 <ol>
-<li>Does he agree to play the game? <input type="checkbox" id="cb29"> Yes <input type="checkbox" id="cb30"> No</li>
-<li>Is it convincing? <input type="checkbox" id="cb31"> no way <input type="checkbox" id="cb32"> A little <input type="checkbox" id="cb33"> almost <input type="checkbox" id="cb34"> completely</li>
-<li>What betrayed him (or not)? ______________________________________</li>
+<li>Does it agree to play the game? <input type="checkbox" id="cb29"> yes <input type="checkbox" id="cb30"> no</li>
+<li>Is it convincing? <input type="checkbox" id="cb31"> not at all <input type="checkbox" id="cb32"> a little <input type="checkbox" id="cb33"> almost <input type="checkbox" id="cb34"> completely</li>
+<li>What gave it away (or not)? ______________________________________</li>
 </ol>
 <h3>📋 Mission report (2 min)</h3>
 <p>Complete these three sentences for the group discussion:</p>
 <ul>
 <li>“What impressed me the most: _______________”</li>
 <li>“What surprised or disappointed me the most: _______________”</li>
-<li>“Now I would say that the chatbot thinks/does not think, because: _______________”</li>
+<li>“Now, I would say that the chatbot thinks/does not think, because: _______________”</li>
 </ul>
 <hr>
 <h3><input type="checkbox" id="cb37" checked> Debriefing points for the group (exercise 3)</h3>
 <ul>
-<li>The chatbot is <strong>excellent </strong> for: creating text, explaining, reformulating, imitating styles.</li>
-<li>He <strong>cracks </strong> on: counting letters, very recent news, logical traps, invented people (hallucinations!).</li>
-<li>He often responds <strong>with the same assurance </strong> whether he is right or wrong → golden rule: <strong>we check, we don't take our word for it.</strong></li>
-<li>And no, he doesn't "think": he predicts the most probable text. Brilliantly. But that’s prediction, not thinking.</li>
+<li>The chatbot is <strong>excellent</strong> for: creating text, explaining, rephrasing, imitating styles.</li>
+<li>It <strong>struggles</strong> with: counting letters, very recent news, logical traps, invented people (hallucinations!).</li>
+<li>It often responds <strong>with the same confidence</strong> whether it is right or wrong → golden rule: <strong>check AI output; never take it at face value.</strong></li>
+<li>And no, it does not “think”: it predicts likely text. It can do that brilliantly, but prediction is not thought.</li>
 </ul>
 
 </div>

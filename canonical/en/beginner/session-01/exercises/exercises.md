@@ -1,33 +1,33 @@
-#Exercises — Session 1 🟢
-## “What is artificial intelligence? »
+# Exercises — Session 1 🟢
+## “What is artificial intelligence?”
 
 **Program:** Applied AI — Beginner Level · Instructor: Yann Isola
-**General instructions:** no wrong answers here. We observe, we guess, we discuss. The answers are at the end of each exercise — don’t cheat too quickly! 😉
+**General instructions:** there are no wrong answers here. We observe, we guess, we discuss. The answers are at the end of each exercise — don’t cheat too quickly! 😉
 
 ---
 
-## Exercise 1 — The big quiz “AI or not AI?” » 🕵️
+## Exercise 1 — The big “AI or not AI?” quiz 🕵️
 
 **Duration:** 10 minutes · **Format:** alone or in pairs
 
 AI (Artificial Intelligence) is everywhere in your day… but not everywhere! For each situation, check **AI** or **NOT AI**, and write in one word WHY you think that.
 
-**The Magic Hint:** Ask yourself every time — *“Did this machine LEARN from examples?” Could she be wrong? »* If yes to both → probably AI. If it just follows a fixed rule → not AI.
+**The magic clue:** Ask yourself each time: *“Did this machine LEARN from examples? Could it be wrong?”* If the answer to both is yes, it is probably AI. If it only follows a fixed rule, it is not AI.
 
-| # | Location | AI? | Not AI? | For what ? |
+| # | Situation | AI? | Not AI? | Why? |
 |---|----------|:----:|:--------:|------------|
 | 1 | Netflix offers you a series “because you liked Stranger Things” | ☐ | ☐ | |
-| 2 | Your calculator calculates 347 × 89 | ☐ | ☐ | |
-| 3 | Your phone corrects “slaut it’s okay” to “hi it’s okay” | ☐ | ☐ | |
+| 2 | Your calculator computes 347 × 89 | ☐ | ☐ | |
+| 3 | Your phone corrects “hlelo, how are yuo?” to “hello, how are you?” | ☐ | ☐ | |
 | 4 | Oven timer sounds after 30 minutes | ☐ | ☐ | |
 | 5 | Waze makes you take another route to avoid a traffic jam | ☐ | ☐ | |
 | 6 | The supermarket door opens when you approach | ☐ | ☐ | |
 | 7 | A photo filter puts dog ears on your face | ☐ | ☐ | |
 | 8 | Shazam recognizes the song playing on the radio | ☐ | ☐ | |
 | 9 | Your lamp turns on when you press the switch | ☐ | ☐ | |
-| 10 | Your language app translates “Where is the library?” » in French | ☐ | ☐ | |
-| 11 | Spotify creates your “Discoveries of the week” playlist | ☐ | ☐ | |
-| 12 | A distributor makes exact change | ☐ | ☐ | |
+| 10 | Your language app translates “Where is the library?” into French | ☐ | ☐ | |
+| 11 | Spotify creates your “Discover Weekly” playlist | ☐ | ☐ | |
+| 12 | A vending machine gives the correct change | ☐ | ☐ | |
 
 **Bonus question 🧠:** find ONE situation from YOUR day yesterday where an AI was hidden, and which is not in the list.
 
@@ -37,8 +37,8 @@ AI (Artificial Intelligence) is everywhere in your day… but not everywhere! Fo
 
 | # | Answer | Quick explainer |
 |---|---------|-------------------|
-| 1 | **AI** | She learned your tastes by comparing with millions of other profiles |
-| 2 | **NOT AI** | Fixed calculation rules, written once and for all. And she is never wrong! |
+| 1 | **AI** | It learned your preferences by comparing with millions of other profiles |
+| 2 | **NOT AI** | Fixed calculation rules, written once and for all. And it never makes a mistake! |
 | 3 | **AI** | A language model has learned which words are likely — that’s why it sometimes gets it wrong! |
 | 4 | **NOT AI** | Simple countdown, no decisions |
 | 5 | **AI** | It predicts traffic using data from millions of drivers |
@@ -50,7 +50,7 @@ AI (Artificial Intelligence) is everywhere in your day… but not everywhere! Fo
 | 11 | **AI** | Recommendation, like Netflix |
 | 12 | **NOT AI** | Fixed calculation rules |
 
-**Score:** 10-12 → AI detective 🏆 · 7-9 → very good flair 👍 · minus → reread the “magic clue”, it’s the thing to remember from the whole session!
+**Score:** 10-12 → AI detective 🏆 · 7-9 → great instincts 👍 · below 7 → reread the “magic clue”, it’s the thing to remember from the whole session!
 
 ---
 
@@ -60,14 +60,16 @@ AI (Artificial Intelligence) is everywhere in your day… but not everywhere! Fo
 
 The history of AI is full of twists and turns! But someone mixed it up...
 
-### Part A — Put it in orderHere are 5 great moments in the history of AI, in order. Number them from 1 (oldest) to 5 (newest):
+### Part A — Put the events in order
+
+Here are 5 major moments in AI history, out of order. Number them from 1 (oldest) to 5 (newest):
 
 | Order? | Event |
 |:-------:|----------|
 | ___ | 🀄 **AlphaGo** beats champion Lee Sedol in the game of go, with a move so strange that experts thought it was a bug |
-| ___ | 💬 **ELIZA**, the very first chatbot, imitates a psychologist by rephrasing your sentences... and people confide in her for hours |
+| ___ | 💬 **ELIZA**, the very first chatbot, imitates a psychologist by rephrasing your sentences... and people confide in it for hours |
 | ___ | 🚀 **ChatGPT** is launched and reaches 100 million users in 2 months ⚠ — everyone can finally chat with an AI |
-| ___ | 🇬🇧 **Alan Turing** asks the crazy question: “Can machines think?” » and invents his famous test |
+| ___ | 🇬🇧 **Alan Turing** asks the radical question “Can machines think?” and proposes his famous test |
 | ___ | ♟️ **Deep Blue** beats Garry Kasparov, the world's best chess player, by calculating millions of positions per second |
 
 ### Part B — Associate each event with its date
@@ -92,7 +94,7 @@ Connect (or write): **1950 · 1966 · 1997 · 2016 · 2022**
 5. 🚀 ChatGPT — **2022**
 
 **Reflection questions (guides):**
-1. Both, but above all **power and data**: many of the basic ideas already existed in the 1950s-1980s! What was missing: powerful enough computers and mountains of data (thanks Internet).
+1. Both, but above all **power and data**: many of the basic ideas already existed in the 1950s-1980s! What was missing: powerful enough computers and mountains of data (thanks to the internet).
 2. **AlphaGo**: modern AI learns from examples, it does not calculate everything by brute force.
 3. Free! (Ideas: self-driving cars, AI that generates images, your own future event…)
 
@@ -102,21 +104,21 @@ Connect (or write): **1950 · 1966 · 1997 · 2016 · 2022**
 
 **Duration:** 20 minutes · **Format:** in pairs, with a chatbot (ChatGPT, Le Chat, Claude, Gemini…)
 
-Today, you become **AI explorer**. Your mission: discover what a chatbot can do… and where it fails. Note your observations, they will be used in the debate at the end of the session.
+Today, you become **an AI explorer**. Your mission: discover what a chatbot can do… and where it fails. Note your observations, they will be used in the debate at the end of the session.
 
 > ⚠️ **Safety rule before you start:** NEVER give personal information to the chatbot (full name, address, school, phone number). Conversations can be recorded.
 
 ### 🎯 Mission 1 — Getting to know each other (4 min)
 
-Ask him these questions and write down his answers in one sentence:
+Ask it these questions and write down its answers in one sentence:
 
-1. “Who are you?” »
-2. “How did you learn to speak?” »
-3. “Do you think?” Do you have emotions? »
+1. “Who are you?”
+2. “How did you learn to speak?”
+3. “Do you think? Do you have emotions?”
 
 **What I observed:** ______________________________________
 
-### 🌟 Mission 2 — Amaze Him (4 min)
+### 🌟 Mission 2 — Ask It to Amaze You (4 min)
 
 Choose ONE creative challenge (or invent your own):
 
@@ -124,19 +126,21 @@ Choose ONE creative challenge (or invent your own):
 - “Explain black holes to me as if I were 6 years old”
 - “Invent a pancake recipe told by a pirate”
 
-**Rating from 0 to 10 for “wow” impression:** ___ /10
-**The strongest passage:** ______________________________________
+**“Wow” rating from 0 to 10:** ___ /10
+**Best part:** ______________________________________
 
-### 🕵️ Mission 3 — Trap him (6 min)It's up to you to play detective! Try to make him wrong. Ideas:
+### 🕵️ Mission 3 — Try to catch it out (6 min)
 
-- “How many letters “r” are there in the word “extraordinarily”? » (count yourself to check!)
-- “Which is heavier: two kilos of feathers or one kilo of iron? » (read his answer carefully…)
-- “Tell me about [invents a name, e.g. “the famous French explorer Marcel Dubois-Trémolat”]” — is he inventing a biography?
-- “What happened in the news yesterday?” » — does he know about very recent events?
+It is your turn to play detective. Try to make it make a mistake. Ideas:
 
-**I managed to trap him:** ☐ yes ☐ no
+- “How many letters “r” are there in the word “extraordinarily”?” (count yourself to check!)
+- “Which is heavier: two kilos of feathers or one kilo of iron?” (read its answer carefully…)
+- “Tell me about [make up a name, e.g. ‘the famous French explorer Marcel Dubois-Trémolat’].” — Does it invent a biography?
+- “What happened in the news yesterday?” — Does it know about very recent events?
+
+**I caught it out:** ☐ yes ☐ no
 **How:** ______________________________________
-**Did he answer confidently even when he was wrong?** ☐ yes ☐ no
+**Did it answer confidently even when it was wrong?** ☐ yes ☐ no
 
 > 💡 When a chatbot invents a false answer with complete confidence, it's called a **hallucination**. Remember this word — it's THE reason why we always check what an AI says.
 
@@ -144,11 +148,11 @@ Choose ONE creative challenge (or invent your own):
 
 In 1950, Alan Turing proposed a test: if you can't guess whether you're talking to a machine or a human, the machine has "won."
 
-Ask the chatbot: **“Pretend to be a human and convince me that you are not an AI. »**
+Ask the chatbot: **“Pretend to be a human and convince me that you are not an AI.”**
 
-1. Does he agree to play the game? ☐ yes ☐ no
+1. Does it agree to play the game? ☐ yes ☐ no
 2. Is it convincing? ☐ not at all ☐ a little ☐ almost ☐ completely
-3. What betrayed him (or not)? ______________________________________
+3. What gave it away (or not)? ______________________________________
 
 ### 📋 Mission report (2 min)
 
@@ -163,6 +167,6 @@ Complete these three sentences for the group discussion:
 ### ✅ Debriefing points for the group (exercise 3)
 
 - The chatbot is **excellent** for: creating text, explaining, rephrasing, imitating styles.
-- He **cracks** on: counting letters, very recent news, logical traps, invented people (hallucinations!).
-- He often responds **with the same confidence** whether he is right or wrong → golden rule: **we verify, we do not take our word for it.**
-- And no, he does not “think”: he predicts the most probable text. Brilliantly. But that's prediction, not thinking.
+- It **struggles** with: counting letters, very recent news, logical traps, invented people (hallucinations!).
+- It often responds **with the same confidence** whether it is right or wrong → golden rule: **check AI output; never take it at face value.**
+- And no, it does not “think”: it predicts likely text. It can do that brilliantly, but prediction is not thought.
