@@ -96,7 +96,8 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li><strong>Décrire</strong> le principe du RAG (Retrieval-Augmented Generation, c’est-à-dire Génération Augmentée par la Récupération) : transformer chaque question en « examen à livre ouvert ».</li>
 <li><strong>Dessiner</strong> les deux pipelines : ingestion (hors ligne) et requête (en ligne), avec leurs étapes respectives.</li>
 <li><strong>Prendre des décisions de découpage (chunking)</strong> : taille de chunk, chevauchement, découpe sur la structure, tables entières.</li>
-<li><strong>Diagnostiquer</strong> un échec de RAG : distinguer une erreur de récupération (mauvais chunks, document manquant) d’une erreur de génération (hallucination du modèle).</li>
+<li><strong>Diagnostiquer</strong> un échec de RAG : distinguer une erreur de récupération d’une erreur de génération.</li>
+<li><strong>Choisir et évaluer</strong> une amélioration robuste — multi-query, HyDE, reranking ou porte de preuve — sans ignorer latence, coût ni confidentialité.</li>
 </ol>
 <hr>
 <h2>2. Prérequis et matériel</h2>
@@ -122,11 +123,11 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 <tr>
 <td>Documents à imprimer</td>
-<td>Feuille d’exercices (1 par personne), quiz (1 par personne), 5 exit tickets</td>
+<td>Feuille d’exercices (1 par personne), quiz (1 par personne), 6 exit tickets</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Vérification avant la séance :</strong> ouvrir <code>webpage/index.html</code> dans un navigateur, tester le simulateur de pipeline RAG et le visualiseur de chunking. Aucune connexion Internet requise.</p>
+<p><strong>Vérification avant la séance :</strong> ouvrir <code>webpage/index.html</code> dans un navigateur ; tester le simulateur, le visualiseur de chunking et la cascade « RAG robuste ». Aucune connexion Internet requise.</p>
 <hr>
 <h2>3. Déroulé minuté (120 minutes)</h2>
 <h3>Bloc A — Le problème : une mémoire figée (0:00 → 0:20, 20 min)</h3>
@@ -291,7 +292,7 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
 <li><strong>Exercice 1</strong> (10 min, binômes) : voir feuille d’exercices. Distribuer l’extrait de document fourni. Circuler entre les binômes. Débrief express : 2 binômes présentent leur découpage, comparer les choix sur le tableau intégré.</li>
 </ul>
 <hr>
-<h3>Bloc D — Recherche hybride et modes d’échec (1:30 → 1:50, 20 min)</h3>
+<h3>Bloc D — Recherche hybride, RAG robuste et modes d’échec (1:30 → 1:50, 20 min)</h3>
 <table>
 <thead>
 <tr>
@@ -302,41 +303,43 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
 </thead>
 <tbody>
 <tr>
-<td>1:30–1:38</td>
+<td>1:30–1:35</td>
 <td>Recherche hybride : vecteurs + mots-clés</td>
 <td>23–24</td>
 </tr>
 <tr>
-<td>1:38–1:48</td>
-<td>Modes d’échec : la faute à la récupération, pas au modèle</td>
-<td>25–27</td>
+<td>1:35–1:44</td>
+<td>Échelle RAG robuste + cascade interactive</td>
+<td>25–29</td>
 </tr>
 <tr>
-<td>1:48–1:50</td>
-<td>« Réponds uniquement à partir du contexte » + refus élégant</td>
-<td>28</td>
+<td>1:44–1:49</td>
+<td>Diagnostic, porte de preuve et refus</td>
+<td>30–33</td>
+</tr>
+<tr>
+<td>1:49–1:50</td>
+<td>Décision : répondre, reformuler ou refuser</td>
+<td>33</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Notes formateur :</strong></p>
 <ul>
-<li><strong>Recherche hybride</strong> : les embeddings capturent le <em>sens</em>, mais ratent les <em>chaînes exactes</em>. Exemple frappant à donner : chercher « erreur REF-2024-8812 » — sémantiquement, ce code ne « veut rien dire », son embedding est proche de n’importe quel autre code. Une recherche par mots-clés (type BM25, algorithme classique de recherche lexicale) le trouve instantanément. Autres cas : noms propres rares, références produit, numéros d’article de loi. <strong>Solution : combiner les deux</strong> et fusionner les résultats.</li>
-<li><strong>Modes d’échec — le message le plus important de la session :</strong> quand un RAG répond mal, le réflexe est d’accuser le modèle. Dans la majorité des cas ⚠, c’est la <em>récupération</em> qui a échoué :
+<li><strong>Recherche hybride</strong> : les embeddings capturent le <em>sens</em>, mais ratent les <em>chaînes exactes</em>. Exemple : <code>REF-2024-8812</code> a peu de sens lexical ; BM25 le retrouve exactement. Combiner les candidats vectoriels et lexicaux avant classement.</li>
+<li><strong>Échelle d’intervention — ne pas tout activer par défaut :</strong>
 <ol>
-<li><strong>Mauvais chunks récupérés</strong> : la question était ambiguë, ou les chunks mal découpés, ou k trop petit. Le modèle génère à partir d’un contexte hors sujet → réponse hors sujet. Le modèle a fait son travail avec de mauvais ingrédients.</li>
-<li><strong>Document manquant</strong> : l’information n’a jamais été ingérée. Aucun modèle ne peut retrouver ce qui n’est pas dans l’index.</li>
+<li><em>Multi-query</em> : produire 2–4 reformulations, rechercher pour chacune, fusionner puis dédupliquer.</li>
+<li><em>HyDE</em> (<em>Hypothetical Document Embeddings</em>) : générer un document hypothétique, utiliser son embedding comme sonde de recherche. Ce texte n’est <strong>jamais une source</strong>.</li>
+<li><em>Récupération large</em> : favoriser le rappel afin de ne pas exclure trop tôt un passage utile.</li>
+<li><em>Reranking</em> : un <strong>cross-encoder</strong> lit chaque paire question–chunk et reclasse seulement les candidats. Il est plus coûteux et plus lent que le bi-encodeur initial.</li>
+<li><em>Porte de preuve</em> : répondre uniquement si les passages autorisés, actuels et non contradictoires étayent la réponse ; sinon reformuler ou refuser.</li>
 </ol>
-<ul>
-<li>Analogie : le cuisinier (modèle) et le commis (récupération). Si le plat est raté parce que le commis a apporté du sel au lieu du sucre, changer de cuisinier ne résoudra rien.</li>
-<li>Conséquence pratique : <strong>toujours inspecter les chunks récupérés avant d’accuser le modèle.</strong> C’est le premier réflexe de débogage d’un RAG.</li>
-</ul>
 </li>
-<li><strong>L’instruction de cadrage</strong> : « Réponds uniquement à partir du contexte fourni. Si la réponse ne s’y trouve pas, dis-le. » Deux effets :
-<ul>
-<li>Réduit fortement les hallucinations (le modèle ne comble plus avec sa mémoire interne).</li>
-<li>Permet le <strong>refus élégant</strong> : « Je ne trouve pas cette information dans les documents fournis » est une <em>bonne</em> réponse — infiniment meilleure qu’une invention plausible. Le dire explicitement : dans un RAG d’entreprise, un refus honnête est un succès, pas un échec.</li>
-</ul>
-</li>
+<li><strong>Mesurer avant d’ajouter</strong> : comparer chaque variante sur le même <strong>jeu de test</strong> annoté. Suivre au minimum rappel/précision de récupération, affirmation soutenue par citation, refus correct, <strong>latence</strong> et <strong>coût</strong>. Une auto-note du modèle n’est pas une preuve externe.</li>
+<li><strong>Confidentialité</strong> : une recherche web est une nouvelle frontière de données. Ne jamais envoyer une question ou un extrait confidentiel à un service externe sans politique, filtrage et autorisation explicites.</li>
+<li><strong>Diagnostic</strong> : inspecter les chunks récupérés avant d’accuser le modèle. Si le document est absent de l’index, multi-query, HyDE et reranking ne peuvent pas le recréer.</li>
+<li><strong>Refus honnête</strong> : « Je ne trouve pas cette information dans les documents fournis » est un résultat attendu lorsque la porte de preuve reste fermée.</li>
 </ul>
 <hr>
 <h3>Bloc E — Quiz, synthèse, exit tickets (1:50 → 2:00, 10 min)</h3>
@@ -349,12 +352,12 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
 </thead>
 <tbody>
 <tr>
-<td>1:50–1:56</td>
-<td>Quiz (10 QCM, correction collective rapide ou en autonomie)</td>
+<td>1:50–1:57</td>
+<td>Quiz (11 QCM, correction collective rapide ou en autonomie)</td>
 </tr>
 <tr>
-<td>1:56–1:59</td>
-<td>Synthèse : les 5 idées à retenir</td>
+<td>1:57–1:59</td>
+<td>Synthèse : les 6 idées à retenir</td>
 </tr>
 <tr>
 <td>1:59–2:00</td>
@@ -362,27 +365,30 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
 </tr>
 </tbody>
 </table>
-<p><strong>Les 5 idées à retenir (à projeter ou dicter) :</strong></p>
+<p><strong>Les 6 idées à retenir (à projeter ou dicter) :</strong></p>
 <ol>
 <li>La mémoire d’un LLM est figée, publique et avec pertes → le RAG rend l’examen « à livre ouvert ».</li>
 <li>Deux pipelines : ingestion (hors ligne) et requête (en ligne).</li>
-<li>Le chunking est le levier n°1 : 300–800 tokens ⚠, chevauchement, découpe structurelle, tables entières.</li>
-<li>Hybride = vecteurs (sens) + mots-clés (codes exacts).</li>
-<li>Quand le RAG échoue, suspecter d’abord la récupération — inspecter les chunks avant d’accuser le modèle.</li>
+<li>Le chunking est le levier n°1 : chevauchement, découpe structurelle, tables entières.</li>
+<li>Hybride = vecteurs (sens) + mots-clés (exact).</li>
+<li>Robuste = reformuler → récupérer large → reranker → vérifier la preuve.</li>
+<li>Quand le RAG échoue, inspecter d’abord les chunks, puis répondre ou refuser.</li>
 </ol>
 <hr>
-<h2>4. Exit tickets (5 questions)</h2>
+<h2>4. Exit tickets (6 questions)</h2>
 <p>Distribuer un ticket par participant (une seule question chacun, en tournant), réponse en 1–2 phrases, ramassage à la sortie. Objectif : mesurer la compréhension réelle, pas noter.</p>
 <p><strong>Ticket 1.</strong> Citez les trois limites de la connaissance d’un modèle de langage seul, sans RAG.
 <em>Attendu : figée à la date de coupure ; uniquement publique ; stockée avec pertes dans les poids.</em></p>
 <p><strong>Ticket 2.</strong> Quelle est la différence entre le pipeline d’ingestion et le pipeline de requête ? Quand chacun s’exécute-t-il ?
-<em>Attendu : ingestion = hors ligne, préparation (découpage, embedding, indexation), une fois / à chaque mise à jour ; requête = en ligne, à chaque question (embedding de la question, récupération, assemblage du prompt, génération).</em></p>
-<p><strong>Ticket 3.</strong> Pourquoi ne faut-il jamais couper un tableau en deux lors du chunking ? Donnez un exemple de ce qui se passerait.
-<em>Attendu : une ligne séparée de son en-tête devient inintelligible ; ex. « 42 | 15 % » sans savoir ce que représentent les colonnes.</em></p>
-<p><strong>Ticket 4.</strong> Votre RAG donne une réponse fausse. Quel est votre premier réflexe de diagnostic, et pourquoi ?
-<em>Attendu : inspecter les chunks récupérés ; la cause la plus fréquente est une récupération défaillante (mauvais chunks ou document absent de l’index), pas le modèle.</em></p>
-<p><strong>Ticket 5.</strong> Pourquoi combine-t-on recherche vectorielle et recherche par mots-clés (recherche hybride) ? Donnez un exemple de requête que les vecteurs seuls rateraient.
-<em>Attendu : les vecteurs capturent le sens mais ratent les chaînes exactes ; ex. un code produit « REF-2024-8812 », un nom propre rare, un numéro d’article.</em></p>
+<em>Attendu : ingestion = hors ligne, préparation ; requête = en ligne, à chaque question.</em></p>
+<p><strong>Ticket 3.</strong> Pourquoi ne faut-il jamais couper un tableau en deux lors du chunking ?
+<em>Attendu : une ligne séparée de son en-tête devient inintelligible.</em></p>
+<p><strong>Ticket 4.</strong> Votre RAG donne une réponse fausse. Quel est votre premier réflexe de diagnostic ?
+<em>Attendu : inspecter les chunks récupérés et vérifier que le document attendu existe dans l’index.</em></p>
+<p><strong>Ticket 5.</strong> Pourquoi combine-t-on recherche vectorielle et recherche par mots-clés ?
+<em>Attendu : les vecteurs capturent le sens ; le lexical retrouve les codes et chaînes exactes.</em></p>
+<p><strong>Ticket 6.</strong> Pourquoi une auto-évaluation positive du modèle ne suffit-elle pas à ouvrir la porte de preuve ?
+<em>Attendu : le même modèle peut répéter son erreur ; il faut des citations vérifiables et des seuils calibrés sur un jeu de test externe.</em></p>
 <hr>
 <h2>5. Difficultés anticipées et parades</h2>
 <table>
@@ -395,32 +401,37 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
 <tbody>
 <tr>
 <td>« Pourquoi pas juste mettre tous les documents dans le prompt ? »</td>
-<td>Fenêtre de contexte limitée et coûteuse ; qualité qui se dégrade avec un contexte très long ; coût par requête. Le RAG sélectionne le pertinent.</td>
+<td>Fenêtre limitée, bruit, latence et coût. Le RAG sélectionne le pertinent.</td>
 </tr>
 <tr>
 <td>Confusion embedding de chunk / embedding de question</td>
-<td>Rappeler : même modèle d’embedding, même espace. C’est la condition pour que la proximité ait un sens.</td>
+<td>Même modèle d’embedding, même espace géométrique.</td>
 </tr>
 <tr>
 <td>« Le fine-tuning ferait pareil »</td>
-<td>Fine-tuning = comportement, pas faits ; coûteux ; obsolète à chaque mise à jour documentaire ; pas de citations ; pas de contrôle d’accès.</td>
+<td>Fine-tuning = comportement, pas faits actualisables avec citations et contrôle d’accès.</td>
 </tr>
 <tr>
-<td>Participants perdus sur « lossy »</td>
-<td>Analogie du livre lu il y a dix ans : on retient l’idée, pas le texte exact.</td>
+<td>« Plus d’étapes = meilleur RAG »</td>
+<td>Faux : chaque étape doit corriger un échec mesuré et respecter les budgets de latence, coût et confidentialité.</td>
+</tr>
+<tr>
+<td>« Le modèle dit que sa réponse est fondée »</td>
+<td>Une auto-évaluation n’est pas une preuve externe : exiger citations, vérification et jeu de test annoté.</td>
 </tr>
 <tr>
 <td>Sur-optimisme (« le RAG résout les hallucinations »)</td>
-<td>Non : il les réduit avec un bon cadrage, mais une mauvaise récupération produit de mauvaises réponses. Le RAG déplace le problème vers la qualité de la récupération.</td>
+<td>Il les réduit ; une mauvaise récupération ou génération reste possible.</td>
 </tr>
 </tbody>
 </table>
 <hr>
 <h2>6. Prolongements (si le groupe est rapide)</h2>
 <ul>
-<li>Discuter le choix de k : petit k = risque de rater l’info ; grand k = bruit dans le contexte et coût. Valeurs courantes 3–10 ⚠.</li>
-<li>Évoquer le <em>reranking</em> (ré-ordonnancement des chunks récupérés par un second modèle) comme amélioration classique — sera approfondi en session suivante.</li>
+<li>Comparer k petit et k grand, puis observer rappel, bruit, latence et coût.</li>
+<li>Exécuter la cascade robuste dans <code>webpage/index.html</code> et demander à chaque groupe quelle étape il conserverait après évaluation.</li>
 <li>Question ouverte : « Quels documents de votre entreprise mettriez-vous dans un RAG en premier, et quelles métadonnées seraient critiques ? »</li>
+<li><strong>Suite du programme — Session 5 :</strong> outils et appels de fonctions, pour permettre au modèle d’agir via des interfaces contrôlées.</li>
 </ul>
 
 </div>

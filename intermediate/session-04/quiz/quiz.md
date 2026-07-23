@@ -1,7 +1,7 @@
 # Quiz — Session 4 : RAG, donner de la mémoire au modèle
 
 **Programme :** Applied AI — Yann Isola · Niveau intermédiaire
-**10 questions · une seule bonne réponse par question · corrigé commenté en fin de document**
+**11 questions · une seule bonne réponse par question · corrigé commenté en fin de document**
 
 Rappel : RAG = *Retrieval-Augmented Generation*, c'est-à-dire Génération Augmentée par la Récupération.
 
@@ -77,6 +77,13 @@ Rappel : RAG = *Retrieval-Augmented Generation*, c'est-à-dire Génération Augm
 - C. Empêcher le modèle de combler les trous avec sa mémoire interne, et permettre un refus honnête plutôt qu'une invention plausible.
 - D. Forcer le modèle à toujours répondre, même sans information.
 
+**Q11.** Une « auto-correction » demande au même modèle d'affirmer que sa réponse est bien fondée. Pourquoi cela ne suffit-il pas à ouvrir la porte de preuve ?
+
+- A. Parce qu'un modèle ne peut jamais relire sa réponse.
+- B. Parce que la même erreur peut être répétée : il faut des citations vérifiables et des seuils calibrés sur un jeu de test externe.
+- C. Parce que seul HyDE peut vérifier une réponse.
+- D. Parce que le reranking remplace toute évaluation.
+
 ---
 
 ## Corrigé commenté
@@ -101,13 +108,15 @@ Rappel : RAG = *Retrieval-Augmented Generation*, c'est-à-dire Génération Augm
 
 **Q10 — C.** Ce cadrage réduit fortement les hallucinations et rend possible le **refus élégant** : « je ne trouve pas cette information dans les documents fournis » est une bonne réponse — bien meilleure qu'une invention crédible. D est l'exact opposé du comportement recherché.
 
+**Q11 — B.** Une auto-correction peut être utile comme signal de routage, mais le même modèle peut confirmer sa propre erreur. La porte de preuve exige des citations vérifiables et des seuils calibrés sur un **jeu de test externe** ; ni HyDE ni le reranking ne remplacent cette preuve.
+
 ---
 
 ### Barème indicatif
 
 | Score | Lecture |
 |---|---|
-| 9–10 | Excellente maîtrise — prêt pour la session suivante (évaluation et amélioration d'un RAG). |
-| 7–8 | Solide. Revoir les questions ratées avec le corrigé. |
-| 5–6 | Relire les blocs B (pipelines) et D (modes d'échec) du support. |
-| < 5 | Refaire l'exercice 2 (conception de pipeline) avec le corrigé, puis repasser le quiz. |
+| 10–11 | Excellente maîtrise — sait choisir une amélioration RAG et exiger une preuve externe. |
+| 8–9 | Solide. Revoir les questions ratées avec le corrigé. |
+| 6–7 | Relire les pipelines, la cascade robuste et les modes d'échec. |
+| < 6 | Refaire les exercices 2 et 4, puis repasser le quiz. |

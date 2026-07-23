@@ -1,7 +1,10 @@
 ---
+marp: true
+theme: spawnkit
+paginate: true
+author: "Yann Isola"
 title: "Session 4 — RAG: giving memory to the model"
-author: "Applied AI · Yann Isola"
-theme: "Palette: ink #1A2230 · teal #0F7A6C · copper #B4612A · light #E9F6F3 · bg #F4F7F6"
+lang: en
 ---
 
 # Slide 1 — Title
@@ -9,7 +12,7 @@ theme: "Palette: ink #1A2230 · teal #0F7A6C · copper #B4612A · light #E9F6F3 
 ## RAG: give memory to the model
 **Applied AI · Intermediate level · Session 4 · 2 h**
 
-RAG = *Retrieval-Augmented Generation* — Generation Augmented by Recovery
+RAG = *Retrieval-Augmented Generation* — generation grounded in retrieved evidence
 
 > **Notes:** Welcome. Announce the common thread: at the end of the session, everyone will be able to draw a complete RAG pipeline and diagnose why a RAG responds poorly. Remember that this session builds directly on Session 1 (embeddings).
 
@@ -20,8 +23,9 @@ RAG = *Retrieval-Augmented Generation* — Generation Augmented by Recovery
 1. Explain the **three limits** of an LLM memory
 2. Draw the **two pipelines** of the RAG (ingestion / request)
 3. Make **chunking decisions**
-4. Justify **hybrid research**
-5. **Diagnose** a failing RAG — without wrongly blaming the model
+4. Justify **hybrid search**
+5. Select a **robust-RAG** intervention: multi-query, HyDE, reranking, or an evidence gate
+6. **Diagnose** a failing RAG without blaming the model by default
 
 > **Notes:** LLM = Large Language Model — redefine even if the group knows. Each objective corresponds to a block of the session.
 
@@ -33,7 +37,7 @@ RAG = *Retrieval-Augmented Generation* — Generation Augmented by Recovery
 - Texts with a close meaning → **near points** in space
 - “leave” and “vacation”: neighbors. “holidays” and “SQL server”: distant
 
-> **Notes:** Ask the group for 30 seconds: “Who can redefine an embedding for me? ". This reminder is the foundation of the entire session — vector recovery is ONLY geometry. Without that, the rest is voodoo.
+> **Notes:** Ask the group for 30 seconds: “Who can redefine an embedding for me? ". This reminder is the foundation of the entire session — vector retrieval is ONLY geometry. Without that, the rest is voodoo.
 
 ---
 
@@ -77,15 +81,17 @@ What does a language model alone answer?
 
 > **Notes:** This is the least intuitive limit. Consequence: even on the public, the model can distort details (dates, numbers, names). Hence the plausible hallucinations. The three limits together justify the RAG.
 
----# Slide 8 — Mini-demo: the wall
+---
 
-**Question to the model (without RAG):** “What is the procedure for reimbursement of expenses at [fictitious company]? »
+# Slide 8 — Mini-demo: the wall
 
-Answer: generic, invented, or refusal.
+**Question to the model without RAG:** “What is the expense reimbursement procedure at this fictitious company?”
 
-**The model passes a closed memory exam.**
+Expected result: a generic invention or an honest refusal.
 
-> **Notes:** Live demo if a model is available offline, otherwise captures in support. Install the expression “closed memory exam” — the RAG will be “open book”.
+**The model is taking a closed-book exam.**
+
+> **Notes:** Use a live demo when available. Establish the phrase “closed-book exam”; RAG turns the next question into an open-book exam.
 
 ---
 
@@ -94,7 +100,7 @@ Answer: generic, invented, or refusal.
 ## Turn every question into an open book exam
 
 **RAG = Retrieval-Augmented Generation**
-(Generation Augmented by Recovery)
+(retrieve evidence first, then generate)
 
 Instead of relying on model memory:
 we **find** the right documents, we **give** them to the model, he **responds with**.
@@ -163,18 +169,24 @@ we **find** the right documents, we **give** them to the model, he **responds wi
 
 **To each question:**
 
-1. **Vectorize the question** — with the *same* embedding model as the chunks
-2. **Recover** the nearest **k chunks** (k ≈ 3 to 10 ⚠)> **Notes:** Key conceptual point: question and chunks must live in the SAME space, otherwise "close" means nothing. Two different embedding models = two incompatible spaces. On k: small = risk of missing the information; big = noise + cost.
+1. **Embed the question** with the *same* embedding model used for chunks
+2. **Retrieve** the nearest **k chunks** (often 3–10 ⚠)
+
+> **Notes:** Question and chunks must share the same vector space. Two different embedding models produce incompatible distances. Small k can miss evidence; large k adds noise, latency, and cost.
 
 ---
 
-# Slide 16 — Request pipeline (2/2)
+# Slide 16 — Query pipeline (2/2)
 
-3. **Assemble the prompt**:```
-Instruction : « Réponds uniquement à partir du contexte. »
-+ Contexte : [chunk 1] [chunk 2] [chunk 3]
-+ Question de l'utilisateur
-```4. **Generate**: the model responds **open book**, citing its sources
+3. **Assemble the prompt**:
+
+```
+Instruction: "Answer only from the supplied context."
++ Context: [chunk 1] [chunk 2] [chunk 3]
++ User question
+```
+
+4. **Generate** an open-book answer with citations
 
 > **Notes:** Show that there is NO magic: RAG is prompt assembly. The model does not “connect” to anything — it reads what is put in front of it, nothing more.
 
@@ -204,7 +216,7 @@ Question → embedding → top-3 retrieval → assembled prompt → cited answer
 # Slide 19 — Decision 1 & 2: size and overlap
 
 - **Too small**: “It must be validated first. » — who, “he”? The chunk has lost its context
-- **Too large**: several subjects mixed → “medium” embedding, blurry, poorly recovered
+- **Too large**: several subjects mixed → “medium” embedding, blurry, poorly retrieved
 - **Good range: 300–800 tokens ⚠**
 - **10–20% overlap ⚠**: no information dies cut off at the border
 
@@ -245,7 +257,7 @@ Each chunk carries: **source · section · date · access level**
 | **Quotes** | the answer points to the source document — verifiable |
 | **Security** | a salesperson does not retrieve chunks from the payroll file |
 
-> **Notes:** Emphasize security: the filter by access level applies TO RECOVERY, never after generation (if the chunk enters the prompt, the information can leak into the response). Quotes = condition of trust in business. Start exercise 1 just after this slide.
+> **Notes:** Emphasize security: the filter by access level applies TO RETRIEVAL, never after generation (if the chunk enters the prompt, the information can leak into the response). Quotes = condition of trust in business. Start exercise 1 just after this slide.
 
 ---
 
@@ -271,71 +283,130 @@ Search for “error **REF-2024-8812**”:- Semantically, this code “means noth
 
 ---
 
-# Slide 25 — When RAG fails… who is guilty?
+# Slide 25 — From vanilla RAG to robust RAG
 
-## Wrong reflex: “the model is hallucinating, let’s change the model”
+A poor result does not justify stacking every available technique.
 
-## Correct reflex: **first inspect the recovered chunks**
+**Intervention ladder:**
+weak query → **multi-query / HyDE** → broad retrieval → **reranking** → **evidence gate** → answer or refusal
 
-In the majority of cases ⚠, the fault is the **recovery**, not the model.
-
-> **Notes:** THE operational message of the session. Analogy of the cook and the clerk: if the clerk brings salt instead of sugar, changing the cook will not save the dessert.
-
----
-
-# Slide 26 — Failure mode 1: bad chunks recovered
-
-- Ambiguous question, faulty chunking, or k too small
-- Model receives **off-topic** context → responds off-topic
-- **The model worked well… with bad ingredients**
-
-Fixes: re-trim, adjust k, rephrase, hybrid
-
-> **Notes:** Example: “withdrawal period” question → chunks recovered on electronic signature and archiving. The answer will be inevitably wrong, whatever the model. This is incident A of exercise 3.
+> **Notes:** “Vanilla RAG” means the simple pipeline covered so far. Treat the following techniques as conditional tools: add a stage only when an evaluation set exposes the failure it is meant to fix.
 
 ---
 
-# Slide 27 — Failure mode 2: missing document
+# Slide 26 — Stage 1: improve the search query
+
+- **Multi-query:** produce 2–4 reformulations, retrieve for each, then merge and deduplicate
+- **HyDE** (*Hypothetical Document Embeddings*): generate a hypothetical answer document and search using its embedding
+- The hypothetical text is a **retrieval probe**—never evidence and never the final answer
+
+> **Notes:** “How does it work for new people?” can become “telework conditions for new hires,” “telework seniority requirement,” and “telework eligibility exceptions.” HyDE can help with short queries, but it can also introduce the wrong angle. Compare it on an evaluation set.
+
+---
+
+# Slide 27 — Stage 2: retrieve broadly, then rerank
+
+1. A bi-encoder retrieves a broad candidate set quickly
+2. A **cross-encoder** reads each question–chunk pair together
+3. **Reranking** keeps the few best-supported passages
+
+**Why two stages?** Recall first; precision second.
+
+> **Notes:** A cross-encoder is slower, so it is applied to candidates rather than the entire corpus. Do not promise universal improvement: measure recall, precision, latency, and cost on the same queries.
+
+---
+
+# Slide 28 — Stage 3: the evidence gate
+
+Before generation, ask:
+
+- Do the passages actually answer the question?
+- Are the sources authorized, current, and non-contradictory?
+- Can every material claim be cited?
+
+**Enough evidence → answer. Insufficient evidence → reformulate or refuse.**
+
+> **Notes:** A score produced by the same model is not external evidence. Calibrate the decision on an annotated evaluation set containing expected answers, expected absences, and known contradictions.
+
+---
+
+# Slide 29 — The cost of robustness
+
+Every added stage can increase:
+
+- **latency:** multiple searches and model calls;
+- **cost:** query rewrites, HyDE, and cross-encoder scoring;
+- **privacy risk:** never send confidential data to web search without an explicit policy;
+- **evaluation complexity:** more routes create more failure modes.
+
+> **Notes:** The best pipeline is not the most complex one. It is the simplest pipeline that meets defined quality, security, latency, and cost thresholds on a representative evaluation set.
+
+---
+
+# Slide 30 — When RAG fails, who is responsible?
+
+## Wrong reflex: “The model hallucinated; replace it.”
+
+## Correct reflex: **inspect the retrieved chunks first**
+
+In many incidents, the failure is in **retrieval**, not generation.
+
+> **Notes:** Use the cook-and-runner analogy: replacing the cook does not save a dessert when the runner brought salt instead of sugar. Avoid unsupported percentages; diagnose each incident from evidence.
+
+---
+
+# Slide 31 — Failure mode 1: the wrong chunks
+
+- Ambiguous query, poor chunking, or k too small
+- The model receives **off-topic context** and answers off-topic
+- Escalate gradually: rechunk, add hybrid search, try multi-query, then rerank when useful candidates exist but rank poorly
+
+> **Notes:** Do not add HyDE or reranking automatically. If the document is absent from the index, neither technique can recreate it.
+
+---
+
+# Slide 32 — Failure mode 2: a missing document
 
 - The information was **never ingested**
-- No model can find what is not in the index
-- Example: the 2025 leave amendment never indexed → the RAG cites the expired 2022 agreement
+- No model can retrieve what is not in the index
+- Example: an unindexed 2025 leave amendment leaves the system citing the outdated 2022 agreement
 
-Fixes: index update process, date metadata, source age alert
+Fixes: index refresh process, date metadata, and source-age alerts.
 
-> **Notes:** Vicious case: the answer seems sourced and clean — it's just outdated. Hence the importance of date metadata and a re-ingest process with each document update.
-
----
-
-# Slide 28 — Framing and elegant refusal
-
-**Instruction:** “Answer **only** from the context provided. If the answer isn't there, **say so**. »
-
-- Cuts off access to internal memory → fewer hallucinations
-- “I cannot find this information in the documents provided” = **a good answer**
-
-## An honest refusal is better than a plausible invention.
-
-> **Notes:** In business, elegant refusal is a criterion of quality, not a failure. It triggers the right human action: check if the document exists, ingest it, reformulate. Link to the “NGO question” demo of the simulator.
+> **Notes:** A clean, cited answer can still be stale. Corpus freshness is a system property, not a model capability.
 
 ---
 
-# Slide 29 — Summary: the 5 ideas to remember
+# Slide 33 — Framing and honest refusal
 
-1. LLM memory: **fixed, public, with losses** → RAG = open book
-2. **Two pipelines**: ingestion (offline) / query (online)
-3. **Chunking = leverage #1**: 300–800 tokens ⚠, overlap, structure, entire tables
-4. **Hybrid**: vectors (meaning) + keywords (exact)
-5.Failure ? **Inspect chunks first** — fetch before model
+**Instruction:** “Answer **only** from the supplied context. If the answer is absent, **say so**.”
 
-> **Notes:** Have each point rephrased by a different participant. These are the 5 expected responses to exit tickets.
+- Reduces reliance on internal model memory without guaranteeing zero hallucinations
+- “I cannot find this information in the supplied documents” is **a valid answer**
+
+## Honest refusal beats plausible invention.
+
+> **Notes:** The evidence gate decides whether the system may answer; the prompt then constrains generation. Model self-evaluation replaces neither verifiable citations nor an external evaluation set.
 
 ---
 
-# Slide 30 — Quiz, exit tickets & next session
+# Slide 34 — Summary: six ideas to retain
 
-- 📝 Quiz: 10 questions, 6 minutes
-- 🎫 Exit ticket: 1 question, 2 sentences, to be returned when leaving
-- **Session 5:** evaluate and improve a RAG — measure the quality of recovery, reranking, advanced pitfalls
+1. LLM memory is **frozen, public, and lossy** → RAG creates an open-book exam
+2. **Two pipelines:** ingestion offline; query online
+3. **Chunking is the first lever:** overlap, structure, whole tables
+4. **Hybrid search:** vectors for meaning, keywords for exact strings
+5. **Robust RAG:** reformulate → retrieve → rerank → gate on evidence
+6. When it fails, **inspect the chunks first**, then answer or refuse
 
-> **Notes:** Distribute quizzes then tickets. Teasing session 5: “you know how to build a RAG; Next time, you'll know how to prove it works — and fix it when it doesn't. » Collect tickets at the door.
+> **Notes:** Ask learners to restate points 4–6 with the technique, expected evidence, and added cost.
+
+---
+
+# Slide 35 — Quiz, exit tickets, and next session
+
+- 📝 Quiz: 11 questions, 7 minutes
+- 🎫 Exit ticket: one question answered in two sentences
+- **Session 5:** tools and function calling—letting a model act through controlled interfaces
+
+> **Notes:** Do not promise a nonexistent RAG-focused Session 5. Robust-RAG improvement is now part of this session through the intervention ladder and diagnostic exercise.

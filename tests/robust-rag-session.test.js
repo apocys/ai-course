@@ -1,0 +1,113 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const SESSION = 'intermediate/session-04';
+
+function read(relativePath) {
+  return fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
+}
+
+function support(locale, relativePath) {
+  return read(locale === 'fr' ? `${SESSION}/${relativePath}` : `canonical/en/${SESSION}/${relativePath}`);
+}
+
+function assertConcepts(text, label) {
+  for (const concept of [
+    /multi[- ]query/i,
+    /HyDE|Hypothetical Document Embeddings/i,
+    /rerank/i,
+    /cross[- ]encoder/i,
+    /evidence gate|porte de preuve/i,
+  ]) assert.match(text, concept, `${label} lacks ${concept}`);
+}
+
+test('French and English Session 4 teach the same robust-RAG intervention ladder', () => {
+  for (const locale of ['fr', 'en']) {
+    for (const relativePath of ['slides/slides.md', 'doc-prof/guide.md']) {
+      const text = support(locale, relativePath);
+      assertConcepts(text, `${locale}/${relativePath}`);
+      assert.match(text, /latenc|latency/i, `${locale}/${relativePath} lacks latency boundary`);
+      assert.match(text, /co[uû]t|cost/i, `${locale}/${relativePath} lacks cost boundary`);
+      assert.match(text, /vie privée|confidential|privacy/i, `${locale}/${relativePath} lacks privacy boundary`);
+      assert.match(text, /jeu de test|evaluation set/i, `${locale}/${relativePath} lacks evaluation-set boundary`);
+    }
+  }
+  const enTerminology = [
+    support('en', 'slides/slides.md'),
+    support('en', 'doc-prof/guide.md'),
+    support('en', 'exercises/exercises.md'),
+    support('en', 'quiz/quiz.md'),
+  ].join('\n');
+  assert.doesNotMatch(
+    enTerminology,
+    /Generation Augmented by (?:Recovery|Retrieval)|\brecovery\b|\brecovered\b/i,
+    'English RAG terminology must use retrieval/retrieved, not machine-translated recovery terms',
+  );
+});
+
+test('the bilingual robust-RAG cascade is interactive, dependency-free, and caveated', () => {
+  for (const locale of ['fr', 'en']) {
+    const relativePath = locale === 'fr'
+      ? `${SESSION}/webpage/index.html`
+      : `canonical/en/${SESSION}/webpage/index.html`;
+    const html = read(relativePath);
+    assert.match(html, /data-tab="robust"/);
+    assert.match(html, /id="tab-robust"/);
+    assert.match(html, /id="robustQuery"/);
+    assert.match(html, /id="robustRun"/);
+    assert.match(html, /data-stage="(?:rewrite|retrieve|rerank|gate)"/);
+    assertConcepts(html, relativePath);
+    assert.match(html, /latenc|latency/i);
+    assert.match(html, /co[uû]t|cost/i);
+    assert.match(html, /confidential|privacy|vie privée/i);
+    assert.doesNotMatch(html, /<script[^>]+src=/i);
+    for (const script of [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1])) {
+      assert.doesNotThrow(() => new vm.Script(script), `${relativePath} contains invalid JavaScript`);
+    }
+  }
+});
+
+test('exercise and quiz distinguish retrieval improvement from unsupported self-correction', () => {
+  for (const locale of ['fr', 'en']) {
+    const exercises = support(locale, 'exercises/exercises.md');
+    const quiz = support(locale, 'quiz/quiz.md');
+    assert.match(exercises, /vanilla RAG|RAG vanilla/i);
+    assert.match(exercises, /multi[- ]query/i);
+    assert.match(exercises, /rerank/i);
+    assert.match(exercises, /jeu de test|evaluation set/i);
+    assert.match(quiz, /Q11\./);
+    assert.match(quiz, /auto[- ]correction|self[- ]correction/i);
+    assert.match(quiz, /preuve externe|external evidence/i);
+  }
+});
+
+test('generated bilingual supports stay synchronized with the edited sources', () => {
+  for (const locale of ['', 'canonical/en/']) {
+    const base = `${locale}intermediate/session-04`;
+    const slidesHtml = read(`${base}/slides/slides.html`);
+    const guideHtml = read(`${base}/doc-prof/guide.html`);
+    const exercisesHtml = read(`${base}/exercises/exercises.html`);
+    const quizHtml = read(`${base}/quiz/quiz.html`);
+
+    assert.equal((slidesHtml.match(/<section\b/g) || []).length, 35, `${locale || 'fr/'} slide count`);
+    assert.match(slidesHtml, locale ? /From vanilla RAG to robust RAG/ : /Du RAG vanilla au RAG robuste/);
+    assert.match(guideHtml, /multi-query/i);
+    assert.match(exercisesHtml, /HyDE/);
+    assert.match(quizHtml, /data-q="11" data-answer="B"/);
+    assert.equal((quizHtml.match(/class="quiz-question"/g) || []).length, 11);
+  }
+});
+
+test('Session 4 no longer promises a nonexistent RAG-focused Session 5', () => {
+  for (const locale of ['fr', 'en']) {
+    for (const relativePath of ['slides/slides.md', 'doc-prof/guide.md', 'quiz/quiz.md']) {
+      const text = support(locale, relativePath);
+      assert.doesNotMatch(text, /session (?:suivante|5)[^\n]*(?:rerank|évalu|evaluat|improv).*RAG/i);
+    }
+    assert.match(support(locale, 'slides/slides.md'), /Session 5[^\n]*(?:outils|tools)/i);
+  }
+});

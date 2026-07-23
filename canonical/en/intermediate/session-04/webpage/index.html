@@ -85,8 +85,23 @@
   .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:.8rem; margin-top:10px;}
   .legend i{display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:4px;}
 
+  /* Robust RAG cascade */
+  .robust-controls{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:end; margin:14px 0;}
+  .robust-flow{display:grid; gap:10px; margin-top:16px;}
+  .robust-stage{border:2px solid var(--border); border-radius:10px; padding:14px; background:#FAFCFB;}
+  .robust-stage.on{border-color:var(--teal); background:var(--teal-light);}
+  .robust-stage h3{font-size:1rem; color:var(--teal); margin-bottom:5px;}
+  .robust-stage output{display:block; font-size:.88rem; white-space:pre-wrap;}
+  .metric-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .metric{background:#fff; border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:.78rem;}
+
   footer{text-align:center; padding:22px; color:#71808C; font-size:.82rem;}
-  @media(max-width:640px){ .tab-btn{min-width:100%;} }
+  @media(max-width:640px){
+    .tab-btn{min-width:100%;}
+    .robust-controls{grid-template-columns:1fr;}
+    .locale-switch{position:absolute!important; top:12px!important; right:12px!important;}
+    header{padding-top:72px;}
+  }
 </style>
 </head>
 <body><a class="locale-switch" hreflang="fr" href="/fr/intermediate/session-04/webpage/index.html" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>
@@ -94,14 +109,15 @@
 <header>
   <div class="badge">Applied AI · Intermediate level · Session 4</div>
   <h1>RAG: give memory to the model</h1>
-  <p>RAG = <em>Retrieval-Augmented Generation </em>, that is to say Generation Augmented by Recovery — each question becomes an open book exam.</p>
+  <p>RAG = <em>Retrieval-Augmented Generation</em>: retrieve relevant evidence before generating an answer — each question becomes an open-book exam.</p>
 </header>
 
 <main>
 <nav class="tabs">
   <button class="tab-btn active" data-tab="pipeline">🔎 RAG pipeline simulator</button>
   <button class="tab-btn" data-tab="chunking">✂️ Chunking visualizer</button>
-  <button class="tab-btn" data-tab="similarity">📐 Similarity Explorer</button>
+  <button class="tab-btn" data-tab="similarity">📐 Similarity explorer</button>
+  <button class="tab-btn" data-tab="robust">🛡️ Robust-RAG cascade</button>
 </nav>
 
 <!-- ==================== TAB 1 : PIPELINE ==================== -->
@@ -131,7 +147,7 @@
     <div class="step-body" id="step1body"></div>
   </div>
   <div class="step" id="step2">
-    <div class="step-head"><span class="step-num">2</span> Recovery: the k closest chunks (here k = 3)</div>
+    <div class="step-head"><span class="step-num">2</span> Retrieval: the k closest chunks (here k = 3)</div>
     <div class="step-body" id="step2body"></div>
   </div>
   <div class="step" id="step3">
@@ -187,6 +203,29 @@
   <div class="sim-result" id="simResult">
     <div class="hint">Click on two points to compare. Suggestions: <b>leave </b> vs. <b>vacation </b> (close), then <b>ERR-4471</b> vs. <b>ERR-4472</b> (the code trap).</div>
   </div>
+</section>
+
+<!-- ==================== TAB 4 : ROBUST RAG ==================== -->
+<section class="panel" id="tab-robust">
+  <h2>From vanilla RAG to robust RAG</h2>
+  <p class="intro">Run a teaching cascade: multi-query and HyDE improve the search probe, broad retrieval preserves candidates, a cross-encoder performs reranking, and an evidence gate decides whether to answer or refuse.</p>
+
+  <div class="robust-controls">
+    <label>Weak or precise question
+      <input id="robustQuery" type="text" value="How does it work for new people?" />
+    </label>
+    <button class="action" id="robustRun">▶ Run the cascade</button>
+  </div>
+
+  <div class="robust-flow" aria-live="polite">
+    <div class="robust-stage" data-stage="rewrite"><h3>1 · Reformulate — multi-query + HyDE</h3><output></output></div>
+    <div class="robust-stage" data-stage="retrieve"><h3>2 · Retrieve broadly — recall first</h3><output></output></div>
+    <div class="robust-stage" data-stage="rerank"><h3>3 · Reranking — cross-encoder</h3><output></output></div>
+    <div class="robust-stage" data-stage="gate"><h3>4 · Evidence gate — answer or refuse</h3><output></output></div>
+  </div>
+
+  <div class="warn">⚠ <b>Limits:</b> deterministic simulation, not a benchmark. Multi-query, HyDE, and reranking add latency and cost. Model self-evaluation is not external evidence. Never send confidential data to web search without an explicit policy and authorization.</div>
+  <div class="hint"><b>Evaluation:</b> retain a stage only if it improves recall/precision, citation support, or correct refusal on an annotated evaluation set while meeting latency, cost, and privacy budgets.</div>
 </section>
 
 <footer>Applied AI — Yann Isola · Session 4: RAG · Standalone page, works offline.</footer>
@@ -307,7 +346,7 @@ Question: ${q}</div>`;
     let html;
     if(best<0.42){
       html=`<div class="answer refuse">🚫 <b>“I cannot find this information in the documents provided. »</b><br><br>
-The retrieved chunks have too low a similarity: the requested information is <b> absent from the index </b>. Using the "answer only from context" instruction, the <b> model elegantly rejects </b> instead of inventing a plausible answer. <b>This rejection is a success, not a failure </b> — this is a failure mode of the <em>recovery </em> (missing document), not of the template.</div>`;
+The retrieved chunks have too low a similarity: the requested information is <b> absent from the index </b>. Using the "answer only from context" instruction, the <b> model elegantly rejects </b> instead of inventing a plausible answer. <b>This rejection is a success, not a failure </b> — this is a failure mode of the <em>retrieval </em> (missing document), not of the template.</div>`;
     } else {
       const key=top[0].c.id;
       const canned=ANSWERS[key];
@@ -479,6 +518,25 @@ cv.addEventListener('click',e=>{
   }
 });
 drawSim();
+
+// ---- ROBUST RAG CASCADE ----
+const robustStages = ['rewrite','retrieve','rerank','gate'];
+function runRobustCascade(){
+  const query = document.getElementById('robustQuery').value.trim() || 'How does it work for new people?';
+  const missing = /canteen|parking|health insurance|ngo|absent|missing|not found|out of corpus|unknown/i.test(query);
+  const outputs = {
+    rewrite: `Question: ${query}\nMulti-query:\n• conditions for new employees\n• seniority requirement and exceptions\nHyDE: hypothetical document used only as a retrieval probe`,
+    retrieve: missing ? 'Broad retrieval: 12 candidates; no authorized, current passage covers this topic.' : 'Broad retrieval: 12 candidates. The useful passage appears at rank 8; recall is preserved.',
+    rerank: missing ? 'Cross-encoder: no sufficiently relevant candidate. Reranking cannot invent a missing document.' : 'Cross-encoder: the useful passage moves from rank 8 to rank 1; four candidates remain.',
+    gate: missing ? 'REFUSE — insufficient evidence. Do not use web search with confidential data without an explicit policy.' : 'ANSWER — passages are relevant, current, authorized, and citable. Sources keep the answer verifiable.'
+  };
+  robustStages.forEach(name => {
+    const stage = document.querySelector(`[data-stage="${name}"]`);
+    stage.classList.add('on');
+    stage.querySelector('output').textContent = outputs[name];
+  });
+}
+document.getElementById('robustRun').addEventListener('click', runRobustCascade);
 </script>
 </body>
 </html>

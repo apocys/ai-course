@@ -1,7 +1,10 @@
 ---
+marp: true
+theme: spawnkit
+paginate: true
+author: "Yann Isola"
 title: "Session 4 — RAG : donner de la mémoire au modèle"
-author: "Applied AI · Yann Isola"
-theme: "Palette : ink #1A2230 · teal #0F7A6C · copper #B4612A · light #E9F6F3 · bg #F4F7F6"
+lang: fr-FR
 ---
 
 # Slide 1 — Titre
@@ -21,7 +24,8 @@ RAG = *Retrieval-Augmented Generation* — Génération Augmentée par la Récup
 2. Dessiner les **deux pipelines** du RAG (ingestion / requête)
 3. Prendre les **décisions de chunking** (découpage)
 4. Justifier la **recherche hybride**
-5. **Diagnostiquer** un RAG qui échoue — sans accuser le modèle à tort
+5. Choisir une amélioration **robuste** : multi-query, HyDE, reranking ou porte de preuve
+6. **Diagnostiquer** un RAG qui échoue — sans accuser le modèle à tort
 
 > **Notes :** LLM = Large Language Model, grand modèle de langage — redéfinir même si le groupe connaît. Chaque objectif correspond à un bloc de la séance.
 
@@ -281,71 +285,130 @@ Cherchez « erreur **REF-2024-8812** » :
 
 ---
 
-# Slide 25 — Quand le RAG échoue… qui est coupable ?
+# Slide 25 — Du RAG vanilla au RAG robuste
+
+Un mauvais résultat ne justifie pas d'empiler toutes les techniques.
+
+**Échelle d'intervention :**
+question faible → **multi-query / HyDE** → récupération large → **reranking** → **porte de preuve** → réponse ou refus
+
+> **Notes :** « RAG vanilla » désigne ici le pipeline simple vu jusqu'à présent. La suite est une boîte à outils conditionnelle : on ajoute une étape seulement lorsqu'un jeu de test montre le problème qu'elle corrige.
+
+---
+
+# Slide 26 — Étape 1 : mieux formuler la recherche
+
+- **Multi-query** : produire 2–4 reformulations, récupérer pour chacune, puis fusionner et dédupliquer
+- **HyDE** (*Hypothetical Document Embeddings*) : générer un document-réponse hypothétique, puis utiliser son embedding pour chercher
+- HyDE sert de **sonde de recherche** : le texte hypothétique n'est ni une source ni une réponse
+
+> **Notes :** Exemple : « Comment ça marche pour les nouveaux ? » devient « conditions de télétravail des nouveaux embauchés », « ancienneté requise pour le télétravail » et « exceptions d'éligibilité ». HyDE peut aider lorsque la question est très courte, mais peut aussi injecter un mauvais angle : toujours comparer sur un jeu de test.
+
+---
+
+# Slide 27 — Étape 2 : récupérer large, puis reranker
+
+1. Le bi-encodeur récupère vite un ensemble large de candidats
+2. Un **cross-encoder** lit chaque paire question–chunk
+3. Le **reranking** garde les quelques passages les mieux étayés
+
+**Pourquoi deux étages ?** rappel large d'abord, précision ensuite.
+
+> **Notes :** Le cross-encoder est plus précis mais plus lent : on ne l'applique pas à tout le corpus. Ne pas promettre qu'il améliore toujours le système ; mesurer rappel, précision, latence et coût sur les mêmes requêtes.
+
+---
+
+# Slide 28 — Étape 3 : la porte de preuve
+
+Avant de générer, vérifier :
+
+- les passages répondent-ils réellement à la question ?
+- les sources sont-elles autorisées, actuelles et non contradictoires ?
+- chaque affirmation importante pourra-t-elle être citée ?
+
+**Preuve suffisante → répondre. Preuve insuffisante → reformuler ou refuser.**
+
+> **Notes :** Une note produite par le même modèle n'est pas une preuve externe. La décision doit être calibrée sur un jeu de test annoté : réponses attendues, absences attendues et contradictions connues.
+
+---
+
+# Slide 29 — Le coût de la robustesse
+
+Chaque étape supplémentaire peut ajouter :
+
+- **latence** : plusieurs recherches et appels de modèle ;
+- **coût** : reformulations, HyDE et cross-encoder ;
+- **risque de confidentialité** : une recherche web ne doit jamais recevoir des données privées sans politique explicite ;
+- **complexité d'évaluation** : plus de routes, donc plus de modes d'échec.
+
+> **Notes :** Le bon pipeline n'est pas le plus complexe. C'est le plus simple qui atteint les seuils de qualité, sécurité, latence et coût définis sur un jeu de test représentatif.
+
+---
+
+# Slide 30 — Quand le RAG échoue… qui est coupable ?
 
 ## Réflexe erroné : « le modèle hallucine, changeons de modèle »
 
 ## Réflexe correct : **inspecter d'abord les chunks récupérés**
 
-Dans la majorité des cas ⚠, la faute est à la **récupération**, pas au modèle.
+Dans de nombreux incidents, la faute est à la **récupération**, pas au modèle.
 
-> **Notes :** LE message opérationnel de la session. Analogie du cuisinier et du commis : si le commis apporte du sel au lieu du sucre, changer de cuisinier ne sauvera pas le dessert.
+> **Notes :** Analogie du cuisinier et du commis : si le commis apporte du sel au lieu du sucre, changer de cuisinier ne sauvera pas le dessert. Éviter un pourcentage non sourcé : l'origine doit être établie incident par incident.
 
 ---
 
-# Slide 26 — Mode d'échec 1 : mauvais chunks récupérés
+# Slide 31 — Mode d'échec 1 : mauvais chunks récupérés
 
 - Question ambiguë, chunking défaillant, ou k trop petit
 - Le modèle reçoit un contexte **hors sujet** → répond hors sujet
-- **Le modèle a bien travaillé… avec de mauvais ingrédients**
+- Correctifs gradués : re-découper, hybride, multi-query, puis reranking si les candidats utiles sont présents mais mal classés
 
-Correctifs : re-découper, ajuster k, reformuler, hybride
-
-> **Notes :** Exemple : question « délai de rétractation » → chunks récupérés sur la signature électronique et l'archivage. La réponse sera fatalement mauvaise, quel que soit le modèle. C'est l'incident A de l'exercice 3.
+> **Notes :** Ne pas appliquer HyDE ou reranking par réflexe. Si le document n'est pas dans l'index, aucune de ces étapes ne peut le recréer.
 
 ---
 
-# Slide 27 — Mode d'échec 2 : document manquant
+# Slide 32 — Mode d'échec 2 : document manquant
 
 - L'information n'a **jamais été ingérée**
 - Aucun modèle ne peut retrouver ce qui n'est pas dans l'index
 - Exemple : l'avenant congés 2025 jamais indexé → le RAG cite l'accord périmé de 2022
 
-Correctifs : processus de mise à jour de l'index, métadonnée date, alerte sur l'âge des sources
+Correctifs : mise à jour de l'index, métadonnée date, alerte sur l'âge des sources
 
-> **Notes :** Cas vicieux : la réponse semble sourcée et propre — elle est juste périmée. D'où l'importance des métadonnées de date et d'un processus de ré-ingestion à chaque mise à jour documentaire.
+> **Notes :** Une réponse propre et citée peut rester périmée. La fraîcheur du corpus est une propriété du système, pas du modèle.
 
 ---
 
-# Slide 28 — Le cadrage et le refus élégant
+# Slide 33 — Le cadrage et le refus élégant
 
 **Instruction :** « Réponds **uniquement** à partir du contexte fourni. Si la réponse ne s'y trouve pas, **dis-le**. »
 
-- Coupe l'accès à la mémoire interne → moins d'hallucinations
+- Réduit le recours à la mémoire interne, sans garantir zéro hallucination
 - « Je ne trouve pas cette information dans les documents fournis » = **une bonne réponse**
 
 ## Un refus honnête vaut mieux qu'une invention plausible.
 
-> **Notes :** En entreprise, le refus élégant est un critère de qualité, pas un échec. Il déclenche la bonne action humaine : vérifier si le document existe, l'ingérer, reformuler. Relier à la démo « question ONG » du simulateur.
+> **Notes :** La porte de preuve décide si l'on peut répondre ; le prompt encadre ensuite la génération. Une auto-évaluation du modèle ne remplace ni les citations vérifiables ni le jeu de test externe.
 
 ---
 
-# Slide 29 — Synthèse : les 5 idées à retenir
+# Slide 34 — Synthèse : les 6 idées à retenir
 
 1. Mémoire du LLM : **figée, publique, avec pertes** → RAG = livre ouvert
 2. **Deux pipelines** : ingestion (hors ligne) / requête (en ligne)
-3. **Chunking = levier n°1** : 300–800 tokens ⚠, chevauchement, structure, tables entières
+3. **Chunking = levier n°1** : chevauchement, structure, tables entières
 4. **Hybride** : vecteurs (sens) + mots-clés (exact)
-5. Échec ? **Inspecter les chunks d'abord** — la récupération avant le modèle
+5. **Robuste** : reformuler → récupérer → reranker → vérifier la preuve
+6. Échec ? **Inspecter les chunks d'abord**, puis répondre ou refuser
 
-> **Notes :** Faire reformuler chaque point par un participant différent. Ce sont les 5 réponses attendues aux exit tickets.
+> **Notes :** Faire reformuler les points 4 à 6 : technique, preuve attendue et coût associé.
 
 ---
 
-# Slide 30 — Quiz, exit tickets & prochaine session
+# Slide 35 — Quiz, exit tickets & prochaine session
 
-- 📝 Quiz : 10 questions, 6 minutes
+- 📝 Quiz : 11 questions, 7 minutes
 - 🎫 Exit ticket : 1 question, 2 phrases, à rendre en sortant
-- **Session 5 :** évaluer et améliorer un RAG — mesurer la qualité de la récupération, reranking, pièges avancés
+- **Session 5 :** outils et appels de fonctions — permettre au modèle d'agir via des interfaces contrôlées
 
-> **Notes :** Distribuer quiz puis tickets. Teasing session 5 : « vous savez construire un RAG ; la prochaine fois, vous saurez prouver qu'il marche — et le réparer quand il ne marche pas. » Ramasser les tickets à la porte.
+> **Notes :** Ne plus annoncer une session RAG inexistante. Le perfectionnement RAG est inclus dans cette session sous forme d'échelle d'intervention et d'exercice diagnostique.

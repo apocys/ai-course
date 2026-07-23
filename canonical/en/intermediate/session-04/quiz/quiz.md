@@ -1,9 +1,9 @@
 # Quiz — Session 4: RAG, giving memory to the model
 
 **Program:** Applied AI — Yann Isola · Intermediate level
-**10 questions · only one correct answer per question · answer key commented at the end of the document**
+**11 questions · one correct answer per question · explained answer key at the end**
 
-Reminder: RAG = *Retrieval-Augmented Generation*, that is to say Generation Augmented by Recovery.
+Reminder: RAG = *Retrieval-Augmented Generation*: retrieve relevant evidence before generating an answer.
 
 ---
 
@@ -40,7 +40,7 @@ Reminder: RAG = *Retrieval-Augmented Generation*, that is to say Generation Augm
 - A. It mixes several subjects: its embedding becomes a fuzzy “average”, less discriminating in research.
 - B. It is illegal in most vector bases.
 - C. It makes the embedding model slower to train.
-- D. None: the larger the chunk, the better the recovery.
+- D. None: the larger the chunk, the better the retrieval.
 
 **Q6.** Why do we add an **overlap** between consecutive chunks?
 
@@ -66,7 +66,7 @@ Reminder: RAG = *Retrieval-Augmented Generation*, that is to say Generation Augm
 **Q9.** Your RAG answers next to the question. You inspect and see that the retrieved chunks are off-topic. The correct diagnosis is:
 
 - A. The generation model hallucinates; it must be replaced.
-- B. Recovery failed: the model worked correctly with bad ingredients. The division, index or search must be corrected.
+- B. Retrieval failed: the model worked correctly with bad ingredients. The division, index or search must be corrected.
 - C. The user asked the wrong question; nothing to correct.
 - D. It's a random bug, rerunning the query will be enough.
 
@@ -75,7 +75,14 @@ Reminder: RAG = *Retrieval-Augmented Generation*, that is to say Generation Augm
 - A. Accelerate generation.
 - B. Reduce the cost of queries.
 - C. Prevent the model from filling in the gaps with its internal memory, and allow honest refusal rather than plausible invention.
-- D. Force the model to always respond, even without information.
+- D. Force the model to answer even when evidence is absent.
+
+**Q11.** A self-correction step asks the same model whether its answer is grounded. Why is that insufficient to open the evidence gate?
+
+- A. A model can never reread its own answer.
+- B. The same error can be repeated; require verifiable citations and thresholds calibrated on an external evaluation set.
+- C. Only HyDE can verify an answer.
+- D. Reranking replaces evaluation entirely.
 
 ---
 
@@ -97,9 +104,11 @@ Reminder: RAG = *Retrieval-Augmented Generation*, that is to say Generation Augm
 
 **Q8 — B.** `REF-2024-8812` is an arbitrary string: semantically close to any other code. Lexical search (by keywords, type BM25) finds it exactly. Hence the **hybrid** search: vectors for the meaning, keywords for the exact.
 
-**Q9 — B.** RAG debugging reflex #1: inspect the chunks. Here the proof is made — it is recovery. Changing the model (A) would be useless: the cook can't do anything if the clerk brings the wrong ingredients.
+**Q9 — B.** RAG debugging reflex #1: inspect the chunks. Here the proof is made — it is retrieval. Changing the model (A) would be useless: the cook can't do anything if the clerk brings the wrong ingredients.
 
-**Q10 — C.** This framing greatly reduces hallucinations and makes **elegant refusal** possible: “I cannot find this information in the documents provided” is a good answer — much better than a credible invention. D is the exact opposite of the desired behavior.
+**Q10 — C.** This framing reduces unsupported answers and enables **honest refusal**: “I cannot find this information in the supplied documents” is a valid answer—far better than a plausible invention.
+
+**Q11 — B.** Self-correction can be a routing signal, but the same model can confirm its own error. The evidence gate requires verifiable citations and thresholds calibrated on an **external evaluation set**; neither HyDE nor reranking replaces that proof.
 
 ---
 
@@ -107,7 +116,7 @@ Reminder: RAG = *Retrieval-Augmented Generation*, that is to say Generation Augm
 
 | Score | Reading |
 |---|---|
-| 9–10 | Excellent mastery — ready for the next session (evaluation and improvement of a RAG). |
-| 7–8 | Solid. Review missed questions with the answer key.|
-| 5–6 | Reread blocks B (pipelines) and D (failure modes) of the support. |
-| <5 | Redo exercise 2 (pipeline design) with the answer key, then retake the quiz. |
+| 10–11 | Excellent: can select a RAG intervention and demand external evidence. |
+| 8–9 | Solid. Review missed questions with the explanations. |
+| 6–7 | Revisit the pipelines, robust cascade, and failure modes. |
+| < 6 | Repeat Exercises 2 and 4, then retake the quiz. |

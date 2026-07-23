@@ -1,7 +1,7 @@
 # Exercises — Session 4: RAG, giving memory to the model
 
 **Program:** Applied AI — Yann Isola · Intermediate level
-**Reminder:** RAG = *Retrieval-Augmented Generation*, that is to say Generation Augmented by Recovery.
+**Reminder:** RAG = *Retrieval-Augmented Generation*: retrieve relevant evidence before generating an answer.
 
 ---
 
@@ -54,8 +54,8 @@ You must ingest the following document into an enterprise RAG system. Your job: 
 - Chunk D: Section 4 (contact) — very short; acceptable to merge it with chunk C or keep it alone with good metadata. Both answers are valid.
 2. **Rationale:** cut out of the **structure** (the section titles), never in the middle of a sentence; each chunk is self-contained — understandable without reading the others. The document is short: there is no need to aim for 800 tokens, we favor unity of meaning.
 3.**Table: never cut.** A line “130 € / night | Nominative invoice” separated from its header and the “Type of expense” column is unusable. We keep the entire table in a single chunk, with the introductory sentence. Advanced tip: prefix the chunk with a summary (“Expense reimbursement scales: meals, hotel, kilometers”).
-4. **Expected metadata:** `source` (Refund Policy v3.2) → quote in answer; `section` (1, 2, 3, 4) → precise quote; `date` (March 2026) → filtering of outdated versions; `version` (3.2) → detection of duplicates between versions; `niveau_acces` (all employees) → security filtering upon recovery; `type` (internal policy / HR-finance) → thematic filtering.
-5. **“Hotel in Berlin”** must output chunk B (scales, line “Hotel (foreign): €180”). Trap: “Berlin” does not appear anywhere in the document – ​​it is the embedding which must bring “Berlin” closer to “foreign”. If the table has been cut out of context, the recovery fails. This is exactly the kind of case that warrants keeping table + context together.
+4. **Expected metadata:** `source` (Refund Policy v3.2) → quote in answer; `section` (1, 2, 3, 4) → precise quote; `date` (March 2026) → filtering of outdated versions; `version` (3.2) → detection of duplicates between versions; `niveau_acces` (all employees) → security filtering upon retrieval; `type` (internal policy / HR-finance) → thematic filtering.
+5. **“Hotel in Berlin”** must output chunk B (scales, line “Hotel (foreign): €180”). Trap: “Berlin” does not appear anywhere in the document – ​​it is the embedding which must bring “Berlin” closer to “foreign”. If the table has been cut out of context, the retrieval fails. This is exactly the kind of case that warrants keeping table + context together.
 
 ---
 
@@ -99,7 +99,7 @@ Support agents will ask questions like: *“The customer has error ERR-4471 on v
 - *Error codes*: **1 code = 1 chunk** (small, self-contained), with the code itself repeated in the text and in metadata.
 - Any answer that applies a single size to the entire corpus must be challenged in the debrief.
 
-**Part 3.** `source_type` (sheet / ticket / manual / changelog / error_code), `produit`, `version_produit`, `date`, `chapitre_section`, `code_erreur` (if applicable), `qualite` (for tickets). Uses: filter by version (“recover only documents ≤ 12.3” or favor the most recent), cite the exact source in the response, **resolve contradictions by giving priority to the most recent changelog** — rule expressible using `date` + `source_type`.
+**Part 3.** `source_type` (sheet / ticket / manual / changelog / error_code), `produit`, `version_produit`, `date`, `chapitre_section`, `code_erreur` (if applicable), `qualite` (for tickets). Uses: filter by version (“retrieve only documents ≤ 12.3” or favor the most recent), cite the exact source in the response, **resolve contradictions by giving priority to the most recent changelog** — rule expressible using `date` + `source_type`.
 
 **Part 4.** Question → embedding → top-k vector search **+ keyword search** on `ERR-4471` (and metadata filter `version_produit`) → merging results → assembly of the prompt → generation. Pure vector risk: `ERR-4471` is an arbitrary string without semantic content; its embedding is almost indistinguishable from that of `ERR-4472`. Lexical (exact) search finds the right code for sure → **hybrid search** essential here.
 
@@ -119,44 +119,77 @@ Support agents will ask questions like: *“The customer has error ERR-4471 on v
 
 ### Context
 
-You audit the internal RAG of a company. For each incident below, you are given: the question, the chunks recovered (summaries), and the response generated. **Diagnose: is the fault in the recovery or in the generation? What to correct?**
+You audit the internal RAG of a company. For each incident below, you are given: the question, the chunks retrieved (summaries), and the response generated. **Diagnose: is the fault in the retrieval or in the generation? What to correct?**
 
 ### Incident A
 
 - **Question:** “What is the withdrawal period for a contract signed online? »
-- **Chunks recovered:** [1] electronic signature procedure; [2] archiving of contracts; [3] commercial follow-up email template.
+- **Chunks retrieved:** [1] electronic signature procedure; [2] archiving of contracts; [3] commercial follow-up email template.
 - **Answer:** “The withdrawal period is 14 days. » *(exact in French law, but absent from chunks)*
 
 ### Incident B
 
 - **Question:** “What is the escalation procedure for incident P1? »
-- **Chunks recovered:** [1] definition of priorities P1–P4; [2] complete P1 escalation procedure; [3] on-call directory.
+- **Chunks retrieved:** [1] definition of priorities P1–P4; [2] complete P1 escalation procedure; [3] on-call directory.
 - **Answer:** “In the event of P1, notify your manager within 4 hours. » *(chunk 2 says: within 15 minutes, on-call, not the manager)*
 
 ### Incident C
 
 - **Question:** “How many days of paternity leave with us in 2026? »
-- **Chunks recovered:** [1] leave agreement 2022 (28 days); [2] intranet page 2021; [3] HR FAQ 2022.
+- **Chunks retrieved:** [1] leave agreement 2022 (28 days); [2] intranet page 2021; [3] HR FAQ 2022.
 - **Answer:** “28 days, according to the leave agreement. » *(a 2025 amendment increases the leave to 32 days; it has never been taken)*
 
 ### Incident D
 
 - **Question:** “Does the AlphaSync product support the ISO 27001 standard? » (ISO = International Organization for Standardization)
-- **Chunks recovered:** [1] AlphaSync file — security; [2] BetaSync sheet — certifications (mentions ISO 27001); [3] generic press release.
+- **Chunks retrieved:** [1] AlphaSync file — security; [2] BetaSync sheet — certifications (mentions ISO 27001); [3] generic press release.
 - **Answer:** “Yes, AlphaSync is ISO 27001 certified.” *(BetaSync is)*
 
 ### Questions
 
-1. For each incident: **recovery or generation?** Justify in one sentence.
+1. For each incident: **retrieval or generation?** Justify in one sentence.
 2. For each incident: **a concrete corrective action.**
 3. Summary question: what systematic debugging reflex do these four cases illustrate?
 
 ### Indicative correction
 
-**Incident A — Faulty recovery + absent framing.** The chunks are off-topic; the model responded from its internal memory (the response is just by chance, but the system is out of control). Fixes: improve retrieval (is the relevant legal document indexed? is the breakdown good?) **and** add the instruction “answer only from context” — without it you cannot distinguish a sourced answer from a made-up answer.
+**Incident A — Faulty retrieval + absent framing.** The chunks are off-topic; the model responded from its internal memory (the response is just by chance, but the system is out of control). Fixes: improve retrieval (is the relevant legal document indexed? is the breakdown good?) **and** add the instruction “answer only from context” — without it you cannot distinguish a sourced answer from a made-up answer.
 
-**Incident B — Failed generation.** The recovery worked perfectly (chunk 2 contains the correct procedure); the model was poorly rendered. This is the rarest case but it does exist. Corrections: strengthen the prompt (require textual citation of the procedure), test a more capable model, reduce noise in the context (was chunk 3 useful?).
+**Incident B — Failed generation.** The retrieval worked perfectly (chunk 2 contains the correct procedure); the model was poorly rendered. This is the rarest case but it does exist. Corrections: strengthen the prompt (require textual citation of the procedure), test a more capable model, reduce noise in the context (was chunk 3 useful?).
 
-**Incident C — Failed recovery: missing document.** The model correctly used the provided chunks — which were all out of date. No model can find an endorsement that has never been ingested. Fixes: index update process (re-ingestion with each new agreement); metadata `date` + favor recent documents; alert on the age of the cited sources.**Incident D — Partially failed recovery + faulty generation.** The recovery mixed two products (BetaSync chunk recovered for an AlphaSync issue) and the model merged the information without distinguishing the sources. Corrections: metadata `produit` + filtering on recovery; generation instruction requiring attribution of each statement to its source; non-confusion test between products with similar names.
+**Incident C — Failed retrieval: missing document.** The model correctly used the provided chunks — which were all out of date. No model can find an endorsement that has never been ingested. Fixes: index update process (re-ingestion with each new agreement); metadata `date` + favor recent documents; alert on the age of the cited sources.**Incident D — Partially failed retrieval + faulty generation.** The retrieval mixed two products (BetaSync chunk retrieved for an AlphaSync issue) and the model merged the information without distinguishing the sources. Corrections: metadata `produit` + filtering on retrieval; generation instruction requiring attribution of each statement to its source; non-confusion test between products with similar names.
 
-**Expected summary:** before indicting the model, **always inspect the recovered chunks**. Three out of four incidents come from recovery (off topic, outdated, or poorly filtered). Debugging a RAG begins on the retrieval side: are the right documents in the index, well split, well filtered, and actually retrieved?
+**Expected summary:** before blaming the model, **always inspect the retrieved chunks**. RAG debugging starts with retrieval: are the right documents indexed, well chunked, correctly filtered, and actually retrieved?
+
+---
+
+## Exercise 4 — From vanilla RAG to robust RAG
+
+**Duration:** 15 minutes · **Format:** groups of three · **Goal:** choose the smallest evidence-backed correction
+
+### Situation
+
+AssistDoc's vanilla RAG uses one query, hybrid top-3 retrieval, and generation. On an annotated **evaluation set** of 40 questions:
+
+- precise error-code questions work;
+- vague questions from new employees often miss the right document;
+- the correct chunk sometimes appears between ranks 6 and 12;
+- when no passage supports an answer, the model still calls itself “confident.”
+
+### Task
+
+For each symptom, choose **one first intervention** and the evidence required to retain it:
+
+1. vague query: multi-query, HyDE, both, or neither?
+2. useful candidate present but poorly ranked: increase k or add cross-encoder reranking?
+3. insufficient evidence: what must the evidence gate check before answering?
+4. why is self-correction by the same model not external evidence?
+5. complete the scorecard: retrieval quality, citation support, correct refusal, latency, cost, and privacy.
+
+### Suggested answer
+
+1. Start with **multi-query** because its reformulations remain visible and auditable. Test HyDE separately if short queries still fail to match document-shaped passages. A hypothetical document never becomes a source.
+2. When the useful chunk is already among the candidates, retrieve broadly and apply **cross-encoder reranking**. Measure the precision gain and latency cost; do not rerank the whole corpus.
+3. The **evidence gate** checks relevance, authorization, freshness, contradictions, and whether every material claim can be cited. If the gate remains closed, reformulate once or refuse.
+4. The same model can confirm its own mistake. Self-correction is a routing signal, not proof; require verifiable citations and thresholds calibrated on the external evaluation set.
+5. Keep a stage only when it improves the targeted metrics without exceeding **latency** and **cost** budgets or crossing an unauthorized **privacy** boundary. Web search over confidential data requires an explicit policy.

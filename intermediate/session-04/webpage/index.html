@@ -85,8 +85,23 @@
   .legend{display:flex; gap:14px; flex-wrap:wrap; font-size:.8rem; margin-top:10px;}
   .legend i{display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:4px;}
 
+  /* Robust RAG cascade */
+  .robust-controls{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:end; margin:14px 0;}
+  .robust-flow{display:grid; gap:10px; margin-top:16px;}
+  .robust-stage{border:2px solid var(--border); border-radius:10px; padding:14px; background:#FAFCFB;}
+  .robust-stage.on{border-color:var(--teal); background:var(--teal-light);}
+  .robust-stage h3{font-size:1rem; color:var(--teal); margin-bottom:5px;}
+  .robust-stage output{display:block; font-size:.88rem; white-space:pre-wrap;}
+  .metric-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .metric{background:#fff; border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:.78rem;}
+
   footer{text-align:center; padding:22px; color:#71808C; font-size:.82rem;}
-  @media(max-width:640px){ .tab-btn{min-width:100%;} }
+  @media(max-width:640px){
+    .tab-btn{min-width:100%;}
+    .robust-controls{grid-template-columns:1fr;}
+    .locale-switch{position:absolute!important; top:12px!important; right:12px!important;}
+    header{padding-top:72px;}
+  }
 </style>
 </head>
 <body>
@@ -102,6 +117,7 @@
   <button class="tab-btn active" data-tab="pipeline">🔎 Simulateur de pipeline RAG</button>
   <button class="tab-btn" data-tab="chunking">✂️ Visualiseur de chunking</button>
   <button class="tab-btn" data-tab="similarity">📐 Explorateur de similarité</button>
+  <button class="tab-btn" data-tab="robust">🛡️ Cascade RAG robuste</button>
 </nav>
 
 <!-- ==================== TAB 1 : PIPELINE ==================== -->
@@ -187,6 +203,29 @@
   <div class="sim-result" id="simResult">
     <div class="hint">Cliquez sur deux points pour comparer. Suggestions : <b>congés</b> vs <b>vacances</b> (proches), puis <b>ERR-4471</b> vs <b>ERR-4472</b> (le piège des codes).</div>
   </div>
+</section>
+
+<!-- ==================== TAB 4 : ROBUST RAG ==================== -->
+<section class="panel" id="tab-robust">
+  <h2>Du RAG vanilla au RAG robuste</h2>
+  <p class="intro">Lancez une cascade pédagogique : multi-query et HyDE améliorent la recherche, une récupération large prépare les candidats, un cross-encoder effectue le reranking, puis la porte de preuve décide de répondre ou de refuser.</p>
+
+  <div class="robust-controls">
+    <label>Question faible ou précise
+      <input id="robustQuery" type="text" value="Comment ça marche pour les nouveaux ?" />
+    </label>
+    <button class="action" id="robustRun">▶ Tester la cascade</button>
+  </div>
+
+  <div class="robust-flow" aria-live="polite">
+    <div class="robust-stage" data-stage="rewrite"><h3>1 · Reformuler — multi-query + HyDE</h3><output></output></div>
+    <div class="robust-stage" data-stage="retrieve"><h3>2 · Récupérer large — rappel d'abord</h3><output></output></div>
+    <div class="robust-stage" data-stage="rerank"><h3>3 · Reranking — cross-encoder</h3><output></output></div>
+    <div class="robust-stage" data-stage="gate"><h3>4 · Porte de preuve — répondre ou refuser</h3><output></output></div>
+  </div>
+
+  <div class="warn">⚠ <b>Limites :</b> simulation déterministe, pas un benchmark. Multi-query, HyDE et reranking ajoutent latence et coût. Une auto-évaluation du modèle n'est pas une preuve externe. Ne transmettez jamais de données confidentielles à une recherche web sans politique et autorisation explicites.</div>
+  <div class="hint"><b>Évaluation :</b> conserver une étape seulement si elle améliore rappel/précision, citations soutenues ou refus correct sur un jeu de test annoté, dans les budgets de latence, coût et confidentialité.</div>
 </section>
 
 <footer>Applied AI — Yann Isola · Session 4 : RAG · Page autonome, fonctionne hors ligne.</footer>
@@ -479,6 +518,25 @@ cv.addEventListener('click',e=>{
   }
 });
 drawSim();
+
+// ---- ROBUST RAG CASCADE ----
+const robustStages = ['rewrite','retrieve','rerank','gate'];
+function runRobustCascade(){
+  const query = document.getElementById('robustQuery').value.trim() || 'Comment ça marche pour les nouveaux ?';
+  const missing = /cantine|parking|mutuelle|ong|absent|introuvable|hors corpus|sans réponse/i.test(query);
+  const outputs = {
+    rewrite: `Question : ${query}\nMulti-query :\n• conditions applicables aux nouveaux employés\n• ancienneté requise et exceptions\nHyDE : document hypothétique utilisé uniquement comme sonde de recherche`,
+    retrieve: missing ? 'Récupération large : 12 candidats, aucun passage autorisé et actuel ne traite ce sujet.' : 'Récupération large : 12 candidats. Le passage utile apparaît au rang 8 ; rappel préservé.',
+    rerank: missing ? 'Cross-encoder : aucun candidat suffisamment pertinent. Le reranking ne peut pas inventer un document absent.' : 'Cross-encoder : le passage utile passe du rang 8 au rang 1 ; 4 candidats sont conservés.',
+    gate: missing ? 'REFUS — preuve insuffisante. Ne pas lancer de recherche web avec des données privées sans politique explicite.' : 'RÉPONDRE — passages pertinents, actuels, autorisés et citables. La réponse reste vérifiable par ses sources.'
+  };
+  robustStages.forEach(name => {
+    const stage = document.querySelector(`[data-stage="${name}"]`);
+    stage.classList.add('on');
+    stage.querySelector('output').textContent = outputs[name];
+  });
+}
+document.getElementById('robustRun').addEventListener('click', runRobustCascade);
 </script>
 </body>
 </html>

@@ -124,7 +124,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Quiz — Session 4 : RAG, donner de la mémoire au modèle</h1>
 <p><strong>Programme :</strong> Applied AI — Yann Isola · Niveau intermédiaire
-<strong>10 questions · une seule bonne réponse par question · corrigé commenté en fin de document</strong></p>
+<strong>11 questions · une seule bonne réponse par question · corrigé commenté en fin de document</strong></p>
 <p>Rappel : RAG = <em>Retrieval-Augmented Generation</em>, c’est-à-dire Génération Augmentée par la Récupération.</p>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="D">
@@ -424,6 +424,36 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
   <div class="quiz-explanation" style="display:none">
     <p><strong>Réponse : C.</strong> Ce cadrage réduit fortement les hallucinations et rend possible le <strong>refus élégant</strong> : « je ne trouve pas cette information dans les documents fournis » est une bonne réponse — bien meilleure qu’une invention crédible. D est l’exact opposé du comportement recherché.</p>
+
+  </div>
+</div>
+<div class="quiz-question" data-q="11" data-answer="B">
+  <h3>Question 11 — Une « auto-correction » demande au même modèle d’affirmer que sa réponse est bien fondée. Pourquoi cela ne suffit-il pas à ouvrir la porte de preuve ?</h3>
+
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q11" value="A" id="q11_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Parce qu’un modèle ne peut jamais relire sa réponse.</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q11" value="B" id="q11_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">Parce que la même erreur peut être répétée : il faut des citations vérifiables et des seuils calibrés sur un jeu de test externe.</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q11" value="C" id="q11_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Parce que seul HyDE peut vérifier une réponse.</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q11" value="D" id="q11_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Parce que le reranking remplace toute évaluation.</span>
+    </label>
+  </div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Réponse : B.</strong> Une auto-correction peut être utile comme signal de routage, mais le même modèle peut confirmer sa propre erreur. La porte de preuve exige des citations vérifiables et des seuils calibrés sur un <strong>jeu de test externe</strong> ; ni HyDE ni le reranking ne remplacent cette preuve.</p>
 
   </div>
 </div>

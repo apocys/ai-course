@@ -124,8 +124,8 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <div class="content">
 <h1>Quiz — Session 4: RAG, giving memory to the model</h1>
 <p><strong>Program :</strong> Applied AI — Yann Isola · Intermediate level
-<strong>10 questions · only one correct answer per question · answer key commented at the end of the document </strong></p>
-<p>Reminder: RAG = <em>Retrieval-Augmented Generation </em>, that is to say Generation Augmented by Recovery.</p>
+<strong>11 questions · one correct answer per question · explained answer key</strong></p>
+<p>Reminder: RAG = <em>Retrieval-Augmented Generation</em>: retrieve relevant evidence before generating an answer.</p>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="D">
   <h3>Question 1 — Among the following statements about knowledge of an LLM (Large Language Model) used <strong>without </strong> RAG, which one is FALSE?</h3>
@@ -269,7 +269,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q5" value="D" id="q5_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">None: the larger the chunk, the better the recovery.</span>
+      <span class="quiz-text">None: the larger the chunk, the better the retrieval.</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
@@ -379,7 +379,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q9" value="B" id="q9_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Recovery failed: the model worked correctly with bad ingredients. The division, index or search must be corrected.</span>
+      <span class="quiz-text">Retrieval failed: the model worked correctly with bad ingredients. The division, index or search must be corrected.</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q9" value="C" id="q9_C">
@@ -393,7 +393,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong> Reflex #1 in RAG debugging: inspect the chunks. Here the proof is in — it’s recovery. Changing the model (A) would be useless: the cook can't do anything if the clerk brings the wrong ingredients.</p>
+    <p><strong>Answer: B.</strong> Reflex #1 in RAG debugging: inspect the chunks. Here the proof is in — it’s retrieval. Changing the model (A) would be useless: the cook can't do anything if the clerk brings the wrong ingredients.</p>
 
   </div>
 </div>
@@ -426,6 +426,16 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <p><strong>Answer: C.</strong> This framing greatly reduces hallucinations and makes it possible to <strong>elegant refusal </strong> : “I can’t find this information in the documents provided” is a good answer — much better than a credible invention. D is the exact opposite of the desired behavior.</p>
 
   </div>
+</div>
+<div class="quiz-question" data-q="11" data-answer="B">
+  <h3>Question 11 — A self-correction step asks the same model whether its answer is grounded. Why is that insufficient to open the evidence gate?</h3>
+  <div class="quiz-choices">
+    <label class="quiz-choice" data-letter="A"><input type="radio" name="q11" value="A" id="q11_A"><span class="quiz-letter">A</span><span class="quiz-text">A model can never reread its own answer.</span></label>
+    <label class="quiz-choice" data-letter="B"><input type="radio" name="q11" value="B" id="q11_B"><span class="quiz-letter">B</span><span class="quiz-text">The same error can be repeated; require verifiable citations and thresholds calibrated on an external evaluation set.</span></label>
+    <label class="quiz-choice" data-letter="C"><input type="radio" name="q11" value="C" id="q11_C"><span class="quiz-letter">C</span><span class="quiz-text">Only HyDE can verify an answer.</span></label>
+    <label class="quiz-choice" data-letter="D"><input type="radio" name="q11" value="D" id="q11_D"><span class="quiz-letter">D</span><span class="quiz-text">Reranking replaces evaluation entirely.</span></label>
+  </div>
+  <div class="quiz-explanation" style="display:none"><p><strong>Answer: B.</strong> Self-correction can be a routing signal, but the same model can confirm its own error. The evidence gate requires verifiable citations and thresholds calibrated on an <strong>external evaluation set</strong>; neither HyDE nor reranking replaces that proof.</p></div>
 </div>
 
 <div class="quiz-controls">

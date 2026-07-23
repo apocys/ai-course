@@ -163,4 +163,37 @@ Vous auditez le RAG interne d'une entreprise. Pour chaque incident ci-dessous, o
 
 **Incident D — Récupération partiellement défaillante + génération fautive.** La récupération a mélangé deux produits (chunk BetaSync récupéré pour une question AlphaSync) et le modèle a fusionné les informations sans distinguer les sources. Corrections : métadonnée `produit` + filtrage à la récupération ; instruction de génération exigeant d'attribuer chaque affirmation à sa source ; test de non-confusion entre produits aux noms proches.
 
-**Synthèse attendue :** avant d'accuser le modèle, **toujours inspecter les chunks récupérés**. Trois incidents sur quatre viennent de la récupération (hors sujet, périmée, ou mal filtrée). Le débogage d'un RAG commence côté récupération : les bons documents sont-ils dans l'index, bien découpés, bien filtrés, et effectivement récupérés ?
+**Synthèse attendue :** avant d'accuser le modèle, **toujours inspecter les chunks récupérés**. Le débogage d'un RAG commence côté récupération : les bons documents sont-ils dans l'index, bien découpés, bien filtrés, et effectivement récupérés ?
+
+---
+
+## Exercice 4 — Du RAG vanilla au RAG robuste
+
+**Durée :** 15 minutes · **Format :** groupes de 3 · **Objectif :** choisir la plus petite correction prouvée
+
+### Situation
+
+Le RAG vanilla d'AssistDoc utilise une question, une recherche hybride top-3, puis une génération. Sur un **jeu de test** de 40 questions annotées :
+
+- les questions précises sur des codes fonctionnent ;
+- les questions vagues de nouveaux employés ratent souvent le bon document ;
+- le bon chunk apparaît parfois entre les rangs 6 et 12 ;
+- lorsque aucun passage n'étaye la réponse, le modèle se déclare pourtant « confiant ».
+
+### Mission
+
+Pour chaque symptôme, choisissez **une première intervention** et la preuve qui permettrait de la conserver :
+
+1. question vague : multi-query, HyDE, les deux, ou aucune ?
+2. bon candidat présent mais mal classé : augmenter k ou ajouter un reranking par cross-encoder ?
+3. preuve insuffisante : que doit vérifier la porte de preuve avant de répondre ?
+4. pourquoi une auto-correction du même modèle n'est-elle pas une preuve externe ?
+5. complétez le tableau : qualité de récupération, citations soutenues, refus correct, latence, coût, confidentialité.
+
+### Corrigé indicatif
+
+1. Commencer par **multi-query**, car les reformulations restent lisibles et auditables. Tester HyDE séparément si les requêtes courtes restent éloignées des passages rédigés. Le document hypothétique ne devient jamais une source.
+2. Si le bon chunk est déjà dans les candidats, récupérer plus large puis appliquer un **reranking par cross-encoder**. Mesurer le gain de précision et le surcoût de latence ; ne pas reranker tout le corpus.
+3. La **porte de preuve** vérifie pertinence, autorisation, fraîcheur, contradictions et possibilité de citer chaque affirmation importante. Si elle reste fermée : reformuler une fois ou refuser.
+4. Le même modèle peut confirmer sa propre erreur. Une auto-correction est un signal de routage, pas une preuve : il faut des citations vérifiables et des seuils calibrés sur le jeu de test externe.
+5. Conserver une étape seulement si elle améliore les métriques ciblées sans dépasser les budgets de **latence** et de **coût**, ni franchir une frontière de **confidentialité** non autorisée. Une recherche web sur des données privées est interdite sans politique explicite.

@@ -239,7 +239,35 @@ Pour toute question : service comptabilité, <a href="mailto:comptes@exemple.fr"
 <p><strong>Incident B — Génération défaillante.</strong> La récupération a parfaitement fonctionné (le chunk 2 contient la bonne procédure) ; le modèle a mal restitué. C’est le cas le plus rare mais il existe. Corrections : renforcer le prompt (exiger la citation textuelle de la procédure), tester un modèle plus capable, réduire le bruit dans le contexte (le chunk 3 était-il utile ?).</p>
 <p><strong>Incident C — Récupération défaillante : document manquant.</strong> Le modèle a correctement utilisé les chunks fournis — qui étaient tous périmés. Aucun modèle ne peut retrouver un avenant jamais ingéré. Corrections : processus de mise à jour de l’index (ré-ingestion à chaque nouvel accord) ; métadonnée <code>date</code> + privilégier les documents récents ; alerte sur l’âge des sources citées.</p>
 <p><strong>Incident D — Récupération partiellement défaillante + génération fautive.</strong> La récupération a mélangé deux produits (chunk BetaSync récupéré pour une question AlphaSync) et le modèle a fusionné les informations sans distinguer les sources. Corrections : métadonnée <code>produit</code> + filtrage à la récupération ; instruction de génération exigeant d’attribuer chaque affirmation à sa source ; test de non-confusion entre produits aux noms proches.</p>
-<p><strong>Synthèse attendue :</strong> avant d’accuser le modèle, <strong>toujours inspecter les chunks récupérés</strong>. Trois incidents sur quatre viennent de la récupération (hors sujet, périmée, ou mal filtrée). Le débogage d’un RAG commence côté récupération : les bons documents sont-ils dans l’index, bien découpés, bien filtrés, et effectivement récupérés ?</p>
+<p><strong>Synthèse attendue :</strong> avant d’accuser le modèle, <strong>toujours inspecter les chunks récupérés</strong>. Le débogage d’un RAG commence côté récupération : les bons documents sont-ils dans l’index, bien découpés, bien filtrés, et effectivement récupérés ?</p>
+<hr>
+<h2>Exercice 4 — Du RAG vanilla au RAG robuste</h2>
+<p><strong>Durée :</strong> 15 minutes · <strong>Format :</strong> groupes de 3 · <strong>Objectif :</strong> choisir la plus petite correction prouvée</p>
+<h3>Situation</h3>
+<p>Le RAG vanilla d’AssistDoc utilise une question, une recherche hybride top-3, puis une génération. Sur un <strong>jeu de test</strong> de 40 questions annotées :</p>
+<ul>
+<li>les questions précises sur des codes fonctionnent ;</li>
+<li>les questions vagues de nouveaux employés ratent souvent le bon document ;</li>
+<li>le bon chunk apparaît parfois entre les rangs 6 et 12 ;</li>
+<li>lorsque aucun passage n’étaye la réponse, le modèle se déclare pourtant « confiant ».</li>
+</ul>
+<h3>Mission</h3>
+<p>Pour chaque symptôme, choisissez <strong>une première intervention</strong> et la preuve qui permettrait de la conserver :</p>
+<ol>
+<li>question vague : multi-query, HyDE, les deux, ou aucune ?</li>
+<li>bon candidat présent mais mal classé : augmenter k ou ajouter un reranking par cross-encoder ?</li>
+<li>preuve insuffisante : que doit vérifier la porte de preuve avant de répondre ?</li>
+<li>pourquoi une auto-correction du même modèle n’est-elle pas une preuve externe ?</li>
+<li>complétez le tableau : qualité de récupération, citations soutenues, refus correct, latence, coût, confidentialité.</li>
+</ol>
+<h3>Corrigé indicatif</h3>
+<ol>
+<li>Commencer par <strong>multi-query</strong>, car les reformulations restent lisibles et auditables. Tester HyDE séparément si les requêtes courtes restent éloignées des passages rédigés. Le document hypothétique ne devient jamais une source.</li>
+<li>Si le bon chunk est déjà dans les candidats, récupérer plus large puis appliquer un <strong>reranking par cross-encoder</strong>. Mesurer le gain de précision et le surcoût de latence ; ne pas reranker tout le corpus.</li>
+<li>La <strong>porte de preuve</strong> vérifie pertinence, autorisation, fraîcheur, contradictions et possibilité de citer chaque affirmation importante. Si elle reste fermée : reformuler une fois ou refuser.</li>
+<li>Le même modèle peut confirmer sa propre erreur. Une auto-correction est un signal de routage, pas une preuve : il faut des citations vérifiables et des seuils calibrés sur le jeu de test externe.</li>
+<li>Conserver une étape seulement si elle améliore les métriques ciblées sans dépasser les budgets de <strong>latence</strong> et de <strong>coût</strong>, ni franchir une frontière de <strong>confidentialité</strong> non autorisée. Une recherche web sur des données privées est interdite sans politique explicite.</li>
+</ol>
 
 </div>
 <footer>Applied AI Course Platform — Powered by SpawnKit · Instructeur : Yann Isola 🎭</footer>

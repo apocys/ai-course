@@ -80,3 +80,14 @@ Mission reopened. `EDITORIAL_REVIEW.md` is the authority. Live browser inspectio
 ## NEXT
 
 Prepare editorial-quality drafts session by session, then obtain and record named human approval. Do not mark the English edition complete or editorially approved from automated evidence.
+
+## LOCAL CONTENT UPDATE — Session 4 robust RAG (not deployed)
+
+- Added the bilingual intervention ladder: weak query → multi-query/HyDE → broad retrieval → cross-encoder reranking → evidence gate → answer or refusal.
+- Added a dependency-free fourth interactive tab with both answer and refusal paths, explicit latency/cost/privacy/evaluation caveats, and a 390 px layout fix preventing the locale switch from covering the active tab.
+- Added a failure-diagnosis exercise and Q11 distinguishing retrieval improvements from unsupported model self-correction.
+- Corrected the Session 4 roadmap: Session 5 is Tools & Tool Calling, not an advanced-RAG continuation.
+- Rebuilt FR/EN guides, exercises, quizzes, and 35-slide decks; repaired malformed English Marp boundaries so all 35 slides render.
+- Local gate: `npm run verify` passed 25/25 tests; build audit reported 0 critical defects and 0 warnings; French baseline verified 300/300; `git diff --check` passed.
+- Browser proof: FR and EN cascades returned explicit REFUS/REFUSE for an absent NGO-policy query at 390×844; four stages rendered, 390 px document width matched viewport, no console/page errors, and the locale switch did not overlap the active tab. English quiz rendered 11 questions with Q11 feedback; English deck rendered 35 sections with `lang="en"`.
+- Boundary: local branch only. This section is not deployment or public parity proof. English editorial approval remains open and still requires a named human reviewer.
