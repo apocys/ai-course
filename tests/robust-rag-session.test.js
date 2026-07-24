@@ -25,6 +25,16 @@ function assertConcepts(text, label) {
   ]) assert.match(text, concept, `${label} lacks ${concept}`);
 }
 
+function bodyText(html) {
+  return html
+    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(?:nbsp|amp|lt|gt|quot|#\d+);/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 test('French and English Session 4 teach the same robust-RAG intervention ladder', () => {
   for (const locale of ['fr', 'en']) {
     for (const relativePath of ['slides/slides.md', 'doc-prof/guide.md']) {
@@ -100,6 +110,71 @@ test('generated bilingual supports stay synchronized with the edited sources', (
     assert.match(quizHtml, /data-q="11" data-answer="B"/);
     assert.equal((quizHtml.match(/class="quiz-question"/g) || []).length, 11);
   }
+
+  const generatedPairs = [
+    ['canonical/en/intermediate/session-04/doc-prof/guide.md', 'canonical/en/intermediate/session-04/doc-prof/guide.html', /closed-book exam vs open-book exam/i],
+    ['canonical/en/intermediate/session-04/exercises/exercises.md', 'canonical/en/intermediate/session-04/exercises/exercises.html', /Part 5 — Prompt framing/i],
+    ['canonical/en/intermediate/session-04/quiz/quiz.md', 'canonical/en/intermediate/session-04/quiz/quiz.html', /self-correction/i],
+    ['canonical/en/intermediate/session-04/slides/slides.md', 'canonical/en/intermediate/session-04/slides/slides.html', /Vector search returns almost anything/i],
+  ];
+  for (const [sourcePath, htmlPath, marker] of generatedPairs) {
+    assert.match(read(sourcePath), marker, `${sourcePath} missing source marker`);
+    assert.match(bodyText(read(htmlPath)), marker, `${htmlPath} is stale against ${sourcePath}`);
+  }
+});
+
+test('English Session 4 rejects reviewed machine-translation defects and French UI presets', () => {
+  const englishSurfaces = [
+    'canonical/en/intermediate/session-04/doc-prof/guide.md',
+    'canonical/en/intermediate/session-04/doc-prof/guide.html',
+    'canonical/en/intermediate/session-04/slides/slides.md',
+    'canonical/en/intermediate/session-04/slides/slides.html',
+    'canonical/en/intermediate/session-04/exercises/exercises.md',
+    'canonical/en/intermediate/session-04/exercises/exercises.html',
+    'canonical/en/intermediate/session-04/quiz/quiz.md',
+    'canonical/en/intermediate/session-04/quiz/quiz.html',
+    'canonical/en/intermediate/session-04/webpage/index.html',
+  ];
+  const badPatterns = [
+    /PREDICTE/i,
+    /For what \?/i,
+    /lossyly|exam\.The|dissertation exam/i,
+    /index finger/i,
+    /Fixed commented/i,
+    /Vectorial/i,
+    /Showing the color/i,
+    /has never been taken/i,
+    /\bRECOVERED\b/i,
+    /Combien de jours|Quel est le plafond|Que corrige|Quelle est la politique/i,
+  ];
+  for (const relativePath of englishSurfaces) {
+    const text = read(relativePath);
+    for (const pattern of badPatterns) assert.doesNotMatch(text, pattern, `${relativePath} retains ${pattern}`);
+  }
+
+  const page = read('canonical/en/intermediate/session-04/webpage/index.html');
+  const presetValues = [...page.matchAll(/<button class="preset" data-q="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(presetValues, [
+    'How many days of telework per week?',
+    'What is the reimbursement ceiling for a hotel abroad?',
+    'What does version 12.3 fix?',
+    'How many days of paternity leave?',
+    'What is the pricing policy for NGOs?',
+  ]);
+  for (const value of presetValues) assert.doesNotMatch(value, /[àâçéèêëîïôùûüÿœ]|\b(?:Combien|Quel|Quelle|télétravail|étranger|corrige|congé)\b/i);
+});
+
+test('English robust-RAG page declares one complete cascade and no duplicates', () => {
+  const page = read('canonical/en/intermediate/session-04/webpage/index.html');
+  assert.equal((page.match(/data-tab="robust"/g) || []).length, 1);
+  assert.equal((page.match(/id="tab-robust"/g) || []).length, 1);
+  assert.equal((page.match(/id="robustQuery"/g) || []).length, 1);
+  assert.equal((page.match(/id="robustRun"/g) || []).length, 1);
+  assert.deepEqual([...page.matchAll(/<div class="robust-stage" data-stage="([^"]+)"/g)].map(match => match[1]), [
+    'rewrite', 'retrieve', 'rerank', 'gate',
+  ]);
+  assert.match(page, /Multi-query, HyDE, and reranking add latency and cost/i);
+  assert.match(page, /annotated evaluation set/i);
 });
 
 test('Session 4 no longer promises a nonexistent RAG-focused Session 5', () => {

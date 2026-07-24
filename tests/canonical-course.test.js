@@ -195,3 +195,47 @@ test('immutable French course bytes match the approved baseline manifest', () =>
     assert.equal(actual, expected, relativePath);
   }
 });
+
+test('French baseline changes require a reviewed path approval manifest', () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/french-baseline-approvals.json'), 'utf8'));
+  assert.equal(manifest.schema, 1);
+  assert.match(manifest.baseRef, /^[a-f0-9]{40}$/);
+  assert.match(manifest.review?.taskId || '', /^t_[a-f0-9]{8}$/);
+  assert.ok(manifest.review?.reviewedSource, 'manifest must record the reviewed source contract');
+
+  const approved = new Map();
+  for (const entry of manifest.approvedFrenchPaths || []) {
+    assert.match(entry.path, /^(?:beginner|intermediate|advanced)\/session-\d{2}\//, `invalid approved path: ${entry.path}`);
+    assert.match(entry.sha256, /^[a-f0-9]{64}$/);
+    assert.ok(entry.reason && entry.reason.length >= 20, `missing approval reason for ${entry.path}`);
+    assert.equal(approved.has(entry.path), false, `duplicate approval entry: ${entry.path}`);
+    approved.set(entry.path, entry.sha256);
+  }
+
+  const baseline = fs.readFileSync(path.join(ROOT, 'tests/fixtures/french-baseline.sha256'), 'utf8').trim().split('\n');
+  const baselineRows = new Map(baseline.map(line => {
+    const [, expected, relativePath] = line.match(/^([a-f0-9]{64})\s+(.+)$/);
+    return [relativePath, expected];
+  }));
+  const changedFrenchPaths = [];
+  for (const [relativePath, expected] of baselineRows) {
+    const base = require('node:child_process').spawnSync(
+      'git', ['show', `${manifest.baseRef}:${relativePath}`], { cwd: ROOT, encoding: 'buffer' },
+    );
+    if (base.status !== 0) {
+      changedFrenchPaths.push(relativePath);
+      continue;
+    }
+    const baseHash = crypto.createHash('sha256').update(base.stdout).digest('hex');
+    if (baseHash !== expected) changedFrenchPaths.push(relativePath);
+  }
+
+  assert.deepEqual(
+    changedFrenchPaths.sort(),
+    [...approved.keys()].sort(),
+    'every French byte change versus the manifest base must be explicitly reviewed by path',
+  );
+  for (const relativePath of changedFrenchPaths) {
+    assert.equal(approved.get(relativePath), baselineRows.get(relativePath), `${relativePath} approval hash does not match baseline`);
+  }
+});

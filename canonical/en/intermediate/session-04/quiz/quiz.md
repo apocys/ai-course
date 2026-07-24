@@ -9,10 +9,10 @@ Reminder: RAG = *Retrieval-Augmented Generation*: retrieve relevant evidence bef
 
 **Q1.** Which of the following statements about knowledge of an LLM (Large Language Model) used **without** RAG is FALSE?
 
-- A. His knowledge ends on the cut-off date of his training.
-- B. He has never seen your company's internal documents.
-- C. He stores his knowledge in a compressed manner and with losses in its weight.
-- D. He can recite verbatim any public document of his training.
+- A. Its knowledge ends at the training cut-off date.
+- B. It has never seen your company's internal documents.
+- C. It stores knowledge in compressed, lossy model weights.
+- D. It can recite verbatim any public document from its training data.
 
 **Q2.** The central analogy of the RAG seen in class is:
 
@@ -44,7 +44,7 @@ Reminder: RAG = *Retrieval-Augmented Generation*: retrieve relevant evidence bef
 
 **Q6.** Why do we add an **overlap** between consecutive chunks?
 
-- A. To artificially increase the size of the index finger.
+- A. To artificially increase the size of the index.
 - B. To prevent information straddling a cutting boundary from being lost or cut in two.
 - C. So that the model generates longer answers.
 - D. To compress documents.
@@ -61,7 +61,7 @@ Reminder: RAG = *Retrieval-Augmented Generation*: retrieve relevant evidence bef
 - A. The generation model is too small; you need a larger model.
 - B. Exact codes have little semantic content: their embedding does not distinguish them well. Solution: hybrid search, combining vectors and keyword search.
 - C. The context window is saturated; it must be emptied.
--D.The code is too new for embedding; the model must be retrained.
+- D. The code is too new for embedding; the model must be retrained.
 
 **Q9.** Your RAG answers next to the question. You inspect and see that the retrieved chunks are off-topic. The correct diagnosis is:
 
@@ -86,11 +86,11 @@ Reminder: RAG = *Retrieval-Augmented Generation*: retrieve relevant evidence bef
 
 ---
 
-## Fixed commented
+## Answer key with comments
 
 **Q1 — D.** Knowledge is stored *lossy* (lossy): the model retains the general idea, not the exact text — like you after a book read ten years ago. A, B, C are precisely the three limits seen in progress (fixed, public, with losses).
 
-**Q2 — B.** The LLM alone takes the memory exam; the RAG authorizes him to bring the correct documents. We do not replace the model (C) and we do not re-train it (D): we enrich its prompt at the time of the question.
+**Q2 — B.** The LLM alone takes the closed-book exam; RAG lets it bring the correct documents. We do not replace the model (C) and we do not re-train it (D): we enrich its prompt at question time.
 
 **Q3 — B.** Ingestion: cut → vectorize each chunk (the meaning becomes geometry, see Session 1) → index the vectors. Answer D describes the *request* pipeline, not ingestion.
 

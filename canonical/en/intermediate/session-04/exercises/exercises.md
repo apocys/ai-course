@@ -41,9 +41,9 @@ You must ingest the following document into an enterprise RAG system. Your job: 
 
 1. **Propose a division** into chunks. For each chunk: indicate its content (by section or paragraph numbers) and its approximate size.
 2. **Justify**: why these borders and not others?
-3. **The scale table**: what do you do? For what ?
-4. **Metadata**: list at least 4 metadata that you would attach to each chunk, and give a concrete use for each (filtering, citation, security, etc.).
-5. **Trick question**: a user asks “what is the ceiling for a hotel in Berlin?” ". What chunk(s) should be released? Does your cutting allow it?
+3. **The reimbursement table**: what do you do with it, and why?
+4. **Metadata**: list at least 4 metadata fields that you would attach to each chunk, and give a concrete use for each (filtering, citation, security, etc.).
+5. **Trick question**: a user asks, “what is the ceiling for a hotel in Berlin?” Which chunk(s) should be retrieved? Does your chunking strategy allow that?
 
 ### Indicative correction
 
@@ -53,9 +53,9 @@ You must ingest the following document into an enterprise RAG system. Your job: 
 - Chunk C: Section 3 (special cases / customer invitations) — separate subject, ~90 tokens ⚠.
 - Chunk D: Section 4 (contact) — very short; acceptable to merge it with chunk C or keep it alone with good metadata. Both answers are valid.
 2. **Rationale:** cut out of the **structure** (the section titles), never in the middle of a sentence; each chunk is self-contained — understandable without reading the others. The document is short: there is no need to aim for 800 tokens, we favor unity of meaning.
-3.**Table: never cut.** A line “130 € / night | Nominative invoice” separated from its header and the “Type of expense” column is unusable. We keep the entire table in a single chunk, with the introductory sentence. Advanced tip: prefix the chunk with a summary (“Expense reimbursement scales: meals, hotel, kilometers”).
-4. **Expected metadata:** `source` (Refund Policy v3.2) → quote in answer; `section` (1, 2, 3, 4) → precise quote; `date` (March 2026) → filtering of outdated versions; `version` (3.2) → detection of duplicates between versions; `niveau_acces` (all employees) → security filtering upon retrieval; `type` (internal policy / HR-finance) → thematic filtering.
-5. **“Hotel in Berlin”** must output chunk B (scales, line “Hotel (foreign): €180”). Trap: “Berlin” does not appear anywhere in the document – ​​it is the embedding which must bring “Berlin” closer to “foreign”. If the table has been cut out of context, the retrieval fails. This is exactly the kind of case that warrants keeping table + context together.
+3. **Table: never cut it.** A line like “130 € / night | Named invoice” is unusable when separated from the header and the “Fee Type” column. Keep the whole table in one chunk with its introductory sentence. Advanced tip: prefix the chunk with a short summary such as “Expense reimbursement scales: meals, hotels, mileage.”
+4. **Expected metadata:** `source` (Reimbursement Policy v3.2) → citation in the answer; `section` (1, 2, 3, 4) → precise citation; `date` (March 2026) → filter out outdated versions; `version` (3.2) → detect duplicates across versions; `access_level` (all employees) → security filtering at retrieval; `type` (internal policy / HR-finance) → topical filtering.
+5. **“Hotel in Berlin”** should retrieve chunk B (scales, line “Hotel (foreign): €180”). Trap: “Berlin” does not appear in the document. The embedding must bring “Berlin” close enough to “foreign”. If the table has been cut away from its context, retrieval fails. This case justifies keeping the table and context together.
 
 ---
 
@@ -73,7 +73,7 @@ You are the team responsible for designing “AssistDoc”, an internal customer
 - **80 dated release notes** (changelogs), some of which contradict old product sheets;
 - **1 error code base**: 600 codes of the type `ERR-4471` with their explanation.
 
-Support agents will ask questions like: *“The customer has error ERR-4471 on version 12.3, what should I do?” »* or *“Is the export module compatible with SSO? »* (SSO = *Single Sign-On*, single authentication).
+Support agents will ask questions like: *“The customer has error ERR-4471 on version 12.3, what should I do?”* or *“Is the export module compatible with SSO?”* (SSO = *Single Sign-On*, single authentication).
 
 ### Your mission — design the pipeline by responding to the 6 components
 
@@ -83,9 +83,11 @@ Support agents will ask questions like: *“The customer has error ERR-4471 on v
 
 **Part 3 — Metadata.** Define the metadata schema: which fields, and for what use (filtering, citation, management of contradictions between changelogs and old files)?
 
-**Section 4 — Query.** Draw the query pipeline (inline) for the question *“The client has error ERR-4471 on version 12.3, what should I do?” »*. Why is a **purely vector** search likely to fail on this specific question? What do you suggest?
+**Part 4 — Query.** Draw the query pipeline (online) for the question *“The customer has error ERR-4471 on version 12.3, what should I do?”* Why is a **purely vector** search likely to fail on this specific question? What do you suggest?
 
-**Part 5 — Framing the prompt.** Write the system instruction you would give to the model at build time (3–5 lines), including: restriction to provided context, requirement for quotes, and behavior in case of no response.**Part 6 — Test plan.** Propose 3 test questions that would each check a different risk (one for exact codes, one for version contradictions, one for absence of information).
+**Part 5 — Prompt framing.** Write the system instruction you would give to the model at generation time (3–5 lines), including: restriction to provided context, citation requirement, and behavior when the answer is absent.
+
+**Part 6 — Test plan.** Propose 3 test questions that each check a different risk (one for exact codes, one for version contradictions, one for absence of information).
 
 ### Indicative correction
 
@@ -104,12 +106,12 @@ Support agents will ask questions like: *“The customer has error ERR-4471 on v
 **Part 4.** Question → embedding → top-k vector search **+ keyword search** on `ERR-4471` (and metadata filter `version_produit`) → merging results → assembly of the prompt → generation. Pure vector risk: `ERR-4471` is an arbitrary string without semantic content; its embedding is almost indistinguishable from that of `ERR-4472`. Lexical (exact) search finds the right code for sure → **hybrid search** essential here.
 
 **Part 5.** Expected example:
-> “You are the customer support assistant. Answer **only** from the excerpts provided below. Always cite the source of each statement (document name and section). If the excerpts do not contain the answer, respond: "I cannot find this information in the documentation provided" and suggest rephrasing or checking the source document. In the event of a contradiction between two extracts, favor the most recent one and report the contradiction. »
+> “You are the customer support assistant. Answer **only** from the excerpts provided below. Always cite the source of each statement (document name and section). If the excerpts do not contain the answer, respond: "I cannot find this information in the documentation provided" and suggest rephrasing or checking the source document. If two excerpts contradict each other, favor the most recent one and report the contradiction.”
 
 **Part 6.** Examples:
-1. *Exact code*: “What does ERR-4471 mean?” » → verifies that the hybrid finds the correct code (and not ERR-4417).
-2. *Contradiction*: “Is the export module SSO compatible? » when a 2024 file says no and the 12.2 changelog says yes → checks the priority to the most recent and the reporting.
-3.*Absence*: “What is the pricing policy for NGOs? » (absent from the corpus) → verifies the **elegant refusal** instead of an invention.
+1. *Exact code*: “What does ERR-4471 mean?” → verifies that hybrid search finds the correct code (and not ERR-4417).
+2. *Contradiction*: “Is the export module SSO compatible?” when a 2024 file says no and the 12.2 changelog says yes → checks priority to the most recent source and explicit contradiction reporting.
+3. *Absence*: “What is the pricing policy for NGOs?” (absent from the corpus) → verifies **honest refusal** instead of invention.
 
 ---
 
@@ -123,25 +125,25 @@ You audit the internal RAG of a company. For each incident below, you are given:
 
 ### Incident A
 
-- **Question:** “What is the withdrawal period for a contract signed online? »
+- **Question:** “What is the withdrawal period for a contract signed online?”
 - **Chunks retrieved:** [1] electronic signature procedure; [2] archiving of contracts; [3] commercial follow-up email template.
-- **Answer:** “The withdrawal period is 14 days. » *(exact in French law, but absent from chunks)*
+- **Answer:** “The withdrawal period is 14 days.” *(exact in French law, but absent from chunks)*
 
 ### Incident B
 
-- **Question:** “What is the escalation procedure for incident P1? »
+- **Question:** “What is the escalation procedure for incident P1?”
 - **Chunks retrieved:** [1] definition of priorities P1–P4; [2] complete P1 escalation procedure; [3] on-call directory.
-- **Answer:** “In the event of P1, notify your manager within 4 hours. » *(chunk 2 says: within 15 minutes, on-call, not the manager)*
+- **Answer:** “In the event of P1, notify your manager within 4 hours.” *(chunk 2 says: within 15 minutes, on-call, not the manager)*
 
 ### Incident C
 
-- **Question:** “How many days of paternity leave with us in 2026? »
+- **Question:** “How many days of paternity leave with us in 2026?”
 - **Chunks retrieved:** [1] leave agreement 2022 (28 days); [2] intranet page 2021; [3] HR FAQ 2022.
-- **Answer:** “28 days, according to the leave agreement. » *(a 2025 amendment increases the leave to 32 days; it has never been taken)*
+- **Answer:** “28 days, according to the leave agreement.” *(a 2025 amendment increases the leave to 32 days, but it has never been ingested)*
 
 ### Incident D
 
-- **Question:** “Does the AlphaSync product support the ISO 27001 standard? » (ISO = International Organization for Standardization)
+- **Question:** “Does the AlphaSync product support the ISO 27001 standard?” (ISO = International Organization for Standardization)
 - **Chunks retrieved:** [1] AlphaSync file — security; [2] BetaSync sheet — certifications (mentions ISO 27001); [3] generic press release.
 - **Answer:** “Yes, AlphaSync is ISO 27001 certified.” *(BetaSync is)*
 
@@ -157,7 +159,9 @@ You audit the internal RAG of a company. For each incident below, you are given:
 
 **Incident B — Failed generation.** The retrieval worked perfectly (chunk 2 contains the correct procedure); the model was poorly rendered. This is the rarest case but it does exist. Corrections: strengthen the prompt (require textual citation of the procedure), test a more capable model, reduce noise in the context (was chunk 3 useful?).
 
-**Incident C — Failed retrieval: missing document.** The model correctly used the provided chunks — which were all out of date. No model can find an endorsement that has never been ingested. Fixes: index update process (re-ingestion with each new agreement); metadata `date` + favor recent documents; alert on the age of the cited sources.**Incident D — Partially failed retrieval + faulty generation.** The retrieval mixed two products (BetaSync chunk retrieved for an AlphaSync issue) and the model merged the information without distinguishing the sources. Corrections: metadata `produit` + filtering on retrieval; generation instruction requiring attribution of each statement to its source; non-confusion test between products with similar names.
+**Incident C — Failed retrieval: missing document.** The model correctly used the provided chunks, but they were all out of date. No model can find an amendment that has never been ingested. Fixes: update the index process (re-ingest after each new agreement); use metadata `date` and favor recent documents; alert on the age of cited sources.
+
+**Incident D — Partially failed retrieval + faulty generation.** The retrieval mixed two products (a BetaSync chunk retrieved for an AlphaSync question), and the model merged the information without distinguishing the sources. Corrections: metadata `product` + filtering at retrieval; generation instruction requiring attribution for each statement; non-confusion test between products with similar names.
 
 **Expected summary:** before blaming the model, **always inspect the retrieved chunks**. RAG debugging starts with retrieval: are the right documents indexed, well chunked, correctly filtered, and actually retrieved?
 

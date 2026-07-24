@@ -138,9 +138,9 @@ For any questions: accounting department, <a href="mailto:accounts@example.fr">a
 <ol>
 <li><strong>Propose a division</strong> into chunks. For each chunk: indicate its content (by section or paragraph numbers) and its approximate size.</li>
 <li><strong>Justify</strong>: why these borders and not others?</li>
-<li><strong>The scale table</strong>: what do you do? For what ?</li>
-<li><strong>Metadata</strong>: list at least 4 metadata that you would attach to each chunk, and give a concrete use for each (filtering, citation, security, etc.).</li>
-<li><strong>Trick question</strong>: a user asks “what is the ceiling for a hotel in Berlin?” &quot;. What chunk(s) should be released? Does your cutting allow it?</li>
+<li><strong>The reimbursement table</strong>: what do you do with it, and why?</li>
+<li><strong>Metadata</strong>: list at least 4 metadata fields that you would attach to each chunk, and give a concrete use for each (filtering, citation, security, etc.).</li>
+<li><strong>Trick question</strong>: a user asks, “what is the ceiling for a hotel in Berlin?” Which chunk(s) should be retrieved? Does your chunking strategy allow that?</li>
 </ol>
 <h3>Indicative correction</h3>
 <ol>
@@ -170,13 +170,14 @@ For any questions: accounting department, <a href="mailto:accounts@example.fr">a
 <li><strong>80 dated release notes</strong> (changelogs), some of which contradict old product sheets;</li>
 <li><strong>1 error code base</strong>: 600 codes of the type <code>ERR-4471</code> with their explanation.</li>
 </ul>
-<p>Support agents will ask questions like: <em>“The customer has error ERR-4471 on version 12.3, what should I do?” »</em> or <em>“Is the export module compatible with SSO? »</em> (SSO = <em>Single Sign-On</em>, single authentication).</p>
+<p>Support agents will ask questions like: <em>“The customer has error ERR-4471 on version 12.3, what should I do?”</em> or <em>“Is the export module compatible with SSO?”</em> (SSO = <em>Single Sign-On</em>, single authentication).</p>
 <h3>Your mission — design the pipeline by responding to the 6 components</h3>
 <p><strong>Part 1 — Ingestion.</strong> Draw the (offline) ingestion pipeline from end to end: which steps, in what order, for which documents?</p>
 <p><strong>Part 2 — Differentiated Chunking.</strong> The same division for the 5 types of documents would be an error. Propose a strategy <strong>by document type</strong> (size, borders, case of tables, case of question/answer tickets, case of error codes).</p>
 <p><strong>Part 3 — Metadata.</strong> Define the metadata schema: which fields, and for what use (filtering, citation, management of contradictions between changelogs and old files)?</p>
-<p><strong>Section 4 — Query.</strong> Draw the query pipeline (inline) for the question <em>“The client has error ERR-4471 on version 12.3, what should I do?” »</em>. Why is a <strong>purely vector</strong> search likely to fail on this specific question? What do you suggest?</p>
-<p><strong>Part 5 — Framing the prompt.</strong> Write the system instruction you would give to the model at build time (3–5 lines), including: restriction to provided context, requirement for quotes, and behavior in case of no response.<strong>Part 6 — Test plan.</strong> Propose 3 test questions that would each check a different risk (one for exact codes, one for version contradictions, one for absence of information).</p>
+<p><strong>Part 4 — Query.</strong> Draw the query pipeline (online) for the question <em>“The customer has error ERR-4471 on version 12.3, what should I do?”</em>. Why is a <strong>purely vector</strong> search likely to fail on this specific question? What do you suggest?</p>
+<p><strong>Part 5 — Prompt framing.</strong> Write the system instruction you would give to the model at generation time (3–5 lines), including: restriction to provided context, citation requirement, and behavior when the answer is absent.</p>
+<p><strong>Part 6 — Test plan.</strong> Propose 3 test questions that each check a different risk (one for exact codes, one for version contradictions, one for absence of information).</p>
 <h3>Indicative correction</h3>
 <p><strong>Part 1.</strong> Collection → conversion into clean text (PDF → text, retaining the structure of titles and tables) → division into chunks according to the strategy of part 2 → attachment of metadata → calculation of the embedding of each chunk (the meaning becomes geometry) → indexing in the vector base + lexical index (keywords) in parallel. Scheduled re-ingest for each new release note.</p>
 <p><strong>Part 2.</strong></p>
@@ -192,13 +193,13 @@ For any questions: accounting department, <a href="mailto:accounts@example.fr">a
 <p><strong>Part 4.</strong> Question → embedding → top-k vector search <strong>+ keyword search</strong> on <code>ERR-4471</code> (and metadata filter <code>version_produit</code>) → merging results → assembly of the prompt → generation. Pure vector risk: <code>ERR-4471</code> is an arbitrary string without semantic content; its embedding is almost indistinguishable from that of <code>ERR-4472</code>. Lexical (exact) search finds the right code for sure → <strong>hybrid search</strong> essential here.</p>
 <p><strong>Part 5.</strong> Expected example:</p>
 <blockquote>
-<p>“You are the customer support assistant. Answer <strong>only</strong> from the excerpts provided below. Always cite the source of each statement (document name and section). If the excerpts do not contain the answer, respond: “I cannot find this information in the documentation provided” and suggest rephrasing or checking the source document. In the event of a contradiction between two extracts, favor the most recent one and report the contradiction. »</p>
+<p>“You are the customer support assistant. Answer <strong>only</strong> from the excerpts provided below. Always cite the source of each statement (document name and section). If the excerpts do not contain the answer, respond: “I cannot find this information in the documentation provided” and suggest rephrasing or checking the source document. If two excerpts contradict each other, favor the most recent one and report the contradiction.”</p>
 </blockquote>
 <p><strong>Part 6.</strong> Examples:</p>
 <ol>
-<li><em>Exact code</em>: “What does ERR-4471 mean?” » → verifies that the hybrid finds the correct code (and not ERR-4417).</li>
-<li><em>Contradiction</em>: “Is the export module SSO compatible? » when a 2024 file says no and the 12.2 changelog says yes → checks the priority to the most recent and the reporting.
-3.<em>Absence</em>: “What is the pricing policy for NGOs? » (absent from the corpus) → verifies the <strong>elegant refusal</strong> instead of an invention.</li>
+<li><em>Exact code</em>: “What does ERR-4471 mean?” → verifies that hybrid search finds the correct code (and not ERR-4417).</li>
+<li><em>Contradiction</em>: “Is the export module SSO compatible?” when a 2024 file says no and the 12.2 changelog says yes → checks priority to the most recent source and explicit contradiction reporting.</li>
+<li><em>Absence</em>: “What is the pricing policy for NGOs?” (absent from the corpus) → verifies <strong>honest refusal</strong> instead of invention.</li>
 </ol>
 <hr>
 <h2>Exercise 3 — Autopsy of a failed RAG</h2>
@@ -207,25 +208,25 @@ For any questions: accounting department, <a href="mailto:accounts@example.fr">a
 <p>You audit the internal RAG of a company. For each incident below, you are given: the question, the chunks retrieved (summaries), and the response generated. <strong>Diagnose: is the fault in the retrieval or in the generation? What to correct?</strong></p>
 <h3>Incident A</h3>
 <ul>
-<li><strong>Question:</strong> “What is the withdrawal period for a contract signed online? »</li>
+<li><strong>Question:</strong> “What is the withdrawal period for a contract signed online?”</li>
 <li><strong>Chunks retrieved:</strong> [1] electronic signature procedure; [2] archiving of contracts; [3] commercial follow-up email template.</li>
-<li><strong>Answer:</strong> “The withdrawal period is 14 days. » <em>(exact in French law, but absent from chunks)</em></li>
+<li><strong>Answer:</strong> “The withdrawal period is 14 days.” <em>(exact in French law, but absent from chunks)</em></li>
 </ul>
 <h3>Incident B</h3>
 <ul>
-<li><strong>Question:</strong> “What is the escalation procedure for incident P1? »</li>
+<li><strong>Question:</strong> “What is the escalation procedure for incident P1?”</li>
 <li><strong>Chunks retrieved:</strong> [1] definition of priorities P1–P4; [2] complete P1 escalation procedure; [3] on-call directory.</li>
-<li><strong>Answer:</strong> “In the event of P1, notify your manager within 4 hours. » <em>(chunk 2 says: within 15 minutes, on-call, not the manager)</em></li>
+<li><strong>Answer:</strong> “In the event of P1, notify your manager within 4 hours.” <em>(chunk 2 says: within 15 minutes, on-call, not the manager)</em></li>
 </ul>
 <h3>Incident C</h3>
 <ul>
-<li><strong>Question:</strong> “How many days of paternity leave with us in 2026? »</li>
+<li><strong>Question:</strong> “How many days of paternity leave with us in 2026?”</li>
 <li><strong>Chunks retrieved:</strong> [1] leave agreement 2022 (28 days); [2] intranet page 2021; [3] HR FAQ 2022.</li>
-<li><strong>Answer:</strong> “28 days, according to the leave agreement. » <em>(a 2025 amendment increases the leave to 32 days; it has never been taken)</em></li>
+<li><strong>Answer:</strong> “28 days, according to the leave agreement.” <em>(a 2025 amendment increases the leave to 32 days, but it has never been ingested)</em></li>
 </ul>
 <h3>Incident D</h3>
 <ul>
-<li><strong>Question:</strong> “Does the AlphaSync product support the ISO 27001 standard? » (ISO = International Organization for Standardization)</li>
+<li><strong>Question:</strong> “Does the AlphaSync product support the ISO 27001 standard?” (ISO = International Organization for Standardization)</li>
 <li><strong>Chunks retrieved:</strong> [1] AlphaSync file — security; [2] BetaSync sheet — certifications (mentions ISO 27001); [3] generic press release.</li>
 <li><strong>Answer:</strong> “Yes, AlphaSync is ISO 27001 certified.” <em>(BetaSync is)</em></li>
 </ul>

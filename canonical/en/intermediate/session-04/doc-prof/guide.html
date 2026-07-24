@@ -160,16 +160,16 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </table>
 <p><strong>Trainer notes:</strong></p>
 <ul>
-<li>Open with a question to the group: <em>“If I ask a model the amount of your remaining leave, what will he say? »</em> Expected answers: he doesn’t know, or worse, he’s making it up. Both cases illustrate the problem.</li>
+<li>Open with a question to the group: <em>“If I ask a model how many leave days you have left, what will it answer?”</em> Expected answers: it does not know, or worse, it invents an answer. Both cases illustrate the problem.</li>
 <li>Hammer the <strong>three limits</strong>:</li>
 </ul>
 <ol>
 <li><strong>Fixed</strong>: knowledge stops on the training cutoff date (<em>knowledge cutoff</em>). Anything later does not exist for the model.</li>
 <li><strong>Public</strong>: the model was trained on public data. Your internal documents, contracts, procedures, tickets — never seen before.</li>
-<li><strong>Lossy</strong>: even public knowledge is stored <em>lossy</em> (lossyly compressed) in weights. Analogy: the model has “read” Wikipedia but cannot recite it word for word — like you after reading a book ten years ago.</li>
+<li><strong>Lossy</strong>: even public knowledge is stored with loss in the model weights. Analogy: the model has “read” Wikipedia, but it cannot recite it word for word, like you after reading a book ten years ago.</li>
 </ol>
 <ul>
-<li>Central analogy to install now: <strong>closed memory exam vs open book exam</strong>. The LLM alone = student who takes the dissertation exam.The RAG = we give him the right to bring the right documents.</li>
+<li>Establish the central analogy now: <strong>closed-book exam vs open-book exam</strong>. The LLM alone is a student taking an exam from memory. RAG lets that student bring the right documents.</li>
 <li>Frequent trap: participants think that <em>fine-tuning</em> (partial re-training) is the solution to inject knowledge. Note the objection on the board, come back to it at the end of block B: fine-tuning learns <em>behaviors</em> (style, format), not reliable and up-to-date <em>facts</em>; it is expensive and must be redone for each document update. The RAG updates the index in seconds.</li>
 </ul>
 <hr>
@@ -222,7 +222,7 @@ Documents → Découpage en chunks → Embedding de chaque chunk → Index vecto
 <p>REQUÊTE (en ligne, à chaque question)
 Question → Embedding de la question → Recherche des k chunks les plus proches
 → Assemblage du prompt (instruction + chunks + question) → Génération</p>
-<pre><code class="language--">- Concrete example to be given orally from start to finish: *“What is the teleworking policy for new hires? »*
+<pre><code class="language--">- Concrete example to be given orally from start to finish: *“What is the telework policy for new hires?”*
 1. The question becomes a vector.
 2. The index returns 4 chunks: two extracts from the internal regulations, an extract from the 2025 teleworking agreement, an extract from the onboarding guide.
 3. The assembled prompt: “Answer only from the following context. [4 chunks] Question: …”

@@ -46,12 +46,12 @@ At the end of the session, each participant should be able to:
 
 **Trainer notes:**
 
-- Open with a question to the group: *“If I ask a model the amount of your remaining leave, what will he say? »* Expected answers: he doesn't know, or worse, he's making it up. Both cases illustrate the problem.
+- Open with a question to the group: *“If I ask a model how many leave days you have left, what will it answer?”* Expected answers: it does not know, or worse, it invents an answer. Both cases illustrate the problem.
 - Hammer the **three limits**:
 1. **Fixed**: knowledge stops on the training cutoff date (*knowledge cutoff*). Anything later does not exist for the model.
 2. **Public**: the model was trained on public data. Your internal documents, contracts, procedures, tickets — never seen before.
-3. **Lossy**: even public knowledge is stored *lossy* (lossyly compressed) in weights. Analogy: the model has “read” Wikipedia but cannot recite it word for word — like you after reading a book ten years ago.
-- Central analogy to install now: **closed memory exam vs open book exam**. The LLM alone = student who takes the dissertation exam.The RAG = we give him the right to bring the right documents.
+3. **Lossy**: even public knowledge is stored with loss in the model weights. Analogy: the model has “read” Wikipedia, but it cannot recite it word for word, like you after reading a book ten years ago.
+- Establish the central analogy now: **closed-book exam vs open-book exam**. The LLM alone is a student taking an exam from memory. RAG lets that student bring the right documents.
 - Frequent trap: participants think that *fine-tuning* (partial re-training) is the solution to inject knowledge. Note the objection on the board, come back to it at the end of block B: fine-tuning learns *behaviors* (style, format), not reliable and up-to-date *facts*; it is expensive and must be redone for each document update. The RAG updates the index in seconds.
 
 ---
@@ -83,7 +83,7 @@ REQUÊTE (en ligne, à chaque question)
 Question → Embedding de la question → Recherche des k chunks les plus proches
         → Assemblage du prompt (instruction + chunks + question) → Génération
 ```- **Conceptual key point**: the question and the chunks live in *the same geometric space*. This is why “search for chunks close to the question” makes sense. Link explicitly to Session 1.
-- Concrete example to be given orally from start to finish: *“What is the teleworking policy for new hires? »*
+- Concrete example to be given orally from start to finish: *“What is the telework policy for new hires?”*
 1. The question becomes a vector.
 2. The index returns 4 chunks: two extracts from the internal regulations, an extract from the 2025 teleworking agreement, an extract from the onboarding guide.
 3. The assembled prompt: “Answer only from the following context. [4 chunks] Question: …”

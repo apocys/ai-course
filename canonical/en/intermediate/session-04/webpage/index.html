@@ -130,11 +130,11 @@
   <div style="margin:14px 0;">
     <input type="text" id="ragQuestion" placeholder="Ex.: How many days of teleworking per week?" />
     <div style="margin-top:8px;">
-      <button class="preset" data-q="Combien de jours de télétravail par semaine ?">Telework</button>
-      <button class="preset" data-q="Quel est le plafond de remboursement pour un hôtel à l'étranger ?">Hotel fees</button>
-      <button class="preset" data-q="Que corrige la version 12.3 ?">Version 12.3</button>
-      <button class="preset" data-q="Combien de jours de congé paternité ?">Paternity leave</button>
-      <button class="preset" data-q="Quelle est la politique tarifaire pour les ONG ?">❓ Unanswered question</button>
+      <button class="preset" data-q="How many days of telework per week?">Telework</button>
+      <button class="preset" data-q="What is the reimbursement ceiling for a hotel abroad?">Hotel fees</button>
+      <button class="preset" data-q="What does version 12.3 fix?">Version 12.3</button>
+      <button class="preset" data-q="How many days of paternity leave?">Paternity leave</button>
+      <button class="preset" data-q="What is the pricing policy for NGOs?">❓ Unanswered question</button>
     </div>
     <div style="margin-top:12px; display:flex; gap:10px;">
       <button class="action" id="ragRun">▶ Launch the pipeline</button>
@@ -317,7 +317,7 @@ document.getElementById('ragRun').addEventListener('click',()=>{
     scored.forEach(({c,s},i)=>{
       const r=i<3;
       html+=`<div class="chunk-card ${r?'retrieved':''}">
-        <div class="meta">${r?"✅ RECOVERED · ":''}${c.source} — ${c.section} · ${c.date}</div>
+        <div class="meta">${r?"✅ RETRIEVED · ":''}${c.source} — ${c.section} · ${c.date}</div>
         <div>${c.text}</div>
         <div class="simbar"><div style="width:0%" data-w="${(s*100).toFixed(0)}"></div></div>
 <span class="simscore">similarity ≈ ${s.toFixed(2)}</span>
@@ -345,7 +345,7 @@ Question: ${q}</div>`;
     steps[3].classList.add('on');
     let html;
     if(best<0.42){
-      html=`<div class="answer refuse">🚫 <b>“I cannot find this information in the documents provided. »</b><br><br>
+      html=`<div class="answer refuse">🚫 <b>“I cannot find this information in the documents provided.”</b><br><br>
 The retrieved chunks have too low a similarity: the requested information is <b> absent from the index </b>. Using the "answer only from context" instruction, the <b> model elegantly rejects </b> instead of inventing a plausible answer. <b>This rejection is a success, not a failure </b> — this is a failure mode of the <em>retrieval </em> (missing document), not of the template.</div>`;
     } else {
       const key=top[0].c.id;
@@ -412,7 +412,7 @@ function renderChunks(){
   const avg=sizes.length?Math.round(sizes.reduce((a,b)=>a+b,0)/sizes.length):0;
   document.getElementById('chunkStats').innerHTML=
     `<div class="stat"><b>${chunks.length}</b><span>chunks</span></div>
-     <div class="stat"><b>${avg}</b><span>car. en moyenne</span></div>
+     <div class="stat"><b>${avg}</b><span>avg. characters</span></div>
      <div class="stat"><b>${sizes.length?Math.min(...sizes):0}–${sizes.length?Math.max(...sizes):0}</b><span>min–max</span></div>`;
 
   document.getElementById('chunkView').innerHTML=chunks.map((c,i)=>{
@@ -422,7 +422,7 @@ function renderChunks(){
       body=`<span class="cv-overlap">${esc(c.text.slice(0,c.overlapLen))}</span>${esc(c.text.slice(c.overlapLen))}`;
     } else body=esc(c.text);
     return `<div class="cv-chunk" style="border-color:${fg};background:${bg};">
-      <div class="cv-label" style="color:${fg};">Chunk ${i+1} · ${c.text.length} car.${c.overlapLen>0?` · dont ${c.overlapLen} because. overlap`:''}</div>
+      <div class="cv-label" style="color:${fg};">Chunk ${i+1} · ${c.text.length} chars${c.overlapLen>0?` · ${c.overlapLen} chars overlap`:''}</div>
       <div style="white-space:pre-wrap;">${body}</div></div>`;
   }).join("");
 }
