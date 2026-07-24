@@ -149,6 +149,8 @@ test('English Session 4 rejects reviewed machine-translation defects and French 
     /He doesn.t know|he.s inventing|WHY can.t he know|he responds with|authorizes him|\bHAS\b|©/,
     /INGESTION \(hors ligne|REQUÊTE \(en ligne|Découpage en chunks|Index vectoriel|Génération/i,
     /absent from the index\s*\.|model elegantly rejects|Before\s*<\/em>\s*;|because\./i,
+    /up to 3 days of teleworking|condition so that|According to <b>[^<]+\([^)]*\)<\/b> :|Source :|Anchored in chunks/i,
+    /less discriminating in research|seen in progress|cut out on (?:the )?structure/i,
   ];
   for (const relativePath of englishSurfaces) {
     const text = read(relativePath);

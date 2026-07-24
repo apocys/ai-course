@@ -37,7 +37,7 @@ Reminder: RAG = *Retrieval-Augmented Generation*: retrieve relevant evidence bef
 
 **Q5.** A chunk that is much too large (for example 5,000 tokens) mainly poses what problem?
 
-- A. It mixes several subjects: its embedding becomes a fuzzy “average”, less discriminating in research.
+- A. It mixes several subjects: its embedding becomes a fuzzy “average”, less discriminating for retrieval.
 - B. It is illegal in most vector bases.
 - C. It makes the embedding model slower to train.
 - D. None: the larger the chunk, the better the retrieval.
@@ -88,7 +88,7 @@ Reminder: RAG = *Retrieval-Augmented Generation*: retrieve relevant evidence bef
 
 ## Answer key with comments
 
-**Q1 — D.** Knowledge is stored *lossy* (lossy): the model retains the general idea, not the exact text — like you after a book read ten years ago. A, B, C are precisely the three limits seen in progress (fixed, public, with losses).
+**Q1 — D.** Knowledge is stored *lossy* (lossy): the model retains the general idea, not the exact text — like you after a book read ten years ago. A, B, C are precisely the three limits covered in this session (fixed, public, with losses).
 
 **Q2 — B.** The LLM alone takes the closed-book exam; RAG lets it bring the correct documents. We do not replace the model (C) or re-train it (D): we enrich its prompt at question time.
 
@@ -96,7 +96,7 @@ Reminder: RAG = *Retrieval-Augmented Generation*: retrieve relevant evidence bef
 
 **Q4 — C.** Searching for the “k chunks closest to the question” only makes sense if everyone is in the same space. Two different embedding models produce incompatible spaces: the distances mean nothing.
 
-**Q5 — A.** A catch-all chunk has an “average” embedding that does not strongly resemble any specific question. It also wastes the context window on generation. The good range is typically 300–800 tokens ⚠, cut out on the structure.
+**Q5 — A.** A catch-all chunk has an “average” embedding that does not strongly resemble any specific question. It also wastes the context window on generation. The good range is typically 300–800 tokens ⚠. Split by structure.
 
 **Q6 — B.** Without overlap (typically 10–20% ⚠), a key phrase straddling two chunks may not be complete in either of them — therefore not found.
 

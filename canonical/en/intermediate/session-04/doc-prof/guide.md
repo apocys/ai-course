@@ -112,7 +112,7 @@ Question → Question embedding → Retrieve the k closest chunks
 - The four decisions:
 1. **Size**: typically 300 to 800 tokens ⚠ (reminder: 1 token ≈ 0.75 words in English, a little less in French ⚠). Too small = the chunk loses its context (“he” — who is that, “he”?). Too big = the chunk mixes several subjects and its embedding becomes a fuzzy average.
 2. **Overlap**: make the chunks overlap by 10 to 20% ⚠ so as not to cut information right at the border.
-3. **Cut out on structure**: titles, sections, paragraphs — never in the middle of a sentence. A chunk = ideally a unit of meaning.
+3. **Split by structure**: titles, sections, paragraphs — never in the middle of a sentence. A chunk = ideally a unit of meaning.
 4. **Whole tables**: never cut a table in two. A table row without its header is unreadable (example: “42 | 15% | yes” — what are we talking about?).
 - Analogy: divide a book into revision sheets. A good sheet is self-contained (understandable on its own), neither too short nor too long, and does not cut a conjugation table in two.
 - **Metadata**: each chunk carries a label — *source* (which document), *section*, *date*, *access level*. Three uses:

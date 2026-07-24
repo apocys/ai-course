@@ -255,7 +255,7 @@ const CORPUS = [
 ];
 
 const ANSWERS = {
-  "C1":"According to the <b>2025 Teleworking Agreement (Art. 3)</b>, you can <b>up to 3 days of teleworking per week </b>, after validation by your manager. The days must be declared in the HR tool no later than the day before. <br><span class='cite'>Sources: 2025 teleworking agreement, Art. 3 · Art. 5</span>",
+  "C1":"According to the <b>2025 Teleworking Agreement (Art. 3)</b>, you can <b>telework up to 3 days per week</b>, after validation by your manager. The days must be declared in the HR tool no later than the day before. <br><span class='cite'>Sources: 2025 teleworking agreement, Art. 3 · Art. 5</span>",
   "C3":"According to the <b>Fees policy v3.2 (§2 Scales)</b>, the ceiling for a <b> hotel abroad is €180 per night </b> (compared to €130 in France), upon presentation of a personal invoice. <br><span class='cite'>Source: Fee Policy v3.2, §2</span>",
   "C5":"According to <b> Release Note 12.3</b>, this release <b> fixes error ERR-4471</b> (SSO — Single Sign-On synchronization failure) and improves CSV export of reports. Recommended update for all 12.x customers. <br><span class='cite'>Source: Release Note 12.3, Fixes</span>",
   "C7":"According to <b>2025 leave amendment (Art. 1)</b>, paternity leave is <b>32 calendar days </b> since January 1, 2026, including 10 compulsory days at birth. ⚠ Note: the Internal Regulations (2022) still indicate 28 days, but the more recent amendment replaces it on this point. <br><span class='cite'>Sources: 2025 leave amendment, Art. 1 (priority) · Internal regulations, Ch. 4</span>",
@@ -303,7 +303,7 @@ document.getElementById('ragRun').addEventListener('click',()=>{
     steps[0].classList.add('on');
     const v=fakeVec(q);
     document.getElementById('step1body').innerHTML=
-      `<p>The question is transformed into a vector by the <b>same embedding model </b> as that used for the chunks during ingestion — condition so that question and chunks live in the same geometric space.</p>
+      `<p>The question is transformed into a vector by the <b>same embedding model</b> used for the chunks during ingestion, so the question and chunks live in the same geometric space.</p>
 <div class="vec">« ${q} »<br>→ [ ${v.map(x=>x.toFixed(3)).join(", ")} ] <span style="color:#B98">(8 dimensions displayed — in reality hundreds ⚠)</span></div>`;
   },200);
 
@@ -350,8 +350,8 @@ The retrieved chunks have too low a similarity: the requested information is <b>
     } else {
       const key=top[0].c.id;
       const canned=ANSWERS[key];
-      html=`<div class="answer">${canned || `According to <b>${top[0].c.source} (${top[0].c.section})</b> : ${top[0].c.text} <br><span class='cite'>Source : ${top[0].c.source}, ${top[0].c.section}</span>`}</div>
-<p style="margin-top:10px;font-size:.85rem;color:#4A5568;">The answer is <b>Anchored in chunks </b> and cites its sources — the user can verify. This is the open book exam.</p>`;
+      html=`<div class="answer">${canned || `According to <b>${top[0].c.source} (${top[0].c.section})</b>: ${top[0].c.text} <br><span class='cite'>Source: ${top[0].c.source}, ${top[0].c.section}</span>`}</div>
+<p style="margin-top:10px;font-size:.85rem;color:#4A5568;">The answer is <b>anchored in the retrieved chunks</b> and cites its sources — the user can verify. This is the open book exam.</p>`;
     }
     document.getElementById('step4body').innerHTML=html;
     document.getElementById('ragRun').disabled=false;

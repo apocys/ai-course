@@ -275,7 +275,7 @@ Question → Question embedding → Retrieve the k closest chunks
 <ol>
 <li><strong>Size</strong>: typically 300 to 800 tokens ⚠ (reminder: 1 token ≈ 0.75 words in English, a little less in French ⚠). Too small = the chunk loses its context (“he” — who is that, “he”?). Too big = the chunk mixes several subjects and its embedding becomes a fuzzy average.</li>
 <li><strong>Overlap</strong>: make the chunks overlap by 10 to 20% ⚠ so as not to cut information right at the border.</li>
-<li><strong>Cut out on structure</strong>: titles, sections, paragraphs — never in the middle of a sentence. A chunk = ideally a unit of meaning.</li>
+<li><strong>Split by structure</strong>: titles, sections, paragraphs — never in the middle of a sentence. A chunk = ideally a unit of meaning.</li>
 <li><strong>Whole tables</strong>: never cut a table in two. A table row without its header is unreadable (example: “42 | 15% | yes” — what are we talking about?).</li>
 </ol>
 <ul>
