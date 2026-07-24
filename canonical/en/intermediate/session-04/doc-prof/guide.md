@@ -75,14 +75,16 @@ At the end of the session, each participant should be able to:
 - **Insist on the temporal separation of the two pipelines**:
 - *Ingestion*: is done **once** (then each time the documents are updated), **offline**, without a user. This is the preparation of the library.
 - *Query*: is done **with each question**, **online**, in a few hundred milliseconds ⚠. This is the library consultation.
-- Diagram on the board (do it by hand, even if it is in the slides — the gesture helps memorize):```
-INGESTION (hors ligne, une fois)
-Documents → Découpage en chunks → Embedding de chaque chunk → Index vectoriel
+- Diagram on the board (do it by hand, even if it is in the slides — the gesture helps memorization):
+```
+INGESTION (offline, once)
+Documents → Chunking → Embedding each chunk → Vector index
 
-REQUÊTE (en ligne, à chaque question)
-Question → Embedding de la question → Recherche des k chunks les plus proches
-        → Assemblage du prompt (instruction + chunks + question) → Génération
-```- **Conceptual key point**: the question and the chunks live in *the same geometric space*. This is why “search for chunks close to the question” makes sense. Link explicitly to Session 1.
+QUERY (online, for each question)
+Question → Question embedding → Retrieve the k closest chunks
+        → Assemble the prompt (instruction + chunks + question) → Generate
+```
+- **Conceptual key point**: the question and the chunks live in *the same geometric space*. This is why “search for chunks close to the question” makes sense. Link explicitly to Session 1.
 - Concrete example to be given orally from start to finish: *“What is the telework policy for new hires?”*
 1. The question becomes a vector.
 2. The index returns 4 chunks: two extracts from the internal regulations, an extract from the 2025 teleworking agreement, an extract from the onboarding guide.

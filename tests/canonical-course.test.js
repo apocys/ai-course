@@ -7,6 +7,9 @@ const vm = require('node:vm');
 const { extractLiterals } = require('../scripts/js-literals.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
+const APPROVAL_ANCHOR_REF = '3f5fc5fc2021b6e87515624593abe7b73cee2f57';
+const APPROVAL_ANCHOR_PATH = 'tests/fixtures/french-baseline-approvals.json';
+const APPROVAL_ANCHOR_SHA256 = '53514907b0777126982fa36915fcb01a9b83e089b17de24d9fad29c955a73580';
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
 const SUPPORTS = [
   'webpage/index.html',
@@ -30,6 +33,20 @@ const ATTENTION_DEMO_LITERAL_VALUES = new Set(['et', 'est', 'elle', 'mange', 'bi
 
 function read(relativePath) {
   return fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
+}
+
+function gitShow(ref, relativePath, encoding = 'buffer') {
+  return require('node:child_process').spawnSync(
+    'git', ['show', `${ref}:${relativePath}`], { cwd: ROOT, encoding },
+  );
+}
+
+function loadReviewedFrenchBaselineApprovals() {
+  const anchor = gitShow(APPROVAL_ANCHOR_REF, APPROVAL_ANCHOR_PATH);
+  assert.equal(anchor.status, 0, `approval anchor ${APPROVAL_ANCHOR_REF}:${APPROVAL_ANCHOR_PATH} must exist`);
+  const anchorHash = crypto.createHash('sha256').update(anchor.stdout).digest('hex');
+  assert.equal(anchorHash, APPROVAL_ANCHOR_SHA256, 'reviewed approval-anchor bytes changed unexpectedly');
+  return JSON.parse(anchor.stdout.toString('utf8'));
 }
 
 function sessionPaths(root) {
@@ -196,8 +213,14 @@ test('immutable French course bytes match the approved baseline manifest', () =>
   }
 });
 
+test('French baseline approval authority is anchored to the reviewed prior commit', () => {
+  const manifest = loadReviewedFrenchBaselineApprovals();
+  assert.equal(manifest.review?.taskId, 't_56395c1a');
+  assert.equal(manifest.approvedFrenchPaths.length, 10);
+});
+
 test('French baseline changes require a reviewed path approval manifest', () => {
-  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/french-baseline-approvals.json'), 'utf8'));
+  const manifest = loadReviewedFrenchBaselineApprovals();
   assert.equal(manifest.schema, 1);
   assert.match(manifest.baseRef, /^[a-f0-9]{40}$/);
   assert.match(manifest.review?.taskId || '', /^t_[a-f0-9]{8}$/);
@@ -219,9 +242,7 @@ test('French baseline changes require a reviewed path approval manifest', () => 
   }));
   const changedFrenchPaths = [];
   for (const [relativePath, expected] of baselineRows) {
-    const base = require('node:child_process').spawnSync(
-      'git', ['show', `${manifest.baseRef}:${relativePath}`], { cwd: ROOT, encoding: 'buffer' },
-    );
+    const base = gitShow(manifest.baseRef, relativePath);
     if (base.status !== 0) {
       changedFrenchPaths.push(relativePath);
       continue;

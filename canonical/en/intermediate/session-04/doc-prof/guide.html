@@ -215,138 +215,219 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li><strong>Insist on the temporal separation of the two pipelines</strong>:</li>
 <li><em>Ingestion</em>: is done <strong>once</strong> (then each time the documents are updated), <strong>offline</strong>, without a user. This is the preparation of the library.</li>
 <li><em>Query</em>: is done <strong>with each question</strong>, <strong>online</strong>, in a few hundred milliseconds ⚠. This is the library consultation.</li>
-<li>Diagram on the board (do it by hand, even if it is in the slides — the gesture helps memorize):```
-INGESTION (hors ligne, une fois)
-Documents → Découpage en chunks → Embedding de chaque chunk → Index vectoriel</li>
+<li>Diagram on the board (do it by hand, even if it is in the slides — the gesture helps memorization):</li>
 </ul>
-<p>REQUÊTE (en ligne, à chaque question)
-Question → Embedding de la question → Recherche des k chunks les plus proches
-→ Assemblage du prompt (instruction + chunks + question) → Génération</p>
-<pre><code class="language--">- Concrete example to be given orally from start to finish: *“What is the telework policy for new hires?”*
-1. The question becomes a vector.
-2. The index returns 4 chunks: two extracts from the internal regulations, an extract from the 2025 teleworking agreement, an extract from the onboarding guide.
-3. The assembled prompt: “Answer only from the following context. [4 chunks] Question: …”
-4. The model generates a response citing the telework agreement.
-- **Demo** (5 min): project `webpage/index.html`, “Pipeline simulator” tab. Type a question, go through the 4 steps one by one. Ask the group to predict which chunks will come out before clicking.
+<pre><code>INGESTION (offline, once)
+Documents → Chunking → Embedding each chunk → Vector index
 
----
-
-### Break (0:55 → 1:05, 10 min)
-
----
-
-### Block C — Chunking decisions and metadata (1:05 → 1:30, 25 min)
-
-| Time | Activity | Slides |
-|---|---|---|
-| 1:05–1:15 | Chunking: size, overlap, structure, tables | 18–21 |
-| 1:15–1:20 | Metadata: source, section, date, access level | 22 |
-| 1:20–1:30 | Exercise 1 in pairs: strategy for cutting up a real document | — |
-
-**Trainer notes:**
-
-- **Chunking is the #1 quality lever of a RAG.** Tell it like it is.
-- The four decisions:
-1. **Size**: typically 300 to 800 tokens ⚠ (reminder: 1 token ≈ 0.75 words in English, a little less in French ⚠). Too small = the chunk loses its context (“he” — who is that, “he”?). Too big = the chunk mixes several subjects and its embedding becomes a fuzzy average.
-2. **Overlap**: make the chunks overlap by 10 to 20% ⚠ so as not to cut information right at the border.
-3. **Cut out on structure**: titles, sections, paragraphs — never in the middle of a sentence. A chunk = ideally a unit of meaning.
-4. **Whole tables**: never cut a table in two. A table row without its header is unreadable (example: “42 | 15% | yes” — what are we talking about?).
-- Analogy: divide a book into revision sheets. A good sheet is self-contained (understandable on its own), neither too short nor too long, and does not cut a conjugation table in two.
-- **Metadata**: each chunk carries a label — *source* (which document), *section*, *date*, *access level*. Three uses:
-- **Filtering** before searching: “only search in HR documents after 2024”.
-- **Citations**: The answer can point to the source document — essential for trust and verification.
-- **Security**: a salesperson must not retrieve chunks from the payroll file. The filter by access level is done **at retrieval**, not after generation.
-- **Exercise 1** (10 min, pairs): see exercise sheet. Distribute the extract of the document provided. Circulate between pairs. Express debrief: 2 pairs present their division, compare the choices on the integrated table.
-
----
-
-### Block D — Hybrid search, robust RAG, and failure modes (1:30 → 1:50, 20 min)
-
-| Time | Activity | Slides |
-|---|---|---|
-| 1:30–1:35 | Hybrid search: vectors + keywords | 23–24 |
-| 1:35–1:44 | Robust-RAG intervention ladder + interactive cascade | 25–29 |
-| 1:44–1:49 | Diagnosis, evidence gate, and refusal | 30–33 |
-| 1:49–1:50 | Decide: answer, reformulate, or refuse | 33 |
-
-**Trainer notes:**
-
-- **Hybrid search:** embeddings capture meaning but can miss exact strings. `REF-2024-8812` carries little semantic meaning; BM25 retrieves it exactly. Merge vector and lexical candidates before ranking.
-- **Intervention ladder—do not enable everything by default:**
-  1. *Multi-query:* produce 2–4 reformulations, retrieve for each, then merge and deduplicate.
-  2. *HyDE* (*Hypothetical Document Embeddings*): generate a hypothetical document and use its embedding as a retrieval probe. It is **never evidence**.
-  3. *Broad retrieval:* optimize recall so useful evidence is not discarded too early.
-  4. *Reranking:* a **cross-encoder** reads each question–chunk pair and reranks candidates only. It is slower and more expensive than the first-stage bi-encoder.
-  5. *Evidence gate:* answer only when authorized, current, non-contradictory passages support the response; otherwise reformulate or refuse.
-- **Measure before adding:** compare variants on the same annotated **evaluation set**. Track retrieval recall/precision, citation support, correct refusal, **latency**, and **cost**. A model's self-score is not external evidence.
-- **Privacy:** web search creates a new data boundary. Never send confidential queries or excerpts to an external service without an explicit policy, filtering, and authorization.
-- **Diagnosis:** inspect retrieved chunks before blaming generation. If the document is absent from the index, multi-query, HyDE, and reranking cannot recreate it.
-- **Honest refusal:** “I cannot find this information in the supplied documents” is expected when the evidence gate remains closed.
-
----
-
-### Block E — Quiz, summary, and exit tickets (1:50 → 2:00, 10 min)
-
-| Time | Activity |
-|---|---|
-| 1:50–1:57 | Quiz: 11 multiple-choice questions |
-| 1:57–1:59 | Summary: six ideas to retain |
-| 1:59–2:00 | Exit tickets |
-
-**Six ideas to retain:**
-1. LLM memory is frozen, public, and lossy; RAG creates an open-book exam.
-2. Two pipelines: offline ingestion and online query.
-3. Chunking is the first lever: overlap, structural boundaries, and whole tables.
-4. Hybrid search combines vectors for meaning with keywords for exact strings.
-5. Robust RAG means reformulate → retrieve broadly → rerank → gate on evidence.
-6. When RAG fails, inspect the chunks first, then answer or refuse.
-
----
-
-## 4. Exit tickets (six questions)
-
-Give each learner one rotating question. Answers should fit in one or two sentences.
-
-**Ticket 1.** Name the three limits of a language model's knowledge without RAG.
-*Expected: frozen at the training cutoff, limited to training data, and stored lossily in weights.*
-
-**Ticket 2.** How do ingestion and query pipelines differ?
-*Expected: ingestion prepares the index offline; the query pipeline runs for each user request.*
-
-**Ticket 3.** Why should a table not be split during chunking?
-*Expected: a row without its headers loses meaning.*
-
-**Ticket 4.** A RAG answer is wrong. What is your first diagnostic action?
-*Expected: inspect the retrieved chunks and confirm the expected document exists in the index.*
-
-**Ticket 5.** Why combine vector and keyword search?
-*Expected: vectors capture meaning; lexical search retrieves exact codes and strings.*
-
-**Ticket 6.** Why is a positive model self-assessment insufficient to open the evidence gate?
-*Expected: the same model can repeat its error; require verifiable citations and thresholds calibrated on an external evaluation set.*
-
----
-
-## 5. Anticipated difficulties and responses
-
-| Difficulty | Response |
-|---|---|
-| “Why not put every document in the prompt?” | Context is limited; extra text adds noise, latency, and cost. Retrieval selects relevant passages. |
-| Confusing chunk and query embeddings | They must use the same embedding model and geometric space. |
-| “Fine-tuning does the same thing” | Fine-tuning changes behavior; it is not an updatable factual store with citations and access control. |
-| “More stages always mean better RAG” | False. Each stage must fix a measured failure while respecting latency, cost, and privacy budgets. |
-| “The model says its answer is grounded” | Self-assessment is not external evidence. Require citations, verification, and an annotated evaluation set. |
-| “RAG eliminates hallucinations” | It can reduce them; retrieval and generation can still fail. |
-
----
-
-## 6. Extensions
-
-- Compare small and large k values, then inspect recall, noise, latency, and cost.
-- Run the robust cascade in `webpage/index.html`; ask each group which stages they would retain after evaluation.
-- Ask which company documents should enter a RAG first and which metadata fields are critical.
-- **Next in the program—Session 5:** tools and function calling, allowing a model to act through controlled interfaces.
+QUERY (online, for each question)
+Question → Question embedding → Retrieve the k closest chunks
+        → Assemble the prompt (instruction + chunks + question) → Generate
 </code></pre>
+<ul>
+<li><strong>Conceptual key point</strong>: the question and the chunks live in <em>the same geometric space</em>. This is why “search for chunks close to the question” makes sense. Link explicitly to Session 1.</li>
+<li>Concrete example to be given orally from start to finish: <em>“What is the telework policy for new hires?”</em></li>
+</ul>
+<ol>
+<li>The question becomes a vector.</li>
+<li>The index returns 4 chunks: two extracts from the internal regulations, an extract from the 2025 teleworking agreement, an extract from the onboarding guide.</li>
+<li>The assembled prompt: “Answer only from the following context. [4 chunks] Question: …”</li>
+<li>The model generates a response citing the telework agreement.</li>
+</ol>
+<ul>
+<li><strong>Demo</strong> (5 min): project <code>webpage/index.html</code>, “Pipeline simulator” tab. Type a question, go through the 4 steps one by one. Ask the group to predict which chunks will come out before clicking.</li>
+</ul>
+<hr>
+<h3>Break (0:55 → 1:05, 10 min)</h3>
+<hr>
+<h3>Block C — Chunking decisions and metadata (1:05 → 1:30, 25 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Slides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:05–1:15</td>
+<td>Chunking: size, overlap, structure, tables</td>
+<td>18–21</td>
+</tr>
+<tr>
+<td>1:15–1:20</td>
+<td>Metadata: source, section, date, access level</td>
+<td>22</td>
+</tr>
+<tr>
+<td>1:20–1:30</td>
+<td>Exercise 1 in pairs: strategy for cutting up a real document</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trainer notes:</strong></p>
+<ul>
+<li><strong>Chunking is the #1 quality lever of a RAG.</strong> Tell it like it is.</li>
+<li>The four decisions:</li>
+</ul>
+<ol>
+<li><strong>Size</strong>: typically 300 to 800 tokens ⚠ (reminder: 1 token ≈ 0.75 words in English, a little less in French ⚠). Too small = the chunk loses its context (“he” — who is that, “he”?). Too big = the chunk mixes several subjects and its embedding becomes a fuzzy average.</li>
+<li><strong>Overlap</strong>: make the chunks overlap by 10 to 20% ⚠ so as not to cut information right at the border.</li>
+<li><strong>Cut out on structure</strong>: titles, sections, paragraphs — never in the middle of a sentence. A chunk = ideally a unit of meaning.</li>
+<li><strong>Whole tables</strong>: never cut a table in two. A table row without its header is unreadable (example: “42 | 15% | yes” — what are we talking about?).</li>
+</ol>
+<ul>
+<li>Analogy: divide a book into revision sheets. A good sheet is self-contained (understandable on its own), neither too short nor too long, and does not cut a conjugation table in two.</li>
+<li><strong>Metadata</strong>: each chunk carries a label — <em>source</em> (which document), <em>section</em>, <em>date</em>, <em>access level</em>. Three uses:</li>
+<li><strong>Filtering</strong> before searching: “only search in HR documents after 2024”.</li>
+<li><strong>Citations</strong>: The answer can point to the source document — essential for trust and verification.</li>
+<li><strong>Security</strong>: a salesperson must not retrieve chunks from the payroll file. The filter by access level is done <strong>at retrieval</strong>, not after generation.</li>
+<li><strong>Exercise 1</strong> (10 min, pairs): see exercise sheet. Distribute the extract of the document provided. Circulate between pairs. Express debrief: 2 pairs present their division, compare the choices on the integrated table.</li>
+</ul>
+<hr>
+<h3>Block D — Hybrid search, robust RAG, and failure modes (1:30 → 1:50, 20 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Slides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:30–1:35</td>
+<td>Hybrid search: vectors + keywords</td>
+<td>23–24</td>
+</tr>
+<tr>
+<td>1:35–1:44</td>
+<td>Robust-RAG intervention ladder + interactive cascade</td>
+<td>25–29</td>
+</tr>
+<tr>
+<td>1:44–1:49</td>
+<td>Diagnosis, evidence gate, and refusal</td>
+<td>30–33</td>
+</tr>
+<tr>
+<td>1:49–1:50</td>
+<td>Decide: answer, reformulate, or refuse</td>
+<td>33</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trainer notes:</strong></p>
+<ul>
+<li><strong>Hybrid search:</strong> embeddings capture meaning but can miss exact strings. <code>REF-2024-8812</code> carries little semantic meaning; BM25 retrieves it exactly. Merge vector and lexical candidates before ranking.</li>
+<li><strong>Intervention ladder—do not enable everything by default:</strong>
+<ol>
+<li><em>Multi-query:</em> produce 2–4 reformulations, retrieve for each, then merge and deduplicate.</li>
+<li><em>HyDE</em> (<em>Hypothetical Document Embeddings</em>): generate a hypothetical document and use its embedding as a retrieval probe. It is <strong>never evidence</strong>.</li>
+<li><em>Broad retrieval:</em> optimize recall so useful evidence is not discarded too early.</li>
+<li><em>Reranking:</em> a <strong>cross-encoder</strong> reads each question–chunk pair and reranks candidates only. It is slower and more expensive than the first-stage bi-encoder.</li>
+<li><em>Evidence gate:</em> answer only when authorized, current, non-contradictory passages support the response; otherwise reformulate or refuse.</li>
+</ol>
+</li>
+<li><strong>Measure before adding:</strong> compare variants on the same annotated <strong>evaluation set</strong>. Track retrieval recall/precision, citation support, correct refusal, <strong>latency</strong>, and <strong>cost</strong>. A model’s self-score is not external evidence.</li>
+<li><strong>Privacy:</strong> web search creates a new data boundary. Never send confidential queries or excerpts to an external service without an explicit policy, filtering, and authorization.</li>
+<li><strong>Diagnosis:</strong> inspect retrieved chunks before blaming generation. If the document is absent from the index, multi-query, HyDE, and reranking cannot recreate it.</li>
+<li><strong>Honest refusal:</strong> “I cannot find this information in the supplied documents” is expected when the evidence gate remains closed.</li>
+</ul>
+<hr>
+<h3>Block E — Quiz, summary, and exit tickets (1:50 → 2:00, 10 min)</h3>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:50–1:57</td>
+<td>Quiz: 11 multiple-choice questions</td>
+</tr>
+<tr>
+<td>1:57–1:59</td>
+<td>Summary: six ideas to retain</td>
+</tr>
+<tr>
+<td>1:59–2:00</td>
+<td>Exit tickets</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Six ideas to retain:</strong></p>
+<ol>
+<li>LLM memory is frozen, public, and lossy; RAG creates an open-book exam.</li>
+<li>Two pipelines: offline ingestion and online query.</li>
+<li>Chunking is the first lever: overlap, structural boundaries, and whole tables.</li>
+<li>Hybrid search combines vectors for meaning with keywords for exact strings.</li>
+<li>Robust RAG means reformulate → retrieve broadly → rerank → gate on evidence.</li>
+<li>When RAG fails, inspect the chunks first, then answer or refuse.</li>
+</ol>
+<hr>
+<h2>4. Exit tickets (six questions)</h2>
+<p>Give each learner one rotating question. Answers should fit in one or two sentences.</p>
+<p><strong>Ticket 1.</strong> Name the three limits of a language model’s knowledge without RAG.
+<em>Expected: frozen at the training cutoff, limited to training data, and stored lossily in weights.</em></p>
+<p><strong>Ticket 2.</strong> How do ingestion and query pipelines differ?
+<em>Expected: ingestion prepares the index offline; the query pipeline runs for each user request.</em></p>
+<p><strong>Ticket 3.</strong> Why should a table not be split during chunking?
+<em>Expected: a row without its headers loses meaning.</em></p>
+<p><strong>Ticket 4.</strong> A RAG answer is wrong. What is your first diagnostic action?
+<em>Expected: inspect the retrieved chunks and confirm the expected document exists in the index.</em></p>
+<p><strong>Ticket 5.</strong> Why combine vector and keyword search?
+<em>Expected: vectors capture meaning; lexical search retrieves exact codes and strings.</em></p>
+<p><strong>Ticket 6.</strong> Why is a positive model self-assessment insufficient to open the evidence gate?
+<em>Expected: the same model can repeat its error; require verifiable citations and thresholds calibrated on an external evaluation set.</em></p>
+<hr>
+<h2>5. Anticipated difficulties and responses</h2>
+<table>
+<thead>
+<tr>
+<th>Difficulty</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Why not put every document in the prompt?”</td>
+<td>Context is limited; extra text adds noise, latency, and cost. Retrieval selects relevant passages.</td>
+</tr>
+<tr>
+<td>Confusing chunk and query embeddings</td>
+<td>They must use the same embedding model and geometric space.</td>
+</tr>
+<tr>
+<td>“Fine-tuning does the same thing”</td>
+<td>Fine-tuning changes behavior; it is not an updatable factual store with citations and access control.</td>
+</tr>
+<tr>
+<td>“More stages always mean better RAG”</td>
+<td>False. Each stage must fix a measured failure while respecting latency, cost, and privacy budgets.</td>
+</tr>
+<tr>
+<td>“The model says its answer is grounded”</td>
+<td>Self-assessment is not external evidence. Require citations, verification, and an annotated evaluation set.</td>
+</tr>
+<tr>
+<td>“RAG eliminates hallucinations”</td>
+<td>It can reduce them; retrieval and generation can still fail.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>6. Extensions</h2>
+<ul>
+<li>Compare small and large k values, then inspect recall, noise, latency, and cost.</li>
+<li>Run the robust cascade in <code>webpage/index.html</code>; ask each group which stages they would retain after evaluation.</li>
+<li>Ask which company documents should enter a RAG first and which metadata fields are critical.</li>
+<li><strong>Next in the program—Session 5:</strong> tools and function calling, allowing a model to act through controlled interfaces.</li>
+</ul>
 
 </div>
 <footer>Applied AI Course Platform — Powered by SpawnKit · Instructor: Yann Isola 🎭</footer>

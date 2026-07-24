@@ -90,7 +90,7 @@ Reminder: RAG = *Retrieval-Augmented Generation*: retrieve relevant evidence bef
 
 **Q1 — D.** Knowledge is stored *lossy* (lossy): the model retains the general idea, not the exact text — like you after a book read ten years ago. A, B, C are precisely the three limits seen in progress (fixed, public, with losses).
 
-**Q2 — B.** The LLM alone takes the closed-book exam; RAG lets it bring the correct documents. We do not replace the model (C) and we do not re-train it (D): we enrich its prompt at question time.
+**Q2 — B.** The LLM alone takes the closed-book exam; RAG lets it bring the correct documents. We do not replace the model (C) or re-train it (D): we enrich its prompt at question time.
 
 **Q3 — B.** Ingestion: cut → vectorize each chunk (the meaning becomes geometry, see Session 1) → index the vectors. Answer D describes the *request* pipeline, not ingestion.
 

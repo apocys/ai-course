@@ -47,9 +47,9 @@ RAG = *Retrieval-Augmented Generation* — generation grounded in retrieved evid
 
 What does a language model alone answer?
 
-❌ He doesn’t know… or worse: **he’s inventing**
+❌ The model cannot know… or worse: **it invents**
 
-> **Notes:** Let the group respond. The two outcomes (admission of ignorance / plausible invention) illustrate the problem. Continue: WHY can't he know? → next slide.
+> **Notes:** Let the group respond. The two outcomes (admission of ignorance / plausible invention) illustrate the problem. Continue: why can't the model know? → next slide.
 
 ---
 
@@ -103,7 +103,7 @@ Expected result: a generic invention or an honest refusal.
 (retrieve evidence first, then generate)
 
 Instead of relying on model memory:
-we **find** the right documents, we **give** them to the model, he **responds with**.
+we **find** the right documents, we **give** them to the model, and it **answers from that evidence**.
 
 > **Notes:** THE pivot slide. We do not modify the model, we do not re-train it: we enrich its prompt at the time of the question. The model remains the same — it is its context that changes.
 

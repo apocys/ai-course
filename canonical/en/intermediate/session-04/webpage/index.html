@@ -125,7 +125,7 @@
   <h2>RAG pipeline simulator</h2>
   <p class="intro">Ask a question about a company's fictitious documentary base (internal regulations, teleworking agreement, expense policy, release notes). The simulator runs the 4 steps of the query pipeline, one by one.</p>
 
-  <div class="hint">💡 <b>Indexed base (ingestion already done, offline):</b> 8 chunks from 4 internal documents. Ingestion — cutting, vectorizing, indexing — has taken place <em>Before </em> ; you only see the query pipeline (inline) here.</div>
+  <div class="hint">💡 <b>Indexed base (ingestion already done, offline):</b> 8 chunks from 4 internal documents. Ingestion — cutting, vectorizing, indexing — has already happened. You only see the query pipeline here.</div>
 
   <div style="margin:14px 0;">
     <input type="text" id="ragQuestion" placeholder="Ex.: How many days of teleworking per week?" />
@@ -178,7 +178,7 @@
         <option value="structure" selected>Structural breakdown (paragraphs)</option>
       </select>
     </label>
-    <label id="sizeCtl">Size : <input type="range" id="chunkSize" min="80" max="600" value="220" step="20"> <span id="chunkSizeVal">220</span> because.</label>
+    <label id="sizeCtl">Size: <input type="range" id="chunkSize" min="80" max="600" value="220" step="20"> <span id="chunkSizeVal">220</span> characters</label>
     <label id="ovlCtl" style="display:none;">Overlap: <input type="range" id="chunkOverlap" min="0" max="40" value="15" step="5"> <span id="chunkOverlapVal">15</span> %</label>
   </div>
 
@@ -346,7 +346,7 @@ Question: ${q}</div>`;
     let html;
     if(best<0.42){
       html=`<div class="answer refuse">🚫 <b>“I cannot find this information in the documents provided.”</b><br><br>
-The retrieved chunks have too low a similarity: the requested information is <b> absent from the index </b>. Using the "answer only from context" instruction, the <b> model elegantly rejects </b> instead of inventing a plausible answer. <b>This rejection is a success, not a failure </b> — this is a failure mode of the <em>retrieval </em> (missing document), not of the template.</div>`;
+The retrieved chunks have too low a similarity: the requested information is <b>absent from the index</b>. With the "answer only from context" instruction, the system <b>refuses clearly</b> instead of inventing a plausible answer. <b>This refusal is a success, not a failure</b> — the missing document is a retrieval failure, not a prompt failure.</div>`;
     } else {
       const key=top[0].c.id;
       const canned=ANSWERS[key];

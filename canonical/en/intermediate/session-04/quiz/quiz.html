@@ -123,37 +123,37 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </div>
 <div class="content">
 <h1>Quiz — Session 4: RAG, giving memory to the model</h1>
-<p><strong>Program :</strong> Applied AI — Yann Isola · Intermediate level
-<strong>11 questions · one correct answer per question · explained answer key</strong></p>
+<p><strong>Program:</strong> Applied AI — Yann Isola · Intermediate level
+<strong>11 questions · one correct answer per question · explained answer key at the end</strong></p>
 <p>Reminder: RAG = <em>Retrieval-Augmented Generation</em>: retrieve relevant evidence before generating an answer.</p>
 <hr>
 <div class="quiz-question" data-q="1" data-answer="D">
-  <h3>Question 1 — Among the following statements about knowledge of an LLM (Large Language Model) used <strong>without </strong> RAG, which one is FALSE?</h3>
+  <h3>Question 1 — Which of the following statements about knowledge of an LLM (Large Language Model) used <strong>without</strong> RAG is FALSE?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q1" value="A" id="q1_A">
-      <span class="quiz-letter">HAS</span>
-      <span class="quiz-text">His knowledge ends on the date his training ends.</span>
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Its knowledge ends at the training cut-off date.</span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q1" value="B" id="q1_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">He has never seen your company's internal documents.</span>
+      <span class="quiz-text">It has never seen your company’s internal documents.</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q1" value="C" id="q1_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">He stores his knowledge in a compressed way and with losses in his weight.</span>
+      <span class="quiz-text">It stores knowledge in compressed, lossy model weights.</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q1" value="D" id="q1_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">He can recite verbatim any public document of his training.</span>
+      <span class="quiz-text">It can recite verbatim any public document from its training data.</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: D.</strong> Knowledge is stored <em>with losses </em> (lossy): the model retains the general idea, not the exact text – like you after a book read ten years ago. A, B, C are precisely the three limits seen in progress (fixed, public, with losses).</p>
+    <p><strong>Answer: D.</strong> Knowledge is stored <em>lossy</em> (lossy): the model retains the general idea, not the exact text — like you after a book read ten years ago. A, B, C are precisely the three limits seen in progress (fixed, public, with losses).</p>
 
   </div>
 </div>
@@ -163,8 +163,8 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q2" value="A" id="q2_A">
-      <span class="quiz-letter">HAS</span>
-      <span class="quiz-text">Giving glasses to a myopic model.</span>
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">Give glasses to a myopic model.</span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q2" value="B" id="q2_B">
@@ -179,32 +179,32 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q2" value="D" id="q2_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">Teach a new language to the model.</span>
+      <span class="quiz-text">Teach the model a new language.</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong> The LLM alone passes the memory exam; the RAG authorizes him to bring the correct documents. We do not replace the © model and we do not re-train it (D): we enrich its prompt at the time of the question.</p>
+    <p><strong>Answer: B.</strong> The LLM alone takes the closed-book exam; RAG lets it bring the correct documents. We do not replace the model (C) or re-train it (D): we enrich its prompt at question time.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="3" data-answer="B">
-  <h3>Question 3 — What is the correct pipeline sequence?<strong>ingestion </strong> (offline)?</h3>
+  <h3>Question 3 — What is the correct sequence of the <strong>ingest</strong> pipeline (offline)?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q3" value="A" id="q3_A">
-      <span class="quiz-letter">HAS</span>
+      <span class="quiz-letter">A</span>
       <span class="quiz-text">Document embedding → chunking → indexing.</span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q3" value="B" id="q3_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Division into chunks → embedding of each chunk → indexing of vectors.</span>
+      <span class="quiz-text">Cutting into chunks → embedding of each chunk → indexing of the vectors.</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q3" value="C" id="q3_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">Document indexing → division → generation.</span>
+      <span class="quiz-text">Indexing of documents → division → generation.</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q3" value="D" id="q3_D">
@@ -213,33 +213,33 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong> Ingestion: cut → vectorize each chunk (the meaning becomes geometry, see Session 1) → index the vectors. Answer D describes the pipeline <em>request </em>, no ingestion.</p>
+    <p><strong>Answer: B.</strong> Ingestion: cut → vectorize each chunk (the meaning becomes geometry, see Session 1) → index the vectors. Answer D describes the <em>request</em> pipeline, not ingestion.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="4" data-answer="C">
-  <h3>Question 4 — In the pipeline <strong>request </strong> (online), why do we vectorize the question with the <strong>same embedding model </strong> than the one used for chunks?</h3>
+  <h3>Question 4 — In the <strong>query</strong> pipeline (online), why do we vectorize the question with the <strong>same embedding model</strong> as that used for the chunks?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q4" value="A" id="q4_A">
-      <span class="quiz-letter">HAS</span>
+      <span class="quiz-letter">A</span>
       <span class="quiz-text">To save memory.</span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q4" value="B" id="q4_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Because it's faster.</span>
+      <span class="quiz-text">Because it’s faster.</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q4" value="C" id="q4_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">So that question and chunks live in the same geometric space, a condition for proximity to measure similarity of meaning.</span>
+      <span class="quiz-text">So that question and chunks live in the same geometric space, condition for proximity to measure similarity of meaning.</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q4" value="D" id="q4_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">Because embedding templates only work on questions.</span>
+      <span class="quiz-text">Because embedding models only work on questions.</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
@@ -253,8 +253,8 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q5" value="A" id="q5_A">
-      <span class="quiz-letter">HAS</span>
-      <span class="quiz-text">It mixes several subjects: its embedding becomes a fuzzy “average”, less discriminating in search.</span>
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">It mixes several subjects: its embedding becomes a fuzzy “average”, less discriminating in research.</span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q5" value="B" id="q5_B">
@@ -278,12 +278,12 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
 </div>
 <div class="quiz-question" data-q="6" data-answer="B">
-  <h3>Question 6 — Why do we add a <strong>overlap </strong> (overlap) between consecutive chunks?</h3>
+  <h3>Question 6 — Why do we add an <strong>overlap</strong> between consecutive chunks?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q6" value="A" id="q6_A">
-      <span class="quiz-letter">HAS</span>
+      <span class="quiz-letter">A</span>
       <span class="quiz-text">To artificially increase the size of the index.</span>
     </label>
     <label class="quiz-choice" data-letter="B">
@@ -308,18 +308,18 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   </div>
 </div>
 <div class="quiz-question" data-q="7" data-answer="C">
-  <h3>Question 7 — When dividing, the rule concerning <strong>paintings </strong> East :</h3>
+  <h3>Question 7 — When cutting, the rule regarding <strong>tables</strong> is:</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q7" value="A" id="q7_A">
-      <span class="quiz-letter">HAS</span>
+      <span class="quiz-letter">A</span>
       <span class="quiz-text">Cut them into individual lines for smaller chunks.</span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q7" value="B" id="q7_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Delete them because the models don't read the tables.</span>
+      <span class="quiz-text">Delete them, because the models do not read the tables.</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q7" value="C" id="q7_C">
@@ -333,7 +333,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong> « €130 / night | Nominative invoice” without the header or the “Type of expense” column is unusable. The entire table + its introductory sentence = a chunk.</p>
+    <p><strong>Answer: C.</strong> “130 € / night | Nominative invoice” without the header or the “Charge type” column is unusable. The entire table + its introductory sentence = a chunk.</p>
 
   </div>
 </div>
@@ -343,7 +343,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q8" value="A" id="q8_A">
-      <span class="quiz-letter">HAS</span>
+      <span class="quiz-letter">A</span>
       <span class="quiz-text">The generation model is too small; you need a larger model.</span>
     </label>
     <label class="quiz-choice" data-letter="B">
@@ -354,16 +354,16 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q8" value="C" id="q8_C">
       <span class="quiz-letter">C</span>
-      <span class="quiz-text">The context window is full; it must be emptied.</span>
+      <span class="quiz-text">The context window is saturated; it must be emptied.</span>
     </label>
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q8" value="D" id="q8_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">The code is too recent for embedding; the model must be retrained.</span>
+      <span class="quiz-text">The code is too new for embedding; the model must be retrained.</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong> <code>REF-2024-8812</code> is an arbitrary string: semantically close to any other code. Lexical search (by keywords, type BM25) finds it exactly. Hence the search <strong>hybrid </strong> : vectors for the meaning, keywords for the exact.</p>
+    <p><strong>Answer: B.</strong> <code>REF-2024-8812</code> is an arbitrary string: semantically close to any other code. Lexical search (by keywords, type BM25) finds it exactly. Hence the <strong>hybrid</strong> search: vectors for the meaning, keywords for the exact.</p>
 
   </div>
 </div>
@@ -373,7 +373,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q9" value="A" id="q9_A">
-      <span class="quiz-letter">HAS</span>
+      <span class="quiz-letter">A</span>
       <span class="quiz-text">The generation model hallucinates; it must be replaced.</span>
     </label>
     <label class="quiz-choice" data-letter="B">
@@ -389,27 +389,27 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q9" value="D" id="q9_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">It's a random bug, rerunning the query will be enough.</span>
+      <span class="quiz-text">It’s a random bug, rerunning the query will be enough.</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: B.</strong> Reflex #1 in RAG debugging: inspect the chunks. Here the proof is in — it’s retrieval. Changing the model (A) would be useless: the cook can't do anything if the clerk brings the wrong ingredients.</p>
+    <p><strong>Answer: B.</strong> RAG debugging reflex #1: inspect the chunks. Here the proof is made — it is retrieval. Changing the model (A) would be useless: the cook can’t do anything if the clerk brings the wrong ingredients.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="10" data-answer="C">
-  <h3>Question 10 — What is the role of the instruction “Answer only from the context provided; If the answer isn’t there, say so”?</h3>
+  <h3>Question 10 — What is the role of the instruction “Answer only from the context provided; if the answer is not there, say so”?</h3>
 
   <div class="quiz-choices">
     <label class="quiz-choice" data-letter="A">
       <input type="radio" name="q10" value="A" id="q10_A">
-      <span class="quiz-letter">HAS</span>
+      <span class="quiz-letter">A</span>
       <span class="quiz-text">Accelerate generation.</span>
     </label>
     <label class="quiz-choice" data-letter="B">
       <input type="radio" name="q10" value="B" id="q10_B">
       <span class="quiz-letter">B</span>
-      <span class="quiz-text">Reduce query cost.</span>
+      <span class="quiz-text">Reduce the cost of queries.</span>
     </label>
     <label class="quiz-choice" data-letter="C">
       <input type="radio" name="q10" value="C" id="q10_C">
@@ -419,28 +419,48 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
     <label class="quiz-choice" data-letter="D">
       <input type="radio" name="q10" value="D" id="q10_D">
       <span class="quiz-letter">D</span>
-      <span class="quiz-text">Force the model to always respond, even without information.</span>
+      <span class="quiz-text">Force the model to answer even when evidence is absent.</span>
     </label>
   </div>
   <div class="quiz-explanation" style="display:none">
-    <p><strong>Answer: C.</strong> This framing greatly reduces hallucinations and makes it possible to <strong>elegant refusal </strong> : “I can’t find this information in the documents provided” is a good answer — much better than a credible invention. D is the exact opposite of the desired behavior.</p>
+    <p><strong>Answer: C.</strong> This framing reduces unsupported answers and enables <strong>honest refusal</strong>: “I cannot find this information in the supplied documents” is a valid answer—far better than a plausible invention.</p>
 
   </div>
 </div>
 <div class="quiz-question" data-q="11" data-answer="B">
   <h3>Question 11 — A self-correction step asks the same model whether its answer is grounded. Why is that insufficient to open the evidence gate?</h3>
+
   <div class="quiz-choices">
-    <label class="quiz-choice" data-letter="A"><input type="radio" name="q11" value="A" id="q11_A"><span class="quiz-letter">A</span><span class="quiz-text">A model can never reread its own answer.</span></label>
-    <label class="quiz-choice" data-letter="B"><input type="radio" name="q11" value="B" id="q11_B"><span class="quiz-letter">B</span><span class="quiz-text">The same error can be repeated; require verifiable citations and thresholds calibrated on an external evaluation set.</span></label>
-    <label class="quiz-choice" data-letter="C"><input type="radio" name="q11" value="C" id="q11_C"><span class="quiz-letter">C</span><span class="quiz-text">Only HyDE can verify an answer.</span></label>
-    <label class="quiz-choice" data-letter="D"><input type="radio" name="q11" value="D" id="q11_D"><span class="quiz-letter">D</span><span class="quiz-text">Reranking replaces evaluation entirely.</span></label>
+    <label class="quiz-choice" data-letter="A">
+      <input type="radio" name="q11" value="A" id="q11_A">
+      <span class="quiz-letter">A</span>
+      <span class="quiz-text">A model can never reread its own answer.</span>
+    </label>
+    <label class="quiz-choice" data-letter="B">
+      <input type="radio" name="q11" value="B" id="q11_B">
+      <span class="quiz-letter">B</span>
+      <span class="quiz-text">The same error can be repeated; require verifiable citations and thresholds calibrated on an external evaluation set.</span>
+    </label>
+    <label class="quiz-choice" data-letter="C">
+      <input type="radio" name="q11" value="C" id="q11_C">
+      <span class="quiz-letter">C</span>
+      <span class="quiz-text">Only HyDE can verify an answer.</span>
+    </label>
+    <label class="quiz-choice" data-letter="D">
+      <input type="radio" name="q11" value="D" id="q11_D">
+      <span class="quiz-letter">D</span>
+      <span class="quiz-text">Reranking replaces evaluation entirely.</span>
+    </label>
   </div>
-  <div class="quiz-explanation" style="display:none"><p><strong>Answer: B.</strong> Self-correction can be a routing signal, but the same model can confirm its own error. The evidence gate requires verifiable citations and thresholds calibrated on an <strong>external evaluation set</strong>; neither HyDE nor reranking replaces that proof.</p></div>
+  <div class="quiz-explanation" style="display:none">
+    <p><strong>Answer: B.</strong> Self-correction can be a routing signal, but the same model can confirm its own error. The evidence gate requires verifiable citations and thresholds calibrated on an <strong>external evaluation set</strong>; neither HyDE nor reranking replaces that proof.</p>
+
+  </div>
 </div>
 
 <div class="quiz-controls">
   <button id="checkBtn" onclick="checkQuiz()">✅ Check my answers</button>
-  <button id="resetBtn" onclick="resetQuiz()" style="display:none">🔄 Start again</button>
+  <button id="resetBtn" onclick="resetQuiz()" style="display:none">🔄 Try again</button>
   <div id="scoreBoard" class="quiz-score" style="display:none"></div>
 </div>
 </div>

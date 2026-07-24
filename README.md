@@ -11,7 +11,7 @@ Canonical bilingual course served at `cours.spawnkit.ai`.
 - `/systems/{fr,en}/session-03/course.html` — KV-cache sizing and optimization.
 - `/interactives/{tokenizer,cpu-gpu,quantization,kv-cache}.html` — dependency-free planning tools.
 
-Legacy French material routes remain available. Existing files under `beginner/`, `intermediate/`, and `advanced/` are immutable and checked against `tests/fixtures/french-baseline.sha256` (300 files).
+Legacy French material routes remain available. Existing files under `beginner/`, `intermediate/`, and `advanced/` are immutable and checked against `tests/fixtures/french-baseline.sha256` (300 files). French baseline approval is fail-closed: tests read approved paths and hashes from a reviewed approval-anchor commit, not from a manifest edited in the same content change. To change French material, first land a separate reviewed approval-anchor commit that updates `tests/fixtures/french-baseline-approvals.json`; only a later content/baseline commit may rotate the test anchor to that reviewed commit.
 
 ## Development
 
