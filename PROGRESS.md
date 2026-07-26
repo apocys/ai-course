@@ -26,7 +26,7 @@
 
 ## CURRENT STEP
 
-Mission reopened. `EDITORIAL_REVIEW.md` is the authority. Live browser inspection rejected Beginner Session 01 for literal grammar, punctuation, pronoun, and idiom defects. Automated structural and language-marker gates are necessary but cannot approve copy.
+YI directly authorized the next Session 4 teaching gate: make HyDE's intentionally wrong retrieval probe visible, compare raw/multi-query/HyDE ranking, replace the probe with cited source truth, and distinguish Corrective RAG, Adaptive RAG, and Self-RAG. RED acceptance tests are recorded; bilingual implementation and local verification are in progress. Public deployment remains a separate state until the exact revision is verified live.
 
 ## DONE WITH PROOF
 
