@@ -27,9 +27,8 @@ const SOURCE_FILES = [
 ];
 const SYSTEM_SUPPORTS = ['course.html', 'guide.html', 'exercises.html', 'quiz.html', 'slides.html'];
 const TECHNICAL_LITERAL_VALUES = new Set([
-  'sous', 'tu', 'és', 'ées', 'mon-projet', 'publieur', 'orchestrateur', 'juge',
+  'sous', 'tu', 'és', 'ées', 'est', 'mon-projet', 'publieur', 'orchestrateur', 'juge',
 ]);
-const ATTENTION_DEMO_LITERAL_VALUES = new Set(['et', 'est', 'elle', 'mange', 'bien']);
 
 function read(relativePath) {
   return fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
@@ -78,8 +77,6 @@ function learnerFacingScriptText(script, relativePath) {
       // language gate. They are teaching/code data rather than learner-facing prose.
       if (/^\s+\p{L}+\s*$/u.test(value)) return false;
       if (TECHNICAL_LITERAL_VALUES.has(value)) return false;
-      if (relativePath.includes('/intermediate/session-01/')
-          && ATTENTION_DEMO_LITERAL_VALUES.has(value)) return false;
       if (relativePath.includes('/intermediate/session-04/') && value === 'maison') return false;
       if (/<(?:strong|em|code|regles|format)\b/i.test(value)) return false;
       if (/^\s*\{[\s\S]*\}\s*$/.test(value)) return false;

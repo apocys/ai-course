@@ -65,6 +65,7 @@
     padding:2rem 1.5rem;
     margin-top:2rem;
     overflow:hidden;
+    scroll-margin-top:7rem;
   }
   section h2{
     color:var(--teal);
@@ -247,7 +248,7 @@
 <nav>
   <a href="#tokeniseur">1 Tokenizer</a>
   <a href="#embeddings">2 · Embedding space</a>
-  <a href="#attention">3 · Caution</a>
+  <a href="#attention">3 · Attention</a>
   <a href="#recap">Summary</a>
 </nav>
 
@@ -259,7 +260,7 @@
   <h2>🧩 The tokenizer: how the model cuts your text</h2>
   <p class="lead">Type any text: it is cut into <strong>tokens </strong> — fragments, not words. Frequent words fit into a token; rare words, mistakes and numbers are fragmented. <em>(Simplified educational tokenizer: real tokenizers follow the same logic with a learned vocabulary of ~100,000 fragments ⚠.)</em></p>
 
-  <input id="tokInput" type="text" value="L'intelligence artificielle transforme nos métiers." autocomplete="off"
+  <input id="tokInput" type="text" value="Artificial intelligence transforms our work." autocomplete="off"
          placeholder="Type your text here…">
 
   <div id="tokOutput" aria-live="polite"></div>
@@ -271,17 +272,17 @@
   </div>
 
   <div class="presets">
-    <button data-txt="le chat dort">Frequent words</button>
-    <button data-txt="anticonstitutionnellement">Very long word</button>
-    <button data-txt="bonjuor (avec une faute)">Typo</button>
+    <button data-txt="the cat sleeps">Frequent words</button>
+    <button data-txt="counterrevolutionaries">Very long word</button>
+    <button data-txt="recieve (with a typo)">Typo</button>
     <button data-txt="REF-88472-XL-2024">Product reference</button>
     <button data-txt="strawberry">strawberry 🍓</button>
   </div>
 
   <div class="hint">
     <strong>To remember:</strong> the model never sees individual letters — only these blocks.
-This is why counting the “r”s in “strawberry” or inverting a word is structurally difficult for him,
-whereas writing or summarizing (tasks at the token level) is easy for him.
+This is why counting the “r”s in “strawberry” or reversing a word is structurally difficult for it,
+whereas writing or summarizing (tasks at the token level) is easier.
   </div>
 </section>
 
@@ -289,7 +290,7 @@ whereas writing or summarizing (tasks at the token level) is easy for him.
 <section id="embeddings">
   <span class="badge">Demo 2</span>
   <h2>🗺️ The space of embeddings: meaning becomes geometry</h2>
-  <p class="lead">Each token becomes a vector — a position in a space of meaning. Words close in meaning are neighbors in space. <strong>Drag </strong> to explore, <strong>hover </strong> a point for reading the word. <em>(Educational 2D projection: real spaces have hundreds of dimensions ⚠.)</em></p>
+  <p class="lead">Each token becomes a vector — a position in a space of meaning. Words close in meaning are neighbors in space. <strong>Drag</strong> to explore and <strong>hover over</strong> a point to read its label. <em>(Educational 2D projection: real spaces have hundreds of dimensions ⚠.)</em></p>
 
   <div class="canvas-wrap">
     <canvas id="embCanvas" height="440"></canvas>
@@ -310,7 +311,7 @@ whereas writing or summarizing (tasks at the token level) is easy for him.
   <div class="hint">
     <strong>Observe:</strong> “veterinarian” is placed between the cloud of professions and that of animals — embeddings
 capture multiple memberships. And the animation shows that the “masculine → feminine” relationship
-is a <em>direction </em> of space: the same arrow connects <em>man→woman </em> And <em>king→queen </em>.
+is a <em>direction</em> in space: the same arrow connects <em>man → woman</em> and <em>king → queen</em>.
   </div>
 </section>
 
@@ -318,28 +319,28 @@ is a <em>direction </em> of space: the same arrow connects <em>man→woman </em>
 <section id="attention">
   <span class="badge">Demo 3</span>
   <h2>🔦 Attention: each word “looks” at the others</h2>
-  <p class="lead">To clarify its meaning, each token assigns a <strong>importance weight </strong> to all other tokens in the context. Click on a word in the sentence, or read the heat map: the darker a box, the stronger the attention. <em>(Illustrative weights, simplified for educational purposes.)</em></p>
+  <p class="lead">To clarify its meaning, each token assigns an <strong>importance weight</strong> to all other tokens in the context. Click a word in the sentence or read the heat map: the darker a box, the stronger the attention. <em>(Illustrative weights, simplified for educational purposes.)</em></p>
 
   <div class="sent-select">
     <button class="on" data-s="0">Sentence 1: the ambiguous pronoun</button>
-    <button data-s="1">Sentence 2: the lawyer</button>
+    <button data-s="1">Sentence 2: one word, two meanings</button>
   </div>
 
   <div class="sentence" id="attnSentence"></div>
   <div class="heat-wrap"><table class="heat" id="heatTable"></table></div>
-  <div id="attnExplain">Click on a word to see where their attention is focused.</div>
+  <div id="attnExplain">Click a word to see where its attention is focused.</div>
 
   <div class="hint">
     <strong>The key point:</strong> the weights are recalculated <em>dynamically </em> for each sentence.
 It is this mechanism — introduced by transformers in 2017 — that resolves long-distance dependencies
-(connect “he” to “trophy” despite the distance) where previous architectures “forgot”.
+(connect “it” to “trophy” despite the distance) where previous architectures “forgot”.
   </div>
 </section>
 
 <!-- ============ RECAP ============ -->
 <section id="recap">
-  <span class="badge">Synthesis</span>
-  <h2>🎯 The complete channel</h2>
+  <span class="badge">Summary</span>
+  <h2>🎯 The complete pipeline</h2>
   <p class="lead">The common thread of the session — what happens with each message you send:</p>
   <div class="chain">
     <div class="step" style="animation-delay:.0s">Text<small>your message</small></div>
@@ -361,32 +362,25 @@ It is this mechanism — introduced by transformers in 2017 — that resolves lo
 <script>
 "use strict";
 /* ================================================================
-   DÉMO 1 — TOKENISEUR PÉDAGOGIQUE
-   Simule un tokeniseur de type BPE : vocabulaire de mots/fragments
-   fréquents en français ; le reste est découpé en fragments de 2-4
-   caractères. But : montrer la LOGIQUE, pas reproduire GPT.
+   DEMO 1 — EDUCATIONAL TOKENIZER
+   Simulates BPE-style matching with a small English vocabulary.
+   Purpose: show the logic, not reproduce a production tokenizer.
 ================================================================ */
 (function(){
   const VOCAB = [
-    // mots français très fréquents (avec espace de tête, comme les vrais tokeniseurs)
-    " THE"," there"," THE"," of"," of the"," of"," A"," a"," et"," est"," en"," that"," Who",
-    " ne"," not"," For"," In"," on"," with"," nos"," vos"," her"," ses"," ce"," se",
-    " au"," to"," by"," plus"," but"," ou"," he"," She"," nous"," YOU"," je"," tu",
-    " cat"," dog"," dort"," mange"," Good morning"," world"," temps"," day"," faire"," dit",
-    " grand"," little"," bien"," All"," comme"," aussi"," be"," avoir"," deux"," very",
-    " intelligence"," artificielle"," transforme"," model"," texte"," mots"," travail",
-    " job"," entreprise"," data"," machine",
-    "THE","there","THE","of","of the","A","a","et","est","en",
-    "cat","dog","dort","Good morning","world",
-    // fragments fréquents
-    " l'"," d'"," c'"," qu'"," s'"," n'",
-    "tion","ment","elle","ique","aire","eur","euse","ette","age","isme","iste",
-    "anti","con","com","pre","pro","para","trans","inter","sous","on",
-    "er","ez","ai","ou","on","an","en","in","re","es","e","ee","és","és",
+    // Frequent words include their leading space, as production tokenizers often do.
+    " the"," of"," and"," to"," in"," is"," it"," that"," for"," on"," with"," our"," your"," their",
+    " a"," an"," not"," does"," because"," cat"," dog"," sleeps"," eats"," hello"," world"," work",
+    " intelligence"," artificial"," transforms"," model"," text"," words"," data"," machine",
+    "the","of","and","to","in","is","it","that","for","on","with","cat","dog","hello","world",
+    // Frequent English fragments.
+    "tion","ment","ness","able","ible","ally","ing","ed","er","est","ly","ous","ive","ize",
+    "anti","counter","re","un","pre","pro","trans","inter","sub",
+    "th","he","in","re","er","an","ou","at","en","nd","e",
     " straw","straw","berry"," berry",
     " 19"," 20","19","20","2024","2025",
     ".",",","!","?",":",";","-","(",")","'","…"," "
-  ].sort((a,b)=>b.length-a.length); // plus long d'abord (greedy)
+  ].sort((a,b)=>b.length-a.length); // Longest match first (greedy).
 
   const COLORS = ["#0F7A6C","#B4612A","#1A2230","#2A9D8F","#C97B4A","#3D5A80","#0B5D52","#8A4A21"];
   const BGCOLS = ["#E9F6F3","#FBF0E7","#E8EAEE","#E6F4F2","#FAF1EA","#E9EEF5","#E2F1EE","#F7EDE4"];
@@ -401,7 +395,7 @@ It is this mechanism — introduced by transformers in 2017 — that resolves lo
       }
       if(matched){ tokens.push(matched); i+=matched.length; }
       else{
-        // fragment de repli : 3 caractères max, coupe aux frontières espace/lettre
+        // Fallback fragment: at most three word characters.
         let len=1;
         const isWordChar=c=>/[\p{L}\p{N}]/u.test(c);
         if(isWordChar(text[i])){
@@ -429,8 +423,8 @@ It is this mechanism — introduced by transformers in 2017 — that resolves lo
       span.style.background=BGCOLS[idx%BGCOLS.length];
       span.style.color=COLORS[idx%COLORS.length];
       span.style.animationDelay=(idx*0.03)+"s";
-      span.textContent=t.replace(/ /g,"␣"); // visualiser l'espace inclus dans le token
-      span.title="Token n°"+(idx+1)+" — "+t.length+" character(s)";
+      span.textContent=t.replace(/ /g,"␣"); // Make spaces inside tokens visible.
+      span.title="Token #"+(idx+1)+" — "+t.length+" character(s)";
       out.appendChild(span);
     });
     sT.textContent=toks.length;
@@ -445,30 +439,30 @@ It is this mechanism — introduced by transformers in 2017 — that resolves lo
 })();
 
 /* ================================================================
-   DÉMO 2 — ESPACE D'EMBEDDINGS (canvas, pan + zoom + tooltip)
+   DEMO 2 — EMBEDDING SPACE (canvas, pan + zoom + tooltip)
 ================================================================ */
 (function(){
   const canvas=document.getElementById("embCanvas");
   const tooltip=document.getElementById("embTooltip");
   const ctx=canvas.getContext("2d");
 
-  // Nuages sémantiques (coordonnées "monde", unités arbitraires)
+  // Semantic clusters in arbitrary 2D world coordinates.
   const CLUSTERS={
-    animaux:{color:"#0F7A6C", words:[
-      ["cat",-6.0,-3.2],["dog",-5.2,-2.6],["lapin",-6.6,-2.2],["cheval",-4.6,-3.6],
-      ["oiseau",-6.9,-3.8],["poisson",-5.7,-4.3],["vache",-4.9,-1.9],["souris",-6.3,-1.5]
+    animals:{color:"#0F7A6C", words:[
+      ["cat",-6.0,-3.2],["dog",-5.2,-2.6],["rabbit",-6.6,-2.2],["horse",-4.6,-3.6],
+      ["bird",-6.9,-3.8],["fish",-5.7,-4.3],["cow",-4.9,-1.9],["mouse",-6.3,-1.5]
     ]},
-    couleurs:{color:"#B4612A", words:[
-      ["rouge",5.4,-3.4],["bleu",6.2,-2.8],["vert",5.0,-2.4],["jaune",6.8,-3.7],
-      ["violet",5.9,-4.2],["orange",6.5,-1.9],["rose",5.2,-1.6],["noir",7.1,-2.9]
+    colors:{color:"#B4612A", words:[
+      ["red",5.4,-3.4],["blue",6.2,-2.8],["green",5.0,-2.4],["yellow",6.8,-3.7],
+      ["purple",5.9,-4.2],["orange",6.5,-1.9],["pink",5.2,-1.6],["black",7.1,-2.9]
     ]},
-    metiers:{color:"#1A2230", words:[
-      ["doctor",0.4,3.6],["avocat",1.4,4.2],["engineer",-0.6,4.0],["teacher",0.9,2.9],
-      ["boulanger",-0.2,5.0],["architecte",1.8,3.3],["infirmier",-1.1,3.1],
-      ["veterinarian",-2.6,0.4] // volontairement entre métiers et animaux
+    professions:{color:"#1A2230", words:[
+      ["doctor",0.4,3.6],["lawyer",1.4,4.2],["engineer",-0.6,4.0],["teacher",0.9,2.9],
+      ["baker",-0.2,5.0],["architect",1.8,3.3],["nurse",-1.1,3.1],
+      ["veterinarian",-2.6,0.4] // Intentionally between professions and animals.
     ]},
-    royaux:{color:"#0F7A6C", words:[ // pour l'analogie animée
-      ["roi",-1.6,-5.2],["reine",1.2,-5.2],["homme",-1.6,-7.0],["femme",1.2,-7.0]
+    royal:{color:"#0F7A6C", words:[
+      ["king",-1.6,-5.2],["queen",1.2,-5.2],["man",-1.6,-7.0],["woman",1.2,-7.0]
     ]}
   };
 
@@ -503,11 +497,11 @@ It is this mechanism — introduced by transformers in 2017 — that resolves lo
     if(anim.t>=0){
       const t=Math.min(anim.t,1);
       const pts={};
-      CLUSTERS.royaux.words.forEach(w=>pts[w[0]]=worldToScreen(w[1],w[2]));
-      drawArrow(pts["homme"],pts["femme"],"#B4612A",t,"homme → femme");
+      CLUSTERS.royal.words.forEach(w=>pts[w[0]]=worldToScreen(w[1],w[2]));
+      drawArrow(pts["man"],pts["woman"],"#B4612A",t,"man → woman");
       if(anim.t>0.5){
         const t2=Math.min((anim.t-0.5)*2,1);
-        drawArrow(pts["roi"],pts["reine"],"#B4612A",t2,"king → queen (same direction!)");
+        drawArrow(pts["king"],pts["queen"],"#B4612A",t2,"king → queen (same direction!)");
       }
     }
 
@@ -576,7 +570,7 @@ It is this mechanism — introduced by transformers in 2017 — that resolves lo
         if(p){
           tooltip.style.opacity=1;
           tooltip.style.left=mx+"px";tooltip.style.top=my+"px";
-          tooltip.textContent="« "+p[0]+" » — vecteur ("+p[1].toFixed(1)+", "+p[2].toFixed(1)+", …)";
+          tooltip.textContent="“"+p[0]+"” — vector ("+p[1].toFixed(1)+", "+p[2].toFixed(1)+", …)";
         }else tooltip.style.opacity=0;
       }else if(p){
         tooltip.style.left=mx+"px";tooltip.style.top=my+"px";
@@ -611,29 +605,29 @@ It is this mechanism — introduced by transformers in 2017 — that resolves lo
 })();
 
 /* ================================================================
-   DÉMO 3 — CARTE DE CHALEUR D'ATTENTION
-   Poids illustratifs conçus à la main pour être pédagogiquement justes.
+   DEMO 3 — ATTENTION HEAT MAP
+   Hand-authored illustrative weights for teaching.
 ================================================================ */
 (function(){
   const SENTENCES=[
     {
-      words:["THE","trophy","ne","rentre","not","In","there","valise","car","he","est","trop","grand"],
-      // matrice attention[i][j] = combien le mot i regarde le mot j (0..1)
+      words:["The","trophy","does","not","fit","in","the","suitcase","because","it","is","too","large"],
+      // attention[i][j] = how strongly token i attends to token j (0..1)
       focus:{
-        9:{targets:{1:.62,7:.10,12:.18},text:"“ <strong>il </strong> ” pays strong attention to “ <strong>trophy </strong> ” (0.62) — much more than to “suitcase” (0.10). The adjective “grand” (masculine, granted) reinforces this choice. Replace “large” with “small”: the attention would shift to “suitcase”."},
-        12:{targets:{9:.35,1:.40,3:.10},text:"“ <strong>grand </strong> ” binds to “he” and goes up to “trophy”: agreement and meaning flow through the attention weights."},
-        3:{targets:{1:.45,7:.30,4:.12},text:"“ <strong>rentre </strong> ” connects its subject (“trophy”) and its place complement (“suitcase”): the verb distributes its attention to its arguments."},
-        1:{targets:{0:.25,3:.35,9:.22},text:"“ <strong>trophée </strong> ” looks at its determiner, its verb, and the pronoun which will take it up later."}
+        9:{targets:{1:.62,7:.10,12:.18},text:"<strong>“It”</strong> attends strongly to <strong>“trophy”</strong> (0.62), much more than to “suitcase” (0.10). The adjective “large” reinforces that interpretation."},
+        12:{targets:{9:.35,1:.40,10:.10},text:"<strong>“Large”</strong> connects to “it” and back to “trophy”: grammar and meaning flow through the attention weights."},
+        4:{targets:{1:.45,7:.30,3:.12},text:"<strong>“Fit”</strong> connects the object being tested (“trophy”) with the container (“suitcase”)."},
+        1:{targets:{0:.25,4:.35,9:.22},text:"<strong>“Trophy”</strong> attends to its determiner, the verb “fit,” and the pronoun that refers back to it."}
       },
       base:.05
     },
     {
-      words:["L'","avocat","mange","A","avocat","bien","wall"],
+      words:["The","bat","flew","past","the","old","baseball","bat"],
       focus:{
-        1:{targets:{2:.50,0:.20},text:"The first “ <strong>lawyer </strong> ” looks at “ <strong>eat </strong> ” in subject position: the context pulls it towards the meaning <em>person / profession </em>."},
-        4:{targets:{2:.45,6:.35},text:"The second “ <strong>avocat </strong> ” looks at “ <strong>mange </strong> ” (object of the verb) and “ <strong>mûr </strong> ”: the context draws it towards the meaning <em>fruit </em>. Same token, different contextual representations — that’s the whole point of attention."},
-        6:{targets:{4:.65,5:.20},text:"“ <strong>mûr </strong> ” clings massively to the second “lawyer”: the adjective seeks the noun it qualifies."},
-        2:{targets:{1:.40,4:.40},text:"“ <strong>mange </strong> ” distributes its attention between its subject (the first lawyer) and its object (the second): the verb is the pivot of the sentence."}
+        1:{targets:{2:.50,0:.20},text:"The first <strong>“bat”</strong> attends to <strong>“flew”</strong>, so context selects the animal meaning."},
+        7:{targets:{6:.55,5:.25,3:.10},text:"The second <strong>“bat”</strong> attends strongly to <strong>“baseball”</strong>, so context selects the sporting-object meaning. Same token, different contextual representation."},
+        6:{targets:{7:.65,5:.15},text:"<strong>“Baseball”</strong> strongly modifies the second “bat” and disambiguates it."},
+        2:{targets:{1:.50,3:.25},text:"<strong>“Flew”</strong> attends to its subject, the first “bat,” reinforcing the animal interpretation."}
       },
       base:.06
     }
@@ -646,15 +640,15 @@ It is this mechanism — introduced by transformers in 2017 — that resolves lo
 
   function weight(i,j){
     const s=SENTENCES[current];
-    if(i===j) return .85; // diagonale : chaque token se regarde
+    if(i===j) return .85; // Diagonal: each token attends to itself.
     const f=s.focus[i];
     if(f && f.targets[j]!==undefined) return f.targets[j];
-    // léger biais vers voisins immédiats
+    // Small bias toward immediate neighbors.
     if(Math.abs(i-j)===1) return s.base+.08;
     return s.base;
   }
   function color(w){
-    // interpolation E9F6F3 (clair) -> 0F7A6C (teal) -> 1A2230 (ink) pour w élevé
+    // Interpolate from light teal to dark ink as attention increases.
     const stops=[[233,246,243],[15,122,108],[26,34,48]];
     let a,b,t;
     if(w<.5){a=stops[0];b=stops[1];t=w/.5;}
@@ -664,7 +658,7 @@ It is this mechanism — introduced by transformers in 2017 — that resolves lo
   }
   function render(){
     const s=SENTENCES[current];
-    // phrase cliquable
+    // Clickable sentence.
     sentDiv.innerHTML="";
     s.words.forEach((w,i)=>{
       const el=document.createElement("span");
@@ -687,13 +681,13 @@ It is this mechanism — introduced by transformers in 2017 — that resolves lo
     table.querySelectorAll("td").forEach(td=>{
       td.addEventListener("click",()=>{activeWord=parseInt(td.dataset.i,10);render();});
     });
-    // explication
+    // Explanation.
     if(activeWord!==null && s.focus[activeWord]){
       explain.innerHTML=s.focus[activeWord].text;
     }else if(activeWord!==null){
-      explain.innerHTML="« <strong>"+s.words[activeWord]+"</strong> ” distributes diffuse attention — tool words mostly look at their immediate neighbors. Try “he,” “avocado,” “large,” or “ripe” to see strong connections.";
+      explain.innerHTML="<strong>“"+s.words[activeWord]+"”</strong> distributes diffuse attention. Function words mostly attend to nearby tokens; choose a highlighted content word to see a stronger connection.";
     }else{
-      explain.innerHTML="Click on a word in the sentence (or a line on the card) to see where their attention is focused. Reading: the line = the word that looks; the column = the word looked at; dark box = strong attention.";
+      explain.innerHTML="Click a word in the sentence (or a heat-map row) to see where its attention is focused. Row = token looking; column = token being looked at; darker box = stronger attention.";
     }
   }
   document.querySelectorAll(".sent-select button").forEach(b=>{
