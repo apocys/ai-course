@@ -26,7 +26,7 @@
 
 ## CURRENT STEP
 
-The concrete HyDE teaching gate is locally verified. The next step is publication of the exact product commit, followed by production deploy and live FR/EN desktop/mobile readback. Public deployment remains a separate state until the served revision and learner interaction are verified live.
+The concrete HyDE teaching gate is deployed and live-verified at `cours.spawnkit.ai` on product commit `7637dde02755dc0d0622d880178b2124ca3e94bc`. The next curriculum-wide blocker is unchanged: the English edition still requires named human editorial review; this technical gate does not approve the rest of the English course.
 
 ## DONE WITH PROOF
 
@@ -95,4 +95,8 @@ Prepare editorial-quality drafts session by session, then obtain and record name
 - Named loop boundary: FR/EN slides and trainer guides distinguish Corrective RAG, Adaptive RAG, and Self-RAG, while labeling model self-scores as routing signals rather than external evidence.
 - Fresh local gate: `npm run verify` passed 31/31; build audit reported 0 critical defects and 0 warnings; `npm audit --audit-level=high` reported 0 vulnerabilities; `git diff --check` passed.
 - Fresh browser matrix: FR + EN × 1440×900 + 390×844 exercised both answer and refusal paths; four stages activated, rank/probe/source markers rendered, horizontal overflow was 0 px, and console/page errors were 0.
-- Boundary: local branch only. This section is not deployment or public parity proof. English editorial approval remains open and still requires a named human reviewer.
+- Production proof: Sycopa-US installed the exact detached product commit `7637dde02755dc0d0622d880178b2124ca3e94bc` behind `cours.spawnkit.ai`; target verification under Node 22.22.3 passed 31/31, build audit returned 0 critical defects and 0 warnings, and npm audit returned 0 vulnerabilities.
+- Served-revision proof: both local target health and `https://cours.spawnkit.ai/health` returned revision `7637dde02755dc0d0622d880178b2124ca3e94bc`; the public English interactive SHA-256 matched the committed source exactly: `2bbaa01851b33cdc7b2ac21d8230bcda517df614cc71aa3fa47c5eb3e5860305`.
+- Public learner-path proof: FR + EN × desktop + 390×844 exercised the answer and refusal routes. Each activated four stages, showed the invented probe/rank/source markers, returned the correct refusal for absent NGO evidence, produced 0 px horizontal overflow, and emitted no console/page errors. Visual readback found no clipping, overlap, or query/probe mismatch.
+- Git boundary: the public runtime is pinned to product commit `7637dde`; it is not represented as `master`. At deployment time `origin/master` remained `3e672cb`, while the reviewed product lived on `fix/canonical-bilingual-systems`.
+- Editorial boundary: this deploy proves only the scoped Session 4 technical gate. English editorial approval remains open and still requires a named human reviewer.
