@@ -336,6 +336,7 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
 <li><em>Porte de preuve</em> : répondre uniquement si les passages autorisés, actuels et non contradictoires étayent la réponse ; sinon reformuler ou refuser.</li>
 </ol>
 </li>
+<li><strong>Nommer les boucles sans les vendre comme des garanties :</strong> <em>Corrective RAG</em> évalue les passages puis reformule ou relance la récupération ; <em>Adaptive RAG</em> choisit entre recherche simple, cascade ou refus selon la question ; <em>Self-RAG</em> demande au modèle des signaux de réflexion pendant la génération. Ces auto-évaluations sont des <strong>signaux de routage</strong>, pas une <strong>preuve externe</strong>.</li>
 <li><strong>Mesurer avant d’ajouter</strong> : comparer chaque variante sur le même <strong>jeu de test</strong> annoté. Suivre au minimum rappel/précision de récupération, affirmation soutenue par citation, refus correct, <strong>latence</strong> et <strong>coût</strong>. Une auto-note du modèle n’est pas une preuve externe.</li>
 <li><strong>Confidentialité</strong> : une recherche web est une nouvelle frontière de données. Ne jamais envoyer une question ou un extrait confidentiel à un service externe sans politique, filtrage et autorisation explicites.</li>
 <li><strong>Diagnostic</strong> : inspecter les chunks récupérés avant d’accuser le modèle. Si le document est absent de l’index, multi-query, HyDE et reranking ne peuvent pas le recréer.</li>

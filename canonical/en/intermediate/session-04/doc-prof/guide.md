@@ -141,6 +141,7 @@ Question → Question embedding → Retrieve the k closest chunks
   3. *Broad retrieval:* optimize recall so useful evidence is not discarded too early.
   4. *Reranking:* a **cross-encoder** reads each question–chunk pair and reranks candidates only. It is slower and more expensive than the first-stage bi-encoder.
   5. *Evidence gate:* answer only when authorized, current, non-contradictory passages support the response; otherwise reformulate or refuse.
+- **Name the loops without presenting them as guarantees:** *Corrective RAG* grades passages and then reformulates or retries retrieval; *Adaptive RAG* chooses a simple search, a deeper cascade, or refusal based on the query; *Self-RAG* asks the model for reflection signals during generation. Those self-assessments are **routing signals**, not **external evidence**.
 - **Measure before adding:** compare variants on the same annotated **evaluation set**. Track retrieval recall/precision, citation support, correct refusal, **latency**, and **cost**. A model's self-score is not external evidence.
 - **Privacy:** web search creates a new data boundary. Never send confidential queries or excerpts to an external service without an explicit policy, filtering, and authorization.
 - **Diagnosis:** inspect retrieved chunks before blaming generation. If the document is absent from the index, multi-query, HyDE, and reranking cannot recreate it.

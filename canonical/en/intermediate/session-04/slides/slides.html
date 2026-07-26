@@ -355,7 +355,7 @@ weak query → <strong>multi-query / HyDE</strong> → broad retrieval → <stro
 </ul>
 <p><strong>Enough evidence → answer. Insufficient evidence → reformulate or refuse.</strong></p>
 <blockquote>
-<p><strong>Notes:</strong> A score produced by the same model is not external evidence. Calibrate the decision on an annotated evaluation set containing expected answers, expected absences, and known contradictions.</p>
+<p><strong>Notes:</strong> A score produced by the same model is not external evidence. Calibrate the decision on an annotated evaluation set containing expected answers, expected absences, and known contradictions. Distinguish the families: <strong>Corrective RAG</strong> grades passages and retries retrieval; <strong>Adaptive RAG</strong> chooses a route based on the query; <strong>Self-RAG</strong> emits reflection signals. In all three, a self-score is a <strong>routing signal</strong>, never external evidence.</p>
 </blockquote>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-theme="spawnkit" lang="en" data-marpit-pagination="29" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="35">

@@ -26,7 +26,7 @@
 
 ## CURRENT STEP
 
-YI directly authorized the next Session 4 teaching gate: make HyDE's intentionally wrong retrieval probe visible, compare raw/multi-query/HyDE ranking, replace the probe with cited source truth, and distinguish Corrective RAG, Adaptive RAG, and Self-RAG. RED acceptance tests are recorded; bilingual implementation and local verification are in progress. Public deployment remains a separate state until the exact revision is verified live.
+The concrete HyDE teaching gate is locally verified. The next step is publication of the exact product commit, followed by production deploy and live FR/EN desktop/mobile readback. Public deployment remains a separate state until the served revision and learner interaction are verified live.
 
 ## DONE WITH PROOF
 
@@ -90,4 +90,9 @@ Prepare editorial-quality drafts session by session, then obtain and record name
 - Rebuilt FR/EN guides, exercises, quizzes, and 35-slide decks; repaired malformed English Marp boundaries so all 35 slides render.
 - Local gate: `npm run verify` passed 25/25 tests; build audit reported 0 critical defects and 0 warnings; French baseline verified 300/300; `git diff --check` passed.
 - Browser proof: FR and EN cascades returned explicit REFUS/REFUSE for an absent NGO-policy query at 390×844; four stages rendered, 390 px document width matched viewport, no console/page errors, and the locale switch did not overlap the active tab. English quiz rendered 11 questions with Q11 feedback; English deck rendered 35 sections with `lang="en"`.
+- Concrete HyDE RED/GREEN: the bilingual test first failed because the cascade did not expose an invented answer, rank delta, or source correction; it now shows a deliberately wrong six-month probe, raw/multi-query/HyDE ranks 11/5/2, cross-encoder rank 1, and the cited three-month source truth.
+- Missing-evidence route: an NGO query now generates NGO-specific reformulations and a visibly untrusted 20% discount probe, then refuses because no authorized source supports it; it no longer reuses the unrelated telework probe.
+- Named loop boundary: FR/EN slides and trainer guides distinguish Corrective RAG, Adaptive RAG, and Self-RAG, while labeling model self-scores as routing signals rather than external evidence.
+- Fresh local gate: `npm run verify` passed 31/31; build audit reported 0 critical defects and 0 warnings; `npm audit --audit-level=high` reported 0 vulnerabilities; `git diff --check` passed.
+- Fresh browser matrix: FR + EN × 1440×900 + 390×844 exercised both answer and refusal paths; four stages activated, rank/probe/source markers rendered, horizontal overflow was 0 px, and console/page errors were 0.
 - Boundary: local branch only. This section is not deployment or public parity proof. English editorial approval remains open and still requires a named human reviewer.

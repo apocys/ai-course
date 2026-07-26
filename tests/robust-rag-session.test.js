@@ -182,6 +182,47 @@ test('English robust-RAG page declares one complete cascade and no duplicates', 
   assert.match(page, /annotated evaluation set/i);
 });
 
+test('HyDE demonstration exposes the invented probe, rank delta, and source correction in both locales', () => {
+  const cases = [
+    {
+      page: read('intermediate/session-04/webpage/index.html'),
+      invented: /six mois/i,
+      truth: /trois mois|3 mois/i,
+      ranks: [/rang 11/i, /rang 5/i, /rang 2/i],
+      warning: /peut être faux|volontairement non vérifiée/i,
+    },
+    {
+      page: read('canonical/en/intermediate/session-04/webpage/index.html'),
+      invented: /six months/i,
+      truth: /three months|3 months/i,
+      ranks: [/rank 11/i, /rank 5/i, /rank 2/i],
+      warning: /may be wrong|intentionally unverified/i,
+    },
+  ];
+
+  for (const { page, invented, truth, ranks, warning } of cases) {
+    assert.match(page, /data-comparison="raw-multi-hyde"/i);
+    assert.match(page, invented, 'HyDE probe must contain a concrete invented answer');
+    assert.match(page, truth, 'evidence gate must replace the probe with source truth');
+    assert.match(page, warning, 'invented HyDE text must be visibly marked untrusted');
+    for (const rank of ranks) assert.match(page, rank, `missing retrieval comparison ${rank}`);
+  }
+});
+
+test('French and English teaching notes distinguish corrective, adaptive, and self-RAG', () => {
+  for (const locale of ['fr', 'en']) {
+    const material = [
+      support(locale, 'slides/slides.md'),
+      support(locale, 'doc-prof/guide.md'),
+    ].join('\n');
+    for (const concept of [/Corrective RAG/i, /Adaptive RAG/i, /Self-RAG/i]) {
+      assert.match(material, concept, `${locale} teaching notes lack ${concept}`);
+    }
+    assert.match(material, /signal de routage|routing signal/i);
+    assert.match(material, /preuve externe|external evidence/i);
+  }
+});
+
 test('Session 4 no longer promises a nonexistent RAG-focused Session 5', () => {
   for (const locale of ['fr', 'en']) {
     for (const relativePath of ['slides/slides.md', 'doc-prof/guide.md', 'quiz/quiz.md']) {

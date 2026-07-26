@@ -217,7 +217,7 @@
     <button class="action" id="robustRun">▶ Tester la cascade</button>
   </div>
 
-  <div class="robust-flow" aria-live="polite">
+  <div class="robust-flow" data-comparison="raw-multi-hyde" aria-live="polite">
     <div class="robust-stage" data-stage="rewrite"><h3>1 · Reformuler — multi-query + HyDE</h3><output></output></div>
     <div class="robust-stage" data-stage="retrieve"><h3>2 · Récupérer large — rappel d'abord</h3><output></output></div>
     <div class="robust-stage" data-stage="rerank"><h3>3 · Reranking — cross-encoder</h3><output></output></div>
@@ -525,10 +525,18 @@ function runRobustCascade(){
   const query = document.getElementById('robustQuery').value.trim() || 'Comment ça marche pour les nouveaux ?';
   const missing = /cantine|parking|mutuelle|ong|absent|introuvable|hors corpus|sans réponse/i.test(query);
   const outputs = {
-    rewrite: `Question : ${query}\nMulti-query :\n• conditions applicables aux nouveaux employés\n• ancienneté requise et exceptions\nHyDE : document hypothétique utilisé uniquement comme sonde de recherche`,
-    retrieve: missing ? 'Récupération large : 12 candidats, aucun passage autorisé et actuel ne traite ce sujet.' : 'Récupération large : 12 candidats. Le passage utile apparaît au rang 8 ; rappel préservé.',
-    rerank: missing ? 'Cross-encoder : aucun candidat suffisamment pertinent. Le reranking ne peut pas inventer un document absent.' : 'Cross-encoder : le passage utile passe du rang 8 au rang 1 ; 4 candidats sont conservés.',
-    gate: missing ? 'REFUS — preuve insuffisante. Ne pas lancer de recherche web avec des données privées sans politique explicite.' : 'RÉPONDRE — passages pertinents, actuels, autorisés et citables. La réponse reste vérifiable par ses sources.'
+    rewrite: missing
+      ? `Question brute : ${query}\n\nMulti-query :\n• politique tarifaire applicable aux ONG\n• remises et conditions pour les organisations à but non lucratif\n\nHyDE — hypothèse volontairement non vérifiée, qui peut être fausse :\n« Les ONG bénéficient d'une remise de 20 %. »\n→ Cette sonde aide à chercher, mais ne prouve ni l'existence ni le montant d'une remise.`
+      : `Question brute : ${query}\n\nMulti-query :\n• conditions de télétravail des nouveaux employés\n• ancienneté requise et exceptions d'éligibilité\n\nHyDE — hypothèse volontairement non vérifiée, qui peut être fausse :\n« Les nouveaux employés doivent attendre six mois avant de pouvoir télétravailler. »\n→ Ce texte sert uniquement de sonde de recherche ; il ne sera jamais cité comme preuve.`,
+    retrieve: missing
+      ? 'Comparaison de récupération : aucun passage autorisé et actuel ne traite ce sujet. Une sonde HyDE ne peut pas recréer un document absent.'
+      : 'Comparaison sur le même passage utile (C2) :\n• question brute → rang 11\n• multi-query → rang 5\n• HyDE → rang 2\n\nFusion et déduplication : 12 candidats. Le gain de rang est un résultat pédagogique, pas un benchmark universel.',
+    rerank: missing
+      ? 'Cross-encoder : aucun candidat suffisamment pertinent. Le reranking ne peut pas inventer un document absent.'
+      : 'Cross-encoder : C2 passe du rang 2 au rang 1 ; 4 candidats sont conservés. Le reranking relit la paire question–passage, mais n’ajoute aucune preuve.',
+    gate: missing
+      ? 'REFUS — preuve insuffisante. Ne pas lancer de recherche web avec des données privées sans politique explicite.'
+      : 'RÉPONDRE — l’hypothèse HyDE « six mois » est jetée. La source C2 dit trois mois (3 mois) d’ancienneté, sauf accord exceptionnel de la direction. La réponse finale cite C2, jamais la sonde inventée.'
   };
   robustStages.forEach(name => {
     const stage = document.querySelector(`[data-stage="${name}"]`);

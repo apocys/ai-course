@@ -331,6 +331,7 @@ Question → Question embedding → Retrieve the k closest chunks
 <li><em>Evidence gate:</em> answer only when authorized, current, non-contradictory passages support the response; otherwise reformulate or refuse.</li>
 </ol>
 </li>
+<li><strong>Name the loops without presenting them as guarantees:</strong> <em>Corrective RAG</em> grades passages and then reformulates or retries retrieval; <em>Adaptive RAG</em> chooses a simple search, a deeper cascade, or refusal based on the query; <em>Self-RAG</em> asks the model for reflection signals during generation. Those self-assessments are <strong>routing signals</strong>, not <strong>external evidence</strong>.</li>
 <li><strong>Measure before adding:</strong> compare variants on the same annotated <strong>evaluation set</strong>. Track retrieval recall/precision, citation support, correct refusal, <strong>latency</strong>, and <strong>cost</strong>. A model’s self-score is not external evidence.</li>
 <li><strong>Privacy:</strong> web search creates a new data boundary. Never send confidential queries or excerpts to an external service without an explicit policy, filtering, and authorization.</li>
 <li><strong>Diagnosis:</strong> inspect retrieved chunks before blaming generation. If the document is absent from the index, multi-query, HyDE, and reranking cannot recreate it.</li>

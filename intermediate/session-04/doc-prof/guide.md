@@ -143,6 +143,7 @@ Question → Embedding de la question → Recherche des k chunks les plus proche
   3. *Récupération large* : favoriser le rappel afin de ne pas exclure trop tôt un passage utile.
   4. *Reranking* : un **cross-encoder** lit chaque paire question–chunk et reclasse seulement les candidats. Il est plus coûteux et plus lent que le bi-encodeur initial.
   5. *Porte de preuve* : répondre uniquement si les passages autorisés, actuels et non contradictoires étayent la réponse ; sinon reformuler ou refuser.
+- **Nommer les boucles sans les vendre comme des garanties :** *Corrective RAG* évalue les passages puis reformule ou relance la récupération ; *Adaptive RAG* choisit entre recherche simple, cascade ou refus selon la question ; *Self-RAG* demande au modèle des signaux de réflexion pendant la génération. Ces auto-évaluations sont des **signaux de routage**, pas une **preuve externe**.
 - **Mesurer avant d'ajouter** : comparer chaque variante sur le même **jeu de test** annoté. Suivre au minimum rappel/précision de récupération, affirmation soutenue par citation, refus correct, **latence** et **coût**. Une auto-note du modèle n'est pas une preuve externe.
 - **Confidentialité** : une recherche web est une nouvelle frontière de données. Ne jamais envoyer une question ou un extrait confidentiel à un service externe sans politique, filtrage et autorisation explicites.
 - **Diagnostic** : inspecter les chunks récupérés avant d'accuser le modèle. Si le document est absent de l'index, multi-query, HyDE et reranking ne peuvent pas le recréer.

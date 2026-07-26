@@ -217,7 +217,7 @@
     <button class="action" id="robustRun">▶ Run the cascade</button>
   </div>
 
-  <div class="robust-flow" aria-live="polite">
+  <div class="robust-flow" data-comparison="raw-multi-hyde" aria-live="polite">
     <div class="robust-stage" data-stage="rewrite"><h3>1 · Reformulate — multi-query + HyDE</h3><output></output></div>
     <div class="robust-stage" data-stage="retrieve"><h3>2 · Retrieve broadly — recall first</h3><output></output></div>
     <div class="robust-stage" data-stage="rerank"><h3>3 · Reranking — cross-encoder</h3><output></output></div>
@@ -525,10 +525,18 @@ function runRobustCascade(){
   const query = document.getElementById('robustQuery').value.trim() || 'How does it work for new people?';
   const missing = /canteen|parking|health insurance|ngo|absent|missing|not found|out of corpus|unknown/i.test(query);
   const outputs = {
-    rewrite: `Question: ${query}\nMulti-query:\n• conditions for new employees\n• seniority requirement and exceptions\nHyDE: hypothetical document used only as a retrieval probe`,
-    retrieve: missing ? 'Broad retrieval: 12 candidates; no authorized, current passage covers this topic.' : 'Broad retrieval: 12 candidates. The useful passage appears at rank 8; recall is preserved.',
-    rerank: missing ? 'Cross-encoder: no sufficiently relevant candidate. Reranking cannot invent a missing document.' : 'Cross-encoder: the useful passage moves from rank 8 to rank 1; four candidates remain.',
-    gate: missing ? 'REFUSE — insufficient evidence. Do not use web search with confidential data without an explicit policy.' : 'ANSWER — passages are relevant, current, authorized, and citable. Sources keep the answer verifiable.'
+    rewrite: missing
+      ? `Raw question: ${query}\n\nMulti-query:\n• pricing policy for NGOs\n• discounts and eligibility for nonprofit organizations\n\nHyDE — an intentionally unverified hypothesis that may be wrong:\n“NGOs receive a 20% discount.”\n→ This probe helps retrieval, but it proves neither that a discount exists nor its amount.`
+      : `Raw question: ${query}\n\nMulti-query:\n• telework conditions for new employees\n• seniority requirement and eligibility exceptions\n\nHyDE — an intentionally unverified hypothesis that may be wrong:\n“New employees must wait six months before they can work remotely.”\n→ This text is only a retrieval probe; it will never be cited as evidence.`,
+    retrieve: missing
+      ? 'Retrieval comparison: no current, authorized passage covers this topic. A HyDE probe cannot recreate a missing document.'
+      : 'Comparison on the same useful passage (C2):\n• raw question → rank 11\n• multi-query → rank 5\n• HyDE → rank 2\n\nMerge and deduplicate: 12 candidates. The rank delta is a teaching fixture, not a universal benchmark.',
+    rerank: missing
+      ? 'Cross-encoder: no candidate is relevant enough. Reranking cannot invent a missing document.'
+      : 'Cross-encoder: C2 moves from rank 2 to rank 1; 4 candidates remain. Reranking rereads the question–passage pair but adds no evidence.',
+    gate: missing
+      ? 'REFUSE — insufficient evidence. Do not send private data to web search without an explicit policy.'
+      : 'ANSWER — discard the HyDE claim of “six months.” Source C2 says three months (3 months) of seniority, unless management grants an exception. The final answer cites C2, never the invented probe.'
   };
   robustStages.forEach(name => {
     const stage = document.querySelector(`[data-stage="${name}"]`);

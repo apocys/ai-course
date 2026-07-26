@@ -328,7 +328,7 @@ Before generation, ask:
 
 **Enough evidence → answer. Insufficient evidence → reformulate or refuse.**
 
-> **Notes:** A score produced by the same model is not external evidence. Calibrate the decision on an annotated evaluation set containing expected answers, expected absences, and known contradictions.
+> **Notes:** A score produced by the same model is not external evidence. Calibrate the decision on an annotated evaluation set containing expected answers, expected absences, and known contradictions. Distinguish the families: **Corrective RAG** grades passages and retries retrieval; **Adaptive RAG** chooses a route based on the query; **Self-RAG** emits reflection signals. In all three, a self-score is a **routing signal**, never external evidence.
 
 ---
 
