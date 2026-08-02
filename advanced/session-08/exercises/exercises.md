@@ -1,146 +1,89 @@
-# Exercices — Niveau Avancé, Session 8
-# « Contexte, fiabilité & provenance »
+## Parcours d’apprentissage
 
-**Programme :** Applied AI — Yann Isola
-**Public :** Architectes solutions — préparation *Claude Certified Architect*
-**Durée totale estimée :** 3 h 30 à 4 h 30 (individuel ou binôme)
-**Prérequis :** clé API Anthropic, Python 3.10+, SDK (SDK = Software Development Kit) `anthropic`, la session 8 suivie, la page web interactive de la session pour vérifier vos calculs.
+- [Le problème : retrouver le bon élément antérieur](#problem)
+- [Trois vues apprises : requête, clé et valeur](#projections)
+- [Trace résolue : scores → poids → mélange des valeurs](#numeric-trace)
+- [Têtes multiples et masque causal](#heads-mask)
+- [De l’arithmétique de l’attention au coût d’exécution](#runtime)
 
-> ⚠ Tous les chiffres de tarification, tailles de fenêtres, quotas et SLA (SLA = Service Level Agreement, engagement de niveau de service) utilisés ci-dessous sont **volatils**. Notez systématiquement la date et la source de la grille tarifaire que vous utilisez — c'est même une exigence explicite de l'exercice 1.
+## Le problème : retrouver le bon élément antérieur
 
----
+Utilisons une même phrase : **Maya a ouvert le livre rouge parce qu’elle en avait besoin.** Au niveau du pronom « en », le modèle doit retrouver l’information associée au *livre*, pas seulement le mot le plus proche ni tous les jetons avec le même poids.
 
-## Exercice 1 — Calculateur de budget de contexte (60-75 min)
+**Analogie :** une bibliothécaire reçoit une demande, la compare aux étiquettes du catalogue et renvoie le contenu associé aux meilleures correspondances. L’analogie ne fonctionne que si l’on sépare la demande, l’adresse et le contenu retourné.
 
-### Contexte
+## Trois vues apprises : requête, clé et valeur
 
-Votre équipe déploie « ComplianceScan », l'agent d'investigation de conformité vu en session. Avant toute ligne de code d'agent, l'architecte que vous êtes doit répondre à trois questions : **combien de tours l'agent peut-il tenir ? combien coûte une investigation ? quelle stratégie de contexte s'impose ?** Vous allez construire l'outil qui répond — un calculateur de budget de contexte réutilisable.
+Chaque jeton possède un vecteur caché `x`. Trois matrices apprises produisent trois projections : `Q = xWQ`, `K = xWK` et `V = xWV`. La **requête** décrit ce que cherche la position courante. La **clé** annonce ce qu’une position antérieure peut faire correspondre. La **valeur** transporte l’information retournée lorsque cette position reçoit un poids.
 
-### Données d'entrée (profil de charge)
+WQ, WK et WV sont des paramètres appris, pas des étiquettes écrites à la main. « La requête demande, la clé annonce, la valeur répond » est un moyen mnémotechnique, pas une promesse qu’une coordonnée possède un sens humain simple.
 
-| Poste | Valeur |
-|-------|--------|
-| Fenêtre de contexte du modèle | 200 000 tokens ⚠ |
-| Prompt système + politique de conformité | 3 200 tokens |
-| Définitions d'outils (12 outils) | 4 100 tokens |
-| Tour utilisateur/agent moyen (question + raisonnement + appel d'outil) | 800 tokens |
-| Résultat d'outil brut moyen | 2 500 tokens |
-| Résultat d'outil filtré par hook PostToolUse | 400 tokens |
-| Réserve de sortie (`max_tokens`) | 8 000 tokens |
-| Investigation type | 150 tours, 1 appel d'outil par tour |
+## Trace résolue : scores → poids → mélange des valeurs
 
-### Travail demandé
+Utilisons une tête à deux dimensions. La requête au niveau de « en » vaut `q=[1,1]`. Les clés sont Maya `[0,1]`, ouvert `[0.5,0.5]`, livre `[1,1]` et elle `[0,0.8]`. Le score de produit scalaire mis à l’échelle vaut `(q·k)/√d_head` ; ici `√d_head=√2≈1,414`.
 
-1. **Modèle de calcul.** Écrivez un module Python `context_budget.py` avec une fonction `simulate(profile, strategy) -> Report` qui simule tour par tour la taille du contexte et retourne : le tour de saturation (ou `None`), le total de tokens d'entrée facturés cumulés sur l'investigation (rappel : à chaque tour, **tout le contexte est renvoyé et refacturé**), et la répartition finale par poste (système / outils / historique / résultats d'outils).
+Les scores valent environ `[0,707 ; 0,707 ; 1,414 ; 0,566]`. Le softmax les transforme en poids positifs dont la somme vaut un : environ `[0,204 ; 0,204 ; 0,414 ; 0,177]`. Les valeurs Maya `[1,0]`, ouvert `[0,0.5]`, livre `[0,1]` et elle `[0.8,0]` sont combinées par moyenne pondérée. La sortie vaut environ `[0,346 ; 0,516]` : une information forte sur le livre-objet, avec un contexte plus faible sur la personne et l’action.
 
-2. **Scénario A — brut, sans stratégie.** Résultats d'outils bruts, aucun filtrage, aucune compression. À quel tour l'agent sature-t-il ? L'investigation de 150 tours est-elle possible ?
+Le modèle ne choisit pas une ligne unique de base de données. L’attention produit un mélange pondéré. Cette souplesse a une limite : un poids élevé n’est pas à lui seul une explication causale complète.
 
-3. **Scénario B — hook PostToolUse.** Résultats filtrés (400 tokens au lieu de 2 500). Nouveau tour de saturation ? Facteur de gain ?
+## Têtes multiples et masque causal
 
-4. **Scénario C — hybride (hook + résumé + fenêtre glissante).** En plus du filtrage : tous les 30 tours, les tours au-delà des 10 derniers sont compressés en un résumé de 1 500 tokens (le résumé précédent est absorbé dans le nouveau). Modélisez aussi le **coût de l'appel de compression** lui-même. L'investigation de 150 tours passe-t-elle ? Avec quelle marge ?
+Un seul espace de correspondance peut être insuffisant. L’attention multi-têtes exécute plusieurs systèmes Q/K/V appris en parallèle. Une tête peut devenir utile pour les références, une autre pour la syntaxe locale, une autre pour la continuité du sujet ; ces rôles humains restent illustratifs, jamais garantis. Les sorties sont concaténées puis mélangées par une projection de sortie : `MultiHead(x)=Concat(head₁,…,head_h)Wout`.
 
-5. **Chiffrage économique.** Pour chaque scénario faisable, calculez le coût d'une investigation complète, puis de 200 investigations/jour, en utilisant la grille tarifaire officielle **du jour** (datez et sourcez ⚠). Bonus : ajoutez la variante « prompt système + définitions d'outils en cache » et quantifiez l'économie.
+La prédiction décodeur-seul exige aussi un **masque causal**. Avant le softmax, les positions futures reçoivent un score proche de moins l’infini, donc un poids nul. La position qui prédit *livre* peut consulter son préfixe, jamais la réponse située à droite. Le masque est une condition de correction, pas une astuce de vitesse.
 
-6. **Note d'architecture (1 page max).** Votre recommandation : quelle stratégie, quels seuils (palier de compression, taille de fenêtre verbatim, plafonds du hook), quels risques résiduels (que perd-on dans les résumés ? comment le scratchpad compense-t-il ?).
+## De l’arithmétique de l’attention au coût d’exécution
 
-### Critères de réussite
+Le **préremplissage** traite le prompt connu et construit des clés et valeurs réutilisables. Le **décodage** produit ensuite un jeton à la fois. Un cache KV conserve les vecteurs clé et valeur antérieurs pour éviter de les recalculer. À chaque nouveau jeton, le modèle écrit un nouvel enregistrement clé-valeur, mais peut devoir relire tout le cache précédent.
 
-- [ ] Le simulateur est paramétrique (aucune constante en dur dans la logique).
-- [ ] Le scénario A démontre chiffres à l'appui l'impossibilité des 150 tours.
-- [ ] Le coût des appels de compression du scénario C est compté (l'oublier est l'erreur classique).
-- [ ] Les tarifs utilisés sont datés et sourcés.
-- [ ] La note d'architecture arbitre explicitement coût / capacité / risque de perte d'information.
+**Analogie :** le préremplissage lit et indexe un dossier ; le décodage répond à une question de suivi à la fois. L’index évite de relire toutes les pages, mais l’étagère de fiches continue de grandir avec la conversation. Cela mène à A9 : peut-on conserver une mémoire utile sans garder une fiche complète par jeton ?
 
-### Pour aller plus loin
+## Trois tâches d’architecture
 
-Comparez vos estimations heuristiques (~4 caractères/token en anglais, ratio différent en français) avec l'endpoint officiel de comptage de tokens sur 5 messages réels. Quel écart ? Quelle marge de sécurité en déduisez-vous pour votre simulateur ?
+### 1. Reconstruire la trace
 
----
+Tracer chaque état et mise à jour de l’exemple fil rouge. Entourer les données stockées et souligner les paramètres appris.
 
-## Exercice 2 — Conception d'une chaîne de provenance (75-90 min)
+### 2. Retirer un composant
 
-### Contexte
+Retirer le mécanisme le plus complexe. Prédire un échec mesurable et un coût qui s’améliore.
 
-L'équipe conformité accepte de déployer ComplianceScan **à une condition** posée par l'audit interne : *« Pour tout rapport généré, nous devons pouvoir remonter de chaque affirmation jusqu'à sa source primaire, reconstituer ce que le modèle a vu, et savoir quelle version du système a produit quoi. »* Vous concevez et prototypez la chaîne de provenance complète.
+### 3. Défendre l’architecture
 
-### Travail demandé
+Choisir une charge, une base simple et deux mesures d’acceptation. Ajouter de la complexité seulement après avoir nommé l’échec de la base.
 
-1. **Schéma de sortie avec attribution.** Définissez un schéma JSON (JSON = JavaScript Object Notation) de rapport où chaque `finding` porte : l'affirmation, un pointeur de source résoluble (`tool`, `call_id`, `record_id(s)`), un niveau de confiance (`établi` / `à vérifier` / `inféré`), et où l'enveloppe porte : `prompt_version` (hash + identifiant sémantique), identifiant de modèle complet, température, horodatage, identifiant de corrélation d'investigation.
+### Structure de corrigé
 
-2. **Prompt de génération.** Écrivez le prompt (système + structure XML d'injection séparant `<contexte_systeme>`, `<donnees>`, `<instructions>`) qui contraint le modèle à produire ce schéma, avec la règle explicite : *aucune affirmation sans pointeur de source ; en l'absence de source, l'affirmation passe en `inféré` avec justification.*
+Une réponse solide nomme entrée, état, mise à jour, sortie, comportement d’échelle, échec probable et mesure. Elle refuse les marques et totaux de paramètres comme substituts aux preuves du mécanisme.
 
-3. **Journal d'audit.** Implémentez un `AuditLog` (fichiers JSON dans une arborescence `audit/<date>/<investigation_id>/`) qui journalise : prompt système (avec hash), chaque message, chaque appel d'outil — **arguments, résultat brut, résultat filtré entré au contexte** (le triplet args/raw/ctx), et le manifeste final (modèle, version, paramètres, hashes).
+## Vérifications rapides
 
-4. **Vérificateur de citations.** Écrivez `verify_provenance(report, audit_log) -> VerificationResult` qui, pour chaque `finding` : (a) vérifie que le `call_id` existe dans le journal ; (b) vérifie que les `record_id` cités apparaissent bien dans le **résultat brut** de cet appel ; (c) signale toute citation orpheline. Testez-le en corrompant volontairement un rapport (inventez un `record_id` plausible — simulez l'hallucination de citation) et vérifiez que le contrôle le détecte.
+**1. Pourquoi les identifiants de jetons ne servent-ils pas directement de vecteurs de requête ?**
 
-5. **Scénario d'audit à blanc.** En binôme : l'un joue l'auditeur et choisit une affirmation au hasard dans un rapport généré ; l'autre doit, en moins de 5 minutes et uniquement avec le journal, produire : la source primaire, ce que le modèle a réellement vu (ctx vs raw), et la version du prompt. Documentez ce qui a manqué ou ralenti.
+### Réponse et raisonnement
 
-6. **Question de fond (10 lignes).** Votre direction demande : « Peut-on garantir la regénération à l'identique d'un rapport pour prouver son origine ? » Rédigez la réponse honnête de l'architecte : ce que température 0 + version épinglée + seed ⚠ garantissent, ce qu'ils ne garantissent pas (« déterministe-ish »), et pourquoi le journal d'audit — pas la regénération — est la véritable garantie de conformité.
+Les identifiants sont des étiquettes arbitraires. Les projections apprises agissent sur des vecteurs cachés afin d’utiliser des coordonnées apprises ; deux numéros voisins n’ont pas forcément des sens voisins.
 
-### Critères de réussite
+**2. Pourquoi diviser le produit scalaire par √d_head ?**
 
-- [ ] Le schéma distingue provenance des **données** (sources) et provenance du **générateur** (prompt, modèle, paramètres).
-- [ ] Le vérificateur détecte la citation hallucinée du test de corruption.
-- [ ] Le journal permet de répondre « qu'a vu le modèle exactement ? » (ctx ≠ raw).
-- [ ] L'audit à blanc aboutit en < 5 min.
-- [ ] La réponse sur la reproductibilité ne sur-promet pas.
+### Réponse et raisonnement
 
-### Pour aller plus loin
+Quand la largeur d’une tête augmente, les produits scalaires non corrigés tendent à grandir. La mise à l’échelle évite que le softmax devienne artificiellement très tranché uniquement à cause du nombre de coordonnées.
 
-Ajoutez un chaînage d'intégrité : chaque entrée du journal inclut le hash de l'entrée précédente (chaîne de hachage). Que gagne-t-on face à un auditeur ? Que ne prouve-t-on toujours pas ?
+**3. Le poids d’attention maximal prouve-t-il la causalité complète ?**
 
----
+### Réponse et raisonnement
 
-## Exercice 3 — Pipeline de traitement batch (60-90 min)
+Non. Il signale une contribution forte dans un calcul d’attention. D’autres têtes, couches, chemins résiduels et transformations non linéaires participent aussi à la sortie.
 
-### Contexte
+**4. Que conserve exactement le cache KV ?**
 
-Nouvelle politique de conformité v3.3 : les **80 000 dossiers clients** doivent être re-notés cette semaine. Appels synchrones = trop lent, trop cher, rate limits. Vous construisez le pipeline complet sur la **Message Batches API** : soumission, suivi, dépouillement, reprise sur erreur — avec optimisation batch + cache et chiffrage à l'appui.
+### Réponse et raisonnement
 
-*(Pour l'exercice, travaillez sur 200 dossiers synthétiques ; le code doit être dimensionné pour 80 000.)*
+Il conserve les vecteurs clé et valeur déjà calculés pour les couches d’attention. Il évite leur recalcul, mais un cache ordinaire par jeton continue de croître avec la longueur du contexte.
 
-### Travail demandé
+## Limites probantes et sources primaires
 
-1. **Génération du jeu.** Script `make_dossiers.py` : 200 dossiers synthétiques JSON (id, pays, activité déclarée, liste de transactions, drapeaux divers) — dont ~10 volontairement malformés (champ manquant, encodage douteux) pour tester la robustesse aval.
+Les mécanismes établis renvoient à des rapports primaires. Les détails d’implémentation et de performance dépendent de la version et du matériel. Le document pédagogique fourni est une source curriculaire, pas une autorité pour des spécifications produit non vérifiées.
 
-2. **Soumission.** Script `submit_batch.py` :
-   - construit les requêtes avec un **`custom_id` robuste** (convention à documenter : p. ex. `v33-{dossier_id}-{hash_court_du_contenu}` — justifiez chaque composant) ;
-   - place la politique de conformité (bloc système long et identique) en **cache** (`cache_control`) ;
-   - découpe en lots si nécessaire (limite de 100 000 requêtes/batch ⚠ — votre code doit gérer le découpage même si le jeu de test tient en un lot) ;
-   - persiste localement le manifeste de soumission : `batch_id`, liste des `custom_id`, horodatage, version de prompt (provenance !).
-
-3. **Suivi.** Script `poll_batch.py` : interroge le statut à intervalle raisonnable (backoff progressif, pas de boucle serrée), journalise les transitions `in_progress` → `ended`.
-
-4. **Dépouillement et reprise.** Script `collect_results.py` :
-   - dépouille les résultats en rattachant chaque résultat à son dossier via `custom_id` (rappel : **l'ordre n'est pas garanti**) ;
-   - route par type : `succeeded` → base de résultats ; `errored` → file de retry avec le détail d'erreur ; `expired` / `canceled` → file de re-soumission ;
-   - est **idempotent** : relançable après plantage à mi-course sans double-traitement (justifiez le mécanisme — marqueurs de progression, upsert par `custom_id`...) ;
-   - produit un rapport de complétude : soumis / réussis / échoués / manquants, avec la liste nominative des manquants.
-
-5. **Chiffrage comparatif.** Avec la grille tarifaire du jour (datée, sourcée ⚠), calculez pour 80 000 dossiers (système partagé 3 200 tokens, entrée variable ~900 tokens, sortie ~350 tokens) le coût dans 4 configurations : synchrone sans cache / synchrone + cache / batch sans cache / **batch + cache**. Présentez le tableau et le facteur d'économie total. Vérifiez vos ordres de grandeur avec le calculateur de la page web de la session.
-
-6. **Note d'exploitation (½ page).** SLA 24 h ⚠ : quelles conséquences sur la planification (fenêtre de nuit, marge, criticité) ? Que se passe-t-il si 3 % des requêtes expirent ? Quel est votre critère de « campagne terminée » ?
-
-### Critères de réussite
-
-- [ ] La convention de `custom_id` est documentée et permet corrélation + idempotence + audit.
-- [ ] Le dépouillement traite les 4 statuts terminaux et survit aux 10 dossiers malformés.
-- [ ] `collect_results.py` relancé deux fois de suite ne double-traite rien.
-- [ ] Le chiffrage montre le cumul batch + cache, tarifs datés et sourcés.
-- [ ] Le rapport de complétude désigne nominativement tout dossier manquant.
-
-### Pour aller plus loin
-
-Branchez la sortie de l'exercice 2 : chaque résultat de batch alimente le journal d'audit et le schéma de provenance. Un `custom_id` devient alors le fil qui relie dossier → requête → réponse → rapport → audit. C'est exactement l'architecture attendue d'un *Claude Certified Architect* : les trois briques de la session n'en font qu'une.
-
----
-
-## Barème indicatif (si évaluation notée)
-
-| Exercice | Points | Dont |
-|----------|--------|------|
-| 1 — Budget de contexte | 30 | Simulateur 12, scénarios 10, note d'architecture 8 |
-| 2 — Chaîne de provenance | 40 | Schéma 8, journal 10, vérificateur 12, audit à blanc 5, reproductibilité 5 |
-| 3 — Pipeline batch | 30 | Soumission 8, dépouillement/reprise 12, chiffrage 6, exploitation 4 |
-
-Seuil de validation : 60/100. La détection de la citation hallucinée (ex. 2.4) et l'idempotence du dépouillement (ex. 3.4) sont **éliminatoires** si absentes : ce sont les deux réflexes non négociables du métier.
+- [Attention Is All You Need](https://arxiv.org/abs/1706.03762)

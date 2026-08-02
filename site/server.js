@@ -14,7 +14,7 @@ const LEVELS = [
 const SESSION_TITLES = {
   beginner: ["C’est quoi l’IA ?", 'Comment l’ordinateur comprend le langage', 'L’art du prompting', 'L’IA peut se tromper', 'L’IA multimodale', 'L’IA dans la vraie vie', 'Les règles du jeu', 'Mon premier assistant IA', 'L’IA et mes données', 'Projet final'],
   intermediate: ['Fondements : Transformers & Tokenisation', 'Prompting professionnel', 'Sortie structurée & évaluations', 'RAG : mémoire du modèle', 'Outils & tool calling', 'La boucle agentique', 'Multi-agents & MCP', 'Infrastructure & déploiement', 'Construire des produits IA', 'Gouvernance & projet final'],
-  advanced: ['API Claude en profondeur', 'Tool use avancé', 'Agent SDK', 'Architecture multi-agents', 'MCP en profondeur', 'Agents de code & CI/CD', 'Prompt engineering avancé', 'Contexte & fiabilité', 'Scénarios d’architecture', 'Examen blanc & projet'],
+  advanced: ['API Claude en profondeur', 'Tool use avancé', 'Agent SDK', 'Architecture multi-agents', 'MCP en profondeur', 'Agents de code & CI/CD', 'Prompt engineering avancé', 'Attention Q/K/V : du score à la sortie', 'Mémoire efficace : état, correction et routage', 'Synthèse d’architecture : preuves avant prestige'],
 };
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',

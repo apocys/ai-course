@@ -7,7 +7,7 @@ const LEVELS = ['beginner', 'intermediate', 'advanced'];
 const SUPPORTS = ['webpage/index.html', 'doc-prof/guide.html', 'exercises/exercises.html', 'quiz/quiz.html', 'slides/slides.html'];
 const SOURCES = ['doc-prof/guide.md', 'exercises/exercises.md', 'quiz/quiz.md', 'slides/slides.md', 'slides/.slides.marp.md'];
 const SYSTEM_SUPPORTS = ['course.html', 'guide.html', 'exercises.html', 'quiz.html', 'slides.html'];
-const report = { summary: { locales: 2, canonicalSessionsPerLocale: 30, supportsPerSession: 5, canonicalSupportsPerLocale: 150, englishMarkdownSources: 150, systemsSessionsPerLocale: 3, systemsSupportsPerLocale: 15, interactives: 4 }, critical: [], warnings: [], boundaries: [] };
+const report = { summary: { locales: 2, canonicalSessionsPerLocale: 30, supportsPerSession: 5, canonicalSupportsPerLocale: 150, englishMarkdownSources: 150, systemsSessionsPerLocale: 3, systemsSupportsPerLocale: 15, interactives: 5 }, critical: [], warnings: [], boundaries: [] };
 function read(relativePath) { return fs.readFileSync(path.join(ROOT, relativePath), 'utf8'); }
 function exists(relativePath) { return fs.existsSync(path.join(ROOT, relativePath)); }
 function bodyText(html) { return html.replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); }
@@ -60,7 +60,7 @@ for (const locale of ['fr', 'en']) {
     if (!exists(relativePath)) report.critical.push({ type: 'missing-systems-support', path: relativePath });
   }
 }
-for (const slug of ['tokenizer', 'cpu-gpu', 'quantization', 'kv-cache']) {
+for (const slug of ['tokenizer', 'cpu-gpu', 'quantization', 'kv-cache', 'attention-memory-lab']) {
   const relativePath = `interactives/${slug}.html`;
   if (!exists(relativePath)) { report.critical.push({ type: 'missing-interactive', path: relativePath }); continue; }
   const html = read(relativePath);
@@ -78,7 +78,7 @@ report.boundaries.push('Structural, locale, route, disclosure, dependency, and i
 report.boundaries.push('Interactive outputs are transparent approximations, not tokenizer, benchmark, capacity, cost, latency, or quality guarantees.');
 const editorial = editorialGate();
 report.critical.push(...editorial.errors);
-const markdown = `# Course audit\n\n## Verified inventory\n\n- Canonical course: **30 sessions × 5 supports = 150 supports per locale**\n- English translated Markdown: **150 sources**\n- Systems path: **exactly 3 sessions × 5 supports = 15 supports per locale**\n- Interactives: **4 dependency-free HTML tools**\n- Immutable French baseline: **${baseline.length} files checked by SHA-256**\n\n## Gate\n\n- Structural critical defects: **${report.critical.length}**\n- Human editorial gate: **${editorial.gate}**\n- Human-reviewed English pages: **${editorial.reviewed}**\n- Known rejected packet: **${editorial.rejectedPacket}**\n\n## Honest boundary\n\n- The English corpus is a checked-in machine translation and is not release-approved copy.\n- Structural, locale, route, disclosure, dependency, and immutable-byte gates are automated. Technical statements have not received a full independent fact-check.\n- Interactive outputs are transparent approximations, not tokenizer, benchmark, capacity, cost, latency, or quality guarantees.\n\n## Open editorial evidence\n\nLive Beginner Session 01 inspection found examples including:\n\n- \`did this learned from examples?\`\n- \`wrong with insurance\`\n- \`an AI response is check\`\n- literal pronoun carry-over and French punctuation spacing\n\nSee \`EDITORIAL_REVIEW.md\`. Automated heuristics may report zero markers while prose remains unacceptable; they cannot close the editorial gate.\n`;
+const markdown = `# Course audit\n\n## Verified inventory\n\n- Canonical course: **30 sessions × 5 supports = 150 supports per locale**\n- English translated Markdown: **150 sources**\n- Systems path: **exactly 3 sessions × 5 supports = 15 supports per locale**\n- Interactives: **5 dependency-free HTML tools**\n- Immutable French baseline: **${baseline.length} files checked by SHA-256**\n\n## Gate\n\n- Structural critical defects: **${report.critical.length}**\n- Human editorial gate: **${editorial.gate}**\n- Human-reviewed English pages: **${editorial.reviewed}**\n- Known rejected packet: **${editorial.rejectedPacket}**\n\n## Honest boundary\n\n- The English corpus is a checked-in machine translation and is not release-approved copy.\n- Structural, locale, route, disclosure, dependency, and immutable-byte gates are automated. Technical statements have not received a full independent fact-check.\n- Interactive outputs are transparent approximations, not tokenizer, benchmark, capacity, cost, latency, or quality guarantees.\n\n## Open editorial evidence\n\nLive Beginner Session 01 inspection found examples including:\n\n- \`did this learned from examples?\`\n- \`wrong with insurance\`\n- \`an AI response is check\`\n- literal pronoun carry-over and French punctuation spacing\n\nSee \`EDITORIAL_REVIEW.md\`. Automated heuristics may report zero markers while prose remains unacceptable; they cannot close the editorial gate.\n`;
 fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'reports/course-audit.json'), `${JSON.stringify(report, null, 2)}\n`);
 fs.writeFileSync(path.join(ROOT, 'COURSE_AUDIT.md'), markdown);

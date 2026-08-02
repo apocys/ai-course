@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "node build-course-index.js && node build-learning-systems.js",
+    "build": "node scripts/promote-advanced-architecture.js && node build-course-index.js && node build-learning-systems.js",
     "test": "node --test --test-concurrency=1 tests/*.test.js",
     "verify": "npm test && npm run build && npm run audit",
     "audit": "node scripts/audit-course.js",
@@ -13,6 +13,7 @@
     "audit:source-evidence": "node scripts/audit-course-source-evidence.js",
     "build:advanced-architecture-preview": "node advanced-architecture-preview/generate.js",
     "test:advanced-architecture-preview": "node --test tests/advanced-architecture-preview.test.js",
+    "build:advanced-architecture": "node scripts/promote-advanced-architecture.js",
     "update:fusion-manifest": "node scripts/update-fusion-preview-manifest.js"
   },
   "repository": {

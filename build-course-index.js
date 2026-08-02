@@ -7,12 +7,12 @@ const titles = {
   fr: {
     beginner: ["C’est quoi l’IA ?", 'Comment l’ordinateur comprend le langage', 'L’art du prompting', 'L’IA peut se tromper', 'L’IA multimodale', 'L’IA dans la vraie vie', 'Les règles du jeu', 'Mon premier assistant IA', 'L’IA et mes données', 'Projet final'],
     intermediate: ['Fondements : Transformers & Tokenisation', 'Prompting professionnel', 'Sortie structurée & évaluations', 'RAG : mémoire du modèle', 'Outils & tool calling', 'La boucle agentique', 'Multi-agents & MCP', 'Infrastructure & déploiement', 'Construire des produits IA', 'Gouvernance & projet final'],
-    advanced: ['API Claude en profondeur', 'Tool use avancé', 'Agent SDK', 'Architecture multi-agents', 'MCP en profondeur', 'Agents de code & CI/CD', 'Prompt engineering avancé', 'Contexte & fiabilité', 'Scénarios d’architecture', 'Examen blanc & projet'],
+    advanced: ['API Claude en profondeur', 'Tool use avancé', 'Agent SDK', 'Architecture multi-agents', 'MCP en profondeur', 'Agents de code & CI/CD', 'Prompt engineering avancé', 'Attention Q/K/V : du score à la sortie', 'Mémoire efficace : état, correction et routage', 'Synthèse d’architecture : preuves avant prestige'],
   },
   en: {
     beginner: ['What is AI?', 'How computers understand language', 'The art of prompting', 'AI can be wrong', 'Multimodal AI', 'AI in real life', 'Rules of the game', 'My first AI assistant', 'AI and my data', 'Final project'],
     intermediate: ['Foundations: transformers and tokenization', 'Professional prompting', 'Structured output and evaluations', 'RAG: model memory', 'Tools and tool calling', 'The agentic loop', 'Multi-agent systems and MCP', 'Infrastructure and deployment', 'Building AI products', 'Governance and final project'],
-    advanced: ['Claude API in depth', 'Advanced tool use', 'Agent SDK', 'Multi-agent architecture', 'MCP in depth', 'Coding agents and CI/CD', 'Advanced prompt engineering', 'Context and reliability', 'Architecture scenarios', 'Practice exam and project'],
+    advanced: ['Claude API in depth', 'Advanced tool use', 'Agent SDK', 'Multi-agent architecture', 'MCP in depth', 'Coding agents and CI/CD', 'Advanced prompt engineering', 'Q/K/V attention: score to output', 'Efficient memory: state, correction, and routing', 'Architecture synthesis: evidence before prestige'],
   },
 };
 const labels = {

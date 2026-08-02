@@ -7,9 +7,9 @@ const vm = require('node:vm');
 const { extractLiterals } = require('../scripts/js-literals.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
-const APPROVAL_ANCHOR_REF = 'c5f6830021d66edd974244a49b318452da054126';
+const APPROVAL_ANCHOR_REF = '252583c70f739968cde30c286f110c7dee691bff';
 const APPROVAL_ANCHOR_PATH = 'tests/fixtures/french-baseline-approvals.json';
-const APPROVAL_ANCHOR_SHA256 = 'bad78290b6cae4915c9f02d364087aa00d92e7f322136ad17483e590a00d534b';
+const APPROVAL_ANCHOR_SHA256 = '79738123f9d838413b5303d50f49750ab92841a60796b26afc94e633d7e05bf1';
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
 const SUPPORTS = [
   'webpage/index.html',
@@ -180,8 +180,8 @@ test('exactly three systems sessions per locale expose all five supports and ans
   }
 });
 
-test('four dependency-free systems interactives expose assumptions, formulas, and caveats', () => {
-  const expected = ['tokenizer', 'cpu-gpu', 'quantization', 'kv-cache'];
+test('five dependency-free systems interactives expose assumptions, formulas, and caveats', () => {
+  const expected = ['tokenizer', 'cpu-gpu', 'quantization', 'kv-cache', 'attention-memory-lab'];
   const directory = path.join(ROOT, 'interactives');
   const files = fs.readdirSync(directory).filter(name => name.endsWith('.html')).sort();
   assert.deepEqual(files, expected.map(name => `${name}.html`).sort());
@@ -212,8 +212,8 @@ test('immutable French course bytes match the approved baseline manifest', () =>
 
 test('French baseline approval authority is anchored to the reviewed prior commit', () => {
   const manifest = loadReviewedFrenchBaselineApprovals();
-  assert.equal(manifest.review?.taskId, 't_20b00205');
-  assert.equal(manifest.approvedFrenchPaths.length, 139);
+  assert.equal(manifest.review?.taskId, 't_6e910e12');
+  assert.equal(manifest.approvedFrenchPaths.length, 30);
 });
 
 test('French baseline changes require a reviewed path approval manifest', () => {

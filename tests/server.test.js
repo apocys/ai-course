@@ -58,7 +58,7 @@ test('canonical English index and translated learner route are served under /en'
   assert.equal(retiredAcademyData.status, 404, 'the former 129-topic academy must not remain the English product');
 });
 
-test('three systems sessions and all four interactives are served', async () => {
+test('three systems sessions and all five interactives are served', async () => {
   for (const locale of ['fr', 'en']) {
     for (let index = 1; index <= 3; index += 1) {
       const response = await fetch(`${baseUrl}/systems/${locale}/session-0${index}/course.html`);
@@ -68,7 +68,7 @@ test('three systems sessions and all four interactives are served', async () => 
       assert.match(html, /<details class="answer">/);
     }
   }
-  for (const slug of ['tokenizer', 'cpu-gpu', 'quantization', 'kv-cache']) {
+  for (const slug of ['tokenizer', 'cpu-gpu', 'quantization', 'kv-cache', 'attention-memory-lab']) {
     assert.equal((await fetch(`${baseUrl}/interactives/${slug}.html`)).status, 200);
   }
 });
