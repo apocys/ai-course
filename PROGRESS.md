@@ -1,19 +1,21 @@
 # Applied AI course progress
 
-**Status:** 🟡 review/integration candidate active; production activation blocked by named-human approval
-**Branch:** `watchtower/course-fusion-review-fixes`
+**Status:** 🟡 deployment repair in progress; first activation rolled back cleanly after public asset-route failure
+**Branch:** `watchtower/course-fusion-release`
 **Production baseline:** `cf859ea8344d25d4c8c0aa7ba719819da4212e22`
-**Current review candidate:** `watchtower/course-fusion-review-fixes` HEAD; exact commit is reported by the clean-tree proof
+**Current review candidate:** `watchtower/course-fusion-release` HEAD; exact commit is reported by the clean-tree proof
 
 ## FUSION REVIEW — 3/4 phases closed (75%)
 
 1. [x] Restore and repair packet, citation, fallback, accessibility, and rollback defects
 2. [x] Build reuse-first offline integration path: 268 replacements, 12 superior canonical retains, 10 I6 compositions, 60 contained dependencies, B8 unchanged
 3. [x] Import exact-current independent entailment/compound review, regenerate the final manifest, and pass full repository/build/audit/packet gates
-4. [ ] Obtain named bilingual human sign-off, land separate French approval anchor, integrate exact reviewed bytes, verify immutable release, and activate production
+4. [>] YI authorized deployment; French approval anchor and integrated release landed; repair `/assets/*`, reverify, and reactivate exact release
 
 ## CURRENT FUSION PROOF
 
+- First production activation reached exact-SHA loopback health, but public browser QA found French fusion assets returning 404; rollback to the prior revision was verified before repair.
+- Root cause: the server reused the shared asset tree but exposed no `/assets/*` route. The repair reuses the existing contained `sendFile` helper and adds a regression test.
 - Review worktree has zero canonical-tree diffs; production is unchanged and healthy on `cf859ea8344d25d4c8c0aa7ba719819da4212e22`.
 - Primary source captures: 45/45; supplementary first-party captures: 11/11; arXiv full documents: 23/23; EN/FR review pairs: 150/150.
 - Exact-current entailment ledger: 280/280 accepted — 170 atomic supported and 110 partially supported within 50 independently reviewed collectively-supported groups; unsupported 0; insufficient evidence 0.

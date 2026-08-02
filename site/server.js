@@ -100,6 +100,7 @@ function createServer() {
     if (pathname === '/en/' || pathname === '/en/index.html') { sendFile(res, ENGLISH_ROOT, 'index.html'); return; }
     if (pathname.startsWith('/en/')) { sendFile(res, ENGLISH_ROOT, pathname.slice(4)); return; }
     if (pathname.startsWith('/fr/')) { sendFrenchMaterial(res, pathname.slice(4)); return; }
+    if (pathname.startsWith('/assets/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (pathname.startsWith('/systems/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (pathname.startsWith('/interactives/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (pathname.startsWith('/core/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }

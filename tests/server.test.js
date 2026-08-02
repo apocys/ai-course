@@ -73,6 +73,13 @@ test('three systems sessions and all four interactives are served', async () => 
   }
 });
 
+test('French fusion assets are served from the shared asset namespace', async () => {
+  const response = await fetch(`${baseUrl}/assets/fusion/wave-3/assets/world-model-loop.svg`);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type') || '', /^image\/svg\+xml/);
+  assert.match(await response.text(), /<svg\b/i);
+});
+
 test('all 150 French material routes return rendered content', async () => {
   const routes = [];
   for (const level of ['beginner', 'intermediate', 'advanced']) {
