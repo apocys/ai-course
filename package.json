@@ -11,6 +11,8 @@
     "build:review-units": "node scripts/build-course-review-units.js",
     "build:entailment-review": "node scripts/build-course-entailment-review.js",
     "audit:source-evidence": "node scripts/audit-course-source-evidence.js",
+    "build:advanced-architecture-preview": "node advanced-architecture-preview/generate.js",
+    "test:advanced-architecture-preview": "node --test tests/advanced-architecture-preview.test.js",
     "update:fusion-manifest": "node scripts/update-fusion-preview-manifest.js"
   },
   "repository": {
