@@ -62,7 +62,7 @@ try {
   const baseline = env.repository.head;
   const canonicalAtBaseline = runGit(['ls-tree', '-r', '--name-only', '-z', baseline]).split('\0').filter(Boolean).sort();
   verifyHashes('canonical-before.sha256', canonicalAtBaseline);
-  const preview = walk(path.join(repo, 'fusion-preview')).map(relative).sort((a, b) => a.localeCompare(b));
+  const preview = walk(path.join(repo, 'fusion-preview')).map(relative).sort();
   verifyHashes('preview-approved.sha256', preview);
 
   const mapping = readJson('mapping.json');
