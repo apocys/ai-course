@@ -144,16 +144,31 @@ This is intentionally destructive to changes in the listed canonical course tree
 set -euo pipefail
 BASE=cf859ea8344d25d4c8c0aa7ba719819da4212e22
 RELEASE=/home/apocyz_runner/releases/ai-course-${BASE}
+STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+EVIDENCE=/home/apocyz_runner/backups/ai-course-rollback-${STAMP}-${BASE}
+mkdir -p "$EVIDENCE"
+pm2 jlist > "$EVIDENCE/pm2-before.json"
 git -C /home/apocyz_runner/ai-course worktree add --detach "$RELEASE" "$BASE"
 cd "$RELEASE"
 npm ci
 npm run verify
+EXPECTED_SCRIPT="$(readlink -f "$RELEASE/site/server.js")"
+ACTIVE_SCRIPT="$(pm2 jlist | node -e 'const fs=require("fs"),p=JSON.parse(fs.readFileSync(0,"utf8")).find(x=>x.name==="ai-course");if(!p?.pm2_env?.pm_exec_path)process.exit(2);process.stdout.write(p.pm2_env.pm_exec_path)')"
+ACTIVE_SCRIPT="$(readlink -f "$ACTIVE_SCRIPT")"
+if [ "$ACTIVE_SCRIPT" != "$EXPECTED_SCRIPT" ]; then
+  printf 'BLOCKED: active PM2 script %s does not resolve to verified rollback release %s\n' "$ACTIVE_SCRIPT" "$EXPECTED_SCRIPT" >&2
+  printf 'Use only the established reviewed release-pointer/service activation procedure, then rerun this gate. No restart was performed.\n' >&2
+  exit 42
+fi
 APP_REVISION="$BASE" pm2 restart ai-course --update-env
-curl -fsS http://127.0.0.1:3480/health
-curl -fsS https://cours.spawnkit.ai/health
+pm2 jlist > "$EVIDENCE/pm2-after.json"
+curl -fsS http://127.0.0.1:3480/health | tee "$EVIDENCE/local-health.txt"
+curl -fsS https://cours.spawnkit.ai/health | tee "$EVIDENCE/public-health.txt"
+sha256sum "$EVIDENCE"/* > "$EVIDENCE/EVIDENCE.sha256"
+sha256sum -c "$EVIDENCE/EVIDENCE.sha256"
 ```
 
-If production uses a managed release symlink or a different PM2 cwd, use the documented release mechanism instead of changing it ad hoc; verify PM2 metadata and both health endpoints after rollback.
+The checkout creation and verification do **not** activate that release. The gate deliberately exits before restart unless PM2 already resolves to the verified baseline release through the established reviewed release-pointer/service mechanism. This packet does not invent or silently change that production mechanism. After activation, rerun the gate, verify PM2 metadata, both health endpoints, representative routes, and preserve the evidence directory.
 
 ## Rollback decision procedure
 
