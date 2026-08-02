@@ -35,7 +35,7 @@ function parseManifest(name) {
   const entries = lines.map((line, index) => {
     const match = line.match(/^([0-9a-f]{64})  (.+)$/);
     if (!match) { fail(`${name} line ${index + 1} has valid sha256sum syntax`); return null; }
-    return {hash: match[1], path: match[2]};
+    return {hash: match[1], path: match[2].replace(/^\.\//, '')};
   }).filter(Boolean);
   return entries;
 }
@@ -58,14 +58,15 @@ try {
   const actualPacketFiles = fs.readdirSync(packet, {withFileTypes: true}).filter(x => x.isFile()).map(x => x.name).sort();
   assert(JSON.stringify(actualPacketFiles) === JSON.stringify([...expectedPacketFiles].sort()), 'packet contains exactly the seven requested files');
 
-  const tracked = runGit(['ls-files', '-z']).split('\0').filter(Boolean).sort();
-  verifyHashes('canonical-before.sha256', tracked);
+  const env = readJson('environment-baseline.json');
+  const baseline = env.repository.head;
+  const canonicalAtBaseline = runGit(['ls-tree', '-r', '--name-only', '-z', baseline]).split('\0').filter(Boolean).sort();
+  verifyHashes('canonical-before.sha256', canonicalAtBaseline);
   const preview = walk(path.join(repo, 'fusion-preview')).map(relative).sort((a, b) => a.localeCompare(b));
   verifyHashes('preview-approved.sha256', preview);
 
   const mapping = readJson('mapping.json');
   const routes = readJson('route-baseline.json');
-  const env = readJson('environment-baseline.json');
   const rows = mapping.mappings;
   assert(Array.isArray(rows) && rows.length === 300, 'mapping has exactly 300 approved support coordinates');
   assert(new Set(rows.map(x => x.coordinate)).size === 300, 'all 300 support coordinates are unique');
