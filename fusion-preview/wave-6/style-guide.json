@@ -1,0 +1,127 @@
+{
+  "schema": "fusion-wave6-style/v2",
+  "topic": "localized acronyms",
+  "principles": {
+    "en": [
+      "Prefer concrete actors, observable evidence and bounded claims.",
+      "Use sentence case and consistent support names: course, instructor guide, exercises and answer key, quiz, slides.",
+      "Define acronyms at first use; preserve product and protocol names."
+    ],
+    "fr": [
+      "Privilégier des acteurs précis, des preuves observables et des affirmations bornées.",
+      "Employer un français naturel plutôt qu’un calque syntaxique de l’anglais.",
+      "Développer les sigles au premier emploi ; conserver les noms de produits et de protocoles."
+    ]
+  },
+  "terms": [
+    {
+      "id": "go-no-go",
+      "awkward": "go/no-go",
+      "preferredEnglish": "release decision or go/no-go decision (define once)",
+      "preferredFrench": "décision de mise en service (feu vert / feu rouge)",
+      "avoidFrench": "go/no-go non expliqué"
+    },
+    {
+      "id": "append-only",
+      "awkward": "append-only",
+      "preferredEnglish": "append-only audit log",
+      "preferredFrench": "journal d’audit en ajout seulement ; registre inaltérable seulement si le système garantit réellement l’inaltérabilité",
+      "avoidFrench": "append-only non expliqué"
+    },
+    {
+      "id": "race-condition",
+      "awkward": "race conditions / les courses",
+      "preferredEnglish": "race conditions",
+      "preferredFrench": "conditions de concurrence",
+      "avoidFrench": "les courses"
+    },
+    {
+      "id": "named-adult",
+      "awkward": "named adult",
+      "preferredEnglish": "named accountable adult",
+      "preferredFrench": "adulte responsable nommément désigné",
+      "avoidFrench": "adulte nommé lorsque la responsabilité est en jeu"
+    },
+    {
+      "id": "adult-sponsor",
+      "awkward": "adult sponsor",
+      "preferredEnglish": "adult sponsor responsible for the pilot",
+      "preferredFrench": "adulte référent responsable du pilote",
+      "avoidFrench": "adulte parrain possède le pilote"
+    },
+    {
+      "id": "consequential-decision",
+      "awkward": "consequential decision",
+      "preferredEnglish": "high-impact decision or decision with material consequences",
+      "preferredFrench": "décision à fort impact / décision lourde de conséquences",
+      "avoidFrench": "décision conséquente"
+    },
+    {
+      "id": "bias-evidence",
+      "awkward": "bias evidence",
+      "preferredEnglish": "evidence about bias and subgroup performance",
+      "preferredFrench": "preuves relatives aux biais et aux performances par groupe",
+      "avoidFrench": "preuve de biais"
+    },
+    {
+      "id": "course-support",
+      "awkward": "course",
+      "preferredEnglish": "learner course",
+      "preferredFrench": "cours apprenant",
+      "avoidFrench": "course dans un titre français"
+    }
+  ],
+  "preferredFrench": [
+    "décision de mise en service",
+    "journal d’audit en ajout seulement",
+    "conditions de concurrence",
+    "adulte responsable nommément désigné",
+    "adulte référent responsable du pilote",
+    "décision à fort impact",
+    "preuves relatives aux biais"
+  ],
+  "acronyms": [
+    {
+      "token": "RACI",
+      "firstUse": {
+        "en": "Responsible, Accountable, Consulted and Informed (RACI)",
+        "fr": "Responsable, Autorité redevable, Consulté et Informé (RACI)"
+      }
+    },
+    {
+      "token": "DPO",
+      "firstUse": {
+        "en": "data protection officer (DPO)",
+        "fr": "délégué à la protection des données (DPD ; DPO dans une source citée ou un contexte multinational)"
+      }
+    },
+    {
+      "token": "MCP",
+      "firstUse": {
+        "en": "Model Context Protocol (MCP)",
+        "fr": "Model Context Protocol (MCP), protocole de contexte de modèle"
+      }
+    },
+    {
+      "token": "CI/CD",
+      "firstUse": {
+        "en": "continuous integration and continuous delivery/deployment (CI/CD)",
+        "fr": "intégration et livraison/déploiement continus (CI/CD)"
+      }
+    },
+    {
+      "token": "SDK",
+      "firstUse": {
+        "en": "software development kit (SDK)",
+        "fr": "kit de développement logiciel (SDK)"
+      }
+    },
+    {
+      "token": "API",
+      "firstUse": {
+        "en": "application programming interface (API)",
+        "fr": "interface de programmation d’application (API)"
+      }
+    }
+  ]
+}
