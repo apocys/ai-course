@@ -75,6 +75,9 @@ function sendFile(res, root, relativePath, htmlTransform) {
 function sendFrenchMaterial(res, relativePath) {
   const englishPath = `/en/${relativePath}`;
   sendFile(res, COURSE_ROOT, relativePath, html => {
+    // New bilingual artifacts already carry a reciprocal locale control. Avoid
+    // injecting a second fixed switcher that can cover Quiz on narrow screens.
+    if (/hreflang=["']en["']/i.test(html)) return html;
     const switcher = `<a class="locale-switch" hreflang="en" href="${escapeHtml(englishPath)}" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">English</a>`;
     return /<body\b[^>]*>/i.test(html) ? html.replace(/<body\b[^>]*>/i, match => `${match}${switcher}`) : html;
   });

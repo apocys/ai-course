@@ -1,0 +1,45 @@
+# Exercices corrigés — Flux résiduels et attention sur la profondeur
+
+## Exercice 1 — Tracer
+
+Reproduisez le mécanisme suivant, nommez chaque état et vérifiez les formes: `x_{l+1}=x_l+F_l(x_l)`.
+
+<details><summary>Solution</summary>
+
+Une couche produit une transformation F(x_l) ajoutée au flux existant. Le chemin identité facilite propagation du signal et entraînement profond. Après de nombreuses additions, une information utile d’une couche ancienne reste présente mais mélangée à beaucoup de transformations ultérieures.
+
+</details>
+
+## Exercice 2 — Calculer
+
+Scores de profondeur [0;1;2] donnent softmax ≈ [0,09;0,24;0,67]. Le mélange privilégie le troisième checkpoint tout en conservant 33 % des deux autres. Refaites le calcul après avoir augmenté de 20 % la variable contrôlable; expliquez le sens du changement.
+
+<details><summary>Solution</summary>
+
+La procédure correcte est : écrire les valeurs, appliquer la formule dans l’ordre, contrôler les unités/formes, puis comparer la sortie. Une hausse de 20 % n’implique un effet linéaire que si la formule l’est localement.
+
+</details>
+
+## Exercice 3 — Décider
+
+Proposez un cas où ce mécanisme est utile et un cas où son compromis est inacceptable. Citez la preuve qui manquerait avant une décision produit.
+
+<details><summary>Solution</summary>
+
+AttnRes est présenté comme mécanisme de cours et étude de cas rapportée; ses détails exacts dans Kimi K3 nécessitent une source primaire. La décision exige au minimum une évaluation qualité, un profil mémoire/latence sur le matériel cible et une source primaire pour toute spécification nommée.
+
+</details>
+
+## Procédure de vérification
+
+Avant de conclure, consignez les formes ou unités, la valeur avant intervention, la variable modifiée, la valeur après intervention et la limite de l’expérience. Cette trace permet à une autre personne de reproduire le calcul et de contredire une interprétation trop large.
+
+## Défi — Contradiction
+
+Un collègue affirme : « ce mécanisme prouve un contexte infini et sans perte ». Rédigez une réponse de quatre phrases : état, preuve, frontière, prochaine expérience.
+
+<details><summary>Solution possible</summary>
+
+L’état ou le cache a une taille et une règle définies. Le mécanisme montre comment l’information est écrite et lue, pas une conservation parfaite. La limite observée est : AttnRes est présenté comme mécanisme de cours et étude de cas rapportée; ses détails exacts dans Kimi K3 nécessitent une source primaire. La prochaine preuve est un test de rappel contrôlé avec longueur et interférence croissantes.
+
+</details>

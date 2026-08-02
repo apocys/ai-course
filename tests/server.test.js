@@ -42,13 +42,13 @@ test('French home exposes English and all systems levels', async () => {
   }
 });
 
-test('canonical English index and translated learner route are served under /en', async () => {
+test('canonical English index exposes all 43 sessions and translated learner routes under /en', async () => {
   const indexResponse = await fetch(`${baseUrl}/en/`);
   const index = await indexResponse.text();
   assert.equal(indexResponse.status, 200);
   assert.match(index, /<html lang="en">/);
-  assert.equal((index.match(/class="session"/g) || []).length, 30);
-  assert.equal((index.match(/class="support-link/g) || []).length, 150);
+  assert.equal((index.match(/class="session"/g) || []).length, 43);
+  assert.equal((index.match(/class="support-link/g) || []).length, 215);
 
   const lessonResponse = await fetch(`${baseUrl}/en/beginner/session-01/webpage/index.html`);
   assert.equal(lessonResponse.status, 200);
@@ -70,6 +70,27 @@ test('three systems sessions and all four interactives are served', async () => 
   }
   for (const slug of ['tokenizer', 'cpu-gpu', 'quantization', 'kv-cache']) {
     assert.equal((await fetch(`${baseUrl}/interactives/${slug}.html`)).status, 200);
+  }
+});
+
+test('all 130 additive bilingual support routes and eight curriculum labs are served', async () => {
+  const sessions = {
+    beginner: [11],
+    intermediate: [11],
+    advanced: Array.from({ length: 11 }, (_, index) => index + 11),
+  };
+  const supports = ['webpage/index.html', 'doc-prof/guide.html', 'exercises/exercises.html', 'quiz/quiz.html', 'slides/slides.html'];
+  const routes = [];
+  for (const locale of ['fr', 'en']) for (const [level, numbers] of Object.entries(sessions)) {
+    for (const number of numbers) for (const support of supports) {
+      routes.push(`/${locale}/${level}/session-${String(number).padStart(2, '0')}/${support}`);
+    }
+  }
+  const results = await Promise.all(routes.map(async route => ({ route, status: (await fetch(baseUrl + route)).status })));
+  assert.equal(routes.length, 130);
+  assert.deepEqual(results.filter(item => item.status !== 200), []);
+  for (const slug of ['training-step', 'pretraining-pipeline', 'optimizer-checkpoint', 'qkv-attention', 'linear-delta-memory', 'chunk-gate-memory', 'cache-mla-comparison', 'moe-attnres']) {
+    assert.equal((await fetch(`${baseUrl}/interactives/curriculum/${slug}.html`)).status, 200);
   }
 });
 

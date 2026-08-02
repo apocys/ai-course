@@ -145,13 +145,13 @@ test('canonical English mirrors 30 French sessions with five supports and transl
   }
 });
 
-test('canonical locale indexes expose identical 3 × 10 × 5 course structure and reciprocal links', () => {
+test('canonical locale indexes expose identical additive 43 × 5 course structure and reciprocal links', () => {
   for (const locale of ['fr', 'en']) {
     const html = read(`canonical/${locale}/index.html`);
     assert.match(html, new RegExp(`<html\\b[^>]*\\blang=["']${locale}["']`, 'i'));
     assert.match(html, new RegExp(`hreflang=["']${locale === 'fr' ? 'en' : 'fr'}["']`, 'i'));
-    assert.equal((html.match(/class="session"/g) || []).length, 30, `${locale} session count`);
-    assert.equal((html.match(/class="support-link/g) || []).length, 150, `${locale} support count`);
+    assert.equal((html.match(/class="session"/g) || []).length, 43, `${locale} session count`);
+    assert.equal((html.match(/class="support-link/g) || []).length, 215, `${locale} support count`);
   }
 });
 
