@@ -75,3 +75,29 @@ Quelle affirmation décrit correctement « 6. Taille du chunk » ?
 - D. La formule garantit les performances d’un produit nommé.
 
 **Réponse : A.** Un grand chunk augmente le travail parallèle et la mémoire temporaire; un petit chunk augmente les transitions récurrentes. Le bon point dépend du matériel. Le chunking améliore l’exécution; il ne change pas automatiquement la capacité informationnelle de l’état.
+
+---
+
+### Question 7
+
+Quelle conclusion respecte la limite de cette session ?
+
+- A. Le chunking améliore l’exécution; il ne change pas automatiquement la capacité informationnelle de l’état.
+- B. Le mécanisme garantit un contexte infini, exact et gratuit.
+- C. Le schéma suffit à prouver la valeur utilisateur.
+- D. Toute implémentation portant le même nom a les mêmes performances.
+
+**Réponse : A.** Le chunking améliore l’exécution; il ne change pas automatiquement la capacité informationnelle de l’état.
+
+---
+
+### Question 8
+
+Quel exemple est réellement calculé ou tracé dans cette session ?
+
+- A. Pour 8 tokens en chunks de 4, le premier calcule un triangle 4×4 puis transmet S₄. Le second reçoit S₄, calcule son triangle local et produit S₈. Aucun token du premier bloc ne peut lire le second.
+- B. Une promesse de benchmark sans matériel ni protocole.
+- C. Une affirmation produit sans source primaire.
+- D. Une analogie sans variables ni résultat observable.
+
+**Réponse : A.** Pour 8 tokens en chunks de 4, le premier calcule un triangle 4×4 puis transmet S₄. Le second reçoit S₄, calcule son triangle local et produit S₈. Aucun token du premier bloc ne peut lire le second.

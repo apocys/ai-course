@@ -75,3 +75,29 @@ Which statement correctly describes “6. Base model and later stages”?
 - D. The formula guarantees a named product’s performance.
 
 **Answer : A.** Pre-training produces a base model. Instruction tuning and alignment then change behavior. A separate evaluation set measures capability without training contamination. A teaching pipeline omits distributed storage, security, data policies, and many production quality controls.
+
+---
+
+### Question 7
+
+Which conclusion respects this session’s limitation?
+
+- A. A teaching pipeline omits distributed storage, security, data policies, and many production quality controls.
+- B. The mechanism guarantees infinite, exact, free context.
+- C. The diagram alone proves user value.
+- D. Every implementation with the same name has identical performance.
+
+**Answer : A.** A teaching pipeline omits distributed storage, security, data policies, and many production quality controls.
+
+---
+
+### Question 8
+
+Which example is actually calculated or traced in this session?
+
+- A. “Maya reads a book” becomes five tokens. The batch uses the first four as inputs and the last four as targets. If the model assigns 0.25 to the correct target, positional loss is −log(0.25) ≈ 1.386.
+- B. A benchmark promise without hardware or protocol.
+- C. A product claim without a primary source.
+- D. An analogy without variables or an observable result.
+
+**Answer : A.** “Maya reads a book” becomes five tokens. The batch uses the first four as inputs and the last four as targets. If the model assigns 0.25 to the correct target, positional loss is −log(0.25) ≈ 1.386.

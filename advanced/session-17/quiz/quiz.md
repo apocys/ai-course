@@ -75,3 +75,29 @@ Quelle affirmation décrit correctement « 6. Habitude de preuve » ?
 - D. La formule garantit les performances d’un produit nommé.
 
 **Réponse : A.** Séparer : équation générale vérifiable, choix d’implémentation rapporté, et résultat expérimental. Une affirmation plus précise exige une preuve plus précise. Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon; elles exigent une publication primaire identifiable.
+
+---
+
+### Question 7
+
+Quelle conclusion respecte la limite de cette session ?
+
+- A. Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon; elles exigent une publication primaire identifiable.
+- B. Le mécanisme garantit un contexte infini, exact et gratuit.
+- C. Le schéma suffit à prouver la valeur utilisateur.
+- D. Toute implémentation portant le même nom a les mêmes performances.
+
+**Réponse : A.** Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon; elles exigent une publication primaire identifiable.
+
+---
+
+### Question 8
+
+Quel exemple est réellement calculé ou tracé dans cette session ?
+
+- A. Pour une porte vectorielle [0,9;0,2], le premier canal conserve presque toute sa trace tandis que le second oublie rapidement. La même correction delta peut donc avoir des effets temporels différents par canal.
+- B. Une promesse de benchmark sans matériel ni protocole.
+- C. Une affirmation produit sans source primaire.
+- D. Une analogie sans variables ni résultat observable.
+
+**Réponse : A.** Pour une porte vectorielle [0,9;0,2], le premier canal conserve presque toute sa trace tandis que le second oublie rapidement. La même correction delta peut donc avoir des effets temporels différents par canal.

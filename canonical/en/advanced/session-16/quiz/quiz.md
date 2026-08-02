@@ -75,3 +75,29 @@ Which statement correctly describes “6. Connection to Mamba”?
 - D. The formula guarantees a named product’s performance.
 
 **Answer : A.** Both families maintain recurrent state and use input-dependent controls. They do not necessarily share the same equation or associative interpretation. The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
+
+---
+
+### Question 7
+
+Which conclusion respects this session’s limitation?
+
+- A. The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
+- B. The mechanism guarantees infinite, exact, free context.
+- C. The diagram alone proves user value.
+- D. Every implementation with the same name has identical performance.
+
+**Answer : A.** The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
+
+---
+
+### Question 8
+
+Which example is actually calculated or traced in this session?
+
+- A. With α=0.8, a trace of value 1 becomes 0.8 then 0.64 without new writes. Correction β=0.5 then adds only half the observed error.
+- B. A benchmark promise without hardware or protocol.
+- C. A product claim without a primary source.
+- D. An analogy without variables or an observable result.
+
+**Answer : A.** With α=0.8, a trace of value 1 becomes 0.8 then 0.64 without new writes. Correction β=0.5 then adds only half the observed error.

@@ -75,3 +75,29 @@ Quelle affirmation décrit correctement « 6. Checkpoint complet » ?
 - D. La formule garantit les performances d’un produit nommé.
 
 **Réponse : A.** Une reprise exacte exige poids, état de l’optimiseur, scheduler, scaler éventuel, position dans les données et états aléatoires. Un fichier de poids seul n’est pas un checkpoint d’entraînement complet. Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation; aucune estimation du laboratoire n’est un benchmark.
+
+---
+
+### Question 7
+
+Quelle conclusion respecte la limite de cette session ?
+
+- A. Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation; aucune estimation du laboratoire n’est un benchmark.
+- B. Le mécanisme garantit un contexte infini, exact et gratuit.
+- C. Le schéma suffit à prouver la valeur utilisateur.
+- D. Toute implémentation portant le même nom a les mêmes performances.
+
+**Réponse : A.** Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation; aucune estimation du laboratoire n’est un benchmark.
+
+---
+
+### Question 8
+
+Quel exemple est réellement calculé ou tracé dans cette session ?
+
+- A. Pour logits [2,1,0] et cible 0, softmax ≈ [0,665;0,245;0,090], donc CE ≈ 0,408. Le laboratoire modifie taux, gradient et poids, puis montre les champs nécessaires à une reprise.
+- B. Une promesse de benchmark sans matériel ni protocole.
+- C. Une affirmation produit sans source primaire.
+- D. Une analogie sans variables ni résultat observable.
+
+**Réponse : A.** Pour logits [2,1,0] et cible 0, softmax ≈ [0,665;0,245;0,090], donc CE ≈ 0,408. Le laboratoire modifie taux, gradient et poids, puis montre les champs nécessaires à une reprise.

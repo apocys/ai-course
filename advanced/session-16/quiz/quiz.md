@@ -75,3 +75,29 @@ Quelle affirmation décrit correctement « 6. Lien avec Mamba » ?
 - D. La formule garantit les performances d’un produit nommé.
 
 **Réponse : A.** Les deux familles maintiennent un état récurrent et utilisent des contrôles dépendants de l’entrée. Elles ne partagent pas nécessairement la même équation ni la même interprétation associative. Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables.
+
+---
+
+### Question 7
+
+Quelle conclusion respecte la limite de cette session ?
+
+- A. Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables.
+- B. Le mécanisme garantit un contexte infini, exact et gratuit.
+- C. Le schéma suffit à prouver la valeur utilisateur.
+- D. Toute implémentation portant le même nom a les mêmes performances.
+
+**Réponse : A.** Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables.
+
+---
+
+### Question 8
+
+Quel exemple est réellement calculé ou tracé dans cette session ?
+
+- A. Avec α=0,8, une trace de valeur 1 devient 0,8 puis 0,64 sans nouvelle écriture. Une correction β=0,5 n’ajoute ensuite que la moitié de l’erreur observée.
+- B. Une promesse de benchmark sans matériel ni protocole.
+- C. Une affirmation produit sans source primaire.
+- D. Une analogie sans variables ni résultat observable.
+
+**Réponse : A.** Avec α=0,8, une trace de valeur 1 devient 0,8 puis 0,64 sans nouvelle écriture. Une correction β=0,5 n’ajoute ensuite que la moitié de l’erreur observée.

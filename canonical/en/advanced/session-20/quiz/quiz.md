@@ -75,3 +75,29 @@ Which statement correctly describes “6. What this does not prove”?
 - D. The formula guarantees a named product’s performance.
 
 **Answer : A.** High weight on a layer indicates influence in this module, not a complete explanation of model reasoning. AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
+
+---
+
+### Question 7
+
+Which conclusion respects this session’s limitation?
+
+- A. AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
+- B. The mechanism guarantees infinite, exact, free context.
+- C. The diagram alone proves user value.
+- D. Every implementation with the same name has identical performance.
+
+**Answer : A.** AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
+
+---
+
+### Question 8
+
+Which example is actually calculated or traced in this session?
+
+- A. Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.
+- B. A benchmark promise without hardware or protocol.
+- C. A product claim without a primary source.
+- D. An analogy without variables or an observable result.
+
+**Answer : A.** Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.

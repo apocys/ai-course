@@ -75,3 +75,29 @@ Which statement correctly describes “6. Training ≠ conversation”?
 - D. The formula guarantees a named product’s performance.
 
 **Answer : A.** During a conversation, the model applies already learned parameters. Chat context affects the current answer but normally does not rewrite model weights. This one-weight loop is a teaching model. Real models have many parameters, gradients, and optimizers.
+
+---
+
+### Question 7
+
+Which conclusion respects this session’s limitation?
+
+- A. This one-weight loop is a teaching model. Real models have many parameters, gradients, and optimizers.
+- B. The mechanism guarantees infinite, exact, free context.
+- C. The diagram alone proves user value.
+- D. Every implementation with the same name has identical performance.
+
+**Answer : A.** This one-weight loop is a teaching model. Real models have many parameters, gradients, and optimizers.
+
+---
+
+### Question 8
+
+Which example is actually calculated or traced in this session?
+
+- A. With weight 0.4, input 2, and target 1: prediction 0.8, error 0.2. With learning rate 0.1, the weight increases slightly. The lab shows the new prediction moving closer to 1.
+- B. A benchmark promise without hardware or protocol.
+- C. A product claim without a primary source.
+- D. An analogy without variables or an observable result.
+
+**Answer : A.** With weight 0.4, input 2, and target 1: prediction 0.8, error 0.2. With learning rate 0.1, the weight increases slightly. The lab shows the new prediction moving closer to 1.

@@ -75,3 +75,29 @@ Which statement correctly describes “6. Evidence habit”?
 - D. The formula guarantees a named product’s performance.
 
 **Answer : A.** Separate: verifiable general equation, reported implementation choice, and experimental result. A more precise claim requires more precise evidence. Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
+
+---
+
+### Question 7
+
+Which conclusion respects this session’s limitation?
+
+- A. Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
+- B. The mechanism guarantees infinite, exact, free context.
+- C. The diagram alone proves user value.
+- D. Every implementation with the same name has identical performance.
+
+**Answer : A.** Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
+
+---
+
+### Question 8
+
+Which example is actually calculated or traced in this session?
+
+- A. For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.
+- B. A benchmark promise without hardware or protocol.
+- C. A product claim without a primary source.
+- D. An analogy without variables or an observable result.
+
+**Answer : A.** For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.

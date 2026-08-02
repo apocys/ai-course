@@ -43,3 +43,12 @@ Un collègue affirme : « ce mécanisme prouve un contexte infini et sans perte 
 L’état ou le cache a une taille et une règle définies. Le mécanisme montre comment l’information est écrite et lue, pas une conservation parfaite. La limite observée est : Le chunking améliore l’exécution; il ne change pas automatiquement la capacité informationnelle de l’état. La prochaine preuve est un test de rappel contrôlé avec longueur et interférence croissantes.
 
 </details>
+
+## Barème et prolongement
+
+- 1 point — chaîne causale correcte
+- 1 point — calcul ou formes reproductibles
+- 1 point — limite explicitement nommée
+- 1 point — preuve suivante concrète
+
+Prolongement : comparez ce mécanisme à une alternative de la session précédente en gardant fixes la tâche, la longueur et le matériel. Produisez un tableau qualité, mémoire, latence et risque de preuve.

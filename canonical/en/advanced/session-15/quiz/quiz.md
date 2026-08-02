@@ -75,3 +75,29 @@ Which statement correctly describes “6. Chunk size”?
 - D. The formula guarantees a named product’s performance.
 
 **Answer : A.** A large chunk increases parallel work and temporary memory; a small chunk increases recurrent transitions. The right point depends on hardware. Chunking improves execution; it does not automatically change the information capacity of state.
+
+---
+
+### Question 7
+
+Which conclusion respects this session’s limitation?
+
+- A. Chunking improves execution; it does not automatically change the information capacity of state.
+- B. The mechanism guarantees infinite, exact, free context.
+- C. The diagram alone proves user value.
+- D. Every implementation with the same name has identical performance.
+
+**Answer : A.** Chunking improves execution; it does not automatically change the information capacity of state.
+
+---
+
+### Question 8
+
+Which example is actually calculated or traced in this session?
+
+- A. For 8 tokens in chunks of 4, the first computes a 4×4 triangle then passes S₄. The second receives S₄, computes its local triangle, and produces S₈. No token in the first block can read the second.
+- B. A benchmark promise without hardware or protocol.
+- C. A product claim without a primary source.
+- D. An analogy without variables or an observable result.
+
+**Answer : A.** For 8 tokens in chunks of 4, the first computes a 4×4 triangle then passes S₄. The second receives S₄, computes its local triangle, and produces S₈. No token in the first block can read the second.

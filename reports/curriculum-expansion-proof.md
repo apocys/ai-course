@@ -12,6 +12,8 @@ State: **review candidate — not deployed**
 - Five rendered supports and five editable sources per session.
 - 130 rendered support pages and 130 editable source artifacts.
 - Eight dependency-free causal labs.
+- Eight answer-bearing quiz questions per session (208 bilingual question blocks).
+- Exact expansion-session, support-file, lab, index-route, chapter-owner, and baseline-authority assertions.
 - Chapters 8–16 map one-to-one to Advanced 13–21.
 - Checked-in owner source: 71,026 bytes, SHA-256 `9a5fc86f670a4398b5159a699954553605524aeb92fe2fe691ba614f7c3c71f0`.
 

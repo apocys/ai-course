@@ -75,3 +75,29 @@ Which statement correctly describes “6. Low rank is not LoRA”?
 - D. The formula guarantees a named product’s performance.
 
 **Answer : A.** LoRA adds trainable low-rank matrices to adapt often-frozen weights. Architectural factorization is part of the model’s normal path. Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint.
+
+---
+
+### Question 7
+
+Which conclusion respects this session’s limitation?
+
+- A. Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint.
+- B. The mechanism guarantees infinite, exact, free context.
+- C. The diagram alone proves user value.
+- D. Every implementation with the same name has identical performance.
+
+**Answer : A.** Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint.
+
+---
+
+### Question 8
+
+Which example is actually calculated or traced in this session?
+
+- A. With 32 layers, 8 KV heads, d_head=128, BF16, and 4,096 tokens, simplified raw cache is 4,096×32×2×8×128×2 bytes ≈ 1 GiB. Quartering latent width reduces the per-token term, not linear growth.
+- B. A benchmark promise without hardware or protocol.
+- C. A product claim without a primary source.
+- D. An analogy without variables or an observable result.
+
+**Answer : A.** With 32 layers, 8 KV heads, d_head=128, BF16, and 4,096 tokens, simplified raw cache is 4,096×32×2×8×128×2 bytes ≈ 1 GiB. Quartering latent width reduces the per-token term, not linear growth.

@@ -75,3 +75,29 @@ Quelle affirmation décrit correctement « 6. Entraînement ≠ conversation » 
 - D. La formule garantit les performances d’un produit nommé.
 
 **Réponse : A.** Pendant une conversation, le modèle applique les paramètres déjà appris. Le contexte du chat influence la réponse courante, mais ne réécrit normalement pas les poids du modèle. Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.
+
+---
+
+### Question 7
+
+Quelle conclusion respecte la limite de cette session ?
+
+- A. Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.
+- B. Le mécanisme garantit un contexte infini, exact et gratuit.
+- C. Le schéma suffit à prouver la valeur utilisateur.
+- D. Toute implémentation portant le même nom a les mêmes performances.
+
+**Réponse : A.** Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.
+
+---
+
+### Question 8
+
+Quel exemple est réellement calculé ou tracé dans cette session ?
+
+- A. Avec poids 0,4, entrée 2 et cible 1 : prédiction 0,8, erreur 0,2. Avec un taux de 0,1, le poids augmente légèrement. Le laboratoire montre que la nouvelle prédiction se rapproche de 1.
+- B. Une promesse de benchmark sans matériel ni protocole.
+- C. Une affirmation produit sans source primaire.
+- D. Une analogie sans variables ni résultat observable.
+
+**Réponse : A.** Avec poids 0,4, entrée 2 et cible 1 : prédiction 0,8, erreur 0,2. Avec un taux de 0,1, le poids augmente légèrement. Le laboratoire montre que la nouvelle prédiction se rapproche de 1.

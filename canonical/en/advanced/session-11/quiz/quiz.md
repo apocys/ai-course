@@ -75,3 +75,29 @@ Which statement correctly describes “6. Complete checkpoint”?
 - D. The formula guarantees a named product’s performance.
 
 **Answer : A.** Exact recovery requires weights, optimizer state, scheduler, optional scaler, data position, and random states. A weights-only file is not a complete training checkpoint. Distributed performance depends on hardware, network, model size, and implementation; no lab estimate is a benchmark.
+
+---
+
+### Question 7
+
+Which conclusion respects this session’s limitation?
+
+- A. Distributed performance depends on hardware, network, model size, and implementation; no lab estimate is a benchmark.
+- B. The mechanism guarantees infinite, exact, free context.
+- C. The diagram alone proves user value.
+- D. Every implementation with the same name has identical performance.
+
+**Answer : A.** Distributed performance depends on hardware, network, model size, and implementation; no lab estimate is a benchmark.
+
+---
+
+### Question 8
+
+Which example is actually calculated or traced in this session?
+
+- A. For logits [2,1,0] and target 0, softmax ≈ [0.665,0.245,0.090], so CE ≈ 0.408. The lab changes learning rate, gradient, and weight, then shows fields required for recovery.
+- B. A benchmark promise without hardware or protocol.
+- C. A product claim without a primary source.
+- D. An analogy without variables or an observable result.
+
+**Answer : A.** For logits [2,1,0] and target 0, softmax ≈ [0.665,0.245,0.090], so CE ≈ 0.408. The lab changes learning rate, gradient, and weight, then shows fields required for recovery.

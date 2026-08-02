@@ -75,3 +75,29 @@ Which statement correctly describes “6. Communication”?
 - D. The formula guarantees a named product’s performance.
 
 **Answer : A.** Across devices, tokens travel to experts and back. All-to-all can dominate latency even when active compute looks small. Activation names and exact expert counts attributed to a named model remain source-reported until primary evidence is attached.
+
+---
+
+### Question 7
+
+Which conclusion respects this session’s limitation?
+
+- A. Activation names and exact expert counts attributed to a named model remain source-reported until primary evidence is attached.
+- B. The mechanism guarantees infinite, exact, free context.
+- C. The diagram alone proves user value.
+- D. Every implementation with the same name has identical performance.
+
+**Answer : A.** Activation names and exact expert counts attributed to a named model remain source-reported until primary evidence is attached.
+
+---
+
+### Question 8
+
+Which example is actually calculated or traced in this session?
+
+- A. Scores [2.1,1.8,0.2] give softmax about [0.47,0.38,0.15]. With top-2, experts 1 and 2 are active. If expert 1 has reached capacity, routing must apply the overflow policy.
+- B. A benchmark promise without hardware or protocol.
+- C. A product claim without a primary source.
+- D. An analogy without variables or an observable result.
+
+**Answer : A.** Scores [2.1,1.8,0.2] give softmax about [0.47,0.38,0.15]. With top-2, experts 1 and 2 are active. If expert 1 has reached capacity, routing must apply the overflow policy.

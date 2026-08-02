@@ -43,3 +43,12 @@ A colleague claims: “this mechanism proves infinite lossless context.” Write
 State or cache has a defined size and rule. The mechanism shows how information is written and read, not perfect preservation. The observed limitation is: Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint. The next proof is a controlled retrieval test with increasing length and interference.
 
 </details>
+
+## Rubric and extension
+
+- 1 point — correct causal chain
+- 1 point — reproducible calculation or shapes
+- 1 point — explicitly named limitation
+- 1 point — concrete next evidence
+
+Extension: compare this mechanism with an alternative from the previous session while holding task, length, and hardware fixed. Produce a table covering quality, memory, latency, and evidence risk.

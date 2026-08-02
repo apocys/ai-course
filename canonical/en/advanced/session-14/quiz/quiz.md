@@ -75,3 +75,29 @@ Which statement correctly describes “6. Orientations”?
 - D. The formula guarantees a named product’s performance.
 
 **Answer : A.** Row/column conventions can transpose every formula without changing the mechanism. An implementation must declare shapes. The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
+
+---
+
+### Question 7
+
+Which conclusion respects this session’s limitation?
+
+- A. The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
+- B. The mechanism guarantees infinite, exact, free context.
+- C. The diagram alone proves user value.
+- D. Every implementation with the same name has identical performance.
+
+**Answer : A.** The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
+
+---
+
+### Question 8
+
+Which example is actually calculated or traced in this session?
+
+- A. If S reads [0.6,0.2] for target [1,0], error [0.4,−0.2] drives only the missing correction, unlike fully adding the target again.
+- B. A benchmark promise without hardware or protocol.
+- C. A product claim without a primary source.
+- D. An analogy without variables or an observable result.
+
+**Answer : A.** If S reads [0.6,0.2] for target [1,0], error [0.4,−0.2] drives only the missing correction, unlike fully adding the target again.

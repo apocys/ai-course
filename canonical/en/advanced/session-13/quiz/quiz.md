@@ -75,3 +75,29 @@ Which statement correctly describes “6. Interference”?
 - D. The formula guarantees a named product’s performance.
 
 **Answer : A.** Similar keys write in similar directions. Their values mix; a read may retrieve an unwanted combination. Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
+
+---
+
+### Question 7
+
+Which conclusion respects this session’s limitation?
+
+- A. Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
+- B. The mechanism guarantees infinite, exact, free context.
+- C. The diagram alone proves user value.
+- D. Every implementation with the same name has identical performance.
+
+**Answer : A.** Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
+
+---
+
+### Question 8
+
+Which example is actually calculated or traced in this session?
+
+- A. With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.
+- B. A benchmark promise without hardware or protocol.
+- C. A product claim without a primary source.
+- D. An analogy without variables or an observable result.
+
+**Answer : A.** With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.
