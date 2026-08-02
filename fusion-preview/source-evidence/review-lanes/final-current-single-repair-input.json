@@ -1,0 +1,1336 @@
+{
+  "schema": "course-final-current-single-repair/v1",
+  "groupCount": 22,
+  "groups": [
+    {
+      "contextHash": "54d566a2857f810ecfd30e353668c91d8fa801d0fb03d0950a9379556937beda",
+      "language": "en",
+      "contextText": "Benchmark averages can conceal failures by modality, language, demographic group, corruption type and task, so results need disaggregated slices.",
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "claimText": "Benchmark averages can conceal failures by modality, language, demographic group, corruption type and task, so results need disaggregated slices.",
+      "review": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "54d566a2857f810ecfd30e353668c91d8fa801d0fb03d0950a9379556937beda",
+        "language": "en",
+        "claimText": "Benchmark averages can conceal failures by modality, language, demographic group, corruption type and task, so results need disaggregated slices.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-3/en/intermediate-09/course.html",
+            "line": 5,
+            "column": 385
+          },
+          {
+            "path": "fusion-preview/wave-3/en/intermediate-09/exercises.html",
+            "line": 5,
+            "column": 414
+          },
+          {
+            "path": "fusion-preview/wave-3/en/intermediate-09/guide.html",
+            "line": 5,
+            "column": 403
+          },
+          {
+            "path": "fusion-preview/wave-3/en/intermediate-09/quiz.html",
+            "line": 5,
+            "column": 386
+          },
+          {
+            "path": "fusion-preview/wave-3/en/intermediate-09/slides.html",
+            "line": 5,
+            "column": 345
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "NIST directly supports demographic disaggregation and documents subgroup/language disparities, but the captured text does not directly require one breakdown spanning every listed dimension, especially corruption type and task.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+          "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        ],
+        "recommendation": "Narrow the claim to demographic and language disaggregation, or cite passages that explicitly require modality-, corruption-, and task-level slices."
+      },
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+            "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+            "status": 200,
+            "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+            "contentType": "application/pdf",
+            "bytes": 1174643,
+            "sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+            "rawPath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.pdf",
+            "extractedTextBytes": 206681,
+            "extractedTextSha256": "e2db91a3d2891cd6bc4395cd6cea107d191f6e976b174665bf027e2061900d68",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt",
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "contextHash": "56275b7e4345b05590b65953035c64ce457388b7fda56bfcd73a42857f2cf7ac",
+      "language": "en",
+      "contextText": "NIST recommends evaluating generated content for validity, reliability, provenance and harmful bias rather than relying on realism alone.",
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "claimText": "NIST recommends evaluating generated content for validity, reliability, provenance and harmful bias rather than relying on realism alone.",
+      "review": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "56275b7e4345b05590b65953035c64ce457388b7fda56bfcd73a42857f2cf7ac",
+        "language": "en",
+        "claimText": "NIST recommends evaluating generated content for validity, reliability, provenance and harmful bias rather than relying on realism alone.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-3/en/beginner-07/course.html",
+            "line": 10,
+            "column": 371
+          },
+          {
+            "path": "fusion-preview/wave-3/en/beginner-07/exercises.html",
+            "line": 10,
+            "column": 400
+          },
+          {
+            "path": "fusion-preview/wave-3/en/beginner-07/guide.html",
+            "line": 10,
+            "column": 389
+          },
+          {
+            "path": "fusion-preview/wave-3/en/beginner-07/quiz.html",
+            "line": 10,
+            "column": 372
+          },
+          {
+            "path": "fusion-preview/wave-3/en/beginner-07/slides.html",
+            "line": 10,
+            "column": 331
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "NIST directly supports validity/reliability, provenance, and harmful-bias evaluation, and notes that non-photorealistic content can still be harmful; it does not directly frame these as a single recommendation to reject realism-only assessment.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+          "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        ],
+        "recommendation": "Split the enumerated evaluation dimensions from the realism comparison, or cite an exact passage that expressly rejects realism-only assessment."
+      },
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+            "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+            "status": 200,
+            "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+            "contentType": "application/pdf",
+            "bytes": 1174643,
+            "sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+            "rawPath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.pdf",
+            "extractedTextBytes": 206681,
+            "extractedTextSha256": "e2db91a3d2891cd6bc4395cd6cea107d191f6e976b174665bf027e2061900d68",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt",
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "contextHash": "6e4eacb1e571acf72e741d62347a897109b7147f040e5ec58b21ae81413435b0",
+      "language": "fr",
+      "contextText": "Le NIST recommande d’évaluer le contenu généré selon sa validité, sa fiabilité, sa provenance et ses biais préjudiciables, plutôt que de se fier au seul réalisme.",
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "claimText": "Le NIST recommande d’évaluer le contenu généré selon sa validité, sa fiabilité, sa provenance et ses biais préjudiciables, plutôt que de se fier au seul réalisme.",
+      "review": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "6e4eacb1e571acf72e741d62347a897109b7147f040e5ec58b21ae81413435b0",
+        "language": "fr",
+        "claimText": "Le NIST recommande d’évaluer le contenu généré selon sa validité, sa fiabilité, sa provenance et ses biais préjudiciables, plutôt que de se fier au seul réalisme.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-07/course.html",
+            "line": 10,
+            "column": 410
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-07/exercises.html",
+            "line": 10,
+            "column": 435
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-07/guide.html",
+            "line": 10,
+            "column": 427
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-07/quiz.html",
+            "line": 10,
+            "column": 415
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-07/slides.html",
+            "line": 10,
+            "column": 368
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "NIST supports validity, reliability, provenance, harmful-bias evaluation, and warns that realistic content may still mislead, but it does not directly present the claim's combined 'rather than realism alone' evaluation rule.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+          "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        ],
+        "recommendation": "Split the supported criteria into separate claims and label the contrast with realism as course synthesis, or cite a passage stating that contrast directly."
+      },
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+            "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+            "status": 200,
+            "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+            "contentType": "application/pdf",
+            "bytes": 1174643,
+            "sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+            "rawPath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.pdf",
+            "extractedTextBytes": 206681,
+            "extractedTextSha256": "e2db91a3d2891cd6bc4395cd6cea107d191f6e976b174665bf027e2061900d68",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt",
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "contextHash": "f52464083029d7d17cd415244d023b85c75860aa08b613b6f648c77cbd7f5dc2",
+      "language": "fr",
+      "contextText": "Les moyennes de benchmark peuvent masquer des échecs selon la modalité, la langue, le groupe démographique, le type de corruption et la tâche ; les résultats doivent donc être segmentés.",
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "claimText": "Les moyennes de benchmark peuvent masquer des échecs selon la modalité, la langue, le groupe démographique, le type de corruption et la tâche ; les résultats doivent donc être segmentés.",
+      "review": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "f52464083029d7d17cd415244d023b85c75860aa08b613b6f648c77cbd7f5dc2",
+        "language": "fr",
+        "claimText": "Les moyennes de benchmark peuvent masquer des échecs selon la modalité, la langue, le groupe démographique, le type de corruption et la tâche ; les résultats doivent donc être segmentés.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-3/fr/intermediate-09/course.html",
+            "line": 5,
+            "column": 430
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/intermediate-09/exercises.html",
+            "line": 5,
+            "column": 455
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/intermediate-09/guide.html",
+            "line": 5,
+            "column": 447
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/intermediate-09/quiz.html",
+            "line": 5,
+            "column": 435
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/intermediate-09/slides.html",
+            "line": 5,
+            "column": 388
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "NIST discusses subgroup/language disparities and context-sensitive evaluation, but the captured evidence does not directly state that benchmark means mask failures across every listed axis or require segmentation across all of them.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+          "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        ],
+        "recommendation": "Narrow the claim to subgroup/language disparities and context-sensitive disaggregation, or add a source passage naming every listed axis and the masking effect of averages."
+      },
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+            "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+            "status": 200,
+            "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+            "contentType": "application/pdf",
+            "bytes": 1174643,
+            "sha256": "6e73620ab6b64e90ef2c04bf0e0d6246185a2f4b1b13cab0df494496cff89b6a",
+            "rawPath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.pdf",
+            "extractedTextBytes": 206681,
+            "extractedTextSha256": "e2db91a3d2891cd6bc4395cd6cea107d191f6e976b174665bf027e2061900d68",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt",
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "contextHash": "466ee0d455bd6309a912d59889eb0cb7685eb1b895e172f1a2ecc5c5302e4a3c",
+      "language": "en",
+      "contextText": "The OWASP guidance identifies excessive agency as a risk when an LLM-based system is given excessive functionality, permissions, or autonomy.",
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "claimText": "The OWASP guidance identifies excessive agency as a risk when an LLM-based system is given excessive functionality, permissions, or autonomy.",
+      "review": {
+        "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+        "contextHash": "466ee0d455bd6309a912d59889eb0cb7685eb1b895e172f1a2ecc5c5302e4a3c",
+        "language": "en",
+        "claimText": "The OWASP guidance identifies excessive agency as a risk when an LLM-based system is given excessive functionality, permissions, or autonomy.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/en/intermediate-06/course.html",
+            "line": 10,
+            "column": 381
+          },
+          {
+            "path": "fusion-preview/wave-4/en/intermediate-06/exercises.html",
+            "line": 10,
+            "column": 412
+          },
+          {
+            "path": "fusion-preview/wave-4/en/intermediate-06/guide.html",
+            "line": 10,
+            "column": 400
+          },
+          {
+            "path": "fusion-preview/wave-4/en/intermediate-06/quiz.html",
+            "line": 10,
+            "column": 393
+          },
+          {
+            "path": "fusion-preview/wave-4/en/intermediate-06/slides.html",
+            "line": 10,
+            "column": 367
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "The landing snapshot identifies excessive agency and says an LLM system may be granted agency, but the supplied dedicated supplementary page is about prompt injection and does not establish excessive functionality, permissions, and autonomy.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+          "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.html",
+          "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+        ],
+        "recommendation": "Cite and capture OWASP’s dedicated LLM06 Excessive Agency page, or narrow the claim to the degree of agency stated in the landing snapshot."
+      },
+      "evidence": {
+        "key": "c678f61aafadd507",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "snapshotSha256": "f594ef9e66638e0b7a5e67ac53865fade203c3b708c2a850ae37870cfc256e86",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+            "evidenceUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection",
+            "status": 200,
+            "finalUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+            "contentType": "text/html; charset=UTF-8",
+            "bytes": 352451,
+            "sha256": "c28b573a4ec01bd4d57a68ae5202df2a38ddea5242bca015c9b4f2be96372ed8",
+            "rawPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.html",
+            "extractedTextBytes": 12532,
+            "extractedTextSha256": "b52e95b67e4cbe3448826358f09ad865ff9e3571677db94b1db323cf7b1c68b5",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt",
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "contextHash": "fb7ae64f44db6aefc276320789f0fee58ecad5b303b4e8257c0a2927fb096873",
+      "language": "fr",
+      "contextText": "Les recommandations OWASP décrivent l’agentivité excessive comme un risque lorsqu’un système fondé sur un LLM reçoit trop de fonctions, d’autorisations ou d’autonomie.",
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "claimText": "Les recommandations OWASP décrivent l’agentivité excessive comme un risque lorsqu’un système fondé sur un LLM reçoit trop de fonctions, d’autorisations ou d’autonomie.",
+      "review": {
+        "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+        "contextHash": "fb7ae64f44db6aefc276320789f0fee58ecad5b303b4e8257c0a2927fb096873",
+        "language": "fr",
+        "claimText": "Les recommandations OWASP décrivent l’agentivité excessive comme un risque lorsqu’un système fondé sur un LLM reçoit trop de fonctions, d’autorisations ou d’autonomie.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/fr/intermediate-06/course.html",
+            "line": 10,
+            "column": 414
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/intermediate-06/exercises.html",
+            "line": 10,
+            "column": 460
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/intermediate-06/guide.html",
+            "line": 10,
+            "column": 440
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/intermediate-06/quiz.html",
+            "line": 10,
+            "column": 428
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/intermediate-06/slides.html",
+            "line": 10,
+            "column": 400
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "La page d’ensemble identifie l’agentivité excessive et l’octroi d’un degré d’agentivité, mais la page supplémentaire fournie porte sur l’injection de prompt et n’établit pas l’excès de fonctions, d’autorisations et d’autonomie.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+          "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.html",
+          "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+        ],
+        "recommendation": "Citer et capturer la page OWASP LLM06 dédiée à l’agentivité excessive, ou limiter l’énoncé au degré d’agentivité mentionné."
+      },
+      "evidence": {
+        "key": "c678f61aafadd507",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "snapshotSha256": "f594ef9e66638e0b7a5e67ac53865fade203c3b708c2a850ae37870cfc256e86",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+            "evidenceUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection",
+            "status": 200,
+            "finalUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+            "contentType": "text/html; charset=UTF-8",
+            "bytes": 352451,
+            "sha256": "c28b573a4ec01bd4d57a68ae5202df2a38ddea5242bca015c9b4f2be96372ed8",
+            "rawPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.html",
+            "extractedTextBytes": 12532,
+            "extractedTextSha256": "b52e95b67e4cbe3448826358f09ad865ff9e3571677db94b1db323cf7b1c68b5",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt",
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "contextHash": "94b8f5152f8ebee43f80d74f4618d840806baaaf9dff91cdceb87b5d5937d0ee",
+      "language": "en",
+      "contextText": "The CLIP paper reports zero-shot transfer by turning class names into text prompts and comparing their embeddings with an image embedding.",
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "claimText": "The CLIP paper reports zero-shot transfer by turning class names into text prompts and comparing their embeddings with an image embedding.",
+      "review": {
+        "sourceUrl": "https://arxiv.org/abs/2103.00020",
+        "contextHash": "94b8f5152f8ebee43f80d74f4618d840806baaaf9dff91cdceb87b5d5937d0ee",
+        "language": "en",
+        "claimText": "The CLIP paper reports zero-shot transfer by turning class names into text prompts and comparing their embeddings with an image embedding.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-3/en/beginner-06/course.html",
+            "line": 4,
+            "column": 379
+          },
+          {
+            "path": "fusion-preview/wave-3/en/beginner-06/exercises.html",
+            "line": 4,
+            "column": 408
+          },
+          {
+            "path": "fusion-preview/wave-3/en/beginner-06/guide.html",
+            "line": 4,
+            "column": 397
+          },
+          {
+            "path": "fusion-preview/wave-3/en/beginner-06/quiz.html",
+            "line": 4,
+            "column": 380
+          },
+          {
+            "path": "fusion-preview/wave-3/en/beginner-06/slides.html",
+            "line": 4,
+            "column": 339
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "The CLIP abstract directly supports zero-shot transfer through natural-language references to visual concepts, but the bounded extract does not directly describe class-name prompting and image/text embedding comparison.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/3d7d444bcdb3d33d.md"
+        ],
+        "recommendation": "Narrow to the zero-shot transfer described in the abstract, or preserve an accessible full-text extract containing the prompt-and-embedding procedure."
+      },
+      "evidence": {
+        "key": "3d7d444bcdb3d33d",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/3d7d444bcdb3d33d.md",
+        "snapshotSha256": "fe0abf45befcc57ac59b00fed107b8cca832dd257b854e4ff3e370384dab279e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": {
+          "url": "https://arxiv.org/pdf/2103.00020",
+          "capturedAt": "2026-08-02T10:09:23Z",
+          "status": 200,
+          "finalUrl": "https://arxiv.org/pdf/2103.00020",
+          "error": null,
+          "bytes": 6813639,
+          "sha256": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+          "textExtractionStatus": "extracted",
+          "extractedTextBytes": 415332,
+          "extractedTextSha256": "35ef6c9d9d986ac7ecbf0281f20424120ad065388ab888c1d9200805392e1b90"
+        },
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "914756e8008b16a6027305ac539d092e13b60e9cf33da495d4c4ce3f061e4a78",
+      "language": "fr",
+      "contextText": "L’article CLIP décrit le transfert zéro-shot en transformant les noms de classes en prompts textuels puis en comparant leurs embeddings à celui d’une image.",
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "claimText": "L’article CLIP décrit le transfert zéro-shot en transformant les noms de classes en prompts textuels puis en comparant leurs embeddings à celui d’une image.",
+      "review": {
+        "sourceUrl": "https://arxiv.org/abs/2103.00020",
+        "contextHash": "914756e8008b16a6027305ac539d092e13b60e9cf33da495d4c4ce3f061e4a78",
+        "language": "fr",
+        "claimText": "L’article CLIP décrit le transfert zéro-shot en transformant les noms de classes en prompts textuels puis en comparant leurs embeddings à celui d’une image.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-06/course.html",
+            "line": 4,
+            "column": 409
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-06/exercises.html",
+            "line": 4,
+            "column": 434
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-06/guide.html",
+            "line": 4,
+            "column": 426
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-06/quiz.html",
+            "line": 4,
+            "column": 414
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-06/slides.html",
+            "line": 4,
+            "column": 367
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "The CLIP abstract supports zero-shot transfer through natural-language references, but the bounded extract does not directly entail the detailed class-prompt and embedding-comparison procedure.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/3d7d444bcdb3d33d.md"
+        ],
+        "recommendation": "Narrow to the abstract-level zero-shot mechanism, or preserve an accessible full-text passage for the detailed procedure."
+      },
+      "evidence": {
+        "key": "3d7d444bcdb3d33d",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/3d7d444bcdb3d33d.md",
+        "snapshotSha256": "fe0abf45befcc57ac59b00fed107b8cca832dd257b854e4ff3e370384dab279e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": {
+          "url": "https://arxiv.org/pdf/2103.00020",
+          "capturedAt": "2026-08-02T10:09:23Z",
+          "status": 200,
+          "finalUrl": "https://arxiv.org/pdf/2103.00020",
+          "error": null,
+          "bytes": 6813639,
+          "sha256": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+          "textExtractionStatus": "extracted",
+          "extractedTextBytes": 415332,
+          "extractedTextSha256": "35ef6c9d9d986ac7ecbf0281f20424120ad065388ab888c1d9200805392e1b90"
+        },
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "d0a1edac65544fe844d6536e121f8fce10af0db13e1f1a8277e0f95a1ccf17fb",
+      "language": "fr",
+      "contextText": "CLIP entraîne des encodeurs d’image et de texte afin de rapprocher la bonne paire image–texte davantage que les associations incorrectes du lot.",
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "claimText": "CLIP entraîne des encodeurs d’image et de texte afin de rapprocher la bonne paire image–texte davantage que les associations incorrectes du lot.",
+      "review": {
+        "sourceUrl": "https://arxiv.org/abs/2103.00020",
+        "contextHash": "d0a1edac65544fe844d6536e121f8fce10af0db13e1f1a8277e0f95a1ccf17fb",
+        "language": "fr",
+        "claimText": "CLIP entraîne des encodeurs d’image et de texte afin de rapprocher la bonne paire image–texte davantage que les associations incorrectes du lot.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-05/course.html",
+            "line": 3,
+            "column": 392
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-05/exercises.html",
+            "line": 3,
+            "column": 417
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-05/guide.html",
+            "line": 3,
+            "column": 409
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-05/quiz.html",
+            "line": 3,
+            "column": 397
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-05/slides.html",
+            "line": 3,
+            "column": 350
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "The CLIP abstract directly supports learning from matched image-text pairs and caption matching, but not the complete claim about separate encoders and contrast against incorrect in-batch associations.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/3d7d444bcdb3d33d.md"
+        ],
+        "recommendation": "Narrow to caption/image matching, or capture the full-text contrastive-training passage."
+      },
+      "evidence": {
+        "key": "3d7d444bcdb3d33d",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/3d7d444bcdb3d33d.md",
+        "snapshotSha256": "fe0abf45befcc57ac59b00fed107b8cca832dd257b854e4ff3e370384dab279e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": {
+          "url": "https://arxiv.org/pdf/2103.00020",
+          "capturedAt": "2026-08-02T10:09:23Z",
+          "status": 200,
+          "finalUrl": "https://arxiv.org/pdf/2103.00020",
+          "error": null,
+          "bytes": 6813639,
+          "sha256": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+          "textExtractionStatus": "extracted",
+          "extractedTextBytes": 415332,
+          "extractedTextSha256": "35ef6c9d9d986ac7ecbf0281f20424120ad065388ab888c1d9200805392e1b90"
+        },
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "1194d6111f773041d93a4bfe49fb9b8967c7e8ec80d02602f07075eaa7a928f2",
+      "language": "en",
+      "contextText": "Anthropic’s evaluation guidance says evaluations should be specific to the task and designed around measurable criteria.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic’s evaluation guidance says evaluations should be specific to the task and designed around measurable criteria.",
+      "review": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "1194d6111f773041d93a4bfe49fb9b8967c7e8ec80d02602f07075eaa7a928f2",
+        "language": "en",
+        "claimText": "Anthropic’s evaluation guidance says evaluations should be specific to the task and designed around measurable criteria.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/en/advanced-01/course.html",
+            "line": 5,
+            "column": 369
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-01/exercises.html",
+            "line": 5,
+            "column": 400
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-01/guide.html",
+            "line": 5,
+            "column": 388
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-01/quiz.html",
+            "line": 5,
+            "column": 381
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-01/slides.html",
+            "line": 5,
+            "column": 355
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "Anthropic discusses representative task selection, standardized metrics, and repeatable quantitative evaluations, but it does not directly state the general rule that evaluations must be task-specific and designed around measurable criteria.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+        ],
+        "recommendation": "Rephrase around representative task selection and repeatable quantitative evaluations, or add a source stating the claimed general design rule."
+      },
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "529daa0b3fa7064d50c33d8ac9fec745acad2e752b5380d0f454bfdc5b7c9d2c",
+      "language": "en",
+      "contextText": "Anthropic recommends evaluations tied to task-specific success criteria and representative examples.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic recommends evaluations tied to task-specific success criteria and representative examples.",
+      "review": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "529daa0b3fa7064d50c33d8ac9fec745acad2e752b5380d0f454bfdc5b7c9d2c",
+        "language": "en",
+        "claimText": "Anthropic recommends evaluations tied to task-specific success criteria and representative examples.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/en/advanced-04/course.html",
+            "line": 4,
+            "column": 342
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-04/exercises.html",
+            "line": 4,
+            "column": 373
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-04/guide.html",
+            "line": 4,
+            "column": 361
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-04/quiz.html",
+            "line": 4,
+            "column": 354
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-04/slides.html",
+            "line": 4,
+            "column": 328
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "The article supports choosing important representative tasks, but it does not directly recommend task-specific success criteria paired with representative examples.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+        ],
+        "recommendation": "Narrow the claim to representative task selection, or cite guidance that explicitly requires task-specific success criteria and examples."
+      },
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "aeba3c58b792655d0f15dfc688f759b194f34e71725d3972d50279d9ebfd95bd",
+      "language": "en",
+      "contextText": "Anthropic’s evaluation guidance recommends clear, measurable criteria and evaluations that reflect the intended task.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic’s evaluation guidance recommends clear, measurable criteria and evaluations that reflect the intended task.",
+      "review": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "aeba3c58b792655d0f15dfc688f759b194f34e71725d3972d50279d9ebfd95bd",
+        "language": "en",
+        "claimText": "Anthropic’s evaluation guidance recommends clear, measurable criteria and evaluations that reflect the intended task.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/en/advanced-06/course.html",
+            "line": 4,
+            "column": 359
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-06/exercises.html",
+            "line": 4,
+            "column": 390
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-06/guide.html",
+            "line": 4,
+            "column": 378
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-06/quiz.html",
+            "line": 4,
+            "column": 371
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-06/slides.html",
+            "line": 4,
+            "column": 345
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "The article documents standardized metrics, realistic settings, and representative tasks, but does not directly recommend the exact combination of clear measurable criteria and intended-task fidelity.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+        ],
+        "recommendation": "Use the article’s explicit language about representative tasks and standardized metrics, or add direct evaluation-design guidance."
+      },
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "ca960d900e6cc8b077801f5e3686ea2b266d8b3180aa792f49672262adcf5e44",
+      "language": "en",
+      "contextText": "Anthropic recommends defining task-specific success criteria and building evaluations that measure them.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic recommends defining task-specific success criteria and building evaluations that measure them.",
+      "review": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "ca960d900e6cc8b077801f5e3686ea2b266d8b3180aa792f49672262adcf5e44",
+        "language": "en",
+        "claimText": "Anthropic recommends defining task-specific success criteria and building evaluations that measure them.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/en/advanced-07/course.html",
+            "line": 10,
+            "column": 344
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-07/exercises.html",
+            "line": 10,
+            "column": 375
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-07/guide.html",
+            "line": 10,
+            "column": 363
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-07/quiz.html",
+            "line": 10,
+            "column": 356
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-07/slides.html",
+            "line": 10,
+            "column": 330
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "Anthropic describes repeatable quantitative evaluations and predefined threat models, but does not directly recommend defining task-specific success criteria and building evaluations to measure them.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+        ],
+        "recommendation": "Replace “task-specific success criteria” with the source’s predefined threat models and repeatable quantitative evaluations, or add a direct source."
+      },
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "ef233906373bde30e38bd234a0b0db45e34eb7d502a11a0aeabf8ceada5005ae",
+      "language": "en",
+      "contextText": "Anthropic’s evaluation guidance recommends task-relevant evaluations and examining failure modes rather than relying only on impressions from a demonstration.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic’s evaluation guidance recommends task-relevant evaluations and examining failure modes rather than relying only on impressions from a demonstration.",
+      "review": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "ef233906373bde30e38bd234a0b0db45e34eb7d502a11a0aeabf8ceada5005ae",
+        "language": "en",
+        "claimText": "Anthropic’s evaluation guidance recommends task-relevant evaluations and examining failure modes rather than relying only on impressions from a demonstration.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/en/intermediate-08/course.html",
+            "line": 4,
+            "column": 400
+          },
+          {
+            "path": "fusion-preview/wave-4/en/intermediate-08/exercises.html",
+            "line": 4,
+            "column": 431
+          },
+          {
+            "path": "fusion-preview/wave-4/en/intermediate-08/guide.html",
+            "line": 4,
+            "column": 419
+          },
+          {
+            "path": "fusion-preview/wave-4/en/intermediate-08/quiz.html",
+            "line": 4,
+            "column": 412
+          },
+          {
+            "path": "fusion-preview/wave-4/en/intermediate-08/slides.html",
+            "line": 4,
+            "column": 386
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "The article supports representative/task-relevant selection and explicitly examines evaluation failure modes, but it does not make the claimed contrast with impressions from a demonstration.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+        ],
+        "recommendation": "Remove the demonstration-impressions contrast, or add evidence that explicitly makes it."
+      },
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "1dd67fe2e5698f25f3e181a168dce304aa0ba737ef4f9443d3b8205ba02f7a65",
+      "language": "fr",
+      "contextText": "Les recommandations d’Anthropic préconisent des critères clairs et mesurables ainsi que des évaluations représentatives de la tâche visée.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Les recommandations d’Anthropic préconisent des critères clairs et mesurables ainsi que des évaluations représentatives de la tâche visée.",
+      "review": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "1dd67fe2e5698f25f3e181a168dce304aa0ba737ef4f9443d3b8205ba02f7a65",
+        "language": "fr",
+        "claimText": "Les recommandations d’Anthropic préconisent des critères clairs et mesurables ainsi que des évaluations représentatives de la tâche visée.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-06/course.html",
+            "line": 4,
+            "column": 383
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-06/exercises.html",
+            "line": 4,
+            "column": 429
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-06/guide.html",
+            "line": 4,
+            "column": 409
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-06/quiz.html",
+            "line": 4,
+            "column": 397
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-06/slides.html",
+            "line": 4,
+            "column": 369
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "L’article traite de tâches représentatives, de métriques standardisées et d’évaluations quantitatives répétables, mais ne formule pas directement la combinaison exacte de critères clairs et mesurables et de représentativité de la tâche.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+        ],
+        "recommendation": "Reformuler avec les termes explicites de tâches représentatives et de métriques standardisées, ou ajouter une recommandation directe."
+      },
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "6361f14083783afcddc62704f1a1b990790cbfe9ab497e3982456d0442d5b682",
+      "language": "fr",
+      "contextText": "Les recommandations d’Anthropic sur l’évaluation préconisent des évaluations adaptées à la tâche et l’examen des modes d’échec plutôt que de simples impressions tirées d’une démonstration.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Les recommandations d’Anthropic sur l’évaluation préconisent des évaluations adaptées à la tâche et l’examen des modes d’échec plutôt que de simples impressions tirées d’une démonstration.",
+      "review": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "6361f14083783afcddc62704f1a1b990790cbfe9ab497e3982456d0442d5b682",
+        "language": "fr",
+        "claimText": "Les recommandations d’Anthropic sur l’évaluation préconisent des évaluations adaptées à la tâche et l’examen des modes d’échec plutôt que de simples impressions tirées d’une démonstration.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/fr/intermediate-08/course.html",
+            "line": 4,
+            "column": 433
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/intermediate-08/exercises.html",
+            "line": 4,
+            "column": 479
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/intermediate-08/guide.html",
+            "line": 4,
+            "column": 459
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/intermediate-08/quiz.html",
+            "line": 4,
+            "column": 447
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/intermediate-08/slides.html",
+            "line": 4,
+            "column": 419
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "L’article étaye la pertinence des tâches et l’examen des modes d’échec, mais il ne les oppose pas directement à de simples impressions tirées d’une démonstration.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+        ],
+        "recommendation": "Supprimer l’opposition aux impressions de démonstration, ou ajouter une source qui la formule explicitement."
+      },
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "67d0bee2a35420dfd5536c2c6012d24fe6fc3cf0fc1de2176076175fae154ad7",
+      "language": "fr",
+      "contextText": "Anthropic recommande des évaluations liées à des critères de réussite propres à la tâche et à des exemples représentatifs.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic recommande des évaluations liées à des critères de réussite propres à la tâche et à des exemples représentatifs.",
+      "review": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "67d0bee2a35420dfd5536c2c6012d24fe6fc3cf0fc1de2176076175fae154ad7",
+        "language": "fr",
+        "claimText": "Anthropic recommande des évaluations liées à des critères de réussite propres à la tâche et à des exemples représentatifs.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-04/course.html",
+            "line": 4,
+            "column": 367
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-04/exercises.html",
+            "line": 4,
+            "column": 413
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-04/guide.html",
+            "line": 4,
+            "column": 393
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-04/quiz.html",
+            "line": 4,
+            "column": 381
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-04/slides.html",
+            "line": 4,
+            "column": 353
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "Anthropic étaye le choix de tâches représentatives, mais ne recommande pas directement des critères de réussite propres à la tâche associés à des exemples représentatifs.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+        ],
+        "recommendation": "Limiter l’énoncé au choix de tâches représentatives, ou citer un guide exigeant explicitement critères de réussite et exemples."
+      },
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "8f3e42ee83840da01ae51ebd98d77ada4a50907f1945abc0385381c55d75fa7d",
+      "language": "fr",
+      "contextText": "Anthropic recommande de définir des critères de réussite propres à la tâche et de construire des évaluations qui les mesurent.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic recommande de définir des critères de réussite propres à la tâche et de construire des évaluations qui les mesurent.",
+      "review": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "8f3e42ee83840da01ae51ebd98d77ada4a50907f1945abc0385381c55d75fa7d",
+        "language": "fr",
+        "claimText": "Anthropic recommande de définir des critères de réussite propres à la tâche et de construire des évaluations qui les mesurent.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-07/course.html",
+            "line": 10,
+            "column": 373
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-07/exercises.html",
+            "line": 10,
+            "column": 419
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-07/guide.html",
+            "line": 10,
+            "column": 399
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-07/quiz.html",
+            "line": 10,
+            "column": 387
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-07/slides.html",
+            "line": 10,
+            "column": 359
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "Anthropic décrit des évaluations quantitatives répétables et des modèles de menace prédéfinis, sans recommander directement de définir puis mesurer des critères de réussite propres à chaque tâche.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+        ],
+        "recommendation": "Remplacer les critères de réussite par les modèles de menace prédéfinis et évaluations répétables du texte, ou ajouter une source directe."
+      },
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "9469db6180a07a5059d3b6d5b829fca3ae45d4905bc20a71cab7a4a74e910709",
+      "language": "fr",
+      "contextText": "Les recommandations d’Anthropic indiquent que les évaluations doivent être propres à la tâche et conçues autour de critères mesurables.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Les recommandations d’Anthropic indiquent que les évaluations doivent être propres à la tâche et conçues autour de critères mesurables.",
+      "review": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "9469db6180a07a5059d3b6d5b829fca3ae45d4905bc20a71cab7a4a74e910709",
+        "language": "fr",
+        "claimText": "Les recommandations d’Anthropic indiquent que les évaluations doivent être propres à la tâche et conçues autour de critères mesurables.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-01/course.html",
+            "line": 5,
+            "column": 384
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-01/exercises.html",
+            "line": 5,
+            "column": 430
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-01/guide.html",
+            "line": 5,
+            "column": 410
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-01/quiz.html",
+            "line": 5,
+            "column": 398
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-01/slides.html",
+            "line": 5,
+            "column": 370
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "L’article aborde les tâches représentatives, les métriques standardisées et les évaluations quantitatives répétables, mais n’énonce pas directement la règle générale revendiquée.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+        ],
+        "recommendation": "Reformuler autour des tâches représentatives et évaluations quantitatives répétables, ou ajouter une source formulant cette règle de conception."
+      },
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "7f50b3e34099cba36360c9bb1040392d1d931d90e4ece746c0086ca2c4ed7eb1",
+      "language": "en",
+      "contextText": "Anthropic’s API documentation describes streamed message events and structured tool-use inputs that application code can process.",
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "claimText": "Anthropic’s API documentation describes streamed message events and structured tool-use inputs that application code can process.",
+      "review": {
+        "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+        "contextHash": "7f50b3e34099cba36360c9bb1040392d1d931d90e4ece746c0086ca2c4ed7eb1",
+        "language": "en",
+        "claimText": "Anthropic’s API documentation describes streamed message events and structured tool-use inputs that application code can process.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/en/advanced-01/course.html",
+            "line": 4,
+            "column": 371
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-01/exercises.html",
+            "line": 4,
+            "column": 402
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-01/guide.html",
+            "line": 4,
+            "column": 390
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-01/quiz.html",
+            "line": 4,
+            "column": 383
+          },
+          {
+            "path": "fusion-preview/wave-4/en/advanced-01/slides.html",
+            "line": 4,
+            "column": 357
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "The documentation directly describes structured tool-use calls and inputs processed by application code; it links to Streaming Messages but does not describe streamed message events in the captured body.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/6f6d8aba75f0b01a.md"
+        ],
+        "recommendation": "Remove the streamed-events clause or add the dedicated Streaming Messages documentation as evidence."
+      },
+      "evidence": {
+        "key": "6f6d8aba75f0b01a",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/6f6d8aba75f0b01a.md",
+        "snapshotSha256": "38718be3b218206aac047bc82af77809945b4d9bb2259c06d0f772fd13742543",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "6f9798d7961652f77d2709a248774766102f5201bd52ed59448d5cf80cf1be6b",
+      "language": "fr",
+      "contextText": "La documentation de l’API Anthropic décrit les événements de messages diffusés en flux et les entrées structurées d’usage d’outil que le code applicatif peut traiter.",
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "claimText": "La documentation de l’API Anthropic décrit les événements de messages diffusés en flux et les entrées structurées d’usage d’outil que le code applicatif peut traiter.",
+      "review": {
+        "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+        "contextHash": "6f9798d7961652f77d2709a248774766102f5201bd52ed59448d5cf80cf1be6b",
+        "language": "fr",
+        "claimText": "La documentation de l’API Anthropic décrit les événements de messages diffusés en flux et les entrées structurées d’usage d’outil que le code applicatif peut traiter.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-01/course.html",
+            "line": 4,
+            "column": 411
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-01/exercises.html",
+            "line": 4,
+            "column": 457
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-01/guide.html",
+            "line": 4,
+            "column": 437
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-01/quiz.html",
+            "line": 4,
+            "column": 425
+          },
+          {
+            "path": "fusion-preview/wave-4/fr/advanced-01/slides.html",
+            "line": 4,
+            "column": 397
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "La documentation décrit directement les appels et entrées structurés d’outils traités par le code applicatif ; elle renvoie aux messages en flux sans décrire leurs événements dans le corps capturé.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/6f6d8aba75f0b01a.md"
+        ],
+        "recommendation": "Retirer le volet sur les événements en flux, ou ajouter la documentation dédiée « Streaming Messages »."
+      },
+      "evidence": {
+        "key": "6f6d8aba75f0b01a",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/6f6d8aba75f0b01a.md",
+        "snapshotSha256": "38718be3b218206aac047bc82af77809945b4d9bb2259c06d0f772fd13742543",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      }
+    },
+    {
+      "contextHash": "5e0f59dfc8095c1dbeccce961ccd4d5e475581125ca582345a03f6f458191a08",
+      "language": "fr",
+      "contextText": "Les modèles probabilistes de diffusion par débruitage apprennent à inverser un processus d’ajout progressif de bruit.",
+      "sourceUrl": "https://arxiv.org/abs/2006.11239",
+      "claimText": "Les modèles probabilistes de diffusion par débruitage apprennent à inverser un processus d’ajout progressif de bruit.",
+      "review": {
+        "sourceUrl": "https://arxiv.org/abs/2006.11239",
+        "contextHash": "5e0f59dfc8095c1dbeccce961ccd4d5e475581125ca582345a03f6f458191a08",
+        "language": "fr",
+        "claimText": "Les modèles probabilistes de diffusion par débruitage apprennent à inverser un processus d’ajout progressif de bruit.",
+        "occurrences": [
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-07/course.html",
+            "line": 3,
+            "column": 365
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-07/exercises.html",
+            "line": 3,
+            "column": 390
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-07/guide.html",
+            "line": 3,
+            "column": 382
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-07/quiz.html",
+            "line": 3,
+            "column": 370
+          },
+          {
+            "path": "fusion-preview/wave-3/fr/beginner-07/slides.html",
+            "line": 3,
+            "column": 323
+          }
+        ],
+        "verdict": "partially_supported",
+        "rationale": "The DDPM abstract directly supports diffusion probabilistic models, denoising score matching, and progressive decoding, but the bounded extract does not directly state that training learns to invert a progressive noise-addition process.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/2b95b6d90dc57dcd.md"
+        ],
+        "recommendation": "Narrow to the denoising diffusion description in the abstract, or preserve an accessible full-text passage defining the forward noising and learned reverse process."
+      },
+      "evidence": {
+        "key": "2b95b6d90dc57dcd",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/2b95b6d90dc57dcd.md",
+        "snapshotSha256": "6b6fcec1040a951db146949629a46b080ffc38be51d32f9df5de261191280672",
+        "landingCaptureStatus": "captured",
+        "documentCapture": {
+          "url": "https://arxiv.org/pdf/2006.11239",
+          "capturedAt": "2026-08-02T10:09:23Z",
+          "status": 200,
+          "finalUrl": "https://arxiv.org/pdf/2006.11239",
+          "error": null,
+          "bytes": 10267274,
+          "sha256": "aee5e07a802e8dfd2a386374c94fd61d1d056cb7e1e0fec4f28e8120ff5d8505",
+          "textExtractionStatus": "extracted",
+          "extractedTextBytes": 102565,
+          "extractedTextSha256": "70d337e8c659d54ed629d542e7866a66379cf192b68f62c5a222679047dbd829"
+        },
+        "supplementary": []
+      }
+    }
+  ]
+}

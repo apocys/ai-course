@@ -1,0 +1,368 @@
+{
+  "schema": "course-compound-review-result/v1",
+  "groupCount": 21,
+  "entries": [
+    {
+      "contextHash": "b768d23350b43f86387c01708f4250d3befc8950d5a20ac1acfe44d18ffb22f0",
+      "verdict": "collectively_supported",
+      "rationale": "The sourced proposition ends before the labelled Design recommendation. Guo covers calibration against correctness; the selective-classification paper covers prediction on a retained fraction and risk/coverage. Both citations are necessary and bounded.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "Calibration compares stated confidence/probability estimates with observed correctness likelihood.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Selective classification predicts on a retained fraction of cases and evaluates/controls risk while trading off coverage.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "3c79b349d708c790d63f87af14d2731d117dd76422dcd42c4fb307010ec4e145",
+      "verdict": "collectively_supported",
+      "rationale": "The labelled Design recommendation is authored text outside the sourced proposition. Guo supplies the ECE confidence–accuracy component; the selective-classification paper supplies the paired selective-risk/coverage component.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "Expected calibration error summarizes binned confidence–accuracy differences.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Selective risk is evaluated/reported in conjunction with coverage.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "53857f1e2756e32a053edcad2c946a80b51256c4cb48b8c958e11f83cd901a52",
+      "verdict": "collectively_supported",
+      "rationale": "The labelled Design recommendation is outside the sourced proposition. The RAG paper covers generation conditioned on retrieved passages; DPR covers dense retrieval and top-k passage accuracy. Each citation has a distinct necessary role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "coveredClause": "RAG combines a seq2seq generator with passages retrieved from a dense index.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "coveredClause": "DPR implements dense passage retrieval and evaluates top-k passage retrieval accuracy.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "cdc1fc2c8b4b32f1ee3ec808aef5fea36eaf60237c58120779032ed140a572a8",
+      "verdict": "collectively_supported",
+      "rationale": "The labelled Design recommendation is outside the sourced proposition. RAG establishes the retrieval/generation components; DPR establishes top-k retrieval-quality reporting.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "coveredClause": "RAG has distinct neural retrieval and sequence-generation components.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "coveredClause": "DPR reports dense passage retrieval quality using top-k passage metrics.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "134c8eb0a67168321409ed4f7991a1ac7fdbcb806d3608e9b1724f4a95714133",
+      "verdict": "collectively_supported",
+      "rationale": "La recommandation de conception, explicitement étiquetée, est hors de la proposition sourcée. Guo couvre calibration/réussite; l’article de classification sélective couvre fraction retenue, couverture et risque.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "La calibration relie la confiance annoncée à la probabilité de réussite observée.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "La classification sélective ne prédit que sur une fraction retenue et évalue/contrôle le risque avec la couverture.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "f6aa12ef709ec8f8aba189093e5d8e8f396d87965f3f53f871af8e216b009583",
+      "verdict": "collectively_supported",
+      "rationale": "La recommandation de conception étiquetée est hors de la proposition sourcée. Guo couvre l’ECE confiance–exactitude; la classification sélective couvre le couple risque–couverture.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "L’erreur de calibration attendue résume les écarts entre confiance et exactitude.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Le risque sélectif est évalué et rapporté avec la couverture.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "035792a8c471ec0b8dd6f7230f02ee1f9918105437a87ce44a475c33e6229ada",
+      "verdict": "collectively_supported",
+      "rationale": "La recommandation de conception étiquetée est hors de la proposition sourcée. RAG couvre le générateur conditionné par des passages récupérés; DPR couvre la récupération dense et les métriques top-k.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "coveredClause": "RAG combine un générateur seq2seq avec des passages récupérés depuis un index dense.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "coveredClause": "DPR met en œuvre une récupération dense de passages et l’évalue par exactitude top-k.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "80fdea48711bc18a9f2750d201c76752e2555bc42f990222262a26d856ed0849",
+      "verdict": "collectively_supported",
+      "rationale": "La recommandation de conception étiquetée est hors de la proposition sourcée. RAG établit les composants recherche/génération; DPR établit la mesure top-k de qualité de recherche.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "coveredClause": "RAG comporte des composants distincts de récupération et de génération.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "coveredClause": "DPR rapporte la qualité de récupération dense par des métriques de passages top-k.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "02b8115010ed9c26c5272811a4d270f29da5c82e8311e7e02f5acc5c9305a4e8",
+      "verdict": "gap",
+      "rationale": "C2PA supports the media-history clause, but NIST AI 600-1 evidence cited in the prior review concerns evaluating provenance methodologies, not the asserted contrast that model evaluation measures system behavior on defined cases. That model-evaluation clause is over-attributed.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+          "coveredClause": "C2PA provenance preserves and records how a media asset was created and changed.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/333d1ba7b2beac2f.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "No direct coverage of “model evaluation measures system behavior on defined cases”; the located passage measures effectiveness of content-provenance methods.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "389f47ff4ea8f9dc76822ba8b8ef6e9fdb85a9a5ea7fe247d241c9732cf3ac93",
+      "verdict": "gap",
+      "rationale": "C2PA étaye l’historique du média, mais le passage NIST cité porte sur l’évaluation de méthodes de provenance, non sur l’affirmation que l’évaluation du modèle mesure son comportement sur des cas définis. Cette clause est sur-attribuée.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+          "coveredClause": "La provenance C2PA conserve et retrace la création et les modifications d’un média.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/333d1ba7b2beac2f.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "Aucune couverture directe de « l’évaluation du modèle mesure le comportement sur des cas définis »; le passage localisé évalue l’efficacité de méthodes de provenance.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "86705ab24b475aac014132640e1236de68773659be3889ee874dc3c130767ed2",
+      "verdict": "collectively_supported",
+      "rationale": "OWASP names Sensitive Information Disclosure as an LLM/GenAI application risk; NIST separately documents privacy leakage/inference and information-security risks for GAI. The citations divide the two clauses cleanly.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifies LLM02:2025 Sensitive Information Disclosure as a Top 10 risk for LLM/GenAI applications.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST addresses GAI data-privacy leakage/inference and information-security risks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "24c8a84f9c9069d2d0024c902e6d35cb95f9972225c71e32806e2bacd92b9abc",
+      "verdict": "collectively_supported",
+      "rationale": "MemGPT directly covers extended-context memory management for LLM agents; OWASP directly names sensitive-information disclosure as a security risk. Neither citation is redundant.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2310.08560",
+          "coveredClause": "MemGPT manages memory tiers to provide extended context beyond a limited LLM context window for agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md"
+        },
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifies Sensitive Information Disclosure as an LLM/GenAI application security risk.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "7885844dc685d7f9fac97be92ba200780131e239cbf173c25607879c986be28f",
+      "verdict": "collectively_supported",
+      "rationale": "Anthropic documents a Python/TypeScript-programmable Agent SDK and SDK subagents; NIST’s GAI risk profile covers Govern functions, accountable/transparent characteristics, roles, responsibilities, and oversight.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+          "coveredClause": "The Claude Agent SDK is programmable in Python/TypeScript and supports spawning specialized subagents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/82fce16dfb8bfe68.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST treats governance, defined responsibility/oversight, and accountability as parts of GAI risk management.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "c379fe101f472a92ad646f216d31ee93ad8a58f311a4ef84e411cd189e3827ee",
+      "verdict": "collectively_supported",
+      "rationale": "Tree of Thoughts directly covers deliberate exploration of multiple reasoning paths; AutoGen directly covers workflows in which multiple agents converse to accomplish tasks.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.10601",
+          "coveredClause": "Tree of Thoughts performs deliberate decision-making over multiple reasoning paths with lookahead/backtracking.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ba7b8013ee20dc8e.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen enables multiple customizable agents to converse and follow programmable interaction workflows.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "40e4faae17be359a0cbc950bfe6c87fd958ed868f95eec197d082f6d7a5bf786",
+      "verdict": "collectively_supported",
+      "rationale": "Reflexion directly establishes reinforcement through linguistic feedback and verbal reflection; the faithfulness paper separately shows generated CoT can misrepresent the true reason for a prediction.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2303.11366",
+          "coveredClause": "Reflexion reinforces agents through linguistic feedback and verbal reflection stored for later trials.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/1df60a1d4afe4bf0.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "Generated chain-of-thought can systematically misrepresent the process/reason producing the answer.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "0d4006aa3fdf766d85d8b570120407a0e6c5fb3943c5c6181d0cc22bf24362f1",
+      "verdict": "collectively_supported",
+      "rationale": "MCP supplies consent/authorization implementation guidance; NIST supplies the human-oversight, responsibility, and accountability risk-management considerations. The roles are distinct and necessary.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+          "coveredClause": "The MCP specification tells implementers to build robust consent and authorization flows and access controls.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST treats human oversight, defined roles/responsibilities, and accountability as GAI risk-management considerations.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "12b91ee2aa0e3ffbdcefb95b04127ff2d2c6999deef0db4a271c6cade1d7af2e",
+      "verdict": "collectively_supported",
+      "rationale": "All three named prompting configurations are separately sourced: CoT and ToT are described and task-evaluated in their papers, while Anthropic describes prompting techniques and requires empirical evaluation against success criteria.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2201.11903",
+          "coveredClause": "Chain-of-thought prompting is a prompting configuration evaluated on arithmetic, commonsense, and symbolic reasoning tasks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/7d42a191f4b30946.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.10601",
+          "coveredClause": "Tree of Thoughts is a multi-path reasoning configuration explored and evaluated on tasks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ba7b8013ee20dc8e.md"
+        },
+        {
+          "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+          "coveredClause": "Anthropic describes prompting techniques and frames prompt engineering around empirically tested success criteria/evaluations.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/f71dfa91d0dae414.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "43b21801a1d3dfba8dba55e503b51cb400d88eda206f324b6c2831e591a725ff",
+      "verdict": "gap",
+      "rationale": "The CoT paper supports benchmark improvements. The faithfulness paper shows generated explanations can misrepresent model reasons, but it does not address agreement among generated answers or establish that such agreement is not external verification. That entire second clause is uncovered/over-attributed.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2201.11903",
+          "coveredClause": "Chain-of-thought prompting improves performance on several reasoning-task benchmarks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/7d42a191f4b30946.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "No direct coverage of answer agreement versus external verification; the paper only establishes that generated CoT explanations can be unfaithful.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "2165d71eb59c81b3726fe64b451538760ac45f181a08d59a0405ba489e6d2429",
+      "verdict": "collectively_supported",
+      "rationale": "Anthropic covers clarity/examples in prompting guidance; the faithfulness paper directly cautions that generated CoT can misrepresent the actual reason for a prediction.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+          "coveredClause": "Anthropic’s prompt-engineering guidance includes clarity and examples among its prompting techniques.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/f71dfa91d0dae414.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "Generated chain-of-thought should not automatically be treated as a faithful internal account because it can misrepresent the true reason for a prediction.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "afa8757609e90626d221e35bc06d2cfce4636a00433415682b0b4d360a269ca3",
+      "verdict": "collectively_supported",
+      "rationale": "The CoT paper establishes performance gains on reasoning tasks, and the faithfulness paper establishes that generated reasoning can misrepresent the answer-producing reason. The citations are complementary and correctly bounded.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2201.11903",
+          "coveredClause": "Chain-of-thought prompting can improve performance on arithmetic, commonsense, symbolic, and GSM8K reasoning benchmarks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/7d42a191f4b30946.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "Generated chain-of-thought can be unfaithful to the reason/process that produced the answer.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "f5ece0f216d006771fb300740cd77224b3a3b6c046f49ddb6321504a10f4591c",
+      "verdict": "collectively_supported",
+      "rationale": "NIST covers human oversight within GAI governance/risk management; the faithfulness research gives affirmative evidence against assuming generated CoT is a faithful internal account.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST places human-AI roles, responsibilities, and oversight within the Govern portion of GAI risk management.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "The cited research does not warrant a faithful-internal-account interpretation because CoT explanations can systematically misrepresent true reasons.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        }
+      ]
+    }
+  ]
+}

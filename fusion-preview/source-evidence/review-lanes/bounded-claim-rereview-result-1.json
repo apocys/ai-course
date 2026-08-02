@@ -1,0 +1,1725 @@
+{
+  "schema": "course-bounded-claim-rereview-result/v1",
+  "entryCount": 44,
+  "entries": [
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "005a151b4ff9ec52c23a9eea7e989800a41f597de4b753a6fded207fd68344d6",
+      "language": "en",
+      "claimText": "NIST recommends evaluating generated content for validity and reliability.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/course.html",
+          "line": 1,
+          "column": 4586
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/exercises.html",
+          "line": 1,
+          "column": 6294
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/guide.html",
+          "line": 1,
+          "column": 6049
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/quiz.html",
+          "line": 1,
+          "column": 9935
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/slides.html",
+          "line": 1,
+          "column": 8449
+        }
+      ],
+      "verdict": "insufficient_evidence",
+      "rationale": "The bounded snapshot does not expose a passage directly recommending validity-and-reliability evaluation of generated content; the successful PDF capture is represented only by a truncated snapshot here.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+      ],
+      "recommendation": "Capture and extract the specific NIST page containing the generated-content evaluation action, then re-review."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "310b7fbcd8336954bb64ebf434f1692ffb36ca67ef73f3466c4ad42b1b3b93c7",
+      "language": "en",
+      "claimText": "The NIST Generative AI Profile treats confabulation as a risk that can affect consequential decisions.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/course.html",
+          "line": 1,
+          "column": 4075
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/exercises.html",
+          "line": 1,
+          "column": 5806
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/guide.html",
+          "line": 1,
+          "column": 5530
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/quiz.html",
+          "line": 1,
+          "column": 9342
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/slides.html",
+          "line": 1,
+          "column": 8074
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "NIST states that confabulations can mislead users and are especially important to monitor in applications involving consequential decision making.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "4daaab083f24d07c98749b267c7fe216ed9fb0abc613f37fd4b63c4ba6752f62",
+      "language": "en",
+      "claimText": "NIST identifies confabulation as confidently stated but false or erroneous generated content.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/course.html",
+          "line": 1,
+          "column": 3405
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/exercises.html",
+          "line": 1,
+          "column": 5136
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/guide.html",
+          "line": 1,
+          "column": 4860
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/quiz.html",
+          "line": 1,
+          "column": 8672
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/slides.html",
+          "line": 1,
+          "column": 7404
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "NIST directly defines confabulation as confidently presented erroneous or false generated content.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "95c6e60602914c959679ede957f8044a0a108c00b3e203a5eb6e3304dc979e1f",
+      "language": "en",
+      "claimText": "The NIST profile calls for empirical evaluation of claims about a generative-AI system’s capabilities.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/course.html",
+          "line": 1,
+          "column": 4627
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/exercises.html",
+          "line": 1,
+          "column": 6358
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/guide.html",
+          "line": 1,
+          "column": 6082
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/quiz.html",
+          "line": 1,
+          "column": 9894
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/slides.html",
+          "line": 1,
+          "column": 8626
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "NIST calls for evaluation of risk-relevant GAI capabilities, but the available text does not directly say to empirically evaluate claims made about system capabilities.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+      ],
+      "recommendation": "Narrow the claim to evaluation of risk-relevant capabilities, or capture the passage explicitly requiring empirical substantiation of capability claims."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "e656e3e2fc88a82ce5f0b53421a17ce9879367d34e5c326c5c462f1adc8ba505",
+      "language": "en",
+      "claimText": "NIST guidance treats context, limitations, and changing risk conditions as matters for ongoing evaluation and monitoring.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 5752
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 7534
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 7338
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 11149
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 9936
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "NIST links risk measurement to context, calls for documenting limitations, and requires ongoing monitoring and periodic updating as risks and performance evolve.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "30a5725887372476d838b78e7d9ac06677ffd36405e3f99432e6dd615fb240d8",
+      "language": "fr",
+      "claimText": "Les recommandations de gestion des risques du NIST comprennent la documentation des limites et le suivi des risques identifiés de l’IA générative.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/course.html",
+          "line": 1,
+          "column": 6297
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/exercises.html",
+          "line": 1,
+          "column": 7852
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/guide.html",
+          "line": 1,
+          "column": 7686
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/quiz.html",
+          "line": 1,
+          "column": 11687
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/slides.html",
+          "line": 1,
+          "column": 10313
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "NIST supports ongoing tracking of identified GAI risks and ample documentation, but the available excerpt does not directly require documentation of system limitations as stated.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+      ],
+      "recommendation": "Narrow to documented risk measurement and ongoing risk tracking, or add the NIST passage explicitly requiring documentation of limitations."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "41efa5dc5292fe51ee164bf3032d4dba1191d0f507845f9cf8c27699d7ffd621",
+      "language": "fr",
+      "claimText": "Les recommandations du NIST traitent le contexte, les limites et l’évolution des conditions de risque comme des objets d’évaluation et de suivi continus.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/course.html",
+          "line": 1,
+          "column": 6057
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/exercises.html",
+          "line": 1,
+          "column": 7844
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/guide.html",
+          "line": 1,
+          "column": 7696
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/quiz.html",
+          "line": 1,
+          "column": 11643
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/slides.html",
+          "line": 1,
+          "column": 10499
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "NIST calls for contextual risk measurement, documentation of limitations, ongoing monitoring, and regular updates as risk conditions evolve.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "6f0f04597fcd7446c6215fabce1a30da52d0764915534f14c8f298abf717566b",
+      "language": "fr",
+      "claimText": "Le NIST décrit la confabulation comme un contenu généré faux ou erroné, présenté avec assurance.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/course.html",
+          "line": 1,
+          "column": 3569
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/exercises.html",
+          "line": 1,
+          "column": 5124
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/guide.html",
+          "line": 1,
+          "column": 4958
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/quiz.html",
+          "line": 1,
+          "column": 8959
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/slides.html",
+          "line": 1,
+          "column": 7585
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "NIST directly describes confabulation as false or erroneous content generated and presented confidently.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "9f6e735b7451806033fa0839e0fbcc11ff22233b51040d93448e870ed8398f62",
+      "language": "fr",
+      "claimText": "Le profil du NIST demande une évaluation empirique des affirmations sur les capacités d’un système d’IA générative.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/course.html",
+          "line": 1,
+          "column": 4851
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/exercises.html",
+          "line": 1,
+          "column": 6406
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/guide.html",
+          "line": 1,
+          "column": 6240
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/quiz.html",
+          "line": 1,
+          "column": 10241
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/slides.html",
+          "line": 1,
+          "column": 8867
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "NIST requires evaluation of risk-relevant GAI capabilities, but the available evidence does not directly characterize this as empirical evaluation of claims about capabilities.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+      ],
+      "recommendation": "Narrow to evaluation of risk-relevant capabilities, or add a passage explicitly requiring empirical testing of capability claims."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "15249909b6797342caaf550180880eaa2cbd7b9b7d8eaf4844e5ef99bf61f1f4",
+      "language": "en",
+      "claimText": "NIST supports documented measurement and monitoring, while W3C PROV supports recording derivation across entities, activities, and agents.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 4938
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 6720
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 6524
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 10335
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 9122
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The NIST evidence supports documented measurement and ongoing monitoring, but it does not establish the W3C PROV derivation clause.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Split the claim by source or add the W3C PROV evidence to this claim unit."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "393a0d4820c4b5820ecd22038a92056ab8e5128d9c7d844b6f0696f9c55d3909",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 3906
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 5688
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 5492
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 9303
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 8090
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The NIST evidence supports risk-measurement guidance only; it does not directly establish the RAG, DPR, PROV, or ALCE clauses.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Split the four-source synthesis into source-specific claims or evaluate it against all four evidence records together."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "659685909a35cad22a739c09eb9f5b458af3c934c9b6cce83be759108253095b",
+      "language": "en",
+      "claimText": "The NIST AI RMF supports documented, repeatable measurement and ongoing monitoring.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/course.html",
+          "line": 1,
+          "column": 6461
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/exercises.html",
+          "line": 1,
+          "column": 8064
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/guide.html",
+          "line": 1,
+          "column": 7850
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/quiz.html",
+          "line": 1,
+          "column": 11533
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/slides.html",
+          "line": 1,
+          "column": 10374
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "The AI RMF explicitly requires objective, repeatable, documented measurement processes, regular operational testing, and ongoing monitoring.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "b5f9be55bba106a2e4f42010e73acd4d5e70a866f572b282dbe4005d06761dda",
+      "language": "en",
+      "claimText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/course.html",
+          "line": 1,
+          "column": 3381
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/exercises.html",
+          "line": 1,
+          "column": 4984
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/guide.html",
+          "line": 1,
+          "column": 4770
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/quiz.html",
+          "line": 1,
+          "column": 8453
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/slides.html",
+          "line": 1,
+          "column": 7294
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The NIST evidence supports valid and documented measurement, but it does not establish ALCE citation metrics or calibration confidence–accuracy comparisons.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Split the claim by source or attach and jointly evaluate the ALCE and calibration evidence."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "fb67c9594ad822c84043f4923e5e4150474f79208d7cb68001dbfd80a12d79ca",
+      "language": "en",
+      "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 7445
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 9227
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 9031
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 12842
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 11629
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The NIST evidence supports documented evaluation, but it does not establish PROV lineage records or ALCE claim-level citation checks.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Split the claim by source or attach the PROV and ALCE evidence to a joint claim unit."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "0e22c0670de8d681d6158e877db907c4998559d145a8eaef6b0ede6c5e218c3d",
+      "language": "fr",
+      "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/course.html",
+          "line": 1,
+          "column": 4099
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/exercises.html",
+          "line": 1,
+          "column": 5886
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/guide.html",
+          "line": 1,
+          "column": 5738
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/quiz.html",
+          "line": 1,
+          "column": 9685
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/slides.html",
+          "line": 1,
+          "column": 8541
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "Les éléments du NIST étayent les recommandations de mesure des risques, mais pas les propositions relatives à RAG, DPR, W3C PROV ou ALCE.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Scinder la synthèse en affirmations propres à chaque source ou l’évaluer avec les quatre dossiers de preuve."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "41efa5dc5292fe51ee164bf3032d4dba1191d0f507845f9cf8c27699d7ffd621",
+      "language": "fr",
+      "claimText": "Les recommandations du NIST traitent le contexte, les limites et l’évolution des conditions de risque comme des objets d’évaluation et de suivi continus.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/course.html",
+          "line": 1,
+          "column": 5899
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/exercises.html",
+          "line": 1,
+          "column": 7686
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/guide.html",
+          "line": 1,
+          "column": 7538
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/quiz.html",
+          "line": 1,
+          "column": 11485
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/slides.html",
+          "line": 1,
+          "column": 10341
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "Le cadre du NIST relie la mesure au contexte, documente les limites et exige une application continue lorsque les capacités, risques et impacts évoluent.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "524a664a4bf17a434008690a1c8dbf91eba78699c1298b8da32b7fd750ce909c",
+      "language": "fr",
+      "claimText": "Le cadre AI RMF du NIST met l’accent sur la mesure, la documentation et le suivi des risques.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/course.html",
+          "line": 1,
+          "column": 4578
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/exercises.html",
+          "line": 1,
+          "column": 6043
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/guide.html",
+          "line": 1,
+          "column": 5962
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/quiz.html",
+          "line": 1,
+          "column": 9899
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/slides.html",
+          "line": 1,
+          "column": 8598
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "Le cadre décrit explicitement des fonctions de mesure, de documentation, de suivi régulier et de gestion continue des risques.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "cdcacf5e1f6567f4cd454731ed78f5b8e0b68098510c927369bbc3be556382b4",
+      "language": "fr",
+      "claimText": "Le cadre AI RMF du NIST soutient une mesure documentée et répétable ainsi qu’un suivi continu.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/course.html",
+          "line": 1,
+          "column": 6625
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/exercises.html",
+          "line": 1,
+          "column": 8090
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/guide.html",
+          "line": 1,
+          "column": 8009
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/quiz.html",
+          "line": 1,
+          "column": 11946
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/slides.html",
+          "line": 1,
+          "column": 10645
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "Le texte exige des processus de mesure objectifs, répétables et documentés, ainsi que des tests et un suivi continus.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "05cba06bd3d0ed43e36101c335a4c63dcd38d2495d7552e714dcbd0ed81396e5",
+      "language": "en",
+      "claimText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/course.html",
+          "line": 1,
+          "column": 3403
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 4907
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/guide.html",
+          "line": 1,
+          "column": 4781
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 8655
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/slides.html",
+          "line": 1,
+          "column": 7037
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "ALCE distingue directement précision et rappel des citations, mais cette source ne modélise pas les entités, activités, agents et relations de W3C PROV.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ],
+      "recommendation": "Split the ALCE and PROV clauses or add the W3C PROV evidence to a joint claim unit."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "393a0d4820c4b5820ecd22038a92056ab8e5128d9c7d844b6f0696f9c55d3909",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 4058
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 5840
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 5644
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 9455
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 8242
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The ALCE evidence supports claim–citation evaluation concepts only; it does not directly establish the RAG, DPR, PROV, or NIST clauses.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ],
+      "recommendation": "Split the four-source synthesis into source-specific claims or evaluate it against all four evidence records together."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "b5f9be55bba106a2e4f42010e73acd4d5e70a866f572b282dbe4005d06761dda",
+      "language": "en",
+      "claimText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/course.html",
+          "line": 1,
+          "column": 3533
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/exercises.html",
+          "line": 1,
+          "column": 5136
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/guide.html",
+          "line": 1,
+          "column": 4922
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/quiz.html",
+          "line": 1,
+          "column": 8605
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/slides.html",
+          "line": 1,
+          "column": 7446
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The ALCE evidence directly supports citation precision and recall, but not NIST measurement guidance or calibration confidence–accuracy comparison.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ],
+      "recommendation": "Split the claim by source or attach and jointly evaluate the NIST and calibration evidence."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "0e22c0670de8d681d6158e877db907c4998559d145a8eaef6b0ede6c5e218c3d",
+      "language": "fr",
+      "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/course.html",
+          "line": 1,
+          "column": 4257
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/exercises.html",
+          "line": 1,
+          "column": 6044
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/guide.html",
+          "line": 1,
+          "column": 5896
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/quiz.html",
+          "line": 1,
+          "column": 9843
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/slides.html",
+          "line": 1,
+          "column": 8699
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "ALCE étaye les concepts d’évaluation affirmation–citation, mais pas les propositions relatives à RAG, DPR, W3C PROV ou au NIST.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ],
+      "recommendation": "Scinder la synthèse en affirmations propres à chaque source ou l’évaluer avec les quatre dossiers de preuve."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "396ddac4e1ecea1893b89668d1d2acd5ea5cd43912d335cb9990c7252e30882f",
+      "language": "fr",
+      "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/course.html",
+          "line": 1,
+          "column": 3628
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/exercises.html",
+          "line": 1,
+          "column": 5093
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/guide.html",
+          "line": 1,
+          "column": 5012
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/quiz.html",
+          "line": 1,
+          "column": 8949
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/slides.html",
+          "line": 1,
+          "column": 7648
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "ALCE étaye directement la précision et le rappel des citations, mais pas la mesure valide du NIST ni la comparaison calibration–exactitude.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ],
+      "recommendation": "Scinder l’affirmation par source ou ajouter les preuves NIST et de calibration à une évaluation conjointe."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "92b84f7dee92d7fc5b8633fce04437197c0fbc3a56dbb2307c8ea2dee78bb9c8",
+      "language": "fr",
+      "claimText": "Dans ALCE, le rappel des citations vérifie si les passages cités, pris ensemble, étayent entièrement chaque affirmation qui exige une preuve, tandis que leur précision détecte les citations non pertinentes pour l’affirmation associée, notamment celles qui n’ajoutent aucun appui nécessaire aux autres passages cités.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/course.html",
+          "line": 1,
+          "column": 4556
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 5937
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/guide.html",
+          "line": 1,
+          "column": 5961
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 10000
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/slides.html",
+          "line": 1,
+          "column": 8321
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "ALCE définit directement le rappel par l’appui complet conjoint des passages cités et la précision par la détection des citations non pertinentes ou non nécessaires.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "05cba06bd3d0ed43e36101c335a4c63dcd38d2495d7552e714dcbd0ed81396e5",
+      "language": "en",
+      "claimText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/course.html",
+          "line": 1,
+          "column": 3555
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 5059
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/guide.html",
+          "line": 1,
+          "column": 4933
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 8807
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/slides.html",
+          "line": 1,
+          "column": 7189
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "W3C PROV directly models provenance through entities, activities, people/agents, and their relations, but it does not establish ALCE citation precision and recall.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+      ],
+      "recommendation": "Split the ALCE and PROV clauses or add the ALCE evidence to a joint claim unit."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "393a0d4820c4b5820ecd22038a92056ab8e5128d9c7d844b6f0696f9c55d3909",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 3771
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 5553
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 5357
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 9168
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 7955
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The W3C evidence supports a provenance/lineage model only; it does not directly establish the RAG, DPR, NIST, or ALCE clauses.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+      ],
+      "recommendation": "Split the four-source synthesis into source-specific claims or evaluate it against all four evidence records together."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "98ae5bb448f3ca3c4d514dffb82e577045c219caa2bf9b2ae0aee9a5280e5e5f",
+      "language": "en",
+      "claimText": "Citation precision and citation recall are distinct checks, and provenance records derivation relationships.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/course.html",
+          "line": 1,
+          "column": 6444
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 7948
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/guide.html",
+          "line": 1,
+          "column": 7822
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 11696
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/slides.html",
+          "line": 1,
+          "column": 10078
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "W3C PROV directly supports recording provenance and derivation relationships, but it does not establish that citation precision and recall are distinct checks.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+      ],
+      "recommendation": "Split the citation-metric and provenance clauses or add the ALCE evidence to a joint claim unit."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "0e22c0670de8d681d6158e877db907c4998559d145a8eaef6b0ede6c5e218c3d",
+      "language": "fr",
+      "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/course.html",
+          "line": 1,
+          "column": 3958
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/exercises.html",
+          "line": 1,
+          "column": 5745
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/guide.html",
+          "line": 1,
+          "column": 5597
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/quiz.html",
+          "line": 1,
+          "column": 9544
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/slides.html",
+          "line": 1,
+          "column": 8400
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "W3C PROV étaye le modèle de filiation, mais pas les propositions relatives à RAG, DPR, au NIST ou à ALCE.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+      ],
+      "recommendation": "Scinder la synthèse en affirmations propres à chaque source ou l’évaluer avec les quatre dossiers de preuve."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "4a9748083c522abf1582de28251b637d464d5de42afea3464d7c6a47995d2c69",
+      "language": "fr",
+      "claimText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/course.html",
+          "line": 1,
+          "column": 3592
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 4973
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/guide.html",
+          "line": 1,
+          "column": 4997
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 9036
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/slides.html",
+          "line": 1,
+          "column": 7357
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "W3C PROV modélise les entités, activités, personnes/agents et leurs relations, mais ne distingue pas la précision du rappel des citations.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+      ],
+      "recommendation": "Scinder les propositions ALCE et PROV ou ajouter les preuves ALCE à une évaluation conjointe."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "76410efb5ef776f77904bc4915707adcf58acef3854397b386dfc6f97cd510b1",
+      "language": "fr",
+      "claimText": "Le NIST soutient une mesure et un suivi documentés, tandis que W3C PROV permet d’enregistrer la dérivation entre entités, activités et agents.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/course.html",
+          "line": 1,
+          "column": 5320
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/exercises.html",
+          "line": 1,
+          "column": 7107
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/guide.html",
+          "line": 1,
+          "column": 6959
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/quiz.html",
+          "line": 1,
+          "column": 10906
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/slides.html",
+          "line": 1,
+          "column": 9762
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "W3C PROV permet de représenter la provenance et la dérivation, mais cette source n’établit pas la proposition sur la mesure et le suivi documentés du NIST.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+      ],
+      "recommendation": "Scinder les propositions NIST et PROV ou ajouter les preuves NIST à une évaluation conjointe."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "18395f1a20dc5d72e7d661819c0a61bdb723c4a031cfd262e5a0d7e612f8337b",
+      "language": "en",
+      "claimText": "Lewis et al. report that retrieval-augmented generation can improve performance on knowledge-intensive tasks.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/course.html",
+          "line": 1,
+          "column": 4166
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/exercises.html",
+          "line": 1,
+          "column": 5808
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/guide.html",
+          "line": 1,
+          "column": 5528
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/quiz.html",
+          "line": 1,
+          "column": 9509
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/slides.html",
+          "line": 1,
+          "column": 7980
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "Lewis et al. report state-of-the-art results on several knowledge-intensive tasks and improvements over parametric and retrieve-and-extract baselines.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "34b3499440e51d18bf3dac62ac98f751b5a93830bac7069d22ec2dbd92d7fa8e",
+      "language": "en",
+      "claimText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/course.html",
+          "line": 1,
+          "column": 6069
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/exercises.html",
+          "line": 1,
+          "column": 7711
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/guide.html",
+          "line": 1,
+          "column": 7431
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/quiz.html",
+          "line": 1,
+          "column": 11412
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/slides.html",
+          "line": 1,
+          "column": 9883
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The RAG evidence distinguishes a neural retriever/non-parametric memory from the seq2seq generator, but this source does not directly substantiate the separate claim about DPR reporting top-k passage metrics.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+      ],
+      "recommendation": "Split the RAG and DPR clauses or add the DPR paper evidence to a joint claim unit."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "4369e350b6114836a4bfa6c707b8c336fabd235b51480957de6217fb5ffba14f",
+      "language": "en",
+      "claimText": "In the RAG architecture, generation is conditioned on retrieved passages; retrieval does not itself verify every generated claim.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/course.html",
+          "line": 1,
+          "column": 4684
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/exercises.html",
+          "line": 1,
+          "column": 6326
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/guide.html",
+          "line": 1,
+          "column": 6046
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/quiz.html",
+          "line": 1,
+          "column": 10027
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/slides.html",
+          "line": 1,
+          "column": 8498
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The RAG architecture directly conditions generation on retrieved passages, but the source does not directly state the universal negative that retrieval itself verifies no generated claim.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+      ],
+      "recommendation": "Narrow the second clause to the documented architecture, or add a source explicitly distinguishing retrieval from claim verification."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "1e120c0ed5a2005286a0afdee147d74ef16bc50731368d59ce0804e969cefb8f",
+      "language": "fr",
+      "claimText": "Dans l’architecture RAG, la génération est conditionnée par les passages récupérés ; la recherche ne vérifie pas à elle seule chaque affirmation générée.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/course.html",
+          "line": 1,
+          "column": 4948
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/exercises.html",
+          "line": 1,
+          "column": 6420
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/guide.html",
+          "line": 1,
+          "column": 6331
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/quiz.html",
+          "line": 1,
+          "column": 10565
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/slides.html",
+          "line": 1,
+          "column": 8811
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "L’architecture RAG conditionne directement la génération sur des passages récupérés, mais la source n’énonce pas directement que la recherche ne vérifie aucune affirmation générée.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+      ],
+      "recommendation": "Limiter la seconde proposition à l’architecture documentée ou ajouter une source distinguant explicitement recherche et vérification des affirmations."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "c753598d02cb12ee62309814bf649b0e66195cc12cd608b172632b9b221e02cc",
+      "language": "fr",
+      "claimText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/course.html",
+          "line": 1,
+          "column": 6309
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/exercises.html",
+          "line": 1,
+          "column": 7781
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/guide.html",
+          "line": 1,
+          "column": 7692
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/quiz.html",
+          "line": 1,
+          "column": 11926
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/slides.html",
+          "line": 1,
+          "column": 10172
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La source RAG distingue le récupérateur de la génération, mais n’établit pas directement la proposition séparée sur les métriques top-k rapportées par DPR.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+      ],
+      "recommendation": "Scinder les propositions RAG et DPR ou ajouter l’article DPR à une évaluation conjointe."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+      "contextHash": "3140c00ff1b6a71a3344ee74dea113343bedd363140636b3660bf95622b583bc",
+      "language": "en",
+      "claimText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/course.html",
+          "line": 1,
+          "column": 3441
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/exercises.html",
+          "line": 1,
+          "column": 5083
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/guide.html",
+          "line": 1,
+          "column": 4803
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/quiz.html",
+          "line": 1,
+          "column": 8784
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/slides.html",
+          "line": 1,
+          "column": 7255
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The DPR source directly supports dense passage retrieval and top-20 retrieval accuracy, but it does not establish the separate RAG generator-with-passages clause.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+      ],
+      "recommendation": "Split the RAG and DPR clauses or add the RAG paper evidence to a joint claim unit."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+      "contextHash": "393a0d4820c4b5820ecd22038a92056ab8e5128d9c7d844b6f0696f9c55d3909",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 3629
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 5411
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 5215
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 9026
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 7813
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The DPR evidence supports a dense retrieval building block only; it does not establish RAG generation, PROV lineage, NIST measurement, or ALCE evaluation concepts.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+      ],
+      "recommendation": "Split the four-source synthesis into source-specific claims or evaluate it against all four evidence records together."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+      "contextHash": "3e4763358fdc83b29d12cd5758c9a9d6b86c2cb995e1bee889e567dbd7a75302",
+      "language": "fr",
+      "claimText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/course.html",
+          "line": 1,
+          "column": 3603
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/exercises.html",
+          "line": 1,
+          "column": 5075
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/guide.html",
+          "line": 1,
+          "column": 4986
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/quiz.html",
+          "line": 1,
+          "column": 9220
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/slides.html",
+          "line": 1,
+          "column": 7466
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La source DPR étaye la récupération dense et une métrique top-20, mais pas la proposition séparée sur le générateur RAG conditionné par des passages récupérés.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+      ],
+      "recommendation": "Scinder les propositions RAG et DPR ou ajouter l’article RAG à une évaluation conjointe."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1705.08500",
+      "contextHash": "580e467d46610bbdf2f24e2d10e259e15041891405baf2dac9e454000350a921",
+      "language": "en",
+      "claimText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/course.html",
+          "line": 1,
+          "column": 3601
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/exercises.html",
+          "line": 1,
+          "column": 5260
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/guide.html",
+          "line": 1,
+          "column": 4955
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/quiz.html",
+          "line": 1,
+          "column": 8932
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/slides.html",
+          "line": 1,
+          "column": 7553
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The selective-classification evidence directly supports choosing coverage to control predictive risk, but it does not establish the calibration confidence–correctness clause.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+      ],
+      "recommendation": "Split the calibration and selective-classification clauses or add the calibration paper evidence to a joint claim unit."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1705.08500",
+      "contextHash": "aeff24ed4d69162db21c21b278ee5e4a1dadf5cc46ee7d5343b444e425ab3501",
+      "language": "en",
+      "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/course.html",
+          "line": 1,
+          "column": 6547
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/exercises.html",
+          "line": 1,
+          "column": 8206
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/guide.html",
+          "line": 1,
+          "column": 7901
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/quiz.html",
+          "line": 1,
+          "column": 11878
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/slides.html",
+          "line": 1,
+          "column": 10499
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The source reports selective risk together with coverage, but it does not discuss expected calibration error or confidence–accuracy gaps.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+      ],
+      "recommendation": "Split the ECE and selective-risk clauses or add the calibration paper evidence to a joint claim unit."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1705.08500",
+      "contextHash": "7ada537b94ba88eaf842470388b64bda857b54add87d4b2d44516590d73f9ce9",
+      "language": "fr",
+      "claimText": "Les résultats de classification sélective caractérisent un compromis entre couverture et risque sur la distribution évaluée.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/course.html",
+          "line": 1,
+          "column": 4567
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/exercises.html",
+          "line": 1,
+          "column": 6114
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/guide.html",
+          "line": 1,
+          "column": 5972
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/quiz.html",
+          "line": 1,
+          "column": 10183
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/slides.html",
+          "line": 1,
+          "column": 8646
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "Le papier décrit explicitement la classification sélective comme un compromis de couverture permettant de viser un niveau de risque sur les données de test évaluées.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+      "contextHash": "580e467d46610bbdf2f24e2d10e259e15041891405baf2dac9e454000350a921",
+      "language": "en",
+      "claimText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/course.html",
+          "line": 1,
+          "column": 3443
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/exercises.html",
+          "line": 1,
+          "column": 5102
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/guide.html",
+          "line": 1,
+          "column": 4797
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/quiz.html",
+          "line": 1,
+          "column": 8774
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-02/slides.html",
+          "line": 1,
+          "column": 7395
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The calibration source defines confidence calibration through true correctness likelihood, but it does not establish the selective-classification risk-at-chosen-coverage clause.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+      ],
+      "recommendation": "Split the calibration and selective-classification clauses or add the selective-classification evidence to a joint claim unit."
+    },
+    {
+      "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+      "contextHash": "b5f9be55bba106a2e4f42010e73acd4d5e70a866f572b282dbe4005d06761dda",
+      "language": "en",
+      "claimText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/course.html",
+          "line": 1,
+          "column": 3685
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/exercises.html",
+          "line": 1,
+          "column": 5288
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/guide.html",
+          "line": 1,
+          "column": 5074
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/quiz.html",
+          "line": 1,
+          "column": 8757
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-03/slides.html",
+          "line": 1,
+          "column": 7598
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The calibration evidence supports comparing predicted confidence with observed correctness, but not NIST measurement requirements or ALCE citation metrics.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+      ],
+      "recommendation": "Split the claim by source or attach and jointly evaluate the NIST and ALCE evidence."
+    },
+    {
+      "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+      "contextHash": "72494b20bca8d70dd0e0aa38d59a804774cee0909c09760de908557b17200b0c",
+      "language": "fr",
+      "claimText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/course.html",
+          "line": 1,
+          "column": 3589
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/exercises.html",
+          "line": 1,
+          "column": 5136
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/guide.html",
+          "line": 1,
+          "column": 4994
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/quiz.html",
+          "line": 1,
+          "column": 9205
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/slides.html",
+          "line": 1,
+          "column": 7668
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La source sur la calibration relie les probabilités de confiance à la probabilité réelle de réussite, mais ne traite pas de classification sélective sur une fraction choisie des cas.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+      ],
+      "recommendation": "Scinder les propositions calibration et classification sélective ou ajouter la preuve correspondante à une évaluation conjointe."
+    }
+  ]
+}

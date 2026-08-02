@@ -1,0 +1,478 @@
+{
+  "schema": "course-final-identity-drift-review-result/v1",
+  "entryCount": 12,
+  "entries": [
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "86705ab24b475aac014132640e1236de68773659be3889ee874dc3c130767ed2",
+      "language": "en",
+      "claimText": "OWASP identifies sensitive-information disclosure as a risk in LLM applications, and NIST addresses privacy and information-security risks in generative AI.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/advanced-01/course.html",
+          "line": 10,
+          "column": 396
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-01/exercises.html",
+          "line": 10,
+          "column": 427
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-01/guide.html",
+          "line": 10,
+          "column": 415
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-01/quiz.html",
+          "line": 10,
+          "column": 408
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-01/slides.html",
+          "line": 10,
+          "column": 382
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La preuve OWASP identifie directement « LLM02:2025 Sensitive Information Disclosure » parmi les dix risques et décrit aussi la divulgation d’informations sensibles comme un effet possible. Elle ne contient toutefois aucune proposition du NIST sur les risques de confidentialité et de sécurité de l’information liés à l’IA générative ; la seconde proposition n’est donc pas étayée par cette source.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+      ],
+      "recommendation": "Limiter la phrase à l’identification du risque de divulgation d’informations sensibles par OWASP, ou associer séparément la proposition sur le NIST à une source NIST qui l’énonce directement."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "a5cd804cbb9e13576d6d1d2c577bab080e456b78061042d4c98cdf02799bfa06",
+      "language": "en",
+      "claimText": "NIST recommends measuring and managing generative-AI risks, and OWASP identifies excessive agency as a risk category for LLM applications.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/course.html",
+          "line": 10,
+          "column": 479
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/exercises.html",
+          "line": 10,
+          "column": 510
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/guide.html",
+          "line": 10,
+          "column": 498
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/quiz.html",
+          "line": 10,
+          "column": 491
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/slides.html",
+          "line": 10,
+          "column": 465
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La page OWASP classe directement « LLM06:2025 Excessive Agency » parmi les risques des applications LLM. Elle ne formule pas la recommandation attribuée au NIST de mesurer et gérer les risques de l’IA générative ; seule la seconde proposition est directement étayée par cette source.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+      ],
+      "recommendation": "Limiter la phrase au classement de l’agentivité excessive par OWASP, ou citer séparément une preuve NIST qui recommande explicitement de mesurer et gérer les risques de l’IA générative."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "217814beb0baeb641b892f36263e1ef0e9253d40b46a91d59df69953f39a3021",
+      "language": "fr",
+      "claimText": "OWASP identifie la divulgation d’informations sensibles comme un risque des applications LLM, et le NIST traite les risques de confidentialité et de sécurité de l’information liés à l’IA générative.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/course.html",
+          "line": 10,
+          "column": 445
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/exercises.html",
+          "line": 10,
+          "column": 491
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/guide.html",
+          "line": 10,
+          "column": 471
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/quiz.html",
+          "line": 10,
+          "column": 459
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/slides.html",
+          "line": 10,
+          "column": 431
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La preuve OWASP identifie directement « LLM02:2025 Sensitive Information Disclosure » parmi les dix risques et mentionne la divulgation d’informations sensibles comme conséquence possible. Elle ne traite pas des positions du NIST sur la confidentialité et la sécurité de l’information en IA générative ; la proposition relative au NIST n’est pas étayée par cette source.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+      ],
+      "recommendation": "Conserver uniquement la proposition relative à OWASP, ou rattacher séparément la proposition relative au NIST à une preuve NIST qui couvre directement ces deux catégories de risques."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "b88ba81fe78d4ec535b5864f620118b1a391fcff334354d30380c2e209e4ce32",
+      "language": "fr",
+      "claimText": "Le NIST recommande de mesurer et gérer les risques de l’IA générative, et OWASP classe l’agentivité excessive parmi les risques des applications fondées sur des LLM.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/course.html",
+          "line": 10,
+          "column": 513
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/exercises.html",
+          "line": 10,
+          "column": 559
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/guide.html",
+          "line": 10,
+          "column": 539
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/quiz.html",
+          "line": 10,
+          "column": 527
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/slides.html",
+          "line": 10,
+          "column": 499
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La page OWASP classe directement « LLM06:2025 Excessive Agency » parmi les risques des applications fondées sur des LLM. Elle ne recommande pas, au nom du NIST, de mesurer et gérer les risques de l’IA générative ; la première proposition reste donc sans appui dans cette source.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+      ],
+      "recommendation": "Limiter la phrase au classement OWASP de l’agentivité excessive, ou ajouter une citation NIST distincte qui énonce directement la mesure et la gestion des risques de l’IA générative."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "83ca1d9e77e64a26269a6c5dfb433b98e017b592fb6d99e8914ebbd5b3ff1e20",
+      "language": "en",
+      "claimText": "The MCP specification distinguishes host, client, and server roles, while NIST recommends governance appropriate to an AI system’s context and risks.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/course.html",
+          "line": 10,
+          "column": 389
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/exercises.html",
+          "line": 10,
+          "column": 420
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/guide.html",
+          "line": 10,
+          "column": 408
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/quiz.html",
+          "line": 10,
+          "column": 401
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/slides.html",
+          "line": 10,
+          "column": 375
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La spécification MCP distingue directement les rôles « Hosts », « Clients » et « Servers » et définit chacun d’eux. Elle ne contient aucune recommandation du NIST sur une gouvernance adaptée au contexte et aux risques d’un système d’IA ; la seconde proposition n’est pas étayée par cette source.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+      ],
+      "recommendation": "Limiter la phrase à la distinction des rôles MCP, ou associer séparément la proposition de gouvernance à une preuve NIST qui la formule directement."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "e9a478c13c391aac258850d0982ad0d26a0b41306e4cf4a68c806425b8c733ea",
+      "language": "fr",
+      "claimText": "La spécification MCP comprend des recommandations d’autorisation, et le NIST considère supervision humaine et responsabilité comme des enjeux de gestion des risques.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-05/course.html",
+          "line": 10,
+          "column": 412
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-05/exercises.html",
+          "line": 10,
+          "column": 458
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-05/guide.html",
+          "line": 10,
+          "column": 438
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-05/quiz.html",
+          "line": 10,
+          "column": 426
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-05/slides.html",
+          "line": 10,
+          "column": 398
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La spécification MCP comprend directement des principes et recommandations d’autorisation : consentement explicite, contrôle de l’utilisateur, flux d’autorisation robustes et contrôles d’accès appropriés. Elle ne présente pas la supervision humaine et la responsabilité comme des enjeux du cadre de gestion des risques du NIST ; cette seconde proposition n’est pas étayée par la source MCP.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+      ],
+      "recommendation": "Conserver la proposition relative aux recommandations d’autorisation de MCP et citer séparément une preuve NIST pour la supervision humaine et la responsabilité."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "5cca15590e0d257fed7dbb3f2f41d88c3dbdeaf04f101fcab93afa447b2578cb",
+      "language": "en",
+      "claimText": "CAMEL studies role-playing communication between agents, and AutoGen describes applications built from multiple conversable agents.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/course.html",
+          "line": 2,
+          "column": 478
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/exercises.html",
+          "line": 2,
+          "column": 509
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/guide.html",
+          "line": 2,
+          "column": 497
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/quiz.html",
+          "line": 2,
+          "column": 490
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/slides.html",
+          "line": 2,
+          "column": 464
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La preuve AutoGen décrit directement un cadre permettant de construire des applications LLM avec plusieurs agents personnalisables et conversationnels qui dialoguent entre eux. Le texte accessible ne décrit pas l’étude CAMEL de la communication par jeux de rôles ; la première proposition n’est donc pas directement étayée par cette source.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+      ],
+      "recommendation": "Limiter la phrase à la description d’AutoGen, ou citer séparément la publication CAMEL qui présente explicitement son cadre d’agents communicatifs par jeux de rôles."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "00272ea84885b402a563567ffb60b04880929588a59502cab7fa8a9a8a130271",
+      "language": "fr",
+      "claimText": "CAMEL étudie la communication par jeux de rôles entre agents, et AutoGen décrit des applications composées de plusieurs agents conversationnels.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/course.html",
+          "line": 2,
+          "column": 500
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/exercises.html",
+          "line": 2,
+          "column": 546
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/guide.html",
+          "line": 2,
+          "column": 526
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/quiz.html",
+          "line": 2,
+          "column": 514
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/slides.html",
+          "line": 2,
+          "column": 486
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La preuve AutoGen décrit directement des applications construites avec plusieurs agents personnalisables et conversationnels capables de dialoguer pour accomplir des tâches. Elle ne décrit pas l’étude CAMEL de la communication par jeux de rôles ; cette première proposition n’est pas directement étayée par la source AutoGen.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+      ],
+      "recommendation": "Conserver uniquement la proposition sur AutoGen, ou ajouter une citation CAMEL distincte qui couvre directement la communication par jeux de rôles."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "d126f035de9dcba90c8a98e850c89987bd4d02bd3cfb776cb4f42e34e7e49fcb",
+      "language": "fr",
+      "claimText": "AutoGen prend en charge les conversations multi-agents ; le NIST traite la responsabilité et la supervision humaine comme des enjeux de gestion des risques liés à l’IA.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/course.html",
+          "line": 5,
+          "column": 417
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/exercises.html",
+          "line": 5,
+          "column": 463
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/guide.html",
+          "line": 5,
+          "column": 443
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/quiz.html",
+          "line": 5,
+          "column": 431
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/slides.html",
+          "line": 5,
+          "column": 403
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La preuve AutoGen affirme directement que le cadre permet de construire des applications au moyen de plusieurs agents qui peuvent converser entre eux. Elle ne traite pas des positions du NIST sur la responsabilité et la supervision humaine dans la gestion des risques liés à l’IA ; la seconde proposition n’est pas étayée par cette source.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+      ],
+      "recommendation": "Limiter la phrase à la prise en charge des conversations multi-agents par AutoGen, ou citer séparément une preuve NIST qui énonce directement les enjeux de responsabilité et de supervision humaine."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2310.08560",
+      "contextHash": "8bc5c296cbf38de891b94bbf04d6ad22db1dad55f149a5e1bfe97a870e49723d",
+      "language": "en",
+      "claimText": "MemGPT introduces a memory-management approach for extending the effective context of language-model agents; OWASP identifies sensitive-information disclosure as a security risk.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/course.html",
+          "line": 5,
+          "column": 427
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/exercises.html",
+          "line": 5,
+          "column": 458
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/guide.html",
+          "line": 5,
+          "column": 446
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/quiz.html",
+          "line": 5,
+          "column": 439
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/slides.html",
+          "line": 5,
+          "column": 413
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "Le résumé de MemGPT propose directement une gestion de contexte virtuel inspirée des mémoires hiérarchiques et explique que le système gère plusieurs niveaux de mémoire afin de fournir un contexte étendu dans une fenêtre limitée. Il ne classe pas la divulgation d’informations sensibles comme risque OWASP ; la seconde proposition n’est pas étayée par cette source.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md"
+      ],
+      "recommendation": "Limiter la phrase à l’approche de gestion de mémoire de MemGPT, ou associer séparément la proposition de sécurité à une preuve OWASP qui identifie directement la divulgation d’informations sensibles."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2310.08560",
+      "contextHash": "475a1a174acbbed37221252cc727309e3986534737f78e6ae03a9854e5e1cb32",
+      "language": "fr",
+      "claimText": "MemGPT présente une méthode de gestion de mémoire qui étend le contexte effectif d’agents fondés sur des modèles de langage ; OWASP classe la divulgation d’informations sensibles parmi les risques de sécurité.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/course.html",
+          "line": 5,
+          "column": 458
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/exercises.html",
+          "line": 5,
+          "column": 504
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/guide.html",
+          "line": 5,
+          "column": 484
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/quiz.html",
+          "line": 5,
+          "column": 472
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/slides.html",
+          "line": 5,
+          "column": 444
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "Le résumé de MemGPT présente directement la gestion de contexte virtuel, fondée sur plusieurs niveaux de mémoire, pour fournir un contexte étendu dans la fenêtre limitée d’un modèle de langage, y compris pour des agents conversationnels. Il ne contient pas le classement OWASP de la divulgation d’informations sensibles ; cette seconde proposition n’est pas étayée par la source MemGPT.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md"
+      ],
+      "recommendation": "Conserver la proposition sur MemGPT et citer séparément la source OWASP pour le classement de la divulgation d’informations sensibles parmi les risques de sécurité."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2303.11366",
+      "contextHash": "3d64ed7dcd8ed79d1e9500b53c88892529b973dc985b79a3c24227f158a097de",
+      "language": "fr",
+      "claimText": "Reflexion utilise un retour linguistique pour renforcer un agent, tandis que la recherche sur la fidélité montre qu’un raisonnement généré n’est pas nécessairement un compte rendu indépendant de la production de la réponse.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/course.html",
+          "line": 5,
+          "column": 472
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/exercises.html",
+          "line": 5,
+          "column": 518
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/guide.html",
+          "line": 5,
+          "column": 498
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/quiz.html",
+          "line": 5,
+          "column": 486
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/slides.html",
+          "line": 5,
+          "column": 458
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "Le résumé de Reflexion affirme directement que le cadre renforce des agents sans mise à jour des poids, au moyen d’un retour linguistique et de réflexions verbales conservées en mémoire. Il ne présente aucune recherche sur la fidélité d’un raisonnement généré ni la relation entre ce raisonnement et la production de la réponse ; la seconde proposition n’est pas étayée par cette source.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/1df60a1d4afe4bf0.md"
+      ],
+      "recommendation": "Limiter la phrase au mécanisme de retour linguistique de Reflexion, ou citer séparément une étude de fidélité qui démontre directement qu’un raisonnement généré peut ne pas constituer un compte rendu indépendant de la production de la réponse."
+    }
+  ]
+}

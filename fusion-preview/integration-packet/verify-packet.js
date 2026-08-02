@@ -17,10 +17,12 @@ const failures = [];
 const pass = message => console.log(`PASS ${message}`);
 const fail = message => { failures.push(message); console.error(`FAIL ${message}`); };
 const assert = (condition, message) => condition ? pass(message) : fail(message);
-const sha256 = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+const sha256 = file => hash(fs.readFileSync(file));
 const relative = file => path.relative(repo, file).split(path.sep).join('/');
 const readJson = name => JSON.parse(fs.readFileSync(path.join(packet, name), 'utf8'));
 const runGit = args => cp.execFileSync('git', args, {cwd: repo, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024});
+const runGitBytes = args => cp.execFileSync('git', args, {cwd: repo, maxBuffer: 32 * 1024 * 1024});
 function walk(dir, output = []) {
   for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
     const file = path.join(dir, entry.name);
@@ -39,7 +41,7 @@ function parseManifest(name) {
   }).filter(Boolean);
   return entries;
 }
-function verifyHashes(name, expectedPaths) {
+function verifyHashes(name, expectedPaths, readBytes = entry => fs.readFileSync(path.join(repo, entry.path)), scopeLabel = 'current files') {
   const entries = parseManifest(name);
   assert(entries.length === expectedPaths.length, `${name} file count is ${expectedPaths.length}`);
   const paths = entries.map(entry => entry.path);
@@ -47,10 +49,9 @@ function verifyHashes(name, expectedPaths) {
   assert(JSON.stringify(paths) === JSON.stringify(expectedPaths), `${name} path inventory exactly matches current scope`);
   let mismatch = 0;
   for (const entry of entries) {
-    const file = path.join(repo, entry.path);
-    if (!fs.existsSync(file) || !fs.statSync(file).isFile() || sha256(file) !== entry.hash) mismatch++;
+    try { if (hash(readBytes(entry)) !== entry.hash) mismatch++; } catch { mismatch++; }
   }
-  assert(mismatch === 0, `${name} hashes match all current files`);
+  assert(mismatch === 0, `${name} hashes match all ${scopeLabel}`);
   return entries;
 }
 
@@ -61,7 +62,7 @@ try {
   const env = readJson('environment-baseline.json');
   const baseline = env.repository.head;
   const canonicalAtBaseline = runGit(['ls-tree', '-r', '--name-only', '-z', baseline]).split('\0').filter(Boolean).sort();
-  verifyHashes('canonical-before.sha256', canonicalAtBaseline);
+  verifyHashes('canonical-before.sha256', canonicalAtBaseline, entry => runGitBytes(['show', `${baseline}:${entry.path}`]), 'pinned baseline blobs');
   const preview = walk(path.join(repo, 'fusion-preview')).map(relative).sort();
   verifyHashes('preview-approved.sha256', preview);
 

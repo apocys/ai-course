@@ -1,0 +1,994 @@
+{
+  "schema": "course-entailment-review-batch/v1",
+  "batchId": 2,
+  "reviewerType": "independent-agent",
+  "reviewBoundary": {
+    "assignment": "All exact sourceUrl+contextHash units for the 16 authorized URLs in batch 2.",
+    "evidence": "Repository-local source snapshots; for arXiv URLs, the supplied extracted PDF text in /tmp/course-source-fulltext/<evidence.key>.txt.",
+    "entailmentStandard": "supported only where retrieved source text directly entails the material claim; topic similarity alone was not accepted.",
+    "language": "French claims were reviewed for semantic entailment against the same source evidence; no human translation approval is claimed.",
+    "limitations": "No broader-web evidence was used. Compound claims were evaluated against this exact source only; support from separately named sources was not imputed."
+  },
+  "entries": [
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "24c8a84f9c9069d2d0024c902e6d35cb95f9972225c71e32806e2bacd92b9abc",
+      "language": "en",
+      "claimText": "MemGPT studies management of extended context for language-model agents, while OWASP identifies sensitive-information disclosure as a security risk. [MEMGPT]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure",
+      "locator": "snapshot, lines 67-83; search phrase 'Sensitive Information Disclosure'",
+      "rationale": "OWASP directly supports the named OWASP risk component, but this source does not entail the separate MemGPT or NIST component of the compound claim."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "41fbfd7b7d2e44bd40975de0c8bee0b5a6695097a5414f29e3078db180bf534e",
+      "language": "en",
+      "claimText": "OWASP identifies improper output handling and excessive agency as risks in LLM applications.",
+      "verdict": "supported",
+      "sourceExcerpt": "LLM05:2025 Improper Output Handling\nImproper Output Handling refers specifically to insufficient validation, sanitization, and...\nRead More\nLLM06:2025 Excessive Agency",
+      "locator": "snapshot, lines 79-83",
+      "rationale": "The snapshot directly lists both improper output handling and excessive agency as 2025 LLM risks."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "466ee0d455bd6309a912d59889eb0cb7685eb1b895e172f1a2ecc5c5302e4a3c",
+      "language": "en",
+      "claimText": "The OWASP guidance identifies excessive agency as a risk when an LLM-based system is given excessive functionality, permissions, or autonomy.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM06:2025 Excessive Agency\nAn LLM-based system is often granted a degree of agency...",
+      "locator": "snapshot, lines 82-83",
+      "rationale": "The source identifies excessive agency and mentions granted agency, but the bounded text does not directly state all three asserted criteria: excessive functionality, permissions, or autonomy."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "86705ab24b475aac014132640e1236de68773659be3889ee874dc3c130767ed2",
+      "language": "en",
+      "claimText": "OWASP identifies sensitive-information disclosure as a risk in LLM applications, and NIST addresses privacy and information-security risks in generative AI. [NIST]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure",
+      "locator": "snapshot, lines 67-83; search phrase 'Sensitive Information Disclosure'",
+      "rationale": "OWASP directly supports the named OWASP risk component, but this source does not entail the separate MemGPT or NIST component of the compound claim."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "8bc5c296cbf38de891b94bbf04d6ad22db1dad55f149a5e1bfe97a870e49723d",
+      "language": "en",
+      "claimText": "MemGPT introduces a memory-management approach for extending the effective context of language-model agents; OWASP identifies sensitive-information disclosure as a security risk. [MEMGPT]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure",
+      "locator": "snapshot, lines 67-83; search phrase 'Sensitive Information Disclosure'",
+      "rationale": "OWASP directly supports the named OWASP risk component, but this source does not entail the separate MemGPT or NIST component of the compound claim."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "a5cd804cbb9e13576d6d1d2c577bab080e456b78061042d4c98cdf02799bfa06",
+      "language": "en",
+      "claimText": "NIST recommends measuring and managing generative-AI risks, and OWASP identifies excessive agency as a risk category for LLM applications. [NIST]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure",
+      "locator": "snapshot, lines 67-83; search phrase 'Sensitive Information Disclosure'",
+      "rationale": "OWASP directly supports the named OWASP risk component, but this source does not entail the separate MemGPT or NIST component of the compound claim."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "bd48684cb280676d1ecdb4b5bf0c2628c975dc3a25b42fa86e4739e734e9819a",
+      "language": "en",
+      "claimText": "OWASP identifies excessive agency and sensitive-information disclosure as risks for LLM applications.",
+      "verdict": "supported",
+      "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure\nSensitive information can affect both the LLM and its application...\nRead More\nLLM03:2025 Supply Chain\nLLM supply chains are susceptible to various vulnerabilities, which can...\nRead More\nLLM04:2025 Data and Model Poisoning\nData poisoning occurs when pre-training, fine-tuning, or embedding data is...\nRead More\nLLM05:2025 Improper Output Handling\nImproper Output Handling refers specifically to insufficient validation, sanitization, and...\nRead More\nLLM06:2025 Excessive Agency",
+      "locator": "snapshot, lines 70-83",
+      "rationale": "The source directly lists sensitive-information disclosure and excessive agency among its LLM Top 10 risks."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "ed9fc2f1df06242076f3a189bff25d8deb76f260674c49d6284fc73221e835a6",
+      "language": "en",
+      "claimText": "OWASP’s prompt-injection guidance warns that external content can influence model behavior in unintended ways.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": "LLM01:2025 Prompt Injection\nA Prompt Injection Vulnerability occurs when user prompts alter the...",
+      "locator": "snapshot, lines 67-68",
+      "rationale": "The bounded landing-page text is truncated and does not establish the specific assertion about external content influencing model behavior in unintended ways."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "f5719410f36da9ae4b2247db5e91245210fd3c541d8c819fe0da8c10135e7b92",
+      "language": "en",
+      "claimText": "OWASP identifies prompt injection as a risk in which untrusted input can alter an LLM application’s behavior.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM01:2025 Prompt Injection\nA Prompt Injection Vulnerability occurs when user prompts alter the...",
+      "locator": "snapshot, lines 67-68",
+      "rationale": "The source directly identifies prompt injection and says user prompts alter something, but the truncated sentence does not fully entail the claim's untrusted-input and application-behavior formulation."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "117f7babf2f6cb544a4ea4373ff7b1ea83515a406d6deafe05866a69bbd0f32f",
+      "language": "fr",
+      "claimText": "Les recommandations OWASP sur l’injection de prompt avertissent qu’un contenu externe peut influencer le comportement du modèle de façon indésirable.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": "LLM01:2025 Prompt Injection\nA Prompt Injection Vulnerability occurs when user prompts alter the...",
+      "locator": "snapshot, lines 67-68",
+      "rationale": "The bounded landing-page text is truncated and does not establish the specific assertion about external content influencing model behavior in unintended ways."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "1524f2cf9307a255e1eefc5c84568dd378abd8a228cc880c5bc6089ac23884e4",
+      "language": "fr",
+      "claimText": "MemGPT étudie la gestion d’un contexte étendu pour les agents fondés sur des modèles de langage, tandis qu’OWASP identifie la divulgation d’informations sensibles comme un risque de sécurité. [MEMGPT]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure",
+      "locator": "snapshot, lines 67-83; search phrase 'Sensitive Information Disclosure'",
+      "rationale": "OWASP directly supports the named OWASP risk component, but this source does not entail the separate MemGPT or NIST component of the compound claim."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "217814beb0baeb641b892f36263e1ef0e9253d40b46a91d59df69953f39a3021",
+      "language": "fr",
+      "claimText": "OWASP identifie la divulgation d’informations sensibles comme un risque des applications LLM, et le NIST traite les risques de confidentialité et de sécurité de l’information liés à l’IA générative. [NIST]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure",
+      "locator": "snapshot, lines 67-83; search phrase 'Sensitive Information Disclosure'",
+      "rationale": "OWASP directly supports the named OWASP risk component, but this source does not entail the separate MemGPT or NIST component of the compound claim."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "475a1a174acbbed37221252cc727309e3986534737f78e6ae03a9854e5e1cb32",
+      "language": "fr",
+      "claimText": "MemGPT présente une méthode de gestion de mémoire qui étend le contexte effectif d’agents fondés sur des modèles de langage ; OWASP classe la divulgation d’informations sensibles parmi les risques de sécurité. [MEMGPT]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure",
+      "locator": "snapshot, lines 67-83; search phrase 'Sensitive Information Disclosure'",
+      "rationale": "OWASP directly supports the named OWASP risk component, but this source does not entail the separate MemGPT or NIST component of the compound claim."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "4b6ea197fbbfd60f5d08fbc673afe9cdfcf46d65a254ea3b21cf7eaef4f59dd9",
+      "language": "fr",
+      "claimText": "OWASP classe le traitement inadéquat des sorties et l’agentivité excessive parmi les risques des applications LLM.",
+      "verdict": "supported",
+      "sourceExcerpt": "LLM05:2025 Improper Output Handling\nImproper Output Handling refers specifically to insufficient validation, sanitization, and...\nRead More\nLLM06:2025 Excessive Agency",
+      "locator": "snapshot, lines 79-83",
+      "rationale": "The snapshot directly lists both improper output handling and excessive agency as 2025 LLM risks."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "890214f0b38ddf060e94bd968d5d46f833110fb2a9dfa8a127bc55063c34d482",
+      "language": "fr",
+      "claimText": "OWASP décrit l’injection de prompt comme un risque où une entrée non fiable peut modifier le comportement d’une application LLM.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM01:2025 Prompt Injection\nA Prompt Injection Vulnerability occurs when user prompts alter the...",
+      "locator": "snapshot, lines 67-68",
+      "rationale": "The source directly identifies prompt injection and says user prompts alter something, but the truncated sentence does not fully entail the claim's untrusted-input and application-behavior formulation."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "b7259c1eef69c9c99db650e43785d1d948bdf2d415fdd5e5de7c4ada066fec00",
+      "language": "fr",
+      "claimText": "OWASP classe l’agentivité excessive et la divulgation d’informations sensibles parmi les risques des applications LLM.",
+      "verdict": "supported",
+      "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure\nSensitive information can affect both the LLM and its application...\nRead More\nLLM03:2025 Supply Chain\nLLM supply chains are susceptible to various vulnerabilities, which can...\nRead More\nLLM04:2025 Data and Model Poisoning\nData poisoning occurs when pre-training, fine-tuning, or embedding data is...\nRead More\nLLM05:2025 Improper Output Handling\nImproper Output Handling refers specifically to insufficient validation, sanitization, and...\nRead More\nLLM06:2025 Excessive Agency",
+      "locator": "snapshot, lines 70-83",
+      "rationale": "The source directly lists sensitive-information disclosure and excessive agency among its LLM Top 10 risks."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "b88ba81fe78d4ec535b5864f620118b1a391fcff334354d30380c2e209e4ce32",
+      "language": "fr",
+      "claimText": "Le NIST recommande de mesurer et gérer les risques de l’IA générative, et OWASP classe l’agentivité excessive parmi les risques des applications fondées sur des LLM. [NIST]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure",
+      "locator": "snapshot, lines 67-83; search phrase 'Sensitive Information Disclosure'",
+      "rationale": "OWASP directly supports the named OWASP risk component, but this source does not entail the separate MemGPT or NIST component of the compound claim."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "fb7ae64f44db6aefc276320789f0fee58ecad5b303b4e8257c0a2927fb096873",
+      "language": "fr",
+      "claimText": "Les recommandations OWASP décrivent l’agentivité excessive comme un risque lorsqu’un système fondé sur un LLM reçoit trop de fonctions, d’autorisations ou d’autonomie.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "LLM06:2025 Excessive Agency\nAn LLM-based system is often granted a degree of agency...",
+      "locator": "snapshot, lines 82-83",
+      "rationale": "The source identifies excessive agency and mentions granted agency, but the bounded text does not directly state all three asserted criteria: excessive functionality, permissions, or autonomy."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "51622d03fe80f3f0eff0f7dbe0b346982e04fbb702cc471eb0957f1043fef5d2",
+      "language": "en",
+      "claimText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations. [PROV] Design recommendation: For each atomic claim, check citation presence, resolvability, source authority and freshness, entailment, completeness, and conflict handling. For tools, preserve request, validated arguments, result or error, timestamp, and permissions. Diagnose no evidence, wrong evidence, corrupted tool output, synthesis error, citation mismatch, or unjustified confidence.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": "We develop automatic metrics along three dimensions—fluency, correctness, and citation quality—",
+      "locator": "snapshot abstract, line 84; linked PDF not captured in the supplied evidence",
+      "rationale": "The landing-page abstract establishes citation-quality evaluation only at a high level; it does not directly provide the asserted precision/recall distinction or the detailed definitions and design checks."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. [RAG] [DPR] [PROV] [EVAL] Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We propose ALCE, the first benchmark for Automatic LLMs’ Citation Evaluation.",
+      "locator": "snapshot abstract, line 84",
+      "rationale": "The ALCE source supports the claim's high-level citation-evaluation component, but not the additional PROV/NIST/calibration assertions or the authored architecture and evaluation recommendations."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "b1bd868e22daf8fe4b79347a0ed06a4ed11864b757833d7f7dbb40157f99667c",
+      "language": "en",
+      "claimText": "Citation precision and citation recall are distinct checks, and provenance records derivation relationships. [PROV] Design recommendation: Presence ≠ resolution ≠ entailment ≠ completeness. Preserve tool errors, provenance, and calibrated fallback behavior.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": "We develop automatic metrics along three dimensions—fluency, correctness, and citation quality—",
+      "locator": "snapshot abstract, line 84; linked PDF not captured in the supplied evidence",
+      "rationale": "The landing-page abstract establishes citation-quality evaluation only at a high level; it does not directly provide the asserted precision/recall distinction or the detailed definitions and design checks."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "ceb1b1821b32b133a4e51c00737cbfae899d2e398a57372e55ca394cb67acbff",
+      "language": "en",
+      "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. [PROV] [EVAL] Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We propose ALCE, the first benchmark for Automatic LLMs’ Citation Evaluation.",
+      "locator": "snapshot abstract, line 84",
+      "rationale": "The ALCE source supports the claim's high-level citation-evaluation component, but not the additional PROV/NIST/calibration assertions or the authored architecture and evaluation recommendations."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "d7794179d963d600165ee2a292fa7f7e9730229b086c53bde4f34bd609f1ede1",
+      "language": "en",
+      "claimText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy. [EVAL] [CALIBRATION] Classroom synthesis: Define the intended behavior, collect representative and adversarial cases, freeze a versioned golden set, specify claim-level labels, and score separate dimensions: task success, factual correctness, citation support, refusal quality, robustness, and calibration. Record model, prompt, retrieval index, tool versions, and judge instructions. Use human adjudication where automatic metrics are invalid.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We propose ALCE, the first benchmark for Automatic LLMs’ Citation Evaluation.",
+      "locator": "snapshot abstract, line 84",
+      "rationale": "The ALCE source supports the claim's high-level citation-evaluation component, but not the additional PROV/NIST/calibration assertions or the authored architecture and evaluation recommendations."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "e5e6f6e9f7957bed117e484b21ad4edad8a4a9a3cdf5c2251d7775d7e91bd2cb",
+      "language": "en",
+      "claimText": "In ALCE, citation recall asks whether the cited passages jointly and fully support each statement that needs evidence, while citation precision detects citations that are irrelevant to their associated statement, including citations that add no necessary support beyond the other cited passages. Design recommendation: Grounding is not decoration. It supports audit, correction, user verification, and safe degradation when retrieval or tools fail.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": "We develop automatic metrics along three dimensions—fluency, correctness, and citation quality—",
+      "locator": "snapshot abstract, line 84; linked PDF not captured in the supplied evidence",
+      "rationale": "The landing-page abstract establishes citation-quality evaluation only at a high level; it does not directly provide the asserted precision/recall distinction or the detailed definitions and design checks."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "6cfec23c543efa1de255ade78590bd1ed1eddb1aa6e2f8dc2b7e73d57fa4c544",
+      "language": "fr",
+      "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. [EVAL] [CALIBRATION] Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We propose ALCE, the first benchmark for Automatic LLMs’ Citation Evaluation.",
+      "locator": "snapshot abstract, line 84",
+      "rationale": "The ALCE source supports the claim's high-level citation-evaluation component, but not the additional PROV/NIST/calibration assertions or the authored architecture and evaluation recommendations."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "9da8bc7ddf15e60e4bdfa1aceecd076b75f3e938f94f604ec0e972670e024bb1",
+      "language": "fr",
+      "claimText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation. [PROV] Recommandation de conception: Présence ≠ résolution ≠ implication ≠ complétude. Conserver erreurs d’outil, provenance et comportement de repli calibré.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": "We develop automatic metrics along three dimensions—fluency, correctness, and citation quality—",
+      "locator": "snapshot abstract, line 84; linked PDF not captured in the supplied evidence",
+      "rationale": "The landing-page abstract establishes citation-quality evaluation only at a high level; it does not directly provide the asserted precision/recall distinction or the detailed definitions and design checks."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "9ef1ec353001e9f8f0b88dca7cda5075119b95626a31ea8f08d4006c85b4dbef",
+      "language": "fr",
+      "claimText": "PROV soutient les traces de filiation, le NIST soutient l’évaluation documentée, et ALCE soutient les contrôles de citation au niveau des affirmations. [PROV] [EVAL] Recommandation de conception: La vérité est une propriété d’architecture : qualité des preuves, génération contrôlée, portes de politique, provenance et évaluation continue.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We propose ALCE, the first benchmark for Automatic LLMs’ Citation Evaluation.",
+      "locator": "snapshot abstract, line 84",
+      "rationale": "The ALCE source supports the claim's high-level citation-evaluation component, but not the additional PROV/NIST/calibration assertions or the authored architecture and evaluation recommendations."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "c553d880e5eb751dac3c9036b767b7c0b311ee191510efca093c6c45e3c096d9",
+      "language": "fr",
+      "claimText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations. [PROV] Recommandation de conception: Pour chaque affirmation atomique : présence de citation, résolution, autorité et fraîcheur, implication, complétude et gestion des conflits. Pour un outil : garder requête, paramètres validés, résultat ou erreur, heure et permissions. Le diagnostic distingue absence de preuve, mauvaise preuve, sortie d’outil corrompue, erreur de synthèse, citation décalée ou confiance excessive.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": "We develop automatic metrics along three dimensions—fluency, correctness, and citation quality—",
+      "locator": "snapshot abstract, line 84; linked PDF not captured in the supplied evidence",
+      "rationale": "The landing-page abstract establishes citation-quality evaluation only at a high level; it does not directly provide the asserted precision/recall distinction or the detailed definitions and design checks."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "c604eb672d27edd0daad30c75ab03c5b31b061666bf4e2c815a3f06884daff0c",
+      "language": "fr",
+      "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation. [RAG] [DPR] [PROV] [EVAL] Recommandation de conception: Séparer plan de preuve (connecteurs, analyse, métadonnées, droits, index, recherche, reclassement), plan de génération (contexte, plan des affirmations, réponse, citations), plan de politique (fraîcheur, autorité, conflit, risque, abstention) et plan évaluation/observabilité (traces, manifestes de versions, contrôles affirmation-preuve, suites hors ligne, surveillance). La provenance relie entités, activités et agents. Pour un impact élevé sans preuve, la porte reste fermée.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We propose ALCE, the first benchmark for Automatic LLMs’ Citation Evaluation.",
+      "locator": "snapshot abstract, line 84",
+      "rationale": "The ALCE source supports the claim's high-level citation-evaluation component, but not the additional PROV/NIST/calibration assertions or the authored architecture and evaluation recommendations."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "e1f1f4ea188da05601accd8f9f7d8b998fa61eda8a9c57ee7fc822b8544f7f27",
+      "language": "fr",
+      "claimText": "Dans ALCE, le rappel des citations vérifie si les passages cités, pris ensemble, étayent entièrement chaque affirmation qui exige une preuve, tandis que leur précision détecte les citations non pertinentes pour l’affirmation associée, notamment celles qui n’ajoutent aucun appui nécessaire aux autres passages cités. Recommandation de conception: L’ancrage facilite audit, correction, vérification par l’utilisateur et dégradation honnête en cas de panne.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": "We develop automatic metrics along three dimensions—fluency, correctness, and citation quality—",
+      "locator": "snapshot abstract, line 84; linked PDF not captured in the supplied evidence",
+      "rationale": "The landing-page abstract establishes citation-quality evaluation only at a high level; it does not directly provide the asserted precision/recall distinction or the detailed definitions and design checks."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "376e2dad3e900aec1c9b440aa90dd64b3e702a1648f1a57732b604dafdfedf96",
+      "language": "en",
+      "claimText": "A world-model loop links observation, latent state, action, predicted next state and a comparison with the next real observation. [MuZero paper]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "The transition model predicts future model states without seeing the corresponding observations that will later cause them.",
+      "locator": "PDF text, 'Latent dynamics', lines 112-113",
+      "rationale": "Dreamer supports observation/action encoding and next-state prediction, but the source does not directly state the complete generic loop or the final comparison with the next real observation; the claim also points to MuZero."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "4ecdaa45ebc0a202dc228853c7630b810380417d4f138e3348710a7b9da5ea8b",
+      "language": "en",
+      "claimText": "Dreamer separates representation, transition and reward prediction inside a latent dynamics model used for imagined rollouts.",
+      "verdict": "supported",
+      "sourceExcerpt": "Dreamer uses a latent dynamics model that consists of three components.",
+      "locator": "PDF text, 'Latent dynamics', line 109; component definitions at lines 110-116",
+      "rationale": "The paper directly specifies representation, transition, and reward models and uses them for latent imagination."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "625b098ea713e77a743a05aa1d0df7b5622a7a02bd620c06a18ecfb01387eaa0",
+      "language": "en",
+      "claimText": "Dreamer learns latent dynamics from experience and improves behavior by imagining trajectories in that learned latent space.",
+      "verdict": "supported",
+      "sourceExcerpt": "We efficiently learn behaviors by propagating analytic gradients of learned state values back through trajectories imagined in the compact state space of a learned world model.",
+      "locator": "snapshot abstract, line 47",
+      "rationale": "The abstract directly says Dreamer learns behavior through imagined trajectories in a learned latent world model."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "6d1106861e26a8e5158d73f60cd16a0851b9c41a9bf69e1dbe76e7c67e1ba49d",
+      "language": "en",
+      "claimText": "A learned rollout is a model prediction whose error can compound across steps, so consequential actions still need external checks and stopping rules. [NIST AI 600-1]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "prior work commonly resorts to derivative-free optimization for robustness to model errors",
+      "locator": "PDF text, introduction, lines 49-51",
+      "rationale": "The paper recognizes model errors in imagined dynamics, but does not directly entail compounding error across steps or the prescribed external checks and stopping rules."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "dd909f523fa3465c49a083a2baab7edaf54dcf781913a22f6085a635722f9b90",
+      "language": "en",
+      "claimText": "Simulation coverage is limited by training data, model error and scenario design; passing simulated tests does not establish safety in the open world. [NIST AI 600-1]",
+      "verdict": "unsupported",
+      "sourceExcerpt": null,
+      "locator": "Supplied Dreamer PDF text; no supporting passage located for the safety conclusion",
+      "rationale": "The paper presents latent-imagination reinforcement learning; it does not establish the claimed limits from scenario design or the conclusion that simulated success cannot establish open-world safety."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "0f9fb6d67337bf1a184dd72ab743b920e0ac21cfb95e24263d97d3b9a178874b",
+      "language": "fr",
+      "claimText": "Dreamer apprend une dynamique latente à partir de l’expérience et améliore le comportement en imaginant des trajectoires dans cet espace latent appris.",
+      "verdict": "supported",
+      "sourceExcerpt": "We efficiently learn behaviors by propagating analytic gradients of learned state values back through trajectories imagined in the compact state space of a learned world model.",
+      "locator": "snapshot abstract, line 47",
+      "rationale": "The abstract directly says Dreamer learns behavior through imagined trajectories in a learned latent world model."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "7a9cd8945fb574ddbee9837899428413eebdfba58301f5d3fa163c36216c148b",
+      "language": "fr",
+      "claimText": "La couverture d’une simulation est limitée par les données d’entraînement, l’erreur du modèle et la conception des scénarios ; réussir des tests simulés n’établit pas la sécurité dans le monde ouvert. [Profil NIST AI 600-1]",
+      "verdict": "unsupported",
+      "sourceExcerpt": null,
+      "locator": "Supplied Dreamer PDF text; no supporting passage located for the safety conclusion",
+      "rationale": "The paper presents latent-imagination reinforcement learning; it does not establish the claimed limits from scenario design or the conclusion that simulated success cannot establish open-world safety."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "96d15062412512188421a4e9f254cdf3c9a65b8cce7dc418bce0a0fc50438687",
+      "language": "fr",
+      "claimText": "Une trajectoire simulée apprise est une prédiction du modèle dont l’erreur peut s’accumuler à chaque étape ; les actions importantes exigent donc encore des contrôles externes et des règles d’arrêt. [Profil NIST AI 600-1]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "prior work commonly resorts to derivative-free optimization for robustness to model errors",
+      "locator": "PDF text, introduction, lines 49-51",
+      "rationale": "The paper recognizes model errors in imagined dynamics, but does not directly entail compounding error across steps or the prescribed external checks and stopping rules."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "daae8a6d75708fac3c04b6a41b5b076eed369def6b5953d9fa1231b00700bb07",
+      "language": "fr",
+      "claimText": "Dreamer sépare représentation, transition et prédiction de récompense dans un modèle de dynamique latente utilisé pour des trajectoires imaginées.",
+      "verdict": "supported",
+      "sourceExcerpt": "Dreamer uses a latent dynamics model that consists of three components.",
+      "locator": "PDF text, 'Latent dynamics', line 109; component definitions at lines 110-116",
+      "rationale": "The paper directly specifies representation, transition, and reward models and uses them for latent imagination."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "f29e9329bd9c2453ba6f482687eac80c9c6d043cebeb9619bafe38fc5ddd9fd9",
+      "language": "fr",
+      "claimText": "Une boucle de modèle du monde relie observation, état latent, action, état suivant prédit et comparaison avec l’observation réelle suivante. [Article sur MuZero]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "The transition model predicts future model states without seeing the corresponding observations that will later cause them.",
+      "locator": "PDF text, 'Latent dynamics', lines 112-113",
+      "rationale": "Dreamer supports observation/action encoding and next-state prediction, but the source does not directly state the complete generic loop or the final comparison with the next real observation; the claim also points to MuZero."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "2282a4186c36c855b25f641f99b3aa95a5badba01f24a4c7c4eb88b42a889077",
+      "language": "en",
+      "claimText": "Contrastive alignment organizes paired examples by relative similarity; it does not certify that the representation is unbiased or factually grounded. [NIST AI 600-1]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "CLIP jointly trains an image encoder and a text encoder to predict the correct pairings of a batch of (image, text) training examples.",
+      "locator": "PDF text, Figure 1 caption, lines 117-120",
+      "rationale": "The paper directly supports contrastive organization of paired examples, but does not certify or directly discuss the claim's no-bias and factual-grounding caveat."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "26f01af70121fd5b989457a3474f7145245ce87722dc48f98453c6ad684bca88",
+      "language": "en",
+      "claimText": "CLIP learns from natural-language supervision by predicting which caption belongs with which image.",
+      "verdict": "supported",
+      "sourceExcerpt": "CLIP jointly trains an image encoder and a text encoder to predict the correct pairings of a batch of (image, text) training examples.",
+      "locator": "PDF text, Figure 1 caption, lines 117-120",
+      "rationale": "This directly entails learning which image-text pairs correspond under natural-language supervision."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "2b7429a7e466b87c5c2972ab14c672c7b60f671533e833044dc67e423d664093",
+      "language": "en",
+      "claimText": "CLIP trains image and text encoders to make the correct image–text pair more similar than incorrect pairings within a batch.",
+      "verdict": "supported",
+      "sourceExcerpt": "CLIP jointly trains an image encoder and a text encoder to predict the correct pairings of a batch of (image, text) training examples.",
+      "locator": "PDF text, Figure 1 caption, lines 117-120",
+      "rationale": "The cited training objective directly supports making correct image-text pairings distinguishable from incorrect batch pairings."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "b2e766a927d1509ba7bf6f34253574b8337aabbf083011f39a3848d2b7c1c731",
+      "language": "en",
+      "claimText": "The CLIP authors document sensitivity to wording and substantial task-dependent variation in zero-shot performance.",
+      "verdict": "supported",
+      "sourceExcerpt": "Prompt engineering and ensembling",
+      "locator": "PDF text, Figure 4 caption, lines 439-445",
+      "rationale": "The reported prompt effect and results across 36 datasets directly support wording sensitivity and task-dependent zero-shot variation."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "e4c3c70973e737561f1ee3c7eb2aebd7f0be1e6c927001039a41e72de3e94e04",
+      "language": "en",
+      "claimText": "The CLIP paper reports zero-shot transfer by turning class names into text prompts and comparing their embeddings with an image embedding.",
+      "verdict": "supported",
+      "sourceExcerpt": "At test time the learned text encoder synthesizes a zero-shot linear classifier by embedding the names or descriptions of the target dataset’s classes.",
+      "locator": "PDF text, Figure 1 caption, lines 118-120",
+      "rationale": "The paper directly describes constructing a zero-shot classifier from embedded class names/descriptions for comparison with image representations."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "10e6bc4e6bbf10dc68185656d23695c862191b32af925b51ea4631e63d52f89c",
+      "language": "fr",
+      "claimText": "CLIP apprend par supervision en langage naturel en prédisant quelle légende correspond à quelle image.",
+      "verdict": "supported",
+      "sourceExcerpt": "CLIP jointly trains an image encoder and a text encoder to predict the correct pairings of a batch of (image, text) training examples.",
+      "locator": "PDF text, Figure 1 caption, lines 117-120",
+      "rationale": "This directly entails learning which image-text pairs correspond under natural-language supervision."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "2114a73257ffcce97426b5d2a15a6654b087834e4e6de2cba84fbb4015b76b88",
+      "language": "fr",
+      "claimText": "L’article CLIP décrit le transfert zéro-shot en transformant les noms de classes en prompts textuels puis en comparant leurs embeddings à celui d’une image.",
+      "verdict": "supported",
+      "sourceExcerpt": "At test time the learned text encoder synthesizes a zero-shot linear classifier by embedding the names or descriptions of the target dataset’s classes.",
+      "locator": "PDF text, Figure 1 caption, lines 118-120",
+      "rationale": "The paper directly describes constructing a zero-shot classifier from embedded class names/descriptions for comparison with image representations."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "2e1bec2b8234cc37451c3036c005e11bbec9872ebb90570da70e84befbe28f18",
+      "language": "fr",
+      "claimText": "L’alignement contrastif organise des exemples appariés par similarité relative ; il ne certifie ni l’absence de biais ni l’ancrage factuel de la représentation. [Profil NIST AI 600-1]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "CLIP jointly trains an image encoder and a text encoder to predict the correct pairings of a batch of (image, text) training examples.",
+      "locator": "PDF text, Figure 1 caption, lines 117-120",
+      "rationale": "The paper directly supports contrastive organization of paired examples, but does not certify or directly discuss the claim's no-bias and factual-grounding caveat."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "bbfd7ed0479b5b00063d136990201d31154e3f00a2c8a334526f63180c2fd4c4",
+      "language": "fr",
+      "claimText": "CLIP entraîne des encodeurs d’image et de texte afin de rapprocher la bonne paire image–texte davantage que les associations incorrectes du lot.",
+      "verdict": "supported",
+      "sourceExcerpt": "CLIP jointly trains an image encoder and a text encoder to predict the correct pairings of a batch of (image, text) training examples.",
+      "locator": "PDF text, Figure 1 caption, lines 117-120",
+      "rationale": "The cited training objective directly supports making correct image-text pairings distinguishable from incorrect batch pairings."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "f86f0e8402c2da7a0c1c1ac442b66adeb98fafaacf68afd2df5dfd663c72d2c5",
+      "language": "fr",
+      "claimText": "Les auteurs de CLIP documentent une sensibilité à la formulation et d’importantes variations de performance zéro-shot selon la tâche.",
+      "verdict": "supported",
+      "sourceExcerpt": "Prompt engineering and ensembling",
+      "locator": "PDF text, Figure 4 caption, lines 439-445",
+      "rationale": "The reported prompt effect and results across 36 datasets directly support wording sensitivity and task-dependent zero-shot variation."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "0d4006aa3fdf766d85d8b570120407a0e6c5fb3943c5c6181d0cc22bf24362f1",
+      "language": "en",
+      "claimText": "The MCP specification includes authorization guidance, and NIST treats human oversight and accountability as risk-management considerations. [NIST]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Build robust consent and authorization flows into their applications",
+      "locator": "snapshot, Implementation Guidelines, lines 165-172",
+      "rationale": "MCP directly supplies authorization guidance, but this source does not entail the separate NIST oversight/accountability assertion."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "82f324d259e0cd2b5422f4366f3ad605d05a312fc85f78ca99c29bcb3d60c715",
+      "language": "en",
+      "claimText": "MCP defines a client-server protocol for exchanging context and exposing capabilities such as resources, prompts, and tools.",
+      "verdict": "supported",
+      "sourceExcerpt": "MCP provides a standardized way for applications to:",
+      "locator": "snapshot, Overview, lines 91-104",
+      "rationale": "The specification directly defines communication roles and context/capability exchange; resources, prompts, and tools are then enumerated as features."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "83ca1d9e77e64a26269a6c5dfb433b98e017b592fb6d99e8914ebbd5b3ff1e20",
+      "language": "en",
+      "claimText": "The MCP specification distinguishes host, client, and server roles, while NIST recommends governance appropriate to an AI system’s context and risks. [NIST]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Hosts\n: LLM applications that initiate connections",
+      "locator": "snapshot, Overview, lines 96-104",
+      "rationale": "MCP directly distinguishes the three roles, but this source does not support the additional NIST governance statement."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "cf76714efbacda056b574d314168afcabe6a3fdedc1fbe0db9d08c3c5133a86d",
+      "language": "en",
+      "claimText": "MCP capability negotiation communicates which protocol features participants support.",
+      "verdict": "supported",
+      "sourceExcerpt": "Server and client capability negotiation",
+      "locator": "snapshot, Key Details/Base Protocol, lines 109-116",
+      "rationale": "The base protocol directly includes server/client capability negotiation."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "d048c63bad0e5b52fa985aadb44ed6010bd5295b963bb1254952de072406d2e1",
+      "language": "en",
+      "claimText": "MCP specifies distinct host, client, and server roles and protocol features for resources, prompts, and tools.",
+      "verdict": "supported",
+      "sourceExcerpt": "Servers offer any of the following features to clients:",
+      "locator": "snapshot, Features, lines 117-124",
+      "rationale": "Together with the directly defined host/client/server roles, the specification directly enumerates resources, prompts, and tools."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "40b63fc97476ce59deb61571a98d2640bf06961d7be86a49d268b2dc14d51280",
+      "language": "fr",
+      "claimText": "La spécification MCP distingue les rôles d’hôte, de client et de serveur, tandis que le NIST recommande une gouvernance adaptée au contexte et aux risques du système d’IA. [NIST]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Hosts\n: LLM applications that initiate connections",
+      "locator": "snapshot, Overview, lines 96-104",
+      "rationale": "MCP directly distinguishes the three roles, but this source does not support the additional NIST governance statement."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "740cf2b3cda6d8b974ad4ec87ab73bc1e9ff3d8a9f89a267080acc7cfcaa6c44",
+      "language": "fr",
+      "claimText": "MCP définit un protocole client-serveur pour échanger du contexte et exposer des capacités telles que ressources, prompts et outils.",
+      "verdict": "supported",
+      "sourceExcerpt": "MCP provides a standardized way for applications to:",
+      "locator": "snapshot, Overview, lines 91-104",
+      "rationale": "The specification directly defines communication roles and context/capability exchange; resources, prompts, and tools are then enumerated as features."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "9f30821edd8d4eacbfeff51cba6416a32bfa768685d5e9d746f76471f43c2d86",
+      "language": "fr",
+      "claimText": "MCP spécifie des rôles distincts d’hôte, de client et de serveur ainsi que des fonctions de protocole pour les ressources, prompts et outils.",
+      "verdict": "supported",
+      "sourceExcerpt": "Servers offer any of the following features to clients:",
+      "locator": "snapshot, Features, lines 117-124",
+      "rationale": "Together with the directly defined host/client/server roles, the specification directly enumerates resources, prompts, and tools."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "bd2a6d144e3705295a3eacaf68476dc7376708b15cea22169a39e14d4a46309d",
+      "language": "fr",
+      "claimText": "La négociation de capacités MCP communique les fonctions du protocole prises en charge par les participants.",
+      "verdict": "supported",
+      "sourceExcerpt": "Server and client capability negotiation",
+      "locator": "snapshot, Key Details/Base Protocol, lines 109-116",
+      "rationale": "The base protocol directly includes server/client capability negotiation."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "e9a478c13c391aac258850d0982ad0d26a0b41306e4cf4a68c806425b8c733ea",
+      "language": "fr",
+      "claimText": "La spécification MCP comprend des recommandations d’autorisation, et le NIST considère supervision humaine et responsabilité comme des enjeux de gestion des risques. [NIST]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Build robust consent and authorization flows into their applications",
+      "locator": "snapshot, Implementation Guidelines, lines 165-172",
+      "rationale": "MCP directly supplies authorization guidance, but this source does not entail the separate NIST oversight/accountability assertion."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+      "contextHash": "53857f1e2756e32a053edcad2c946a80b51256c4cb48b8c958e11f83cd901a52",
+      "language": "en",
+      "claimText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval. [RAG] Design recommendation: Offline ingestion parses documents, preserves metadata, chunks content, computes retrieval representations, and builds an index. Online, the system forms a query, retrieves top-k candidates, may apply filters or reranking, assembles context, generates under evidence instructions, and emits resolvable citations. Evaluate retrieval recall before blaming generation.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy",
+      "locator": "snapshot abstract, line 92",
+      "rationale": "DPR directly supports dense passage retrieval and top-k retrieval measurement, but not the compound claim's RAG/PROV/NIST/ALCE components or the authored end-to-end architecture recommendations."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+      "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. [RAG] [PROV] [EVAL] [CITATION] Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy",
+      "locator": "snapshot abstract, line 92",
+      "rationale": "DPR directly supports dense passage retrieval and top-k retrieval measurement, but not the compound claim's RAG/PROV/NIST/ALCE components or the authored end-to-end architecture recommendations."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+      "contextHash": "cdc1fc2c8b4b32f1ee3ec808aef5fea36eaf60237c58120779032ed140a572a8",
+      "language": "en",
+      "claimText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics. [RAG] Design recommendation: Ingest → index → query → retrieve → rerank → compose context → generate → cite. Measure each boundary independently.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy",
+      "locator": "snapshot abstract, line 92",
+      "rationale": "DPR directly supports dense passage retrieval and top-k retrieval measurement, but not the compound claim's RAG/PROV/NIST/ALCE components or the authored end-to-end architecture recommendations."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+      "contextHash": "035792a8c471ec0b8dd6f7230f02ee1f9918105437a87ce44a475c33e6229ada",
+      "language": "fr",
+      "claimText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k. [RAG] Recommandation de conception: Hors ligne : analyser les documents, préserver les métadonnées, découper, calculer les représentations et bâtir l’index. À la requête : former la recherche, récupérer les candidats top-k, filtrer ou reclasser, assembler le contexte, générer sous contrainte de preuve et produire des citations résolubles. Mesurer le rappel avant d’accuser la génération.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy",
+      "locator": "snapshot abstract, line 92",
+      "rationale": "DPR directly supports dense passage retrieval and top-k retrieval measurement, but not the compound claim's RAG/PROV/NIST/ALCE components or the authored end-to-end architecture recommendations."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+      "contextHash": "80fdea48711bc18a9f2750d201c76752e2555bc42f990222262a26d856ed0849",
+      "language": "fr",
+      "claimText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k. [RAG] Recommandation de conception: Ingérer → indexer → rechercher → récupérer → reclasser → composer → générer → citer. Tester chaque frontière.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy",
+      "locator": "snapshot abstract, line 92",
+      "rationale": "DPR directly supports dense passage retrieval and top-k retrieval measurement, but not the compound claim's RAG/PROV/NIST/ALCE components or the authored end-to-end architecture recommendations."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+      "contextHash": "c604eb672d27edd0daad30c75ab03c5b31b061666bf4e2c815a3f06884daff0c",
+      "language": "fr",
+      "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation. [RAG] [PROV] [EVAL] [CITATION] Recommandation de conception: Séparer plan de preuve (connecteurs, analyse, métadonnées, droits, index, recherche, reclassement), plan de génération (contexte, plan des affirmations, réponse, citations), plan de politique (fraîcheur, autorité, conflit, risque, abstention) et plan évaluation/observabilité (traces, manifestes de versions, contrôles affirmation-preuve, suites hors ligne, surveillance). La provenance relie entités, activités et agents. Pour un impact élevé sans preuve, la porte reste fermée.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy",
+      "locator": "snapshot abstract, line 92",
+      "rationale": "DPR directly supports dense passage retrieval and top-k retrieval measurement, but not the compound claim's RAG/PROV/NIST/ALCE components or the authored end-to-end architecture recommendations."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "02bcbbc34042d7d306123f709fa889778036745536eadc0dd416e1199512d009",
+      "language": "en",
+      "claimText": "AutoGen supports multi-agent conversations; NIST treats accountability and human oversight as AI risk-management concerns. [NIST]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks.",
+      "locator": "snapshot abstract, line 67",
+      "rationale": "The AutoGen component is directly supported; the paired NIST, CAMEL, or Tree-of-Thoughts component is not entailed by this source."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "5cca15590e0d257fed7dbb3f2f41d88c3dbdeaf04f101fcab93afa447b2578cb",
+      "language": "en",
+      "claimText": "CAMEL studies role-playing communication between agents, and AutoGen describes applications built from multiple conversable agents. [CAMEL]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks.",
+      "locator": "snapshot abstract, line 67",
+      "rationale": "The AutoGen component is directly supported; the paired NIST, CAMEL, or Tree-of-Thoughts component is not entailed by this source."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "c379fe101f472a92ad646f216d31ee93ad8a58f311a4ef84e411cd189e3827ee",
+      "language": "en",
+      "claimText": "Tree of Thoughts explores deliberate search over multiple reasoning paths, and AutoGen describes multi-agent conversation workflows. [TOT]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks.",
+      "locator": "snapshot abstract, line 67",
+      "rationale": "The AutoGen component is directly supported; the paired NIST, CAMEL, or Tree-of-Thoughts component is not entailed by this source."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "00272ea84885b402a563567ffb60b04880929588a59502cab7fa8a9a8a130271",
+      "language": "fr",
+      "claimText": "CAMEL étudie la communication par jeux de rôles entre agents, et AutoGen décrit des applications composées de plusieurs agents conversationnels. [CAMEL]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks.",
+      "locator": "snapshot abstract, line 67",
+      "rationale": "The AutoGen component is directly supported; the paired NIST, CAMEL, or Tree-of-Thoughts component is not entailed by this source."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "8be9909ed6ce49c74c96d1c5c8c16786221c76063749f6054d3d38d7573112cc",
+      "language": "fr",
+      "claimText": "Tree of Thoughts étudie une recherche délibérée parmi plusieurs chemins de raisonnement, et AutoGen décrit des flux de conversation multi-agents. [TOT]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks.",
+      "locator": "snapshot abstract, line 67",
+      "rationale": "The AutoGen component is directly supported; the paired NIST, CAMEL, or Tree-of-Thoughts component is not entailed by this source."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "d126f035de9dcba90c8a98e850c89987bd4d02bd3cfb776cb4f42e34e7e49fcb",
+      "language": "fr",
+      "claimText": "AutoGen prend en charge les conversations multi-agents ; le NIST traite la responsabilité et la supervision humaine comme des enjeux de gestion des risques liés à l’IA. [NIST]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks.",
+      "locator": "snapshot abstract, line 67",
+      "rationale": "The AutoGen component is directly supported; the paired NIST, CAMEL, or Tree-of-Thoughts component is not entailed by this source."
+    },
+    {
+      "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+      "contextHash": "3c79b349d708c790d63f87af14d2731d117dd76422dcd42c4fb307010ec4e145",
+      "language": "en",
+      "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage. [SELECTIVE] Design recommendation: Accuracy is not calibration. Reliability compares confidence with outcomes; selective policies trade coverage for risk; thresholds depend on context.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confidence calibration – the problem of predicting probability estimates representative of the true correctness likelihood",
+      "locator": "snapshot abstract, line 33",
+      "rationale": "Guo et al. directly support the calibration/confidence-versus-correctness component, but this source does not entail the selective-risk, ALCE/NIST, or authored classroom-policy portions of the compound claim."
+    },
+    {
+      "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+      "contextHash": "b768d23350b43f86387c01708f4250d3befc8950d5a20ac1acfe44d18ffb22f0",
+      "language": "en",
+      "claimText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases. [SELECTIVE] Design recommendation: Calibration is a population property: group predictions by stated confidence and compare average confidence with observed correctness. Reliability diagrams, Brier score, and expected calibration error summarize different aspects. Selective answering adds a threshold or policy: answer some cases and abstain on others, then measure coverage and risk. Verbal confidence is not automatically a probability estimate.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confidence calibration – the problem of predicting probability estimates representative of the true correctness likelihood",
+      "locator": "snapshot abstract, line 33",
+      "rationale": "Guo et al. directly support the calibration/confidence-versus-correctness component, but this source does not entail the selective-risk, ALCE/NIST, or authored classroom-policy portions of the compound claim."
+    },
+    {
+      "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+      "contextHash": "d7794179d963d600165ee2a292fa7f7e9730229b086c53bde4f34bd609f1ede1",
+      "language": "en",
+      "claimText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy. [EVAL] [CITATION] Classroom synthesis: Define the intended behavior, collect representative and adversarial cases, freeze a versioned golden set, specify claim-level labels, and score separate dimensions: task success, factual correctness, citation support, refusal quality, robustness, and calibration. Record model, prompt, retrieval index, tool versions, and judge instructions. Use human adjudication where automatic metrics are invalid.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confidence calibration – the problem of predicting probability estimates representative of the true correctness likelihood",
+      "locator": "snapshot abstract, line 33",
+      "rationale": "Guo et al. directly support the calibration/confidence-versus-correctness component, but this source does not entail the selective-risk, ALCE/NIST, or authored classroom-policy portions of the compound claim."
+    },
+    {
+      "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+      "contextHash": "134c8eb0a67168321409ed4f7991a1ac7fdbcb806d3608e9b1724f4a95714133",
+      "language": "fr",
+      "claimText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas. [SELECTIVE] Recommandation de conception: La calibration se mesure sur une population : regrouper les prédictions par confiance, puis comparer confiance moyenne et exactitude observée. Diagramme de fiabilité, score de Brier et erreur de calibration attendue éclairent des aspects différents. Une politique sélective ajoute un seuil d’abstention et mesure couverture et risque. Une formule comme « je suis assez sûr » n’est pas automatiquement une probabilité.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confidence calibration – the problem of predicting probability estimates representative of the true correctness likelihood",
+      "locator": "snapshot abstract, line 33",
+      "rationale": "Guo et al. directly support the calibration/confidence-versus-correctness component, but this source does not entail the selective-risk, ALCE/NIST, or authored classroom-policy portions of the compound claim."
+    },
+    {
+      "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+      "contextHash": "6cfec23c543efa1de255ade78590bd1ed1eddb1aa6e2f8dc2b7e73d57fa4c544",
+      "language": "fr",
+      "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. [EVAL] [CITATION] Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confidence calibration – the problem of predicting probability estimates representative of the true correctness likelihood",
+      "locator": "snapshot abstract, line 33",
+      "rationale": "Guo et al. directly support the calibration/confidence-versus-correctness component, but this source does not entail the selective-risk, ALCE/NIST, or authored classroom-policy portions of the compound claim."
+    },
+    {
+      "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+      "contextHash": "f6aa12ef709ec8f8aba189093e5d8e8f396d87965f3f53f871af8e216b009583",
+      "language": "fr",
+      "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture. [SELECTIVE] Recommandation de conception: Exactitude et calibration diffèrent. La fiabilité relie confiance et résultats ; l’abstention échange couverture contre risque ; le contexte fixe le seuil.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confidence calibration – the problem of predicting probability estimates representative of the true correctness likelihood",
+      "locator": "snapshot abstract, line 33",
+      "rationale": "Guo et al. directly support the calibration/confidence-versus-correctness component, but this source does not entail the selective-risk, ALCE/NIST, or authored classroom-policy portions of the compound claim."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2310.08560",
+      "contextHash": "24c8a84f9c9069d2d0024c902e6d35cb95f9972225c71e32806e2bacd92b9abc",
+      "language": "en",
+      "claimText": "MemGPT studies management of extended context for language-model agents, while OWASP identifies sensitive-information disclosure as a security risk. [OWASP]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Using this technique, we introduce MemGPT (Memory-GPT), a system that intelligently manages different memory tiers in order to effectively provide extended context within the LLM's limited context window",
+      "locator": "snapshot abstract, line 53",
+      "rationale": "MemGPT directly supports the extended-context memory-management component, but this source does not establish OWASP's sensitive-information-disclosure classification."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2310.08560",
+      "contextHash": "8bc5c296cbf38de891b94bbf04d6ad22db1dad55f149a5e1bfe97a870e49723d",
+      "language": "en",
+      "claimText": "MemGPT introduces a memory-management approach for extending the effective context of language-model agents; OWASP identifies sensitive-information disclosure as a security risk. [OWASP]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Using this technique, we introduce MemGPT (Memory-GPT), a system that intelligently manages different memory tiers in order to effectively provide extended context within the LLM's limited context window",
+      "locator": "snapshot abstract, line 53",
+      "rationale": "MemGPT directly supports the extended-context memory-management component, but this source does not establish OWASP's sensitive-information-disclosure classification."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2310.08560",
+      "contextHash": "1524f2cf9307a255e1eefc5c84568dd378abd8a228cc880c5bc6089ac23884e4",
+      "language": "fr",
+      "claimText": "MemGPT étudie la gestion d’un contexte étendu pour les agents fondés sur des modèles de langage, tandis qu’OWASP identifie la divulgation d’informations sensibles comme un risque de sécurité. [OWASP]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Using this technique, we introduce MemGPT (Memory-GPT), a system that intelligently manages different memory tiers in order to effectively provide extended context within the LLM's limited context window",
+      "locator": "snapshot abstract, line 53",
+      "rationale": "MemGPT directly supports the extended-context memory-management component, but this source does not establish OWASP's sensitive-information-disclosure classification."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2310.08560",
+      "contextHash": "475a1a174acbbed37221252cc727309e3986534737f78e6ae03a9854e5e1cb32",
+      "language": "fr",
+      "claimText": "MemGPT présente une méthode de gestion de mémoire qui étend le contexte effectif d’agents fondés sur des modèles de langage ; OWASP classe la divulgation d’informations sensibles parmi les risques de sécurité. [OWASP]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Using this technique, we introduce MemGPT (Memory-GPT), a system that intelligently manages different memory tiers in order to effectively provide extended context within the LLM's limited context window",
+      "locator": "snapshot abstract, line 53",
+      "rationale": "MemGPT directly supports the extended-context memory-management component, but this source does not establish OWASP's sensitive-information-disclosure classification."
+    },
+    {
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "contextHash": "0d3516b8f4ea7dfdccb9a8bfe9cc25bc3e360bcc5d8fc94c59aaea7601103224",
+      "language": "en",
+      "claimText": "Personal-data processing needs a specified purpose, data limited to what is necessary, a retention or erasure rule, and a data-protection impact assessment when the processing is likely to create high risk. Evidence boundary: GDPR Articles 5 and 35 directly support purpose limitation, data minimisation, storage limitation and impact assessment for likely high-risk processing; the course data-flow map and access-control checklist are authored implementation aids. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "The personal data should be adequate, relevant and limited to what is necessary for the purposes for which they are processed. This requires, in particular, ensuring that the period for which the personal data are stored is limited to a strict minimum.",
+      "locator": "snapshot, Recital 39, line 516; Articles 5 and 35 not present in bounded snapshot",
+      "rationale": "The local evidence directly supports purpose-linked minimisation and limited retention, but the bounded capture does not include Article 35 or directly verify the asserted high-risk DPIA requirement."
+    },
+    {
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "contextHash": "342a426a7e666c83d05302bffc4169187390157b69aff067c343ba0ca86c4266",
+      "language": "en",
+      "claimText": "Personal data should be limited to what the stated purpose actually needs, with clear retention and deletion choices. Evidence boundary: GDPR establishes minimisation and storage-limitation principles; local legal review remains necessary. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "supported",
+      "sourceExcerpt": "In order to ensure that the personal data are not kept longer than necessary, time limits should be established by the controller for erasure or for a periodic review.",
+      "locator": "snapshot, Recital 39, line 516",
+      "rationale": "Recital 39 directly supports data minimisation plus concrete retention/erasure choices; the claim appropriately labels local review and classroom controls as outside quoted law."
+    },
+    {
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "contextHash": "62021714daacc874375d265ff116f366f3db39b89973fbd0d76fcff3ae64c67a",
+      "language": "fr",
+      "claimText": "Le traitement de données personnelles exige une finalité déterminée, des données limitées au nécessaire, une règle de conservation ou d’effacement et une analyse d’impact lorsqu’il est susceptible d’engendrer un risque élevé. Limite des preuves : Les articles 5 et 35 du RGPD étayent directement la limitation des finalités, la minimisation, la limitation de conservation et l’analyse d’impact des traitements susceptibles d’engendrer un risque élevé ; la cartographie des flux et la liste de contrôles d’accès du cours sont des aides de mise en œuvre rédigées. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "The personal data should be adequate, relevant and limited to what is necessary for the purposes for which they are processed. This requires, in particular, ensuring that the period for which the personal data are stored is limited to a strict minimum.",
+      "locator": "snapshot, Recital 39, line 516; Articles 5 and 35 not present in bounded snapshot",
+      "rationale": "The local evidence directly supports purpose-linked minimisation and limited retention, but the bounded capture does not include Article 35 or directly verify the asserted high-risk DPIA requirement."
+    },
+    {
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "contextHash": "d3c2201d973042c183ce7092538a296ee78269a9e71b7e8c01aa51459b2b042e",
+      "language": "fr",
+      "claimText": "Les données personnelles doivent être limitées à ce que la finalité annoncée exige réellement, avec des choix clairs de conservation et d’effacement. Limite des preuves : Le RGPD établit les principes de minimisation et de limitation de conservation ; un examen juridique local reste nécessaire. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "supported",
+      "sourceExcerpt": "In order to ensure that the personal data are not kept longer than necessary, time limits should be established by the controller for erasure or for a periodic review.",
+      "locator": "snapshot, Recital 39, line 516",
+      "rationale": "Recital 39 directly supports data minimisation plus concrete retention/erasure choices; the claim appropriately labels local review and classroom controls as outside quoted law."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2006.11239",
+      "contextHash": "649a5bb6f6e0c26a6aeef8d9213b9455f89fb33022a31933001ad68331ad894c",
+      "language": "en",
+      "claimText": "Denoising diffusion probabilistic models learn to reverse a gradual noising process.",
+      "verdict": "supported",
+      "sourceExcerpt": "The joint distribution pθ (x0:T ) is called the reverse process, and it is defined as a Markov chain with learned Gaussian transitions",
+      "locator": "PDF text, Section 2, lines 89-92",
+      "rationale": "The paper directly defines a learned reverse diffusion process; this semantically entails reversing the gradual forward noising process."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2006.11239",
+      "contextHash": "d54d3076926fe705eea63b2729f8c22c1e951c8811b67735f3be6c94d36f2f04",
+      "language": "fr",
+      "claimText": "Les modèles probabilistes de diffusion par débruitage apprennent à inverser un processus d’ajout progressif de bruit.",
+      "verdict": "supported",
+      "sourceExcerpt": "The joint distribution pθ (x0:T ) is called the reverse process, and it is defined as a Markov chain with learned Gaussian transitions",
+      "locator": "PDF text, Section 2, lines 89-92",
+      "rationale": "The paper directly defines a learned reverse diffusion process; this semantically entails reversing the gradual forward noising process."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2303.11366",
+      "contextHash": "40e4faae17be359a0cbc950bfe6c87fd958ed868f95eec197d082f6d7a5bf786",
+      "language": "en",
+      "claimText": "Reflexion uses linguistic feedback and reflection to reinforce an agent, while faithfulness research shows that generated reasoning is not necessarily an independent account of answer production. [FAITH]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We propose Reflexion, a novel framework to reinforce language agents not by updating weights, but instead through linguistic feedback. Concretely, Reflexion agents verbally reflect on task feedback signals",
+      "locator": "snapshot abstract, line 51",
+      "rationale": "Reflexion's linguistic-feedback and reflection mechanism is directly supported, but this source does not entail the separate claim about faithfulness research and generated reasoning."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2303.11366",
+      "contextHash": "3d64ed7dcd8ed79d1e9500b53c88892529b973dc985b79a3c24227f158a097de",
+      "language": "fr",
+      "claimText": "Reflexion utilise un retour linguistique pour renforcer un agent, tandis que la recherche sur la fidélité montre qu’un raisonnement généré n’est pas nécessairement un compte rendu indépendant de la production de la réponse. [FAITH]",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We propose Reflexion, a novel framework to reinforce language agents not by updating weights, but instead through linguistic feedback. Concretely, Reflexion agents verbally reflect on task feedback signals",
+      "locator": "snapshot abstract, line 51",
+      "rationale": "Reflexion's linguistic-feedback and reflection mechanism is directly supported, but this source does not entail the separate claim about faithfulness research and generated reasoning."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2307.09288",
+      "contextHash": "ce5d5ba5ff82be1fde4d705a12755d7756de6e4bf4578379539860bd559e42e9",
+      "language": "en",
+      "claimText": "— model-specific report of 2T training tokens and language statistics.",
+      "verdict": "supported",
+      "sourceExcerpt": "We trained on 2 trillion tokens of data",
+      "locator": "PDF text, Section 2.1, lines 193-200; language analysis at lines 1229-1233",
+      "rationale": "The report directly states 2 trillion pretraining tokens and explicitly reports analysis of language distributions in the pretraining data."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2307.09288",
+      "contextHash": "ad3066ce7e1471a47af149390baa1a3e92289d48e05953c1c0115f246c228604",
+      "language": "fr",
+      "claimText": "— rapport propre au modèle : 2T tokens et statistiques linguistiques.",
+      "verdict": "supported",
+      "sourceExcerpt": "We trained on 2 trillion tokens of data",
+      "locator": "PDF text, Section 2.1, lines 193-200; language analysis at lines 1229-1233",
+      "rationale": "The report directly states 2 trillion pretraining tokens and explicitly reports analysis of language distributions in the pretraining data."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2406.17557",
+      "contextHash": "c0cccf87266cab173af09be03f0f14c90426a288b3614ae081aee7b31910bdc5",
+      "language": "en",
+      "claimText": "— v1: 96 Common Crawl snapshots, about 15T released tokenizer-dependent tokens and about 44 TB on disk.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "we introduce FineWeb, a 15-trillion token dataset derived from 96 Common Crawl snapshots",
+      "locator": "PDF text, abstract, lines 18-24",
+      "rationale": "The paper directly supports 96 snapshots and 15 trillion tokens, but the supplied PDF text does not establish the additional approximately 44 TB-on-disk figure."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2406.17557",
+      "contextHash": "da3968883365d1dab68fa760ac51a61090913b827384ac0431a58292a3b8bf94",
+      "language": "fr",
+      "claimText": "— v1 : 96 instantanés Common Crawl, environ 15T tokens publiés dépendant du tokeniseur et environ 44 TB sur disque.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "we introduce FineWeb, a 15-trillion token dataset derived from 96 Common Crawl snapshots",
+      "locator": "PDF text, abstract, lines 18-24",
+      "rationale": "The paper directly supports 96 snapshots and 15 trillion tokens, but the supplied PDF text does not establish the additional approximately 44 TB-on-disk figure."
+    },
+    {
+      "sourceUrl": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/",
+      "contextHash": "9f887ef068915aedd7d65b5d28baf98721aebcced2d5797d9bb75fce7b91a7ce",
+      "language": "en",
+      "claimText": "Privacy controls must follow data across prompts, retrieval stores, logs, caches, model providers and incident evidence, not only the primary database. Evidence boundary: ICO guidance covers AI data lifecycles and accountability; the architecture still needs jurisdiction-specific review. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": "A detailed overview of how to apply the principles of the UK GDPR to the use of information in AI systems.",
+      "locator": "snapshot, Detailed guidance, lines 34-45",
+      "rationale": "The captured landing page establishes only general AI/data-protection guidance and a risk toolkit; it does not directly document the asserted prompt, retrieval-store, log, cache, provider, and incident-evidence lifecycle coverage."
+    },
+    {
+      "sourceUrl": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/",
+      "contextHash": "40c15af5755d456da84ac403f9d00ecc6ca59bd7123525bef722b00bcfc59900",
+      "language": "fr",
+      "claimText": "Les contrôles de vie privée doivent suivre les données dans les prompts, bases de recherche, journaux, caches, fournisseurs de modèles et preuves d’incident, pas seulement dans la base principale. Limite des preuves : Les recommandations de l’ICO couvrent le cycle de vie des données IA et la redevabilité ; l’architecture exige toujours un examen adapté à la juridiction. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": "A detailed overview of how to apply the principles of the UK GDPR to the use of information in AI systems.",
+      "locator": "snapshot, Detailed guidance, lines 34-45",
+      "rationale": "The captured landing page establishes only general AI/data-protection guidance and a risk toolkit; it does not directly document the asserted prompt, retrieval-store, log, cache, provider, and incident-evidence lifecycle coverage."
+    },
+    {
+      "sourceUrl": "https://www.iso.org/standard/81230.html",
+      "contextHash": "3a56e1169b3fe85e744f3a93b6b818f98fcda8048eab0fd4865e231b5be93079",
+      "language": "en",
+      "claimText": "A defensible AI architecture needs an assurance argument that links claims to evidence, counter-evidence, residual risk and accountable approval. Evidence boundary: ISO/IEC 42001 describes an AI management system; this course’s assurance-case structure is an authored engineering method. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "the standard specifies requirements for establishing, implementing, maintaining, and continually improving an Artificial Intelligence Management System within organizations",
+      "locator": "snapshot, line 12",
+      "rationale": "ISO/IEC 42001 directly supports the AI-management-system boundary, but the source does not prescribe the course's assurance argument linking claims, counter-evidence, residual risk, and approval; the claim labels that structure as authored."
+    },
+    {
+      "sourceUrl": "https://www.iso.org/standard/81230.html",
+      "contextHash": "6c9c34795beafe1df61e804ae6f8ef7e2768dbf7db9632065da057e7f9abe140",
+      "language": "fr",
+      "claimText": "Une architecture d’IA défendable exige un argumentaire d’assurance reliant affirmations, preuves, contre-preuves, risque résiduel et approbation responsable. Limite des preuves : ISO/IEC 42001 décrit un système de management de l’IA ; la structure du dossier d’assurance du cours est une méthode d’ingénierie rédigée. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "the standard specifies requirements for establishing, implementing, maintaining, and continually improving an Artificial Intelligence Management System within organizations",
+      "locator": "snapshot, line 12",
+      "rationale": "ISO/IEC 42001 directly supports the AI-management-system boundary, but the source does not prescribe the course's assurance argument linking claims, counter-evidence, residual risk, and approval; the claim labels that structure as authored."
+    }
+  ]
+}

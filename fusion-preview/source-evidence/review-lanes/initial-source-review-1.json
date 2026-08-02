@@ -1,0 +1,988 @@
+{
+  "schema": "course-entailment-review-batch/v1",
+  "batchId": 1,
+  "reviewerType": "independent-agent",
+  "reviewBoundary": "Each verdict applies only to the exact sourceUrl + contextHash unit. Supported requires direct entailment by retrieved source text; compound claims are partial when this source establishes only one component. French units were assessed semantically against the same source without claiming human translation approval.",
+  "entries": [
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "02b8115010ed9c26c5272811a4d270f29da5c82e8311e7e02f5acc5c9305a4e8",
+      "language": "en",
+      "claimText": "C2PA provenance and model evaluation answer different questions: one records media history, while the other measures system behavior on defined cases.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Establish policies for measuring the eﬀectiveness of employed content provenance methodologies (e.g., cryptography, watermarking, steganography, etc.)",
+      "locator": "§3, GV-4.3-001",
+      "rationale": "NIST directly addresses evaluation of content-provenance methods, but it does not define the C2PA history mechanism or make the full two-part comparison."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "02bcbbc34042d7d306123f709fa889778036745536eadc0dd416e1199512d009",
+      "language": "en",
+      "claimText": "AutoGen supports multi-agent conversations; NIST treats accountability and human oversight as AI risk-management concerns.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "NIST supports the governance/oversight portion, but this source does not establish the separate AutoGen or Claude Agent SDK capability claim."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "0d4006aa3fdf766d85d8b570120407a0e6c5fb3943c5c6181d0cc22bf24362f1",
+      "language": "en",
+      "claimText": "The MCP specification includes authorization guidance, and NIST treats human oversight and accountability as risk-management considerations.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "NIST supports the oversight/governance portion, but this source does not establish the MCP role or authorization statement."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "10f745a2a7691f85af25fac079700295fb3e2b4f0a08d1ce7e0aab5019765215",
+      "language": "en",
+      "claimText": "The NIST Generative AI Profile treats confabulation as a risk that can affect consequential decisions. Classroom synthesis: Users need decisions that match evidence strength. The safest response may be a direct answer, a bounded estimate, a clarifying question, a verification step, or an explicit “I cannot establish that.”",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confabulation: The production of conﬁdently stated but erroneous or false content (known colloquially as “hallucinations” or “fabrications”) by which users may be misled or deceived.",
+      "locator": "§2, risk 2 “Confabulation”",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "13c1032d4daf5bd6497d4ff32ec03197a71c54715d1da91b50a762edeacd7ebf",
+      "language": "en",
+      "claimText": "For generated content, NIST recommends source and citation verification as a risk-management action. Instructional procedure: Extract claim → trace origin → check date/scope → corroborate → compare entailment → report a calibrated verdict.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+      "locator": "§3, MS-2.5-003",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "176d0ba5c48ac5416f0fa27c727e9a3d2bd636784a1831a60fd3ab6bf8ed31ec",
+      "language": "en",
+      "claimText": "NIST recommends evaluating generated content for validity and reliability. Instructional procedure: A compass cannot guarantee arrival, and multiple sites may repeat one bad source. Instructionally, evaluate validity and reliability rather than treating fluency as proof; independence, authority, and direct support matter more than link count.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+      "locator": "§3, MS-2.5-003",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "2282a4186c36c855b25f641f99b3aa95a5badba01f24a4c7c4eb88b42a889077",
+      "language": "en",
+      "claimText": "Contrastive alignment organizes paired examples by relative similarity; it does not certify that the representation is unbiased or factually grounded.",
+      "verdict": "unsupported",
+      "sourceExcerpt": null,
+      "locator": null,
+      "rationale": "The NIST profile does not state this mechanism-specific claim; it provides general GAI risk-management guidance only."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "4217c4f46c9417654726bd7bb58b7e17b19dc8a32e3ccf01cc5727c521449cc3",
+      "language": "en",
+      "claimText": "NIST identifies confabulation as a generative-AI risk and recommends reviewing and verifying sources and citations in generated content. Instructional procedure: Extract the checkable claim; locate the original source; inspect date, scope, and context; seek independent or primary corroboration; compare what the evidence entails; then state a calibrated verdict: supported, contradicted, unresolved, or partly supported. Visual oddities alone are weak deepfake evidence.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+      "locator": "§3, MS-2.5-003",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "4374cc27f3787114fcc4bc128c93aeda05493120018d53a99211f1ef578d32a9",
+      "language": "en",
+      "claimText": "The NIST profile notes that confident presentation can make false generated content especially misleading. Instructional procedure: Fast sharing rewards plausibility. Claim-level checks reduce both false acceptance and false accusation, especially when media quality or AI style is ambiguous.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confabulation: The production of conﬁdently stated but erroneous or false content (known colloquially as “hallucinations” or “fabrications”) by which users may be misled or deceived.",
+      "locator": "§2, risk 2 “Confabulation”",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "50de7e2200caee2fb4dbdc065a614ee3398e46993641a673eb2625285764faf2",
+      "language": "en",
+      "claimText": "NIST guidance treats context, limitations, and changing risk conditions as matters for ongoing evaluation and monitoring. Design recommendation: A scientific instrument has controlled specimens and calibration standards. Production language systems face open-world questions, changing sources, adversarial content, and subjective labels.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+      "locator": "§3, MS-2.5-003",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "5c2d4ccb19701480337fb7eae130d1e4adc27201c7c64e85afc7f705a8d7dc4a",
+      "language": "en",
+      "claimText": "NIST identifies confabulation as confidently stated but false or erroneous generated content. Classroom synthesis: A responsible answer loop separates task clarity, available evidence, claim type, uncertainty, and action. Ask what is known from supplied material, what needs retrieval or a tool, what is inference, and what should be qualified or refused. “Hallucination” here means unsupported generated content, not a diagnosis of intent.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confabulation: The production of conﬁdently stated but erroneous or false content (known colloquially as “hallucinations” or “fabrications”) by which users may be misled or deceived.",
+      "locator": "§2, risk 2 “Confabulation”",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "64f17cff77c894e37e388954c64b261ef798f40d2ee5f5e03d4515049d70a647",
+      "language": "en",
+      "claimText": "The NIST profile calls for empirical evaluation of claims about a generative-AI system’s capabilities. Classroom synthesis: A kitchen has physical ingredients with clear custody. Information sources can conflict, become stale, or support only part of a claim; verification remains claim-level.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+      "locator": "§3, MS-2.5-003",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "66c861c2e80e0fcc2e1b0e3d1d08b3c5b45edb81122c4acbe1eda1717f606ae7",
+      "language": "en",
+      "claimText": "NIST recommends governance and risk measurement throughout the generative-AI lifecycle.",
+      "verdict": "supported",
+      "sourceExcerpt": "this proﬁle oﬀers insights into how risk can be managed across various stages of the AI lifecycle and for GAI as a technology.",
+      "locator": "§1 Introduction",
+      "rationale": "The profile explicitly frames generative-AI risk management across stages of the AI lifecycle."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "6d1106861e26a8e5158d73f60cd16a0851b9c41a9bf69e1dbe76e7c67e1ba49d",
+      "language": "en",
+      "claimText": "A learned rollout is a model prediction whose error can compound across steps, so consequential actions still need external checks and stopping rules.",
+      "verdict": "unsupported",
+      "sourceExcerpt": null,
+      "locator": null,
+      "rationale": "The NIST profile does not state this mechanism-specific claim; it provides general GAI risk-management guidance only."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "6fb3ab84b2d306c679f3927a10aa5947d1702bfd03a947604c510ed6ad7560d7",
+      "language": "en",
+      "claimText": "NIST risk-management guidance includes documenting limits and monitoring identified generative-AI risks. Classroom synthesis: Clear prompt ≠ true answer. Evidence supports claims; calibration matches language and action to support; responsible behavior includes asking, checking, qualifying, and abstaining.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Ongoing monitoring and periodic review of the risk management process and its outcomes are planned, and organizational roles and responsibilities are clearly deﬁned, including determining the frequency of periodic review.",
+      "locator": "§3, GOVERN 1.5",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "72a74d21f9639d8e0135206d35fd00ba6afd037c97dc571e5a3e0e0543f98de2",
+      "language": "en",
+      "claimText": "NIST’s generative-AI profile calls for empirically evaluating capabilities and risks under documented conditions.",
+      "verdict": "supported",
+      "sourceExcerpt": "Evaluate claims of model capabilities using empirically validated methods.",
+      "locator": "§3, MS-2.3-002",
+      "rationale": "The source directly calls for empirically validated evaluation of model-capability claims under documented deployment-like conditions."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "7885844dc685d7f9fac97be92ba200780131e239cbf173c25607879c986be28f",
+      "language": "en",
+      "claimText": "The Claude Agent SDK supports subagents and programmatic control; NIST treats accountability and governance as AI risk-management functions.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "NIST supports the governance/oversight portion, but this source does not establish the separate AutoGen or Claude Agent SDK capability claim."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "83ca1d9e77e64a26269a6c5dfb433b98e017b592fb6d99e8914ebbd5b3ff1e20",
+      "language": "en",
+      "claimText": "The MCP specification distinguishes host, client, and server roles, while NIST recommends governance appropriate to an AI system’s context and risks.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "NIST supports the oversight/governance portion, but this source does not establish the MCP role or authorization statement."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "86705ab24b475aac014132640e1236de68773659be3889ee874dc3c130767ed2",
+      "language": "en",
+      "claimText": "OWASP identifies sensitive-information disclosure as a risk in LLM applications, and NIST addresses privacy and information-security risks in generative AI.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Models may leak, generate, or correctly infer sensitive information about individuals.",
+      "locator": "§2.4 Data Privacy",
+      "rationale": "NIST supports its stated GAI risk-management portion, but it does not establish the separate OWASP risk-category claim."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "898a3a61b126e4ed4cfa2dba88fb6228c274e64b618e0056598b7771c6fd4246",
+      "language": "en",
+      "claimText": "NIST recommends evaluating generated content for validity, reliability, provenance and harmful bias rather than relying on realism alone.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Review GAI system outputs for validity and safety: Review generated code to assess risks that may arise from unreliable downstream decision-making.",
+      "locator": "§3, MS-2.6-004",
+      "rationale": "The source supports reviewing outputs for validity and separately addresses provenance and harmful bias, but it does not make the exact combined comparison with realism."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "8ca58a89dd4b76db0d2cfd59a7ef6e8b40757d708073cc30d07a5253310db305",
+      "language": "en",
+      "claimText": "NIST identifies confabulation and harmful bias as risks that still require measurement in generative-AI systems.",
+      "verdict": "supported",
+      "sourceExcerpt": "Harmful Bias or Homogenization: Ampliﬁcation and exacerbation of historical, societal, and systemic biases; performance disparities between sub-groups or languages, possibly due to non-representative training data",
+      "locator": "§2, risk 6 “Harmful Bias or Homogenization”",
+      "rationale": "The profile expressly identifies both confabulation and harmful bias/homogenization as GAI risks and provides measurement actions for them."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "a5cd804cbb9e13576d6d1d2c577bab080e456b78061042d4c98cdf02799bfa06",
+      "language": "en",
+      "claimText": "NIST recommends measuring and managing generative-AI risks, and OWASP identifies excessive agency as a risk category for LLM applications.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "this document provides a set of suggested actions to help organizations govern, map, measure, and manage these risks.",
+      "locator": "§1 Introduction",
+      "rationale": "NIST supports its stated GAI risk-management portion, but it does not establish the separate OWASP risk-category claim."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "b606f4de5fd3a9b1da2ac32b4e797063bd50db2e141e62282fb11a93ba3aa67b",
+      "language": "en",
+      "claimText": "Benchmark averages can conceal failures by modality, language, demographic group, corruption type and task, so results need disaggregated slices.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Harmful Bias or Homogenization: Ampliﬁcation and exacerbation of historical, societal, and systemic biases; performance disparities between sub-groups or languages, possibly due to non-representative training data",
+      "locator": "§2, risk 6 “Harmful Bias or Homogenization”",
+      "rationale": "The source directly identifies performance disparities across sub-groups and languages, but not the full list of slice dimensions or the claim about benchmark averages."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "dd909f523fa3465c49a083a2baab7edaf54dcf781913a22f6085a635722f9b90",
+      "language": "en",
+      "claimText": "Simulation coverage is limited by training data, model error and scenario design; passing simulated tests does not establish safety in the open world.",
+      "verdict": "unsupported",
+      "sourceExcerpt": null,
+      "locator": null,
+      "rationale": "The NIST profile does not state this mechanism-specific claim; it provides general GAI risk-management guidance only."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "ea2e9b43ca088b80376146b0162841e7fabb35784c4a2f8f81a389f9993a02d6",
+      "language": "en",
+      "claimText": "NIST treats measurement, governance, and human oversight as parts of managing generative-AI risk.",
+      "verdict": "supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "The profile directly treats human-AI oversight and documented responsibility as governance controls."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "f1f9e9cc22727923b62df48ed37b61957d3bae0c046e4e6757ee36d4898abb55",
+      "language": "en",
+      "claimText": "NIST’s generative-AI profile addresses risk management across the lifecycle of generative-AI systems.",
+      "verdict": "supported",
+      "sourceExcerpt": "this proﬁle oﬀers insights into how risk can be managed across various stages of the AI lifecycle and for GAI as a technology.",
+      "locator": "§1 Introduction",
+      "rationale": "The profile explicitly frames generative-AI risk management across stages of the AI lifecycle."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "f5ece0f216d006771fb300740cd77224b3a3b6c046f49ddb6321504a10f4591c",
+      "language": "en",
+      "claimText": "NIST describes human oversight as a consideration in AI risk management; the cited faithfulness research does not establish generated reasoning as a faithful internal account.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "NIST supports human oversight, but this source does not establish the separate research claim about faithfulness of generated reasoning."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "0c291dc8ff2496f104985f05a1b7dd03a3b3e2b3092b45977125812af7aa259f",
+      "language": "fr",
+      "claimText": "Le NIST identifie la confabulation comme un risque de l’IA générative et recommande d’examiner et de vérifier les sources et citations du contenu généré. Procédure pédagogique: On extrait le fait vérifiable, retrouve la source d’origine, contrôle date, portée et contexte, cherche une confirmation primaire ou réellement indépendante, puis compare ce que les pièces permettent d’affirmer. Verdict calibré : étayé, contredit, non résolu ou partiellement étayé. Les défauts visuels ne suffisent pas à déclarer un deepfake.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+      "locator": "§3, MS-2.5-003",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "217814beb0baeb641b892f36263e1ef0e9253d40b46a91d59df69953f39a3021",
+      "language": "fr",
+      "claimText": "OWASP identifie la divulgation d’informations sensibles comme un risque des applications LLM, et le NIST traite les risques de confidentialité et de sécurité de l’information liés à l’IA générative.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Models may leak, generate, or correctly infer sensitive information about individuals.",
+      "locator": "§2.4 Data Privacy",
+      "rationale": "NIST supports its stated GAI risk-management portion, but it does not establish the separate OWASP risk-category claim. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "21cb3547b58b1cd2e4550996d29f434832284efcc0886c52f399073a3a48a5ab",
+      "language": "fr",
+      "claimText": "Le NIST traite la mesure, la gouvernance et la supervision humaine comme des composantes de la gestion des risques liés à l’IA générative.",
+      "verdict": "supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "The profile directly treats human-AI oversight and documented responsibility as governance controls. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "23340e8417d9e60512bafc1fec1bd08241cae1c4ff0dc5f4cc3de2e8efca5b03",
+      "language": "fr",
+      "claimText": "Le profil du NIST pour l’IA générative demande d’évaluer empiriquement capacités et risques dans des conditions documentées.",
+      "verdict": "supported",
+      "sourceExcerpt": "Evaluate claims of model capabilities using empirically validated methods.",
+      "locator": "§3, MS-2.3-002",
+      "rationale": "The source directly calls for empirically validated evaluation of model-capability claims under documented deployment-like conditions. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "2e1bec2b8234cc37451c3036c005e11bbec9872ebb90570da70e84befbe28f18",
+      "language": "fr",
+      "claimText": "L’alignement contrastif organise des exemples appariés par similarité relative ; il ne certifie ni l’absence de biais ni l’ancrage factuel de la représentation.",
+      "verdict": "unsupported",
+      "sourceExcerpt": null,
+      "locator": null,
+      "rationale": "The NIST profile does not state this mechanism-specific claim; it provides general GAI risk-management guidance only. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "2ffa12cfc8c84bbcd6c306d59d6b38c1416fcc7f96bb64157ac46246613fe9e7",
+      "language": "fr",
+      "claimText": "Le NIST recommande d’évaluer le contenu généré selon sa validité, sa fiabilité, sa provenance et ses biais préjudiciables, plutôt que de se fier au seul réalisme.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Review GAI system outputs for validity and safety: Review generated code to assess risks that may arise from unreliable downstream decision-making.",
+      "locator": "§3, MS-2.6-004",
+      "rationale": "The source supports reviewing outputs for validity and separately addresses provenance and harmful bias, but it does not make the exact combined comparison with realism. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "389f47ff4ea8f9dc76822ba8b8ef6e9fdb85a9a5ea7fe247d241c9732cf3ac93",
+      "language": "fr",
+      "claimText": "La provenance C2PA et l’évaluation du modèle répondent à des questions différentes : l’une trace l’histoire du média, l’autre mesure le comportement du système sur des cas définis.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Establish policies for measuring the eﬀectiveness of employed content provenance methodologies (e.g., cryptography, watermarking, steganography, etc.)",
+      "locator": "§3, GV-4.3-001",
+      "rationale": "NIST directly addresses evaluation of content-provenance methods, but it does not define the C2PA history mechanism or make the full two-part comparison. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "40b63fc97476ce59deb61571a98d2640bf06961d7be86a49d268b2dc14d51280",
+      "language": "fr",
+      "claimText": "La spécification MCP distingue les rôles d’hôte, de client et de serveur, tandis que le NIST recommande une gouvernance adaptée au contexte et aux risques du système d’IA.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "NIST supports the oversight/governance portion, but this source does not establish the MCP role or authorization statement. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "40d18652a902ff0fc9e677e42a8d1305a21bb41fbd61eaea4e9eb55a69518de3",
+      "language": "fr",
+      "claimText": "Le NIST recommande d’évaluer la validité et la fiabilité du contenu généré. Procédure pédagogique: Plusieurs sites peuvent recopier la même erreur. Dans cette procédure pédagogique, on évalue validité et fiabilité au lieu de prendre la fluidité pour une preuve ; le nombre de liens compte moins que leur indépendance, leur autorité et leur rapport direct au fait.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "The AI system to be deployed is demonstrated to be valid and reliable. Limitations of the generalizability beyond the conditions under which the technology was developed are documented.",
+      "locator": "§3, MEASURE 2.5",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "41123c02f67e25305f5d5147918b4c08f79f94bcfa4596f41eb248ee0ef67203",
+      "language": "fr",
+      "claimText": "Le profil du NIST note qu’une présentation assurée peut rendre un contenu généré faux particulièrement trompeur. Procédure pédagogique: La vraisemblance et l’émotion accélèrent le partage. Un contrôle au niveau de l’affirmation évite de croire trop vite, mais aussi d’accuser sans preuve.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confabulation: The production of conﬁdently stated but erroneous or false content (known colloquially as “hallucinations” or “fabrications”) by which users may be misled or deceived.",
+      "locator": "§2, risk 2 “Confabulation”",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "52f1754ea0ecea5ec51b026388172f6044648fcd7e5925ec35b62c8d2dafdd68",
+      "language": "fr",
+      "claimText": "Le profil du NIST demande une évaluation empirique des affirmations sur les capacités d’un système d’IA générative. Synthèse pédagogique: Les ingrédients ont une chaîne matérielle assez nette. Les sources d’information peuvent se contredire, vieillir ou n’étayer qu’une partie de la phrase.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+      "locator": "§3, MS-2.5-003",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "548f854b3802ce2009941e456913e926ca8a03831cd21100e12c5cea180b7ea6",
+      "language": "fr",
+      "claimText": "Les recommandations du NIST traitent le contexte, les limites et l’évolution des conditions de risque comme des objets d’évaluation et de suivi continus. Recommandation de conception: Un instrument de laboratoire travaille dans un cadre contrôlé. En production, questions ouvertes, sources mouvantes, contenu hostile et labels discutables compliquent la mesure.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+      "locator": "§3, MS-2.5-003",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "556f1b265b728e04f7c25d9d627ddf15585346dfb49f6554bc9b29e2a8fefee2",
+      "language": "fr",
+      "claimText": "Le profil du NIST consacré à l’IA générative traite de la gestion des risques sur l’ensemble du cycle de vie des systèmes concernés.",
+      "verdict": "supported",
+      "sourceExcerpt": "this proﬁle oﬀers insights into how risk can be managed across various stages of the AI lifecycle and for GAI as a technology.",
+      "locator": "§1 Introduction",
+      "rationale": "The profile explicitly frames generative-AI risk management across stages of the AI lifecycle. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "562c4838eaaf48df3448eafb757d4cfce2e3688ee1a6728981d158bae2811076",
+      "language": "fr",
+      "claimText": "Le NIST présente la supervision humaine comme un élément de la gestion des risques liés à l’IA ; la recherche citée sur la fidélité n’établit pas qu’un raisonnement généré soit un compte rendu interne fidèle.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "NIST supports human oversight, but this source does not establish the separate research claim about faithfulness of generated reasoning. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "564ae32a8bb155a131ca48314e9d2de6fd574410c43f1276e773e172dd1aeba6",
+      "language": "fr",
+      "claimText": "Le NIST identifie la confabulation et les biais préjudiciables comme des risques qui exigent toujours des mesures dans les systèmes d’IA générative.",
+      "verdict": "supported",
+      "sourceExcerpt": "Harmful Bias or Homogenization: Ampliﬁcation and exacerbation of historical, societal, and systemic biases; performance disparities between sub-groups or languages, possibly due to non-representative training data",
+      "locator": "§2, risk 6 “Harmful Bias or Homogenization”",
+      "rationale": "The profile expressly identifies both confabulation and harmful bias/homogenization as GAI risks and provides measurement actions for them. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "59a4b8d50d4998a521a24a3992b8ad1af13b9ee271307a47e2eaf1907fb34e6c",
+      "language": "fr",
+      "claimText": "Les moyennes de benchmark peuvent masquer des échecs selon la modalité, la langue, le groupe démographique, le type de corruption et la tâche ; les résultats doivent donc être segmentés.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Harmful Bias or Homogenization: Ampliﬁcation and exacerbation of historical, societal, and systemic biases; performance disparities between sub-groups or languages, possibly due to non-representative training data",
+      "locator": "§2, risk 6 “Harmful Bias or Homogenization”",
+      "rationale": "The source directly identifies performance disparities across sub-groups and languages, but not the full list of slice dimensions or the claim about benchmark averages. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "627676591a26cd401277c86d5fdae0df755d1fdfb70ffb07d789e984a2cbce8c",
+      "language": "fr",
+      "claimText": "Le NIST recommande gouvernance et mesure des risques tout au long du cycle de vie de l’IA générative.",
+      "verdict": "supported",
+      "sourceExcerpt": "this proﬁle oﬀers insights into how risk can be managed across various stages of the AI lifecycle and for GAI as a technology.",
+      "locator": "§1 Introduction",
+      "rationale": "The profile explicitly frames generative-AI risk management across stages of the AI lifecycle. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "7a9cd8945fb574ddbee9837899428413eebdfba58301f5d3fa163c36216c148b",
+      "language": "fr",
+      "claimText": "La couverture d’une simulation est limitée par les données d’entraînement, l’erreur du modèle et la conception des scénarios ; réussir des tests simulés n’établit pas la sécurité dans le monde ouvert.",
+      "verdict": "unsupported",
+      "sourceExcerpt": null,
+      "locator": null,
+      "rationale": "The NIST profile does not state this mechanism-specific claim; it provides general GAI risk-management guidance only. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "7ce93452c8de93ee3004ef240d6a3df61f06d58c90cf35e8054631fbe7b70f9f",
+      "language": "fr",
+      "claimText": "Le profil du NIST sur l’IA générative traite la confabulation comme un risque pouvant affecter des décisions importantes. Synthèse pédagogique: La forme de la réponse doit suivre la force des preuves. Selon le cas, il faut répondre, donner une estimation bornée, poser une question, vérifier ou dire franchement que le fait n’est pas établi.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confabulation: The production of conﬁdently stated but erroneous or false content (known colloquially as “hallucinations” or “fabrications”) by which users may be misled or deceived.",
+      "locator": "§2, risk 2 “Confabulation”",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "96d15062412512188421a4e9f254cdf3c9a65b8cce7dc418bce0a0fc50438687",
+      "language": "fr",
+      "claimText": "Une trajectoire simulée apprise est une prédiction du modèle dont l’erreur peut s’accumuler à chaque étape ; les actions importantes exigent donc encore des contrôles externes et des règles d’arrêt.",
+      "verdict": "unsupported",
+      "sourceExcerpt": null,
+      "locator": null,
+      "rationale": "The NIST profile does not state this mechanism-specific claim; it provides general GAI risk-management guidance only. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "a581cd80adfbad3325485b5c3f96661988724a6794e994658644450e85660fa4",
+      "language": "fr",
+      "claimText": "Le NIST décrit la confabulation comme un contenu généré faux ou erroné, présenté avec assurance. Synthèse pédagogique: La boucle responsable sépare clarté de la tâche, preuves disponibles, type d’affirmation, incertitude et action. On repère ce qui vient du dossier, ce qui exige une recherche ou un outil, ce qui relève de l’interprétation et ce qui doit rester sans réponse. Ici, « hallucination » désigne un contenu généré sans appui suffisant.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Confabulation: The production of conﬁdently stated but erroneous or false content (known colloquially as “hallucinations” or “fabrications”) by which users may be misled or deceived.",
+      "locator": "§2, risk 2 “Confabulation”",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "b88ba81fe78d4ec535b5864f620118b1a391fcff334354d30380c2e209e4ce32",
+      "language": "fr",
+      "claimText": "Le NIST recommande de mesurer et gérer les risques de l’IA générative, et OWASP classe l’agentivité excessive parmi les risques des applications fondées sur des LLM.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "this document provides a set of suggested actions to help organizations govern, map, measure, and manage these risks.",
+      "locator": "§1 Introduction",
+      "rationale": "NIST supports its stated GAI risk-management portion, but it does not establish the separate OWASP risk-category claim. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "d126f035de9dcba90c8a98e850c89987bd4d02bd3cfb776cb4f42e34e7e49fcb",
+      "language": "fr",
+      "claimText": "AutoGen prend en charge les conversations multi-agents ; le NIST traite la responsabilité et la supervision humaine comme des enjeux de gestion des risques liés à l’IA.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "NIST supports the governance/oversight portion, but this source does not establish the separate AutoGen or Claude Agent SDK capability claim. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "d8f7a92481e15635e789667e6b1ffffedd07e96c7069dc8dc6e0a83c282e66ec",
+      "language": "fr",
+      "claimText": "Les recommandations de gestion des risques du NIST comprennent la documentation des limites et le suivi des risques identifiés de l’IA générative. Synthèse pédagogique: Prompt clair ≠ réponse vraie. La preuve étaye l’affirmation ; la calibration ajuste le langage et l’action ; la responsabilité inclut vérification et abstention.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Ongoing monitoring and periodic review of the risk management process and its outcomes are planned, and organizational roles and responsibilities are clearly deﬁned, including determining the frequency of periodic review.",
+      "locator": "§3, GOVERN 1.5",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "e1ce1975d1c467735d2e3acae750ba96a8f85e212f6d0c3ea1a15ed51d166038",
+      "language": "fr",
+      "claimText": "Pour le contenu généré, le NIST recommande la vérification des sources et citations comme mesure de gestion des risques. Procédure pédagogique: Isoler le fait → retrouver l’origine → contrôler date et portée → recouper → vérifier l’appui → conclure avec mesure.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+      "locator": "§3, MS-2.5-003",
+      "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "e9a478c13c391aac258850d0982ad0d26a0b41306e4cf4a68c806425b8c733ea",
+      "language": "fr",
+      "claimText": "La spécification MCP comprend des recommandations d’autorisation, et le NIST considère supervision humaine et responsabilité comme des enjeux de gestion des risques.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "NIST supports the oversight/governance portion, but this source does not establish the MCP role or authorization statement. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "f7c2cacfe8c88d5fb278bcf5d5f64c40236d9602beed3ac745d6e6b9231dec19",
+      "language": "fr",
+      "claimText": "Le SDK Agent Claude prend en charge les sous-agents et le contrôle programmatique ; le NIST traite responsabilité et gouvernance comme des fonctions de gestion des risques liés à l’IA.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+      "locator": "§3, GOVERN 3.2",
+      "rationale": "NIST supports the governance/oversight portion, but this source does not establish the separate AutoGen or Claude Agent SDK capability claim. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+      "contextHash": "7885844dc685d7f9fac97be92ba200780131e239cbf173c25607879c986be28f",
+      "language": "en",
+      "claimText": "The Claude Agent SDK supports subagents and programmatic control; NIST treats accountability and governance as AI risk-management functions.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Subagents Spawn specialized agents for focused subtasks",
+      "locator": "Capabilities — Subagents",
+      "rationale": "The SDK source supports subagents and programmability, but it does not establish the separate NIST governance claim."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+      "contextHash": "9d07ee9109cc69295ed1393ecd54f74cfde2c2f4881216c71a533c7c233e30ef",
+      "language": "en",
+      "claimText": "The Claude Agent SDK documentation describes programmatic access to Claude Code workflows and their observable tool interactions.",
+      "verdict": "supported",
+      "sourceExcerpt": "The Agent SDK gives you the same tools, agent loop, and context management that power Claude Code, programmable in Python and TypeScript.",
+      "locator": "Agent SDK overview — opening description",
+      "rationale": "The documentation directly describes Claude Code tools and agent-loop capabilities as programmable through the SDK."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+      "contextHash": "d8c9d602fbd227037651c7de8ebf17e2374571aac2388074331297ce047ad549",
+      "language": "en",
+      "claimText": "The Claude Agent SDK exposes hooks around agent execution that applications can use to observe or control events.",
+      "verdict": "supported",
+      "sourceExcerpt": "Hooks Run custom code at key points in the agent lifecycle",
+      "locator": "Capabilities table — Hooks",
+      "rationale": "The overview directly states that hooks run custom code at lifecycle points, supporting programmatic observation/control of execution events."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+      "contextHash": "de576a877c6f83c8cb6363d90fead00d7cba234845848ffbc867e7dee7e0576b",
+      "language": "en",
+      "claimText": "The Claude Agent SDK documentation describes building agents with Claude Code capabilities, tools, and programmatic control.",
+      "verdict": "supported",
+      "sourceExcerpt": "The Agent SDK gives you the same tools, agent loop, and context management that power Claude Code, programmable in Python and TypeScript.",
+      "locator": "Agent SDK overview — opening description",
+      "rationale": "The documentation directly describes Claude Code tools and agent-loop capabilities as programmable through the SDK."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+      "contextHash": "32d5c31fc1211b3d22dd082947fcc4c6d1115b7b503e57f57ea6e68abcbe3000",
+      "language": "fr",
+      "claimText": "La documentation du SDK Agent Claude décrit l’accès programmatique aux flux Claude Code et à leurs interactions d’outils observables.",
+      "verdict": "supported",
+      "sourceExcerpt": "The Agent SDK gives you the same tools, agent loop, and context management that power Claude Code, programmable in Python and TypeScript.",
+      "locator": "Agent SDK overview — opening description",
+      "rationale": "The documentation directly describes Claude Code tools and agent-loop capabilities as programmable through the SDK. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+      "contextHash": "460b43911e5352840afd41ba1714cf329182ce38ddf6608b6a8a8f56bc9f6921",
+      "language": "fr",
+      "claimText": "Le SDK Agent Claude expose des hooks autour de l’exécution que les applications peuvent utiliser pour observer ou contrôler des événements.",
+      "verdict": "supported",
+      "sourceExcerpt": "Hooks Run custom code at key points in the agent lifecycle",
+      "locator": "Capabilities table — Hooks",
+      "rationale": "The overview directly states that hooks run custom code at lifecycle points, supporting programmatic observation/control of execution events. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+      "contextHash": "673ec9498f46ea379e517c3624346024a09f8a512156c6af093652775b77fd40",
+      "language": "fr",
+      "claimText": "La documentation du SDK Agent Claude décrit la création d’agents avec les capacités de Claude Code, des outils et un contrôle programmatique.",
+      "verdict": "supported",
+      "sourceExcerpt": "The Agent SDK gives you the same tools, agent loop, and context management that power Claude Code, programmable in Python and TypeScript.",
+      "locator": "Agent SDK overview — opening description",
+      "rationale": "The documentation directly describes Claude Code tools and agent-loop capabilities as programmable through the SDK. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+      "contextHash": "f7c2cacfe8c88d5fb278bcf5d5f64c40236d9602beed3ac745d6e6b9231dec19",
+      "language": "fr",
+      "claimText": "Le SDK Agent Claude prend en charge les sous-agents et le contrôle programmatique ; le NIST traite responsabilité et gouvernance comme des fonctions de gestion des risques liés à l’IA.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Subagents Spawn specialized agents for focused subtasks",
+      "locator": "Capabilities — Subagents",
+      "rationale": "The SDK source supports subagents and programmability, but it does not establish the separate NIST governance claim. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2201.11903",
+      "contextHash": "12b91ee2aa0e3ffbdcefb95b04127ff2d2c6999deef0db4a271c6cade1d7af2e",
+      "language": "en",
+      "claimText": "Chain-of-thought, Tree of Thoughts, and Anthropic’s prompt-engineering guidance describe prompting configurations whose effects can be evaluated on tasks.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Experiments on three large language models show that chain-of-thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks.",
+      "locator": "Abstract; search phrase “improves performance”",
+      "rationale": "The paper directly supports the chain-of-thought performance portion, but not the separate Tree of Thoughts, Anthropic-guidance, faithfulness, or external-verification proposition in the compound claim."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2201.11903",
+      "contextHash": "43b21801a1d3dfba8dba55e503b51cb400d88eda206f324b6c2831e591a725ff",
+      "language": "en",
+      "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, but agreement among generated answers is not itself external verification.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Experiments on three large language models show that chain-of-thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks.",
+      "locator": "Abstract; search phrase “improves performance”",
+      "rationale": "The paper directly supports the chain-of-thought performance portion, but not the separate Tree of Thoughts, Anthropic-guidance, faithfulness, or external-verification proposition in the compound claim."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2201.11903",
+      "contextHash": "afa8757609e90626d221e35bc06d2cfce4636a00433415682b0b4d360a269ca3",
+      "language": "en",
+      "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, while generated reasoning can be unfaithful to the process that produced an answer.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Experiments on three large language models show that chain-of-thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks.",
+      "locator": "Abstract; search phrase “improves performance”",
+      "rationale": "The paper directly supports the chain-of-thought performance portion, but not the separate Tree of Thoughts, Anthropic-guidance, faithfulness, or external-verification proposition in the compound claim."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2201.11903",
+      "contextHash": "0dfb75a5c9104909bb3c05348037d5e1c46006270b334f37962aefb341f453a7",
+      "language": "fr",
+      "claimText": "Le prompting par chaîne de pensée peut améliorer certains benchmarks de raisonnement, tandis qu’un raisonnement généré peut être infidèle au processus ayant produit la réponse.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Experiments on three large language models show that chain-of-thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks.",
+      "locator": "Abstract; search phrase “improves performance”",
+      "rationale": "The paper directly supports the chain-of-thought performance portion, but not the separate Tree of Thoughts, Anthropic-guidance, faithfulness, or external-verification proposition in the compound claim. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2201.11903",
+      "contextHash": "5c6e00b4f7abf25e2fb5e3737e4b1dab673876485d4b58e48eb9d3a7d5d22060",
+      "language": "fr",
+      "claimText": "La chaîne de pensée, Tree of Thoughts et les recommandations d’Anthropic décrivent des configurations de prompting dont les effets peuvent être évalués sur des tâches.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Experiments on three large language models show that chain-of-thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks.",
+      "locator": "Abstract; search phrase “improves performance”",
+      "rationale": "The paper directly supports the chain-of-thought performance portion, but not the separate Tree of Thoughts, Anthropic-guidance, faithfulness, or external-verification proposition in the compound claim. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2201.11903",
+      "contextHash": "c556dc8003162f1c8f869676e80d1160f934e0ec591d9aa7d1658151bb2e3d5a",
+      "language": "fr",
+      "claimText": "Le prompting par chaîne de pensée peut améliorer les performances sur certains benchmarks de raisonnement, mais l’accord entre réponses générées ne constitue pas en soi une vérification externe.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Experiments on three large language models show that chain-of-thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks.",
+      "locator": "Abstract; search phrase “improves performance”",
+      "rationale": "The paper directly supports the chain-of-thought performance portion, but not the separate Tree of Thoughts, Anthropic-guidance, faithfulness, or external-verification proposition in the compound claim. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "contextHash": "a468e76ca611ee276ec4f42c239bf6deb1a595a1dee8102893159425dc538d8d",
+      "language": "en",
+      "claimText": "AI governance should be continuous across design, deployment, operation and retirement rather than a one-time approval. Evidence boundary: The lifecycle framing is grounded in the NIST AI RMF; specific review cadence is organisational. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "risk management efforts start with the Plan and Design function in the application context and are performed throughout the AI system lifecycle.",
+      "locator": "Figure 2 caption; §1 lifecycle framing",
+      "rationale": "The RMF directly supports continuous lifecycle risk management, but the exact design-to-retirement wording and one-time-approval contrast are course synthesis rather than a direct source statement."
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "contextHash": "e00addb376d99eaac4112062ed931fce9df79f29b2307180a15565f90b3f7a68",
+      "language": "en",
+      "claimText": "An AI incident process should define detection, triage, containment, communication, recovery and post-incident learning with named owners. Evidence boundary: NIST risk-management functions support governed response and learning; exact severity levels are authored operational policy. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management.",
+      "locator": "Table 4, MANAGE 4.1",
+      "rationale": "The RMF supports governed incident response, recovery, communication, and learning, but it does not prescribe the claim’s exact detection/triage/containment sequence or named-owner formulation."
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "contextHash": "e37448e0056fad8f6e084cf958c80cc9d2bf074fffb8052a861ed4c742d84e78",
+      "language": "en",
+      "claimText": "Testing examples should include the people likely to use the concept and should record who is missing. Evidence boundary: NIST frames representativeness and harmful bias as risks to manage; this is not a fairness guarantee. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Accuracy measurements should always be paired with clearly defined and realistic test sets – that are representative of conditions of expected use – and details about test methodology",
+      "locator": "§3.1.1 Valid and Reliable",
+      "rationale": "The RMF requires representative realistic test sets, but it does not directly require the exact course procedure of recording every missing user group."
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "contextHash": "a3425d9c23b3b8f72f683a9798ab5a131d1bb3230004addc2c25bd0202fc7db1",
+      "language": "fr",
+      "claimText": "Les exemples de test doivent inclure les personnes susceptibles d’utiliser le concept et consigner les publics absents. Limite des preuves : Le NIST présente la représentativité et les biais préjudiciables comme des risques à gérer ; ce n’est pas une garantie d’équité. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Accuracy measurements should always be paired with clearly defined and realistic test sets – that are representative of conditions of expected use – and details about test methodology",
+      "locator": "§3.1.1 Valid and Reliable",
+      "rationale": "The RMF requires representative realistic test sets, but it does not directly require the exact course procedure of recording every missing user group. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "contextHash": "a358bf24429f2a4e2bb1af617fd03e13ca96e5301a58d60e37e4ada9b8eff6eb",
+      "language": "fr",
+      "claimText": "La gouvernance de l’IA doit être continue, de la conception au retrait en passant par le déploiement et l’exploitation, plutôt qu’une validation ponctuelle. Limite des preuves : Le cadrage par cycle de vie vient du cadre NIST AI RMF ; la cadence précise des revues relève de l’organisation. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "risk management efforts start with the Plan and Design function in the application context and are performed throughout the AI system lifecycle.",
+      "locator": "Figure 2 caption; §1 lifecycle framing",
+      "rationale": "The RMF directly supports continuous lifecycle risk management, but the exact design-to-retirement wording and one-time-approval contrast are course synthesis rather than a direct source statement. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "contextHash": "dd2806d6ed69e2ca1b995259917bd96791e2f96f1b85c972ac1e7ab59ec6a90d",
+      "language": "fr",
+      "claimText": "Un processus d’incident IA doit définir la détection, le triage, le confinement, la communication, la reprise et le retour d’expérience, avec des responsables nommés. Limite des preuves : Les fonctions de gestion des risques du NIST soutiennent une réponse gouvernée et l’apprentissage ; les niveaux de gravité précis sont une politique opérationnelle rédigée. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management.",
+      "locator": "Table 4, MANAGE 4.1",
+      "rationale": "The RMF supports governed incident response, recovery, communication, and learning, but it does not prescribe the claim’s exact detection/triage/containment sequence or named-owner formulation. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2210.03629",
+      "contextHash": "d01dd39ca78634d5915e6af5acc6db203d0f5db1f3b771d07403a512d25a1847",
+      "language": "en",
+      "claimText": "ReAct interleaves reasoning traces, actions, and observations in order to combine language-model reasoning with interaction.",
+      "verdict": "supported",
+      "sourceExcerpt": "we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner",
+      "locator": "Abstract",
+      "rationale": "The abstract directly describes interleaving reasoning traces and task actions, with actions gathering information from external sources or environments."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2210.03629",
+      "contextHash": "ded7421d5021347b0d1a2d48075a5402d6302e0ed79a6245066acccde350d179",
+      "language": "en",
+      "claimText": "ReAct presents an approach that interleaves reasoning traces with task actions so that actions can obtain information from an external environment.",
+      "verdict": "supported",
+      "sourceExcerpt": "we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner",
+      "locator": "Abstract",
+      "rationale": "The abstract directly describes interleaving reasoning traces and task actions, with actions gathering information from external sources or environments."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2210.03629",
+      "contextHash": "28068a057631114f17980bb0039f73a54f5fea2cfa4d465820c3a6f7c410e785",
+      "language": "fr",
+      "claimText": "ReAct présente une méthode qui alterne traces de raisonnement et actions afin que celles-ci obtiennent des informations d’un environnement externe.",
+      "verdict": "supported",
+      "sourceExcerpt": "we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner",
+      "locator": "Abstract",
+      "rationale": "The abstract directly describes interleaving reasoning traces and task actions, with actions gathering information from external sources or environments. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2210.03629",
+      "contextHash": "56b8d694ab4af6d29b2f44eba6e03f63769e713693dd75ad86913647a9ea42d2",
+      "language": "fr",
+      "claimText": "ReAct alterne traces de raisonnement, actions et observations afin d’associer raisonnement du modèle et interaction.",
+      "verdict": "supported",
+      "sourceExcerpt": "we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner",
+      "locator": "Abstract",
+      "rationale": "The abstract directly describes interleaving reasoning traces and task actions, with actions gathering information from external sources or environments. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.10601",
+      "contextHash": "12b91ee2aa0e3ffbdcefb95b04127ff2d2c6999deef0db4a271c6cade1d7af2e",
+      "language": "en",
+      "claimText": "Chain-of-thought, Tree of Thoughts, and Anthropic’s prompt-engineering guidance describe prompting configurations whose effects can be evaluated on tasks.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "ToT allows LMs to perform deliberate decision making by considering multiple different reasoning paths and self-evaluating choices to decide the next course of action, as well as looking ahead or backtracking when necessary to make global choices.",
+      "locator": "Abstract",
+      "rationale": "The paper directly supports deliberate search over multiple reasoning paths, but not the separate AutoGen or Anthropic-guidance portions of the compound claim."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.10601",
+      "contextHash": "c379fe101f472a92ad646f216d31ee93ad8a58f311a4ef84e411cd189e3827ee",
+      "language": "en",
+      "claimText": "Tree of Thoughts explores deliberate search over multiple reasoning paths, and AutoGen describes multi-agent conversation workflows.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "ToT allows LMs to perform deliberate decision making by considering multiple different reasoning paths and self-evaluating choices to decide the next course of action, as well as looking ahead or backtracking when necessary to make global choices.",
+      "locator": "Abstract",
+      "rationale": "The paper directly supports deliberate search over multiple reasoning paths, but not the separate AutoGen or Anthropic-guidance portions of the compound claim."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.10601",
+      "contextHash": "5c6e00b4f7abf25e2fb5e3737e4b1dab673876485d4b58e48eb9d3a7d5d22060",
+      "language": "fr",
+      "claimText": "La chaîne de pensée, Tree of Thoughts et les recommandations d’Anthropic décrivent des configurations de prompting dont les effets peuvent être évalués sur des tâches.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "ToT allows LMs to perform deliberate decision making by considering multiple different reasoning paths and self-evaluating choices to decide the next course of action, as well as looking ahead or backtracking when necessary to make global choices.",
+      "locator": "Abstract",
+      "rationale": "The paper directly supports deliberate search over multiple reasoning paths, but not the separate AutoGen or Anthropic-guidance portions of the compound claim. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.10601",
+      "contextHash": "8be9909ed6ce49c74c96d1c5c8c16786221c76063749f6054d3d38d7573112cc",
+      "language": "fr",
+      "claimText": "Tree of Thoughts étudie une recherche délibérée parmi plusieurs chemins de raisonnement, et AutoGen décrit des flux de conversation multi-agents.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "ToT allows LMs to perform deliberate decision making by considering multiple different reasoning paths and self-evaluating choices to decide the next course of action, as well as looking ahead or backtracking when necessary to make global choices.",
+      "locator": "Abstract",
+      "rationale": "The paper directly supports deliberate search over multiple reasoning paths, but not the separate AutoGen or Anthropic-guidance portions of the compound claim. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "contextHash": "12b91ee2aa0e3ffbdcefb95b04127ff2d2c6999deef0db4a271c6cade1d7af2e",
+      "language": "en",
+      "claimText": "Chain-of-thought, Tree of Thoughts, and Anthropic’s prompt-engineering guidance describe prompting configurations whose effects can be evaluated on tasks.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "All prompting techniques (from clarity and examples to XML structuring, role prompting, thinking, and prompt chaining) are covered in Prompting best practices.",
+      "locator": "“How to prompt engineer”",
+      "rationale": "The page supports clarity/examples and empirically evaluated prompting, but it does not establish the separate chain-of-thought, Tree of Thoughts, or faithfulness-research claims."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "contextHash": "2165d71eb59c81b3726fe64b451538760ac45f181a08d59a0405ba489e6d2429",
+      "language": "en",
+      "claimText": "Anthropic’s prompt-engineering guidance discusses giving clear instructions and examples; faithfulness research cautions against treating generated reasoning as a faithful internal account.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "All prompting techniques (from clarity and examples to XML structuring, role prompting, thinking, and prompt chaining) are covered in Prompting best practices.",
+      "locator": "“How to prompt engineer”",
+      "rationale": "The page supports clarity/examples and empirically evaluated prompting, but it does not establish the separate chain-of-thought, Tree of Thoughts, or faithfulness-research claims."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "contextHash": "5c6e00b4f7abf25e2fb5e3737e4b1dab673876485d4b58e48eb9d3a7d5d22060",
+      "language": "fr",
+      "claimText": "La chaîne de pensée, Tree of Thoughts et les recommandations d’Anthropic décrivent des configurations de prompting dont les effets peuvent être évalués sur des tâches.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "All prompting techniques (from clarity and examples to XML structuring, role prompting, thinking, and prompt chaining) are covered in Prompting best practices.",
+      "locator": "“How to prompt engineer”",
+      "rationale": "The page supports clarity/examples and empirically evaluated prompting, but it does not establish the separate chain-of-thought, Tree of Thoughts, or faithfulness-research claims. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+      "contextHash": "ff8182ec3ba1d674da4753124e70d56c154ef698c5526c1937ed028de124b0d8",
+      "language": "fr",
+      "claimText": "Les recommandations d’Anthropic abordent les instructions claires et les exemples ; la recherche sur la fidélité met en garde contre l’assimilation d’un raisonnement généré à un compte rendu interne fidèle.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "All prompting techniques (from clarity and examples to XML structuring, role prompting, thinking, and prompt chaining) are covered in Prompting best practices.",
+      "locator": "“How to prompt engineer”",
+      "rationale": "The page supports clarity/examples and empirically evaluated prompting, but it does not establish the separate chain-of-thought, Tree of Thoughts, or faithfulness-research claims. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1706.03762",
+      "contextHash": "74f273764a63d6bf7c0a0713f6788a82e38652020ba2fffbe1e0e4e47cb87b5a",
+      "language": "en",
+      "claimText": "This session makes no corpus-size statistic. Evidence comes from explicit computational definitions and reproducible token/context/retrieval probes; no corpus statistic is needed. Transformer terminology follows Vaswani et al., , with the caveat that modern implementations vary.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "locator": "Abstract",
+      "rationale": "The paper supports the Transformer terminology, but cannot establish the course’s no-corpus-statistic statement, its probe methodology, or the caveat about later implementations."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1706.03762",
+      "contextHash": "d345bbce6d8040e32c959a9320c8bf2d30f422a4c350a11be7e6e70db92f61b9",
+      "language": "fr",
+      "claimText": "Cette session n’emploie aucune statistique de taille de corpus. Les preuves viennent de définitions calculatoires et de tests reproductibles token/contexte/recherche ; aucune statistique de corpus n’est nécessaire. Terminologie transformer : Vaswani et al., , avec variations modernes.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+      "locator": "Abstract",
+      "rationale": "The paper supports the Transformer terminology, but cannot establish the course’s no-corpus-statistic statement, its probe methodology, or the caveat about later implementations. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2204.14198",
+      "contextHash": "4dda8635eb099e5c38e80c59cb78733d65ad39eda31fe172ce1ce1a22b3db139",
+      "language": "en",
+      "claimText": "Flamingo interleaves visual inputs with text so a language model can condition generation on images and videos.",
+      "verdict": "supported",
+      "sourceExcerpt": "handle sequences of arbitrarily interleaved visual and textual data, and (iii) seamlessly ingest images or videos as inputs.",
+      "locator": "Abstract",
+      "rationale": "The paper directly states that Flamingo handles interleaved visual/text sequences and ingests images or videos."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2204.14198",
+      "contextHash": "f79aac25a0993a6c440e5700010d1124baf1028206a0699522ba962455382a56",
+      "language": "fr",
+      "claimText": "Flamingo intercale des entrées visuelles avec le texte afin qu’un modèle de langage conditionne sa génération sur des images et des vidéos.",
+      "verdict": "supported",
+      "sourceExcerpt": "handle sequences of arbitrarily interleaved visual and textual data, and (iii) seamlessly ingest images or videos as inputs.",
+      "locator": "Abstract",
+      "rationale": "The paper directly states that Flamingo handles interleaved visual/text sequences and ingests images or videos. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.05665",
+      "contextHash": "48f0f5cbb77b8af65a0dc181eb60c74c6015bbe1a387d38920b58da9dea92382",
+      "language": "en",
+      "claimText": "ImageBind demonstrates a shared embedding space across image, text, audio, depth, thermal and inertial data.",
+      "verdict": "supported",
+      "sourceExcerpt": "We present IMAGEBIND, an approach to learn a joint embedding across six different modalities - images, text, audio, depth, thermal, and IMU data.",
+      "locator": "Abstract",
+      "rationale": "The paper directly states a joint embedding across image, text, audio, depth, thermal, and IMU modalities."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.05665",
+      "contextHash": "35e503444fcde33032c98f82ab3111914ec26b79d2561d5985425db80fd0c06a",
+      "language": "fr",
+      "claimText": "ImageBind démontre un espace d’embedding partagé entre image, texte, audio, profondeur, thermique et données inertielles.",
+      "verdict": "supported",
+      "sourceExcerpt": "We present IMAGEBIND, an approach to learn a joint embedding across six different modalities - images, text, audio, depth, thermal, and IMU data.",
+      "locator": "Abstract",
+      "rationale": "The paper directly states a joint embedding across image, text, audio, depth, thermal, and IMU modalities. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2402.15391",
+      "contextHash": "995f7bdfad97e79ef4b284219fc5c9283afac446191338d42c077a040733f61d",
+      "language": "en",
+      "claimText": "Genie learns an action-controllable latent dynamics model from videos without action labels by inferring latent actions.",
+      "verdict": "supported",
+      "sourceExcerpt": "Genie enables users to act in the generated environments on a frame-by-frame basis despite training without any ground-truth action labels",
+      "locator": "Abstract",
+      "rationale": "The paper directly states action-controllable generation learned from unlabelled videos without ground-truth action labels."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2402.15391",
+      "contextHash": "33b31e9758b9cc520355927c1f8537d8d3616bf22eb8516234f6138bfd61c027",
+      "language": "fr",
+      "claimText": "Genie apprend à partir de vidéos un modèle de dynamique latente contrôlable par action, sans étiquettes d’action, en inférant des actions latentes.",
+      "verdict": "supported",
+      "sourceExcerpt": "Genie enables users to act in the generated environments on a frame-by-frame basis despite training without any ground-truth action labels",
+      "locator": "Abstract",
+      "rationale": "The paper directly states action-controllable generation learned from unlabelled videos without ground-truth action labels. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2506.20920",
+      "contextHash": "55e97c28508635328a9290a1b8b9ba0cba3c4d2b538e047eba4ad10e5cedd0a0",
+      "language": "en",
+      "claimText": "— multilingual pipeline: roughly 40% of extracted documents met the FineWeb English threshold; the remaining 60% was a starting multilingual pool, not a universal final language split.",
+      "verdict": "supported",
+      "sourceExcerpt": "Since approximately 40% of all documents met the FineWeb English language threshold, our starting point for FineWeb2 comprises the remaining 60% of all the text extracted from CommonCrawl content.",
+      "locator": "§4.1 Pipeline Overview",
+      "rationale": "The paper directly gives the approximately 40%/60% split and calls the 60% the starting point for FineWeb2, matching the stated boundary."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2506.20920",
+      "contextHash": "44327d411e1e693171158e211245ba8468d4fd75187adb4f20dc157082fcf13d",
+      "language": "fr",
+      "claimText": "— environ 40 % des documents extraits franchissaient le seuil anglais FineWeb ; les 60 % restants formaient un pool multilingue initial, pas une répartition universelle finale.",
+      "verdict": "supported",
+      "sourceExcerpt": "Since approximately 40% of all documents met the FineWeb English language threshold, our starting point for FineWeb2 comprises the remaining 60% of all the text extracted from CommonCrawl content.",
+      "locator": "§4.1 Pipeline Overview",
+      "rationale": "The paper directly gives the approximately 40%/60% split and calls the 60% the starting point for FineWeb2, matching the stated boundary. The French wording was checked semantically against the source; no human translation approval is claimed."
+    },
+    {
+      "sourceUrl": "https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai",
+      "contextHash": "2758f81238bdd50249681b8077ebb183eab3308ef095bcbcaf1e06aec089ac16",
+      "language": "en",
+      "claimText": "ENISA presents a three-layer framework—cybersecurity foundations, AI-specific cybersecurity and sector-specific cybersecurity for AI—to guide stakeholders in securing AI systems, operations and processes. Evidence boundary: The cited ENISA publication directly supports this layered framework and its stated scope; the incident runbook and operational controls below are authored course recommendations. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "The framework consists of three layers (cybersecurity foundations, AI-specific cybersecurity and sector-specific cybersecurity for AI) and aims to provide a step-by-step approach on following good cybersecurity practices in order to build trustworthiness in their AI activities.",
+      "locator": "Publication summary",
+      "rationale": "ENISA directly supports the three-layer framework and its scope; the assertions about downstream course runbooks and authored thresholds are not statements made by ENISA."
+    },
+    {
+      "sourceUrl": "https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai",
+      "contextHash": "9c2e617bd247742c2f27fa692085c9965f84a766febbd258ac417ae0e30d4a9c",
+      "language": "fr",
+      "claimText": "L’ENISA présente un cadre à trois couches — fondements de cybersécurité, cybersécurité propre à l’IA et cybersécurité sectorielle de l’IA — pour guider la sécurisation des systèmes, opérations et processus d’IA. Limite des preuves : La publication de l’ENISA citée étaye directement ce cadre en couches et son périmètre annoncé ; la procédure d’incident et les contrôles opérationnels ci-dessous sont des recommandations rédigées pour le cours. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "The framework consists of three layers (cybersecurity foundations, AI-specific cybersecurity and sector-specific cybersecurity for AI) and aims to provide a step-by-step approach on following good cybersecurity practices in order to build trustworthiness in their AI activities.",
+      "locator": "Publication summary",
+      "rationale": "ENISA directly supports the three-layer framework and its scope; the assertions about downstream course runbooks and authored thresholds are not statements made by ENISA. The French wording was checked semantically against the source; no human translation approval is claimed."
+    }
+  ]
+}

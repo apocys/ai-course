@@ -1,0 +1,992 @@
+{
+  "schema": "course-entailment-review-batch/v1",
+  "batchId": 3,
+  "reviewerType": "independent-agent",
+  "reviewBoundary": {
+    "selection": "Every exact sourceUrl+contextHash unit whose source URL is assigned to batch 3 in /tmp/course-review-batches.json.",
+    "evidence": "Repository source snapshots; for arXiv sources, /tmp/course-source-fulltext/<evidence.key>.txt.",
+    "standard": "supported only where retrieved source text directly entails the material claim; compound claims receive partial support when only a material portion is entailed; French claims were checked semantically against the same source without asserting human translation approval."
+  },
+  "entries": [
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "0de74a69cbdcd61ffbd0d2d35f6c22ee0d7f7d25bf5d3a994d009a6d717b9fc4",
+      "language": "en",
+      "claimText": "NIST notes that measurement results depend on context and that evaluations can have limitations.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "50de7e2200caee2fb4dbdc065a614ee3398e46993641a673eb2625285764faf2",
+      "language": "en",
+      "claimText": "NIST guidance treats context, limitations, and changing risk conditions as matters for ongoing evaluation and monitoring. Design recommendation: A scientific instrument has controlled specimens and calibration standards. Production language systems face open-world questions, changing sources, adversarial content, and subjective labels.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "5edd42aaed0063eba68da7ef55926f207d83dbfa8d42947f07832cadc0b1eadf",
+      "language": "en",
+      "claimText": "The NIST AI RMF supports documented, repeatable measurement and ongoing monitoring.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "6aa6070b72cd9da3d1569421754da0bbf5298020ac3037b6137cc30c6187c2d0",
+      "language": "en",
+      "claimText": "The NIST AI RMF emphasizes measuring, documenting, and monitoring risks.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "cc109b95b80322b9e47843adb3487e994d6273bb6c65f321f2e9907343c4234f",
+      "language": "en",
+      "claimText": "The NIST AI RMF calls for measurement approaches that are documented and appropriate to their context of use. Design recommendation: Weather outcomes are often well-defined. Open-ended answers need explicit scoring rules and may contain several claims with different uncertainty.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "ceb1b1821b32b133a4e51c00737cbfae899d2e398a57372e55ca394cb67acbff",
+      "language": "en",
+      "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "d7794179d963d600165ee2a292fa7f7e9730229b086c53bde4f34bd609f1ede1",
+      "language": "en",
+      "claimText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "fc0603bb5afc72a57e1bf61eec5032be8e70e3e8927f57883a831bc20917b9fd",
+      "language": "en",
+      "claimText": "NIST supports documented measurement and monitoring, while W3C PROV supports recording derivation across entities, activities, and agents. Design recommendation: Layer separation enables targeted tests, least privilege, reproducibility of inputs, rollback, and diagnosis under model or corpus change.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "02e7a6db1728682259081f6067d9edd4c388c04124c577acb0ec70ed0e141f9e",
+      "language": "fr",
+      "claimText": "Le NIST indique que les résultats de mesure dépendent du contexte et que les évaluations peuvent avoir des limites. Synthèse pédagogique: Les critères de langue sont moins nets que des contrôles mécaniques. Les annotateurs divergent, le jeu vieillit et le gain de benchmark ne se transfère pas toujours.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "548f854b3802ce2009941e456913e926ca8a03831cd21100e12c5cea180b7ea6",
+      "language": "fr",
+      "claimText": "Les recommandations du NIST traitent le contexte, les limites et l’évolution des conditions de risque comme des objets d’évaluation et de suivi continus. Recommandation de conception: Un instrument de laboratoire travaille dans un cadre contrôlé. En production, questions ouvertes, sources mouvantes, contenu hostile et labels discutables compliquent la mesure.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "54c4f186cec499028000b358e171056aa4c15659a38ade8b57a334490cd0535c",
+      "language": "fr",
+      "claimText": "Le cadre AI RMF du NIST met l’accent sur la mesure, la documentation et le suivi des risques. Synthèse pédagogique: Employer plusieurs dimensions diagnostiques plutôt qu’un score unique indifférencié. Une moyenne masque l’origine des fautes ; l’évaluation doit situer l’échec : entrée ambiguë, récupération, sélection des preuves, génération, citation ou évaluateur.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "6cfec23c543efa1de255ade78590bd1ed1eddb1aa6e2f8dc2b7e73d57fa4c544",
+      "language": "fr",
+      "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "979dc65e45e0872a0c297cd0d3dbfbb0f97ea3e26c88781b48abe37ff7e36e21",
+      "language": "fr",
+      "claimText": "Le NIST soutient une mesure et un suivi documentés, tandis que W3C PROV permet d’enregistrer la dérivation entre entités, activités et agents. Recommandation de conception: Cette séparation permet tests ciblés, moindre privilège, reconstruction des entrées, retour arrière et diagnostic lors d’un changement de modèle ou de corpus.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "99011f36ef4dd94937fd30019644e501ca6c5030246de12352d6fa67f276e400",
+      "language": "fr",
+      "claimText": "Le cadre AI RMF du NIST soutient une mesure documentée et répétable ainsi qu’un suivi continu. Synthèse pédagogique: Cas versionnés + étiquettes explicites + métriques séparées + segments + traces = diagnostic plutôt que score décoratif.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "9ef1ec353001e9f8f0b88dca7cda5075119b95626a31ea8f08d4006c85b4dbef",
+      "language": "fr",
+      "claimText": "PROV soutient les traces de filiation, le NIST soutient l’évaluation documentée, et ALCE soutient les contrôles de citation au niveau des affirmations. Recommandation de conception: La vérité est une propriété d’architecture : qualité des preuves, génération contrôlée, portes de politique, provenance et évaluation continue.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "ad5a3a3a597918d1ee3f1f3ec5229b676adee5f2890247bd6606805743ef466a",
+      "language": "fr",
+      "claimText": "Le cadre AI RMF du NIST demande des méthodes de mesure documentées et adaptées à leur contexte d’usage. Recommandation de conception: La pluie fournit un événement bien défini. Une réponse ouverte contient plusieurs affirmations et exige une règle de notation explicite.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "c604eb672d27edd0daad30c75ab03c5b31b061666bf4e2c815a3f06884daff0c",
+      "language": "fr",
+      "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation. Recommandation de conception: Séparer plan de preuve (connecteurs, analyse, métadonnées, droits, index, recherche, reclassement), plan de génération (contexte, plan des affirmations, réponse, citations), plan de politique (fraîcheur, autorité, conflit, risque, abstention) et plan évaluation/observabilité (traces, manifestes de versions, contrôles affirmation-preuve, suites hors ligne, surveillance). La provenance relie entités, activités et agents. Pour un impact élevé sans preuve, la porte reste fermée.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Captured landing page, “Overview of the AI RMF” (snapshot lines 151–179)",
+      "rationale": "The captured landing page states only the framework’s high-level purpose and links the profile; it does not contain the claimed measurement, context, monitoring, or architecture details. Topic similarity is insufficient."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "51622d03fe80f3f0eff0f7dbe0b346982e04fbb702cc471eb0957f1043fef5d2",
+      "language": "en",
+      "claimText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations. Design recommendation: For each atomic claim, check citation presence, resolvability, source authority and freshness, entailment, completeness, and conflict handling. For tools, preserve request, validated arguments, result or error, timestamp, and permissions. Diagnose no evidence, wrong evidence, corrupted tool output, synthesis error, citation mismatch, or unjustified confidence.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "a50f0ccf703607b9fe016655250e224a1c255e2215962847063e39d8429ac25a",
+      "language": "en",
+      "claimText": "W3C PROV represents provenance as information about entities, activities, and agents involved in producing a resource. Design recommendation: A tracking system proves custody events, not that the parcel contents are correct. Likewise provenance proves a chain, not truth by itself.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "b1bd868e22daf8fe4b79347a0ed06a4ed11864b757833d7f7dbb40157f99667c",
+      "language": "en",
+      "claimText": "Citation precision and citation recall are distinct checks, and provenance records derivation relationships. Design recommendation: Presence ≠ resolution ≠ entailment ≠ completeness. Preserve tool errors, provenance, and calibrated fallback behavior.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "ceb1b1821b32b133a4e51c00737cbfae899d2e398a57372e55ca394cb67acbff",
+      "language": "en",
+      "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "fc0603bb5afc72a57e1bf61eec5032be8e70e3e8927f57883a831bc20917b9fd",
+      "language": "en",
+      "claimText": "NIST supports documented measurement and monitoring, while W3C PROV supports recording derivation across entities, activities, and agents. Design recommendation: Layer separation enables targeted tests, least privilege, reproducibility of inputs, rollback, and diagnosis under model or corpus change.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "5d00e18688f097b2885f753b2fae409f3535594a1808a3d3a38316f1fd6cb29f",
+      "language": "fr",
+      "claimText": "W3C PROV représente la provenance par des informations sur les entités, activités et agents impliqués dans la production d’une ressource. Recommandation de conception: Le suivi prouve des étapes de transport, pas le contenu réel. De même, la provenance établit une chaîne, pas la vérité à elle seule.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "979dc65e45e0872a0c297cd0d3dbfbb0f97ea3e26c88781b48abe37ff7e36e21",
+      "language": "fr",
+      "claimText": "Le NIST soutient une mesure et un suivi documentés, tandis que W3C PROV permet d’enregistrer la dérivation entre entités, activités et agents. Recommandation de conception: Cette séparation permet tests ciblés, moindre privilège, reconstruction des entrées, retour arrière et diagnostic lors d’un changement de modèle ou de corpus.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "9da8bc7ddf15e60e4bdfa1aceecd076b75f3e938f94f604ec0e972670e024bb1",
+      "language": "fr",
+      "claimText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation. Recommandation de conception: Présence ≠ résolution ≠ implication ≠ complétude. Conserver erreurs d’outil, provenance et comportement de repli calibré.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "9ef1ec353001e9f8f0b88dca7cda5075119b95626a31ea8f08d4006c85b4dbef",
+      "language": "fr",
+      "claimText": "PROV soutient les traces de filiation, le NIST soutient l’évaluation documentée, et ALCE soutient les contrôles de citation au niveau des affirmations. Recommandation de conception: La vérité est une propriété d’architecture : qualité des preuves, génération contrôlée, portes de politique, provenance et évaluation continue.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "c553d880e5eb751dac3c9036b767b7c0b311ee191510efca093c6c45e3c096d9",
+      "language": "fr",
+      "claimText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations. Recommandation de conception: Pour chaque affirmation atomique : présence de citation, résolution, autorité et fraîcheur, implication, complétude et gestion des conflits. Pour un outil : garder requête, paramètres validés, résultat ou erreur, heure et permissions. Le diagnostic distingue absence de preuve, mauvaise preuve, sortie d’outil corrompue, erreur de synthèse, citation décalée ou confiance excessive.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "c604eb672d27edd0daad30c75ab03c5b31b061666bf4e2c815a3f06884daff0c",
+      "language": "fr",
+      "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation. Recommandation de conception: Séparer plan de preuve (connecteurs, analyse, métadonnées, droits, index, recherche, reclassement), plan de génération (contexte, plan des affirmations, réponse, citations), plan de politique (fraîcheur, autorité, conflit, risque, abstention) et plan évaluation/observabilité (traces, manifestes de versions, contrôles affirmation-preuve, suites hors ligne, surveillance). La provenance relie entités, activités et agents. Pour un impact élevé sans preuve, la porte reste fermée.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+      "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+      "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "53857f1e2756e32a053edcad2c946a80b51256c4cb48b8c958e11f83cd901a52",
+      "language": "en",
+      "claimText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval. Design recommendation: Offline ingestion parses documents, preserves metadata, chunks content, computes retrieval representations, and builds an index. Online, the system forms a query, retrieves top-k candidates, may apply filters or reranking, assembles context, generates under evidence instructions, and emits resolvable citations. Evaluate retrieval recall before blaming generation.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+      "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+      "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+      "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+      "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "cdc1fc2c8b4b32f1ee3ec808aef5fea36eaf60237c58120779032ed140a572a8",
+      "language": "en",
+      "claimText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics. Design recommendation: Ingest → index → query → retrieve → rerank → compose context → generate → cite. Measure each boundary independently.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+      "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+      "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "cee93a39679a3ca5272bf32c3baea95f281c681753abfc315a5a5cc8d87190a5",
+      "language": "en",
+      "claimText": "In the RAG architecture, generation is conditioned on retrieved passages; retrieval does not itself verify every generated claim. Design recommendation: Open-book does not guarantee the right page, correct interpretation, or truthful synthesis. Retrieved text can be stale, malicious, contradictory, or insufficient.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+      "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+      "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "e0b89cc62ff807bea47962f9d6b8c31198d270bc79ff86adccde1b013a57876c",
+      "language": "en",
+      "claimText": "Lewis et al. report that retrieval-augmented generation can improve performance on knowledge-intensive tasks. Design recommendation: RAG can provide current, private, or domain evidence without changing model weights, but every stage adds failure modes and security boundaries.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+      "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+      "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "035792a8c471ec0b8dd6f7230f02ee1f9918105437a87ce44a475c33e6229ada",
+      "language": "fr",
+      "claimText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k. Recommandation de conception: Hors ligne : analyser les documents, préserver les métadonnées, découper, calculer les représentations et bâtir l’index. À la requête : former la recherche, récupérer les candidats top-k, filtrer ou reclasser, assembler le contexte, générer sous contrainte de preuve et produire des citations résolubles. Mesurer le rappel avant d’accuser la génération.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+      "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+      "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "80fdea48711bc18a9f2750d201c76752e2555bc42f990222262a26d856ed0849",
+      "language": "fr",
+      "claimText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k. Recommandation de conception: Ingérer → indexer → rechercher → récupérer → reclasser → composer → générer → citer. Tester chaque frontière.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+      "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+      "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "85e7cee1caed3f8663ff2e58cd9abe285bf0e0eb4af6cdef81fb8acd67f294e8",
+      "language": "fr",
+      "claimText": "Lewis et ses coauteurs rapportent que la génération augmentée par recherche peut améliorer les performances sur des tâches intensives en connaissances. Recommandation de conception: Le RAG apporte des données récentes, privées ou spécialisées sans modifier les poids, mais chaque étape ajoute des pannes et des frontières de sécurité.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+      "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+      "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "c604eb672d27edd0daad30c75ab03c5b31b061666bf4e2c815a3f06884daff0c",
+      "language": "fr",
+      "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation. Recommandation de conception: Séparer plan de preuve (connecteurs, analyse, métadonnées, droits, index, recherche, reclassement), plan de génération (contexte, plan des affirmations, réponse, citations), plan de politique (fraîcheur, autorité, conflit, risque, abstention) et plan évaluation/observabilité (traces, manifestes de versions, contrôles affirmation-preuve, suites hors ligne, surveillance). La provenance relie entités, activités et agents. Pour un impact élevé sans preuve, la porte reste fermée.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+      "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+      "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "e075af89676dbc6f820df486952d2e1c5155d4ec1968bff4fafce9214ad9a8e9",
+      "language": "fr",
+      "claimText": "Dans l’architecture RAG, la génération est conditionnée par les passages récupérés ; la recherche ne vérifie pas à elle seule chaque affirmation générée. Recommandation de conception: Livre ouvert ne signifie ni bonne page ni bonne interprétation. Un passage peut être périmé, malveillant, contradictoire ou insuffisant.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+      "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+      "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "2165d71eb59c81b3726fe64b451538760ac45f181a08d59a0405ba489e6d2429",
+      "language": "en",
+      "claimText": "Anthropic’s prompt-engineering guidance discusses giving clear instructions and examples; faithfulness research cautions against treating generated reasoning as a faithful internal account.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+      "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+      "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "40e4faae17be359a0cbc950bfe6c87fd958ed868f95eec197d082f6d7a5bf786",
+      "language": "en",
+      "claimText": "Reflexion uses linguistic feedback and reflection to reinforce an agent, while faithfulness research shows that generated reasoning is not necessarily an independent account of answer production.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+      "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+      "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "43b21801a1d3dfba8dba55e503b51cb400d88eda206f324b6c2831e591a725ff",
+      "language": "en",
+      "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, but agreement among generated answers is not itself external verification.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+      "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+      "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "afa8757609e90626d221e35bc06d2cfce4636a00433415682b0b4d360a269ca3",
+      "language": "en",
+      "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, while generated reasoning can be unfaithful to the process that produced an answer.",
+      "verdict": "supported",
+      "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+      "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+      "rationale": "The paper directly states both that chain-of-thought can improve task performance and that generated explanations can systematically misrepresent the reasons for a prediction."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "f5ece0f216d006771fb300740cd77224b3a3b6c046f49ddb6321504a10f4591c",
+      "language": "en",
+      "claimText": "NIST describes human oversight as a consideration in AI risk management; the cited faithfulness research does not establish generated reasoning as a faithful internal account.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+      "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+      "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "0dfb75a5c9104909bb3c05348037d5e1c46006270b334f37962aefb341f453a7",
+      "language": "fr",
+      "claimText": "Le prompting par chaîne de pensée peut améliorer certains benchmarks de raisonnement, tandis qu’un raisonnement généré peut être infidèle au processus ayant produit la réponse.",
+      "verdict": "supported",
+      "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+      "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+      "rationale": "The paper directly states both that chain-of-thought can improve task performance and that generated explanations can systematically misrepresent the reasons for a prediction."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "3d64ed7dcd8ed79d1e9500b53c88892529b973dc985b79a3c24227f158a097de",
+      "language": "fr",
+      "claimText": "Reflexion utilise un retour linguistique pour renforcer un agent, tandis que la recherche sur la fidélité montre qu’un raisonnement généré n’est pas nécessairement un compte rendu indépendant de la production de la réponse.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+      "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+      "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "562c4838eaaf48df3448eafb757d4cfce2e3688ee1a6728981d158bae2811076",
+      "language": "fr",
+      "claimText": "Le NIST présente la supervision humaine comme un élément de la gestion des risques liés à l’IA ; la recherche citée sur la fidélité n’établit pas qu’un raisonnement généré soit un compte rendu interne fidèle.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+      "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+      "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "c556dc8003162f1c8f869676e80d1160f934e0ec591d9aa7d1658151bb2e3d5a",
+      "language": "fr",
+      "claimText": "Le prompting par chaîne de pensée peut améliorer les performances sur certains benchmarks de raisonnement, mais l’accord entre réponses générées ne constitue pas en soi une vérification externe.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+      "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+      "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "ff8182ec3ba1d674da4753124e70d56c154ef698c5526c1937ed028de124b0d8",
+      "language": "fr",
+      "claimText": "Les recommandations d’Anthropic abordent les instructions claires et les exemples ; la recherche sur la fidélité met en garde contre l’assimilation d’un raisonnement généré à un compte rendu interne fidèle.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+      "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+      "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "1194d6111f773041d93a4bfe49fb9b8967c7e8ec80d02602f07075eaa7a928f2",
+      "language": "en",
+      "claimText": "Anthropic’s evaluation guidance says evaluations should be specific to the task and designed around measurable criteria.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+      "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+      "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "529daa0b3fa7064d50c33d8ac9fec745acad2e752b5380d0f454bfdc5b7c9d2c",
+      "language": "en",
+      "claimText": "Anthropic recommends evaluations tied to task-specific success criteria and representative examples.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+      "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+      "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "aeba3c58b792655d0f15dfc688f759b194f34e71725d3972d50279d9ebfd95bd",
+      "language": "en",
+      "claimText": "Anthropic’s evaluation guidance recommends clear, measurable criteria and evaluations that reflect the intended task.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+      "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+      "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "ca960d900e6cc8b077801f5e3686ea2b266d8b3180aa792f49672262adcf5e44",
+      "language": "en",
+      "claimText": "Anthropic recommends defining task-specific success criteria and building evaluations that measure them.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+      "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+      "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "ef233906373bde30e38bd234a0b0db45e34eb7d502a11a0aeabf8ceada5005ae",
+      "language": "en",
+      "claimText": "Anthropic’s evaluation guidance recommends task-relevant evaluations and examining failure modes rather than relying only on impressions from a demonstration.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+      "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+      "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "1dd67fe2e5698f25f3e181a168dce304aa0ba737ef4f9443d3b8205ba02f7a65",
+      "language": "fr",
+      "claimText": "Les recommandations d’Anthropic préconisent des critères clairs et mesurables ainsi que des évaluations représentatives de la tâche visée.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+      "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+      "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "6361f14083783afcddc62704f1a1b990790cbfe9ab497e3982456d0442d5b682",
+      "language": "fr",
+      "claimText": "Les recommandations d’Anthropic sur l’évaluation préconisent des évaluations adaptées à la tâche et l’examen des modes d’échec plutôt que de simples impressions tirées d’une démonstration.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+      "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+      "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "67d0bee2a35420dfd5536c2c6012d24fe6fc3cf0fc1de2176076175fae154ad7",
+      "language": "fr",
+      "claimText": "Anthropic recommande des évaluations liées à des critères de réussite propres à la tâche et à des exemples représentatifs.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+      "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+      "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "8f3e42ee83840da01ae51ebd98d77ada4a50907f1945abc0385381c55d75fa7d",
+      "language": "fr",
+      "claimText": "Anthropic recommande de définir des critères de réussite propres à la tâche et de construire des évaluations qui les mesurent.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+      "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+      "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "9469db6180a07a5059d3b6d5b829fca3ae45d4905bc20a71cab7a4a74e910709",
+      "language": "fr",
+      "claimText": "Les recommandations d’Anthropic indiquent que les évaluations doivent être propres à la tâche et conçues autour de critères mesurables.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+      "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+      "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1705.08500",
+      "contextHash": "3c00583ddcfdf86ba75c3f20a3a9b39edbce59a1cc25f9bae923bfac3de343dc",
+      "language": "en",
+      "claimText": "Selective-classification results characterize a trade-off between coverage and risk on the evaluated distribution. Design recommendation: A decision threshold should reflect error costs and downstream review, not a universal confidence number. Calibration can drift by domain, language, subgroup, or time.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage.",
+      "locator": "Abstract / §1, PDF p.1–2 (full text lines 16–38, 50–82)",
+      "rationale": "The paper directly supports selective prediction as a risk–coverage trade-off and thresholded abstention. It does not support the added calibration/ECE/Brier claims, domain-drift claims, or all authored threshold recommendations."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1705.08500",
+      "contextHash": "3c79b349d708c790d63f87af14d2731d117dd76422dcd42c4fb307010ec4e145",
+      "language": "en",
+      "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage. Design recommendation: Accuracy is not calibration. Reliability compares confidence with outcomes; selective policies trade coverage for risk; thresholds depend on context.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage.",
+      "locator": "Abstract / §1, PDF p.1–2 (full text lines 16–38, 50–82)",
+      "rationale": "The paper directly supports selective prediction as a risk–coverage trade-off and thresholded abstention. It does not support the added calibration/ECE/Brier claims, domain-drift claims, or all authored threshold recommendations."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1705.08500",
+      "contextHash": "b768d23350b43f86387c01708f4250d3befc8950d5a20ac1acfe44d18ffb22f0",
+      "language": "en",
+      "claimText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases. Design recommendation: Calibration is a population property: group predictions by stated confidence and compare average confidence with observed correctness. Reliability diagrams, Brier score, and expected calibration error summarize different aspects. Selective answering adds a threshold or policy: answer some cases and abstain on others, then measure coverage and risk. Verbal confidence is not automatically a probability estimate.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage.",
+      "locator": "Abstract / §1, PDF p.1–2 (full text lines 16–38, 50–82)",
+      "rationale": "The paper directly supports selective prediction as a risk–coverage trade-off and thresholded abstention. It does not support the added calibration/ECE/Brier claims, domain-drift claims, or all authored threshold recommendations."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1705.08500",
+      "contextHash": "134c8eb0a67168321409ed4f7991a1ac7fdbcb806d3608e9b1724f4a95714133",
+      "language": "fr",
+      "claimText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas. Recommandation de conception: La calibration se mesure sur une population : regrouper les prédictions par confiance, puis comparer confiance moyenne et exactitude observée. Diagramme de fiabilité, score de Brier et erreur de calibration attendue éclairent des aspects différents. Une politique sélective ajoute un seuil d’abstention et mesure couverture et risque. Une formule comme « je suis assez sûr » n’est pas automatiquement une probabilité.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage.",
+      "locator": "Abstract / §1, PDF p.1–2 (full text lines 16–38, 50–82)",
+      "rationale": "The paper directly supports selective prediction as a risk–coverage trade-off and thresholded abstention. It does not support the added calibration/ECE/Brier claims, domain-drift claims, or all authored threshold recommendations."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1705.08500",
+      "contextHash": "8e7fde98640ef6389567249568349e6a5069bd894b10fa0429031945c2be833c",
+      "language": "fr",
+      "claimText": "Les résultats de classification sélective caractérisent un compromis entre couverture et risque sur la distribution évaluée. Recommandation de conception: Le seuil dépend du coût de l’erreur et de la capacité de relecture. La calibration peut dériver selon domaine, langue, groupe ou période.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage.",
+      "locator": "Abstract / §1, PDF p.1–2 (full text lines 16–38, 50–82)",
+      "rationale": "The paper directly supports selective prediction as a risk–coverage trade-off and thresholded abstention. It does not support the added calibration/ECE/Brier claims, domain-drift claims, or all authored threshold recommendations."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1705.08500",
+      "contextHash": "f6aa12ef709ec8f8aba189093e5d8e8f396d87965f3f53f871af8e216b009583",
+      "language": "fr",
+      "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture. Recommandation de conception: Exactitude et calibration diffèrent. La fiabilité relie confiance et résultats ; l’abstention échange couverture contre risque ; le contexte fixe le seuil.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage.",
+      "locator": "Abstract / §1, PDF p.1–2 (full text lines 16–38, 50–82)",
+      "rationale": "The paper directly supports selective prediction as a risk–coverage trade-off and thresholded abstention. It does not support the added calibration/ECE/Brier claims, domain-drift claims, or all authored threshold recommendations."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "contextHash": "56c69ee1cce13fae58e0b6a8f4d32fd5e5fb2fa3fd9514adbecddf2010e0450d",
+      "language": "en",
+      "claimText": "Anthropic’s tool-use protocol has Claude emit a named tool request with structured input, after which application code executes the tool and returns a tool result.",
+      "verdict": "supported",
+      "sourceExcerpt": "It then returns a structured call that your application executes (client tools) or that Anthropic executes (server tools).",
+      "locator": "“Tool use with Claude” / “How tool use works” (snapshot lines 216–219, 272–316)",
+      "rationale": "The documentation directly describes Claude returning a structured named tool call, application-side execution for client tools, and returning a tool_result."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "contextHash": "7f50b3e34099cba36360c9bb1040392d1d931d90e4ece746c0086ca2c4ed7eb1",
+      "language": "en",
+      "claimText": "Anthropic’s API documentation describes streamed message events and structured tool-use inputs that application code can process.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "It then returns a structured call that your application executes (client tools) or that Anthropic executes (server tools).",
+      "locator": "“Tool use with Claude” / “How tool use works” (snapshot lines 216–219, 272–316)",
+      "rationale": "The page supports structured tool calls, messages, model/tool fields, and stop reasons, but the captured text does not directly describe the asserted streamed message events and does not enumerate every API component in the claim."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "contextHash": "83ae3d096a7d253f413c6ff9994eec4c772e22252c6adf41bce867e68e59a9f4",
+      "language": "en",
+      "claimText": "Anthropic documents messages, system prompts, model parameters, tool definitions, and stop reasons as parts of Claude API use.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "It then returns a structured call that your application executes (client tools) or that Anthropic executes (server tools).",
+      "locator": "“Tool use with Claude” / “How tool use works” (snapshot lines 216–219, 272–316)",
+      "rationale": "The page supports structured tool calls, messages, model/tool fields, and stop reasons, but the captured text does not directly describe the asserted streamed message events and does not enumerate every API component in the claim."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "contextHash": "506ab31d4dae3420c3193c5d4e0f2e32e2d56af2a894147b21fafce93bb4bd0b",
+      "language": "fr",
+      "claimText": "Anthropic documente les messages, prompts système, paramètres du modèle, définitions d’outils et motifs d’arrêt dans l’usage de l’API Claude.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "It then returns a structured call that your application executes (client tools) or that Anthropic executes (server tools).",
+      "locator": "“Tool use with Claude” / “How tool use works” (snapshot lines 216–219, 272–316)",
+      "rationale": "The page supports structured tool calls, messages, model/tool fields, and stop reasons, but the captured text does not directly describe the asserted streamed message events and does not enumerate every API component in the claim."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "contextHash": "6f9798d7961652f77d2709a248774766102f5201bd52ed59448d5cf80cf1be6b",
+      "language": "fr",
+      "claimText": "La documentation de l’API Anthropic décrit les événements de messages diffusés en flux et les entrées structurées d’usage d’outil que le code applicatif peut traiter.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "It then returns a structured call that your application executes (client tools) or that Anthropic executes (server tools).",
+      "locator": "“Tool use with Claude” / “How tool use works” (snapshot lines 216–219, 272–316)",
+      "rationale": "The page supports structured tool calls, messages, model/tool fields, and stop reasons, but the captured text does not directly describe the asserted streamed message events and does not enumerate every API component in the claim."
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "contextHash": "7d87f2ca2114bc2fc9f2a706ba0b5a22c0f3ddec5e94a2b46c683127ac6ef66a",
+      "language": "fr",
+      "claimText": "Dans le protocole d’usage d’outil d’Anthropic, Claude émet une requête nommée avec une entrée structurée ; le code applicatif exécute ensuite l’outil et renvoie son résultat.",
+      "verdict": "supported",
+      "sourceExcerpt": "It then returns a structured call that your application executes (client tools) or that Anthropic executes (server tools).",
+      "locator": "“Tool use with Claude” / “How tool use works” (snapshot lines 216–219, 272–316)",
+      "rationale": "The documentation directly describes Claude returning a structured named tool call, application-side execution for client tools, and returning a tool_result."
+    },
+    {
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+      "contextHash": "01129f91219c987c90c954daef97a103e728bcd1480402c3b0478c4b530ef042",
+      "language": "en",
+      "claimText": "MuZero plans with a learned model that predicts quantities relevant to decision making without reconstructing every detail of the environment.",
+      "verdict": "supported",
+      "sourceExcerpt": "The MuZero algorithm learns an iterable model that produces predictions relevant to planning: the action-selection policy, the value function and the reward.",
+      "locator": "Abstract (snapshot lines 109–120)",
+      "rationale": "The abstract directly says MuZero uses a learned model without knowledge of underlying dynamics and predicts policy, value, and reward quantities relevant to planning, which entails the claim."
+    },
+    {
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+      "contextHash": "376e2dad3e900aec1c9b440aa90dd64b3e702a1648f1a57732b604dafdfedf96",
+      "language": "en",
+      "claimText": "A world-model loop links observation, latent state, action, predicted next state and a comparison with the next real observation.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Nature article preview, abstract and figure list (snapshot lines 109–148)",
+      "rationale": "The accessible preview describes MuZero’s learned planning model but does not state the generic observation→latent state→action→predicted next state→real-observation loop. No direct excerpt was retrieved for that exact claim."
+    },
+    {
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+      "contextHash": "d9fdc4db7ca2b354ae9225a1b66a6d3fcfdd5c086b279233dbdcaa477cc72f7e",
+      "language": "en",
+      "claimText": "MuZero shows that a planning model may learn decision-relevant dynamics rather than a pixel-perfect simulator.",
+      "verdict": "supported",
+      "sourceExcerpt": "The MuZero algorithm learns an iterable model that produces predictions relevant to planning: the action-selection policy, the value function and the reward.",
+      "locator": "Abstract (snapshot lines 109–120)",
+      "rationale": "The abstract directly says MuZero uses a learned model without knowledge of underlying dynamics and predicts policy, value, and reward quantities relevant to planning, which entails the claim."
+    },
+    {
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+      "contextHash": "07ba3394cb11891c23d233d2cd87393abc671aa0e620ccd252482ea86f0b851e",
+      "language": "fr",
+      "claimText": "MuZero montre qu’un modèle de planification peut apprendre une dynamique utile à la décision plutôt qu’un simulateur fidèle au pixel près.",
+      "verdict": "supported",
+      "sourceExcerpt": "The MuZero algorithm learns an iterable model that produces predictions relevant to planning: the action-selection policy, the value function and the reward.",
+      "locator": "Abstract (snapshot lines 109–120)",
+      "rationale": "The abstract directly says MuZero uses a learned model without knowledge of underlying dynamics and predicts policy, value, and reward quantities relevant to planning, which entails the claim."
+    },
+    {
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+      "contextHash": "108353085f220fd4e7c1576e830896d146024ac8a6e3ee74ad3050213f709ebe",
+      "language": "fr",
+      "claimText": "MuZero planifie avec un modèle appris qui prédit les quantités utiles à la décision sans reconstruire chaque détail de l’environnement.",
+      "verdict": "supported",
+      "sourceExcerpt": "The MuZero algorithm learns an iterable model that produces predictions relevant to planning: the action-selection policy, the value function and the reward.",
+      "locator": "Abstract (snapshot lines 109–120)",
+      "rationale": "The abstract directly says MuZero uses a learned model without knowledge of underlying dynamics and predicts policy, value, and reward quantities relevant to planning, which entails the claim."
+    },
+    {
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+      "contextHash": "f29e9329bd9c2453ba6f482687eac80c9c6d043cebeb9619bafe38fc5ddd9fd9",
+      "language": "fr",
+      "claimText": "Une boucle de modèle du monde relie observation, état latent, action, état suivant prédit et comparaison avec l’observation réelle suivante.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "Nature article preview, abstract and figure list (snapshot lines 109–148)",
+      "rationale": "The accessible preview describes MuZero’s learned planning model but does not state the generic observation→latent state→action→predicted next state→real-observation loop. No direct excerpt was retrieved for that exact claim."
+    },
+    {
+      "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+      "contextHash": "02b8115010ed9c26c5272811a4d270f29da5c82e8311e7e02f5acc5c9305a4e8",
+      "language": "en",
+      "claimText": "C2PA provenance and model evaluation answer different questions: one records media history, while the other measures system behavior on defined cases.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance empowers content creators and editors, regardless of their geographic location or degree of access to technology, to disclose information about how an asset was created, how it was changed and what was changed.",
+      "locator": "§1.1 Overview and §1.2 Scope (snapshot lines 187–207)",
+      "rationale": "The specification supports C2PA as media-origin/edit provenance. It does not itself define model evaluation or directly state the two-system comparison in the claim."
+    },
+    {
+      "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+      "contextHash": "d9d28b21bf0ee1e83cfe17631d16584ee3a3752fb89d8a8337c68b09886dc8f1",
+      "language": "en",
+      "claimText": "C2PA provenance records can describe the origin and edits of media, but the specification does not claim to determine whether depicted events are true.",
+      "verdict": "supported",
+      "sourceExcerpt": "Provenance empowers content creators and editors, regardless of their geographic location or degree of access to technology, to disclose information about how an asset was created, how it was changed and what was changed.",
+      "locator": "§1.1 Overview and §1.2 Scope (snapshot lines 187–207)",
+      "rationale": "The specification directly describes recording how an asset was created and changed, and explicitly says C2PA should not make value judgments about whether provenance data is good or bad; this supports the truth boundary."
+    },
+    {
+      "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+      "contextHash": "1be04cba97af0567d6e2d59e978a4e50da5c9642402300e1803b4a4a748abc0a",
+      "language": "fr",
+      "claimText": "Les traces de provenance C2PA peuvent décrire l’origine et les modifications d’un média, mais la spécification ne prétend pas déterminer si les événements représentés sont vrais.",
+      "verdict": "supported",
+      "sourceExcerpt": "Provenance empowers content creators and editors, regardless of their geographic location or degree of access to technology, to disclose information about how an asset was created, how it was changed and what was changed.",
+      "locator": "§1.1 Overview and §1.2 Scope (snapshot lines 187–207)",
+      "rationale": "The specification directly describes recording how an asset was created and changed, and explicitly says C2PA should not make value judgments about whether provenance data is good or bad; this supports the truth boundary."
+    },
+    {
+      "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+      "contextHash": "389f47ff4ea8f9dc76822ba8b8ef6e9fdb85a9a5ea7fe247d241c9732cf3ac93",
+      "language": "fr",
+      "claimText": "La provenance C2PA et l’évaluation du modèle répondent à des questions différentes : l’une trace l’histoire du média, l’autre mesure le comportement du système sur des cas définis.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Provenance empowers content creators and editors, regardless of their geographic location or degree of access to technology, to disclose information about how an asset was created, how it was changed and what was changed.",
+      "locator": "§1.1 Overview and §1.2 Scope (snapshot lines 187–207)",
+      "rationale": "The specification supports C2PA as media-origin/edit provenance. It does not itself define model evaluation or directly state the two-system comparison in the claim."
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "contextHash": "47754bf0f952963780bf003eedd6274d0cc3458e5dcbabf80bd945a8199e3915",
+      "language": "en",
+      "claimText": "Aggregate performance can conceal unequal outcomes, so evaluation should be segmented on relevant, lawfully handled groups and linked to review actions. Evidence boundary: NIST recommends disaggregated evaluation where appropriate; selecting lawful categories requires context-specific review. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Harmful bias in GAI systems can also lead to harms via disparities between how a model performs for diﬀerent subgroups or languages",
+      "locator": "§2.5 Harmful Bias or Homogenization and GOVERN actions (snapshot lines 367–380, 648–655, 754–763)",
+      "rationale": "NIST directly identifies performance disparities across subgroups/languages and supports documented, recurring risk measurement and monitoring. The specific segmentation, lawful-category, review-action, and universal release-checklist statements are authored additions or only indirectly supported."
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "contextHash": "90e1a482d5c64536d13bdcbfee83c623d58f77d36bdaff078328721928d0c203",
+      "language": "en",
+      "claimText": "Generative-AI assessment should measure performance across relevant demographic groups and subgroups, document its measures and measurement uncertainty, and continue risk monitoring. Evidence boundary: NIST AI 600-1 directly supports subgroup assessment, documented measurement, measurement-error analysis and ongoing monitoring; it does not prescribe a universal release-decision checklist. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Harmful bias in GAI systems can also lead to harms via disparities between how a model performs for diﬀerent subgroups or languages",
+      "locator": "§2.5 Harmful Bias or Homogenization and GOVERN actions (snapshot lines 367–380, 648–655, 754–763)",
+      "rationale": "NIST directly identifies performance disparities across subgroups/languages and supports documented, recurring risk measurement and monitoring. The specific segmentation, lawful-category, review-action, and universal release-checklist statements are authored additions or only indirectly supported."
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "contextHash": "2bbaf2fa0b9b0f35994f741d1a6ba594206d472e6d4d4230fac45cbe304bb443",
+      "language": "fr",
+      "claimText": "Une performance moyenne peut masquer des résultats inégaux ; l’évaluation doit donc être segmentée selon des groupes pertinents traités licitement et reliée à des actions de revue. Limite des preuves : Le NIST recommande, selon le contexte, des évaluations désagrégées ; le choix de catégories licites exige un examen spécifique. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Harmful bias in GAI systems can also lead to harms via disparities between how a model performs for diﬀerent subgroups or languages",
+      "locator": "§2.5 Harmful Bias or Homogenization and GOVERN actions (snapshot lines 367–380, 648–655, 754–763)",
+      "rationale": "NIST directly identifies performance disparities across subgroups/languages and supports documented, recurring risk measurement and monitoring. The specific segmentation, lawful-category, review-action, and universal release-checklist statements are authored additions or only indirectly supported."
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "contextHash": "7691e0ca871c3a258658a0f74c0ded32b4b90c915018abbb97d5bf98188a12a6",
+      "language": "fr",
+      "claimText": "L’évaluation d’une IA générative doit mesurer les performances pour les groupes et sous-groupes démographiques pertinents, documenter ses mesures et leur incertitude, puis poursuivre la surveillance des risques. Limite des preuves : Le NIST AI 600-1 étaye directement l’évaluation par sous-groupe, la documentation des mesures, l’analyse de leur erreur et la surveillance continue ; il ne prescrit pas de liste universelle pour décider d’une mise en service. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "Harmful bias in GAI systems can also lead to harms via disparities between how a model performs for diﬀerent subgroups or languages",
+      "locator": "§2.5 Harmful Bias or Homogenization and GOVERN actions (snapshot lines 367–380, 648–655, 754–763)",
+      "rationale": "NIST directly identifies performance disparities across subgroups/languages and supports documented, recurring risk measurement and monitoring. The specific segmentation, lawful-category, review-action, and universal release-checklist statements are authored additions or only indirectly supported."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2112.10752",
+      "contextHash": "88ec654af3e68fd61ccd69a81070d659ffc04b9b6b8fdf50da27766c5e99546e",
+      "language": "en",
+      "claimText": "Latent diffusion performs the diffusion process in a learned latent space and can use cross-attention for text conditioning.",
+      "verdict": "supported",
+      "sourceExcerpt": "cross-attention layers",
+      "locator": "Abstract / §1, PDF p.1–2 (full text lines 20–47, 82–109)",
+      "rationale": "The paper directly states that diffusion is performed in a learned latent space and that cross-attention provides conditioning inputs including text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2112.10752",
+      "contextHash": "3c3f3882a942268dfb4840864d6f7bfeaa2cbbda11e7a1a89ea1f6ee632939a8",
+      "language": "fr",
+      "claimText": "La diffusion latente effectue le processus de diffusion dans un espace latent appris et peut utiliser l’attention croisée pour le conditionnement textuel.",
+      "verdict": "supported",
+      "sourceExcerpt": "cross-attention layers",
+      "locator": "Abstract / §1, PDF p.1–2 (full text lines 20–47, 82–109)",
+      "rationale": "The paper directly states that diffusion is performed in a learned latent space and that cross-attention provides conditioning inputs including text."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2303.17760",
+      "contextHash": "5cca15590e0d257fed7dbb3f2f41d88c3dbdeaf04f101fcab93afa447b2578cb",
+      "language": "en",
+      "claimText": "CAMEL studies role-playing communication between agents, and AutoGen describes applications built from multiple conversable agents.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "communicative agent framework",
+      "locator": "Abstract, PDF p.1 (full text lines 19–35)",
+      "rationale": "The CAMEL paper directly supports role-playing communication/cooperation among agents. It does not describe AutoGen, so the second half of the compound claim is not supported by this source."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2303.17760",
+      "contextHash": "00272ea84885b402a563567ffb60b04880929588a59502cab7fa8a9a8a130271",
+      "language": "fr",
+      "claimText": "CAMEL étudie la communication par jeux de rôles entre agents, et AutoGen décrit des applications composées de plusieurs agents conversationnels.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "communicative agent framework",
+      "locator": "Abstract, PDF p.1 (full text lines 19–35)",
+      "rationale": "The CAMEL paper directly supports role-playing communication/cooperation among agents. It does not describe AutoGen, so the second half of the compound claim is not supported by this source."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2311.16502",
+      "contextHash": "eda44a2af92f5455d6d9f06560c6cc31949efe7675c83d1cac832e8bbfc89408",
+      "language": "en",
+      "claimText": "MMMU evaluates multimodal models with expert-level questions that require reasoning over images and text across multiple disciplines.",
+      "verdict": "supported",
+      "sourceExcerpt": "MMMU presents four challenges: 1) comprehensiveness: 11.5K college-level problems across six broad disciplines and 30 college subjects",
+      "locator": "Figure 1 caption and Abstract, PDF p.1 (full text lines 44–54)",
+      "rationale": "The paper directly describes MMMU as multi-discipline, college/expert-level multimodal problems with interleaved images and text requiring perception and reasoning."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2311.16502",
+      "contextHash": "a5c2172816766ee22a51dc8fd85449811412408c1f4a899882a806bd9f2200db",
+      "language": "fr",
+      "claimText": "MMMU évalue les modèles multimodaux avec des questions de niveau expert qui exigent un raisonnement sur images et texte dans plusieurs disciplines.",
+      "verdict": "supported",
+      "sourceExcerpt": "MMMU presents four challenges: 1) comprehensiveness: 11.5K college-level problems across six broad disciplines and 30 college subjects",
+      "locator": "Figure 1 caption and Abstract, PDF p.1 (full text lines 44–54)",
+      "rationale": "The paper directly describes MMMU as multi-discipline, college/expert-level multimodal problems with interleaved images and text requiring perception and reasoning."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2407.21783",
+      "contextHash": "e13d8ec2e2efdcbacecd055f34e5294e1483738d775a9df9554b6f50de8a8130",
+      "language": "en",
+      "claimText": "model-specific report of 15.6T pre-training tokens.",
+      "verdict": "supported",
+      "sourceExcerpt": "Specifically, we pre-trained a flagship model with 405B trainable parameters on 15.6T text tokens.",
+      "locator": "Introduction, PDF p.1 (full text lines 48–52); §2 overview (lines 173–179)",
+      "rationale": "The report directly states that its 405B flagship model was pre-trained on 15.6T text tokens."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2407.21783",
+      "contextHash": "6d1328f598d61035aeb502cad2840a8b6087d75e93da8874932a214c4eb0f6f7",
+      "language": "fr",
+      "claimText": "rapport propre au modèle : 15,6T tokens de pré-entraînement.",
+      "verdict": "supported",
+      "sourceExcerpt": "Specifically, we pre-trained a flagship model with 405B trainable parameters on 15.6T text tokens.",
+      "locator": "Introduction, PDF p.1 (full text lines 48–52); §2 overview (lines 173–179)",
+      "rationale": "The report directly states that its 405B flagship model was pre-trained on 15.6T text tokens."
+    },
+    {
+      "sourceUrl": "https://oecd.ai/en/ai-principles",
+      "contextHash": "54b2591458d8207e403b0dec17acc034294eeb40aef0053b9e0b9ff029e2bbc2",
+      "language": "en",
+      "claimText": "People affected by an AI error need a visible way to report it and reach a human who can pause the activity. Evidence boundary: OECD principles support accountability, robustness and redress; the classroom response route is locally authored. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "OECD AI Principles overview (snapshot lines 82–110)",
+      "rationale": "The captured overview lists robustness and accountability only at a high level; it does not state the specific visible reporting route, human pause authority, or redress mechanism claimed. The detailed principle text was not retrieved."
+    },
+    {
+      "sourceUrl": "https://oecd.ai/en/ai-principles",
+      "contextHash": "d53a16aa793b17e2a1d09aa7e993f63041bd41a137ae2eeb6f1290cf9615437a",
+      "language": "fr",
+      "claimText": "Les personnes touchées par une erreur d’IA ont besoin d’un moyen visible de la signaler et de joindre un humain capable de suspendre l’activité. Limite des preuves : Les principes de l’OCDE soutiennent la redevabilité, la robustesse et le recours ; le circuit pédagogique est rédigé localement. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "insufficient_evidence",
+      "sourceExcerpt": null,
+      "locator": "OECD AI Principles overview (snapshot lines 82–110)",
+      "rationale": "The captured overview lists robustness and accountability only at a high level; it does not state the specific visible reporting route, human pause authority, or redress mechanism claimed. The detailed principle text was not retrieved."
+    },
+    {
+      "sourceUrl": "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+      "contextHash": "5e5738dd99db87ac08ac9a91726d9c84418f140a7e1c77b75654e55eeb1124ac",
+      "language": "en",
+      "claimText": "A child-facing AI concept should identify foreseeable harms and assign a named adult who can stop its use. Evidence boundary: UNICEF supports child-centred safeguards and accountability; it does not certify this classroom concept. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "It lists ten requirements for child-centered AI, including regulatory frameworks and oversight; child safety; data and privacy protection; non-discrimination and fairness; transparency, explainability, and accountability; responsible AI practice; best interests and well-being; inclusion; skills; and an enabling environment.",
+      "locator": "Bounded extracted summary (snapshot line 12)",
+      "rationale": "The retrieved summary supports child-centred safety, oversight, accountability, and well-being requirements. It does not directly require this claim’s named adult, stop authority, or exact classroom harm-assignment mechanism, which the claim itself labels locally authored."
+    },
+    {
+      "sourceUrl": "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+      "contextHash": "fb4f4bcfdc599eb3eef0c4919c1297e4f175efcbcff643214bb3f6588477f1d5",
+      "language": "fr",
+      "claimText": "Un concept d’IA destiné aux jeunes doit recenser les préjudices prévisibles et désigner un adulte capable d’en arrêter l’usage. Limite des preuves : L’UNICEF soutient des garanties centrées sur l’enfant et la redevabilité ; elle ne certifie pas ce concept pédagogique. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "partially_supported",
+      "sourceExcerpt": "It lists ten requirements for child-centered AI, including regulatory frameworks and oversight; child safety; data and privacy protection; non-discrimination and fairness; transparency, explainability, and accountability; responsible AI practice; best interests and well-being; inclusion; skills; and an enabling environment.",
+      "locator": "Bounded extracted summary (snapshot line 12)",
+      "rationale": "The retrieved summary supports child-centred safety, oversight, accountability, and well-being requirements. It does not directly require this claim’s named adult, stop authority, or exact classroom harm-assignment mechanism, which the claim itself labels locally authored."
+    }
+  ]
+}

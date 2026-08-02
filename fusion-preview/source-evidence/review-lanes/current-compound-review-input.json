@@ -1,0 +1,1346 @@
+{
+  "schema": "course-bounded-current-compound-review/v1",
+  "groupCount": 20,
+  "groups": [
+    {
+      "contextHash": "15249909b6797342caaf550180880eaa2cbd7b9b7d8eaf4844e5ef99bf61f1f4",
+      "language": "en",
+      "contextText": "NIST supports documented measurement and monitoring, while W3C PROV supports recording derivation across entities, activities, and agents.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "claimText": "NIST supports documented measurement and monitoring, while W3C PROV supports recording derivation across entities, activities, and agents.",
+          "verdict": "partially_supported",
+          "rationale": "The NIST evidence supports documented measurement and ongoing monitoring, but it does not establish the W3C PROV derivation clause.",
+          "recommendation": "Split the claim by source or add the W3C PROV evidence to this claim unit.",
+          "evidence": {
+            "key": "54dbc15413425997",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+            "snapshotSha256": "4fcf453be1a55a3ec954c76ed00b6463313a4d49cb2c385caeb47d00109bfd9a",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+                "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "status": 200,
+                "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "contentType": "application/pdf",
+                "bytes": 1946127,
+                "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.pdf",
+                "extractedTextBytes": 107854,
+                "extractedTextSha256": "cd6c7ab933b8ff642bace5743acb7b34098464a9087d987beb0332adeba91ae0",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "claimText": "NIST supports documented measurement and monitoring, while W3C PROV supports recording derivation across entities, activities, and agents.",
+          "verdict": "partially_supported",
+          "rationale": "W3C PROV supports representing derivation and provenance concepts, but this source does not establish NIST's documented measurement and monitoring guidance.",
+          "recommendation": "Split the NIST and W3C clauses and cite each to its own primary source.",
+          "evidence": {
+            "key": "d39cd3ba0ef2b243",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+            "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "393a0d4820c4b5820ecd22038a92056ab8e5128d9c7d844b6f0696f9c55d3909",
+      "language": "en",
+      "contextText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts.",
+      "sourceCount": 5,
+      "sources": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts.",
+          "verdict": "partially_supported",
+          "rationale": "The NIST evidence supports risk-measurement guidance only; it does not directly establish the RAG, DPR, PROV, or ALCE clauses.",
+          "recommendation": "Split the four-source synthesis into source-specific claims or evaluate it against all four evidence records together.",
+          "evidence": {
+            "key": "54dbc15413425997",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+            "snapshotSha256": "4fcf453be1a55a3ec954c76ed00b6463313a4d49cb2c385caeb47d00109bfd9a",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+                "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "status": 200,
+                "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "contentType": "application/pdf",
+                "bytes": 1946127,
+                "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.pdf",
+                "extractedTextBytes": 107854,
+                "extractedTextSha256": "cd6c7ab933b8ff642bace5743acb7b34098464a9087d987beb0332adeba91ae0",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts.",
+          "verdict": "partially_supported",
+          "rationale": "The ALCE evidence supports claim–citation evaluation concepts only; it does not directly establish the RAG, DPR, PROV, or NIST clauses.",
+          "recommendation": "Split the four-source synthesis into source-specific claims or evaluate it against all four evidence records together.",
+          "evidence": {
+            "key": "e107acfa238d78da",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+            "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+                "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "status": 200,
+                "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "contentType": "application/pdf",
+                "bytes": 481920,
+                "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+                "extractedTextBytes": 98639,
+                "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts.",
+          "verdict": "partially_supported",
+          "rationale": "The W3C evidence supports a provenance/lineage model only; it does not directly establish the RAG, DPR, NIST, or ALCE clauses.",
+          "recommendation": "Split the four-source synthesis into source-specific claims or evaluate it against all four evidence records together.",
+          "evidence": {
+            "key": "d39cd3ba0ef2b243",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+            "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts.",
+          "verdict": "partially_supported",
+          "rationale": "The RAG paper supports retrieval-augmented generation building blocks, but not the separate PROV, NIST, and ALCE propositions.",
+          "recommendation": "Create four independently cited source-bounded claims.",
+          "evidence": {
+            "key": "02ad74cdb0c9081f",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+            "snapshotSha256": "f29fed7a031ded7652b5e045e73d10d8fb591d343d1d7ff7cadf74c11fb6f4bc",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/2005.11401",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/2005.11401",
+              "error": null,
+              "bytes": 885323,
+              "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 86975,
+              "extractedTextSha256": "8be20fb45fdf84974937281a8c09192cd15f2429bd986bcdd08dec03156a867f"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts.",
+          "verdict": "partially_supported",
+          "rationale": "The DPR evidence supports a dense retrieval building block only; it does not establish RAG generation, PROV lineage, NIST measurement, or ALCE evaluation concepts.",
+          "recommendation": "Split the four-source synthesis into source-specific claims or evaluate it against all four evidence records together.",
+          "evidence": {
+            "key": "4311cb0e398ce257",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md",
+            "snapshotSha256": "89e20eaee74f503c5d6581bc2f5013c42a4abe723a40e7287ffa4f64fdb812d2",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "b5f9be55bba106a2e4f42010e73acd4d5e70a866f572b282dbe4005d06761dda",
+      "language": "en",
+      "contextText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy.",
+      "sourceCount": 3,
+      "sources": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "claimText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy.",
+          "verdict": "partially_supported",
+          "rationale": "The NIST evidence supports valid and documented measurement, but it does not establish ALCE citation metrics or calibration confidence–accuracy comparisons.",
+          "recommendation": "Split the claim by source or attach and jointly evaluate the ALCE and calibration evidence.",
+          "evidence": {
+            "key": "54dbc15413425997",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+            "snapshotSha256": "4fcf453be1a55a3ec954c76ed00b6463313a4d49cb2c385caeb47d00109bfd9a",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+                "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "status": 200,
+                "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "contentType": "application/pdf",
+                "bytes": 1946127,
+                "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.pdf",
+                "extractedTextBytes": 107854,
+                "extractedTextSha256": "cd6c7ab933b8ff642bace5743acb7b34098464a9087d987beb0332adeba91ae0",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "claimText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy.",
+          "verdict": "partially_supported",
+          "rationale": "The ALCE evidence directly supports citation precision and recall, but not NIST measurement guidance or calibration confidence–accuracy comparison.",
+          "recommendation": "Split the claim by source or attach and jointly evaluate the NIST and calibration evidence.",
+          "evidence": {
+            "key": "e107acfa238d78da",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+            "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+                "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "status": 200,
+                "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "contentType": "application/pdf",
+                "bytes": 481920,
+                "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+                "extractedTextBytes": 98639,
+                "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy.",
+          "verdict": "partially_supported",
+          "rationale": "The calibration evidence supports comparing predicted confidence with observed correctness, but not NIST measurement requirements or ALCE citation metrics.",
+          "recommendation": "Split the claim by source or attach and jointly evaluate the NIST and ALCE evidence.",
+          "evidence": {
+            "key": "3c51f14e61f1ca81",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md",
+            "snapshotSha256": "946154761dfde7e808d1c3789eb34f5a36c4fdc0f6fb9de46d97ffeb1e59e7f5",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "fb67c9594ad822c84043f4923e5e4150474f79208d7cb68001dbfd80a12d79ca",
+      "language": "en",
+      "contextText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks.",
+      "sourceCount": 3,
+      "sources": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks.",
+          "verdict": "partially_supported",
+          "rationale": "The NIST evidence supports documented evaluation, but it does not establish PROV lineage records or ALCE claim-level citation checks.",
+          "recommendation": "Split the claim by source or attach the PROV and ALCE evidence to a joint claim unit.",
+          "evidence": {
+            "key": "54dbc15413425997",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+            "snapshotSha256": "4fcf453be1a55a3ec954c76ed00b6463313a4d49cb2c385caeb47d00109bfd9a",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+                "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "status": 200,
+                "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "contentType": "application/pdf",
+                "bytes": 1946127,
+                "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.pdf",
+                "extractedTextBytes": 107854,
+                "extractedTextSha256": "cd6c7ab933b8ff642bace5743acb7b34098464a9087d987beb0332adeba91ae0",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks.",
+          "verdict": "partially_supported",
+          "rationale": "ALCE supports statement-level citation-quality checks, but this source does not establish PROV lineage or NIST documented evaluation.",
+          "recommendation": "Use separate source-bounded claims for PROV, NIST, and ALCE.",
+          "evidence": {
+            "key": "e107acfa238d78da",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+            "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+                "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "status": 200,
+                "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "contentType": "application/pdf",
+                "bytes": 481920,
+                "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+                "extractedTextBytes": 98639,
+                "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks.",
+          "verdict": "partially_supported",
+          "rationale": "W3C PROV supports lineage and derivation records, but this source does not establish NIST documented evaluation or ALCE citation checks.",
+          "recommendation": "Split the three propositions and cite PROV, NIST, and ALCE independently.",
+          "evidence": {
+            "key": "d39cd3ba0ef2b243",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+            "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "0e22c0670de8d681d6158e877db907c4998559d145a8eaef6b0ede6c5e218c3d",
+      "language": "fr",
+      "contextText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation.",
+      "sourceCount": 5,
+      "sources": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation.",
+          "verdict": "partially_supported",
+          "rationale": "Les éléments du NIST étayent les recommandations de mesure des risques, mais pas les propositions relatives à RAG, DPR, W3C PROV ou ALCE.",
+          "recommendation": "Scinder la synthèse en affirmations propres à chaque source ou l’évaluer avec les quatre dossiers de preuve.",
+          "evidence": {
+            "key": "54dbc15413425997",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+            "snapshotSha256": "4fcf453be1a55a3ec954c76ed00b6463313a4d49cb2c385caeb47d00109bfd9a",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+                "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "status": 200,
+                "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "contentType": "application/pdf",
+                "bytes": 1946127,
+                "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.pdf",
+                "extractedTextBytes": 107854,
+                "extractedTextSha256": "cd6c7ab933b8ff642bace5743acb7b34098464a9087d987beb0332adeba91ae0",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation.",
+          "verdict": "partially_supported",
+          "rationale": "ALCE étaye les concepts d’évaluation affirmation–citation, mais pas les propositions relatives à RAG, DPR, W3C PROV ou au NIST.",
+          "recommendation": "Scinder la synthèse en affirmations propres à chaque source ou l’évaluer avec les quatre dossiers de preuve.",
+          "evidence": {
+            "key": "e107acfa238d78da",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+            "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+                "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "status": 200,
+                "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "contentType": "application/pdf",
+                "bytes": 481920,
+                "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+                "extractedTextBytes": 98639,
+                "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation.",
+          "verdict": "partially_supported",
+          "rationale": "W3C PROV étaye le modèle de filiation, mais pas les propositions relatives à RAG, DPR, au NIST ou à ALCE.",
+          "recommendation": "Scinder la synthèse en affirmations propres à chaque source ou l’évaluer avec les quatre dossiers de preuve.",
+          "evidence": {
+            "key": "d39cd3ba0ef2b243",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+            "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation.",
+          "verdict": "partially_supported",
+          "rationale": "The RAG evidence supports the retrieval building-block portion, but does not entail the W3C PROV, NIST, or ALCE portions.",
+          "recommendation": "Split the four-source synthesis into independently cited claims.",
+          "evidence": {
+            "key": "02ad74cdb0c9081f",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+            "snapshotSha256": "f29fed7a031ded7652b5e045e73d10d8fb591d343d1d7ff7cadf74c11fb6f4bc",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/2005.11401",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/2005.11401",
+              "error": null,
+              "bytes": 885323,
+              "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 86975,
+              "extractedTextSha256": "8be20fb45fdf84974937281a8c09192cd15f2429bd986bcdd08dec03156a867f"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation.",
+          "verdict": "partially_supported",
+          "rationale": "The DPR evidence supports the retrieval-building-block portion only, not the RAG, PROV, NIST, and ALCE synthesis as a whole.",
+          "recommendation": "Split the multi-source synthesis into source-bounded claims.",
+          "evidence": {
+            "key": "4311cb0e398ce257",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md",
+            "snapshotSha256": "89e20eaee74f503c5d6581bc2f5013c42a4abe723a40e7287ffa4f64fdb812d2",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "396ddac4e1ecea1893b89668d1d2acd5ea5cd43912d335cb9990c7252e30882f",
+      "language": "fr",
+      "contextText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée.",
+      "sourceCount": 3,
+      "sources": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée.",
+          "verdict": "partially_supported",
+          "rationale": "This NIST evidence supports valid and reliable measurement, but it does not entail the ALCE citation-metric clause or the calibration confidence-versus-accuracy clause.",
+          "recommendation": "Split the three-source synthesis into separate claims, each cited to NIST, ALCE, and the calibration paper respectively.",
+          "evidence": {
+            "key": "54dbc15413425997",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+            "snapshotSha256": "4fcf453be1a55a3ec954c76ed00b6463313a4d49cb2c385caeb47d00109bfd9a",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+                "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "status": 200,
+                "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "contentType": "application/pdf",
+                "bytes": 1946127,
+                "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.pdf",
+                "extractedTextBytes": 107854,
+                "extractedTextSha256": "cd6c7ab933b8ff642bace5743acb7b34098464a9087d987beb0332adeba91ae0",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée.",
+          "verdict": "partially_supported",
+          "rationale": "ALCE étaye directement la précision et le rappel des citations, mais pas la mesure valide du NIST ni la comparaison calibration–exactitude.",
+          "recommendation": "Scinder l’affirmation par source ou ajouter les preuves NIST et de calibration à une évaluation conjointe.",
+          "evidence": {
+            "key": "e107acfa238d78da",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+            "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+                "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "status": 200,
+                "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "contentType": "application/pdf",
+                "bytes": 481920,
+                "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+                "extractedTextBytes": 98639,
+                "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée.",
+          "verdict": "partially_supported",
+          "rationale": "The calibration source supports comparing predictive confidence with true correctness likelihood, but it does not establish NIST valid-measure requirements or ALCE citation precision and recall.",
+          "recommendation": "Split the NIST, ALCE, and calibration clauses into separately cited claims.",
+          "evidence": {
+            "key": "3c51f14e61f1ca81",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md",
+            "snapshotSha256": "946154761dfde7e808d1c3789eb34f5a36c4fdc0f6fb9de46d97ffeb1e59e7f5",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "76410efb5ef776f77904bc4915707adcf58acef3854397b386dfc6f97cd510b1",
+      "language": "fr",
+      "contextText": "Le NIST soutient une mesure et un suivi documentés, tandis que W3C PROV permet d’enregistrer la dérivation entre entités, activités et agents.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "claimText": "Le NIST soutient une mesure et un suivi documentés, tandis que W3C PROV permet d’enregistrer la dérivation entre entités, activités et agents.",
+          "verdict": "partially_supported",
+          "rationale": "The NIST evidence supports documented measurement and monitoring, but contains no W3C PROV model of derivation among entities, activities, and agents.",
+          "recommendation": "Cite NIST and W3C PROV as separate source units or provide both sources for the full compound claim.",
+          "evidence": {
+            "key": "54dbc15413425997",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+            "snapshotSha256": "4fcf453be1a55a3ec954c76ed00b6463313a4d49cb2c385caeb47d00109bfd9a",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+                "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "status": 200,
+                "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "contentType": "application/pdf",
+                "bytes": 1946127,
+                "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.pdf",
+                "extractedTextBytes": 107854,
+                "extractedTextSha256": "cd6c7ab933b8ff642bace5743acb7b34098464a9087d987beb0332adeba91ae0",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "claimText": "Le NIST soutient une mesure et un suivi documentés, tandis que W3C PROV permet d’enregistrer la dérivation entre entités, activités et agents.",
+          "verdict": "partially_supported",
+          "rationale": "W3C PROV permet de représenter la provenance et la dérivation, mais cette source n’établit pas la proposition sur la mesure et le suivi documentés du NIST.",
+          "recommendation": "Scinder les propositions NIST et PROV ou ajouter les preuves NIST à une évaluation conjointe.",
+          "evidence": {
+            "key": "d39cd3ba0ef2b243",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+            "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "fc5b212862097d08022b24aaf6e90407172da0d44c0b2fab9744429dad7e09ac",
+      "language": "fr",
+      "contextText": "PROV soutient les traces de filiation, le NIST soutient l’évaluation documentée, et ALCE soutient les contrôles de citation au niveau des affirmations.",
+      "sourceCount": 3,
+      "sources": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "claimText": "PROV soutient les traces de filiation, le NIST soutient l’évaluation documentée, et ALCE soutient les contrôles de citation au niveau des affirmations.",
+          "verdict": "partially_supported",
+          "rationale": "The NIST evidence supports documented evaluation, but does not establish PROV lineage or ALCE claim-level citation checks.",
+          "recommendation": "Split the PROV, NIST, and ALCE propositions and cite each primary source independently.",
+          "evidence": {
+            "key": "54dbc15413425997",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+            "snapshotSha256": "4fcf453be1a55a3ec954c76ed00b6463313a4d49cb2c385caeb47d00109bfd9a",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+                "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "status": 200,
+                "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+                "contentType": "application/pdf",
+                "bytes": 1946127,
+                "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.pdf",
+                "extractedTextBytes": 107854,
+                "extractedTextSha256": "cd6c7ab933b8ff642bace5743acb7b34098464a9087d987beb0332adeba91ae0",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "claimText": "PROV soutient les traces de filiation, le NIST soutient l’évaluation documentée, et ALCE soutient les contrôles de citation au niveau des affirmations.",
+          "verdict": "partially_supported",
+          "rationale": "ALCE supports claim-level citation checks only; it does not support the PROV-lineage or NIST-evaluation portions.",
+          "recommendation": "Split the three-source synthesis into three source-bounded propositions.",
+          "evidence": {
+            "key": "e107acfa238d78da",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+            "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+                "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "status": 200,
+                "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "contentType": "application/pdf",
+                "bytes": 481920,
+                "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+                "extractedTextBytes": 98639,
+                "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "claimText": "PROV soutient les traces de filiation, le NIST soutient l’évaluation documentée, et ALCE soutient les contrôles de citation au niveau des affirmations.",
+          "verdict": "partially_supported",
+          "rationale": "W3C PROV supports lineage and derivation, but does not support the NIST documented-evaluation or ALCE citation-check clauses.",
+          "recommendation": "Split the compound synthesis into separately sourced propositions.",
+          "evidence": {
+            "key": "d39cd3ba0ef2b243",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+            "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "05cba06bd3d0ed43e36101c335a4c63dcd38d2495d7552e714dcbd0ed81396e5",
+      "language": "en",
+      "contextText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "claimText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations.",
+          "verdict": "partially_supported",
+          "rationale": "ALCE distingue directement précision et rappel des citations, mais cette source ne modélise pas les entités, activités, agents et relations de W3C PROV.",
+          "recommendation": "Split the ALCE and PROV clauses or add the W3C PROV evidence to a joint claim unit.",
+          "evidence": {
+            "key": "e107acfa238d78da",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+            "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+                "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "status": 200,
+                "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "contentType": "application/pdf",
+                "bytes": 481920,
+                "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+                "extractedTextBytes": 98639,
+                "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "claimText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations.",
+          "verdict": "partially_supported",
+          "rationale": "W3C PROV directly models provenance through entities, activities, people/agents, and their relations, but it does not establish ALCE citation precision and recall.",
+          "recommendation": "Split the ALCE and PROV clauses or add the ALCE evidence to a joint claim unit.",
+          "evidence": {
+            "key": "d39cd3ba0ef2b243",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+            "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "98ae5bb448f3ca3c4d514dffb82e577045c219caa2bf9b2ae0aee9a5280e5e5f",
+      "language": "en",
+      "contextText": "Citation precision and citation recall are distinct checks, and provenance records derivation relationships.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "claimText": "Citation precision and citation recall are distinct checks, and provenance records derivation relationships.",
+          "verdict": "partially_supported",
+          "rationale": "ALCE directly distinguishes citation recall from citation precision, but it does not establish the separate proposition that provenance records derivation relationships.",
+          "recommendation": "Split the ALCE metric distinction from the provenance proposition and cite W3C PROV for derivation.",
+          "evidence": {
+            "key": "e107acfa238d78da",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+            "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+                "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "status": 200,
+                "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "contentType": "application/pdf",
+                "bytes": 481920,
+                "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+                "extractedTextBytes": 98639,
+                "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "claimText": "Citation precision and citation recall are distinct checks, and provenance records derivation relationships.",
+          "verdict": "partially_supported",
+          "rationale": "W3C PROV directly supports recording provenance and derivation relationships, but it does not establish that citation precision and recall are distinct checks.",
+          "recommendation": "Split the citation-metric and provenance clauses or add the ALCE evidence to a joint claim unit.",
+          "evidence": {
+            "key": "d39cd3ba0ef2b243",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+            "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "247dca3a0203f52610d3c40c7208e9d24f465cfe15235670cf695f3d6dfc8ca0",
+      "language": "fr",
+      "contextText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "claimText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation.",
+          "verdict": "partially_supported",
+          "rationale": "ALCE establishes distinct citation precision and recall checks, but does not establish the provenance-derivation clause.",
+          "recommendation": "Separate the citation-metric claim from the provenance claim and cite W3C PROV for the latter.",
+          "evidence": {
+            "key": "e107acfa238d78da",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+            "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+                "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "status": 200,
+                "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "contentType": "application/pdf",
+                "bytes": 481920,
+                "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+                "extractedTextBytes": 98639,
+                "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "claimText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation.",
+          "verdict": "partially_supported",
+          "rationale": "W3C PROV directly supports recording derivation, but does not establish the distinction between ALCE citation precision and recall.",
+          "recommendation": "Separate the ALCE metric proposition from the W3C provenance proposition.",
+          "evidence": {
+            "key": "d39cd3ba0ef2b243",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+            "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "4a9748083c522abf1582de28251b637d464d5de42afea3464d7c6a47995d2c69",
+      "language": "fr",
+      "contextText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "claimText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations.",
+          "verdict": "partially_supported",
+          "rationale": "ALCE directly distinguishes citation precision and recall, but the ALCE document does not define W3C PROV's entities, activities, agents, and relations.",
+          "recommendation": "Split the ALCE and W3C PROV clauses into separately cited claims.",
+          "evidence": {
+            "key": "e107acfa238d78da",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+            "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+                "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "status": 200,
+                "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+                "contentType": "application/pdf",
+                "bytes": 481920,
+                "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+                "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+                "extractedTextBytes": 98639,
+                "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+                "error": null
+              }
+            ]
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "claimText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations.",
+          "verdict": "partially_supported",
+          "rationale": "W3C PROV modélise les entités, activités, personnes/agents et leurs relations, mais ne distingue pas la précision du rappel des citations.",
+          "recommendation": "Scinder les propositions ALCE et PROV ou ajouter les preuves ALCE à une évaluation conjointe.",
+          "evidence": {
+            "key": "d39cd3ba0ef2b243",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+            "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "3140c00ff1b6a71a3344ee74dea113343bedd363140636b3660bf95622b583bc",
+      "language": "en",
+      "contextText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval.",
+          "verdict": "partially_supported",
+          "rationale": "The RAG source directly describes a generator conditioned on retrieved passages and a dense retriever, but it does not directly establish DPR's top-k retrieval evaluation claim.",
+          "recommendation": "Split RAG architecture from DPR evaluation and cite the DPR paper for the top-k metric clause.",
+          "evidence": {
+            "key": "02ad74cdb0c9081f",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+            "snapshotSha256": "f29fed7a031ded7652b5e045e73d10d8fb591d343d1d7ff7cadf74c11fb6f4bc",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/2005.11401",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/2005.11401",
+              "error": null,
+              "bytes": 885323,
+              "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 86975,
+              "extractedTextSha256": "8be20fb45fdf84974937281a8c09192cd15f2429bd986bcdd08dec03156a867f"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "claimText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval.",
+          "verdict": "partially_supported",
+          "rationale": "The DPR source directly supports dense passage retrieval and top-20 retrieval accuracy, but it does not establish the separate RAG generator-with-passages clause.",
+          "recommendation": "Split the RAG and DPR clauses or add the RAG paper evidence to a joint claim unit.",
+          "evidence": {
+            "key": "4311cb0e398ce257",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md",
+            "snapshotSha256": "89e20eaee74f503c5d6581bc2f5013c42a4abe723a40e7287ffa4f64fdb812d2",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "34b3499440e51d18bf3dac62ac98f751b5a93830bac7069d22ec2dbd92d7fa8e",
+      "language": "en",
+      "contextText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics.",
+          "verdict": "partially_supported",
+          "rationale": "The RAG evidence distinguishes a neural retriever/non-parametric memory from the seq2seq generator, but this source does not directly substantiate the separate claim about DPR reporting top-k passage metrics.",
+          "recommendation": "Split the RAG and DPR clauses or add the DPR paper evidence to a joint claim unit.",
+          "evidence": {
+            "key": "02ad74cdb0c9081f",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+            "snapshotSha256": "f29fed7a031ded7652b5e045e73d10d8fb591d343d1d7ff7cadf74c11fb6f4bc",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/2005.11401",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/2005.11401",
+              "error": null,
+              "bytes": 885323,
+              "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 86975,
+              "extractedTextSha256": "8be20fb45fdf84974937281a8c09192cd15f2429bd986bcdd08dec03156a867f"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "claimText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics.",
+          "verdict": "partially_supported",
+          "rationale": "The DPR source directly reports dense passage retrieval quality using top-20 passage accuracy, but does not establish that RAG separates retrieval from generation.",
+          "recommendation": "Split the RAG architecture clause from the DPR metric clause and cite each paper separately.",
+          "evidence": {
+            "key": "4311cb0e398ce257",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md",
+            "snapshotSha256": "89e20eaee74f503c5d6581bc2f5013c42a4abe723a40e7287ffa4f64fdb812d2",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "3e4763358fdc83b29d12cd5758c9a9d6b86c2cb995e1bee889e567dbd7a75302",
+      "language": "fr",
+      "contextText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k.",
+          "verdict": "partially_supported",
+          "rationale": "The paper directly describes RAG as combining parametric generation with retrieved passages through a dense retriever, but does not directly report DPR's top-k retrieval evaluation.",
+          "recommendation": "Cite the DPR paper separately for the top-k evaluation clause.",
+          "evidence": {
+            "key": "02ad74cdb0c9081f",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+            "snapshotSha256": "f29fed7a031ded7652b5e045e73d10d8fb591d343d1d7ff7cadf74c11fb6f4bc",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/2005.11401",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/2005.11401",
+              "error": null,
+              "bytes": 885323,
+              "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 86975,
+              "extractedTextSha256": "8be20fb45fdf84974937281a8c09192cd15f2429bd986bcdd08dec03156a867f"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "claimText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k.",
+          "verdict": "partially_supported",
+          "rationale": "La source DPR étaye la récupération dense et une métrique top-20, mais pas la proposition séparée sur le générateur RAG conditionné par des passages récupérés.",
+          "recommendation": "Scinder les propositions RAG et DPR ou ajouter l’article RAG à une évaluation conjointe.",
+          "evidence": {
+            "key": "4311cb0e398ce257",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md",
+            "snapshotSha256": "89e20eaee74f503c5d6581bc2f5013c42a4abe723a40e7287ffa4f64fdb812d2",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "c753598d02cb12ee62309814bf649b0e66195cc12cd608b172632b9b221e02cc",
+      "language": "fr",
+      "contextText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k.",
+          "verdict": "partially_supported",
+          "rationale": "La source RAG distingue le récupérateur de la génération, mais n’établit pas directement la proposition séparée sur les métriques top-k rapportées par DPR.",
+          "recommendation": "Scinder les propositions RAG et DPR ou ajouter l’article DPR à une évaluation conjointe.",
+          "evidence": {
+            "key": "02ad74cdb0c9081f",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+            "snapshotSha256": "f29fed7a031ded7652b5e045e73d10d8fb591d343d1d7ff7cadf74c11fb6f4bc",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/2005.11401",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/2005.11401",
+              "error": null,
+              "bytes": 885323,
+              "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 86975,
+              "extractedTextSha256": "8be20fb45fdf84974937281a8c09192cd15f2429bd986bcdd08dec03156a867f"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "claimText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k.",
+          "verdict": "partially_supported",
+          "rationale": "The DPR source supports dense top-k passage retrieval measurement, but it does not support the separate statement that RAG separates retrieval and generation.",
+          "recommendation": "Cite RAG and DPR in separate claim units.",
+          "evidence": {
+            "key": "4311cb0e398ce257",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md",
+            "snapshotSha256": "89e20eaee74f503c5d6581bc2f5013c42a4abe723a40e7287ffa4f64fdb812d2",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "580e467d46610bbdf2f24e2d10e259e15041891405baf2dac9e454000350a921",
+      "language": "en",
+      "contextText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "claimText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases.",
+          "verdict": "partially_supported",
+          "rationale": "The selective-classification evidence directly supports choosing coverage to control predictive risk, but it does not establish the calibration confidence–correctness clause.",
+          "recommendation": "Split the calibration and selective-classification clauses or add the calibration paper evidence to a joint claim unit.",
+          "evidence": {
+            "key": "21f4f4ddbb30d3d6",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md",
+            "snapshotSha256": "2892f0c81e2d605d2e5d04a84dd45717d785743083814a69ef7115f3f0d0d559",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/1705.08500",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/1705.08500",
+              "error": null,
+              "bytes": 614365,
+              "sha256": "91899dfcbc41553f571f7a491839733e4d16f81d82e9274278e8f06ffc42022b",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 38346,
+              "extractedTextSha256": "a946421f78746b111dae3333dd41fb377b6560335b03a5d6c503b12e926338d3"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases.",
+          "verdict": "partially_supported",
+          "rationale": "The calibration source defines confidence calibration through true correctness likelihood, but it does not establish the selective-classification risk-at-chosen-coverage clause.",
+          "recommendation": "Split the calibration and selective-classification clauses or add the selective-classification evidence to a joint claim unit.",
+          "evidence": {
+            "key": "3c51f14e61f1ca81",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md",
+            "snapshotSha256": "946154761dfde7e808d1c3789eb34f5a36c4fdc0f6fb9de46d97ffeb1e59e7f5",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "aeff24ed4d69162db21c21b278ee5e4a1dadf5cc46ee7d5343b444e425ab3501",
+      "language": "en",
+      "contextText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+          "verdict": "partially_supported",
+          "rationale": "The source reports selective risk together with coverage, but it does not discuss expected calibration error or confidence–accuracy gaps.",
+          "recommendation": "Split the ECE and selective-risk clauses or add the calibration paper evidence to a joint claim unit.",
+          "evidence": {
+            "key": "21f4f4ddbb30d3d6",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md",
+            "snapshotSha256": "2892f0c81e2d605d2e5d04a84dd45717d785743083814a69ef7115f3f0d0d559",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/1705.08500",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/1705.08500",
+              "error": null,
+              "bytes": 614365,
+              "sha256": "91899dfcbc41553f571f7a491839733e4d16f81d82e9274278e8f06ffc42022b",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 38346,
+              "extractedTextSha256": "a946421f78746b111dae3333dd41fb377b6560335b03a5d6c503b12e926338d3"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+          "verdict": "insufficient_evidence",
+          "rationale": "The captured landing page defines calibration in terms of predicted probabilities and true correctness likelihood, but it neither directly defines expected calibration error nor addresses selective risk with coverage.",
+          "recommendation": "Capture the calibration paper's ECE definition and separately cite a selective-classification source for selective risk and coverage.",
+          "evidence": {
+            "key": "3c51f14e61f1ca81",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md",
+            "snapshotSha256": "946154761dfde7e808d1c3789eb34f5a36c4fdc0f6fb9de46d97ffeb1e59e7f5",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "72494b20bca8d70dd0e0aa38d59a804774cee0909c09760de908557b17200b0c",
+      "language": "fr",
+      "contextText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "claimText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas.",
+          "verdict": "partially_supported",
+          "rationale": "The selective-classification source supports evaluating risk while predicting on a selected coverage fraction, but it does not establish the calibration confidence-versus-observed-success clause.",
+          "recommendation": "Split calibration and selective classification and cite the calibration paper for the first clause.",
+          "evidence": {
+            "key": "21f4f4ddbb30d3d6",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md",
+            "snapshotSha256": "2892f0c81e2d605d2e5d04a84dd45717d785743083814a69ef7115f3f0d0d559",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/1705.08500",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/1705.08500",
+              "error": null,
+              "bytes": 614365,
+              "sha256": "91899dfcbc41553f571f7a491839733e4d16f81d82e9274278e8f06ffc42022b",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 38346,
+              "extractedTextSha256": "a946421f78746b111dae3333dd41fb377b6560335b03a5d6c503b12e926338d3"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas.",
+          "verdict": "partially_supported",
+          "rationale": "La source sur la calibration relie les probabilités de confiance à la probabilité réelle de réussite, mais ne traite pas de classification sélective sur une fraction choisie des cas.",
+          "recommendation": "Scinder les propositions calibration et classification sélective ou ajouter la preuve correspondante à une évaluation conjointe.",
+          "evidence": {
+            "key": "3c51f14e61f1ca81",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md",
+            "snapshotSha256": "946154761dfde7e808d1c3789eb34f5a36c4fdc0f6fb9de46d97ffeb1e59e7f5",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "7d002666095052ab67111f76567e5329609b0f624de8684fcf8fb2a0a0227514",
+      "language": "fr",
+      "contextText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+      "sourceCount": 2,
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+          "verdict": "partially_supported",
+          "rationale": "The source supports reporting selective risk together with coverage, but it does not define expected calibration error or confidence-accuracy gaps.",
+          "recommendation": "Split ECE from selective risk and cite the calibration paper's full text for ECE.",
+          "evidence": {
+            "key": "21f4f4ddbb30d3d6",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md",
+            "snapshotSha256": "2892f0c81e2d605d2e5d04a84dd45717d785743083814a69ef7115f3f0d0d559",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/1705.08500",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/1705.08500",
+              "error": null,
+              "bytes": 614365,
+              "sha256": "91899dfcbc41553f571f7a491839733e4d16f81d82e9274278e8f06ffc42022b",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 38346,
+              "extractedTextSha256": "a946421f78746b111dae3333dd41fb377b6560335b03a5d6c503b12e926338d3"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+          "verdict": "insufficient_evidence",
+          "rationale": "The captured calibration landing page does not directly define expected calibration error, and it contains no evidence about selective risk reported with coverage.",
+          "recommendation": "Capture the paper passage defining ECE and cite the selective-classification paper separately for risk and coverage.",
+          "evidence": {
+            "key": "3c51f14e61f1ca81",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md",
+            "snapshotSha256": "946154761dfde7e808d1c3789eb34f5a36c4fdc0f6fb9de46d97ffeb1e59e7f5",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    }
+  ]
+}

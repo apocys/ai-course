@@ -1,0 +1,484 @@
+{
+  "schema": "course-final-identity-drift-review-result/v1",
+  "entryCount": 12,
+  "entries": [
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "24c8a84f9c9069d2d0024c902e6d35cb95f9972225c71e32806e2bacd92b9abc",
+      "language": "en",
+      "claimText": "MemGPT studies management of extended context for language-model agents, while OWASP identifies sensitive-information disclosure as a security risk.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/advanced-03/course.html",
+          "line": 5,
+          "column": 497
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-03/exercises.html",
+          "line": 5,
+          "column": 528
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-03/guide.html",
+          "line": 5,
+          "column": 516
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-03/quiz.html",
+          "line": 5,
+          "column": 509
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-03/slides.html",
+          "line": 5,
+          "column": 483
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The OWASP snapshot directly lists Sensitive Information Disclosure as LLM02:2025 among its Top 10 risks. Neither that snapshot nor the associated prompt-injection extract discusses MemGPT or management of extended context, so the source entails only the OWASP clause.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+      ],
+      "recommendation": "Split the compound sentence into separately cited claims: cite the MemGPT paper for extended-context management and this OWASP source for Sensitive Information Disclosure."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "8bc5c296cbf38de891b94bbf04d6ad22db1dad55f149a5e1bfe97a870e49723d",
+      "language": "en",
+      "claimText": "MemGPT introduces a memory-management approach for extending the effective context of language-model agents; OWASP identifies sensitive-information disclosure as a security risk.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/course.html",
+          "line": 5,
+          "column": 527
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/exercises.html",
+          "line": 5,
+          "column": 558
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/guide.html",
+          "line": 5,
+          "column": 546
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/quiz.html",
+          "line": 5,
+          "column": 539
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/slides.html",
+          "line": 5,
+          "column": 513
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The OWASP snapshot directly lists Sensitive Information Disclosure as LLM02:2025 among its Top 10 risks. It does not discuss MemGPT or a memory-management approach for extending agents’ effective context, so the source entails only the OWASP clause.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+      ],
+      "recommendation": "Split the compound sentence into separately cited claims: cite the MemGPT paper for its memory-management approach and this OWASP source for Sensitive Information Disclosure."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "1524f2cf9307a255e1eefc5c84568dd378abd8a228cc880c5bc6089ac23884e4",
+      "language": "fr",
+      "claimText": "MemGPT étudie la gestion d’un contexte étendu pour les agents fondés sur des modèles de langage, tandis qu’OWASP identifie la divulgation d’informations sensibles comme un risque de sécurité.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-03/course.html",
+          "line": 5,
+          "column": 540
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-03/exercises.html",
+          "line": 5,
+          "column": 586
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-03/guide.html",
+          "line": 5,
+          "column": 566
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-03/quiz.html",
+          "line": 5,
+          "column": 554
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-03/slides.html",
+          "line": 5,
+          "column": 526
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La capture OWASP classe directement la divulgation d’informations sensibles comme LLM02:2025 parmi ses dix principaux risques. Ni cette capture ni l’extrait associé sur l’injection de prompt ne traitent de MemGPT ou de la gestion d’un contexte étendu ; seule la proposition relative à OWASP est donc étayée.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+      ],
+      "recommendation": "Scinder la phrase en deux affirmations assorties de citations distinctes : citer l’article MemGPT pour la gestion du contexte étendu et cette source OWASP pour la divulgation d’informations sensibles."
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "475a1a174acbbed37221252cc727309e3986534737f78e6ae03a9854e5e1cb32",
+      "language": "fr",
+      "claimText": "MemGPT présente une méthode de gestion de mémoire qui étend le contexte effectif d’agents fondés sur des modèles de langage ; OWASP classe la divulgation d’informations sensibles parmi les risques de sécurité.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/course.html",
+          "line": 5,
+          "column": 558
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/exercises.html",
+          "line": 5,
+          "column": 604
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/guide.html",
+          "line": 5,
+          "column": 584
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/quiz.html",
+          "line": 5,
+          "column": 572
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/slides.html",
+          "line": 5,
+          "column": 544
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La capture OWASP classe directement la divulgation d’informations sensibles comme LLM02:2025 parmi ses dix principaux risques. Elle ne traite ni de MemGPT ni d’une méthode de gestion de mémoire étendant le contexte effectif des agents ; seule la proposition relative à OWASP est donc étayée.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+      ],
+      "recommendation": "Scinder la phrase en deux affirmations assorties de citations distinctes : citer l’article MemGPT pour la méthode de gestion de mémoire et cette source OWASP pour la divulgation d’informations sensibles."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "0d4006aa3fdf766d85d8b570120407a0e6c5fb3943c5c6181d0cc22bf24362f1",
+      "language": "en",
+      "claimText": "The MCP specification includes authorization guidance, and NIST treats human oversight and accountability as risk-management considerations.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/advanced-05/course.html",
+          "line": 10,
+          "column": 380
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-05/exercises.html",
+          "line": 10,
+          "column": 411
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-05/guide.html",
+          "line": 10,
+          "column": 399
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-05/quiz.html",
+          "line": 10,
+          "column": 392
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-05/slides.html",
+          "line": 10,
+          "column": 366
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The MCP specification directly includes an Authorization section and recommends robust consent and authorization flows. It does not state what NIST treats as risk-management considerations, so the NIST clause is not entailed by this source.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+      ],
+      "recommendation": "Split the sentence and cite the MCP specification only for authorization guidance; add a direct NIST source for the human-oversight and accountability clause."
+    },
+    {
+      "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+      "contextHash": "40b63fc97476ce59deb61571a98d2640bf06961d7be86a49d268b2dc14d51280",
+      "language": "fr",
+      "claimText": "La spécification MCP distingue les rôles d’hôte, de client et de serveur, tandis que le NIST recommande une gouvernance adaptée au contexte et aux risques du système d’IA.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/course.html",
+          "line": 10,
+          "column": 418
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/exercises.html",
+          "line": 10,
+          "column": 464
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/guide.html",
+          "line": 10,
+          "column": 444
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/quiz.html",
+          "line": 10,
+          "column": 432
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-07/slides.html",
+          "line": 10,
+          "column": 404
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La spécification MCP distingue directement les hôtes, clients et serveurs et définit leur rôle respectif. Elle ne formule aucune recommandation attribuée au NIST sur une gouvernance adaptée au contexte et aux risques ; seule la proposition relative à MCP est étayée.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+      ],
+      "recommendation": "Scinder la phrase et réserver la citation MCP à la distinction hôte-client-serveur ; ajouter une source NIST directe pour la proposition sur la gouvernance contextualisée et fondée sur les risques."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "02bcbbc34042d7d306123f709fa889778036745536eadc0dd416e1199512d009",
+      "language": "en",
+      "claimText": "AutoGen supports multi-agent conversations; NIST treats accountability and human oversight as AI risk-management concerns.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/course.html",
+          "line": 5,
+          "column": 371
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/exercises.html",
+          "line": 5,
+          "column": 402
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/guide.html",
+          "line": 5,
+          "column": 390
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/quiz.html",
+          "line": 5,
+          "column": 383
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-07/slides.html",
+          "line": 5,
+          "column": 357
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The AutoGen snapshot and full text directly describe applications built through conversations among multiple agents. Although the paper itself discusses accountability and human oversight, it does not establish the claim specifically attributed to NIST, so that clause is not entailed by this source.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md",
+        "/tmp/course-source-fulltext/ec7ede4a4fcf606e.txt"
+      ],
+      "recommendation": "Split the sentence and cite AutoGen only for multi-agent conversations; add a direct NIST source for the specifically attributed accountability and human-oversight claim."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "c379fe101f472a92ad646f216d31ee93ad8a58f311a4ef84e411cd189e3827ee",
+      "language": "en",
+      "claimText": "Tree of Thoughts explores deliberate search over multiple reasoning paths, and AutoGen describes multi-agent conversation workflows.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/course.html",
+          "line": 2,
+          "column": 475
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/exercises.html",
+          "line": 2,
+          "column": 506
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/guide.html",
+          "line": 2,
+          "column": 494
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/quiz.html",
+          "line": 2,
+          "column": 487
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/slides.html",
+          "line": 2,
+          "column": 461
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The AutoGen snapshot and full text directly describe multi-agent conversation workflows and flexible conversation patterns. They do not discuss Tree of Thoughts or deliberate search over multiple reasoning paths, so only the AutoGen clause is entailed.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md",
+        "/tmp/course-source-fulltext/ec7ede4a4fcf606e.txt"
+      ],
+      "recommendation": "Split the sentence and cite AutoGen only for multi-agent conversation workflows; add the Tree of Thoughts paper as direct evidence for deliberate search over reasoning paths."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2308.08155",
+      "contextHash": "8be9909ed6ce49c74c96d1c5c8c16786221c76063749f6054d3d38d7573112cc",
+      "language": "fr",
+      "claimText": "Tree of Thoughts étudie une recherche délibérée parmi plusieurs chemins de raisonnement, et AutoGen décrit des flux de conversation multi-agents.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/course.html",
+          "line": 2,
+          "column": 497
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/exercises.html",
+          "line": 2,
+          "column": 543
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/guide.html",
+          "line": 2,
+          "column": 523
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/quiz.html",
+          "line": 2,
+          "column": 511
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/slides.html",
+          "line": 2,
+          "column": 483
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La capture et le texte intégral d’AutoGen décrivent directement des flux et schémas de conversation multi-agents. Ils ne traitent pas de Tree of Thoughts ni d’une recherche délibérée parmi plusieurs chemins de raisonnement ; seule la proposition relative à AutoGen est donc étayée.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md",
+        "/tmp/course-source-fulltext/ec7ede4a4fcf606e.txt"
+      ],
+      "recommendation": "Scinder la phrase et réserver la citation AutoGen aux flux de conversation multi-agents ; ajouter l’article Tree of Thoughts comme preuve directe de la recherche délibérée parmi plusieurs chemins de raisonnement."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2310.08560",
+      "contextHash": "24c8a84f9c9069d2d0024c902e6d35cb95f9972225c71e32806e2bacd92b9abc",
+      "language": "en",
+      "claimText": "MemGPT studies management of extended context for language-model agents, while OWASP identifies sensitive-information disclosure as a security risk.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/advanced-03/course.html",
+          "line": 5,
+          "column": 397
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-03/exercises.html",
+          "line": 5,
+          "column": 428
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-03/guide.html",
+          "line": 5,
+          "column": 416
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-03/quiz.html",
+          "line": 5,
+          "column": 409
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-03/slides.html",
+          "line": 5,
+          "column": 383
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The MemGPT snapshot and full text directly propose virtual context management and intelligent management of memory tiers to provide extended context within a limited LLM context window. They do not identify OWASP’s Sensitive Information Disclosure risk, so only the MemGPT clause is entailed.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md",
+        "/tmp/course-source-fulltext/26e7ae529ac5e81b.txt"
+      ],
+      "recommendation": "Split the sentence and cite MemGPT only for extended-context management; add the OWASP Top 10 source for Sensitive Information Disclosure."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2310.08560",
+      "contextHash": "1524f2cf9307a255e1eefc5c84568dd378abd8a228cc880c5bc6089ac23884e4",
+      "language": "fr",
+      "claimText": "MemGPT étudie la gestion d’un contexte étendu pour les agents fondés sur des modèles de langage, tandis qu’OWASP identifie la divulgation d’informations sensibles comme un risque de sécurité.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-03/course.html",
+          "line": 5,
+          "column": 440
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-03/exercises.html",
+          "line": 5,
+          "column": 486
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-03/guide.html",
+          "line": 5,
+          "column": 466
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-03/quiz.html",
+          "line": 5,
+          "column": 454
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-03/slides.html",
+          "line": 5,
+          "column": 426
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "La capture et le texte intégral de MemGPT proposent directement une gestion virtuelle du contexte et la gestion de plusieurs niveaux de mémoire afin de fournir un contexte étendu dans une fenêtre limitée. Ils n’établissent pas le classement OWASP de la divulgation d’informations sensibles ; seule la proposition relative à MemGPT est donc étayée.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md",
+        "/tmp/course-source-fulltext/26e7ae529ac5e81b.txt"
+      ],
+      "recommendation": "Scinder la phrase et réserver la citation MemGPT à la gestion du contexte étendu ; ajouter la source OWASP Top 10 pour la divulgation d’informations sensibles."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2303.11366",
+      "contextHash": "40e4faae17be359a0cbc950bfe6c87fd958ed868f95eec197d082f6d7a5bf786",
+      "language": "en",
+      "claimText": "Reflexion uses linguistic feedback and reflection to reinforce an agent, while faithfulness research shows that generated reasoning is not necessarily an independent account of answer production.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/course.html",
+          "line": 5,
+          "column": 444
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/exercises.html",
+          "line": 5,
+          "column": 475
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/guide.html",
+          "line": 5,
+          "column": 463
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/quiz.html",
+          "line": 5,
+          "column": 456
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/slides.html",
+          "line": 5,
+          "column": 430
+        }
+      ],
+      "verdict": "partially_supported",
+      "rationale": "The Reflexion snapshot and full text directly state that agents are reinforced through linguistic feedback and verbal reflection stored as reflective text. They do not contain the asserted faithfulness-research conclusion about generated reasoning and answer production, so only the Reflexion clause is entailed.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/1df60a1d4afe4bf0.md",
+        "/tmp/course-source-fulltext/1df60a1d4afe4bf0.txt"
+      ],
+      "recommendation": "Split the sentence and cite Reflexion only for linguistic feedback and reflection; add the relevant faithfulness paper as direct evidence for the conclusion about generated reasoning."
+    }
+  ]
+}

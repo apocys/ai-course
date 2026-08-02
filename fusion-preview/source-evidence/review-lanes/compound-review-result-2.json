@@ -1,0 +1,368 @@
+{
+  "schema": "course-compound-review-result/v1",
+  "groupCount": 21,
+  "entries": [
+    {
+      "contextHash": "5cca15590e0d257fed7dbb3f2f41d88c3dbdeaf04f101fcab93afa447b2578cb",
+      "verdict": "collectively_supported",
+      "rationale": "CAMEL supplies the role-playing-agent clause and AutoGen supplies the multiple conversable-agents clause; the citations have distinct, bounded roles.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2303.17760",
+          "coveredClause": "CAMEL studies role-playing communication between agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/7be8bd14c63d736d.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen describes applications built from multiple agents that can converse with each other.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "02bcbbc34042d7d306123f709fa889778036745536eadc0dd416e1199512d009",
+      "verdict": "collectively_supported",
+      "rationale": "AutoGen covers multi-agent conversation capability; NIST separately covers governance accountability/defined responsibility and human oversight.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen supports conversations among multiple agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST treats defined accountability/responsibility and human oversight as AI risk-management concerns.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "83ca1d9e77e64a26269a6c5dfb433b98e017b592fb6d99e8914ebbd5b3ff1e20",
+      "verdict": "collectively_supported",
+      "rationale": "MCP defines the host/client/server roles; NIST separately ties governance controls and risk priorities to use context and identified risks.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+          "coveredClause": "The MCP specification distinguishes hosts, clients, and servers.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST recommends governance responsive to system context and risk priorities.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "8bc5c296cbf38de891b94bbf04d6ad22db1dad55f149a5e1bfe97a870e49723d",
+      "verdict": "collectively_supported",
+      "rationale": "MemGPT covers memory-tier management for extended effective context; OWASP separately names Sensitive Information Disclosure as an LLM security risk.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2310.08560",
+          "coveredClause": "MemGPT introduces memory management that provides extended context for language-model agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md"
+        },
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifies Sensitive Information Disclosure as an LLM-application security risk.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "a5cd804cbb9e13576d6d1d2c577bab080e456b78061042d4c98cdf02799bfa06",
+      "verdict": "collectively_supported",
+      "rationale": "NIST covers measuring and managing generative-AI risks; the OWASP primary snapshot independently lists LLM06:2025 Excessive Agency, despite the prior review quoting the wrong OWASP list item.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST recommends actions to measure and manage generative-AI risks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        },
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifies Excessive Agency as an LLM-application risk category.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "217814beb0baeb641b892f36263e1ef0e9253d40b46a91d59df69953f39a3021",
+      "verdict": "collectively_supported",
+      "rationale": "OWASP names sensitive-information disclosure as an LLM risk; NIST separately addresses generative-AI data-privacy and information-security risks. Semantic French review only; no human localization signoff.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifies sensitive-information disclosure as a risk in LLM applications.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST addresses privacy and information-security risks associated with generative AI.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "1524f2cf9307a255e1eefc5c84568dd378abd8a228cc880c5bc6089ac23884e4",
+      "verdict": "collectively_supported",
+      "rationale": "MemGPT covers extended-context memory management; OWASP separately names sensitive-information disclosure as a security risk. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2310.08560",
+          "coveredClause": "MemGPT studies memory management for extended context in language-model agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md"
+        },
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifies sensitive-information disclosure as a security risk.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "f7c2cacfe8c88d5fb278bcf5d5f64c40236d9602beed3ac745d6e6b9231dec19",
+      "verdict": "collectively_supported",
+      "rationale": "Anthropic documents both programmable Python/TypeScript control and subagents; NIST separately covers governance, defined responsibilities/accountability, and oversight. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+          "coveredClause": "The Claude Agent SDK supports subagents and programmable control.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/82fce16dfb8bfe68.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST treats governance and defined responsibility/accountability as AI risk-management functions.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "8be9909ed6ce49c74c96d1c5c8c16786221c76063749f6054d3d38d7573112cc",
+      "verdict": "collectively_supported",
+      "rationale": "Tree of Thoughts covers deliberate exploration across reasoning paths; AutoGen separately covers multi-agent conversational workflows. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.10601",
+          "coveredClause": "Tree of Thoughts studies deliberate search across multiple reasoning paths.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ba7b8013ee20dc8e.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen describes conversational workflows involving multiple agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "3d64ed7dcd8ed79d1e9500b53c88892529b973dc985b79a3c24227f158a097de",
+      "verdict": "collectively_supported",
+      "rationale": "Reflexion covers linguistic feedback for reinforcing agents; the faithfulness paper separately shows generated CoT can misrepresent the true reason for an answer, so it need not be an independent faithful account. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2303.11366",
+          "coveredClause": "Reflexion reinforces a language agent through linguistic feedback.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/1df60a1d4afe4bf0.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "Faithfulness research shows generated reasoning need not independently and faithfully report what produced the answer.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "e9a478c13c391aac258850d0982ad0d26a0b41306e4cf4a68c806425b8c733ea",
+      "verdict": "collectively_supported",
+      "rationale": "MCP supplies authorization/consent-flow guidance; NIST separately supplies human-oversight and defined-responsibility/accountability risk-management guidance. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+          "coveredClause": "The MCP specification includes authorization guidance.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST treats human oversight and responsibility/accountability as risk-management concerns.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "5c6e00b4f7abf25e2fb5e3737e4b1dab673876485d4b58e48eb9d3a7d5d22060",
+      "verdict": "collectively_supported",
+      "rationale": "Each citation has a distinct role: CoT and ToT document their prompting configurations and task evaluations, while Anthropic documents prompt techniques and empirical success-criteria testing. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2201.11903",
+          "coveredClause": "Chain-of-thought is a prompting configuration evaluated on reasoning tasks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/7d42a191f4b30946.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.10601",
+          "coveredClause": "Tree of Thoughts is a prompting configuration evaluated on planning/search tasks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ba7b8013ee20dc8e.md"
+        },
+        {
+          "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+          "coveredClause": "Anthropic guidance describes prompting techniques whose effects can be empirically tested against task success criteria.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/f71dfa91d0dae414.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "c556dc8003162f1c8f869676e80d1160f934e0ec591d9aa7d1658151bb2e3d5a",
+      "verdict": "gap",
+      "rationale": "The chain-of-thought paper supports benchmark improvement, but neither cited paper establishes the clause that agreement among generated answers is not, by itself, external verification.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2201.11903",
+          "coveredClause": "Chain-of-thought prompting can improve performance on some reasoning benchmarks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/7d42a191f4b30946.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "Generated CoT can be unfaithful; this does not cover the distinct claim about answer agreement and external verification.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "ff8182ec3ba1d674da4753124e70d56c154ef698c5526c1937ed028de124b0d8",
+      "verdict": "collectively_supported",
+      "rationale": "Anthropic covers clarity and examples; the faithfulness paper separately warns that generated CoT can misrepresent the true reason for a prediction. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+          "coveredClause": "Anthropic prompting guidance addresses clear instructions/clarity and examples.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/f71dfa91d0dae414.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "Faithfulness research warns against treating generated reasoning as a faithful internal account.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "0dfb75a5c9104909bb3c05348037d5e1c46006270b334f37962aefb341f453a7",
+      "verdict": "gap",
+      "rationale": "Both factual clauses are supported, but arXiv:2305.04388 itself covers both CoT task performance and possible unfaithfulness; the additional arXiv:2201.11903 citation is therefore not necessary for this proposition and is over-attributed under the strict compound-group rule.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2201.11903",
+          "coveredClause": "Chain-of-thought prompting can improve performance on reasoning benchmarks, but this citation is redundant for the complete proposition.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/7d42a191f4b30946.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "Chain-of-thought can improve task performance and generated reasoning can be unfaithful to the process producing the answer.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "562c4838eaaf48df3448eafb757d4cfce2e3688ee1a6728981d158bae2811076",
+      "verdict": "collectively_supported",
+      "rationale": "NIST covers human oversight in AI risk management; the faithfulness study separately demonstrates that generated CoT can misrepresent the true reason for a prediction. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST presents human oversight as part of AI risk management.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "The cited faithfulness research does not establish generated reasoning as a faithful internal account; it shows systematic misrepresentation can occur.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "00272ea84885b402a563567ffb60b04880929588a59502cab7fa8a9a8a130271",
+      "verdict": "collectively_supported",
+      "rationale": "CAMEL supplies role-playing agent communication and AutoGen separately supplies applications built from multiple conversable agents. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2303.17760",
+          "coveredClause": "CAMEL studies role-playing communication between agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/7be8bd14c63d736d.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen describes applications composed of multiple conversational agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "d126f035de9dcba90c8a98e850c89987bd4d02bd3cfb776cb4f42e34e7e49fcb",
+      "verdict": "collectively_supported",
+      "rationale": "AutoGen covers multi-agent conversations; NIST separately covers defined responsibility/accountability and human oversight in risk management. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen supports multi-agent conversations.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST treats responsibility/accountability and human oversight as AI risk-management concerns.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "40b63fc97476ce59deb61571a98d2640bf06961d7be86a49d268b2dc14d51280",
+      "verdict": "collectively_supported",
+      "rationale": "MCP defines host/client/server roles; NIST separately ties governance controls and risk priorities to context and identified risks. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+          "coveredClause": "The MCP specification distinguishes host, client, and server roles.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST recommends governance adapted to system context and risks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "475a1a174acbbed37221252cc727309e3986534737f78e6ae03a9854e5e1cb32",
+      "verdict": "collectively_supported",
+      "rationale": "MemGPT covers memory management that extends effective context; OWASP separately classifies sensitive-information disclosure as a security risk. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2310.08560",
+          "coveredClause": "MemGPT presents memory management that extends the effective context of language-model agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md"
+        },
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP classifies sensitive-information disclosure among security risks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "b88ba81fe78d4ec535b5864f620118b1a391fcff334354d30380c2e209e4ce32",
+      "verdict": "collectively_supported",
+      "rationale": "NIST covers measuring and managing generative-AI risks; the OWASP primary snapshot independently lists LLM06:2025 Excessive Agency, despite the prior review quoting the wrong list item. Semantic French review only.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST recommends measuring and managing generative-AI risks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md"
+        },
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP classifies Excessive Agency among risks for LLM-based applications.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        }
+      ]
+    }
+  ]
+}

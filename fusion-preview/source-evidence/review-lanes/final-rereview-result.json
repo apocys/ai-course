@@ -1,0 +1,50 @@
+{
+  "schema": "course-entailment-final-rereview-result/v1",
+  "entryCount": 4,
+  "entries": [
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "adfe884484208c6e336a2cdba7fdc6ff804ef85462047e3fcc9b9b6359d75bc3",
+      "language": "en",
+      "claimText": "Faithfulness experiments show that chain-of-thought outputs can improve task performance while not faithfully reflecting the process that produced an answer.",
+      "verdict": "supported",
+      "rationale": "The abstract directly states that models achieve strong task performance by producing chain-of-thought reasoning, yet the resulting explanations can systematically misrepresent the true reason for a prediction and be plausible but misleading.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2305.04388",
+      "contextHash": "61018281454ec293a7389432bcd3a6d1079b474a123869d7825bb8c1d45b7648",
+      "language": "fr",
+      "claimText": "Les expériences sur la fidélité montrent que les sorties en chaîne de pensée peuvent améliorer les performances sans refléter fidèlement le processus ayant produit une réponse.",
+      "verdict": "supported",
+      "rationale": "Le résumé indique directement que le raisonnement en chaîne de pensée permet de fortes performances, tout en montrant que ses explications peuvent systématiquement déformer la véritable raison d’une prédiction et être plausibles mais trompeuses.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+      "contextHash": "c0c263b275e4f59eef7cb07a3544cff73a35fe03d0ecef3359fcf4d9f2dcb191",
+      "language": "en",
+      "claimText": "C2PA provenance records how a media asset was created and changed.",
+      "verdict": "supported",
+      "rationale": "The specification directly says provenance discloses how an asset was created, how it was changed, and what was changed, with each new change added while existing provenance is preserved.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/333d1ba7b2beac2f.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+      "contextHash": "65db5b3b5a9b727f7a49dbdbcc01e5533539167a4671002909a4b1113164158a",
+      "language": "fr",
+      "claimText": "La provenance C2PA retrace la création et les modifications d’un média.",
+      "verdict": "supported",
+      "rationale": "La spécification indique directement que la provenance décrit comment un actif a été créé et modifié, et que chaque nouvelle modification est ajoutée tout en préservant la provenance existante.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/333d1ba7b2beac2f.md"
+      ]
+    }
+  ]
+}

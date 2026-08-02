@@ -1,0 +1,84 @@
+{
+  "schema": "course-rag-repair-final-rereview-result/v1",
+  "entryCount": 2,
+  "entries": [
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "a84d8c49976188d662cf7fb24689ce661a73264264c6d43edb21d404fe677624",
+      "language": "en",
+      "claimText": "In the RAG architecture, the generator conditions on passages supplied by a neural retriever.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/course.html",
+          "line": 1,
+          "column": 4648
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/exercises.html",
+          "line": 1,
+          "column": 6290
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/guide.html",
+          "line": 1,
+          "column": 6010
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/quiz.html",
+          "line": 1,
+          "column": 9991
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/slides.html",
+          "line": 1,
+          "column": 8462
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "The paper directly describes RAG as combining a pre-trained neural retriever with a seq2seq generator: the retriever returns text passages, and the generator produces tokens from the original input plus a retrieved passage. The introduction likewise states that DPR provides latent documents and BART conditions on those documents to generate the output.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+        "/tmp/course-source-fulltext/02ad74cdb0c9081f.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "14a47dc4f5b8844101d810c43f0fb1b90ef170c6021b237a321696456a3dd707",
+      "language": "fr",
+      "claimText": "Dans l’architecture RAG, le générateur est conditionné par des passages fournis par un moteur de recherche neuronal.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/course.html",
+          "line": 1,
+          "column": 4911
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/exercises.html",
+          "line": 1,
+          "column": 6383
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/guide.html",
+          "line": 1,
+          "column": 6294
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/quiz.html",
+          "line": 1,
+          "column": 10528
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/slides.html",
+          "line": 1,
+          "column": 8774
+        }
+      ],
+      "verdict": "supported",
+      "rationale": "L’article décrit directement RAG comme l’association d’un moteur de recherche neuronal préentraîné et d’un générateur seq2seq : le moteur renvoie des passages textuels, puis le générateur produit les tokens à partir de l’entrée originale et d’un passage récupéré. L’introduction précise aussi que DPR fournit les documents latents sur lesquels BART se conditionne pour générer la sortie. Cette conclusion est une revue sémantique de la preuve, et non une validation humaine de la localisation française.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+        "/tmp/course-source-fulltext/02ad74cdb0c9081f.txt"
+      ]
+    }
+  ]
+}

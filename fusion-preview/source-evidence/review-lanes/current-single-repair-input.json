@@ -1,0 +1,316 @@
+{
+  "schema": "course-bounded-current-single-repair/v1",
+  "groupCount": 12,
+  "groups": [
+    {
+      "contextHash": "005a151b4ff9ec52c23a9eea7e989800a41f597de4b753a6fded207fd68344d6",
+      "language": "en",
+      "contextText": "NIST recommends evaluating generated content for validity and reliability.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "NIST recommends evaluating generated content for validity and reliability.",
+          "verdict": "insufficient_evidence",
+          "rationale": "The bounded snapshot does not expose a passage directly recommending validity-and-reliability evaluation of generated content; the successful PDF capture is represented only by a truncated snapshot here.",
+          "recommendation": "Capture and extract the specific NIST page containing the generated-content evaluation action, then re-review.",
+          "evidence": {
+            "key": "33d25b306e1a92cb",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+            "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "35a2c82ce5ade271bd73a1b397ae8b0a6b04e25db05e0d2a0b30f718ad3628f8",
+      "language": "en",
+      "contextText": "For generated content, NIST recommends source and citation verification as a risk-management action.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "For generated content, NIST recommends source and citation verification as a risk-management action.",
+          "verdict": "insufficient_evidence",
+          "rationale": "The bounded snapshot identifies confabulation and citations as risks, but the captured text does not include a direct recommendation to verify generated sources and citations.",
+          "recommendation": "Capture the relevant NIST suggested-action passage that explicitly requires source and citation verification, or narrow the claim to the risks visible in the snapshot.",
+          "evidence": {
+            "key": "33d25b306e1a92cb",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+            "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "6a0ee127063c77a8131c5fc903976bac6889c04192fcb7b578148aacc4c96f59",
+      "language": "en",
+      "contextText": "NIST risk-management guidance includes documenting limits and monitoring identified generative-AI risks.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "NIST risk-management guidance includes documenting limits and monitoring identified generative-AI risks.",
+          "verdict": "partially_supported",
+          "rationale": "The snapshot directly calls for ongoing monitoring and periodic review, but it does not directly state the claimed combined action of documenting limits and monitoring identified GAI risks.",
+          "recommendation": "Cite the exact NIST passages for documented limitations and identified-risk monitoring, or split these into separately supported claims.",
+          "evidence": {
+            "key": "33d25b306e1a92cb",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+            "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "95c6e60602914c959679ede957f8044a0a108c00b3e203a5eb6e3304dc979e1f",
+      "language": "en",
+      "contextText": "The NIST profile calls for empirical evaluation of claims about a generative-AI system’s capabilities.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "The NIST profile calls for empirical evaluation of claims about a generative-AI system’s capabilities.",
+          "verdict": "partially_supported",
+          "rationale": "NIST calls for evaluation of risk-relevant GAI capabilities, but the available text does not directly say to empirically evaluate claims made about system capabilities.",
+          "recommendation": "Narrow the claim to evaluation of risk-relevant capabilities, or capture the passage explicitly requiring empirical substantiation of capability claims.",
+          "evidence": {
+            "key": "33d25b306e1a92cb",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+            "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "e455b1d5f212f68157f525a70c67d475a5eca50c552c5c33716561f7bd799855",
+      "language": "en",
+      "contextText": "NIST identifies confabulation as a generative-AI risk and recommends reviewing and verifying sources and citations in generated content.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "NIST identifies confabulation as a generative-AI risk and recommends reviewing and verifying sources and citations in generated content.",
+          "verdict": "partially_supported",
+          "rationale": "The snapshot directly identifies confabulation as a GAI risk, but its bounded text does not contain the claimed recommendation to review and verify generated sources and citations.",
+          "recommendation": "Retain the confabulation clause and add captured evidence for the verification recommendation, or split the two clauses.",
+          "evidence": {
+            "key": "33d25b306e1a92cb",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+            "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "30a5725887372476d838b78e7d9ac06677ffd36405e3f99432e6dd615fb240d8",
+      "language": "fr",
+      "contextText": "Les recommandations de gestion des risques du NIST comprennent la documentation des limites et le suivi des risques identifiés de l’IA générative.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "Les recommandations de gestion des risques du NIST comprennent la documentation des limites et le suivi des risques identifiés de l’IA générative.",
+          "verdict": "partially_supported",
+          "rationale": "NIST supports ongoing tracking of identified GAI risks and ample documentation, but the available excerpt does not directly require documentation of system limitations as stated.",
+          "recommendation": "Narrow to documented risk measurement and ongoing risk tracking, or add the NIST passage explicitly requiring documentation of limitations.",
+          "evidence": {
+            "key": "33d25b306e1a92cb",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+            "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "5e21a839164a9b9a0cf99c172f253d244e47d5244a0969254fa3d454fedb254d",
+      "language": "fr",
+      "contextText": "Le NIST recommande d’évaluer la validité et la fiabilité du contenu généré.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "Le NIST recommande d’évaluer la validité et la fiabilité du contenu généré.",
+          "verdict": "insufficient_evidence",
+          "rationale": "The captured bounded text discusses validity and reliability, but does not directly recommend evaluating the validity and reliability of generated content.",
+          "recommendation": "Capture the exact NIST action addressing evaluation of generated content, or revise the claim to the broader validity-and-reliability language actually present.",
+          "evidence": {
+            "key": "33d25b306e1a92cb",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+            "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "9e44ec8b73a0229b784137d70796d846a9098d299b274d213753805685ba25f4",
+      "language": "fr",
+      "contextText": "Pour le contenu généré, le NIST recommande la vérification des sources et citations comme mesure de gestion des risques.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "Pour le contenu généré, le NIST recommande la vérification des sources et citations comme mesure de gestion des risques.",
+          "verdict": "insufficient_evidence",
+          "rationale": "The bounded snapshot does not directly contain the asserted source-and-citation verification action.",
+          "recommendation": "Capture the exact suggested action that calls for verification of sources and citations in generated content.",
+          "evidence": {
+            "key": "33d25b306e1a92cb",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+            "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "9f6e735b7451806033fa0839e0fbcc11ff22233b51040d93448e870ed8398f62",
+      "language": "fr",
+      "contextText": "Le profil du NIST demande une évaluation empirique des affirmations sur les capacités d’un système d’IA générative.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "Le profil du NIST demande une évaluation empirique des affirmations sur les capacités d’un système d’IA générative.",
+          "verdict": "partially_supported",
+          "rationale": "NIST requires evaluation of risk-relevant GAI capabilities, but the available evidence does not directly characterize this as empirical evaluation of claims about capabilities.",
+          "recommendation": "Narrow to evaluation of risk-relevant capabilities, or add a passage explicitly requiring empirical testing of capability claims.",
+          "evidence": {
+            "key": "33d25b306e1a92cb",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+            "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "b5109aeeecb1685f319c9e295099d3b8ac8e18b23e3cd571423a848bf740d657",
+      "language": "fr",
+      "contextText": "Le NIST identifie la confabulation comme un risque de l’IA générative et recommande d’examiner et de vérifier les sources et citations du contenu généré.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "Le NIST identifie la confabulation comme un risque de l’IA générative et recommande d’examiner et de vérifier les sources et citations du contenu généré.",
+          "verdict": "partially_supported",
+          "rationale": "The source directly identifies confabulation as a generative-AI risk, but the captured bounded text does not include the asserted source-and-citation verification recommendation.",
+          "recommendation": "Split the risk identification from the recommendation and add exact captured evidence for the latter.",
+          "evidence": {
+            "key": "33d25b306e1a92cb",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+            "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-2"
+        }
+      ]
+    },
+    {
+      "contextHash": "4369e350b6114836a4bfa6c707b8c336fabd235b51480957de6217fb5ffba14f",
+      "language": "en",
+      "contextText": "In the RAG architecture, generation is conditioned on retrieved passages; retrieval does not itself verify every generated claim.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "In the RAG architecture, generation is conditioned on retrieved passages; retrieval does not itself verify every generated claim.",
+          "verdict": "partially_supported",
+          "rationale": "The RAG architecture directly conditions generation on retrieved passages, but the source does not directly state the universal negative that retrieval itself verifies no generated claim.",
+          "recommendation": "Narrow the second clause to the documented architecture, or add a source explicitly distinguishing retrieval from claim verification.",
+          "evidence": {
+            "key": "02ad74cdb0c9081f",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+            "snapshotSha256": "f29fed7a031ded7652b5e045e73d10d8fb591d343d1d7ff7cadf74c11fb6f4bc",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/2005.11401",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/2005.11401",
+              "error": null,
+              "bytes": 885323,
+              "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 86975,
+              "extractedTextSha256": "8be20fb45fdf84974937281a8c09192cd15f2429bd986bcdd08dec03156a867f"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    },
+    {
+      "contextHash": "1e120c0ed5a2005286a0afdee147d74ef16bc50731368d59ce0804e969cefb8f",
+      "language": "fr",
+      "contextText": "Dans l’architecture RAG, la génération est conditionnée par les passages récupérés ; la recherche ne vérifie pas à elle seule chaque affirmation générée.",
+      "sourceCount": 1,
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "Dans l’architecture RAG, la génération est conditionnée par les passages récupérés ; la recherche ne vérifie pas à elle seule chaque affirmation générée.",
+          "verdict": "partially_supported",
+          "rationale": "L’architecture RAG conditionne directement la génération sur des passages récupérés, mais la source n’énonce pas directement que la recherche ne vérifie aucune affirmation générée.",
+          "recommendation": "Limiter la seconde proposition à l’architecture documentée ou ajouter une source distinguant explicitement recherche et vérification des affirmations.",
+          "evidence": {
+            "key": "02ad74cdb0c9081f",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+            "snapshotSha256": "f29fed7a031ded7652b5e045e73d10d8fb591d343d1d7ff7cadf74c11fb6f4bc",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/2005.11401",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/2005.11401",
+              "error": null,
+              "bytes": 885323,
+              "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 86975,
+              "extractedTextSha256": "8be20fb45fdf84974937281a8c09192cd15f2429bd986bcdd08dec03156a867f"
+            },
+            "supplementary": []
+          },
+          "reviewArtifact": "bounded-1"
+        }
+      ]
+    }
+  ]
+}

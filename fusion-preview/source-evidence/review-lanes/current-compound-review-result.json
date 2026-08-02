@@ -1,0 +1,438 @@
+{
+  "schema": "course-bounded-current-compound-review-result/v1",
+  "groupCount": 20,
+  "entries": [
+    {
+      "contextHash": "15249909b6797342caaf550180880eaa2cbd7b9b7d8eaf4844e5ef99bf61f1f4",
+      "language": "en",
+      "contextText": "NIST supports documented measurement and monitoring, while W3C PROV supports recording derivation across entities, activities, and agents.",
+      "verdict": "collectively_supported",
+      "rationale": "The NIST full-text evidence supports documented measurement and ongoing monitoring, and the W3C PROV overview separately supports representing derivation and provenance involving entities, activities, and agents. Each citation has a distinct necessary role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "coveredClause": "NIST: documented measurement and ongoing monitoring.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "coveredClause": "W3C PROV: representation of derivation and provenance involving entities, activities, and agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "393a0d4820c4b5820ecd22038a92056ab8e5128d9c7d844b6f0696f9c55d3909",
+      "language": "en",
+      "contextText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts.",
+      "verdict": "collectively_supported",
+      "rationale": "The five sources jointly cover every named building block: RAG and DPR cover their respective retrieval components, PROV covers the lineage model, NIST covers risk measurement, and ALCE covers claim–citation evaluation. No citation is redundant because each supports a separately named source contribution.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "coveredClause": "NIST: risk-measurement guidance.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "coveredClause": "ALCE: claim–citation evaluation concepts.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "coveredClause": "W3C PROV: a provenance/lineage model.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "coveredClause": "RAG: retrieval-augmented generation building blocks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "coveredClause": "DPR: a dense passage-retrieval building block.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "b5f9be55bba106a2e4f42010e73acd4d5e70a866f572b282dbe4005d06761dda",
+      "language": "en",
+      "contextText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy.",
+      "verdict": "collectively_supported",
+      "rationale": "NIST supports valid measurement, ALCE directly defines separate citation precision and recall checks, and the calibration source relates predicted confidence to true correctness likelihood. The three citations are clause-bounded and each is necessary.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "coveredClause": "NIST: valid measurement.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "coveredClause": "ALCE: separate citation precision and citation recall evaluation.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "Calibration work: comparison of predicted confidence with observed/true correctness.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "fb67c9594ad822c84043f4923e5e4150474f79208d7cb68001dbfd80a12d79ca",
+      "language": "en",
+      "contextText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks.",
+      "verdict": "collectively_supported",
+      "rationale": "W3C PROV supports provenance lineage and derivation records, NIST supports documented evaluation and measurement, and ALCE supports statement/claim-level citation checks. Each citation is necessary for its separately attributed clause.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "coveredClause": "NIST: documented evaluation and measurement.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "coveredClause": "ALCE: claim-level citation-quality checks.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "coveredClause": "W3C PROV: lineage and derivation records.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "0e22c0670de8d681d6158e877db907c4998559d145a8eaef6b0ede6c5e218c3d",
+      "language": "fr",
+      "contextText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation.",
+      "verdict": "collectively_supported",
+      "rationale": "Les cinq sources couvrent ensemble chaque contribution nommée : RAG et DPR couvrent leurs briques de recherche respectives, PROV le modèle de filiation, le NIST la mesure des risques et ALCE l’évaluation affirmation–citation. Chaque citation joue un rôle distinct et nécessaire.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "coveredClause": "NIST : recommandations de mesure des risques.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "coveredClause": "ALCE : concepts d’évaluation affirmation–citation.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "coveredClause": "W3C PROV : modèle de provenance et de filiation.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "coveredClause": "RAG : briques de génération augmentée par recherche.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "coveredClause": "DPR : brique de récupération dense de passages.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "396ddac4e1ecea1893b89668d1d2acd5ea5cd43912d335cb9990c7252e30882f",
+      "language": "fr",
+      "contextText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée.",
+      "verdict": "collectively_supported",
+      "rationale": "Le NIST étaye les mesures valides, ALCE définit séparément la précision et le rappel des citations, et la source sur la calibration relie la confiance prédite à la probabilité réelle de réussite. Les trois citations sont nécessaires et limitées à leur proposition.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "coveredClause": "NIST : mesures valides.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "coveredClause": "ALCE : évaluation distincte de la précision et du rappel des citations.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "Travaux sur la calibration : comparaison de la confiance prédite avec la réussite ou exactitude réelle.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "76410efb5ef776f77904bc4915707adcf58acef3854397b386dfc6f97cd510b1",
+      "language": "fr",
+      "contextText": "Le NIST soutient une mesure et un suivi documentés, tandis que W3C PROV permet d’enregistrer la dérivation entre entités, activités et agents.",
+      "verdict": "collectively_supported",
+      "rationale": "Le texte intégral du NIST étaye la mesure documentée et le suivi continu, tandis que l’aperçu W3C PROV étaye séparément la représentation de la dérivation et de la provenance impliquant entités, activités et agents. Chaque citation a un rôle distinct et nécessaire.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "coveredClause": "NIST : mesure documentée et suivi continu.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "coveredClause": "W3C PROV : représentation de la dérivation et de la provenance impliquant entités, activités et agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "fc5b212862097d08022b24aaf6e90407172da0d44c0b2fab9744429dad7e09ac",
+      "language": "fr",
+      "contextText": "PROV soutient les traces de filiation, le NIST soutient l’évaluation documentée, et ALCE soutient les contrôles de citation au niveau des affirmations.",
+      "verdict": "collectively_supported",
+      "rationale": "W3C PROV étaye les traces de filiation et de dérivation, le NIST l’évaluation et la mesure documentées, et ALCE les contrôles de citation au niveau des affirmations. Chaque citation est nécessaire pour sa proposition attribuée.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "coveredClause": "NIST : évaluation et mesure documentées.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "coveredClause": "ALCE : contrôles de qualité des citations au niveau des affirmations.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "coveredClause": "W3C PROV : traces de filiation et de dérivation.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "05cba06bd3d0ed43e36101c335a4c63dcd38d2495d7552e714dcbd0ed81396e5",
+      "language": "en",
+      "contextText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations.",
+      "verdict": "collectively_supported",
+      "rationale": "ALCE directly distinguishes citation precision from citation recall, while W3C PROV separately defines a provenance model involving entities, activities, agents, and their relations. Both citations are necessary and bounded to their named systems.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "coveredClause": "ALCE: distinct citation precision and citation recall checks.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "coveredClause": "W3C PROV: entities, activities, agents, and their provenance relations.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "98ae5bb448f3ca3c4d514dffb82e577045c219caa2bf9b2ae0aee9a5280e5e5f",
+      "language": "en",
+      "contextText": "Citation precision and citation recall are distinct checks, and provenance records derivation relationships.",
+      "verdict": "collectively_supported",
+      "rationale": "ALCE supports the distinction between citation precision and citation recall, and W3C PROV supports representing derivation relationships. Each citation supplies one necessary, non-overlapping clause.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "coveredClause": "ALCE: citation precision and citation recall as distinct checks.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "coveredClause": "W3C PROV: representation of derivation relationships.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "247dca3a0203f52610d3c40c7208e9d24f465cfe15235670cf695f3d6dfc8ca0",
+      "language": "fr",
+      "contextText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation.",
+      "verdict": "collectively_supported",
+      "rationale": "ALCE étaye la distinction entre précision et rappel des citations, et W3C PROV étaye la représentation des relations de dérivation. Chaque citation fournit une proposition nécessaire et non redondante.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "coveredClause": "ALCE : précision et rappel des citations comme contrôles distincts.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "coveredClause": "W3C PROV : représentation des relations de dérivation.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "4a9748083c522abf1582de28251b637d464d5de42afea3464d7c6a47995d2c69",
+      "language": "fr",
+      "contextText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations.",
+      "verdict": "collectively_supported",
+      "rationale": "ALCE distingue directement la précision du rappel des citations, tandis que W3C PROV définit séparément un modèle impliquant entités, activités, agents et leurs relations. Les deux citations sont nécessaires et limitées à leur système nommé.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+          "coveredClause": "ALCE : distinction entre précision et rappel des citations.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        },
+        {
+          "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+          "coveredClause": "W3C PROV : entités, activités, agents et leurs relations de provenance.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "3140c00ff1b6a71a3344ee74dea113343bedd363140636b3660bf95622b583bc",
+      "language": "en",
+      "contextText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval.",
+      "verdict": "collectively_supported",
+      "rationale": "The RAG source describes generation conditioned on retrieved passages, and the DPR source reports dense retrieval evaluated with top-20 passage accuracy. Each citation is necessary for its separately named architecture or evaluation clause.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "coveredClause": "RAG: a generator conditioned on retrieved passages.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "coveredClause": "DPR: evaluation of dense passage retrieval with a top-k (top-20) passage metric.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "34b3499440e51d18bf3dac62ac98f751b5a93830bac7069d22ec2dbd92d7fa8e",
+      "language": "en",
+      "contextText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics.",
+      "verdict": "collectively_supported",
+      "rationale": "The RAG source distinguishes the neural retriever/non-parametric memory from the seq2seq generator, and DPR reports dense passage-retrieval quality with a top-20 metric. Both citations are necessary and clause-bounded.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "coveredClause": "RAG: separation of retrieval/non-parametric memory from generation.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "coveredClause": "DPR: retrieval quality reported with a top-k (top-20) passage metric.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "3e4763358fdc83b29d12cd5758c9a9d6b86c2cb995e1bee889e567dbd7a75302",
+      "language": "fr",
+      "contextText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k.",
+      "verdict": "collectively_supported",
+      "rationale": "La source RAG décrit une génération conditionnée par des passages récupérés, et la source DPR rapporte une récupération dense évaluée par l’exactitude des passages top-20. Chaque citation est nécessaire pour sa proposition distincte.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "coveredClause": "RAG : générateur conditionné par des passages récupérés.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "coveredClause": "DPR : évaluation de la récupération dense par une métrique de passages top-k (top-20).",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "c753598d02cb12ee62309814bf649b0e66195cc12cd608b172632b9b221e02cc",
+      "language": "fr",
+      "contextText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k.",
+      "verdict": "collectively_supported",
+      "rationale": "La source RAG distingue le récupérateur ou la mémoire non paramétrique du générateur seq2seq, et DPR rapporte la qualité de récupération dense avec une métrique top-20. Les deux citations sont nécessaires et limitées à leur proposition.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "coveredClause": "RAG : séparation de la recherche/mémoire non paramétrique et de la génération.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md"
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "coveredClause": "DPR : qualité de recherche rapportée avec une métrique de passages top-k (top-20).",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "580e467d46610bbdf2f24e2d10e259e15041891405baf2dac9e454000350a921",
+      "language": "en",
+      "contextText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases.",
+      "verdict": "collectively_supported",
+      "rationale": "The calibration source defines calibration through predicted confidence and true correctness likelihood, while the selective-classification source evaluates predictive risk at selected coverage. The citations have distinct necessary roles.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Selective classification: predictive risk when retaining only a selected coverage fraction.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "Calibration: predicted confidence compared with true/observed correctness.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "aeff24ed4d69162db21c21b278ee5e4a1dadf5cc46ee7d5343b444e425ab3501",
+      "language": "en",
+      "contextText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+      "verdict": "gap",
+      "rationale": "The selective-classification source supports reporting selective risk with coverage. The only local Guo evidence is the captured landing-page abstract, which defines calibration generally but does not define expected calibration error or show that ECE summarizes confidence–accuracy gaps; that first clause is therefore over-attributed.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Selective classification: selective risk reported together with coverage.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "No covered ECE clause: the landing snapshot supports calibration generally, not the stated expected-calibration-error summary.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+        }
+      ],
+      "recommendation": "Replace the first clause with “Calibration compares predicted confidence with true correctness likelihood,” retaining the Guo citation; keep the selective-risk-and-coverage clause with the selective-classification citation."
+    },
+    {
+      "contextHash": "72494b20bca8d70dd0e0aa38d59a804774cee0909c09760de908557b17200b0c",
+      "language": "fr",
+      "contextText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas.",
+      "verdict": "collectively_supported",
+      "rationale": "La source sur la calibration définit celle-ci par la confiance prédite et la probabilité réelle de réussite, tandis que la source sur la classification sélective évalue le risque prédictif à une couverture choisie. Les citations ont des rôles distincts et nécessaires.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Classification sélective : risque prédictif lorsque seule une fraction de couverture choisie est conservée.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "Calibration : confiance prédite comparée à la réussite ou exactitude réelle.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "7d002666095052ab67111f76567e5329609b0f624de8684fcf8fb2a0a0227514",
+      "language": "fr",
+      "contextText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+      "verdict": "gap",
+      "rationale": "La source sur la classification sélective étaye le risque sélectif rapporté avec la couverture. La seule preuve locale de Guo est le résumé de la page de présentation : il définit la calibration en général, mais ni l’erreur de calibration attendue ni son rôle de résumé des écarts confiance–exactitude ; la première proposition est donc sur-attribuée.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Classification sélective : risque sélectif rapporté avec la couverture.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "Aucune proposition ECE couverte : la page de présentation étaye la calibration en général, pas le résumé affirmé par l’erreur de calibration attendue.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+        }
+      ],
+      "recommendation": "Remplacer la première proposition par « La calibration compare la confiance prédite à la probabilité réelle de réussite », en conservant la citation Guo ; garder la proposition sur le risque sélectif et la couverture avec la citation sur la classification sélective."
+    }
+  ]
+}

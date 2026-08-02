@@ -1,0 +1,386 @@
+{
+  "schema": "course-final-identity-drift-compound-review-result/v1",
+  "groupCount": 20,
+  "entries": [
+    {
+      "contextHash": "24c8a84f9c9069d2d0024c902e6d35cb95f9972225c71e32806e2bacd92b9abc",
+      "language": "en",
+      "contextText": "MemGPT studies management of extended context for language-model agents, while OWASP identifies sensitive-information disclosure as a security risk.",
+      "verdict": "collectively_supported",
+      "rationale": "The MemGPT abstract proposes virtual context management and says MemGPT manages memory tiers to provide extended context within a limited LLM context window, including for conversational agents. The OWASP page separately lists Sensitive Information Disclosure as LLM02:2025 among security risks for LLM and generative-AI applications. Together the sources entail both factual clauses, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifies sensitive-information disclosure as a security risk: its Top 10 page lists LLM02:2025 Sensitive Information Disclosure among risks for LLM and generative-AI applications.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2310.08560",
+          "coveredClause": "MemGPT studies management of extended context for language-model agents: the abstract proposes virtual context management and describes managing memory tiers to provide extended context, including for conversational agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "8bc5c296cbf38de891b94bbf04d6ad22db1dad55f149a5e1bfe97a870e49723d",
+      "language": "en",
+      "contextText": "MemGPT introduces a memory-management approach for extending the effective context of language-model agents; OWASP identifies sensitive-information disclosure as a security risk.",
+      "verdict": "collectively_supported",
+      "rationale": "The MemGPT abstract introduces virtual context management inspired by hierarchical memory and states that MemGPT intelligently manages memory tiers to provide extended context within a limited LLM context window, including for conversational agents. The OWASP page separately lists Sensitive Information Disclosure as LLM02:2025 among security risks for LLM and generative-AI applications. Thus every factual clause is entailed, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifies sensitive-information disclosure as a security risk: its Top 10 page lists LLM02:2025 Sensitive Information Disclosure among risks for LLM and generative-AI applications.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2310.08560",
+          "coveredClause": "MemGPT introduces a memory-management approach for extending agents’ effective context: it proposes virtual context management and intelligent management of memory tiers to provide extended context in a limited context window.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "1524f2cf9307a255e1eefc5c84568dd378abd8a228cc880c5bc6089ac23884e4",
+      "language": "fr",
+      "contextText": "MemGPT étudie la gestion d’un contexte étendu pour les agents fondés sur des modèles de langage, tandis qu’OWASP identifie la divulgation d’informations sensibles comme un risque de sécurité.",
+      "verdict": "collectively_supported",
+      "rationale": "Le résumé de MemGPT propose une gestion virtuelle du contexte et indique que le système gère plusieurs niveaux de mémoire afin de fournir un contexte étendu dans la fenêtre limitée d’un LLM, notamment pour des agents conversationnels. La page OWASP classe séparément « LLM02:2025 Sensitive Information Disclosure » parmi les risques des applications LLM et d’IA générative. Les deux sources étayent donc toutes les propositions factuelles, et chaque citation remplit un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifie la divulgation d’informations sensibles comme un risque de sécurité : sa page Top 10 classe « LLM02:2025 Sensitive Information Disclosure » parmi les risques des applications LLM et d’IA générative.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2310.08560",
+          "coveredClause": "MemGPT étudie la gestion d’un contexte étendu pour les agents fondés sur des modèles de langage : le résumé propose une gestion virtuelle du contexte et la gestion de niveaux de mémoire pour fournir un contexte étendu, notamment à des agents conversationnels.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "475a1a174acbbed37221252cc727309e3986534737f78e6ae03a9854e5e1cb32",
+      "language": "fr",
+      "contextText": "MemGPT présente une méthode de gestion de mémoire qui étend le contexte effectif d’agents fondés sur des modèles de langage ; OWASP classe la divulgation d’informations sensibles parmi les risques de sécurité.",
+      "verdict": "collectively_supported",
+      "rationale": "Le résumé de MemGPT présente une gestion virtuelle du contexte inspirée des mémoires hiérarchiques et précise que MemGPT gère plusieurs niveaux de mémoire pour fournir un contexte étendu dans une fenêtre limitée, notamment à des agents conversationnels. La page OWASP classe séparément « LLM02:2025 Sensitive Information Disclosure » parmi les risques des applications LLM et d’IA générative. Toutes les propositions factuelles sont donc étayées, et chaque citation joue un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP classe la divulgation d’informations sensibles parmi les risques de sécurité : sa page Top 10 répertorie « LLM02:2025 Sensitive Information Disclosure » parmi les risques des applications LLM et d’IA générative.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2310.08560",
+          "coveredClause": "MemGPT présente une méthode de gestion de mémoire qui étend le contexte effectif d’agents fondés sur des modèles de langage : le résumé décrit une gestion virtuelle du contexte par plusieurs niveaux de mémoire, notamment pour des agents conversationnels.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/26e7ae529ac5e81b.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "0d4006aa3fdf766d85d8b570120407a0e6c5fb3943c5c6181d0cc22bf24362f1",
+      "language": "en",
+      "contextText": "The MCP specification includes authorization guidance, and NIST treats human oversight and accountability as risk-management considerations.",
+      "verdict": "collectively_supported",
+      "rationale": "The NIST Generative AI Profile frames governance and oversight as AI risk-management activities, calls for defined roles and responsibilities for human-AI configurations and oversight, and repeatedly treats accountability as a trustworthy-AI and governance consideration. The MCP specification separately includes an Authorization section and recommends robust consent and authorization flows. Together the sources entail every factual clause, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST treats human oversight and accountability as risk-management considerations: its GAI risk-management profile specifies governance-and-oversight tasks, defined oversight roles and responsibilities, and accountable-and-transparent characteristics.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        },
+        {
+          "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+          "coveredClause": "The MCP specification includes authorization guidance: it has an Authorization component and recommends robust consent and authorization flows and appropriate access controls.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "40b63fc97476ce59deb61571a98d2640bf06961d7be86a49d268b2dc14d51280",
+      "language": "fr",
+      "contextText": "La spécification MCP distingue les rôles d’hôte, de client et de serveur, tandis que le NIST recommande une gouvernance adaptée au contexte et aux risques du système d’IA.",
+      "verdict": "collectively_supported",
+      "rationale": "Le profil du NIST explique que la mise en œuvre des actions de gestion des risques varie selon le type de risque, les caractéristiques et l’usage du système, et que leur applicabilité dépend des considérations propres à l’organisation ; il recommande ainsi une gouvernance contextualisée et fondée sur les risques. La spécification MCP distingue séparément les hôtes, les clients et les serveurs et définit leurs fonctions. Les deux sources étayent toutes les propositions factuelles, et chaque citation remplit un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "Le NIST recommande une gouvernance adaptée au contexte et aux risques du système d’IA : son profil précise que les actions dépendent du type de risque, des caractéristiques du système, des acteurs et des usages propres à l’organisation.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        },
+        {
+          "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+          "coveredClause": "La spécification MCP distingue les rôles d’hôte, de client et de serveur : elle définit les hôtes comme les applications LLM qui initient les connexions, les clients comme leurs connecteurs et les serveurs comme les services fournissant contexte et capacités.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "02bcbbc34042d7d306123f709fa889778036745536eadc0dd416e1199512d009",
+      "language": "en",
+      "contextText": "AutoGen supports multi-agent conversations; NIST treats accountability and human oversight as AI risk-management concerns.",
+      "verdict": "collectively_supported",
+      "rationale": "The NIST Generative AI Profile treats governance and oversight as AI risk-management activities, specifies roles and responsibilities for human-AI configurations and oversight, and includes accountability among trustworthy-AI and governance considerations. The AutoGen abstract separately states that developers can build applications through multiple agents that converse with one another. Together the sources entail every factual clause, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST treats accountability and human oversight as AI risk-management concerns: its GAI profile assigns governance-and-oversight tasks, defines oversight roles and responsibilities, and invokes accountable-and-transparent characteristics.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen supports multi-agent conversations: its abstract says the framework builds applications via multiple customizable, conversable agents that converse with one another to accomplish tasks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "c379fe101f472a92ad646f216d31ee93ad8a58f311a4ef84e411cd189e3827ee",
+      "language": "en",
+      "contextText": "Tree of Thoughts explores deliberate search over multiple reasoning paths, and AutoGen describes multi-agent conversation workflows.",
+      "verdict": "collectively_supported",
+      "rationale": "The AutoGen abstract describes applications built through multiple conversable agents and flexible conversation patterns. The Tree of Thoughts abstract separately says the framework performs deliberate decision-making by considering multiple reasoning paths, self-evaluating choices, looking ahead, and backtracking. Thus every factual clause is entailed, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen describes multi-agent conversation workflows: its abstract presents multiple conversable agents, customizable interaction behaviors, and flexible conversation patterns for applications.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.10601",
+          "coveredClause": "Tree of Thoughts explores deliberate search over multiple reasoning paths: its abstract describes deliberate decision-making across multiple reasoning paths with self-evaluation, lookahead, and backtracking.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ba7b8013ee20dc8e.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "8be9909ed6ce49c74c96d1c5c8c16786221c76063749f6054d3d38d7573112cc",
+      "language": "fr",
+      "contextText": "Tree of Thoughts étudie une recherche délibérée parmi plusieurs chemins de raisonnement, et AutoGen décrit des flux de conversation multi-agents.",
+      "verdict": "collectively_supported",
+      "rationale": "Le résumé d’AutoGen décrit des applications construites avec plusieurs agents conversationnels et des schémas de conversation flexibles. Le résumé de Tree of Thoughts indique séparément que le cadre réalise une prise de décision délibérée en considérant plusieurs chemins de raisonnement, en évaluant les choix, en anticipant et en revenant en arrière. Toutes les propositions factuelles sont donc étayées, et chaque citation remplit un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen décrit des flux de conversation multi-agents : son résumé présente plusieurs agents conversationnels, des comportements d’interaction personnalisables et des schémas de conversation flexibles.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.10601",
+          "coveredClause": "Tree of Thoughts étudie une recherche délibérée parmi plusieurs chemins de raisonnement : son résumé décrit une décision délibérée sur plusieurs chemins avec auto-évaluation, anticipation et retour en arrière.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ba7b8013ee20dc8e.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "40e4faae17be359a0cbc950bfe6c87fd958ed868f95eec197d082f6d7a5bf786",
+      "language": "en",
+      "contextText": "Reflexion uses linguistic feedback and reflection to reinforce an agent, while faithfulness research shows that generated reasoning is not necessarily an independent account of answer production.",
+      "verdict": "collectively_supported",
+      "rationale": "The faithfulness paper finds that chain-of-thought explanations can systematically misrepresent the true reason for a model’s prediction and can rationalize biased answers, so generated reasoning is not guaranteed to be an independent account of answer production. The Reflexion abstract separately says the framework reinforces agents through linguistic feedback and verbal reflection stored in episodic memory. Together the sources entail every factual clause, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "Faithfulness research shows generated reasoning is not necessarily an independent account of answer production: chain-of-thought explanations can misrepresent the true reason for a prediction and rationalize biased answers.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2303.11366",
+          "coveredClause": "Reflexion uses linguistic feedback and reflection to reinforce an agent: its abstract says agents are reinforced through linguistic feedback and verbal reflections retained in episodic memory.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/1df60a1d4afe4bf0.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "86705ab24b475aac014132640e1236de68773659be3889ee874dc3c130767ed2",
+      "language": "en",
+      "contextText": "OWASP identifies sensitive-information disclosure as a risk in LLM applications, and NIST addresses privacy and information-security risks in generative AI.",
+      "verdict": "collectively_supported",
+      "rationale": "The NIST Generative AI Profile explicitly defines Data Privacy and Information Security as risks unique to or exacerbated by generative AI. The OWASP page separately lists Sensitive Information Disclosure as LLM02:2025 among risks for LLM and generative-AI applications. Together the sources entail every factual clause, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST addresses privacy and information-security risks in generative AI: its GAI profile defines Data Privacy and Information Security as risks unique to or exacerbated by GAI.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        },
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifies sensitive-information disclosure as a risk in LLM applications: its Top 10 page lists LLM02:2025 Sensitive Information Disclosure among LLM and generative-AI application risks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "a5cd804cbb9e13576d6d1d2c577bab080e456b78061042d4c98cdf02799bfa06",
+      "language": "en",
+      "contextText": "NIST recommends measuring and managing generative-AI risks, and OWASP identifies excessive agency as a risk category for LLM applications.",
+      "verdict": "collectively_supported",
+      "rationale": "The NIST Generative AI Profile provides suggested actions to help organizations govern, map, measure, and manage generative-AI risks. The OWASP page separately lists Excessive Agency as LLM06:2025 among risks for LLM and generative-AI applications. Thus every factual clause is entailed, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST recommends measuring and managing generative-AI risks: its GAI profile provides suggested actions to help organizations govern, map, measure, and manage those risks.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        },
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifies excessive agency as a risk category for LLM applications: its Top 10 page lists LLM06:2025 Excessive Agency.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "217814beb0baeb641b892f36263e1ef0e9253d40b46a91d59df69953f39a3021",
+      "language": "fr",
+      "contextText": "OWASP identifie la divulgation d’informations sensibles comme un risque des applications LLM, et le NIST traite les risques de confidentialité et de sécurité de l’information liés à l’IA générative.",
+      "verdict": "collectively_supported",
+      "rationale": "Le profil du NIST sur l’IA générative définit explicitement la confidentialité des données et la sécurité de l’information comme des risques propres à l’IA générative ou aggravés par elle. La page OWASP classe séparément « LLM02:2025 Sensitive Information Disclosure » parmi les risques des applications LLM et d’IA générative. Les deux sources étayent donc toutes les propositions factuelles, et chaque citation remplit un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "Le NIST traite les risques de confidentialité et de sécurité de l’information liés à l’IA générative : son profil définit « Data Privacy » et « Information Security » comme des risques propres à l’IA générative ou aggravés par elle.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        },
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP identifie la divulgation d’informations sensibles comme un risque des applications LLM : sa page Top 10 répertorie « LLM02:2025 Sensitive Information Disclosure ».",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "b88ba81fe78d4ec535b5864f620118b1a391fcff334354d30380c2e209e4ce32",
+      "language": "fr",
+      "contextText": "Le NIST recommande de mesurer et gérer les risques de l’IA générative, et OWASP classe l’agentivité excessive parmi les risques des applications fondées sur des LLM.",
+      "verdict": "collectively_supported",
+      "rationale": "Le profil du NIST sur l’IA générative propose des actions destinées à aider les organisations à gouverner, cartographier, mesurer et gérer les risques de l’IA générative. La page OWASP classe séparément « LLM06:2025 Excessive Agency » parmi les risques des applications LLM et d’IA générative. Toutes les propositions factuelles sont donc étayées, et chaque citation joue un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "Le NIST recommande de mesurer et gérer les risques de l’IA générative : son profil propose des actions pour aider les organisations à gouverner, cartographier, mesurer et gérer ces risques.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        },
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "coveredClause": "OWASP classe l’agentivité excessive parmi les risques des applications fondées sur des LLM : sa page Top 10 répertorie « LLM06:2025 Excessive Agency ».",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "83ca1d9e77e64a26269a6c5dfb433b98e017b592fb6d99e8914ebbd5b3ff1e20",
+      "language": "en",
+      "contextText": "The MCP specification distinguishes host, client, and server roles, while NIST recommends governance appropriate to an AI system’s context and risks.",
+      "verdict": "collectively_supported",
+      "rationale": "The NIST profile says implementation of suggested risk-management actions varies with the risk type, system characteristics, lifecycle stage, and relevant actors, and that applicability depends on organizational considerations and unique uses. The MCP specification separately distinguishes hosts, clients, and servers and defines each role. Together the sources entail every factual clause, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "NIST recommends governance appropriate to an AI system’s context and risks: its profile makes risk-management implementation depend on risk type, system characteristics, lifecycle stage, actors, organizational considerations, and unique uses.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        },
+        {
+          "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+          "coveredClause": "The MCP specification distinguishes host, client, and server roles: it defines hosts as initiating LLM applications, clients as connectors in hosts, and servers as services providing context and capabilities.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "e9a478c13c391aac258850d0982ad0d26a0b41306e4cf4a68c806425b8c733ea",
+      "language": "fr",
+      "contextText": "La spécification MCP comprend des recommandations d’autorisation, et le NIST considère supervision humaine et responsabilité comme des enjeux de gestion des risques.",
+      "verdict": "collectively_supported",
+      "rationale": "Le profil du NIST inscrit la gouvernance et la supervision dans la gestion des risques de l’IA générative, exige la définition des rôles et responsabilités liés aux configurations humain-IA et à la supervision, et traite la responsabilité parmi les caractéristiques et enjeux de gouvernance d’une IA digne de confiance. La spécification MCP comprend séparément une section d’autorisation et recommande des flux robustes de consentement et d’autorisation. Les deux sources étayent toutes les propositions factuelles, et chaque citation remplit un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "Le NIST considère la supervision humaine et la responsabilité comme des enjeux de gestion des risques : son profil prévoit des tâches de gouvernance et de supervision, des rôles de supervision définis et des caractéristiques de responsabilité et de transparence.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        },
+        {
+          "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+          "coveredClause": "La spécification MCP comprend des recommandations d’autorisation : elle comporte un volet « Authorization » et recommande des flux robustes de consentement et d’autorisation ainsi que des contrôles d’accès appropriés.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/296289fe91caf3ed.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "5cca15590e0d257fed7dbb3f2f41d88c3dbdeaf04f101fcab93afa447b2578cb",
+      "language": "en",
+      "contextText": "CAMEL studies role-playing communication between agents, and AutoGen describes applications built from multiple conversable agents.",
+      "verdict": "collectively_supported",
+      "rationale": "The AutoGen abstract describes applications built through multiple customizable, conversable agents that converse with one another to accomplish tasks. The CAMEL abstract separately proposes a role-playing communicative-agent framework and studies cooperation in multi-agent settings. Together the sources entail every factual clause, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen describes applications built from multiple conversable agents: its abstract says developers build applications via multiple customizable, conversable agents that converse to accomplish tasks.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2303.17760",
+          "coveredClause": "CAMEL studies role-playing communication between agents: its abstract proposes a role-playing communicative-agent framework and reports studies of cooperation in multi-agent settings.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/7be8bd14c63d736d.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "00272ea84885b402a563567ffb60b04880929588a59502cab7fa8a9a8a130271",
+      "language": "fr",
+      "contextText": "CAMEL étudie la communication par jeux de rôles entre agents, et AutoGen décrit des applications composées de plusieurs agents conversationnels.",
+      "verdict": "collectively_supported",
+      "rationale": "Le résumé d’AutoGen décrit des applications construites avec plusieurs agents personnalisables et conversationnels qui dialoguent pour accomplir des tâches. Le résumé de CAMEL propose séparément un cadre d’agents communicants fondé sur les jeux de rôles et étudie la coopération en contexte multi-agents. Les deux sources étayent donc toutes les propositions factuelles, et chaque citation remplit un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen décrit des applications composées de plusieurs agents conversationnels : son résumé indique que les applications sont construites avec plusieurs agents personnalisables qui dialoguent pour accomplir des tâches.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2303.17760",
+          "coveredClause": "CAMEL étudie la communication par jeux de rôles entre agents : son résumé propose un cadre d’agents communicants fondé sur les jeux de rôles et présente des études de coopération multi-agents.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/7be8bd14c63d736d.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "d126f035de9dcba90c8a98e850c89987bd4d02bd3cfb776cb4f42e34e7e49fcb",
+      "language": "fr",
+      "contextText": "AutoGen prend en charge les conversations multi-agents ; le NIST traite la responsabilité et la supervision humaine comme des enjeux de gestion des risques liés à l’IA.",
+      "verdict": "collectively_supported",
+      "rationale": "Le profil du NIST traite la gouvernance et la supervision comme des activités de gestion des risques de l’IA, précise les rôles et responsabilités liés aux configurations humain-IA et à la supervision, et inclut la responsabilité parmi les caractéristiques et enjeux de gouvernance d’une IA digne de confiance. Le résumé d’AutoGen indique séparément que le cadre construit des applications avec plusieurs agents qui dialoguent. Toutes les propositions factuelles sont donc étayées, et chaque citation joue un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "coveredClause": "Le NIST traite la responsabilité et la supervision humaine comme des enjeux de gestion des risques liés à l’IA : son profil prévoit des tâches de gouvernance et de supervision, des rôles de supervision définis et des caractéristiques de responsabilité et de transparence.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "coveredClause": "AutoGen prend en charge les conversations multi-agents : son résumé décrit plusieurs agents personnalisables et conversationnels qui dialoguent pour accomplir des tâches.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/ec7ede4a4fcf606e.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "3d64ed7dcd8ed79d1e9500b53c88892529b973dc985b79a3c24227f158a097de",
+      "language": "fr",
+      "contextText": "Reflexion utilise un retour linguistique pour renforcer un agent, tandis que la recherche sur la fidélité montre qu’un raisonnement généré n’est pas nécessairement un compte rendu indépendant de la production de la réponse.",
+      "verdict": "collectively_supported",
+      "rationale": "L’article sur la fidélité montre que les explications en chaîne de pensée peuvent présenter de façon systématiquement erronée la véritable raison d’une prédiction et rationaliser des réponses biaisées ; un raisonnement généré n’est donc pas garanti comme compte rendu indépendant de la production de la réponse. Le résumé de Reflexion indique séparément que le cadre renforce les agents au moyen d’un retour linguistique et de réflexions verbales conservées en mémoire épisodique. Les deux sources étayent toutes les propositions factuelles, et chaque citation remplit un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "coveredClause": "La recherche sur la fidélité montre qu’un raisonnement généré n’est pas nécessairement un compte rendu indépendant de la production de la réponse : les explications en chaîne de pensée peuvent déformer la véritable raison d’une prédiction et rationaliser des réponses biaisées.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/c3fcf6ef0f6869a7.md"
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2303.11366",
+          "coveredClause": "Reflexion utilise un retour linguistique pour renforcer un agent : son résumé décrit un renforcement par retour linguistique et des réflexions verbales conservées dans une mémoire épisodique.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/1df60a1d4afe4bf0.md"
+        }
+      ]
+    }
+  ]
+}

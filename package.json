@@ -5,9 +5,13 @@
   "main": "index.js",
   "scripts": {
     "build": "node build-course-index.js && node build-learning-systems.js",
-    "test": "node --test tests/*.test.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
     "verify": "npm test && npm run build && npm run audit",
-    "audit": "node scripts/audit-course.js"
+    "audit": "node scripts/audit-course.js",
+    "build:review-units": "node scripts/build-course-review-units.js",
+    "build:entailment-review": "node scripts/build-course-entailment-review.js",
+    "audit:source-evidence": "node scripts/audit-course-source-evidence.js",
+    "update:fusion-manifest": "node scripts/update-fusion-preview-manifest.js"
   },
   "repository": {
     "type": "git",

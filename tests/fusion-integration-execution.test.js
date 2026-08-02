@@ -1,0 +1,16 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),cp=require('node:child_process'),crypto=require('node:crypto');
+const root=path.join(__dirname,'..'),integrator=path.join(root,'scripts','integrate-fusion-preview.js'),sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+function copy(relative,target){fs.cpSync(path.join(root,relative),path.join(target,relative),{recursive:true})}
+test('fusion integration executes in isolation without regressing protected canonical content',t=>{
+ const target=fs.mkdtempSync(path.join(os.tmpdir(),'fusion-integration-test-'));t.after(()=>fs.rmSync(target,{recursive:true,force:true}));
+ for(const relative of ['beginner','intermediate','advanced','canonical/en','fusion-preview/wave-1','fusion-preview/wave-2','fusion-preview/wave-3','fusion-preview/wave-4','fusion-preview/wave-5'])copy(relative,target);
+ fs.mkdirSync(path.join(target,'fusion-preview','integration-packet'),{recursive:true});fs.copyFileSync(path.join(root,'fusion-preview','integration-packet','mapping.json'),path.join(target,'fusion-preview','integration-packet','mapping.json'));
+ const retained=['canonical/en/intermediate/session-04/webpage/index.html','intermediate/session-04/webpage/index.html','canonical/en/intermediate/session-01/webpage/index.html','intermediate/session-01/webpage/index.html'],before=Object.fromEntries(retained.map(p=>[p,sha(path.join(target,p))]));
+ const run=cp.spawnSync(process.execPath,[integrator,target],{cwd:root,encoding:'utf8',maxBuffer:10*1024*1024});assert.equal(run.status,0,`${run.stdout}\n${run.stderr}`);
+ const report=JSON.parse(fs.readFileSync(path.join(target,'fusion-preview','source-evidence','integration-execution.json'),'utf8'));assert.deepEqual({ordinary:report.counts.ordinaryDestinations,retained:report.counts.retainedSuperiorCanonical,composed:report.counts.composedI6Destinations,total:report.counts.totalDestinations,b8:report.counts.b8FilesPreserved},{ordinary:268,retained:12,composed:10,total:290,b8:10});assert.equal(report.dependencies.length,report.counts.copiedDependencies);assert.equal(report.destinations.filter(x=>x.operation==='compose').length,10);
+ for(const [p,h] of Object.entries(before))assert.equal(sha(path.join(target,p)),h,`retained canonical drift: ${p}`);
+ for(const row of report.destinations){const html=fs.readFileSync(path.join(target,row.destination),'utf8');if(row.operation!=='retain-superior-canonical')assert.match(html,/hreflang=["'](?:en|fr)["']/i,`locale switch: ${row.destination}`);if(row.operation==='compose')assert.match(html,/data-composed-treatments="wave-3-world-model wave-4-agentic-loop"/,`I6 marker: ${row.destination}`);for(const match of html.matchAll(/(?:src|href)=["']([^"']+)["']/gi)){const value=match[1];if(/^(?:https?:|mailto:|data:|javascript:|#|\/)/i.test(value))continue;const local=path.resolve(path.dirname(path.join(target,row.destination)),value.split(/[?#]/)[0]);assert.ok(fs.existsSync(local),`missing local reference ${row.destination} -> ${value}`)}}
+ for(const row of report.b8)assert.equal(sha(path.join(target,row.path)),row.sha256,`B8 drift: ${row.path}`);
+});

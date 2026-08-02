@@ -1,0 +1,44 @@
+{
+  "schema": "course-ece-fulltext-compound-rereview-result/v1",
+  "groupCount": 2,
+  "entries": [
+    {
+      "contextHash": "aeff24ed4d69162db21c21b278ee5e4a1dadf5cc46ee7d5343b444e425ab3501",
+      "language": "en",
+      "contextText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+      "verdict": "collectively_supported",
+      "rationale": "Guo et al.’s full text describes ECE as a scalar calibration summary computed as a weighted average of per-bin accuracy–confidence differences and explicitly calls each such difference a calibration gap. The selective-classification evidence separately pairs risk/error with coverage: it describes trading prediction performance against coverage, lets a user set a desired risk, and, for the authors’ method on top-5 ImageNet classification, reports a 2% error guarantee with 99.9% probability together with almost 60% test coverage. Thus every factual clause is entailed, and each citation has one distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Selective classification: selective risk/error is reported jointly with coverage; for the authors’ method on top-5 ImageNet classification, the abstract gives a 2% error guarantee with 99.9% probability and almost 60% test coverage.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "Expected calibration error summarizes confidence–accuracy gaps: ECE is a scalar summary formed from a weighted average of binned accuracy–confidence differences, which the paper identifies as calibration gaps.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/da758b479dd7a227.txt"
+        }
+      ]
+    },
+    {
+      "contextHash": "7d002666095052ab67111f76567e5329609b0f624de8684fcf8fb2a0a0227514",
+      "language": "fr",
+      "contextText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+      "verdict": "collectively_supported",
+      "rationale": "Le texte intégral de Guo et al. décrit l’ECE comme un résumé scalaire de la calibration, calculé par moyenne pondérée des différences exactitude–confiance par intervalle, et nomme explicitement chacune de ces différences un écart de calibration. La preuve sur la classification sélective associe séparément risque/erreur et couverture : elle décrit le compromis avec la couverture, permet de fixer un niveau de risque souhaité et, pour la méthode des auteurs en classification top-5 sur ImageNet, rapporte avec une probabilité de 99,9 % une garantie d’erreur de 2 % et une couverture de test de presque 60 %. Toutes les propositions factuelles sont donc étayées, et chaque citation remplit un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Classification sélective : le risque/l’erreur sélectif est rapporté avec la couverture ; pour la méthode des auteurs en classification top-5 sur ImageNet, le résumé donne avec une probabilité de 99,9 % une garantie d’erreur de 2 % et presque 60 % de couverture de test.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "L’erreur de calibration attendue résume les écarts confiance–exactitude : l’ECE est un résumé scalaire obtenu par moyenne pondérée des différences exactitude–confiance par intervalle, que l’article qualifie d’écarts de calibration.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/da758b479dd7a227.txt"
+        }
+      ]
+    }
+  ]
+}

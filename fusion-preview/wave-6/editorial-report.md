@@ -10,9 +10,6 @@
 
 ## Integration-evidence gates
 
-- sourceVerification: BLOCKED — Network retrieval and claim-level entailment approval are not recorded for every source.
-- citationCoverage: BLOCKED
-- compoundAttribution: BLOCKED
 - bilingualEditorialApproval: BLOCKED — Named human semantic-parity/editorial approval is not included in this preview packet.
 
 ## Findings

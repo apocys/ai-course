@@ -1,0 +1,504 @@
+{
+  "schema": "course-entailment-rereview-result/v1",
+  "entryCount": 40,
+  "entries": [
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "ed9fc2f1df06242076f3a189bff25d8deb76f260674c49d6284fc73221e835a6",
+      "language": "en",
+      "claimText": "OWASP’s prompt-injection guidance warns that external content can influence model behavior in unintended ways.",
+      "verdict": "supported",
+      "rationale": "The OWASP prompt-injection page explicitly says indirect injections originate in external sources and can alter model behavior in unintended or unexpected ways.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "117f7babf2f6cb544a4ea4373ff7b1ea83515a406d6deafe05866a69bbd0f32f",
+      "language": "fr",
+      "claimText": "Les recommandations OWASP sur l’injection de prompt avertissent qu’un contenu externe peut influencer le comportement du modèle de façon indésirable.",
+      "verdict": "supported",
+      "rationale": "La page OWASP indique explicitement que les injections indirectes proviennent de sources externes et peuvent modifier le comportement du modèle de façon indésirable ou inattendue.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "0de74a69cbdcd61ffbd0d2d35f6c22ee0d7f7d25bf5d3a994d009a6d717b9fc4",
+      "language": "en",
+      "claimText": "NIST notes that measurement results depend on context and that evaluations can have limitations. Classroom synthesis: Unlike many mechanical tests, language labels can be contestable. A golden set ages, graders disagree, and benchmark gains may not transfer to production.",
+      "verdict": "supported",
+      "rationale": "NIST states that measurement can differ by lifecycle stage and real-world context, identifies measurement pitfalls and lack of consensus, and documents generalizability limits; the classroom synthesis is treated as authored and out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "50de7e2200caee2fb4dbdc065a614ee3398e46993641a673eb2625285764faf2",
+      "language": "en",
+      "claimText": "NIST guidance treats context, limitations, and changing risk conditions as matters for ongoing evaluation and monitoring. [NIST] Design recommendation: A scientific instrument has controlled specimens and calibration standards. Production language systems face open-world questions, changing sources, adversarial content, and subjective labels.",
+      "verdict": "supported",
+      "rationale": "NIST requires context and limitations to be documented, risks and impacts to be revisited as they evolve, and ongoing monitoring and periodic review; the design recommendation is out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "5edd42aaed0063eba68da7ef55926f207d83dbfa8d42947f07832cadc0b1eadf",
+      "language": "en",
+      "claimText": "The NIST AI RMF supports documented, repeatable measurement and ongoing monitoring. Classroom synthesis: Versioned cases + explicit labels + separate metrics + slices + error traces produce diagnosis, not a decorative score.",
+      "verdict": "supported",
+      "rationale": "NIST calls for objective, repeatable TEVV processes that are followed and documented, plus production monitoring and continued measurement; the classroom synthesis is out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "6aa6070b72cd9da3d1569421754da0bbf5298020ac3037b6137cc30c6187c2d0",
+      "language": "en",
+      "claimText": "The NIST AI RMF emphasizes measuring, documenting, and monitoring risks. Classroom synthesis: Use separate diagnostic dimensions rather than relying on one undifferentiated score. Aggregate averages hide failure modes; evaluation should locate whether an error came from ambiguous input, retrieval, evidence selection, generation, citation, or the scorer itself.",
+      "verdict": "supported",
+      "rationale": "The AI RMF MEASURE function explicitly covers measuring, documenting, and monitoring AI risk; the classroom synthesis is out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. [RAG] [DPR] [PROV] [CITATION] Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "verdict": "partially_supported",
+      "rationale": "The NIST evidence supports only the NIST risk-measurement component. It does not establish the RAG, DPR, W3C PROV, or ALCE components; the authored design recommendation is out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Cite RAG, DPR, W3C PROV, and ALCE with their respective primary sources, or narrow the source-bounded statement to NIST risk measurement."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "cc109b95b80322b9e47843adb3487e994d6273bb6c65f321f2e9907343c4234f",
+      "language": "en",
+      "claimText": "The NIST AI RMF calls for measurement approaches that are documented and appropriate to their context of use. Design recommendation: Weather outcomes are often well-defined. Open-ended answers need explicit scoring rules and may contain several claims with different uncertainty.",
+      "verdict": "supported",
+      "rationale": "NIST requires documented measures, metrics suited to deployment conditions, and interpretation within the identified context; the design recommendation is out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "ceb1b1821b32b133a4e51c00737cbfae899d2e398a57372e55ca394cb67acbff",
+      "language": "en",
+      "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. [PROV] [CITATION] Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+      "verdict": "partially_supported",
+      "rationale": "The NIST evidence supports documented evaluation, but it does not establish PROV lineage records or ALCE claim-level citation checks; the design recommendation is out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Add the W3C PROV and ALCE primary sources, or limit this source-bounded claim to NIST documented evaluation."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "d7794179d963d600165ee2a292fa7f7e9730229b086c53bde4f34bd609f1ede1",
+      "language": "en",
+      "claimText": "NIST calls for valid measurement, ALCE evaluates citation precision and citation recall, and calibration work compares confidence with observed accuracy. [CITATION] [CALIBRATION] Classroom synthesis: Define the intended behavior, collect representative and adversarial cases, freeze a versioned golden set, specify claim-level labels, and score separate dimensions: task success, factual correctness, citation support, refusal quality, robustness, and calibration. Record model, prompt, retrieval index, tool versions, and judge instructions. Use human adjudication where automatic metrics are invalid.",
+      "verdict": "partially_supported",
+      "rationale": "NIST supports valid and reliable measurement, but this evidence does not establish ALCE citation precision/recall or calibration research comparing confidence with observed accuracy; the classroom synthesis is out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Add the ALCE paper and the cited calibration source, or narrow the claim to NIST valid measurement."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "fc0603bb5afc72a57e1bf61eec5032be8e70e3e8927f57883a831bc20917b9fd",
+      "language": "en",
+      "claimText": "NIST supports documented measurement and monitoring, while W3C PROV supports recording derivation across entities, activities, and agents. [PROV] Design recommendation: Layer separation enables targeted tests, least privilege, reproducibility of inputs, rollback, and diagnosis under model or corpus change.",
+      "verdict": "partially_supported",
+      "rationale": "NIST supports documented measurement and production monitoring, but the NIST evidence does not establish W3C PROV derivation across entities, activities, and agents; the design recommendation is out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Add the W3C PROV source or remove the PROV component from this source-bounded claim."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "02e7a6db1728682259081f6067d9edd4c388c04124c577acb0ec70ed0e141f9e",
+      "language": "fr",
+      "claimText": "Le NIST indique que les résultats de mesure dépendent du contexte et que les évaluations peuvent avoir des limites. Synthèse pédagogique: Les critères de langue sont moins nets que des contrôles mécaniques. Les annotateurs divergent, le jeu vieillit et le gain de benchmark ne se transfère pas toujours.",
+      "verdict": "supported",
+      "rationale": "Le NIST indique que la mesure varie selon le stade du cycle de vie et le contexte réel, décrit des limites méthodologiques et exige de documenter les limites de généralisation ; la synthèse pédagogique est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "548f854b3802ce2009941e456913e926ca8a03831cd21100e12c5cea180b7ea6",
+      "language": "fr",
+      "claimText": "Les recommandations du NIST traitent le contexte, les limites et l’évolution des conditions de risque comme des objets d’évaluation et de suivi continus. [NIST] Recommandation de conception: Un instrument de laboratoire travaille dans un cadre contrôlé. En production, questions ouvertes, sources mouvantes, contenu hostile et labels discutables compliquent la mesure.",
+      "verdict": "supported",
+      "rationale": "Le NIST demande de documenter contexte et limites, de poursuivre la mesure à mesure que risques et impacts évoluent, et d’organiser un suivi et un examen continus ; la recommandation de conception est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "54c4f186cec499028000b358e171056aa4c15659a38ade8b57a334490cd0535c",
+      "language": "fr",
+      "claimText": "Le cadre AI RMF du NIST met l’accent sur la mesure, la documentation et le suivi des risques. Synthèse pédagogique: Employer plusieurs dimensions diagnostiques plutôt qu’un score unique indifférencié. Une moyenne masque l’origine des fautes ; l’évaluation doit situer l’échec : entrée ambiguë, récupération, sélection des preuves, génération, citation ou évaluateur.",
+      "verdict": "supported",
+      "rationale": "La fonction MEASURE du NIST couvre explicitement la mesure, la documentation et le suivi des risques d’IA ; la synthèse pédagogique est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "6cfec23c543efa1de255ade78590bd1ed1eddb1aa6e2f8dc2b7e73d57fa4c544",
+      "language": "fr",
+      "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. [CITATION] [CALIBRATION] Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+      "verdict": "partially_supported",
+      "rationale": "Le NIST étaye l’exigence de mesures valides, mais cette preuve n’établit ni les métriques de précision/rappel d’ALCE ni les travaux de calibration comparant confiance et exactitude ; la synthèse pédagogique est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Ajouter l’article ALCE et la source de calibration, ou limiter l’affirmation au volet NIST sur la validité des mesures."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "979dc65e45e0872a0c297cd0d3dbfbb0f97ea3e26c88781b48abe37ff7e36e21",
+      "language": "fr",
+      "claimText": "Le NIST soutient une mesure et un suivi documentés, tandis que W3C PROV permet d’enregistrer la dérivation entre entités, activités et agents. [PROV] Recommandation de conception: Cette séparation permet tests ciblés, moindre privilège, reconstruction des entrées, retour arrière et diagnostic lors d’un changement de modèle ou de corpus.",
+      "verdict": "partially_supported",
+      "rationale": "Le NIST étaye la mesure documentée et le suivi en production, mais cette preuve n’établit pas le modèle de dérivation W3C PROV entre entités, activités et agents ; la recommandation de conception est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Ajouter la source W3C PROV ou retirer le volet PROV de cette affirmation liée au NIST."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "99011f36ef4dd94937fd30019644e501ca6c5030246de12352d6fa67f276e400",
+      "language": "fr",
+      "claimText": "Le cadre AI RMF du NIST soutient une mesure documentée et répétable ainsi qu’un suivi continu. Synthèse pédagogique: Cas versionnés + étiquettes explicites + métriques séparées + segments + traces = diagnostic plutôt que score décoratif.",
+      "verdict": "supported",
+      "rationale": "Le NIST demande des processus TEVV objectifs et répétables, suivis et documentés, ainsi qu’un suivi en production et une mesure continue ; la synthèse pédagogique est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "9ef1ec353001e9f8f0b88dca7cda5075119b95626a31ea8f08d4006c85b4dbef",
+      "language": "fr",
+      "claimText": "PROV soutient les traces de filiation, le NIST soutient l’évaluation documentée, et ALCE soutient les contrôles de citation au niveau des affirmations. [PROV] [CITATION] Recommandation de conception: La vérité est une propriété d’architecture : qualité des preuves, génération contrôlée, portes de politique, provenance et évaluation continue.",
+      "verdict": "partially_supported",
+      "rationale": "La preuve NIST étaye l’évaluation documentée, mais pas les traces de filiation PROV ni les contrôles de citation ALCE ; la recommandation de conception est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Ajouter les sources primaires W3C PROV et ALCE, ou limiter l’affirmation au volet NIST."
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "ad5a3a3a597918d1ee3f1f3ec5229b676adee5f2890247bd6606805743ef466a",
+      "language": "fr",
+      "claimText": "Le cadre AI RMF du NIST demande des méthodes de mesure documentées et adaptées à leur contexte d’usage. Recommandation de conception: La pluie fournit un événement bien défini. Une réponse ouverte contient plusieurs affirmations et exige une règle de notation explicite.",
+      "verdict": "supported",
+      "rationale": "Le NIST demande des mesures documentées, adaptées aux conditions de déploiement et interprétées dans leur contexte d’usage ; la recommandation de conception est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "c604eb672d27edd0daad30c75ab03c5b31b061666bf4e2c815a3f06884daff0c",
+      "language": "fr",
+      "claimText": "RAG et DPR fournissent des briques de recherche ; W3C PROV fournit un modèle de filiation ; le NIST fournit des recommandations de mesure des risques ; et ALCE fournit des concepts d’évaluation affirmation–citation. [RAG] [DPR] [PROV] [CITATION] Recommandation de conception: Séparer plan de preuve (connecteurs, analyse, métadonnées, droits, index, recherche, reclassement), plan de génération (contexte, plan des affirmations, réponse, citations), plan de politique (fraîcheur, autorité, conflit, risque, abstention) et plan évaluation/observabilité (traces, manifestes de versions, contrôles affirmation-preuve, suites hors ligne, surveillance). La provenance relie entités, activités et agents. Pour un impact élevé sans preuve, la porte reste fermée.",
+      "verdict": "partially_supported",
+      "rationale": "La preuve NIST étaye seulement le volet sur la mesure des risques. Elle n’établit pas les volets RAG, DPR, W3C PROV ou ALCE ; la recommandation de conception est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+      ],
+      "recommendation": "Ajouter les sources primaires RAG, DPR, W3C PROV et ALCE, ou limiter l’affirmation au volet NIST."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "51622d03fe80f3f0eff0f7dbe0b346982e04fbb702cc471eb0957f1043fef5d2",
+      "language": "en",
+      "claimText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations. [PROV] Design recommendation: For each atomic claim, check citation presence, resolvability, source authority and freshness, entailment, completeness, and conflict handling. For tools, preserve request, validated arguments, result or error, timestamp, and permissions. Diagnose no evidence, wrong evidence, corrupted tool output, synthesis error, citation mismatch, or unjustified confidence.",
+      "verdict": "partially_supported",
+      "rationale": "The ALCE paper explicitly separates citation recall and precision, but it does not establish the W3C PROV model; the authored design recommendation is out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ],
+      "recommendation": "Add the W3C PROV primary source or remove the PROV component from this ALCE-bounded claim."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "b1bd868e22daf8fe4b79347a0ed06a4ed11864b757833d7f7dbb40157f99667c",
+      "language": "en",
+      "claimText": "Citation precision and citation recall are distinct checks, and provenance records derivation relationships. [PROV] Design recommendation: Presence ≠ resolution ≠ entailment ≠ completeness. Preserve tool errors, provenance, and calibrated fallback behavior.",
+      "verdict": "partially_supported",
+      "rationale": "The ALCE evidence establishes that citation precision and recall are distinct checks, but it does not support the PROV derivation statement; the design recommendation is out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ],
+      "recommendation": "Add the W3C PROV source or narrow the claim to the ALCE citation metrics."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "e5e6f6e9f7957bed117e484b21ad4edad8a4a9a3cdf5c2251d7775d7e91bd2cb",
+      "language": "en",
+      "claimText": "In ALCE, citation recall asks whether the cited passages jointly and fully support each statement that needs evidence, while citation precision detects citations that are irrelevant to their associated statement, including citations that add no necessary support beyond the other cited passages. Design recommendation: Grounding is not decoration. It supports audit, correction, user verification, and safe degradation when retrieval or tools fail.",
+      "verdict": "partially_supported",
+      "rationale": "ALCE defines recall using joint entailment by concatenated cited passages and precision by irrelevant citations, but the claim omits ALCE’s additional condition that an irrelevant citation must itself fail to support the statement; the design recommendation is out of scope.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ],
+      "recommendation": "State the full ALCE precision rule: the citation itself does not support the statement and removing it leaves the remaining citations sufficient."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "9da8bc7ddf15e60e4bdfa1aceecd076b75f3e938f94f604ec0e972670e024bb1",
+      "language": "fr",
+      "claimText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation. [PROV] Recommandation de conception: Présence ≠ résolution ≠ implication ≠ complétude. Conserver erreurs d’outil, provenance et comportement de repli calibré.",
+      "verdict": "partially_supported",
+      "rationale": "La preuve ALCE établit que précision et rappel sont des contrôles distincts, mais elle n’établit pas la dérivation selon PROV ; la recommandation de conception est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ],
+      "recommendation": "Ajouter la source W3C PROV ou limiter l’affirmation aux métriques de citation ALCE."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "c553d880e5eb751dac3c9036b767b7c0b311ee191510efca093c6c45e3c096d9",
+      "language": "fr",
+      "claimText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations. [PROV] Recommandation de conception: Pour chaque affirmation atomique : présence de citation, résolution, autorité et fraîcheur, implication, complétude et gestion des conflits. Pour un outil : garder requête, paramètres validés, résultat ou erreur, heure et permissions. Le diagnostic distingue absence de preuve, mauvaise preuve, sortie d’outil corrompue, erreur de synthèse, citation décalée ou confiance excessive.",
+      "verdict": "partially_supported",
+      "rationale": "ALCE distingue explicitement précision et rappel des citations, mais l’article n’établit pas le modèle W3C PROV ; la recommandation de conception est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ],
+      "recommendation": "Ajouter la source primaire W3C PROV ou retirer le volet PROV de cette affirmation liée à ALCE."
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "e1f1f4ea188da05601accd8f9f7d8b998fa61eda8a9c57ee7fc822b8544f7f27",
+      "language": "fr",
+      "claimText": "Dans ALCE, le rappel des citations vérifie si les passages cités, pris ensemble, étayent entièrement chaque affirmation qui exige une preuve, tandis que leur précision détecte les citations non pertinentes pour l’affirmation associée, notamment celles qui n’ajoutent aucun appui nécessaire aux autres passages cités. Recommandation de conception: L’ancrage facilite audit, correction, vérification par l’utilisateur et dégradation honnête en cas de panne.",
+      "verdict": "partially_supported",
+      "rationale": "ALCE définit le rappel par l’implication conjointe des passages cités et la précision par les citations non pertinentes, mais l’affirmation omet la condition supplémentaire selon laquelle une citation non pertinente ne doit pas elle-même étayer l’énoncé ; la recommandation est hors périmètre.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+      ],
+      "recommendation": "Reprendre la règle complète d’ALCE : la citation seule n’étaye pas l’énoncé et son retrait laisse les autres citations suffisantes."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "b16c9221c11bed7d04921f4578f37d5feb09582933e1b1c8883603c52c0b2799",
+      "language": "en",
+      "claimText": "CLIP learns image and text representations by predicting which caption belongs with which image.",
+      "verdict": "supported",
+      "rationale": "The CLIP abstract explicitly describes learning image representations from image–text pairs by predicting which caption goes with which image.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/3d7d444bcdb3d33d.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "contextHash": "073809b04779a75da4b8bd82824df854eaa0d711433405874013d4992f8277fc",
+      "language": "fr",
+      "claimText": "CLIP apprend des représentations d’images et de textes en prédisant quelle légende correspond à quelle image.",
+      "verdict": "supported",
+      "rationale": "Le résumé de CLIP décrit explicitement l’apprentissage de représentations à partir de paires image–texte en prédisant quelle légende correspond à quelle image.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/3d7d444bcdb3d33d.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "5ddee8a4ba54c97cac445477d44247db6322df07d9a6a9fd6a43e77e789a92fe",
+      "language": "en",
+      "claimText": "Dreamer improves behavior by propagating value estimates through predictions made by a learned world model.",
+      "verdict": "supported",
+      "rationale": "The Dreamer abstract explicitly says behaviors are learned by propagating gradients of learned state values through trajectories imagined in a learned world model.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/245bf5bf0b3256db.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "c7ef7ae2aa3a29b5da2eb95a6c90b4ae9013890908fbc57773a0cac8b3ccf086",
+      "language": "en",
+      "claimText": "Dreamer learns behaviors in imagination, while MuZero plans with a learned model that predicts decision-relevant quantities. [MuZero paper]",
+      "verdict": "partially_supported",
+      "rationale": "The Dreamer source supports learning behaviors through latent imagination, but it does not support the MuZero planning component.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/245bf5bf0b3256db.md"
+      ],
+      "recommendation": "Use both the Dreamer and MuZero primary papers for the combined claim, or split it into separately cited claims."
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "2cf5864ff057d8ce8c7fbeb5db8c5c445ec41cbef22b93e9890f3268b17fe024",
+      "language": "fr",
+      "claimText": "Dreamer améliore le comportement en propageant des estimations de valeur dans les prédictions d’un modèle du monde appris.",
+      "verdict": "supported",
+      "rationale": "Le résumé de Dreamer indique explicitement que les comportements sont appris en propageant les gradients des valeurs d’état dans des trajectoires imaginées par un modèle du monde appris.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/245bf5bf0b3256db.md"
+      ]
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "d18dd982fceb238d0041c01663a856bc7887a1b12ff892dd986b77bb4cb15c99",
+      "language": "fr",
+      "claimText": "Dreamer apprend des comportements en imagination, tandis que MuZero planifie avec un modèle appris qui prédit des quantités utiles à la décision. [Article sur MuZero]",
+      "verdict": "partially_supported",
+      "rationale": "La source Dreamer étaye l’apprentissage de comportements par imagination latente, mais pas le volet sur la planification de MuZero.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/245bf5bf0b3256db.md"
+      ],
+      "recommendation": "Citer à la fois les articles Dreamer et MuZero, ou scinder l’affirmation en deux énoncés séparément sourcés."
+    },
+    {
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+      "contextHash": "7e27256a8570c4793b92ed9eea1f2665b1e851cfb6a794896adaa769ba591de8",
+      "language": "en",
+      "claimText": "MuZero maps past observations to a hidden state, then maps a hidden state and candidate action to a new hidden state used for planning.",
+      "verdict": "supported",
+      "rationale": "The MuZero paper states that past observations are encoded into a hidden state and that the dynamics function takes a hidden state plus candidate action to produce the next hidden state used in search/planning.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/174de54a54608745.md",
+        "fusion-preview/source-evidence/supplementary/0a7dbc379dad045f.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+      "contextHash": "c7ef7ae2aa3a29b5da2eb95a6c90b4ae9013890908fbc57773a0cac8b3ccf086",
+      "language": "en",
+      "claimText": "Dreamer learns behaviors in imagination, while MuZero plans with a learned model that predicts decision-relevant quantities. [Dreamer paper]",
+      "verdict": "partially_supported",
+      "rationale": "The MuZero evidence supports planning with a learned model that predicts reward, policy, and value, but it does not establish Dreamer’s learning in imagination.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/174de54a54608745.md",
+        "fusion-preview/source-evidence/supplementary/0a7dbc379dad045f.txt"
+      ],
+      "recommendation": "Use both the MuZero and Dreamer primary papers for the combined claim, or split it into separately cited claims."
+    },
+    {
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+      "contextHash": "9eed52566e35ac84db031172ea7e2de46f995073a82c89658780c697ea35c016",
+      "language": "fr",
+      "claimText": "MuZero transforme les observations passées en un état caché, puis associe un état caché et une action candidate à un nouvel état caché utilisé pour planifier.",
+      "verdict": "supported",
+      "rationale": "L’article MuZero indique que les observations passées sont encodées dans un état caché, puis que la fonction de dynamique combine cet état et une action candidate pour produire l’état caché suivant utilisé par la recherche.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/174de54a54608745.md",
+        "fusion-preview/source-evidence/supplementary/0a7dbc379dad045f.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+      "contextHash": "d18dd982fceb238d0041c01663a856bc7887a1b12ff892dd986b77bb4cb15c99",
+      "language": "fr",
+      "claimText": "Dreamer apprend des comportements en imagination, tandis que MuZero planifie avec un modèle appris qui prédit des quantités utiles à la décision. [Article sur Dreamer]",
+      "verdict": "partially_supported",
+      "rationale": "La preuve MuZero étaye la planification avec un modèle appris qui prédit récompense, politique et valeur, mais elle n’établit pas l’apprentissage en imagination de Dreamer.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/174de54a54608745.md",
+        "fusion-preview/source-evidence/supplementary/0a7dbc379dad045f.txt"
+      ],
+      "recommendation": "Citer les deux articles primaires MuZero et Dreamer, ou scinder l’affirmation en deux énoncés séparément sourcés."
+    },
+    {
+      "sourceUrl": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/",
+      "contextHash": "82c1d602a69676b0c7a60ba3fd9ff6dbc567b075c6b93cc55912f2bb310eb61f",
+      "language": "en",
+      "claimText": "ICO guidance says data-protection principles and accountability measures apply across the AI lifecycle, including development, deployment and ongoing monitoring. Evidence boundary: ICO guidance directly supports lifecycle-wide data protection and accountability; the prompt, retrieval, log, cache, provider and incident-evidence controls are authored architecture details that still need jurisdiction-specific review. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "supported",
+      "rationale": "ICO guidance applies data-protection principles and accountability to AI, says individual rights apply across development and deployment, requires lifecycle controls, and calls for ongoing evaluation and monitoring. The explicitly authored architecture and classroom controls are correctly identified as outside the source claim.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/3c541c725218ebb7.md",
+        "fusion-preview/source-evidence/supplementary/2d2ad76872829ec9.txt",
+        "fusion-preview/source-evidence/supplementary/097c2a581a7d94c5.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/",
+      "contextHash": "5272ec7870cbbd67a332c1f0edf3e7da23eb7e29248ac6cc873f8e86ea027e5c",
+      "language": "fr",
+      "claimText": "Les recommandations de l’ICO indiquent que les principes de protection des données et les mesures de redevabilité s’appliquent à tout le cycle de vie de l’IA, notamment au développement, au déploiement et au suivi continu. Limite des preuves : Les recommandations de l’ICO étayent directement la protection des données et la redevabilité sur tout le cycle de vie ; les contrôles relatifs aux prompts, à la recherche, aux journaux, aux caches, aux fournisseurs et aux preuves d’incident sont des choix d’architecture rédigés qui exigent toujours un examen adapté à la juridiction. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "supported",
+      "rationale": "Les recommandations de l’ICO appliquent les principes de protection des données et la redevabilité à l’IA, couvrent développement et déploiement, et demandent évaluation et suivi continus. Les contrôles d’architecture et pédagogiques sont explicitement signalés comme rédigés et hors de l’affirmation sourcée.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/3c541c725218ebb7.md",
+        "fusion-preview/source-evidence/supplementary/2d2ad76872829ec9.txt",
+        "fusion-preview/source-evidence/supplementary/097c2a581a7d94c5.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://oecd.ai/en/ai-principles",
+      "contextHash": "9dcbe2b95b4982797b12e21145007f470867e1be330d5256ab95f8d99967114e",
+      "language": "en",
+      "claimText": "OECD principles call for clear information that enables affected people to understand and challenge AI outcomes, with human intervention and oversight where appropriate. Evidence boundary: OECD principles support challenge, human oversight and accountability; the classroom reporting route and pause control are locally authored. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "verdict": "supported",
+      "rationale": "OECD Principle 1.3 requires plain, understandable information enabling affected people to understand and challenge outputs; Principle 1.2 calls for human agency, intervention, and oversight as appropriate to context; Principle 1.5 establishes accountability. The local controls are expressly bounded as authored.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e69ee8da00c6b193.md",
+        "fusion-preview/source-evidence/supplementary/656a1a474542b04e.txt",
+        "fusion-preview/source-evidence/supplementary/7644903797f6a284.txt",
+        "fusion-preview/source-evidence/supplementary/2a60c3260f0cc145.txt"
+      ]
+    },
+    {
+      "sourceUrl": "https://oecd.ai/en/ai-principles",
+      "contextHash": "80bb9a0392fa02847b3936e301effe62e2db7ca5f8c7c769409d0efc08e0935e",
+      "language": "fr",
+      "claimText": "Les principes de l’OCDE demandent des informations claires permettant aux personnes concernées de comprendre et contester les résultats d’une IA, avec une intervention et une supervision humaines lorsque le contexte l’exige. Limite des preuves : Les principes de l’OCDE soutiennent la contestation, la supervision humaine et la redevabilité ; le circuit de signalement et le contrôle d’arrêt pédagogiques sont rédigés localement. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "verdict": "supported",
+      "rationale": "Le principe 1.3 de l’OCDE demande des informations compréhensibles permettant aux personnes concernées de comprendre et contester les résultats ; le principe 1.2 prévoit intervention et supervision humaines selon le contexte ; le principe 1.5 établit la redevabilité. Les contrôles locaux sont explicitement délimités comme rédigés.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/e69ee8da00c6b193.md",
+        "fusion-preview/source-evidence/supplementary/656a1a474542b04e.txt",
+        "fusion-preview/source-evidence/supplementary/7644903797f6a284.txt",
+        "fusion-preview/source-evidence/supplementary/2a60c3260f0cc145.txt"
+      ]
+    }
+  ]
+}

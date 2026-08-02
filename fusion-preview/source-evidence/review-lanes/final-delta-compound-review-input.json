@@ -1,0 +1,276 @@
+{
+  "schema": "course-final-delta-compound-review/v1",
+  "groupCount": 2,
+  "groups": [
+    {
+      "contextHash": "aeff24ed4d69162db21c21b278ee5e4a1dadf5cc46ee7d5343b444e425ab3501",
+      "language": "en",
+      "contextText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+          "review": {
+            "sourceUrl": "https://arxiv.org/abs/1705.08500",
+            "contextHash": "aeff24ed4d69162db21c21b278ee5e4a1dadf5cc46ee7d5343b444e425ab3501",
+            "language": "en",
+            "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+            "occurrences": [
+              {
+                "path": "fusion-preview/wave-2/en/intermediate-02/course.html",
+                "line": 1,
+                "column": 6547
+              },
+              {
+                "path": "fusion-preview/wave-2/en/intermediate-02/exercises.html",
+                "line": 1,
+                "column": 8206
+              },
+              {
+                "path": "fusion-preview/wave-2/en/intermediate-02/guide.html",
+                "line": 1,
+                "column": 7901
+              },
+              {
+                "path": "fusion-preview/wave-2/en/intermediate-02/quiz.html",
+                "line": 1,
+                "column": 11878
+              },
+              {
+                "path": "fusion-preview/wave-2/en/intermediate-02/slides.html",
+                "line": 1,
+                "column": 10499
+              }
+            ],
+            "verdict": "partially_supported",
+            "rationale": "The source reports selective risk together with coverage, but it does not discuss expected calibration error or confidence–accuracy gaps.",
+            "evidencePaths": [
+              "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+            ],
+            "recommendation": "Split the ECE and selective-risk clauses or add the calibration paper evidence to a joint claim unit."
+          },
+          "evidence": {
+            "key": "21f4f4ddbb30d3d6",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md",
+            "snapshotSha256": "2892f0c81e2d605d2e5d04a84dd45717d785743083814a69ef7115f3f0d0d559",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/1705.08500",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/1705.08500",
+              "error": null,
+              "bytes": 614365,
+              "sha256": "91899dfcbc41553f571f7a491839733e4d16f81d82e9274278e8f06ffc42022b",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 38346,
+              "extractedTextSha256": "a946421f78746b111dae3333dd41fb377b6560335b03a5d6c503b12e926338d3"
+            },
+            "supplementary": []
+          }
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+          "review": {
+            "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+            "contextHash": "aeff24ed4d69162db21c21b278ee5e4a1dadf5cc46ee7d5343b444e425ab3501",
+            "language": "en",
+            "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+            "occurrences": [
+              {
+                "path": "fusion-preview/wave-2/en/intermediate-02/course.html",
+                "line": 1,
+                "column": 6389
+              },
+              {
+                "path": "fusion-preview/wave-2/en/intermediate-02/exercises.html",
+                "line": 1,
+                "column": 8048
+              },
+              {
+                "path": "fusion-preview/wave-2/en/intermediate-02/guide.html",
+                "line": 1,
+                "column": 7743
+              },
+              {
+                "path": "fusion-preview/wave-2/en/intermediate-02/quiz.html",
+                "line": 1,
+                "column": 11720
+              },
+              {
+                "path": "fusion-preview/wave-2/en/intermediate-02/slides.html",
+                "line": 1,
+                "column": 10341
+              }
+            ],
+            "verdict": "insufficient_evidence",
+            "rationale": "The captured landing page defines calibration in terms of predicted probabilities and true correctness likelihood, but it neither directly defines expected calibration error nor addresses selective risk with coverage.",
+            "evidencePaths": [
+              "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+            ],
+            "recommendation": "Capture the calibration paper's ECE definition and separately cite a selective-classification source for selective risk and coverage."
+          },
+          "evidence": {
+            "key": "3c51f14e61f1ca81",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md",
+            "snapshotSha256": "946154761dfde7e808d1c3789eb34f5a36c4fdc0f6fb9de46d97ffeb1e59e7f5",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+                "evidenceUrl": "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf",
+                "status": 200,
+                "finalUrl": "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf",
+                "contentType": "application/pdf",
+                "bytes": 828420,
+                "sha256": "df7c93f97204f8a3c2b10f6d5bf5265baac25f00c1ae3b473a3e1dbc102dacb2",
+                "rawPath": "fusion-preview/source-evidence/supplementary/da758b479dd7a227.pdf",
+                "extractedTextBytes": 65245,
+                "extractedTextSha256": "aabefe7c7062c7df4d61c55e466c45a4f6233a93c537daf7c8139a1c43ad4865",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/da758b479dd7a227.txt",
+                "error": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "contextHash": "7d002666095052ab67111f76567e5329609b0f624de8684fcf8fb2a0a0227514",
+      "language": "fr",
+      "contextText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+          "review": {
+            "sourceUrl": "https://arxiv.org/abs/1705.08500",
+            "contextHash": "7d002666095052ab67111f76567e5329609b0f624de8684fcf8fb2a0a0227514",
+            "language": "fr",
+            "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+            "occurrences": [
+              {
+                "path": "fusion-preview/wave-2/fr/intermediate-02/course.html",
+                "line": 1,
+                "column": 6741
+              },
+              {
+                "path": "fusion-preview/wave-2/fr/intermediate-02/exercises.html",
+                "line": 1,
+                "column": 8288
+              },
+              {
+                "path": "fusion-preview/wave-2/fr/intermediate-02/guide.html",
+                "line": 1,
+                "column": 8146
+              },
+              {
+                "path": "fusion-preview/wave-2/fr/intermediate-02/quiz.html",
+                "line": 1,
+                "column": 12357
+              },
+              {
+                "path": "fusion-preview/wave-2/fr/intermediate-02/slides.html",
+                "line": 1,
+                "column": 10820
+              }
+            ],
+            "verdict": "partially_supported",
+            "rationale": "The source supports reporting selective risk together with coverage, but it does not define expected calibration error or confidence-accuracy gaps.",
+            "evidencePaths": [
+              "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+            ],
+            "recommendation": "Split ECE from selective risk and cite the calibration paper's full text for ECE."
+          },
+          "evidence": {
+            "key": "21f4f4ddbb30d3d6",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md",
+            "snapshotSha256": "2892f0c81e2d605d2e5d04a84dd45717d785743083814a69ef7115f3f0d0d559",
+            "landingCaptureStatus": "captured",
+            "documentCapture": {
+              "url": "https://arxiv.org/pdf/1705.08500",
+              "capturedAt": "2026-08-02T10:09:23Z",
+              "status": 200,
+              "finalUrl": "https://arxiv.org/pdf/1705.08500",
+              "error": null,
+              "bytes": 614365,
+              "sha256": "91899dfcbc41553f571f7a491839733e4d16f81d82e9274278e8f06ffc42022b",
+              "textExtractionStatus": "extracted",
+              "extractedTextBytes": 38346,
+              "extractedTextSha256": "a946421f78746b111dae3333dd41fb377b6560335b03a5d6c503b12e926338d3"
+            },
+            "supplementary": []
+          }
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+          "review": {
+            "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+            "contextHash": "7d002666095052ab67111f76567e5329609b0f624de8684fcf8fb2a0a0227514",
+            "language": "fr",
+            "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+            "occurrences": [
+              {
+                "path": "fusion-preview/wave-2/fr/intermediate-02/course.html",
+                "line": 1,
+                "column": 6577
+              },
+              {
+                "path": "fusion-preview/wave-2/fr/intermediate-02/exercises.html",
+                "line": 1,
+                "column": 8124
+              },
+              {
+                "path": "fusion-preview/wave-2/fr/intermediate-02/guide.html",
+                "line": 1,
+                "column": 7982
+              },
+              {
+                "path": "fusion-preview/wave-2/fr/intermediate-02/quiz.html",
+                "line": 1,
+                "column": 12193
+              },
+              {
+                "path": "fusion-preview/wave-2/fr/intermediate-02/slides.html",
+                "line": 1,
+                "column": 10656
+              }
+            ],
+            "verdict": "insufficient_evidence",
+            "rationale": "The captured calibration landing page does not directly define expected calibration error, and it contains no evidence about selective risk reported with coverage.",
+            "evidencePaths": [
+              "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md"
+            ],
+            "recommendation": "Capture the paper passage defining ECE and cite the selective-classification paper separately for risk and coverage."
+          },
+          "evidence": {
+            "key": "3c51f14e61f1ca81",
+            "snapshotPath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md",
+            "snapshotSha256": "946154761dfde7e808d1c3789eb34f5a36c4fdc0f6fb9de46d97ffeb1e59e7f5",
+            "landingCaptureStatus": "captured",
+            "documentCapture": null,
+            "supplementary": [
+              {
+                "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+                "evidenceUrl": "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf",
+                "status": 200,
+                "finalUrl": "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf",
+                "contentType": "application/pdf",
+                "bytes": 828420,
+                "sha256": "df7c93f97204f8a3c2b10f6d5bf5265baac25f00c1ae3b473a3e1dbc102dacb2",
+                "rawPath": "fusion-preview/source-evidence/supplementary/da758b479dd7a227.pdf",
+                "extractedTextBytes": 65245,
+                "extractedTextSha256": "aabefe7c7062c7df4d61c55e466c45a4f6233a93c537daf7c8139a1c43ad4865",
+                "extractedTextPath": "fusion-preview/source-evidence/supplementary/da758b479dd7a227.txt",
+                "error": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

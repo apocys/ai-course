@@ -1,0 +1,82 @@
+{
+  "schema": "course-final-current-compound-review-result/v1",
+  "groupCount": 4,
+  "entries": [
+    {
+      "contextHash": "303dec8a3777081801426efde1eea6693ad4f22221f015f874a410ef6e4799e0",
+      "language": "en",
+      "contextText": "Dreamer learns behaviors in imagination, while MuZero plans with a learned model that predicts decision-relevant quantities.",
+      "verdict": "collectively_supported",
+      "rationale": "The Dreamer evidence states that Dreamer learns behaviors through latent imagination. The MuZero evidence separately states that MuZero combines tree-based search with a learned model and predicts the reward, action-selection policy, and value function—the quantities directly relevant to planning. Together the sources entail both factual clauses, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1912.01603",
+          "coveredClause": "Dreamer learns behaviors in imagination: the abstract says that Dreamer solves tasks purely by latent imagination and learns behaviors through trajectories imagined in a learned world model.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/245bf5bf0b3256db.md"
+        },
+        {
+          "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+          "coveredClause": "MuZero plans with a learned model that predicts decision-relevant quantities: it combines tree-based search with a learned model that predicts reward, action-selection policy, and value function as quantities relevant to planning.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/174de54a54608745.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "5816950a4c202f2f7acc8672e3e2cc0d2d949d11b678543e836209e5263e93bf",
+      "language": "fr",
+      "contextText": "Dreamer apprend des comportements en imagination, tandis que MuZero planifie avec un modèle appris qui prédit des quantités utiles à la décision.",
+      "verdict": "collectively_supported",
+      "rationale": "La preuve sur Dreamer indique que l’agent apprend des comportements par imagination latente. La preuve sur MuZero indique séparément que l’algorithme combine une recherche arborescente avec un modèle appris et prédit la récompense, la politique de sélection d’action et la fonction de valeur, soit les quantités directement utiles à la planification. Les deux sources étayent donc toutes les propositions factuelles, et chaque citation joue un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1912.01603",
+          "coveredClause": "Dreamer apprend des comportements en imagination : le résumé indique que Dreamer résout des tâches uniquement par imagination latente et apprend des comportements au moyen de trajectoires imaginées dans un modèle du monde appris.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/245bf5bf0b3256db.md"
+        },
+        {
+          "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+          "coveredClause": "MuZero planifie avec un modèle appris qui prédit des quantités utiles à la décision : il combine une recherche arborescente avec un modèle appris qui prédit la récompense, la politique de sélection d’action et la fonction de valeur comme quantités utiles à la planification.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/174de54a54608745.md"
+        }
+      ]
+    },
+    {
+      "contextHash": "aeff24ed4d69162db21c21b278ee5e4a1dadf5cc46ee7d5343b444e425ab3501",
+      "language": "en",
+      "contextText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+      "verdict": "collectively_supported",
+      "rationale": "Guo et al.’s full text describes ECE as a scalar calibration summary computed as a weighted average of per-bin accuracy–confidence differences and explicitly calls each such difference a calibration gap. The selective-classification evidence separately pairs risk/error with coverage: it describes trading prediction performance against coverage, lets a user set a desired risk, and reports a 2% top-5 ImageNet error guarantee with 99.9% probability together with almost 60% test coverage. Thus every factual clause is entailed, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Selective classification: selective risk/error is reported jointly with coverage; the abstract pairs a 2% top-5 ImageNet error guarantee at 99.9% probability with almost 60% test coverage.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "Expected calibration error summarizes confidence–accuracy gaps: ECE is a scalar summary formed from a weighted average of binned accuracy–confidence differences, which the paper identifies as calibration gaps.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/da758b479dd7a227.txt"
+        }
+      ]
+    },
+    {
+      "contextHash": "7d002666095052ab67111f76567e5329609b0f624de8684fcf8fb2a0a0227514",
+      "language": "fr",
+      "contextText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+      "verdict": "collectively_supported",
+      "rationale": "Le texte intégral de Guo et al. décrit l’ECE comme un résumé scalaire de la calibration, calculé par moyenne pondérée des différences exactitude–confiance par intervalle, et nomme explicitement chacune de ces différences un écart de calibration. La preuve sur la classification sélective associe séparément risque/erreur et couverture : elle décrit le compromis avec la couverture, permet de fixer un niveau de risque souhaité et rapporte, pour la classification top-5 sur ImageNet, une garantie d’erreur de 2 % avec une probabilité de 99,9 % et une couverture de test de presque 60 %. Toutes les propositions factuelles sont donc étayées, et chaque citation remplit un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Classification sélective : le risque/l’erreur sélectif est rapporté avec la couverture ; le résumé associe une garantie d’erreur top-5 de 2 % sur ImageNet avec une probabilité de 99,9 % à une couverture de test de presque 60 %.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "L’erreur de calibration attendue résume les écarts confiance–exactitude : l’ECE est un résumé scalaire obtenu par moyenne pondérée des différences exactitude–confiance par intervalle, que l’article qualifie d’écarts de calibration.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/da758b479dd7a227.txt"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,996 @@
+{
+  "schema": "course-compound-review/v1",
+  "groupCount": 21,
+  "groups": [
+    {
+      "contextHash": "b768d23350b43f86387c01708f4250d3befc8950d5a20ac1acfe44d18ffb22f0",
+      "language": "en",
+      "contextText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases. Design recommendation: Calibration is a population property: group predictions by stated confidence and compare average confidence with observed correctness. Reliability diagrams, Brier score, and expected calibration error summarize different aspects. Selective answering adds a threshold or policy: answer some cases and abstain on others, then measure coverage and risk. Verbal confidence is not automatically a probability estimate.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-2/en/intermediate-02/course.html",
+        "fusion-preview/wave-2/en/intermediate-02/exercises.html",
+        "fusion-preview/wave-2/en/intermediate-02/guide.html",
+        "fusion-preview/wave-2/en/intermediate-02/quiz.html",
+        "fusion-preview/wave-2/en/intermediate-02/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases. [SELECTIVE] Design recommendation: Calibration is a population property: group predictions by stated confidence and compare average confidence with observed correctness. Reliability diagrams, Brier score, and expected calibration error summarize different aspects. Selective answering adds a threshold or policy: answer some cases and abstain on others, then measure coverage and risk. Verbal confidence is not automatically a probability estimate.",
+          "priorReview": {
+            "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+            "contextHash": "b768d23350b43f86387c01708f4250d3befc8950d5a20ac1acfe44d18ffb22f0",
+            "language": "en",
+            "claimText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases. [SELECTIVE] Design recommendation: Calibration is a population property: group predictions by stated confidence and compare average confidence with observed correctness. Reliability diagrams, Brier score, and expected calibration error summarize different aspects. Selective answering adds a threshold or policy: answer some cases and abstain on others, then measure coverage and risk. Verbal confidence is not automatically a probability estimate.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Confidence calibration – the problem of predicting probability estimates representative of the true correctness likelihood",
+            "locator": "snapshot abstract, line 33",
+            "rationale": "Guo et al. directly support the calibration/confidence-versus-correctness component, but this source does not entail the selective-risk, ALCE/NIST, or authored classroom-policy portions of the compound claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "claimText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases. [CALIBRATION] Design recommendation: Calibration is a population property: group predictions by stated confidence and compare average confidence with observed correctness. Reliability diagrams, Brier score, and expected calibration error summarize different aspects. Selective answering adds a threshold or policy: answer some cases and abstain on others, then measure coverage and risk. Verbal confidence is not automatically a probability estimate.",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/1705.08500",
+            "contextHash": "b768d23350b43f86387c01708f4250d3befc8950d5a20ac1acfe44d18ffb22f0",
+            "language": "en",
+            "claimText": "Calibration compares stated confidence with observed correctness, while selective classification evaluates risk when a system predicts on only a chosen fraction of cases. Design recommendation: Calibration is a population property: group predictions by stated confidence and compare average confidence with observed correctness. Reliability diagrams, Brier score, and expected calibration error summarize different aspects. Selective answering adds a threshold or policy: answer some cases and abstain on others, then measure coverage and risk. Verbal confidence is not automatically a probability estimate.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage.",
+            "locator": "Abstract / §1, PDF p.1–2 (full text lines 16–38, 50–82)",
+            "rationale": "The paper directly supports selective prediction as a risk–coverage trade-off and thresholded abstention. It does not support the added calibration/ECE/Brier claims, domain-drift claims, or all authored threshold recommendations."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "3c79b349d708c790d63f87af14d2731d117dd76422dcd42c4fb307010ec4e145",
+      "language": "en",
+      "contextText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage. Design recommendation: Accuracy is not calibration. Reliability compares confidence with outcomes; selective policies trade coverage for risk; thresholds depend on context.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-2/en/intermediate-02/course.html",
+        "fusion-preview/wave-2/en/intermediate-02/exercises.html",
+        "fusion-preview/wave-2/en/intermediate-02/guide.html",
+        "fusion-preview/wave-2/en/intermediate-02/quiz.html",
+        "fusion-preview/wave-2/en/intermediate-02/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage. [SELECTIVE] Design recommendation: Accuracy is not calibration. Reliability compares confidence with outcomes; selective policies trade coverage for risk; thresholds depend on context.",
+          "priorReview": {
+            "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+            "contextHash": "3c79b349d708c790d63f87af14d2731d117dd76422dcd42c4fb307010ec4e145",
+            "language": "en",
+            "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage. [SELECTIVE] Design recommendation: Accuracy is not calibration. Reliability compares confidence with outcomes; selective policies trade coverage for risk; thresholds depend on context.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Confidence calibration – the problem of predicting probability estimates representative of the true correctness likelihood",
+            "locator": "snapshot abstract, line 33",
+            "rationale": "Guo et al. directly support the calibration/confidence-versus-correctness component, but this source does not entail the selective-risk, ALCE/NIST, or authored classroom-policy portions of the compound claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage. [CALIBRATION] Design recommendation: Accuracy is not calibration. Reliability compares confidence with outcomes; selective policies trade coverage for risk; thresholds depend on context.",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/1705.08500",
+            "contextHash": "3c79b349d708c790d63f87af14d2731d117dd76422dcd42c4fb307010ec4e145",
+            "language": "en",
+            "claimText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage. Design recommendation: Accuracy is not calibration. Reliability compares confidence with outcomes; selective policies trade coverage for risk; thresholds depend on context.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage.",
+            "locator": "Abstract / §1, PDF p.1–2 (full text lines 16–38, 50–82)",
+            "rationale": "The paper directly supports selective prediction as a risk–coverage trade-off and thresholded abstention. It does not support the added calibration/ECE/Brier claims, domain-drift claims, or all authored threshold recommendations."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "53857f1e2756e32a053edcad2c946a80b51256c4cb48b8c958e11f83cd901a52",
+      "language": "en",
+      "contextText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval. Design recommendation: Offline ingestion parses documents, preserves metadata, chunks content, computes retrieval representations, and builds an index. Online, the system forms a query, retrieves top-k candidates, may apply filters or reranking, assembles context, generates under evidence instructions, and emits resolvable citations. Evaluate retrieval recall before blaming generation.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-2/en/intermediate-04/course.html",
+        "fusion-preview/wave-2/en/intermediate-04/exercises.html",
+        "fusion-preview/wave-2/en/intermediate-04/guide.html",
+        "fusion-preview/wave-2/en/intermediate-04/quiz.html",
+        "fusion-preview/wave-2/en/intermediate-04/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval. [DPR] Design recommendation: Offline ingestion parses documents, preserves metadata, chunks content, computes retrieval representations, and builds an index. Online, the system forms a query, retrieves top-k candidates, may apply filters or reranking, assembles context, generates under evidence instructions, and emits resolvable citations. Evaluate retrieval recall before blaming generation.",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2005.11401",
+            "contextHash": "53857f1e2756e32a053edcad2c946a80b51256c4cb48b8c958e11f83cd901a52",
+            "language": "en",
+            "claimText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval. Design recommendation: Offline ingestion parses documents, preserves metadata, chunks content, computes retrieval representations, and builds an index. Online, the system forms a query, retrieves top-k candidates, may apply filters or reranking, assembles context, generates under evidence instructions, and emits resolvable citations. Evaluate retrieval recall before blaming generation.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+            "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+            "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "claimText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval. [RAG] Design recommendation: Offline ingestion parses documents, preserves metadata, chunks content, computes retrieval representations, and builds an index. Online, the system forms a query, retrieves top-k candidates, may apply filters or reranking, assembles context, generates under evidence instructions, and emits resolvable citations. Evaluate retrieval recall before blaming generation.",
+          "priorReview": {
+            "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+            "contextHash": "53857f1e2756e32a053edcad2c946a80b51256c4cb48b8c958e11f83cd901a52",
+            "language": "en",
+            "claimText": "RAG combines a generator with retrieved passages, and DPR evaluates dense top-k passage retrieval. [RAG] Design recommendation: Offline ingestion parses documents, preserves metadata, chunks content, computes retrieval representations, and builds an index. Online, the system forms a query, retrieves top-k candidates, may apply filters or reranking, assembles context, generates under evidence instructions, and emits resolvable citations. Evaluate retrieval recall before blaming generation.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy",
+            "locator": "snapshot abstract, line 92",
+            "rationale": "DPR directly supports dense passage retrieval and top-k retrieval measurement, but not the compound claim's RAG/PROV/NIST/ALCE components or the authored end-to-end architecture recommendations."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "cdc1fc2c8b4b32f1ee3ec808aef5fea36eaf60237c58120779032ed140a572a8",
+      "language": "en",
+      "contextText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics. Design recommendation: Ingest → index → query → retrieve → rerank → compose context → generate → cite. Measure each boundary independently.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-2/en/intermediate-04/course.html",
+        "fusion-preview/wave-2/en/intermediate-04/exercises.html",
+        "fusion-preview/wave-2/en/intermediate-04/guide.html",
+        "fusion-preview/wave-2/en/intermediate-04/quiz.html",
+        "fusion-preview/wave-2/en/intermediate-04/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics. [DPR] Design recommendation: Ingest → index → query → retrieve → rerank → compose context → generate → cite. Measure each boundary independently.",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2005.11401",
+            "contextHash": "cdc1fc2c8b4b32f1ee3ec808aef5fea36eaf60237c58120779032ed140a572a8",
+            "language": "en",
+            "claimText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics. Design recommendation: Ingest → index → query → retrieve → rerank → compose context → generate → cite. Measure each boundary independently.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+            "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+            "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "claimText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics. [RAG] Design recommendation: Ingest → index → query → retrieve → rerank → compose context → generate → cite. Measure each boundary independently.",
+          "priorReview": {
+            "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+            "contextHash": "cdc1fc2c8b4b32f1ee3ec808aef5fea36eaf60237c58120779032ed140a572a8",
+            "language": "en",
+            "claimText": "RAG separates retrieval from generation, and DPR reports retrieval quality with top-k passage metrics. [RAG] Design recommendation: Ingest → index → query → retrieve → rerank → compose context → generate → cite. Measure each boundary independently.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy",
+            "locator": "snapshot abstract, line 92",
+            "rationale": "DPR directly supports dense passage retrieval and top-k retrieval measurement, but not the compound claim's RAG/PROV/NIST/ALCE components or the authored end-to-end architecture recommendations."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "134c8eb0a67168321409ed4f7991a1ac7fdbcb806d3608e9b1724f4a95714133",
+      "language": "fr",
+      "contextText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas. Recommandation de conception: La calibration se mesure sur une population : regrouper les prédictions par confiance, puis comparer confiance moyenne et exactitude observée. Diagramme de fiabilité, score de Brier et erreur de calibration attendue éclairent des aspects différents. Une politique sélective ajoute un seuil d’abstention et mesure couverture et risque. Une formule comme « je suis assez sûr » n’est pas automatiquement une probabilité.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-2/fr/intermediate-02/course.html",
+        "fusion-preview/wave-2/fr/intermediate-02/exercises.html",
+        "fusion-preview/wave-2/fr/intermediate-02/guide.html",
+        "fusion-preview/wave-2/fr/intermediate-02/quiz.html",
+        "fusion-preview/wave-2/fr/intermediate-02/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas. [SELECTIVE] Recommandation de conception: La calibration se mesure sur une population : regrouper les prédictions par confiance, puis comparer confiance moyenne et exactitude observée. Diagramme de fiabilité, score de Brier et erreur de calibration attendue éclairent des aspects différents. Une politique sélective ajoute un seuil d’abstention et mesure couverture et risque. Une formule comme « je suis assez sûr » n’est pas automatiquement une probabilité.",
+          "priorReview": {
+            "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+            "contextHash": "134c8eb0a67168321409ed4f7991a1ac7fdbcb806d3608e9b1724f4a95714133",
+            "language": "fr",
+            "claimText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas. [SELECTIVE] Recommandation de conception: La calibration se mesure sur une population : regrouper les prédictions par confiance, puis comparer confiance moyenne et exactitude observée. Diagramme de fiabilité, score de Brier et erreur de calibration attendue éclairent des aspects différents. Une politique sélective ajoute un seuil d’abstention et mesure couverture et risque. Une formule comme « je suis assez sûr » n’est pas automatiquement une probabilité.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Confidence calibration – the problem of predicting probability estimates representative of the true correctness likelihood",
+            "locator": "snapshot abstract, line 33",
+            "rationale": "Guo et al. directly support the calibration/confidence-versus-correctness component, but this source does not entail the selective-risk, ALCE/NIST, or authored classroom-policy portions of the compound claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "claimText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas. [CALIBRATION] Recommandation de conception: La calibration se mesure sur une population : regrouper les prédictions par confiance, puis comparer confiance moyenne et exactitude observée. Diagramme de fiabilité, score de Brier et erreur de calibration attendue éclairent des aspects différents. Une politique sélective ajoute un seuil d’abstention et mesure couverture et risque. Une formule comme « je suis assez sûr » n’est pas automatiquement une probabilité.",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/1705.08500",
+            "contextHash": "134c8eb0a67168321409ed4f7991a1ac7fdbcb806d3608e9b1724f4a95714133",
+            "language": "fr",
+            "claimText": "La calibration compare la confiance annoncée à la réussite observée, tandis que la classification sélective évalue le risque quand le système ne prédit que sur une fraction choisie des cas. Recommandation de conception: La calibration se mesure sur une population : regrouper les prédictions par confiance, puis comparer confiance moyenne et exactitude observée. Diagramme de fiabilité, score de Brier et erreur de calibration attendue éclairent des aspects différents. Une politique sélective ajoute un seuil d’abstention et mesure couverture et risque. Une formule comme « je suis assez sûr » n’est pas automatiquement une probabilité.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage.",
+            "locator": "Abstract / §1, PDF p.1–2 (full text lines 16–38, 50–82)",
+            "rationale": "The paper directly supports selective prediction as a risk–coverage trade-off and thresholded abstention. It does not support the added calibration/ECE/Brier claims, domain-drift claims, or all authored threshold recommendations."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "f6aa12ef709ec8f8aba189093e5d8e8f396d87965f3f53f871af8e216b009583",
+      "language": "fr",
+      "contextText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture. Recommandation de conception: Exactitude et calibration diffèrent. La fiabilité relie confiance et résultats ; l’abstention échange couverture contre risque ; le contexte fixe le seuil.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-2/fr/intermediate-02/course.html",
+        "fusion-preview/wave-2/fr/intermediate-02/exercises.html",
+        "fusion-preview/wave-2/fr/intermediate-02/guide.html",
+        "fusion-preview/wave-2/fr/intermediate-02/quiz.html",
+        "fusion-preview/wave-2/fr/intermediate-02/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture. [SELECTIVE] Recommandation de conception: Exactitude et calibration diffèrent. La fiabilité relie confiance et résultats ; l’abstention échange couverture contre risque ; le contexte fixe le seuil.",
+          "priorReview": {
+            "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+            "contextHash": "f6aa12ef709ec8f8aba189093e5d8e8f396d87965f3f53f871af8e216b009583",
+            "language": "fr",
+            "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture. [SELECTIVE] Recommandation de conception: Exactitude et calibration diffèrent. La fiabilité relie confiance et résultats ; l’abstention échange couverture contre risque ; le contexte fixe le seuil.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Confidence calibration – the problem of predicting probability estimates representative of the true correctness likelihood",
+            "locator": "snapshot abstract, line 33",
+            "rationale": "Guo et al. directly support the calibration/confidence-versus-correctness component, but this source does not entail the selective-risk, ALCE/NIST, or authored classroom-policy portions of the compound claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture. [CALIBRATION] Recommandation de conception: Exactitude et calibration diffèrent. La fiabilité relie confiance et résultats ; l’abstention échange couverture contre risque ; le contexte fixe le seuil.",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/1705.08500",
+            "contextHash": "f6aa12ef709ec8f8aba189093e5d8e8f396d87965f3f53f871af8e216b009583",
+            "language": "fr",
+            "claimText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture. Recommandation de conception: Exactitude et calibration diffèrent. La fiabilité relie confiance et résultats ; l’abstention échange couverture contre risque ; le contexte fixe le seuil.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage.",
+            "locator": "Abstract / §1, PDF p.1–2 (full text lines 16–38, 50–82)",
+            "rationale": "The paper directly supports selective prediction as a risk–coverage trade-off and thresholded abstention. It does not support the added calibration/ECE/Brier claims, domain-drift claims, or all authored threshold recommendations."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "035792a8c471ec0b8dd6f7230f02ee1f9918105437a87ce44a475c33e6229ada",
+      "language": "fr",
+      "contextText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k. Recommandation de conception: Hors ligne : analyser les documents, préserver les métadonnées, découper, calculer les représentations et bâtir l’index. À la requête : former la recherche, récupérer les candidats top-k, filtrer ou reclasser, assembler le contexte, générer sous contrainte de preuve et produire des citations résolubles. Mesurer le rappel avant d’accuser la génération.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-2/fr/intermediate-04/course.html",
+        "fusion-preview/wave-2/fr/intermediate-04/exercises.html",
+        "fusion-preview/wave-2/fr/intermediate-04/guide.html",
+        "fusion-preview/wave-2/fr/intermediate-04/quiz.html",
+        "fusion-preview/wave-2/fr/intermediate-04/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k. [DPR] Recommandation de conception: Hors ligne : analyser les documents, préserver les métadonnées, découper, calculer les représentations et bâtir l’index. À la requête : former la recherche, récupérer les candidats top-k, filtrer ou reclasser, assembler le contexte, générer sous contrainte de preuve et produire des citations résolubles. Mesurer le rappel avant d’accuser la génération.",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2005.11401",
+            "contextHash": "035792a8c471ec0b8dd6f7230f02ee1f9918105437a87ce44a475c33e6229ada",
+            "language": "fr",
+            "claimText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k. Recommandation de conception: Hors ligne : analyser les documents, préserver les métadonnées, découper, calculer les représentations et bâtir l’index. À la requête : former la recherche, récupérer les candidats top-k, filtrer ou reclasser, assembler le contexte, générer sous contrainte de preuve et produire des citations résolubles. Mesurer le rappel avant d’accuser la génération.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+            "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+            "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "claimText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k. [RAG] Recommandation de conception: Hors ligne : analyser les documents, préserver les métadonnées, découper, calculer les représentations et bâtir l’index. À la requête : former la recherche, récupérer les candidats top-k, filtrer ou reclasser, assembler le contexte, générer sous contrainte de preuve et produire des citations résolubles. Mesurer le rappel avant d’accuser la génération.",
+          "priorReview": {
+            "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+            "contextHash": "035792a8c471ec0b8dd6f7230f02ee1f9918105437a87ce44a475c33e6229ada",
+            "language": "fr",
+            "claimText": "Le RAG combine un générateur avec des passages récupérés, et DPR évalue la récupération dense de passages en top-k. [RAG] Recommandation de conception: Hors ligne : analyser les documents, préserver les métadonnées, découper, calculer les représentations et bâtir l’index. À la requête : former la recherche, récupérer les candidats top-k, filtrer ou reclasser, assembler le contexte, générer sous contrainte de preuve et produire des citations résolubles. Mesurer le rappel avant d’accuser la génération.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy",
+            "locator": "snapshot abstract, line 92",
+            "rationale": "DPR directly supports dense passage retrieval and top-k retrieval measurement, but not the compound claim's RAG/PROV/NIST/ALCE components or the authored end-to-end architecture recommendations."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "80fdea48711bc18a9f2750d201c76752e2555bc42f990222262a26d856ed0849",
+      "language": "fr",
+      "contextText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k. Recommandation de conception: Ingérer → indexer → rechercher → récupérer → reclasser → composer → générer → citer. Tester chaque frontière.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-2/fr/intermediate-04/course.html",
+        "fusion-preview/wave-2/fr/intermediate-04/exercises.html",
+        "fusion-preview/wave-2/fr/intermediate-04/guide.html",
+        "fusion-preview/wave-2/fr/intermediate-04/quiz.html",
+        "fusion-preview/wave-2/fr/intermediate-04/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2005.11401",
+          "claimText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k. [DPR] Recommandation de conception: Ingérer → indexer → rechercher → récupérer → reclasser → composer → générer → citer. Tester chaque frontière.",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2005.11401",
+            "contextHash": "80fdea48711bc18a9f2750d201c76752e2555bc42f990222262a26d856ed0849",
+            "language": "fr",
+            "claimText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k. Recommandation de conception: Ingérer → indexer → rechercher → récupérer → reclasser → composer → générer → citer. Tester chaque frontière.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+            "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+            "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+          "claimText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k. [RAG] Recommandation de conception: Ingérer → indexer → rechercher → récupérer → reclasser → composer → générer → citer. Tester chaque frontière.",
+          "priorReview": {
+            "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+            "contextHash": "80fdea48711bc18a9f2750d201c76752e2555bc42f990222262a26d856ed0849",
+            "language": "fr",
+            "claimText": "Le RAG sépare recherche et génération, et DPR mesure la qualité de recherche avec des métriques de passages top-k. [RAG] Recommandation de conception: Ingérer → indexer → rechercher → récupérer → reclasser → composer → générer → citer. Tester chaque frontière.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy",
+            "locator": "snapshot abstract, line 92",
+            "rationale": "DPR directly supports dense passage retrieval and top-k retrieval measurement, but not the compound claim's RAG/PROV/NIST/ALCE components or the authored end-to-end architecture recommendations."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "02b8115010ed9c26c5272811a4d270f29da5c82e8311e7e02f5acc5c9305a4e8",
+      "language": "en",
+      "contextText": "C2PA provenance and model evaluation answer different questions: one records media history, while the other measures system behavior on defined cases. [C2PA specification] [NIST AI 600-1]",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-3/en/intermediate-09/course.html",
+        "fusion-preview/wave-3/en/intermediate-09/exercises.html",
+        "fusion-preview/wave-3/en/intermediate-09/guide.html",
+        "fusion-preview/wave-3/en/intermediate-09/quiz.html",
+        "fusion-preview/wave-3/en/intermediate-09/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+          "claimText": "C2PA provenance and model evaluation answer different questions: one records media history, while the other measures system behavior on defined cases. [NIST AI 600-1]",
+          "priorReview": {
+            "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+            "contextHash": "02b8115010ed9c26c5272811a4d270f29da5c82e8311e7e02f5acc5c9305a4e8",
+            "language": "en",
+            "claimText": "C2PA provenance and model evaluation answer different questions: one records media history, while the other measures system behavior on defined cases.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Provenance empowers content creators and editors, regardless of their geographic location or degree of access to technology, to disclose information about how an asset was created, how it was changed and what was changed.",
+            "locator": "§1.1 Overview and §1.2 Scope (snapshot lines 187–207)",
+            "rationale": "The specification supports C2PA as media-origin/edit provenance. It does not itself define model evaluation or directly state the two-system comparison in the claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "C2PA provenance and model evaluation answer different questions: one records media history, while the other measures system behavior on defined cases. [C2PA specification]",
+          "priorReview": {
+            "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+            "contextHash": "02b8115010ed9c26c5272811a4d270f29da5c82e8311e7e02f5acc5c9305a4e8",
+            "language": "en",
+            "claimText": "C2PA provenance and model evaluation answer different questions: one records media history, while the other measures system behavior on defined cases.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Establish policies for measuring the eﬀectiveness of employed content provenance methodologies (e.g., cryptography, watermarking, steganography, etc.)",
+            "locator": "§3, GV-4.3-001",
+            "rationale": "NIST directly addresses evaluation of content-provenance methods, but it does not define the C2PA history mechanism or make the full two-part comparison."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "389f47ff4ea8f9dc76822ba8b8ef6e9fdb85a9a5ea7fe247d241c9732cf3ac93",
+      "language": "fr",
+      "contextText": "La provenance C2PA et l’évaluation du modèle répondent à des questions différentes : l’une trace l’histoire du média, l’autre mesure le comportement du système sur des cas définis. [Spécification C2PA] [Profil NIST AI 600-1]",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-3/fr/intermediate-09/course.html",
+        "fusion-preview/wave-3/fr/intermediate-09/exercises.html",
+        "fusion-preview/wave-3/fr/intermediate-09/guide.html",
+        "fusion-preview/wave-3/fr/intermediate-09/quiz.html",
+        "fusion-preview/wave-3/fr/intermediate-09/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+          "claimText": "La provenance C2PA et l’évaluation du modèle répondent à des questions différentes : l’une trace l’histoire du média, l’autre mesure le comportement du système sur des cas définis. [Profil NIST AI 600-1]",
+          "priorReview": {
+            "sourceUrl": "https://c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html",
+            "contextHash": "389f47ff4ea8f9dc76822ba8b8ef6e9fdb85a9a5ea7fe247d241c9732cf3ac93",
+            "language": "fr",
+            "claimText": "La provenance C2PA et l’évaluation du modèle répondent à des questions différentes : l’une trace l’histoire du média, l’autre mesure le comportement du système sur des cas définis.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Provenance empowers content creators and editors, regardless of their geographic location or degree of access to technology, to disclose information about how an asset was created, how it was changed and what was changed.",
+            "locator": "§1.1 Overview and §1.2 Scope (snapshot lines 187–207)",
+            "rationale": "The specification supports C2PA as media-origin/edit provenance. It does not itself define model evaluation or directly state the two-system comparison in the claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "La provenance C2PA et l’évaluation du modèle répondent à des questions différentes : l’une trace l’histoire du média, l’autre mesure le comportement du système sur des cas définis. [Spécification C2PA]",
+          "priorReview": {
+            "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+            "contextHash": "389f47ff4ea8f9dc76822ba8b8ef6e9fdb85a9a5ea7fe247d241c9732cf3ac93",
+            "language": "fr",
+            "claimText": "La provenance C2PA et l’évaluation du modèle répondent à des questions différentes : l’une trace l’histoire du média, l’autre mesure le comportement du système sur des cas définis.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Establish policies for measuring the eﬀectiveness of employed content provenance methodologies (e.g., cryptography, watermarking, steganography, etc.)",
+            "locator": "§3, GV-4.3-001",
+            "rationale": "NIST directly addresses evaluation of content-provenance methods, but it does not define the C2PA history mechanism or make the full two-part comparison. The French wording was checked semantically against the source; no human translation approval is claimed."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "86705ab24b475aac014132640e1236de68773659be3889ee874dc3c130767ed2",
+      "language": "en",
+      "contextText": "OWASP identifies sensitive-information disclosure as a risk in LLM applications, and NIST addresses privacy and information-security risks in generative AI.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-4/en/advanced-01/course.html",
+        "fusion-preview/wave-4/en/advanced-01/exercises.html",
+        "fusion-preview/wave-4/en/advanced-01/guide.html",
+        "fusion-preview/wave-4/en/advanced-01/quiz.html",
+        "fusion-preview/wave-4/en/advanced-01/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "claimText": "OWASP identifies sensitive-information disclosure as a risk in LLM applications, and NIST addresses privacy and information-security risks in generative AI. [NIST]",
+          "priorReview": {
+            "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+            "contextHash": "86705ab24b475aac014132640e1236de68773659be3889ee874dc3c130767ed2",
+            "language": "en",
+            "claimText": "OWASP identifies sensitive-information disclosure as a risk in LLM applications, and NIST addresses privacy and information-security risks in generative AI. [NIST]",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure",
+            "locator": "snapshot, lines 67-83; search phrase 'Sensitive Information Disclosure'",
+            "rationale": "OWASP directly supports the named OWASP risk component, but this source does not entail the separate MemGPT or NIST component of the compound claim."
+          },
+          "supplementary": [
+            {
+              "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+              "evidenceUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection",
+              "status": 200,
+              "finalUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+              "contentType": "text/html; charset=UTF-8",
+              "bytes": 352451,
+              "sha256": "c28b573a4ec01bd4d57a68ae5202df2a38ddea5242bca015c9b4f2be96372ed8",
+              "rawPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.html",
+              "extractedTextBytes": 12532,
+              "extractedTextSha256": "b52e95b67e4cbe3448826358f09ad865ff9e3571677db94b1db323cf7b1c68b5",
+              "extractedTextPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt",
+              "error": null
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "OWASP identifies sensitive-information disclosure as a risk in LLM applications, and NIST addresses privacy and information-security risks in generative AI. [OWASP]",
+          "priorReview": {
+            "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+            "contextHash": "86705ab24b475aac014132640e1236de68773659be3889ee874dc3c130767ed2",
+            "language": "en",
+            "claimText": "OWASP identifies sensitive-information disclosure as a risk in LLM applications, and NIST addresses privacy and information-security risks in generative AI.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Models may leak, generate, or correctly infer sensitive information about individuals.",
+            "locator": "§2.4 Data Privacy",
+            "rationale": "NIST supports its stated GAI risk-management portion, but it does not establish the separate OWASP risk-category claim."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "24c8a84f9c9069d2d0024c902e6d35cb95f9972225c71e32806e2bacd92b9abc",
+      "language": "en",
+      "contextText": "MemGPT studies management of extended context for language-model agents, while OWASP identifies sensitive-information disclosure as a security risk.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-4/en/advanced-03/course.html",
+        "fusion-preview/wave-4/en/advanced-03/exercises.html",
+        "fusion-preview/wave-4/en/advanced-03/guide.html",
+        "fusion-preview/wave-4/en/advanced-03/quiz.html",
+        "fusion-preview/wave-4/en/advanced-03/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2310.08560",
+          "claimText": "MemGPT studies management of extended context for language-model agents, while OWASP identifies sensitive-information disclosure as a security risk. [OWASP]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2310.08560",
+            "contextHash": "24c8a84f9c9069d2d0024c902e6d35cb95f9972225c71e32806e2bacd92b9abc",
+            "language": "en",
+            "claimText": "MemGPT studies management of extended context for language-model agents, while OWASP identifies sensitive-information disclosure as a security risk. [OWASP]",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Using this technique, we introduce MemGPT (Memory-GPT), a system that intelligently manages different memory tiers in order to effectively provide extended context within the LLM's limited context window",
+            "locator": "snapshot abstract, line 53",
+            "rationale": "MemGPT directly supports the extended-context memory-management component, but this source does not establish OWASP's sensitive-information-disclosure classification."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+          "claimText": "MemGPT studies management of extended context for language-model agents, while OWASP identifies sensitive-information disclosure as a security risk. [MEMGPT]",
+          "priorReview": {
+            "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+            "contextHash": "24c8a84f9c9069d2d0024c902e6d35cb95f9972225c71e32806e2bacd92b9abc",
+            "language": "en",
+            "claimText": "MemGPT studies management of extended context for language-model agents, while OWASP identifies sensitive-information disclosure as a security risk. [MEMGPT]",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "LLM02:2025 Sensitive Information Disclosure",
+            "locator": "snapshot, lines 67-83; search phrase 'Sensitive Information Disclosure'",
+            "rationale": "OWASP directly supports the named OWASP risk component, but this source does not entail the separate MemGPT or NIST component of the compound claim."
+          },
+          "supplementary": [
+            {
+              "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+              "evidenceUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection",
+              "status": 200,
+              "finalUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+              "contentType": "text/html; charset=UTF-8",
+              "bytes": 352451,
+              "sha256": "c28b573a4ec01bd4d57a68ae5202df2a38ddea5242bca015c9b4f2be96372ed8",
+              "rawPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.html",
+              "extractedTextBytes": 12532,
+              "extractedTextSha256": "b52e95b67e4cbe3448826358f09ad865ff9e3571677db94b1db323cf7b1c68b5",
+              "extractedTextPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt",
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "contextHash": "7885844dc685d7f9fac97be92ba200780131e239cbf173c25607879c986be28f",
+      "language": "en",
+      "contextText": "The Claude Agent SDK supports subagents and programmatic control; NIST treats accountability and governance as AI risk-management functions.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-4/en/advanced-03/course.html",
+        "fusion-preview/wave-4/en/advanced-03/exercises.html",
+        "fusion-preview/wave-4/en/advanced-03/guide.html",
+        "fusion-preview/wave-4/en/advanced-03/quiz.html",
+        "fusion-preview/wave-4/en/advanced-03/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+          "claimText": "The Claude Agent SDK supports subagents and programmatic control; NIST treats accountability and governance as AI risk-management functions. [NIST]",
+          "priorReview": {
+            "sourceUrl": "https://docs.anthropic.com/en/docs/claude-code/sdk",
+            "contextHash": "7885844dc685d7f9fac97be92ba200780131e239cbf173c25607879c986be28f",
+            "language": "en",
+            "claimText": "The Claude Agent SDK supports subagents and programmatic control; NIST treats accountability and governance as AI risk-management functions.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Subagents Spawn specialized agents for focused subtasks",
+            "locator": "Capabilities — Subagents",
+            "rationale": "The SDK source supports subagents and programmability, but it does not establish the separate NIST governance claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "The Claude Agent SDK supports subagents and programmatic control; NIST treats accountability and governance as AI risk-management functions. [SDK]",
+          "priorReview": {
+            "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+            "contextHash": "7885844dc685d7f9fac97be92ba200780131e239cbf173c25607879c986be28f",
+            "language": "en",
+            "claimText": "The Claude Agent SDK supports subagents and programmatic control; NIST treats accountability and governance as AI risk-management functions.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+            "locator": "§3, GOVERN 3.2",
+            "rationale": "NIST supports the governance/oversight portion, but this source does not establish the separate AutoGen or Claude Agent SDK capability claim."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "c379fe101f472a92ad646f216d31ee93ad8a58f311a4ef84e411cd189e3827ee",
+      "language": "en",
+      "contextText": "Tree of Thoughts explores deliberate search over multiple reasoning paths, and AutoGen describes multi-agent conversation workflows.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-4/en/advanced-04/course.html",
+        "fusion-preview/wave-4/en/advanced-04/exercises.html",
+        "fusion-preview/wave-4/en/advanced-04/guide.html",
+        "fusion-preview/wave-4/en/advanced-04/quiz.html",
+        "fusion-preview/wave-4/en/advanced-04/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.10601",
+          "claimText": "Tree of Thoughts explores deliberate search over multiple reasoning paths, and AutoGen describes multi-agent conversation workflows. [AUTOGEN]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2305.10601",
+            "contextHash": "c379fe101f472a92ad646f216d31ee93ad8a58f311a4ef84e411cd189e3827ee",
+            "language": "en",
+            "claimText": "Tree of Thoughts explores deliberate search over multiple reasoning paths, and AutoGen describes multi-agent conversation workflows.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "ToT allows LMs to perform deliberate decision making by considering multiple different reasoning paths and self-evaluating choices to decide the next course of action, as well as looking ahead or backtracking when necessary to make global choices.",
+            "locator": "Abstract",
+            "rationale": "The paper directly supports deliberate search over multiple reasoning paths, but not the separate AutoGen or Anthropic-guidance portions of the compound claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2308.08155",
+          "claimText": "Tree of Thoughts explores deliberate search over multiple reasoning paths, and AutoGen describes multi-agent conversation workflows. [TOT]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2308.08155",
+            "contextHash": "c379fe101f472a92ad646f216d31ee93ad8a58f311a4ef84e411cd189e3827ee",
+            "language": "en",
+            "claimText": "Tree of Thoughts explores deliberate search over multiple reasoning paths, and AutoGen describes multi-agent conversation workflows. [TOT]",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "AutoGen is an open-source framework that allows developers to build LLM applications via multiple agents that can converse with each other to accomplish tasks.",
+            "locator": "snapshot abstract, line 67",
+            "rationale": "The AutoGen component is directly supported; the paired NIST, CAMEL, or Tree-of-Thoughts component is not entailed by this source."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "40e4faae17be359a0cbc950bfe6c87fd958ed868f95eec197d082f6d7a5bf786",
+      "language": "en",
+      "contextText": "Reflexion uses linguistic feedback and reflection to reinforce an agent, while faithfulness research shows that generated reasoning is not necessarily an independent account of answer production.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-4/en/advanced-04/course.html",
+        "fusion-preview/wave-4/en/advanced-04/exercises.html",
+        "fusion-preview/wave-4/en/advanced-04/guide.html",
+        "fusion-preview/wave-4/en/advanced-04/quiz.html",
+        "fusion-preview/wave-4/en/advanced-04/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2303.11366",
+          "claimText": "Reflexion uses linguistic feedback and reflection to reinforce an agent, while faithfulness research shows that generated reasoning is not necessarily an independent account of answer production. [FAITH]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2303.11366",
+            "contextHash": "40e4faae17be359a0cbc950bfe6c87fd958ed868f95eec197d082f6d7a5bf786",
+            "language": "en",
+            "claimText": "Reflexion uses linguistic feedback and reflection to reinforce an agent, while faithfulness research shows that generated reasoning is not necessarily an independent account of answer production. [FAITH]",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "We propose Reflexion, a novel framework to reinforce language agents not by updating weights, but instead through linguistic feedback. Concretely, Reflexion agents verbally reflect on task feedback signals",
+            "locator": "snapshot abstract, line 51",
+            "rationale": "Reflexion's linguistic-feedback and reflection mechanism is directly supported, but this source does not entail the separate claim about faithfulness research and generated reasoning."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "claimText": "Reflexion uses linguistic feedback and reflection to reinforce an agent, while faithfulness research shows that generated reasoning is not necessarily an independent account of answer production. [REFLEXION]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2305.04388",
+            "contextHash": "40e4faae17be359a0cbc950bfe6c87fd958ed868f95eec197d082f6d7a5bf786",
+            "language": "en",
+            "claimText": "Reflexion uses linguistic feedback and reflection to reinforce an agent, while faithfulness research shows that generated reasoning is not necessarily an independent account of answer production.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+            "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+            "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "0d4006aa3fdf766d85d8b570120407a0e6c5fb3943c5c6181d0cc22bf24362f1",
+      "language": "en",
+      "contextText": "The MCP specification includes authorization guidance, and NIST treats human oversight and accountability as risk-management considerations.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-4/en/advanced-05/course.html",
+        "fusion-preview/wave-4/en/advanced-05/exercises.html",
+        "fusion-preview/wave-4/en/advanced-05/guide.html",
+        "fusion-preview/wave-4/en/advanced-05/quiz.html",
+        "fusion-preview/wave-4/en/advanced-05/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+          "claimText": "The MCP specification includes authorization guidance, and NIST treats human oversight and accountability as risk-management considerations. [NIST]",
+          "priorReview": {
+            "sourceUrl": "https://modelcontextprotocol.io/specification/2025-06-18",
+            "contextHash": "0d4006aa3fdf766d85d8b570120407a0e6c5fb3943c5c6181d0cc22bf24362f1",
+            "language": "en",
+            "claimText": "The MCP specification includes authorization guidance, and NIST treats human oversight and accountability as risk-management considerations. [NIST]",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Build robust consent and authorization flows into their applications",
+            "locator": "snapshot, Implementation Guidelines, lines 165-172",
+            "rationale": "MCP directly supplies authorization guidance, but this source does not entail the separate NIST oversight/accountability assertion."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "The MCP specification includes authorization guidance, and NIST treats human oversight and accountability as risk-management considerations. [MCP]",
+          "priorReview": {
+            "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+            "contextHash": "0d4006aa3fdf766d85d8b570120407a0e6c5fb3943c5c6181d0cc22bf24362f1",
+            "language": "en",
+            "claimText": "The MCP specification includes authorization guidance, and NIST treats human oversight and accountability as risk-management considerations.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+            "locator": "§3, GOVERN 3.2",
+            "rationale": "NIST supports the oversight/governance portion, but this source does not establish the MCP role or authorization statement."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "12b91ee2aa0e3ffbdcefb95b04127ff2d2c6999deef0db4a271c6cade1d7af2e",
+      "language": "en",
+      "contextText": "Chain-of-thought, Tree of Thoughts, and Anthropic’s prompt-engineering guidance describe prompting configurations whose effects can be evaluated on tasks.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-4/en/advanced-07/course.html",
+        "fusion-preview/wave-4/en/advanced-07/exercises.html",
+        "fusion-preview/wave-4/en/advanced-07/guide.html",
+        "fusion-preview/wave-4/en/advanced-07/quiz.html",
+        "fusion-preview/wave-4/en/advanced-07/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2201.11903",
+          "claimText": "Chain-of-thought, Tree of Thoughts, and Anthropic’s prompt-engineering guidance describe prompting configurations whose effects can be evaluated on tasks. [TOT] [PROMPT]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2201.11903",
+            "contextHash": "12b91ee2aa0e3ffbdcefb95b04127ff2d2c6999deef0db4a271c6cade1d7af2e",
+            "language": "en",
+            "claimText": "Chain-of-thought, Tree of Thoughts, and Anthropic’s prompt-engineering guidance describe prompting configurations whose effects can be evaluated on tasks.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Experiments on three large language models show that chain-of-thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks.",
+            "locator": "Abstract; search phrase “improves performance”",
+            "rationale": "The paper directly supports the chain-of-thought performance portion, but not the separate Tree of Thoughts, Anthropic-guidance, faithfulness, or external-verification proposition in the compound claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.10601",
+          "claimText": "Chain-of-thought, Tree of Thoughts, and Anthropic’s prompt-engineering guidance describe prompting configurations whose effects can be evaluated on tasks. [COT] [PROMPT]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2305.10601",
+            "contextHash": "12b91ee2aa0e3ffbdcefb95b04127ff2d2c6999deef0db4a271c6cade1d7af2e",
+            "language": "en",
+            "claimText": "Chain-of-thought, Tree of Thoughts, and Anthropic’s prompt-engineering guidance describe prompting configurations whose effects can be evaluated on tasks.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "ToT allows LMs to perform deliberate decision making by considering multiple different reasoning paths and self-evaluating choices to decide the next course of action, as well as looking ahead or backtracking when necessary to make global choices.",
+            "locator": "Abstract",
+            "rationale": "The paper directly supports deliberate search over multiple reasoning paths, but not the separate AutoGen or Anthropic-guidance portions of the compound claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+          "claimText": "Chain-of-thought, Tree of Thoughts, and Anthropic’s prompt-engineering guidance describe prompting configurations whose effects can be evaluated on tasks. [COT] [TOT]",
+          "priorReview": {
+            "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+            "contextHash": "12b91ee2aa0e3ffbdcefb95b04127ff2d2c6999deef0db4a271c6cade1d7af2e",
+            "language": "en",
+            "claimText": "Chain-of-thought, Tree of Thoughts, and Anthropic’s prompt-engineering guidance describe prompting configurations whose effects can be evaluated on tasks.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "All prompting techniques (from clarity and examples to XML structuring, role prompting, thinking, and prompt chaining) are covered in Prompting best practices.",
+            "locator": "“How to prompt engineer”",
+            "rationale": "The page supports clarity/examples and empirically evaluated prompting, but it does not establish the separate chain-of-thought, Tree of Thoughts, or faithfulness-research claims."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "43b21801a1d3dfba8dba55e503b51cb400d88eda206f324b6c2831e591a725ff",
+      "language": "en",
+      "contextText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, but agreement among generated answers is not itself external verification.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-4/en/advanced-07/course.html",
+        "fusion-preview/wave-4/en/advanced-07/exercises.html",
+        "fusion-preview/wave-4/en/advanced-07/guide.html",
+        "fusion-preview/wave-4/en/advanced-07/quiz.html",
+        "fusion-preview/wave-4/en/advanced-07/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2201.11903",
+          "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, but agreement among generated answers is not itself external verification. [FAITH]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2201.11903",
+            "contextHash": "43b21801a1d3dfba8dba55e503b51cb400d88eda206f324b6c2831e591a725ff",
+            "language": "en",
+            "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, but agreement among generated answers is not itself external verification.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Experiments on three large language models show that chain-of-thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks.",
+            "locator": "Abstract; search phrase “improves performance”",
+            "rationale": "The paper directly supports the chain-of-thought performance portion, but not the separate Tree of Thoughts, Anthropic-guidance, faithfulness, or external-verification proposition in the compound claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, but agreement among generated answers is not itself external verification. [COT]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2305.04388",
+            "contextHash": "43b21801a1d3dfba8dba55e503b51cb400d88eda206f324b6c2831e591a725ff",
+            "language": "en",
+            "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, but agreement among generated answers is not itself external verification.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+            "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+            "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "2165d71eb59c81b3726fe64b451538760ac45f181a08d59a0405ba489e6d2429",
+      "language": "en",
+      "contextText": "Anthropic’s prompt-engineering guidance discusses giving clear instructions and examples; faithfulness research cautions against treating generated reasoning as a faithful internal account.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-4/en/advanced-07/course.html",
+        "fusion-preview/wave-4/en/advanced-07/exercises.html",
+        "fusion-preview/wave-4/en/advanced-07/guide.html",
+        "fusion-preview/wave-4/en/advanced-07/quiz.html",
+        "fusion-preview/wave-4/en/advanced-07/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+          "claimText": "Anthropic’s prompt-engineering guidance discusses giving clear instructions and examples; faithfulness research cautions against treating generated reasoning as a faithful internal account. [FAITH]",
+          "priorReview": {
+            "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+            "contextHash": "2165d71eb59c81b3726fe64b451538760ac45f181a08d59a0405ba489e6d2429",
+            "language": "en",
+            "claimText": "Anthropic’s prompt-engineering guidance discusses giving clear instructions and examples; faithfulness research cautions against treating generated reasoning as a faithful internal account.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "All prompting techniques (from clarity and examples to XML structuring, role prompting, thinking, and prompt chaining) are covered in Prompting best practices.",
+            "locator": "“How to prompt engineer”",
+            "rationale": "The page supports clarity/examples and empirically evaluated prompting, but it does not establish the separate chain-of-thought, Tree of Thoughts, or faithfulness-research claims."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "claimText": "Anthropic’s prompt-engineering guidance discusses giving clear instructions and examples; faithfulness research cautions against treating generated reasoning as a faithful internal account. [PROMPT]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2305.04388",
+            "contextHash": "2165d71eb59c81b3726fe64b451538760ac45f181a08d59a0405ba489e6d2429",
+            "language": "en",
+            "claimText": "Anthropic’s prompt-engineering guidance discusses giving clear instructions and examples; faithfulness research cautions against treating generated reasoning as a faithful internal account.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+            "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+            "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "afa8757609e90626d221e35bc06d2cfce4636a00433415682b0b4d360a269ca3",
+      "language": "en",
+      "contextText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, while generated reasoning can be unfaithful to the process that produced an answer.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-4/en/intermediate-06/course.html",
+        "fusion-preview/wave-4/en/intermediate-06/exercises.html",
+        "fusion-preview/wave-4/en/intermediate-06/guide.html",
+        "fusion-preview/wave-4/en/intermediate-06/quiz.html",
+        "fusion-preview/wave-4/en/intermediate-06/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/2201.11903",
+          "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, while generated reasoning can be unfaithful to the process that produced an answer. [FAITH]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2201.11903",
+            "contextHash": "afa8757609e90626d221e35bc06d2cfce4636a00433415682b0b4d360a269ca3",
+            "language": "en",
+            "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, while generated reasoning can be unfaithful to the process that produced an answer.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Experiments on three large language models show that chain-of-thought prompting improves performance on a range of arithmetic, commonsense, and symbolic reasoning tasks.",
+            "locator": "Abstract; search phrase “improves performance”",
+            "rationale": "The paper directly supports the chain-of-thought performance portion, but not the separate Tree of Thoughts, Anthropic-guidance, faithfulness, or external-verification proposition in the compound claim."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, while generated reasoning can be unfaithful to the process that produced an answer. [COT]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2305.04388",
+            "contextHash": "afa8757609e90626d221e35bc06d2cfce4636a00433415682b0b4d360a269ca3",
+            "language": "en",
+            "claimText": "Chain-of-thought prompting can improve performance on some reasoning benchmarks, while generated reasoning can be unfaithful to the process that produced an answer.",
+            "verdict": "supported",
+            "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+            "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+            "rationale": "The paper directly states both that chain-of-thought can improve task performance and that generated explanations can systematically misrepresent the reasons for a prediction."
+          },
+          "supplementary": []
+        }
+      ]
+    },
+    {
+      "contextHash": "f5ece0f216d006771fb300740cd77224b3a3b6c046f49ddb6321504a10f4591c",
+      "language": "en",
+      "contextText": "NIST describes human oversight as a consideration in AI risk management; the cited faithfulness research does not establish generated reasoning as a faithful internal account.",
+      "occurrenceCount": 5,
+      "occurrencePaths": [
+        "fusion-preview/wave-4/en/intermediate-06/course.html",
+        "fusion-preview/wave-4/en/intermediate-06/exercises.html",
+        "fusion-preview/wave-4/en/intermediate-06/guide.html",
+        "fusion-preview/wave-4/en/intermediate-06/quiz.html",
+        "fusion-preview/wave-4/en/intermediate-06/slides.html"
+      ],
+      "sources": [
+        {
+          "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+          "claimText": "NIST describes human oversight as a consideration in AI risk management; the cited faithfulness research does not establish generated reasoning as a faithful internal account. [FAITH]",
+          "priorReview": {
+            "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+            "contextHash": "f5ece0f216d006771fb300740cd77224b3a3b6c046f49ddb6321504a10f4591c",
+            "language": "en",
+            "claimText": "NIST describes human oversight as a consideration in AI risk management; the cited faithfulness research does not establish generated reasoning as a faithful internal account.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "Policies and procedures are in place to deﬁne and diﬀerentiate roles and responsibilities for human-AI conﬁgurations and oversight of AI systems.",
+            "locator": "§3, GOVERN 3.2",
+            "rationale": "NIST supports human oversight, but this source does not establish the separate research claim about faithfulness of generated reasoning."
+          },
+          "supplementary": []
+        },
+        {
+          "sourceUrl": "https://arxiv.org/abs/2305.04388",
+          "claimText": "NIST describes human oversight as a consideration in AI risk management; the cited faithfulness research does not establish generated reasoning as a faithful internal account. [NIST]",
+          "priorReview": {
+            "sourceUrl": "https://arxiv.org/abs/2305.04388",
+            "contextHash": "f5ece0f216d006771fb300740cd77224b3a3b6c046f49ddb6321504a10f4591c",
+            "language": "en",
+            "claimText": "NIST describes human oversight as a consideration in AI risk management; the cited faithfulness research does not establish generated reasoning as a faithful internal account.",
+            "verdict": "partially_supported",
+            "sourceExcerpt": "However, we find that CoT explanations can systematically misrepresent the true reason for a model’s prediction.",
+            "locator": "Abstract / §1, PDF p.1 (full text lines 18–38, 41–56)",
+            "rationale": "The paper directly supports unfaithful generated reasoning, but it does not establish the claim’s separate statements about Anthropic prompting guidance, Reflexion, NIST oversight, or answer agreement as external verification."
+          },
+          "supplementary": []
+        }
+      ]
+    }
+  ]
+}

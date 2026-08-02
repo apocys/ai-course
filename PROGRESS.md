@@ -1,9 +1,35 @@
-# Rebuild progress
+# Applied AI course progress
 
-**Status:** 🔴 editorially rejected; human review gate open
-**Branch:** `fix/canonical-bilingual-systems`
-**Production baseline:** `45c7fd384e4f66d3203c0eb32cab54a11885d38b`
-**Release source:** current `master` / this final tracker commit
+**Status:** 🟡 review/integration candidate active; production activation blocked by named-human approval
+**Branch:** `watchtower/course-fusion-review-fixes`
+**Production baseline:** `cf859ea8344d25d4c8c0aa7ba719819da4212e22`
+**Current review candidate:** `watchtower/course-fusion-review-fixes` HEAD; exact commit is reported by the clean-tree proof
+
+## FUSION REVIEW — 3/4 phases closed (75%)
+
+1. [x] Restore and repair packet, citation, fallback, accessibility, and rollback defects
+2. [x] Build reuse-first offline integration path: 268 replacements, 12 superior canonical retains, 10 I6 compositions, 60 contained dependencies, B8 unchanged
+3. [x] Import exact-current independent entailment/compound review, regenerate the final manifest, and pass full repository/build/audit/packet gates
+4. [ ] Obtain named bilingual human sign-off, land separate French approval anchor, integrate exact reviewed bytes, verify immutable release, and activate production
+
+## CURRENT FUSION PROOF
+
+- Review worktree has zero canonical-tree diffs; production is unchanged and healthy on `cf859ea8344d25d4c8c0aa7ba719819da4212e22`.
+- Primary source captures: 45/45; supplementary first-party captures: 11/11; arXiv full documents: 23/23; EN/FR review pairs: 150/150.
+- Exact-current entailment ledger: 280/280 accepted — 170 atomic supported and 110 partially supported within 50 independently reviewed collectively-supported groups; unsupported 0; insufficient evidence 0.
+- Full deterministic suite: 104/104 tests; build PASS; audit PASS with 0 critical and 0 warnings; packet verifier PASS; review-unit and entailment hashes reproduce exactly.
+- Isolated integration regression passes; blanket replacement was rejected after exposing 12 canonical test failures and was replaced with the reuse-first 268/12/10 plan.
+- Reuse-first integration regression passes without changing protected canonical bytes; the final preview manifest covers 487 files and verifies exactly.
+- Browser smoke passes 12/12 desktop/390 px checks across retained, replaced, and composed EN/FR paths with zero overflow and zero console/page errors.
+- Production host access is verified, but the active PM2 script resolves to a mutable checkout while `APP_REVISION` reports the earlier baseline. No restart is allowed until exact release-path parity is proven.
+
+## FUSION BLOCKERS
+
+- Named bilingual human semantic-parity/editorial approval does not exist; machine review cannot close this gate.
+- French approval-anchor commit must land separately before any French content/baseline rotation commit.
+- Exact-SHA immutable production activation remains unproved.
+
+## HISTORICAL REBUILD STATE
 
 ## OVERALL — technical rebuild complete; editorial release incomplete
 

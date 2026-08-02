@@ -1,0 +1,296 @@
+{
+  "schema": "course-final-current-single-repair-result/v1",
+  "groupCount": 22,
+  "entries": [
+    {
+      "contextHash": "54d566a2857f810ecfd30e353668c91d8fa801d0fb03d0950a9379556937beda",
+      "language": "en",
+      "contextText": "Benchmark averages can conceal failures by modality, language, demographic group, corruption type and task, so results need disaggregated slices.",
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "claimText": "Benchmark averages can conceal failures by modality, language, demographic group, corruption type and task, so results need disaggregated slices.",
+      "verdict": "partially_supported",
+      "rationale": "NIST directly documents performance disparities between subgroups or languages and recommends measuring GAI performance across demographic groups and subgroups. It does not state that benchmark averages conceal failures across every listed axis, particularly modality, corruption type, and task.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+      ],
+      "replacementClaimText": "NIST recommends measuring GAI system performance across demographic groups and subgroups and documents performance disparities between subgroups or languages."
+    },
+    {
+      "contextHash": "56275b7e4345b05590b65953035c64ce457388b7fda56bfcd73a42857f2cf7ac",
+      "language": "en",
+      "contextText": "NIST recommends evaluating generated content for validity, reliability, provenance and harmful bias rather than relying on realism alone.",
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "claimText": "NIST recommends evaluating generated content for validity, reliability, provenance and harmful bias rather than relying on realism alone.",
+      "verdict": "partially_supported",
+      "rationale": "NIST directly treats valid and reliable performance, content provenance, and harmful bias as evaluation or risk-management concerns, and notes that non-photorealistic propaganda can still be harmful. The source does not formulate the claim’s single realism-versus-four-criteria recommendation.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+      ],
+      "replacementClaimText": "NIST treats valid and reliable performance, content provenance, and harmful bias as evaluation or risk-management concerns, and notes that harmful propaganda need not be photorealistic."
+    },
+    {
+      "contextHash": "6e4eacb1e571acf72e741d62347a897109b7147f040e5ec58b21ae81413435b0",
+      "language": "fr",
+      "contextText": "Le NIST recommande d’évaluer le contenu généré selon sa validité, sa fiabilité, sa provenance et ses biais préjudiciables, plutôt que de se fier au seul réalisme.",
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "claimText": "Le NIST recommande d’évaluer le contenu généré selon sa validité, sa fiabilité, sa provenance et ses biais préjudiciables, plutôt que de se fier au seul réalisme.",
+      "verdict": "partially_supported",
+      "rationale": "Le NIST traite directement la validité et la fiabilité, la provenance des contenus et les biais préjudiciables comme des enjeux d’évaluation ou de gestion des risques, et indique qu’une propagande non photoréaliste peut néanmoins être nuisible. La source ne formule pas la règle unique opposant ces quatre critères au seul réalisme.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+      ],
+      "replacementClaimText": "Le NIST traite la validité et la fiabilité, la provenance des contenus et les biais préjudiciables comme des enjeux d’évaluation ou de gestion des risques, et indique qu’une propagande nuisible n’a pas besoin d’être photoréaliste."
+    },
+    {
+      "contextHash": "f52464083029d7d17cd415244d023b85c75860aa08b613b6f648c77cbd7f5dc2",
+      "language": "fr",
+      "contextText": "Les moyennes de benchmark peuvent masquer des échecs selon la modalité, la langue, le groupe démographique, le type de corruption et la tâche ; les résultats doivent donc être segmentés.",
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "claimText": "Les moyennes de benchmark peuvent masquer des échecs selon la modalité, la langue, le groupe démographique, le type de corruption et la tâche ; les résultats doivent donc être segmentés.",
+      "verdict": "partially_supported",
+      "rationale": "Le NIST documente directement des écarts de performance entre sous-groupes ou langues et recommande de mesurer les performances de l’IA générative selon les groupes et sous-groupes démographiques. Il n’affirme pas que les moyennes masquent des échecs sur chacun des axes énumérés, notamment la modalité, le type de corruption et la tâche.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "fusion-preview/source-evidence/supplementary/b8df5c37607d20c3.txt"
+      ],
+      "replacementClaimText": "Le NIST recommande de mesurer les performances des systèmes d’IA générative selon les groupes et sous-groupes démographiques et documente des écarts de performance entre sous-groupes ou langues."
+    },
+    {
+      "contextHash": "466ee0d455bd6309a912d59889eb0cb7685eb1b895e172f1a2ecc5c5302e4a3c",
+      "language": "en",
+      "contextText": "The OWASP guidance identifies excessive agency as a risk when an LLM-based system is given excessive functionality, permissions, or autonomy.",
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "claimText": "The OWASP guidance identifies excessive agency as a risk when an LLM-based system is given excessive functionality, permissions, or autonomy.",
+      "verdict": "partially_supported",
+      "rationale": "The OWASP overview explicitly lists LLM06:2025 Excessive Agency and says an LLM-based system is often granted a degree of agency. The captured evidence does not define that risk through excessive functionality, permissions, or autonomy.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+      ],
+      "replacementClaimText": "OWASP lists “LLM06:2025 Excessive Agency” among its Top 10 risks and says an LLM-based system is often granted a degree of agency."
+    },
+    {
+      "contextHash": "fb7ae64f44db6aefc276320789f0fee58ecad5b303b4e8257c0a2927fb096873",
+      "language": "fr",
+      "contextText": "Les recommandations OWASP décrivent l’agentivité excessive comme un risque lorsqu’un système fondé sur un LLM reçoit trop de fonctions, d’autorisations ou d’autonomie.",
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "claimText": "Les recommandations OWASP décrivent l’agentivité excessive comme un risque lorsqu’un système fondé sur un LLM reçoit trop de fonctions, d’autorisations ou d’autonomie.",
+      "verdict": "partially_supported",
+      "rationale": "La page d’ensemble OWASP répertorie explicitement « LLM06:2025 Excessive Agency » et indique qu’un système fondé sur un LLM reçoit souvent un certain degré d’agentivité. Les preuves capturées ne définissent pas ce risque par un excès de fonctions, d’autorisations ou d’autonomie.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md"
+      ],
+      "replacementClaimText": "OWASP répertorie « LLM06:2025 Excessive Agency » parmi ses dix principaux risques et indique qu’un système fondé sur un LLM reçoit souvent un certain degré d’agentivité."
+    },
+    {
+      "contextHash": "94b8f5152f8ebee43f80d74f4618d840806baaaf9dff91cdceb87b5d5937d0ee",
+      "language": "en",
+      "contextText": "The CLIP paper reports zero-shot transfer by turning class names into text prompts and comparing their embeddings with an image embedding.",
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "claimText": "The CLIP paper reports zero-shot transfer by turning class names into text prompts and comparing their embeddings with an image embedding.",
+      "verdict": "supported",
+      "rationale": "The CLIP full text describes embedding class names or descriptions with the text encoder to synthesize a zero-shot classifier, using prompt templates for labels, and comparing image and text embeddings by cosine similarity.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/3d7d444bcdb3d33d.md",
+        "/tmp/course-source-fulltext/3d7d444bcdb3d33d.txt"
+      ]
+    },
+    {
+      "contextHash": "914756e8008b16a6027305ac539d092e13b60e9cf33da495d4c4ce3f061e4a78",
+      "language": "fr",
+      "contextText": "L’article CLIP décrit le transfert zéro-shot en transformant les noms de classes en prompts textuels puis en comparant leurs embeddings à celui d’une image.",
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "claimText": "L’article CLIP décrit le transfert zéro-shot en transformant les noms de classes en prompts textuels puis en comparant leurs embeddings à celui d’une image.",
+      "verdict": "supported",
+      "rationale": "Le texte intégral de CLIP décrit l’encodage des noms ou descriptions de classes afin de construire un classifieur zéro-shot, l’emploi de modèles de prompts pour les étiquettes et la comparaison des embeddings d’image et de texte par similarité cosinus.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/3d7d444bcdb3d33d.md",
+        "/tmp/course-source-fulltext/3d7d444bcdb3d33d.txt"
+      ]
+    },
+    {
+      "contextHash": "d0a1edac65544fe844d6536e121f8fce10af0db13e1f1a8277e0f95a1ccf17fb",
+      "language": "fr",
+      "contextText": "CLIP entraîne des encodeurs d’image et de texte afin de rapprocher la bonne paire image–texte davantage que les associations incorrectes du lot.",
+      "sourceUrl": "https://arxiv.org/abs/2103.00020",
+      "claimText": "CLIP entraîne des encodeurs d’image et de texte afin de rapprocher la bonne paire image–texte davantage que les associations incorrectes du lot.",
+      "verdict": "supported",
+      "rationale": "Le texte intégral indique que CLIP entraîne conjointement un encodeur d’image et un encodeur de texte afin de maximiser la similarité cosinus des N paires réelles d’un lot et de minimiser celle des associations incorrectes.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/3d7d444bcdb3d33d.md",
+        "/tmp/course-source-fulltext/3d7d444bcdb3d33d.txt"
+      ]
+    },
+    {
+      "contextHash": "1194d6111f773041d93a4bfe49fb9b8967c7e8ec80d02602f07075eaa7a928f2",
+      "language": "en",
+      "contextText": "Anthropic’s evaluation guidance says evaluations should be specific to the task and designed around measurable criteria.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic’s evaluation guidance says evaluations should be specific to the task and designed around measurable criteria.",
+      "verdict": "partially_supported",
+      "rationale": "Anthropic discusses selecting important and representative tasks, standardized metrics, and repeatable quantitative evaluations. It does not directly state the general rule that every evaluation should be task-specific and designed around measurable criteria.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+      ],
+      "replacementClaimText": "Anthropic discusses selecting important and representative evaluation tasks, using standardized metrics, and developing repeatable quantitative evaluations."
+    },
+    {
+      "contextHash": "529daa0b3fa7064d50c33d8ac9fec745acad2e752b5380d0f454bfdc5b7c9d2c",
+      "language": "en",
+      "contextText": "Anthropic recommends evaluations tied to task-specific success criteria and representative examples.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic recommends evaluations tied to task-specific success criteria and representative examples.",
+      "verdict": "partially_supported",
+      "rationale": "Anthropic directly discusses identifying the most important and representative tasks, but does not recommend pairing representative examples with task-specific success criteria.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+      ],
+      "replacementClaimText": "Anthropic says that determining which evaluation tasks are most important and representative requires validating results and extensively analyzing output."
+    },
+    {
+      "contextHash": "aeba3c58b792655d0f15dfc688f759b194f34e71725d3972d50279d9ebfd95bd",
+      "language": "en",
+      "contextText": "Anthropic’s evaluation guidance recommends clear, measurable criteria and evaluations that reflect the intended task.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic’s evaluation guidance recommends clear, measurable criteria and evaluations that reflect the intended task.",
+      "verdict": "partially_supported",
+      "rationale": "Anthropic directly describes representative task selection and standardized metrics such as accuracy, calibration, robustness, and fairness. It does not expressly recommend the claim’s combined rule of clear measurable criteria and intended-task fidelity.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+      ],
+      "replacementClaimText": "Anthropic describes selecting representative evaluation tasks and using standardized metrics such as accuracy, calibration, robustness, and fairness."
+    },
+    {
+      "contextHash": "ca960d900e6cc8b077801f5e3686ea2b266d8b3180aa792f49672262adcf5e44",
+      "language": "en",
+      "contextText": "Anthropic recommends defining task-specific success criteria and building evaluations that measure them.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic recommends defining task-specific success criteria and building evaluations that measure them.",
+      "verdict": "partially_supported",
+      "rationale": "Anthropic directly describes predefined threat models and the development of repeatable quantitative evaluations, but not a general workflow of defining task-specific success criteria and building evaluations to measure them.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+      ],
+      "replacementClaimText": "Anthropic’s frontier-threat red teaming uses predefined threat models and develops repeatable quantitative evaluations."
+    },
+    {
+      "contextHash": "ef233906373bde30e38bd234a0b0db45e34eb7d502a11a0aeabf8ceada5005ae",
+      "language": "en",
+      "contextText": "Anthropic’s evaluation guidance recommends task-relevant evaluations and examining failure modes rather than relying only on impressions from a demonstration.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic’s evaluation guidance recommends task-relevant evaluations and examining failure modes rather than relying only on impressions from a demonstration.",
+      "verdict": "partially_supported",
+      "rationale": "Anthropic discusses selecting important and representative tasks and explicitly warns that quantitative evaluation scores can be overinterpreted. It does not contrast this with impressions from a demonstration.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+      ],
+      "replacementClaimText": "Anthropic discusses selecting important and representative evaluation tasks and warns that quantitative scores can be overinterpreted."
+    },
+    {
+      "contextHash": "1dd67fe2e5698f25f3e181a168dce304aa0ba737ef4f9443d3b8205ba02f7a65",
+      "language": "fr",
+      "contextText": "Les recommandations d’Anthropic préconisent des critères clairs et mesurables ainsi que des évaluations représentatives de la tâche visée.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Les recommandations d’Anthropic préconisent des critères clairs et mesurables ainsi que des évaluations représentatives de la tâche visée.",
+      "verdict": "partially_supported",
+      "rationale": "Anthropic décrit directement la sélection de tâches représentatives et des métriques standardisées comme l’exactitude, la calibration, la robustesse et l’équité. L’article ne recommande pas expressément la règle combinant des critères clairs et mesurables avec la fidélité à la tâche visée.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+      ],
+      "replacementClaimText": "Anthropic décrit la sélection de tâches d’évaluation représentatives et l’emploi de métriques standardisées comme l’exactitude, la calibration, la robustesse et l’équité."
+    },
+    {
+      "contextHash": "6361f14083783afcddc62704f1a1b990790cbfe9ab497e3982456d0442d5b682",
+      "language": "fr",
+      "contextText": "Les recommandations d’Anthropic sur l’évaluation préconisent des évaluations adaptées à la tâche et l’examen des modes d’échec plutôt que de simples impressions tirées d’une démonstration.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Les recommandations d’Anthropic sur l’évaluation préconisent des évaluations adaptées à la tâche et l’examen des modes d’échec plutôt que de simples impressions tirées d’une démonstration.",
+      "verdict": "partially_supported",
+      "rationale": "Anthropic traite du choix de tâches importantes et représentatives et avertit explicitement qu’un score quantitatif peut être surinterprété. L’article n’oppose pas ces pratiques à de simples impressions tirées d’une démonstration.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+      ],
+      "replacementClaimText": "Anthropic traite du choix de tâches d’évaluation importantes et représentatives et avertit que les scores quantitatifs peuvent être surinterprétés."
+    },
+    {
+      "contextHash": "67d0bee2a35420dfd5536c2c6012d24fe6fc3cf0fc1de2176076175fae154ad7",
+      "language": "fr",
+      "contextText": "Anthropic recommande des évaluations liées à des critères de réussite propres à la tâche et à des exemples représentatifs.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic recommande des évaluations liées à des critères de réussite propres à la tâche et à des exemples représentatifs.",
+      "verdict": "partially_supported",
+      "rationale": "Anthropic traite directement de l’identification des tâches les plus importantes et représentatives, mais ne recommande pas d’associer des exemples représentatifs à des critères de réussite propres à la tâche.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+      ],
+      "replacementClaimText": "Anthropic indique que déterminer quelles tâches d’évaluation sont les plus importantes et représentatives exige de valider les résultats et d’analyser largement les sorties."
+    },
+    {
+      "contextHash": "8f3e42ee83840da01ae51ebd98d77ada4a50907f1945abc0385381c55d75fa7d",
+      "language": "fr",
+      "contextText": "Anthropic recommande de définir des critères de réussite propres à la tâche et de construire des évaluations qui les mesurent.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Anthropic recommande de définir des critères de réussite propres à la tâche et de construire des évaluations qui les mesurent.",
+      "verdict": "partially_supported",
+      "rationale": "Anthropic décrit directement des modèles de menace prédéfinis et le développement d’évaluations quantitatives répétables, mais pas une méthode générale consistant à définir des critères de réussite propres à chaque tâche puis à construire des évaluations pour les mesurer.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+      ],
+      "replacementClaimText": "Le red teaming d’Anthropic sur les menaces émergentes utilise des modèles de menace prédéfinis et développe des évaluations quantitatives répétables."
+    },
+    {
+      "contextHash": "9469db6180a07a5059d3b6d5b829fca3ae45d4905bc20a71cab7a4a74e910709",
+      "language": "fr",
+      "contextText": "Les recommandations d’Anthropic indiquent que les évaluations doivent être propres à la tâche et conçues autour de critères mesurables.",
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "claimText": "Les recommandations d’Anthropic indiquent que les évaluations doivent être propres à la tâche et conçues autour de critères mesurables.",
+      "verdict": "partially_supported",
+      "rationale": "Anthropic traite de la sélection de tâches importantes et représentatives, de métriques standardisées et d’évaluations quantitatives répétables. L’article n’énonce pas la règle générale selon laquelle toute évaluation doit être propre à la tâche et conçue autour de critères mesurables.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md"
+      ],
+      "replacementClaimText": "Anthropic traite de la sélection de tâches d’évaluation importantes et représentatives, de l’emploi de métriques standardisées et du développement d’évaluations quantitatives répétables."
+    },
+    {
+      "contextHash": "7f50b3e34099cba36360c9bb1040392d1d931d90e4ece746c0086ca2c4ed7eb1",
+      "language": "en",
+      "contextText": "Anthropic’s API documentation describes streamed message events and structured tool-use inputs that application code can process.",
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "claimText": "Anthropic’s API documentation describes streamed message events and structured tool-use inputs that application code can process.",
+      "verdict": "partially_supported",
+      "rationale": "Anthropic’s tool-use documentation directly says Claude returns structured calls, including tool-use inputs, that application code executes. “Streaming Messages” appears only as a navigation link; the captured page does not describe streamed message events.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/6f6d8aba75f0b01a.md"
+      ],
+      "replacementClaimText": "Anthropic’s API documentation says Claude returns structured tool calls, including tool-use inputs, that application code executes."
+    },
+    {
+      "contextHash": "6f9798d7961652f77d2709a248774766102f5201bd52ed59448d5cf80cf1be6b",
+      "language": "fr",
+      "contextText": "La documentation de l’API Anthropic décrit les événements de messages diffusés en flux et les entrées structurées d’usage d’outil que le code applicatif peut traiter.",
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "claimText": "La documentation de l’API Anthropic décrit les événements de messages diffusés en flux et les entrées structurées d’usage d’outil que le code applicatif peut traiter.",
+      "verdict": "partially_supported",
+      "rationale": "La documentation d’usage des outils indique directement que Claude renvoie des appels structurés, avec leurs entrées, que le code applicatif exécute. « Streaming Messages » n’apparaît que comme lien de navigation ; la page capturée ne décrit pas les événements de messages en flux.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/6f6d8aba75f0b01a.md"
+      ],
+      "replacementClaimText": "La documentation de l’API Anthropic indique que Claude renvoie des appels d’outil structurés, avec leurs entrées, que le code applicatif exécute."
+    },
+    {
+      "contextHash": "5e0f59dfc8095c1dbeccce961ccd4d5e475581125ca582345a03f6f458191a08",
+      "language": "fr",
+      "contextText": "Les modèles probabilistes de diffusion par débruitage apprennent à inverser un processus d’ajout progressif de bruit.",
+      "sourceUrl": "https://arxiv.org/abs/2006.11239",
+      "claimText": "Les modèles probabilistes de diffusion par débruitage apprennent à inverser un processus d’ajout progressif de bruit.",
+      "verdict": "supported",
+      "rationale": "Le texte intégral définit les transitions apprises de la chaîne d’échantillonnage comme l’inversion d’un processus de diffusion qui ajoute progressivement du bruit aux données.",
+      "evidencePaths": [
+        "fusion-preview/source-evidence/snapshots/2b95b6d90dc57dcd.md",
+        "/tmp/course-source-fulltext/2b95b6d90dc57dcd.txt"
+      ]
+    }
+  ]
+}

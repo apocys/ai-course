@@ -1,0 +1,3201 @@
+{
+  "schema": "course-single-source-partial-rereview/v1",
+  "unitCount": 55,
+  "units": [
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. [RAG] [DPR] [PROV] [CITATION] Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "contextText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 3906
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 5688
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 5492
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 9303
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 8090
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "54dbc15413425997",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "snapshotSha256": "4fcf453be1a55a3ec954c76ed00b6463313a4d49cb2c385caeb47d00109bfd9a",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+            "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+            "status": 200,
+            "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+            "contentType": "application/pdf",
+            "bytes": 1946127,
+            "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+            "rawPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.pdf",
+            "extractedTextBytes": 107854,
+            "extractedTextSha256": "cd6c7ab933b8ff642bace5743acb7b34098464a9087d987beb0332adeba91ae0",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+        "language": "en",
+        "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. [RAG] [DPR] [PROV] [CITATION] Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+        "verdict": "partially_supported",
+        "rationale": "The NIST evidence supports only the NIST risk-measurement component. It does not establish the RAG, DPR, W3C PROV, or ALCE components; the authored design recommendation is out of scope.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+          "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+        ],
+        "recommendation": "Cite RAG, DPR, W3C PROV, and ALCE with their respective primary sources, or narrow the source-bounded statement to NIST risk measurement."
+      }
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. [RAG] [DPR] [PROV] [EVAL] Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "contextText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 4058
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 5840
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 5644
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 9455
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 8242
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "e107acfa238d78da",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+            "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "status": 200,
+            "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "contentType": "application/pdf",
+            "bytes": 481920,
+            "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+            "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+            "extractedTextBytes": 98639,
+            "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+        "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+        "language": "en",
+        "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. [RAG] [DPR] [PROV] [EVAL] Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "We propose ALCE, the first benchmark for Automatic LLMs’ Citation Evaluation.",
+        "locator": "snapshot abstract, line 84",
+        "rationale": "The ALCE source supports the claim's high-level citation-evaluation component, but not the additional PROV/NIST/calibration assertions or the authored architecture and evaluation recommendations."
+      }
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. [RAG] [DPR] [EVAL] [CITATION] Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "contextText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 3771
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 5553
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 5357
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 9168
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 7955
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "d39cd3ba0ef2b243",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+        "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+        "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+        "language": "en",
+        "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+        "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+        "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+      }
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. [DPR] [PROV] [EVAL] [CITATION] Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "contextText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 3500
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 5282
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 5086
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 8897
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 7684
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "02ad74cdb0c9081f",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+        "snapshotSha256": "f29fed7a031ded7652b5e045e73d10d8fb591d343d1d7ff7cadf74c11fb6f4bc",
+        "landingCaptureStatus": "captured",
+        "documentCapture": {
+          "url": "https://arxiv.org/pdf/2005.11401",
+          "capturedAt": "2026-08-02T10:09:23Z",
+          "status": 200,
+          "finalUrl": "https://arxiv.org/pdf/2005.11401",
+          "error": null,
+          "bytes": 885323,
+          "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+          "textExtractionStatus": "extracted",
+          "extractedTextBytes": 86975,
+          "extractedTextSha256": "8be20fb45fdf84974937281a8c09192cd15f2429bd986bcdd08dec03156a867f"
+        },
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://arxiv.org/abs/2005.11401",
+        "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+        "language": "en",
+        "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+        "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+        "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+      }
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+      "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+      "language": "en",
+      "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. [RAG] [PROV] [EVAL] [CITATION] Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "contextText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 3629
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 5411
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 5215
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 9026
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 7813
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "4311cb0e398ce257",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/4311cb0e398ce257.md",
+        "snapshotSha256": "89e20eaee74f503c5d6581bc2f5013c42a4abe723a40e7287ffa4f64fdb812d2",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://aclanthology.org/2020.emnlp-main.550/",
+        "contextHash": "a746dee1ff9dd451ba583ea892f83a5fbb0adaa46b533e1af6d5e44895a3f94f",
+        "language": "en",
+        "claimText": "RAG and DPR supply retrieval building blocks; W3C PROV supplies a lineage model; NIST supplies risk-measurement guidance; and ALCE supplies claim–citation evaluation concepts. [RAG] [PROV] [EVAL] [CITATION] Design recommendation: Separate an evidence plane (connectors, parsing, metadata, access control, indexing, retrieval, reranking), a generation plane (context assembly, claim planning, answer and citations), a policy plane (freshness, authority, conflict, risk, abstention), and an evaluation/observability plane (traces, version manifests, claim-evidence checks, offline suites, online monitoring). Provenance links entities, activities, and agents. Gates fail closed for high-impact unsupported claims.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy",
+        "locator": "snapshot abstract, line 92",
+        "rationale": "DPR directly supports dense passage retrieval and top-k retrieval measurement, but not the compound claim's RAG/PROV/NIST/ALCE components or the authored end-to-end architecture recommendations."
+      }
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "6cfec23c543efa1de255ade78590bd1ed1eddb1aa6e2f8dc2b7e73d57fa4c544",
+      "language": "fr",
+      "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. [CITATION] [CALIBRATION] Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+      "contextText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/course.html",
+          "line": 1,
+          "column": 3470
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/exercises.html",
+          "line": 1,
+          "column": 4935
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/guide.html",
+          "line": 1,
+          "column": 4854
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/quiz.html",
+          "line": 1,
+          "column": 8791
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/slides.html",
+          "line": 1,
+          "column": 7490
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "54dbc15413425997",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "snapshotSha256": "4fcf453be1a55a3ec954c76ed00b6463313a4d49cb2c385caeb47d00109bfd9a",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+            "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+            "status": 200,
+            "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+            "contentType": "application/pdf",
+            "bytes": 1946127,
+            "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+            "rawPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.pdf",
+            "extractedTextBytes": 107854,
+            "extractedTextSha256": "cd6c7ab933b8ff642bace5743acb7b34098464a9087d987beb0332adeba91ae0",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "contextHash": "6cfec23c543efa1de255ade78590bd1ed1eddb1aa6e2f8dc2b7e73d57fa4c544",
+        "language": "fr",
+        "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. [CITATION] [CALIBRATION] Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+        "verdict": "partially_supported",
+        "rationale": "Le NIST étaye l’exigence de mesures valides, mais cette preuve n’établit ni les métriques de précision/rappel d’ALCE ni les travaux de calibration comparant confiance et exactitude ; la synthèse pédagogique est hors périmètre.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+          "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+        ],
+        "recommendation": "Ajouter l’article ALCE et la source de calibration, ou limiter l’affirmation au volet NIST sur la validité des mesures."
+      }
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "6cfec23c543efa1de255ade78590bd1ed1eddb1aa6e2f8dc2b7e73d57fa4c544",
+      "language": "fr",
+      "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. [EVAL] [CALIBRATION] Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+      "contextText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/course.html",
+          "line": 1,
+          "column": 3628
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/exercises.html",
+          "line": 1,
+          "column": 5093
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/guide.html",
+          "line": 1,
+          "column": 5012
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/quiz.html",
+          "line": 1,
+          "column": 8949
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/slides.html",
+          "line": 1,
+          "column": 7648
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "e107acfa238d78da",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+            "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "status": 200,
+            "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "contentType": "application/pdf",
+            "bytes": 481920,
+            "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+            "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+            "extractedTextBytes": 98639,
+            "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+        "contextHash": "6cfec23c543efa1de255ade78590bd1ed1eddb1aa6e2f8dc2b7e73d57fa4c544",
+        "language": "fr",
+        "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. [EVAL] [CALIBRATION] Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "We propose ALCE, the first benchmark for Automatic LLMs’ Citation Evaluation.",
+        "locator": "snapshot abstract, line 84",
+        "rationale": "The ALCE source supports the claim's high-level citation-evaluation component, but not the additional PROV/NIST/calibration assertions or the authored architecture and evaluation recommendations."
+      }
+    },
+    {
+      "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+      "contextHash": "6cfec23c543efa1de255ade78590bd1ed1eddb1aa6e2f8dc2b7e73d57fa4c544",
+      "language": "fr",
+      "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. [EVAL] [CITATION] Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+      "contextText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/course.html",
+          "line": 1,
+          "column": 3786
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/exercises.html",
+          "line": 1,
+          "column": 5251
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/guide.html",
+          "line": 1,
+          "column": 5170
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/quiz.html",
+          "line": 1,
+          "column": 9107
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-03/slides.html",
+          "line": 1,
+          "column": 7806
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "3c51f14e61f1ca81",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/3c51f14e61f1ca81.md",
+        "snapshotSha256": "946154761dfde7e808d1c3789eb34f5a36c4fdc0f6fb9de46d97ffeb1e59e7f5",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+        "contextHash": "6cfec23c543efa1de255ade78590bd1ed1eddb1aa6e2f8dc2b7e73d57fa4c544",
+        "language": "fr",
+        "claimText": "Le NIST demande des mesures valides, ALCE évalue la précision et le rappel des citations, et les travaux sur la calibration comparent confiance et exactitude observée. [EVAL] [CITATION] Synthèse pédagogique: Définir le comportement attendu, constituer des cas représentatifs et adversariaux, versionner un jeu de référence, étiqueter les affirmations, puis mesurer séparément réussite métier, exactitude, appui des citations, refus, robustesse et calibration. Conserver versions du modèle, prompt, index, outils et consignes du juge. Une adjudication humaine reste nécessaire lorsque la métrique automatique n’est pas valide.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Confidence calibration – the problem of predicting probability estimates representative of the true correctness likelihood",
+        "locator": "snapshot abstract, line 33",
+        "rationale": "Guo et al. directly support the calibration/confidence-versus-correctness component, but this source does not entail the selective-risk, ALCE/NIST, or authored classroom-policy portions of the compound claim."
+      }
+    },
+    {
+      "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "contextHash": "ceb1b1821b32b133a4e51c00737cbfae899d2e398a57372e55ca394cb67acbff",
+      "language": "en",
+      "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. [PROV] [CITATION] Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+      "contextText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 7445
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 9227
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 9031
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 12842
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 11629
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "54dbc15413425997",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+        "snapshotSha256": "4fcf453be1a55a3ec954c76ed00b6463313a4d49cb2c385caeb47d00109bfd9a",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+            "evidenceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+            "status": 200,
+            "finalUrl": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+            "contentType": "application/pdf",
+            "bytes": 1946127,
+            "sha256": "7576edb531d9848825814ee88e28b1795d3a84b435b4b797d3670eafdc4a89f1",
+            "rawPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.pdf",
+            "extractedTextBytes": 107854,
+            "extractedTextSha256": "cd6c7ab933b8ff642bace5743acb7b34098464a9087d987beb0332adeba91ae0",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "contextHash": "ceb1b1821b32b133a4e51c00737cbfae899d2e398a57372e55ca394cb67acbff",
+        "language": "en",
+        "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. [PROV] [CITATION] Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+        "verdict": "partially_supported",
+        "rationale": "The NIST evidence supports documented evaluation, but it does not establish PROV lineage records or ALCE claim-level citation checks; the design recommendation is out of scope.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/54dbc15413425997.md",
+          "fusion-preview/source-evidence/supplementary/90cffc5153c11b64.txt"
+        ],
+        "recommendation": "Add the W3C PROV and ALCE primary sources, or limit this source-bounded claim to NIST documented evaluation."
+      }
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "ceb1b1821b32b133a4e51c00737cbfae899d2e398a57372e55ca394cb67acbff",
+      "language": "en",
+      "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. [PROV] [EVAL] Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+      "contextText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 7597
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 9379
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 9183
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 12994
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 11781
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "e107acfa238d78da",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+            "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "status": 200,
+            "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "contentType": "application/pdf",
+            "bytes": 481920,
+            "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+            "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+            "extractedTextBytes": 98639,
+            "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+        "contextHash": "ceb1b1821b32b133a4e51c00737cbfae899d2e398a57372e55ca394cb67acbff",
+        "language": "en",
+        "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. [PROV] [EVAL] Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "We propose ALCE, the first benchmark for Automatic LLMs’ Citation Evaluation.",
+        "locator": "snapshot abstract, line 84",
+        "rationale": "The ALCE source supports the claim's high-level citation-evaluation component, but not the additional PROV/NIST/calibration assertions or the authored architecture and evaluation recommendations."
+      }
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "ceb1b1821b32b133a4e51c00737cbfae899d2e398a57372e55ca394cb67acbff",
+      "language": "en",
+      "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. [EVAL] [CITATION] Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+      "contextText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/course.html",
+          "line": 1,
+          "column": 7310
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/exercises.html",
+          "line": 1,
+          "column": 9092
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/guide.html",
+          "line": 1,
+          "column": 8896
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/quiz.html",
+          "line": 1,
+          "column": 12707
+        },
+        {
+          "path": "fusion-preview/wave-2/en/advanced-08/slides.html",
+          "line": 1,
+          "column": 11494
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "d39cd3ba0ef2b243",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+        "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+        "contextHash": "ceb1b1821b32b133a4e51c00737cbfae899d2e398a57372e55ca394cb67acbff",
+        "language": "en",
+        "claimText": "PROV supports lineage records, NIST supports documented evaluation, and ALCE supports claim-level citation checks. Design recommendation: Truth behavior is architectural: evidence quality, controlled generation, policy gates, provenance, and continuous evaluation must work together.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+        "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+        "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+      }
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "51622d03fe80f3f0eff0f7dbe0b346982e04fbb702cc471eb0957f1043fef5d2",
+      "language": "en",
+      "claimText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations. [PROV] Design recommendation: For each atomic claim, check citation presence, resolvability, source authority and freshness, entailment, completeness, and conflict handling. For tools, preserve request, validated arguments, result or error, timestamp, and permissions. Diagnose no evidence, wrong evidence, corrupted tool output, synthesis error, citation mismatch, or unjustified confidence.",
+      "contextText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations. Design recommendation: For each atomic claim, check citation presence, resolvability, source authority and freshness, entailment, completeness, and conflict handling. For tools, preserve request, validated arguments, result or error, timestamp, and permissions. Diagnose no evidence, wrong evidence, corrupted tool output, synthesis error, citation mismatch, or unjustified confidence.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/course.html",
+          "line": 1,
+          "column": 3403
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 4907
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/guide.html",
+          "line": 1,
+          "column": 4781
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 8655
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/slides.html",
+          "line": 1,
+          "column": 7037
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "e107acfa238d78da",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+            "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "status": 200,
+            "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "contentType": "application/pdf",
+            "bytes": 481920,
+            "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+            "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+            "extractedTextBytes": 98639,
+            "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+        "contextHash": "51622d03fe80f3f0eff0f7dbe0b346982e04fbb702cc471eb0957f1043fef5d2",
+        "language": "en",
+        "claimText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations. [PROV] Design recommendation: For each atomic claim, check citation presence, resolvability, source authority and freshness, entailment, completeness, and conflict handling. For tools, preserve request, validated arguments, result or error, timestamp, and permissions. Diagnose no evidence, wrong evidence, corrupted tool output, synthesis error, citation mismatch, or unjustified confidence.",
+        "verdict": "partially_supported",
+        "rationale": "The ALCE paper explicitly separates citation recall and precision, but it does not establish the W3C PROV model; the authored design recommendation is out of scope.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+          "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        ],
+        "recommendation": "Add the W3C PROV primary source or remove the PROV component from this ALCE-bounded claim."
+      }
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "51622d03fe80f3f0eff0f7dbe0b346982e04fbb702cc471eb0957f1043fef5d2",
+      "language": "en",
+      "claimText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations. [CITATION] Design recommendation: For each atomic claim, check citation presence, resolvability, source authority and freshness, entailment, completeness, and conflict handling. For tools, preserve request, validated arguments, result or error, timestamp, and permissions. Diagnose no evidence, wrong evidence, corrupted tool output, synthesis error, citation mismatch, or unjustified confidence.",
+      "contextText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations. Design recommendation: For each atomic claim, check citation presence, resolvability, source authority and freshness, entailment, completeness, and conflict handling. For tools, preserve request, validated arguments, result or error, timestamp, and permissions. Diagnose no evidence, wrong evidence, corrupted tool output, synthesis error, citation mismatch, or unjustified confidence.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/course.html",
+          "line": 1,
+          "column": 3555
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 5059
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/guide.html",
+          "line": 1,
+          "column": 4933
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 8807
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/slides.html",
+          "line": 1,
+          "column": 7189
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "d39cd3ba0ef2b243",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+        "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+        "contextHash": "51622d03fe80f3f0eff0f7dbe0b346982e04fbb702cc471eb0957f1043fef5d2",
+        "language": "en",
+        "claimText": "ALCE separates citation precision from citation recall, while W3C PROV models entities, activities, agents, and their relations. Design recommendation: For each atomic claim, check citation presence, resolvability, source authority and freshness, entailment, completeness, and conflict handling. For tools, preserve request, validated arguments, result or error, timestamp, and permissions. Diagnose no evidence, wrong evidence, corrupted tool output, synthesis error, citation mismatch, or unjustified confidence.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+        "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+        "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+      }
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "9da8bc7ddf15e60e4bdfa1aceecd076b75f3e938f94f604ec0e972670e024bb1",
+      "language": "fr",
+      "claimText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation. [PROV] Recommandation de conception: Présence ≠ résolution ≠ implication ≠ complétude. Conserver erreurs d’outil, provenance et comportement de repli calibré.",
+      "contextText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation. Recommandation de conception: Présence ≠ résolution ≠ implication ≠ complétude. Conserver erreurs d’outil, provenance et comportement de repli calibré.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/course.html",
+          "line": 1,
+          "column": 6440
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 7821
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/guide.html",
+          "line": 1,
+          "column": 7845
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 11884
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/slides.html",
+          "line": 1,
+          "column": 10205
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "e107acfa238d78da",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+            "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "status": 200,
+            "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "contentType": "application/pdf",
+            "bytes": 481920,
+            "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+            "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+            "extractedTextBytes": 98639,
+            "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+        "contextHash": "9da8bc7ddf15e60e4bdfa1aceecd076b75f3e938f94f604ec0e972670e024bb1",
+        "language": "fr",
+        "claimText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation. [PROV] Recommandation de conception: Présence ≠ résolution ≠ implication ≠ complétude. Conserver erreurs d’outil, provenance et comportement de repli calibré.",
+        "verdict": "partially_supported",
+        "rationale": "La preuve ALCE établit que précision et rappel sont des contrôles distincts, mais elle n’établit pas la dérivation selon PROV ; la recommandation de conception est hors périmètre.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+          "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        ],
+        "recommendation": "Ajouter la source W3C PROV ou limiter l’affirmation aux métriques de citation ALCE."
+      }
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "9da8bc7ddf15e60e4bdfa1aceecd076b75f3e938f94f604ec0e972670e024bb1",
+      "language": "fr",
+      "claimText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation. [CITATION] Recommandation de conception: Présence ≠ résolution ≠ implication ≠ complétude. Conserver erreurs d’outil, provenance et comportement de repli calibré.",
+      "contextText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation. Recommandation de conception: Présence ≠ résolution ≠ implication ≠ complétude. Conserver erreurs d’outil, provenance et comportement de repli calibré.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/course.html",
+          "line": 1,
+          "column": 6598
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 7979
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/guide.html",
+          "line": 1,
+          "column": 8003
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 12042
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/slides.html",
+          "line": 1,
+          "column": 10363
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "d39cd3ba0ef2b243",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+        "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+        "contextHash": "9da8bc7ddf15e60e4bdfa1aceecd076b75f3e938f94f604ec0e972670e024bb1",
+        "language": "fr",
+        "claimText": "La précision et le rappel des citations sont deux contrôles distincts, et la provenance enregistre des relations de dérivation. Recommandation de conception: Présence ≠ résolution ≠ implication ≠ complétude. Conserver erreurs d’outil, provenance et comportement de repli calibré.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+        "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+        "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+      }
+    },
+    {
+      "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+      "contextHash": "c553d880e5eb751dac3c9036b767b7c0b311ee191510efca093c6c45e3c096d9",
+      "language": "fr",
+      "claimText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations. [PROV] Recommandation de conception: Pour chaque affirmation atomique : présence de citation, résolution, autorité et fraîcheur, implication, complétude et gestion des conflits. Pour un outil : garder requête, paramètres validés, résultat ou erreur, heure et permissions. Le diagnostic distingue absence de preuve, mauvaise preuve, sortie d’outil corrompue, erreur de synthèse, citation décalée ou confiance excessive.",
+      "contextText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations. Recommandation de conception: Pour chaque affirmation atomique : présence de citation, résolution, autorité et fraîcheur, implication, complétude et gestion des conflits. Pour un outil : garder requête, paramètres validés, résultat ou erreur, heure et permissions. Le diagnostic distingue absence de preuve, mauvaise preuve, sortie d’outil corrompue, erreur de synthèse, citation décalée ou confiance excessive.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/course.html",
+          "line": 1,
+          "column": 3434
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 4815
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/guide.html",
+          "line": 1,
+          "column": 4839
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 8878
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/slides.html",
+          "line": 1,
+          "column": 7199
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "e107acfa238d78da",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+        "snapshotSha256": "40ec88656f8ef206ea8fd793bf1cfe34b14859be91312303d9517ad0b056b833",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+            "evidenceUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "status": 200,
+            "finalUrl": "https://aclanthology.org/2023.emnlp-main.398.pdf",
+            "contentType": "application/pdf",
+            "bytes": 481920,
+            "sha256": "ae9868f07f0f7ffaae5346778f79b7827d9ec6b13b1e6aae4dff6b2ffc37a2e1",
+            "rawPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.pdf",
+            "extractedTextBytes": 98639,
+            "extractedTextSha256": "ee4990e33964044e4cac7c9cdb0f75f8c7e8835567b639b6c75da8ecdcddac59",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://aclanthology.org/2023.emnlp-main.398/",
+        "contextHash": "c553d880e5eb751dac3c9036b767b7c0b311ee191510efca093c6c45e3c096d9",
+        "language": "fr",
+        "claimText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations. [PROV] Recommandation de conception: Pour chaque affirmation atomique : présence de citation, résolution, autorité et fraîcheur, implication, complétude et gestion des conflits. Pour un outil : garder requête, paramètres validés, résultat ou erreur, heure et permissions. Le diagnostic distingue absence de preuve, mauvaise preuve, sortie d’outil corrompue, erreur de synthèse, citation décalée ou confiance excessive.",
+        "verdict": "partially_supported",
+        "rationale": "ALCE distingue explicitement précision et rappel des citations, mais l’article n’établit pas le modèle W3C PROV ; la recommandation de conception est hors périmètre.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/e107acfa238d78da.md",
+          "fusion-preview/source-evidence/supplementary/d92f97a033f4d455.txt"
+        ],
+        "recommendation": "Ajouter la source primaire W3C PROV ou retirer le volet PROV de cette affirmation liée à ALCE."
+      }
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "c553d880e5eb751dac3c9036b767b7c0b311ee191510efca093c6c45e3c096d9",
+      "language": "fr",
+      "claimText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations. [CITATION] Recommandation de conception: Pour chaque affirmation atomique : présence de citation, résolution, autorité et fraîcheur, implication, complétude et gestion des conflits. Pour un outil : garder requête, paramètres validés, résultat ou erreur, heure et permissions. Le diagnostic distingue absence de preuve, mauvaise preuve, sortie d’outil corrompue, erreur de synthèse, citation décalée ou confiance excessive.",
+      "contextText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations. Recommandation de conception: Pour chaque affirmation atomique : présence de citation, résolution, autorité et fraîcheur, implication, complétude et gestion des conflits. Pour un outil : garder requête, paramètres validés, résultat ou erreur, heure et permissions. Le diagnostic distingue absence de preuve, mauvaise preuve, sortie d’outil corrompue, erreur de synthèse, citation décalée ou confiance excessive.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/course.html",
+          "line": 1,
+          "column": 3592
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 4973
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/guide.html",
+          "line": 1,
+          "column": 4997
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 9036
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-05/slides.html",
+          "line": 1,
+          "column": 7357
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "d39cd3ba0ef2b243",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+        "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+        "contextHash": "c553d880e5eb751dac3c9036b767b7c0b311ee191510efca093c6c45e3c096d9",
+        "language": "fr",
+        "claimText": "ALCE distingue la précision du rappel des citations, tandis que W3C PROV modélise entités, activités, agents et leurs relations. Recommandation de conception: Pour chaque affirmation atomique : présence de citation, résolution, autorité et fraîcheur, implication, complétude et gestion des conflits. Pour un outil : garder requête, paramètres validés, résultat ou erreur, heure et permissions. Le diagnostic distingue absence de preuve, mauvaise preuve, sortie d’outil corrompue, erreur de synthèse, citation décalée ou confiance excessive.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+        "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+        "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+      }
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1912.01603",
+      "contextHash": "d18dd982fceb238d0041c01663a856bc7887a1b12ff892dd986b77bb4cb15c99",
+      "language": "fr",
+      "claimText": "Dreamer apprend des comportements en imagination, tandis que MuZero planifie avec un modèle appris qui prédit des quantités utiles à la décision. [Article sur MuZero]",
+      "contextText": "Dreamer apprend des comportements en imagination, tandis que MuZero planifie avec un modèle appris qui prédit des quantités utiles à la décision. [Article sur Dreamer] [Article sur MuZero]",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-3/fr/advanced-09/course.html",
+          "line": 5,
+          "column": 389
+        },
+        {
+          "path": "fusion-preview/wave-3/fr/advanced-09/exercises.html",
+          "line": 5,
+          "column": 414
+        },
+        {
+          "path": "fusion-preview/wave-3/fr/advanced-09/guide.html",
+          "line": 5,
+          "column": 406
+        },
+        {
+          "path": "fusion-preview/wave-3/fr/advanced-09/quiz.html",
+          "line": 5,
+          "column": 394
+        },
+        {
+          "path": "fusion-preview/wave-3/fr/advanced-09/slides.html",
+          "line": 5,
+          "column": 347
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "245bf5bf0b3256db",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/245bf5bf0b3256db.md",
+        "snapshotSha256": "b2dcbd7d2fbc2cbce4994a1ae105c4c4efafff35044a855fb2503e97baf71e45",
+        "landingCaptureStatus": "captured",
+        "documentCapture": {
+          "url": "https://arxiv.org/pdf/1912.01603",
+          "capturedAt": "2026-08-02T10:09:23Z",
+          "status": 200,
+          "finalUrl": "https://arxiv.org/pdf/1912.01603",
+          "error": null,
+          "bytes": 1999946,
+          "sha256": "318891d59ba0065f57eb0e735735700e5eb528f53bf08b81c773437385586c64",
+          "textExtractionStatus": "extracted",
+          "extractedTextBytes": 100170,
+          "extractedTextSha256": "f0b9e9d98ccfbc1da2592e861d683eadd0ce2919f5bf28ebd06debba3c907966"
+        },
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://arxiv.org/abs/1912.01603",
+        "contextHash": "d18dd982fceb238d0041c01663a856bc7887a1b12ff892dd986b77bb4cb15c99",
+        "language": "fr",
+        "claimText": "Dreamer apprend des comportements en imagination, tandis que MuZero planifie avec un modèle appris qui prédit des quantités utiles à la décision. [Article sur MuZero]",
+        "verdict": "partially_supported",
+        "rationale": "La source Dreamer étaye l’apprentissage de comportements par imagination latente, mais pas le volet sur la planification de MuZero.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/245bf5bf0b3256db.md"
+        ],
+        "recommendation": "Citer à la fois les articles Dreamer et MuZero, ou scinder l’affirmation en deux énoncés séparément sourcés."
+      }
+    },
+    {
+      "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+      "contextHash": "d18dd982fceb238d0041c01663a856bc7887a1b12ff892dd986b77bb4cb15c99",
+      "language": "fr",
+      "claimText": "Dreamer apprend des comportements en imagination, tandis que MuZero planifie avec un modèle appris qui prédit des quantités utiles à la décision. [Article sur Dreamer]",
+      "contextText": "Dreamer apprend des comportements en imagination, tandis que MuZero planifie avec un modèle appris qui prédit des quantités utiles à la décision. [Article sur Dreamer] [Article sur MuZero]",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-3/fr/advanced-09/course.html",
+          "line": 5,
+          "column": 503
+        },
+        {
+          "path": "fusion-preview/wave-3/fr/advanced-09/exercises.html",
+          "line": 5,
+          "column": 528
+        },
+        {
+          "path": "fusion-preview/wave-3/fr/advanced-09/guide.html",
+          "line": 5,
+          "column": 520
+        },
+        {
+          "path": "fusion-preview/wave-3/fr/advanced-09/quiz.html",
+          "line": 5,
+          "column": 508
+        },
+        {
+          "path": "fusion-preview/wave-3/fr/advanced-09/slides.html",
+          "line": 5,
+          "column": 461
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "174de54a54608745",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/174de54a54608745.md",
+        "snapshotSha256": "d533173b8610176c1556f9a14dc5b75cbae7b8e30ff39c08fda7fd9b7a0251ac",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+            "evidenceUrl": "https://arxiv.org/pdf/1911.08265",
+            "status": 200,
+            "finalUrl": "https://arxiv.org/pdf/1911.08265",
+            "contentType": "application/pdf",
+            "bytes": 2701361,
+            "sha256": "25588ee1d48690b33359a08a42fadfe86335aefefeee241d465b8bbd5eaa445c",
+            "rawPath": "fusion-preview/source-evidence/supplementary/0a7dbc379dad045f.pdf",
+            "extractedTextBytes": 67092,
+            "extractedTextSha256": "87f5e9bacaf455425e469b3179e8de59ec0c5251eccb5981234596ed60a4c098",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/0a7dbc379dad045f.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.nature.com/articles/s41586-020-03051-4",
+        "contextHash": "d18dd982fceb238d0041c01663a856bc7887a1b12ff892dd986b77bb4cb15c99",
+        "language": "fr",
+        "claimText": "Dreamer apprend des comportements en imagination, tandis que MuZero planifie avec un modèle appris qui prédit des quantités utiles à la décision. [Article sur Dreamer]",
+        "verdict": "partially_supported",
+        "rationale": "La preuve MuZero étaye la planification avec un modèle appris qui prédit récompense, politique et valeur, mais elle n’établit pas l’apprentissage en imagination de Dreamer.",
+        "evidencePaths": [
+          "fusion-preview/source-evidence/snapshots/174de54a54608745.md",
+          "fusion-preview/source-evidence/supplementary/0a7dbc379dad045f.txt"
+        ],
+        "recommendation": "Citer les deux articles primaires MuZero et Dreamer, ou scinder l’affirmation en deux énoncés séparément sourcés."
+      }
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "0c291dc8ff2496f104985f05a1b7dd03a3b3e2b3092b45977125812af7aa259f",
+      "language": "fr",
+      "claimText": "Le NIST identifie la confabulation comme un risque de l’IA générative et recommande d’examiner et de vérifier les sources et citations du contenu généré. Procédure pédagogique: On extrait le fait vérifiable, retrouve la source d’origine, contrôle date, portée et contexte, cherche une confirmation primaire ou réellement indépendante, puis compare ce que les pièces permettent d’affirmer. Verdict calibré : étayé, contredit, non résolu ou partiellement étayé. Les défauts visuels ne suffisent pas à déclarer un deepfake.",
+      "contextText": "Le NIST identifie la confabulation comme un risque de l’IA générative et recommande d’examiner et de vérifier les sources et citations du contenu généré. Procédure pédagogique: On extrait le fait vérifiable, retrouve la source d’origine, contrôle date, portée et contexte, cherche une confirmation primaire ou réellement indépendante, puis compare ce que les pièces permettent d’affirmer. Verdict calibré : étayé, contredit, non résolu ou partiellement étayé. Les défauts visuels ne suffisent pas à déclarer un deepfake.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/course.html",
+          "line": 1,
+          "column": 3511
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/exercises.html",
+          "line": 1,
+          "column": 5137
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/guide.html",
+          "line": 1,
+          "column": 5037
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/quiz.html",
+          "line": 1,
+          "column": 9033
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/slides.html",
+          "line": 1,
+          "column": 7588
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "0c291dc8ff2496f104985f05a1b7dd03a3b3e2b3092b45977125812af7aa259f",
+        "language": "fr",
+        "claimText": "Le NIST identifie la confabulation comme un risque de l’IA générative et recommande d’examiner et de vérifier les sources et citations du contenu généré. Procédure pédagogique: On extrait le fait vérifiable, retrouve la source d’origine, contrôle date, portée et contexte, cherche une confirmation primaire ou réellement indépendante, puis compare ce que les pièces permettent d’affirmer. Verdict calibré : étayé, contredit, non résolu ou partiellement étayé. Les défauts visuels ne suffisent pas à déclarer un deepfake.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+        "locator": "§3, MS-2.5-003",
+        "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+      }
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "10f745a2a7691f85af25fac079700295fb3e2b4f0a08d1ce7e0aab5019765215",
+      "language": "en",
+      "claimText": "The NIST Generative AI Profile treats confabulation as a risk that can affect consequential decisions. Classroom synthesis: Users need decisions that match evidence strength. The safest response may be a direct answer, a bounded estimate, a clarifying question, a verification step, or an explicit “I cannot establish that.”",
+      "contextText": "The NIST Generative AI Profile treats confabulation as a risk that can affect consequential decisions. Classroom synthesis: Users need decisions that match evidence strength. The safest response may be a direct answer, a bounded estimate, a clarifying question, a verification step, or an explicit “I cannot establish that.”",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/course.html",
+          "line": 1,
+          "column": 4075
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/exercises.html",
+          "line": 1,
+          "column": 5806
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/guide.html",
+          "line": 1,
+          "column": 5530
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/quiz.html",
+          "line": 1,
+          "column": 9342
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/slides.html",
+          "line": 1,
+          "column": 8074
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "10f745a2a7691f85af25fac079700295fb3e2b4f0a08d1ce7e0aab5019765215",
+        "language": "en",
+        "claimText": "The NIST Generative AI Profile treats confabulation as a risk that can affect consequential decisions. Classroom synthesis: Users need decisions that match evidence strength. The safest response may be a direct answer, a bounded estimate, a clarifying question, a verification step, or an explicit “I cannot establish that.”",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Confabulation: The production of conﬁdently stated but erroneous or false content (known colloquially as “hallucinations” or “fabrications”) by which users may be misled or deceived.",
+        "locator": "§2, risk 2 “Confabulation”",
+        "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+      }
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "13c1032d4daf5bd6497d4ff32ec03197a71c54715d1da91b50a762edeacd7ebf",
+      "language": "en",
+      "claimText": "For generated content, NIST recommends source and citation verification as a risk-management action. Instructional procedure: Extract claim → trace origin → check date/scope → corroborate → compare entailment → report a calibrated verdict.",
+      "contextText": "For generated content, NIST recommends source and citation verification as a risk-management action. Instructional procedure: Extract claim → trace origin → check date/scope → corroborate → compare entailment → report a calibrated verdict.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/course.html",
+          "line": 1,
+          "column": 6066
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/exercises.html",
+          "line": 1,
+          "column": 7774
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/guide.html",
+          "line": 1,
+          "column": 7529
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/quiz.html",
+          "line": 1,
+          "column": 11415
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/slides.html",
+          "line": 1,
+          "column": 9929
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "13c1032d4daf5bd6497d4ff32ec03197a71c54715d1da91b50a762edeacd7ebf",
+        "language": "en",
+        "claimText": "For generated content, NIST recommends source and citation verification as a risk-management action. Instructional procedure: Extract claim → trace origin → check date/scope → corroborate → compare entailment → report a calibrated verdict.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+        "locator": "§3, MS-2.5-003",
+        "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+      }
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "1dd67fe2e5698f25f3e181a168dce304aa0ba737ef4f9443d3b8205ba02f7a65",
+      "language": "fr",
+      "claimText": "Les recommandations d’Anthropic préconisent des critères clairs et mesurables ainsi que des évaluations représentatives de la tâche visée.",
+      "contextText": "Les recommandations d’Anthropic préconisent des critères clairs et mesurables ainsi que des évaluations représentatives de la tâche visée.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-06/course.html",
+          "line": 4,
+          "column": 383
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-06/exercises.html",
+          "line": 4,
+          "column": 429
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-06/guide.html",
+          "line": 4,
+          "column": 409
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-06/quiz.html",
+          "line": 4,
+          "column": 397
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-06/slides.html",
+          "line": 4,
+          "column": 369
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "1dd67fe2e5698f25f3e181a168dce304aa0ba737ef4f9443d3b8205ba02f7a65",
+        "language": "fr",
+        "claimText": "Les recommandations d’Anthropic préconisent des critères clairs et mesurables ainsi que des évaluations représentatives de la tâche visée.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+        "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+        "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+      }
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "contextHash": "2bbaf2fa0b9b0f35994f741d1a6ba594206d472e6d4d4230fac45cbe304bb443",
+      "language": "fr",
+      "claimText": "Une performance moyenne peut masquer des résultats inégaux ; l’évaluation doit donc être segmentée selon des groupes pertinents traités licitement et reliée à des actions de revue. Limite des preuves : Le NIST recommande, selon le contexte, des évaluations désagrégées ; le choix de catégories licites exige un examen spécifique. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "contextText": "Une performance moyenne peut masquer des résultats inégaux ; l’évaluation doit donc être segmentée selon des groupes pertinents traités licitement et reliée à des actions de revue. [NIST AI 600-1: Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile] Limite des preuves : Le NIST recommande, selon le contexte, des évaluations désagrégées ; le choix de catégories licites exige un examen spécifique. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/course.html",
+          "line": 1,
+          "column": 5942
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/exercises.html",
+          "line": 1,
+          "column": 5341
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/guide.html",
+          "line": 1,
+          "column": 5338
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/quiz.html",
+          "line": 1,
+          "column": 5170
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/slides.html",
+          "line": 1,
+          "column": 5345
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "b8df5c37607d20c3",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/b8df5c37607d20c3.md",
+        "snapshotSha256": "e7e2d6bb2866b9cca3ee3272fc45e55eca262407c38402c5d4bbb050cd656d3a",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+        "contextHash": "2bbaf2fa0b9b0f35994f741d1a6ba594206d472e6d4d4230fac45cbe304bb443",
+        "language": "fr",
+        "claimText": "Une performance moyenne peut masquer des résultats inégaux ; l’évaluation doit donc être segmentée selon des groupes pertinents traités licitement et reliée à des actions de revue. Limite des preuves : Le NIST recommande, selon le contexte, des évaluations désagrégées ; le choix de catégories licites exige un examen spécifique. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Harmful bias in GAI systems can also lead to harms via disparities between how a model performs for diﬀerent subgroups or languages",
+        "locator": "§2.5 Harmful Bias or Homogenization and GOVERN actions (snapshot lines 367–380, 648–655, 754–763)",
+        "rationale": "NIST directly identifies performance disparities across subgroups/languages and supports documented, recurring risk measurement and monitoring. The specific segmentation, lawful-category, review-action, and universal release-checklist statements are authored additions or only indirectly supported."
+      }
+    },
+    {
+      "sourceUrl": "https://www.iso.org/standard/81230.html",
+      "contextHash": "3a56e1169b3fe85e744f3a93b6b818f98fcda8048eab0fd4865e231b5be93079",
+      "language": "en",
+      "claimText": "A defensible AI architecture needs an assurance argument that links claims to evidence, counter-evidence, residual risk and accountable approval. Evidence boundary: ISO/IEC 42001 describes an AI management system; this course’s assurance-case structure is an authored engineering method. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "contextText": "A defensible AI architecture needs an assurance argument that links claims to evidence, counter-evidence, residual risk and accountable approval. [ISO/IEC 42001 overview] Evidence boundary: ISO/IEC 42001 describes an AI management system; this course’s assurance-case structure is an authored engineering method. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-5/en/advanced-10/course.html",
+          "line": 1,
+          "column": 3415
+        },
+        {
+          "path": "fusion-preview/wave-5/en/advanced-10/exercises.html",
+          "line": 1,
+          "column": 2837
+        },
+        {
+          "path": "fusion-preview/wave-5/en/advanced-10/guide.html",
+          "line": 1,
+          "column": 2829
+        },
+        {
+          "path": "fusion-preview/wave-5/en/advanced-10/quiz.html",
+          "line": 1,
+          "column": 2670
+        },
+        {
+          "path": "fusion-preview/wave-5/en/advanced-10/slides.html",
+          "line": 1,
+          "column": 2832
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "d41993ca6f1c5b62",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/d41993ca6f1c5b62.md",
+        "snapshotSha256": "b95ccf04d4861336102fda37545fc141d410116d5a99aa74e0a7434234126cb1",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.iso.org/standard/81230.html",
+        "contextHash": "3a56e1169b3fe85e744f3a93b6b818f98fcda8048eab0fd4865e231b5be93079",
+        "language": "en",
+        "claimText": "A defensible AI architecture needs an assurance argument that links claims to evidence, counter-evidence, residual risk and accountable approval. Evidence boundary: ISO/IEC 42001 describes an AI management system; this course’s assurance-case structure is an authored engineering method. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "the standard specifies requirements for establishing, implementing, maintaining, and continually improving an Artificial Intelligence Management System within organizations",
+        "locator": "snapshot, line 12",
+        "rationale": "ISO/IEC 42001 directly supports the AI-management-system boundary, but the source does not prescribe the course's assurance argument linking claims, counter-evidence, residual risk, and approval; the claim labels that structure as authored."
+      }
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "40d18652a902ff0fc9e677e42a8d1305a21bb41fbd61eaea4e9eb55a69518de3",
+      "language": "fr",
+      "claimText": "Le NIST recommande d’évaluer la validité et la fiabilité du contenu généré. Procédure pédagogique: Plusieurs sites peuvent recopier la même erreur. Dans cette procédure pédagogique, on évalue validité et fiabilité au lieu de prendre la fluidité pour une preuve ; le nombre de liens compte moins que leur indépendance, leur autorité et leur rapport direct au fait.",
+      "contextText": "Le NIST recommande d’évaluer la validité et la fiabilité du contenu généré. Procédure pédagogique: Plusieurs sites peuvent recopier la même erreur. Dans cette procédure pédagogique, on évalue validité et fiabilité au lieu de prendre la fluidité pour une preuve ; le nombre de liens compte moins que leur indépendance, leur autorité et leur rapport direct au fait.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/course.html",
+          "line": 1,
+          "column": 4716
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/exercises.html",
+          "line": 1,
+          "column": 6342
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/guide.html",
+          "line": 1,
+          "column": 6242
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/quiz.html",
+          "line": 1,
+          "column": 10238
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/slides.html",
+          "line": 1,
+          "column": 8793
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "40d18652a902ff0fc9e677e42a8d1305a21bb41fbd61eaea4e9eb55a69518de3",
+        "language": "fr",
+        "claimText": "Le NIST recommande d’évaluer la validité et la fiabilité du contenu généré. Procédure pédagogique: Plusieurs sites peuvent recopier la même erreur. Dans cette procédure pédagogique, on évalue validité et fiabilité au lieu de prendre la fluidité pour une preuve ; le nombre de liens compte moins que leur indépendance, leur autorité et leur rapport direct au fait.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "The AI system to be deployed is demonstrated to be valid and reliable. Limitations of the generalizability beyond the conditions under which the technology was developed are documented.",
+        "locator": "§3, MEASURE 2.5",
+        "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+      }
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "4217c4f46c9417654726bd7bb58b7e17b19dc8a32e3ccf01cc5727c521449cc3",
+      "language": "en",
+      "claimText": "NIST identifies confabulation as a generative-AI risk and recommends reviewing and verifying sources and citations in generated content. Instructional procedure: Extract the checkable claim; locate the original source; inspect date, scope, and context; seek independent or primary corroboration; compare what the evidence entails; then state a calibrated verdict: supported, contradicted, unresolved, or partly supported. Visual oddities alone are weak deepfake evidence.",
+      "contextText": "NIST identifies confabulation as a generative-AI risk and recommends reviewing and verifying sources and citations in generated content. Instructional procedure: Extract the checkable claim; locate the original source; inspect date, scope, and context; seek independent or primary corroboration; compare what the evidence entails; then state a calibrated verdict: supported, contradicted, unresolved, or partly supported. Visual oddities alone are weak deepfake evidence.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/course.html",
+          "line": 1,
+          "column": 3436
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/exercises.html",
+          "line": 1,
+          "column": 5144
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/guide.html",
+          "line": 1,
+          "column": 4899
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/quiz.html",
+          "line": 1,
+          "column": 8785
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-09/slides.html",
+          "line": 1,
+          "column": 7299
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "4217c4f46c9417654726bd7bb58b7e17b19dc8a32e3ccf01cc5727c521449cc3",
+        "language": "en",
+        "claimText": "NIST identifies confabulation as a generative-AI risk and recommends reviewing and verifying sources and citations in generated content. Instructional procedure: Extract the checkable claim; locate the original source; inspect date, scope, and context; seek independent or primary corroboration; compare what the evidence entails; then state a calibrated verdict: supported, contradicted, unresolved, or partly supported. Visual oddities alone are weak deepfake evidence.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+        "locator": "§3, MS-2.5-003",
+        "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+      }
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "466ee0d455bd6309a912d59889eb0cb7685eb1b895e172f1a2ecc5c5302e4a3c",
+      "language": "en",
+      "claimText": "The OWASP guidance identifies excessive agency as a risk when an LLM-based system is given excessive functionality, permissions, or autonomy.",
+      "contextText": "The OWASP guidance identifies excessive agency as a risk when an LLM-based system is given excessive functionality, permissions, or autonomy.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-06/course.html",
+          "line": 10,
+          "column": 381
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-06/exercises.html",
+          "line": 10,
+          "column": 412
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-06/guide.html",
+          "line": 10,
+          "column": 400
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-06/quiz.html",
+          "line": 10,
+          "column": 393
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-06/slides.html",
+          "line": 10,
+          "column": 367
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "c678f61aafadd507",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "snapshotSha256": "f594ef9e66638e0b7a5e67ac53865fade203c3b708c2a850ae37870cfc256e86",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+            "evidenceUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection",
+            "status": 200,
+            "finalUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+            "contentType": "text/html; charset=UTF-8",
+            "bytes": 352451,
+            "sha256": "c28b573a4ec01bd4d57a68ae5202df2a38ddea5242bca015c9b4f2be96372ed8",
+            "rawPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.html",
+            "extractedTextBytes": 12532,
+            "extractedTextSha256": "b52e95b67e4cbe3448826358f09ad865ff9e3571677db94b1db323cf7b1c68b5",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+        "contextHash": "466ee0d455bd6309a912d59889eb0cb7685eb1b895e172f1a2ecc5c5302e4a3c",
+        "language": "en",
+        "claimText": "The OWASP guidance identifies excessive agency as a risk when an LLM-based system is given excessive functionality, permissions, or autonomy.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "LLM06:2025 Excessive Agency\nAn LLM-based system is often granted a degree of agency...",
+        "locator": "snapshot, lines 82-83",
+        "rationale": "The source identifies excessive agency and mentions granted agency, but the bounded text does not directly state all three asserted criteria: excessive functionality, permissions, or autonomy."
+      }
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "contextHash": "506ab31d4dae3420c3193c5d4e0f2e32e2d56af2a894147b21fafce93bb4bd0b",
+      "language": "fr",
+      "claimText": "Anthropic documente les messages, prompts système, paramètres du modèle, définitions d’outils et motifs d’arrêt dans l’usage de l’API Claude.",
+      "contextText": "Anthropic documente les messages, prompts système, paramètres du modèle, définitions d’outils et motifs d’arrêt dans l’usage de l’API Claude.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/course.html",
+          "line": 2,
+          "column": 399
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/exercises.html",
+          "line": 2,
+          "column": 445
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/guide.html",
+          "line": 2,
+          "column": 425
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/quiz.html",
+          "line": 2,
+          "column": 413
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/slides.html",
+          "line": 2,
+          "column": 385
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "6f6d8aba75f0b01a",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/6f6d8aba75f0b01a.md",
+        "snapshotSha256": "38718be3b218206aac047bc82af77809945b4d9bb2259c06d0f772fd13742543",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+        "contextHash": "506ab31d4dae3420c3193c5d4e0f2e32e2d56af2a894147b21fafce93bb4bd0b",
+        "language": "fr",
+        "claimText": "Anthropic documente les messages, prompts système, paramètres du modèle, définitions d’outils et motifs d’arrêt dans l’usage de l’API Claude.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "It then returns a structured call that your application executes (client tools) or that Anthropic executes (server tools).",
+        "locator": "“Tool use with Claude” / “How tool use works” (snapshot lines 216–219, 272–316)",
+        "rationale": "The page supports structured tool calls, messages, model/tool fields, and stop reasons, but the captured text does not directly describe the asserted streamed message events and does not enumerate every API component in the claim."
+      }
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "529daa0b3fa7064d50c33d8ac9fec745acad2e752b5380d0f454bfdc5b7c9d2c",
+      "language": "en",
+      "claimText": "Anthropic recommends evaluations tied to task-specific success criteria and representative examples.",
+      "contextText": "Anthropic recommends evaluations tied to task-specific success criteria and representative examples.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/course.html",
+          "line": 4,
+          "column": 342
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/exercises.html",
+          "line": 4,
+          "column": 373
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/guide.html",
+          "line": 4,
+          "column": 361
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/quiz.html",
+          "line": 4,
+          "column": 354
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-04/slides.html",
+          "line": 4,
+          "column": 328
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "529daa0b3fa7064d50c33d8ac9fec745acad2e752b5380d0f454bfdc5b7c9d2c",
+        "language": "en",
+        "claimText": "Anthropic recommends evaluations tied to task-specific success criteria and representative examples.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+        "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+        "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+      }
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "548f854b3802ce2009941e456913e926ca8a03831cd21100e12c5cea180b7ea6",
+      "language": "fr",
+      "claimText": "Les recommandations du NIST traitent le contexte, les limites et l’évolution des conditions de risque comme des objets d’évaluation et de suivi continus. [EVAL] Recommandation de conception: Un instrument de laboratoire travaille dans un cadre contrôlé. En production, questions ouvertes, sources mouvantes, contenu hostile et labels discutables compliquent la mesure.",
+      "contextText": "Les recommandations du NIST traitent le contexte, les limites et l’évolution des conditions de risque comme des objets d’évaluation et de suivi continus. Recommandation de conception: Un instrument de laboratoire travaille dans un cadre contrôlé. En production, questions ouvertes, sources mouvantes, contenu hostile et labels discutables compliquent la mesure.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/course.html",
+          "line": 1,
+          "column": 6057
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/exercises.html",
+          "line": 1,
+          "column": 7844
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/guide.html",
+          "line": 1,
+          "column": 7696
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/quiz.html",
+          "line": 1,
+          "column": 11643
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/advanced-08/slides.html",
+          "line": 1,
+          "column": 10499
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "548f854b3802ce2009941e456913e926ca8a03831cd21100e12c5cea180b7ea6",
+        "language": "fr",
+        "claimText": "Les recommandations du NIST traitent le contexte, les limites et l’évolution des conditions de risque comme des objets d’évaluation et de suivi continus. Recommandation de conception: Un instrument de laboratoire travaille dans un cadre contrôlé. En production, questions ouvertes, sources mouvantes, contenu hostile et labels discutables compliquent la mesure.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+        "locator": "§3, MS-2.5-003",
+        "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+      }
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "5c2d4ccb19701480337fb7eae130d1e4adc27201c7c64e85afc7f705a8d7dc4a",
+      "language": "en",
+      "claimText": "NIST identifies confabulation as confidently stated but false or erroneous generated content. Classroom synthesis: A responsible answer loop separates task clarity, available evidence, claim type, uncertainty, and action. Ask what is known from supplied material, what needs retrieval or a tool, what is inference, and what should be qualified or refused. “Hallucination” here means unsupported generated content, not a diagnosis of intent.",
+      "contextText": "NIST identifies confabulation as confidently stated but false or erroneous generated content. Classroom synthesis: A responsible answer loop separates task clarity, available evidence, claim type, uncertainty, and action. Ask what is known from supplied material, what needs retrieval or a tool, what is inference, and what should be qualified or refused. “Hallucination” here means unsupported generated content, not a diagnosis of intent.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/course.html",
+          "line": 1,
+          "column": 3405
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/exercises.html",
+          "line": 1,
+          "column": 5136
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/guide.html",
+          "line": 1,
+          "column": 4860
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/quiz.html",
+          "line": 1,
+          "column": 8672
+        },
+        {
+          "path": "fusion-preview/wave-2/en/beginner-04/slides.html",
+          "line": 1,
+          "column": 7404
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "5c2d4ccb19701480337fb7eae130d1e4adc27201c7c64e85afc7f705a8d7dc4a",
+        "language": "en",
+        "claimText": "NIST identifies confabulation as confidently stated but false or erroneous generated content. Classroom synthesis: A responsible answer loop separates task clarity, available evidence, claim type, uncertainty, and action. Ask what is known from supplied material, what needs retrieval or a tool, what is inference, and what should be qualified or refused. “Hallucination” here means unsupported generated content, not a diagnosis of intent.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Confabulation: The production of conﬁdently stated but erroneous or false content (known colloquially as “hallucinations” or “fabrications”) by which users may be misled or deceived.",
+        "locator": "§2, risk 2 “Confabulation”",
+        "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source."
+      }
+    },
+    {
+      "sourceUrl": "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+      "contextHash": "5e5738dd99db87ac08ac9a91726d9c84418f140a7e1c77b75654e55eeb1124ac",
+      "language": "en",
+      "claimText": "A child-facing AI concept should identify foreseeable harms and assign a named adult who can stop its use. Evidence boundary: UNICEF supports child-centred safeguards and accountability; it does not certify this classroom concept. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "contextText": "A child-facing AI concept should identify foreseeable harms and assign a named adult who can stop its use. [UNICEF Policy Guidance on AI for Children] Evidence boundary: UNICEF supports child-centred safeguards and accountability; it does not certify this classroom concept. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-5/en/beginner-10/course.html",
+          "line": 1,
+          "column": 3123
+        },
+        {
+          "path": "fusion-preview/wave-5/en/beginner-10/exercises.html",
+          "line": 1,
+          "column": 2654
+        },
+        {
+          "path": "fusion-preview/wave-5/en/beginner-10/guide.html",
+          "line": 1,
+          "column": 2646
+        },
+        {
+          "path": "fusion-preview/wave-5/en/beginner-10/quiz.html",
+          "line": 1,
+          "column": 2584
+        },
+        {
+          "path": "fusion-preview/wave-5/en/beginner-10/slides.html",
+          "line": 1,
+          "column": 2649
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "7b7ea40e5242fb21",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7b7ea40e5242fb21.md",
+        "snapshotSha256": "4c5ea8af52cb395142813a0f19816237c229498b1d0277a6406fa736c4bf0446",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+        "contextHash": "5e5738dd99db87ac08ac9a91726d9c84418f140a7e1c77b75654e55eeb1124ac",
+        "language": "en",
+        "claimText": "A child-facing AI concept should identify foreseeable harms and assign a named adult who can stop its use. Evidence boundary: UNICEF supports child-centred safeguards and accountability; it does not certify this classroom concept. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "It lists ten requirements for child-centered AI, including regulatory frameworks and oversight; child safety; data and privacy protection; non-discrimination and fairness; transparency, explainability, and accountability; responsible AI practice; best interests and well-being; inclusion; skills; and an enabling environment.",
+        "locator": "Bounded extracted summary (snapshot line 12)",
+        "rationale": "The retrieved summary supports child-centred safety, oversight, accountability, and well-being requirements. It does not directly require this claim’s named adult, stop authority, or exact classroom harm-assignment mechanism, which the claim itself labels locally authored."
+      }
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "6361f14083783afcddc62704f1a1b990790cbfe9ab497e3982456d0442d5b682",
+      "language": "fr",
+      "claimText": "Les recommandations d’Anthropic sur l’évaluation préconisent des évaluations adaptées à la tâche et l’examen des modes d’échec plutôt que de simples impressions tirées d’une démonstration.",
+      "contextText": "Les recommandations d’Anthropic sur l’évaluation préconisent des évaluations adaptées à la tâche et l’examen des modes d’échec plutôt que de simples impressions tirées d’une démonstration.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/course.html",
+          "line": 4,
+          "column": 433
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/exercises.html",
+          "line": 4,
+          "column": 479
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/guide.html",
+          "line": 4,
+          "column": 459
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/quiz.html",
+          "line": 4,
+          "column": 447
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/intermediate-08/slides.html",
+          "line": 4,
+          "column": 419
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "6361f14083783afcddc62704f1a1b990790cbfe9ab497e3982456d0442d5b682",
+        "language": "fr",
+        "claimText": "Les recommandations d’Anthropic sur l’évaluation préconisent des évaluations adaptées à la tâche et l’examen des modes d’échec plutôt que de simples impressions tirées d’une démonstration.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+        "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+        "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+      }
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "67d0bee2a35420dfd5536c2c6012d24fe6fc3cf0fc1de2176076175fae154ad7",
+      "language": "fr",
+      "claimText": "Anthropic recommande des évaluations liées à des critères de réussite propres à la tâche et à des exemples représentatifs.",
+      "contextText": "Anthropic recommande des évaluations liées à des critères de réussite propres à la tâche et à des exemples représentatifs.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/course.html",
+          "line": 4,
+          "column": 367
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/exercises.html",
+          "line": 4,
+          "column": 413
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/guide.html",
+          "line": 4,
+          "column": 393
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/quiz.html",
+          "line": 4,
+          "column": 381
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-04/slides.html",
+          "line": 4,
+          "column": 353
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "67d0bee2a35420dfd5536c2c6012d24fe6fc3cf0fc1de2176076175fae154ad7",
+        "language": "fr",
+        "claimText": "Anthropic recommande des évaluations liées à des critères de réussite propres à la tâche et à des exemples représentatifs.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+        "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+        "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+      }
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "contextHash": "6f9798d7961652f77d2709a248774766102f5201bd52ed59448d5cf80cf1be6b",
+      "language": "fr",
+      "claimText": "La documentation de l’API Anthropic décrit les événements de messages diffusés en flux et les entrées structurées d’usage d’outil que le code applicatif peut traiter.",
+      "contextText": "La documentation de l’API Anthropic décrit les événements de messages diffusés en flux et les entrées structurées d’usage d’outil que le code applicatif peut traiter.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/course.html",
+          "line": 4,
+          "column": 411
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/exercises.html",
+          "line": 4,
+          "column": 457
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/guide.html",
+          "line": 4,
+          "column": 437
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/quiz.html",
+          "line": 4,
+          "column": 425
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-01/slides.html",
+          "line": 4,
+          "column": 397
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "6f6d8aba75f0b01a",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/6f6d8aba75f0b01a.md",
+        "snapshotSha256": "38718be3b218206aac047bc82af77809945b4d9bb2259c06d0f772fd13742543",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+        "contextHash": "6f9798d7961652f77d2709a248774766102f5201bd52ed59448d5cf80cf1be6b",
+        "language": "fr",
+        "claimText": "La documentation de l’API Anthropic décrit les événements de messages diffusés en flux et les entrées structurées d’usage d’outil que le code applicatif peut traiter.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "It then returns a structured call that your application executes (client tools) or that Anthropic executes (server tools).",
+        "locator": "“Tool use with Claude” / “How tool use works” (snapshot lines 216–219, 272–316)",
+        "rationale": "The page supports structured tool calls, messages, model/tool fields, and stop reasons, but the captured text does not directly describe the asserted streamed message events and does not enumerate every API component in the claim."
+      }
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1706.03762",
+      "contextHash": "74f273764a63d6bf7c0a0713f6788a82e38652020ba2fffbe1e0e4e47cb87b5a",
+      "language": "en",
+      "claimText": "This session makes no corpus-size statistic. Evidence comes from explicit computational definitions and reproducible token/context/retrieval probes; no corpus statistic is needed. Transformer terminology follows Vaswani et al., , with the caveat that modern implementations vary.",
+      "contextText": "This session makes no corpus-size statistic. Evidence comes from explicit computational definitions and reproducible token/context/retrieval probes; no corpus statistic is needed. Transformer terminology follows Vaswani et al., arXiv:1706.03762 , with the caveat that modern implementations vary.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-1/en/beginner-03/course.html",
+          "line": 1,
+          "column": 6292
+        },
+        {
+          "path": "fusion-preview/wave-1/en/beginner-03/exercises.html",
+          "line": 1,
+          "column": 8157
+        },
+        {
+          "path": "fusion-preview/wave-1/en/beginner-03/guide.html",
+          "line": 1,
+          "column": 8403
+        },
+        {
+          "path": "fusion-preview/wave-1/en/beginner-03/quiz.html",
+          "line": 1,
+          "column": 11675
+        },
+        {
+          "path": "fusion-preview/wave-1/en/beginner-03/slides.html",
+          "line": 1,
+          "column": 11141
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "a7468c6851652691",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/a7468c6851652691.md",
+        "snapshotSha256": "9d31b32860a6a5ea946f52962304a51c45727b925d834ddba8632ae1bc14aec3",
+        "landingCaptureStatus": "captured",
+        "documentCapture": {
+          "url": "https://arxiv.org/pdf/1706.03762",
+          "capturedAt": "2026-08-02T10:09:23Z",
+          "status": 200,
+          "finalUrl": "https://arxiv.org/pdf/1706.03762",
+          "error": null,
+          "bytes": 2215244,
+          "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "textExtractionStatus": "extracted",
+          "extractedTextBytes": 61843,
+          "extractedTextSha256": "b217207e00a758cbb7f5d0cc18ad8ae4a7c52d74ca03d9273a143cdbfc9d4858"
+        },
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://arxiv.org/abs/1706.03762",
+        "contextHash": "74f273764a63d6bf7c0a0713f6788a82e38652020ba2fffbe1e0e4e47cb87b5a",
+        "language": "en",
+        "claimText": "This session makes no corpus-size statistic. Evidence comes from explicit computational definitions and reproducible token/context/retrieval probes; no corpus statistic is needed. Transformer terminology follows Vaswani et al., , with the caveat that modern implementations vary.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+        "locator": "Abstract",
+        "rationale": "The paper supports the Transformer terminology, but cannot establish the course’s no-corpus-statistic statement, its probe methodology, or the caveat about later implementations."
+      }
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "7ce93452c8de93ee3004ef240d6a3df61f06d58c90cf35e8054631fbe7b70f9f",
+      "language": "fr",
+      "claimText": "Le profil du NIST sur l’IA générative traite la confabulation comme un risque pouvant affecter des décisions importantes. Synthèse pédagogique: La forme de la réponse doit suivre la force des preuves. Selon le cas, il faut répondre, donner une estimation bornée, poser une question, vérifier ou dire franchement que le fait n’est pas établi.",
+      "contextText": "Le profil du NIST sur l’IA générative traite la confabulation comme un risque pouvant affecter des décisions importantes. Synthèse pédagogique: La forme de la réponse doit suivre la force des preuves. Selon le cas, il faut répondre, donner une estimation bornée, poser une question, vérifier ou dire franchement que le fait n’est pas établi.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/course.html",
+          "line": 1,
+          "column": 4278
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/exercises.html",
+          "line": 1,
+          "column": 5833
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/guide.html",
+          "line": 1,
+          "column": 5667
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/quiz.html",
+          "line": 1,
+          "column": 9668
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/slides.html",
+          "line": 1,
+          "column": 8294
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "7ce93452c8de93ee3004ef240d6a3df61f06d58c90cf35e8054631fbe7b70f9f",
+        "language": "fr",
+        "claimText": "Le profil du NIST sur l’IA générative traite la confabulation comme un risque pouvant affecter des décisions importantes. Synthèse pédagogique: La forme de la réponse doit suivre la force des preuves. Selon le cas, il faut répondre, donner une estimation bornée, poser une question, vérifier ou dire franchement que le fait n’est pas établi.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Confabulation: The production of conﬁdently stated but erroneous or false content (known colloquially as “hallucinations” or “fabrications”) by which users may be misled or deceived.",
+        "locator": "§2, risk 2 “Confabulation”",
+        "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+      }
+    },
+    {
+      "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+      "contextHash": "83ae3d096a7d253f413c6ff9994eec4c772e22252c6adf41bce867e68e59a9f4",
+      "language": "en",
+      "claimText": "Anthropic documents messages, system prompts, model parameters, tool definitions, and stop reasons as parts of Claude API use.",
+      "contextText": "Anthropic documents messages, system prompts, model parameters, tool definitions, and stop reasons as parts of Claude API use.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/advanced-01/course.html",
+          "line": 2,
+          "column": 375
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-01/exercises.html",
+          "line": 2,
+          "column": 406
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-01/guide.html",
+          "line": 2,
+          "column": 394
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-01/quiz.html",
+          "line": 2,
+          "column": 387
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-01/slides.html",
+          "line": 2,
+          "column": 361
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "6f6d8aba75f0b01a",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/6f6d8aba75f0b01a.md",
+        "snapshotSha256": "38718be3b218206aac047bc82af77809945b4d9bb2259c06d0f772fd13742543",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use",
+        "contextHash": "83ae3d096a7d253f413c6ff9994eec4c772e22252c6adf41bce867e68e59a9f4",
+        "language": "en",
+        "claimText": "Anthropic documents messages, system prompts, model parameters, tool definitions, and stop reasons as parts of Claude API use.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "It then returns a structured call that your application executes (client tools) or that Anthropic executes (server tools).",
+        "locator": "“Tool use with Claude” / “How tool use works” (snapshot lines 216–219, 272–316)",
+        "rationale": "The page supports structured tool calls, messages, model/tool fields, and stop reasons, but the captured text does not directly describe the asserted streamed message events and does not enumerate every API component in the claim."
+      }
+    },
+    {
+      "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+      "contextHash": "890214f0b38ddf060e94bd968d5d46f833110fb2a9dfa8a127bc55063c34d482",
+      "language": "fr",
+      "claimText": "OWASP décrit l’injection de prompt comme un risque où une entrée non fiable peut modifier le comportement d’une application LLM.",
+      "contextText": "OWASP décrit l’injection de prompt comme un risque où une entrée non fiable peut modifier le comportement d’une application LLM.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-05/course.html",
+          "line": 5,
+          "column": 377
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-05/exercises.html",
+          "line": 5,
+          "column": 423
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-05/guide.html",
+          "line": 5,
+          "column": 403
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-05/quiz.html",
+          "line": 5,
+          "column": 391
+        },
+        {
+          "path": "fusion-preview/wave-4/fr/advanced-05/slides.html",
+          "line": 5,
+          "column": 363
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "c678f61aafadd507",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/c678f61aafadd507.md",
+        "snapshotSha256": "f594ef9e66638e0b7a5e67ac53865fade203c3b708c2a850ae37870cfc256e86",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": [
+          {
+            "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+            "evidenceUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection",
+            "status": 200,
+            "finalUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+            "contentType": "text/html; charset=UTF-8",
+            "bytes": 352451,
+            "sha256": "c28b573a4ec01bd4d57a68ae5202df2a38ddea5242bca015c9b4f2be96372ed8",
+            "rawPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.html",
+            "extractedTextBytes": 12532,
+            "extractedTextSha256": "b52e95b67e4cbe3448826358f09ad865ff9e3571677db94b1db323cf7b1c68b5",
+            "extractedTextPath": "fusion-preview/source-evidence/supplementary/742d684f9b9a8133.txt",
+            "error": null
+          }
+        ]
+      },
+      "priorReview": {
+        "sourceUrl": "https://genai.owasp.org/llm-top-10/",
+        "contextHash": "890214f0b38ddf060e94bd968d5d46f833110fb2a9dfa8a127bc55063c34d482",
+        "language": "fr",
+        "claimText": "OWASP décrit l’injection de prompt comme un risque où une entrée non fiable peut modifier le comportement d’une application LLM.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "LLM01:2025 Prompt Injection\nA Prompt Injection Vulnerability occurs when user prompts alter the...",
+        "locator": "snapshot, lines 67-68",
+        "rationale": "The source directly identifies prompt injection and says user prompts alter something, but the truncated sentence does not fully entail the claim's untrusted-input and application-behavior formulation."
+      }
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/1705.08500",
+      "contextHash": "8e7fde98640ef6389567249568349e6a5069bd894b10fa0429031945c2be833c",
+      "language": "fr",
+      "claimText": "Les résultats de classification sélective caractérisent un compromis entre couverture et risque sur la distribution évaluée. Recommandation de conception: Le seuil dépend du coût de l’erreur et de la capacité de relecture. La calibration peut dériver selon domaine, langue, groupe ou période.",
+      "contextText": "Les résultats de classification sélective caractérisent un compromis entre couverture et risque sur la distribution évaluée. Recommandation de conception: Le seuil dépend du coût de l’erreur et de la capacité de relecture. La calibration peut dériver selon domaine, langue, groupe ou période.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/course.html",
+          "line": 1,
+          "column": 4567
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/exercises.html",
+          "line": 1,
+          "column": 6114
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/guide.html",
+          "line": 1,
+          "column": 5972
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/quiz.html",
+          "line": 1,
+          "column": 10183
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-02/slides.html",
+          "line": 1,
+          "column": 8646
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "21f4f4ddbb30d3d6",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md",
+        "snapshotSha256": "2892f0c81e2d605d2e5d04a84dd45717d785743083814a69ef7115f3f0d0d559",
+        "landingCaptureStatus": "captured",
+        "documentCapture": {
+          "url": "https://arxiv.org/pdf/1705.08500",
+          "capturedAt": "2026-08-02T10:09:23Z",
+          "status": 200,
+          "finalUrl": "https://arxiv.org/pdf/1705.08500",
+          "error": null,
+          "bytes": 614365,
+          "sha256": "91899dfcbc41553f571f7a491839733e4d16f81d82e9274278e8f06ffc42022b",
+          "textExtractionStatus": "extracted",
+          "extractedTextBytes": 38346,
+          "extractedTextSha256": "a946421f78746b111dae3333dd41fb377b6560335b03a5d6c503b12e926338d3"
+        },
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://arxiv.org/abs/1705.08500",
+        "contextHash": "8e7fde98640ef6389567249568349e6a5069bd894b10fa0429031945c2be833c",
+        "language": "fr",
+        "claimText": "Les résultats de classification sélective caractérisent un compromis entre couverture et risque sur la distribution évaluée. Recommandation de conception: Le seuil dépend du coût de l’erreur et de la capacité de relecture. La calibration peut dériver selon domaine, langue, groupe ou période.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage.",
+        "locator": "Abstract / §1, PDF p.1–2 (full text lines 16–38, 50–82)",
+        "rationale": "The paper directly supports selective prediction as a risk–coverage trade-off and thresholded abstention. It does not support the added calibration/ECE/Brier claims, domain-drift claims, or all authored threshold recommendations."
+      }
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "contextHash": "90e1a482d5c64536d13bdcbfee83c623d58f77d36bdaff078328721928d0c203",
+      "language": "en",
+      "claimText": "Generative-AI assessment should measure performance across relevant demographic groups and subgroups, document its measures and measurement uncertainty, and continue risk monitoring. Evidence boundary: NIST AI 600-1 directly supports subgroup assessment, documented measurement, measurement-error analysis and ongoing monitoring; it does not prescribe a universal release-decision checklist. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "contextText": "Generative-AI assessment should measure performance across relevant demographic groups and subgroups, document its measures and measurement uncertainty, and continue risk monitoring. [NIST AI 600-1: Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile] Evidence boundary: NIST AI 600-1 directly supports subgroup assessment, documented measurement, measurement-error analysis and ongoing monitoring; it does not prescribe a universal release-decision checklist. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-5/en/advanced-10/course.html",
+          "line": 1,
+          "column": 5487
+        },
+        {
+          "path": "fusion-preview/wave-5/en/advanced-10/exercises.html",
+          "line": 1,
+          "column": 4909
+        },
+        {
+          "path": "fusion-preview/wave-5/en/advanced-10/guide.html",
+          "line": 1,
+          "column": 4901
+        },
+        {
+          "path": "fusion-preview/wave-5/en/advanced-10/quiz.html",
+          "line": 1,
+          "column": 4742
+        },
+        {
+          "path": "fusion-preview/wave-5/en/advanced-10/slides.html",
+          "line": 1,
+          "column": 4904
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "b8df5c37607d20c3",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/b8df5c37607d20c3.md",
+        "snapshotSha256": "e7e2d6bb2866b9cca3ee3272fc45e55eca262407c38402c5d4bbb050cd656d3a",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+        "contextHash": "90e1a482d5c64536d13bdcbfee83c623d58f77d36bdaff078328721928d0c203",
+        "language": "en",
+        "claimText": "Generative-AI assessment should measure performance across relevant demographic groups and subgroups, document its measures and measurement uncertainty, and continue risk monitoring. Evidence boundary: NIST AI 600-1 directly supports subgroup assessment, documented measurement, measurement-error analysis and ongoing monitoring; it does not prescribe a universal release-decision checklist. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Harmful bias in GAI systems can also lead to harms via disparities between how a model performs for diﬀerent subgroups or languages",
+        "locator": "§2.5 Harmful Bias or Homogenization and GOVERN actions (snapshot lines 367–380, 648–655, 754–763)",
+        "rationale": "NIST directly identifies performance disparities across subgroups/languages and supports documented, recurring risk measurement and monitoring. The specific segmentation, lawful-category, review-action, and universal release-checklist statements are authored additions or only indirectly supported."
+      }
+    },
+    {
+      "sourceUrl": "https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai",
+      "contextHash": "9c2e617bd247742c2f27fa692085c9965f84a766febbd258ac417ae0e30d4a9c",
+      "language": "fr",
+      "claimText": "L’ENISA présente un cadre à trois couches — fondements de cybersécurité, cybersécurité propre à l’IA et cybersécurité sectorielle de l’IA — pour guider la sécurisation des systèmes, opérations et processus d’IA. Limite des preuves : La publication de l’ENISA citée étaye directement ce cadre en couches et son périmètre annoncé ; la procédure d’incident et les contrôles opérationnels ci-dessous sont des recommandations rédigées pour le cours. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "contextText": "L’ENISA présente un cadre à trois couches — fondements de cybersécurité, cybersécurité propre à l’IA et cybersécurité sectorielle de l’IA — pour guider la sécurisation des systèmes, opérations et processus d’IA. [ENISA Multilayer Framework for Good Cybersecurity Practices for AI] Limite des preuves : La publication de l’ENISA citée étaye directement ce cadre en couches et son périmètre annoncé ; la procédure d’incident et les contrôles opérationnels ci-dessous sont des recommandations rédigées pour le cours. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-5/fr/advanced-10/course.html",
+          "line": 1,
+          "column": 8533
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/advanced-10/exercises.html",
+          "line": 1,
+          "column": 7840
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/advanced-10/guide.html",
+          "line": 1,
+          "column": 7837
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/advanced-10/quiz.html",
+          "line": 1,
+          "column": 7591
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/advanced-10/slides.html",
+          "line": 1,
+          "column": 7844
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "716abfca3c996479",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/716abfca3c996479.md",
+        "snapshotSha256": "079c78b1910f927ee6ce46049a0e54fa0f08e3210b45ee65b89d5bba95ab2070",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.enisa.europa.eu/publications/multilayer-framework-for-good-cybersecurity-practices-for-ai",
+        "contextHash": "9c2e617bd247742c2f27fa692085c9965f84a766febbd258ac417ae0e30d4a9c",
+        "language": "fr",
+        "claimText": "L’ENISA présente un cadre à trois couches — fondements de cybersécurité, cybersécurité propre à l’IA et cybersécurité sectorielle de l’IA — pour guider la sécurisation des systèmes, opérations et processus d’IA. Limite des preuves : La publication de l’ENISA citée étaye directement ce cadre en couches et son périmètre annoncé ; la procédure d’incident et les contrôles opérationnels ci-dessous sont des recommandations rédigées pour le cours. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "The framework consists of three layers (cybersecurity foundations, AI-specific cybersecurity and sector-specific cybersecurity for AI) and aims to provide a step-by-step approach on following good cybersecurity practices in order to build trustworthiness in their AI activities.",
+        "locator": "Publication summary",
+        "rationale": "ENISA directly supports the three-layer framework and its scope; the assertions about downstream course runbooks and authored thresholds are not statements made by ENISA. The French wording was checked semantically against the source; no human translation approval is claimed."
+      }
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "contextHash": "a358bf24429f2a4e2bb1af617fd03e13ca96e5301a58d60e37e4ada9b8eff6eb",
+      "language": "fr",
+      "claimText": "La gouvernance de l’IA doit être continue, de la conception au retrait en passant par le déploiement et l’exploitation, plutôt qu’une validation ponctuelle. Limite des preuves : Le cadrage par cycle de vie vient du cadre NIST AI RMF ; la cadence précise des revues relève de l’organisation. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "contextText": "La gouvernance de l’IA doit être continue, de la conception au retrait en passant par le déploiement et l’exploitation, plutôt qu’une validation ponctuelle. [NIST AI Risk Management Framework 1.0] Limite des preuves : Le cadrage par cycle de vie vient du cadre NIST AI RMF ; la cadence précise des revues relève de l’organisation. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/course.html",
+          "line": 1,
+          "column": 3508
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/exercises.html",
+          "line": 1,
+          "column": 2907
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/guide.html",
+          "line": 1,
+          "column": 2904
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/quiz.html",
+          "line": 1,
+          "column": 2736
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/slides.html",
+          "line": 1,
+          "column": 2911
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "a562dd579be46ab9",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/a562dd579be46ab9.md",
+        "snapshotSha256": "051006b03c55612dcc35c88a56613e47de7b5420b543093890729d4ff1aed864",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "contextHash": "a358bf24429f2a4e2bb1af617fd03e13ca96e5301a58d60e37e4ada9b8eff6eb",
+        "language": "fr",
+        "claimText": "La gouvernance de l’IA doit être continue, de la conception au retrait en passant par le déploiement et l’exploitation, plutôt qu’une validation ponctuelle. Limite des preuves : Le cadrage par cycle de vie vient du cadre NIST AI RMF ; la cadence précise des revues relève de l’organisation. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "risk management efforts start with the Plan and Design function in the application context and are performed throughout the AI system lifecycle.",
+        "locator": "Figure 2 caption; §1 lifecycle framing",
+        "rationale": "The RMF directly supports continuous lifecycle risk management, but the exact design-to-retirement wording and one-time-approval contrast are course synthesis rather than a direct source statement. The French wording was checked semantically against the source; no human translation approval is claimed."
+      }
+    },
+    {
+      "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+      "contextHash": "a50f0ccf703607b9fe016655250e224a1c255e2215962847063e39d8429ac25a",
+      "language": "en",
+      "claimText": "W3C PROV represents provenance as information about entities, activities, and agents involved in producing a resource. Design recommendation: A tracking system proves custody events, not that the parcel contents are correct. Likewise provenance proves a chain, not truth by itself.",
+      "contextText": "W3C PROV represents provenance as information about entities, activities, and agents involved in producing a resource. Design recommendation: A tracking system proves custody events, not that the parcel contents are correct. Likewise provenance proves a chain, not truth by itself.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/course.html",
+          "line": 1,
+          "column": 4971
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/exercises.html",
+          "line": 1,
+          "column": 6475
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/guide.html",
+          "line": 1,
+          "column": 6349
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/quiz.html",
+          "line": 1,
+          "column": 10223
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-05/slides.html",
+          "line": 1,
+          "column": 8605
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "d39cd3ba0ef2b243",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/d39cd3ba0ef2b243.md",
+        "snapshotSha256": "7574a6070d0f8f543a0705559f34a86812a1612ced6d6cca3efc8a288338d955",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.w3.org/TR/prov-overview/",
+        "contextHash": "a50f0ccf703607b9fe016655250e224a1c255e2215962847063e39d8429ac25a",
+        "language": "en",
+        "claimText": "W3C PROV represents provenance as information about entities, activities, and agents involved in producing a resource. Design recommendation: A tracking system proves custody events, not that the parcel contents are correct. Likewise provenance proves a chain, not truth by itself.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness.",
+        "locator": "Abstract / §1 Introduction (snapshot lines 52–53, 160–181)",
+        "rationale": "PROV directly supports the entities/activities/people model and derivation/provenance concepts, but it does not entail the claim’s ALCE/NIST/RAG components or the authored implementation and truth analogies."
+      }
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "aeba3c58b792655d0f15dfc688f759b194f34e71725d3972d50279d9ebfd95bd",
+      "language": "en",
+      "claimText": "Anthropic’s evaluation guidance recommends clear, measurable criteria and evaluations that reflect the intended task.",
+      "contextText": "Anthropic’s evaluation guidance recommends clear, measurable criteria and evaluations that reflect the intended task.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/advanced-06/course.html",
+          "line": 4,
+          "column": 359
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-06/exercises.html",
+          "line": 4,
+          "column": 390
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-06/guide.html",
+          "line": 4,
+          "column": 378
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-06/quiz.html",
+          "line": 4,
+          "column": 371
+        },
+        {
+          "path": "fusion-preview/wave-4/en/advanced-06/slides.html",
+          "line": 4,
+          "column": 345
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "aeba3c58b792655d0f15dfc688f759b194f34e71725d3972d50279d9ebfd95bd",
+        "language": "en",
+        "claimText": "Anthropic’s evaluation guidance recommends clear, measurable criteria and evaluations that reflect the intended task.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+        "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+        "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+      }
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2406.17557",
+      "contextHash": "c0cccf87266cab173af09be03f0f14c90426a288b3614ae081aee7b31910bdc5",
+      "language": "en",
+      "claimText": "— v1: 96 Common Crawl snapshots, about 15T released tokenizer-dependent tokens and about 44 TB on disk.",
+      "contextText": "FineWeb, arXiv:2406.17557 — v1: 96 Common Crawl snapshots, about 15T released tokenizer-dependent tokens and about 44 TB on disk.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-1/en/beginner-02/course.html",
+          "line": 1,
+          "column": 6947
+        },
+        {
+          "path": "fusion-preview/wave-1/en/beginner-02/exercises.html",
+          "line": 1,
+          "column": 9035
+        },
+        {
+          "path": "fusion-preview/wave-1/en/beginner-02/guide.html",
+          "line": 1,
+          "column": 9274
+        },
+        {
+          "path": "fusion-preview/wave-1/en/beginner-02/quiz.html",
+          "line": 1,
+          "column": 12309
+        },
+        {
+          "path": "fusion-preview/wave-1/en/beginner-02/slides.html",
+          "line": 1,
+          "column": 12579
+        }
+      ],
+      "occurrenceCount": 10,
+      "evidence": {
+        "key": "eedbe666d91bbcbf",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/eedbe666d91bbcbf.md",
+        "snapshotSha256": "73b9ce84ab8eac581e806f510f4c00cf1f3be4fe7469602a6ccde8286c9698ff",
+        "landingCaptureStatus": "captured",
+        "documentCapture": {
+          "url": "https://arxiv.org/pdf/2406.17557",
+          "capturedAt": "2026-08-02T10:09:23Z",
+          "status": 200,
+          "finalUrl": "https://arxiv.org/pdf/2406.17557",
+          "error": null,
+          "bytes": 3137041,
+          "sha256": "ae632bd6618d2566e708962670f27ab1fbc5ba9bc8de3acaceee8fbda85fbdd4",
+          "textExtractionStatus": "extracted",
+          "extractedTextBytes": 148316,
+          "extractedTextSha256": "9798833bbebec9fbb6d7776a81ba8237743666ac69da8a48cfed6f9336fd6e03"
+        },
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://arxiv.org/abs/2406.17557",
+        "contextHash": "c0cccf87266cab173af09be03f0f14c90426a288b3614ae081aee7b31910bdc5",
+        "language": "en",
+        "claimText": "— v1: 96 Common Crawl snapshots, about 15T released tokenizer-dependent tokens and about 44 TB on disk.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "we introduce FineWeb, a 15-trillion token dataset derived from 96 Common Crawl snapshots",
+        "locator": "PDF text, abstract, lines 18-24",
+        "rationale": "The paper directly supports 96 snapshots and 15 trillion tokens, but the supplied PDF text does not establish the additional approximately 44 TB-on-disk figure."
+      }
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "cee93a39679a3ca5272bf32c3baea95f281c681753abfc315a5a5cc8d87190a5",
+      "language": "en",
+      "claimText": "In the RAG architecture, generation is conditioned on retrieved passages; retrieval does not itself verify every generated claim. Design recommendation: Open-book does not guarantee the right page, correct interpretation, or truthful synthesis. Retrieved text can be stale, malicious, contradictory, or insufficient.",
+      "contextText": "In the RAG architecture, generation is conditioned on retrieved passages; retrieval does not itself verify every generated claim. Design recommendation: Open-book does not guarantee the right page, correct interpretation, or truthful synthesis. Retrieved text can be stale, malicious, contradictory, or insufficient.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/course.html",
+          "line": 1,
+          "column": 4684
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/exercises.html",
+          "line": 1,
+          "column": 6326
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/guide.html",
+          "line": 1,
+          "column": 6046
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/quiz.html",
+          "line": 1,
+          "column": 10027
+        },
+        {
+          "path": "fusion-preview/wave-2/en/intermediate-04/slides.html",
+          "line": 1,
+          "column": 8498
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "02ad74cdb0c9081f",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+        "snapshotSha256": "f29fed7a031ded7652b5e045e73d10d8fb591d343d1d7ff7cadf74c11fb6f4bc",
+        "landingCaptureStatus": "captured",
+        "documentCapture": {
+          "url": "https://arxiv.org/pdf/2005.11401",
+          "capturedAt": "2026-08-02T10:09:23Z",
+          "status": 200,
+          "finalUrl": "https://arxiv.org/pdf/2005.11401",
+          "error": null,
+          "bytes": 885323,
+          "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+          "textExtractionStatus": "extracted",
+          "extractedTextBytes": 86975,
+          "extractedTextSha256": "8be20fb45fdf84974937281a8c09192cd15f2429bd986bcdd08dec03156a867f"
+        },
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://arxiv.org/abs/2005.11401",
+        "contextHash": "cee93a39679a3ca5272bf32c3baea95f281c681753abfc315a5a5cc8d87190a5",
+        "language": "en",
+        "claimText": "In the RAG architecture, generation is conditioned on retrieved passages; retrieval does not itself verify every generated claim. Design recommendation: Open-book does not guarantee the right page, correct interpretation, or truthful synthesis. Retrieved text can be stale, malicious, contradictory, or insufficient.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+        "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+        "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+      }
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "d8f7a92481e15635e789667e6b1ffffedd07e96c7069dc8dc6e0a83c282e66ec",
+      "language": "fr",
+      "claimText": "Les recommandations de gestion des risques du NIST comprennent la documentation des limites et le suivi des risques identifiés de l’IA générative. Synthèse pédagogique: Prompt clair ≠ réponse vraie. La preuve étaye l’affirmation ; la calibration ajuste le langage et l’action ; la responsabilité inclut vérification et abstention.",
+      "contextText": "Les recommandations de gestion des risques du NIST comprennent la documentation des limites et le suivi des risques identifiés de l’IA générative. Synthèse pédagogique: Prompt clair ≠ réponse vraie. La preuve étaye l’affirmation ; la calibration ajuste le langage et l’action ; la responsabilité inclut vérification et abstention.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/course.html",
+          "line": 1,
+          "column": 6297
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/exercises.html",
+          "line": 1,
+          "column": 7852
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/guide.html",
+          "line": 1,
+          "column": 7686
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/quiz.html",
+          "line": 1,
+          "column": 11687
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-04/slides.html",
+          "line": 1,
+          "column": 10313
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "d8f7a92481e15635e789667e6b1ffffedd07e96c7069dc8dc6e0a83c282e66ec",
+        "language": "fr",
+        "claimText": "Les recommandations de gestion des risques du NIST comprennent la documentation des limites et le suivi des risques identifiés de l’IA générative. Synthèse pédagogique: Prompt clair ≠ réponse vraie. La preuve étaye l’affirmation ; la calibration ajuste le langage et l’action ; la responsabilité inclut vérification et abstention.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Ongoing monitoring and periodic review of the risk management process and its outcomes are planned, and organizational roles and responsibilities are clearly deﬁned, including determining the frequency of periodic review.",
+        "locator": "§3, GOVERN 1.5",
+        "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+      }
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "contextHash": "dd2806d6ed69e2ca1b995259917bd96791e2f96f1b85c972ac1e7ab59ec6a90d",
+      "language": "fr",
+      "claimText": "Un processus d’incident IA doit définir la détection, le triage, le confinement, la communication, la reprise et le retour d’expérience, avec des responsables nommés. Limite des preuves : Les fonctions de gestion des risques du NIST soutiennent une réponse gouvernée et l’apprentissage ; les niveaux de gravité précis sont une politique opérationnelle rédigée. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "contextText": "Un processus d’incident IA doit définir la détection, le triage, le confinement, la communication, la reprise et le retour d’expérience, avec des responsables nommés. [NIST AI Risk Management Framework 1.0] Limite des preuves : Les fonctions de gestion des risques du NIST soutiennent une réponse gouvernée et l’apprentissage ; les niveaux de gravité précis sont une politique opérationnelle rédigée. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/course.html",
+          "line": 1,
+          "column": 7662
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/exercises.html",
+          "line": 1,
+          "column": 7061
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/guide.html",
+          "line": 1,
+          "column": 7058
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/quiz.html",
+          "line": 1,
+          "column": 6890
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/intermediate-10/slides.html",
+          "line": 1,
+          "column": 7065
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "a562dd579be46ab9",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/a562dd579be46ab9.md",
+        "snapshotSha256": "051006b03c55612dcc35c88a56613e47de7b5420b543093890729d4ff1aed864",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "contextHash": "dd2806d6ed69e2ca1b995259917bd96791e2f96f1b85c972ac1e7ab59ec6a90d",
+        "language": "fr",
+        "claimText": "Un processus d’incident IA doit définir la détection, le triage, le confinement, la communication, la reprise et le retour d’expérience, avec des responsables nommés. Limite des preuves : Les fonctions de gestion des risques du NIST soutiennent une réponse gouvernée et l’apprentissage ; les niveaux de gravité précis sont une politique opérationnelle rédigée. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management.",
+        "locator": "Table 4, MANAGE 4.1",
+        "rationale": "The RMF supports governed incident response, recovery, communication, and learning, but it does not prescribe the claim’s exact detection/triage/containment sequence or named-owner formulation. The French wording was checked semantically against the source; no human translation approval is claimed."
+      }
+    },
+    {
+      "sourceUrl": "https://arxiv.org/abs/2005.11401",
+      "contextHash": "e075af89676dbc6f820df486952d2e1c5155d4ec1968bff4fafce9214ad9a8e9",
+      "language": "fr",
+      "claimText": "Dans l’architecture RAG, la génération est conditionnée par les passages récupérés ; la recherche ne vérifie pas à elle seule chaque affirmation générée. Recommandation de conception: Livre ouvert ne signifie ni bonne page ni bonne interprétation. Un passage peut être périmé, malveillant, contradictoire ou insuffisant.",
+      "contextText": "Dans l’architecture RAG, la génération est conditionnée par les passages récupérés ; la recherche ne vérifie pas à elle seule chaque affirmation générée. Recommandation de conception: Livre ouvert ne signifie ni bonne page ni bonne interprétation. Un passage peut être périmé, malveillant, contradictoire ou insuffisant.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/course.html",
+          "line": 1,
+          "column": 4948
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/exercises.html",
+          "line": 1,
+          "column": 6420
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/guide.html",
+          "line": 1,
+          "column": 6331
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/quiz.html",
+          "line": 1,
+          "column": 10565
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/intermediate-04/slides.html",
+          "line": 1,
+          "column": 8811
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "02ad74cdb0c9081f",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/02ad74cdb0c9081f.md",
+        "snapshotSha256": "f29fed7a031ded7652b5e045e73d10d8fb591d343d1d7ff7cadf74c11fb6f4bc",
+        "landingCaptureStatus": "captured",
+        "documentCapture": {
+          "url": "https://arxiv.org/pdf/2005.11401",
+          "capturedAt": "2026-08-02T10:09:23Z",
+          "status": 200,
+          "finalUrl": "https://arxiv.org/pdf/2005.11401",
+          "error": null,
+          "bytes": 885323,
+          "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+          "textExtractionStatus": "extracted",
+          "extractedTextBytes": 86975,
+          "extractedTextSha256": "8be20fb45fdf84974937281a8c09192cd15f2429bd986bcdd08dec03156a867f"
+        },
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://arxiv.org/abs/2005.11401",
+        "contextHash": "e075af89676dbc6f820df486952d2e1c5155d4ec1968bff4fafce9214ad9a8e9",
+        "language": "fr",
+        "claimText": "Dans l’architecture RAG, la génération est conditionnée par les passages récupérés ; la recherche ne vérifie pas à elle seule chaque affirmation générée. Recommandation de conception: Livre ouvert ne signifie ni bonne page ni bonne interprétation. Un passage peut être périmé, malveillant, contradictoire ou insuffisant.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "We explore a general-purpose fine-tuning recipe for retrieval-augmented generation",
+        "locator": "Abstract and §1, PDF p.1–2 (full text lines 21–43, 82–99)",
+        "rationale": "The paper supports the retriever-plus-generator architecture, top-k retrieval, and gains on knowledge-intensive tasks. The production pipeline, citation, diagnostic, security, freshness, and policy recommendations go beyond the retrieved paper text."
+      }
+    },
+    {
+      "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+      "contextHash": "e1ce1975d1c467735d2e3acae750ba96a8f85e212f6d0c3ea1a15ed51d166038",
+      "language": "fr",
+      "claimText": "Pour le contenu généré, le NIST recommande la vérification des sources et citations comme mesure de gestion des risques. Procédure pédagogique: Isoler le fait → retrouver l’origine → contrôler date et portée → recouper → vérifier l’appui → conclure avec mesure.",
+      "contextText": "Pour le contenu généré, le NIST recommande la vérification des sources et citations comme mesure de gestion des risques. Procédure pédagogique: Isoler le fait → retrouver l’origine → contrôler date et portée → recouper → vérifier l’appui → conclure avec mesure.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/course.html",
+          "line": 1,
+          "column": 6230
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/exercises.html",
+          "line": 1,
+          "column": 7856
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/guide.html",
+          "line": 1,
+          "column": 7756
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/quiz.html",
+          "line": 1,
+          "column": 11752
+        },
+        {
+          "path": "fusion-preview/wave-2/fr/beginner-09/slides.html",
+          "line": 1,
+          "column": 10307
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "33d25b306e1a92cb",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/33d25b306e1a92cb.md",
+        "snapshotSha256": "926be09f24284ad5278bb7992103e914d89e052524932d03eb8eab086bf9406e",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://doi.org/10.6028/NIST.AI.600-1",
+        "contextHash": "e1ce1975d1c467735d2e3acae750ba96a8f85e212f6d0c3ea1a15ed51d166038",
+        "language": "fr",
+        "claimText": "Pour le contenu généré, le NIST recommande la vérification des sources et citations comme mesure de gestion des risques. Procédure pédagogique: Isoler le fait → retrouver l’origine → contrôler date et portée → recouper → vérifier l’appui → conclure avec mesure.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Review and verify sources and citations in GAI system outputs during pre-deployment risk measurement and ongoing monitoring activities.",
+        "locator": "§3, MS-2.5-003",
+        "rationale": "The source directly supports the opening NIST proposition, but the appended instructional synthesis or design procedure is authored course guidance rather than entailed by the source. The French wording was checked semantically against the source; no human translation approval is claimed."
+      }
+    },
+    {
+      "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "contextHash": "e37448e0056fad8f6e084cf958c80cc9d2bf074fffb8052a861ed4c742d84e78",
+      "language": "en",
+      "claimText": "Testing examples should include the people likely to use the concept and should record who is missing. Evidence boundary: NIST frames representativeness and harmful bias as risks to manage; this is not a fairness guarantee. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "contextText": "Testing examples should include the people likely to use the concept and should record who is missing. [NIST AI Risk Management Framework 1.0] Evidence boundary: NIST frames representativeness and harmful bias as risks to manage; this is not a fairness guarantee. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-5/en/beginner-10/course.html",
+          "line": 1,
+          "column": 4770
+        },
+        {
+          "path": "fusion-preview/wave-5/en/beginner-10/exercises.html",
+          "line": 1,
+          "column": 4301
+        },
+        {
+          "path": "fusion-preview/wave-5/en/beginner-10/guide.html",
+          "line": 1,
+          "column": 4293
+        },
+        {
+          "path": "fusion-preview/wave-5/en/beginner-10/quiz.html",
+          "line": 1,
+          "column": 4231
+        },
+        {
+          "path": "fusion-preview/wave-5/en/beginner-10/slides.html",
+          "line": 1,
+          "column": 4296
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "a562dd579be46ab9",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/a562dd579be46ab9.md",
+        "snapshotSha256": "051006b03c55612dcc35c88a56613e47de7b5420b543093890729d4ff1aed864",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+        "contextHash": "e37448e0056fad8f6e084cf958c80cc9d2bf074fffb8052a861ed4c742d84e78",
+        "language": "en",
+        "claimText": "Testing examples should include the people likely to use the concept and should record who is missing. Evidence boundary: NIST frames representativeness and harmful bias as risks to manage; this is not a fairness guarantee. Thresholds and classroom controls below are authored recommendations, not quoted law.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Accuracy measurements should always be paired with clearly defined and realistic test sets – that are representative of conditions of expected use – and details about test methodology",
+        "locator": "§3.1.1 Valid and Reliable",
+        "rationale": "The RMF requires representative realistic test sets, but it does not directly require the exact course procedure of recording every missing user group."
+      }
+    },
+    {
+      "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+      "contextHash": "ef233906373bde30e38bd234a0b0db45e34eb7d502a11a0aeabf8ceada5005ae",
+      "language": "en",
+      "claimText": "Anthropic’s evaluation guidance recommends task-relevant evaluations and examining failure modes rather than relying only on impressions from a demonstration.",
+      "contextText": "Anthropic’s evaluation guidance recommends task-relevant evaluations and examining failure modes rather than relying only on impressions from a demonstration.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/course.html",
+          "line": 4,
+          "column": 400
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/exercises.html",
+          "line": 4,
+          "column": 431
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/guide.html",
+          "line": 4,
+          "column": 419
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/quiz.html",
+          "line": 4,
+          "column": 412
+        },
+        {
+          "path": "fusion-preview/wave-4/en/intermediate-08/slides.html",
+          "line": 4,
+          "column": 386
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "7c2cc3d7e8ae53dc",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7c2cc3d7e8ae53dc.md",
+        "snapshotSha256": "50bc214fe913d8ef4af8bf9cbdca9cfbeed831201bd6765964fa8aa29bc9ce8f",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.anthropic.com/research/evaluating-ai-systems",
+        "contextHash": "ef233906373bde30e38bd234a0b0db45e34eb7d502a11a0aeabf8ceada5005ae",
+        "language": "en",
+        "claimText": "Anthropic’s evaluation guidance recommends task-relevant evaluations and examining failure modes rather than relying only on impressions from a demonstration.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.",
+        "locator": "“Red teaming for harms related to national security” (snapshot lines 79–89); see also lines 57–78",
+        "rationale": "The article supports representative task selection, predefined threat models, repeatable quantitative evaluations, and attention to evaluation failure modes. It does not directly issue the precise general recommendation about task-specific success criteria and representative examples stated in the claim."
+      }
+    },
+    {
+      "sourceUrl": "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+      "contextHash": "fb4f4bcfdc599eb3eef0c4919c1297e4f175efcbcff643214bb3f6588477f1d5",
+      "language": "fr",
+      "claimText": "Un concept d’IA destiné aux jeunes doit recenser les préjudices prévisibles et désigner un adulte capable d’en arrêter l’usage. Limite des preuves : L’UNICEF soutient des garanties centrées sur l’enfant et la redevabilité ; elle ne certifie pas ce concept pédagogique. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "contextText": "Un concept d’IA destiné aux jeunes doit recenser les préjudices prévisibles et désigner un adulte capable d’en arrêter l’usage. [UNICEF Policy Guidance on AI for Children] Limite des preuves : L’UNICEF soutient des garanties centrées sur l’enfant et la redevabilité ; elle ne certifie pas ce concept pédagogique. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+      "occurrences": [
+        {
+          "path": "fusion-preview/wave-5/fr/beginner-10/course.html",
+          "line": 1,
+          "column": 3228
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/beginner-10/exercises.html",
+          "line": 1,
+          "column": 2718
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/beginner-10/guide.html",
+          "line": 1,
+          "column": 2715
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/beginner-10/quiz.html",
+          "line": 1,
+          "column": 2653
+        },
+        {
+          "path": "fusion-preview/wave-5/fr/beginner-10/slides.html",
+          "line": 1,
+          "column": 2722
+        }
+      ],
+      "occurrenceCount": 5,
+      "evidence": {
+        "key": "7b7ea40e5242fb21",
+        "snapshotPath": "fusion-preview/source-evidence/snapshots/7b7ea40e5242fb21.md",
+        "snapshotSha256": "4c5ea8af52cb395142813a0f19816237c229498b1d0277a6406fa736c4bf0446",
+        "landingCaptureStatus": "captured",
+        "documentCapture": null,
+        "supplementary": []
+      },
+      "priorReview": {
+        "sourceUrl": "https://www.unicef.org/innocenti/reports/policy-guidance-ai-children",
+        "contextHash": "fb4f4bcfdc599eb3eef0c4919c1297e4f175efcbcff643214bb3f6588477f1d5",
+        "language": "fr",
+        "claimText": "Un concept d’IA destiné aux jeunes doit recenser les préjudices prévisibles et désigner un adulte capable d’en arrêter l’usage. Limite des preuves : L’UNICEF soutient des garanties centrées sur l’enfant et la redevabilité ; elle ne certifie pas ce concept pédagogique. Les seuils et contrôles pédagogiques ci-dessous sont des recommandations rédigées, et non des citations de la loi.",
+        "verdict": "partially_supported",
+        "sourceExcerpt": "It lists ten requirements for child-centered AI, including regulatory frameworks and oversight; child safety; data and privacy protection; non-discrimination and fairness; transparency, explainability, and accountability; responsible AI practice; best interests and well-being; inclusion; skills; and an enabling environment.",
+        "locator": "Bounded extracted summary (snapshot line 12)",
+        "rationale": "The retrieved summary supports child-centred safety, oversight, accountability, and well-being requirements. It does not directly require this claim’s named adult, stop authority, or exact classroom harm-assignment mechanism, which the claim itself labels locally authored."
+      }
+    }
+  ]
+}

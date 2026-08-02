@@ -1,0 +1,44 @@
+{
+  "schema": "course-final-delta-compound-review-result/v1",
+  "groupCount": 2,
+  "entries": [
+    {
+      "contextHash": "aeff24ed4d69162db21c21b278ee5e4a1dadf5cc46ee7d5343b444e425ab3501",
+      "language": "en",
+      "contextText": "Expected calibration error summarizes confidence–accuracy gaps, and selective risk is reported together with coverage.",
+      "verdict": "collectively_supported",
+      "rationale": "Guo et al.’s full text defines ECE as a scalar calibration summary, computes it from a weighted average of per-bin accuracy–confidence differences, and calls those differences calibration gaps. The selective-classification source separately links risk/error to coverage: it describes a coverage trade-off, permits a desired risk level, and reports a 2% top-5 ImageNet error guarantee with 99.9% probability together with almost 60% test coverage. The two sources therefore jointly entail every factual clause, and each citation has a distinct, necessary, bounded role.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Selective risk is reported together with coverage: the source sets a desired risk and reports a 2% top-5 ImageNet error guarantee with 99.9% probability together with almost 60% test coverage.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "Expected calibration error summarizes confidence–accuracy gaps: the full text presents ECE as a scalar summary and a weighted average of per-bin accuracy–confidence differences, explicitly called calibration gaps.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/da758b479dd7a227.txt"
+        }
+      ]
+    },
+    {
+      "contextHash": "7d002666095052ab67111f76567e5329609b0f624de8684fcf8fb2a0a0227514",
+      "language": "fr",
+      "contextText": "L’erreur de calibration attendue résume les écarts confiance–exactitude, et le risque sélectif est rapporté avec la couverture.",
+      "verdict": "collectively_supported",
+      "rationale": "Le texte intégral de Guo et al. définit l’ECE comme un résumé scalaire de la calibration, la calcule par moyenne pondérée des différences exactitude–confiance par intervalle et qualifie ces différences d’écarts de calibration. La source sur la classification sélective relie séparément risque/erreur et couverture : elle décrit un compromis avec la couverture, permet de fixer un niveau de risque souhaité et rapporte une garantie d’erreur top-5 de 2 % sur ImageNet avec une probabilité de 99,9 %, ainsi qu’une couverture de test de presque 60 %. Les deux sources étayent donc conjointement toutes les propositions factuelles, et chaque citation remplit un rôle distinct, nécessaire et borné.",
+      "sourceClauseCoverage": [
+        {
+          "sourceUrl": "https://arxiv.org/abs/1705.08500",
+          "coveredClause": "Le risque sélectif est rapporté avec la couverture : la source fixe un niveau de risque souhaité et rapporte une garantie d’erreur top-5 de 2 % sur ImageNet avec une probabilité de 99,9 %, ainsi qu’une couverture de test de presque 60 %.",
+          "evidencePath": "fusion-preview/source-evidence/snapshots/21f4f4ddbb30d3d6.md"
+        },
+        {
+          "sourceUrl": "https://proceedings.mlr.press/v70/guo17a.html",
+          "coveredClause": "L’erreur de calibration attendue résume les écarts confiance–exactitude : le texte intégral présente l’ECE comme un résumé scalaire et une moyenne pondérée des différences exactitude–confiance par intervalle, explicitement qualifiées d’écarts de calibration.",
+          "evidencePath": "fusion-preview/source-evidence/supplementary/da758b479dd7a227.txt"
+        }
+      ]
+    }
+  ]
+}
