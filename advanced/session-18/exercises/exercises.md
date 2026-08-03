@@ -2,7 +2,7 @@
 
 **Consigne générale:** chaque réponse doit montrer les données, la transformation, le résultat, une vérification et une limite. Un nombre seul ou une définition recopiée ne suffit pas.
 
-> **Données de départ:** Avec 32 couches, 8 têtes KV, d_head=128, BF16 et 4 096 tokens, le cache brut simplifié vaut 4 096×32×2×8×128×2 octets ≈ 1 Gio. Diviser la largeur latente par quatre réduit le terme par token, pas sa croissance linéaire.
+> **Données de départ:** Avec 32 couches, 8 têtes KV, d_head=128, BF16 et 4 096 tokens, le cache brut simplifié vaut 4 096×32×2×8×128×2 octets = 536 870 912 octets = 512 Mio (0,5 Gio). Diviser la largeur latente par quatre réduit le terme par token, pas sa croissance linéaire.
 >
 > **Frontière à conserver:** Les formules simplifiées omettent alignement, quantification, buffers et détails de partage. Elles servent à comparer des tendances, pas à promettre une empreinte réelle.
 
@@ -14,7 +14,7 @@ Reproduisez puis commentez la chaîne `bytes≈tokens×layers×2×heads×d_head�
 
 <details><summary>Solution guidée</summary>
 
-Avec 32 couches, 8 têtes KV, d_head=128, BF16 et 4 096 tokens, le cache brut simplifié vaut 4 096×32×2×8×128×2 octets ≈ 1 Gio. Diviser la largeur latente par quatre réduit le terme par token, pas sa croissance linéaire.
+Avec 32 couches, 8 têtes KV, d_head=128, BF16 et 4 096 tokens, le cache brut simplifié vaut 4 096×32×2×8×128×2 octets = 536 870 912 octets = 512 Mio (0,5 Gio). Diviser la largeur latente par quatre réduit le terme par token, pas sa croissance linéaire.
 
 **Variante résolue:** Le cache passe de 536 870 912 octets (512 Mio) à 1 073 741 824 octets (1 Gio). La croissance est linéaire avec le nombre de tokens; MLA ou un état récurrent peuvent réduire des dimensions différentes mais changent aussi la fidélité ou le mode de récupération.
 
@@ -55,7 +55,7 @@ L’affirmation mélange une relation locale et une garantie globale. Une versio
 
 ## Exercice 3 — Décision d’architecture et transfert — MLA n’est pas mémoire fixe
 
-Vous devez reproduire le cas guidé « Avec 32 couches, 8 têtes KV, d_head=128, BF16 et 4 096 tokens, le cache brut simplifié vaut 4 096×32×2×8×128×2 octets ≈ 1 Gio. Diviser la largeur latente par quatre réduit le terme par token, pas sa croissance linéaire. » dans deux conditions. Option A utilise la chaîne complète jusqu’à « MLA n’est pas mémoire fixe ». Option B est une référence transparente qui conserve « Cache KV standard », calcule directement la sortie attendue et n’utilise pas le mécanisme de compression ou d’ajustement étudié. Construisez une fiche de décision comportant:
+Vous devez reproduire le cas guidé « Avec 32 couches, 8 têtes KV, d_head=128, BF16 et 4 096 tokens, le cache brut simplifié vaut 4 096×32×2×8×128×2 octets = 536 870 912 octets = 512 Mio (0,5 Gio). Diviser la largeur latente par quatre réduit le terme par token, pas sa croissance linéaire. » dans deux conditions. Option A utilise la chaîne complète jusqu’à « MLA n’est pas mémoire fixe ». Option B est une référence transparente qui conserve « Cache KV standard », calcule directement la sortie attendue et n’utilise pas le mécanisme de compression ou d’ajustement étudié. Construisez une fiche de décision comportant:
 
 - la charge et la contrainte dominante;
 - le mécanisme de chaque option, sans slogan;

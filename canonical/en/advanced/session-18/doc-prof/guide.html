@@ -126,7 +126,7 @@
 <p><strong>Why it matters:</strong> Low rank trades flexibility for fewer parameters, less storage or cheaper computation, depending on where it is used.</p>
 <p><strong>Quick check:</strong> How many entries are in 10×3 plus 3×10 matrices? Answer: 30+30=60.</p>
 <h3>Running the worked case</h3>
-<p>With 32 layers, 8 KV heads, d_head=128, BF16, and 4,096 tokens, simplified raw cache is 4,096×32×2×8×128×2 bytes ≈ 1 GiB. Quartering latent width reduces the per-token term, not linear growth.</p>
+<p>With 32 layers, 8 KV heads, d_head=128, BF16, and 4,096 tokens, simplified raw cache is 4,096×32×2×8×128×2 bytes = 536,870,912 bytes = 512 MiB (0.5 GiB). Quartering latent width reduces the per-token term, not linear growth.</p>
 <p>Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.</p>
 <h3>Lab protocol</h3>
 <ol>

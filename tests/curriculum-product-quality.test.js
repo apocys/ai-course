@@ -129,6 +129,14 @@ for (const locale of LOCALES) {
       assert.match(firstExercise, locale.code === 'fr' ? /Trace causale/ : /Causal trace/);
       assert.match(exercisesMd, locale.code === 'fr' ? /référence dense/ : /dense baseline/);
     });
+    if (level === 'advanced' && number === 18) gate(`${label} KV-cache arithmetic`, () => {
+      const expected = locale.code === 'fr' ? /536 870 912 octets = 512 Mio \(0,5 Gio\)/ : /536,870,912 bytes = 512 MiB \(0\.5 GiB\)/;
+      const stale = locale.code === 'fr' ? /4 096×32×2×8×128×2 octets ≈ 1 Gio/ : /4,096×32×2×8×128×2 bytes ≈ 1 GiB/;
+      for (const support of [course, guideMd, exercisesMd, quizMd, slidesMd]) {
+        assert.match(support, expected, 'support lacks the correct 4096-token cache value');
+        assert.doesNotMatch(support, stale, 'support retained the incorrect 1 GiB baseline');
+      }
+    });
     if (level === 'advanced' && number === 19) gate(`${label} MoE softmax arithmetic`, () => {
       assert.match(course, locale.code === 'fr' ? /0,529;0,392;0,079/ : /0\.529,0\.392,0\.079/);
       assert.doesNotMatch(course, locale.code === 'fr' ? /0,47;0,38;0,15/ : /0\.47,0\.38,0\.15/);
