@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Quelle affirmation décrit correctement « 1. Limite de l’addition » ?
+Résolvez la variante du cas guidé : Remplacez la première coordonnée de la cible [1;0] par 1,2, en gardant la lecture [0,6;0,2]. Recalculez l’erreur de correction.
 
-- A. Ajouter k vᵀ à chaque occurrence peut renforcer une ancienne association au lieu de la remplacer.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Si S lit [0,6;0,2] pour une cible [1;0], l’erreur [0,4;−0,2] pilote seulement la correction manquante, contrairement à une addition complète de la cible.
+- B. L’erreur cible−lecture passe de [0,4;−0,2] à [0,6;−0,2]. La première correction augmente de 50 %, tandis que la seconde ne change pas; la règle corrige l’écart observé, pas toute la mémoire indistinctement.
+- C. La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
+- D. La mémoire prédit d’abord la valeur actuelle associée à la clé. Cette lecture rend la correction dépendante de ce qui est déjà stocké.
 
-**Réponse : A.** Ajouter k vᵀ à chaque occurrence peut renforcer une ancienne association au lieu de la remplacer.
+**Réponse: B.** L’erreur cible−lecture passe de [0,4;−0,2] à [0,6;−0,2]. La première correction augmente de 50 %, tandis que la seconde ne change pas; la règle corrige l’écart observé, pas toute la mémoire indistinctement. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.
 
 ---
 
 ### Question 2
 
-Quelle affirmation décrit correctement « 2. Lire avant d’écrire » ?
+Quel ordre causal relie correctement les trois premières étapes de « DeltaNet : corriger la mémoire » ?
 
-- A. La mémoire prédit d’abord la valeur actuelle associée à la clé. Cette lecture rend la correction dépendante de ce qui est déjà stocké.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Erreur locale → Lire avant d’écrire → Limite de l’addition
+- B. Lire avant d’écrire → Limite de l’addition → Erreur locale
+- C. Limite de l’addition → Erreur locale → Lire avant d’écrire
+- D. Limite de l’addition → Lire avant d’écrire → Erreur locale
 
-**Réponse : A.** La mémoire prédit d’abord la valeur actuelle associée à la clé. Cette lecture rend la correction dépendante de ce qui est déjà stocké.
+**Réponse: D.** Limite de l’addition → Lire avant d’écrire → Erreur locale La chaîne suit la progression enseignée; inverser les étapes fait utiliser une représentation ou un état avant sa production.
 
 ---
 
 ### Question 3
 
-Quelle affirmation décrit correctement « 3. Erreur locale » ?
+Si « Erreur locale » est retiré, quelle méthode de diagnostic est défendable ?
 
-- A. La différence v−v̂ indique ce qui manque ou ce qui doit être effacé. Une erreur nulle évite une réécriture inutile.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Conserver la même entrée, prédire la première sortie dépendante de « Erreur locale », puis comparer la trace avant/après.
+- B. Changer aussi les données pour amplifier la différence.
+- C. Observer uniquement la dernière sortie et inventer la cause.
+- D. Conclure que le système entier échoue avant toute mesure.
 
-**Réponse : A.** La différence v−v̂ indique ce qui manque ou ce qui doit être effacé. Une erreur nulle évite une réécriture inutile.
+**Réponse: A.** Conserver la même entrée, prédire la première sortie dépendante de « Erreur locale », puis comparer la trace avant/après. Une seule intervention et une prédiction préalable permettent d’attribuer l’écart au mécanisme retiré.
 
 ---
 
 ### Question 4
 
-Quelle affirmation décrit correctement « 4. Mise à jour delta » ?
+Quel verdict respecte la frontière de validité de cette session ?
 
-- A. La correction β k eᵀ modifie surtout la direction sélectionnée par la clé. β contrôle la force d’écriture.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Le mécanisme garantit exactitude, vitesse et stabilité pour toute charge.
+- B. Un exemple réussi prouve la supériorité de l’architecture complète.
+- C. La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
+- D. Le nom du mécanisme suffit pour choisir la production.
 
-**Réponse : A.** La correction β k eᵀ modifie surtout la direction sélectionnée par la clé. β contrôle la force d’écriture.
+**Réponse: C.** La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.
 
 ---
 
 ### Question 5
 
-Quelle affirmation décrit correctement « 5. Poids rapides » ?
+Quelle preuve répond le mieux au statut annoncé pour « DeltaNet : corriger la mémoire » ?
 
-- A. S évolue token par token pendant l’inférence : c’est un état rapide. Les matrices qui produisent k,v,β sont des paramètres appris plus lents.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. La route charge sans erreur.
+- B. Mécanismes établis; les simplifications numériques sont pédagogiques.
+- C. Tous les apprenants ont ouvert le fichier.
+- D. Le même résultat est supposé sur tout matériel.
 
-**Réponse : A.** S évolue token par token pendant l’inférence : c’est un état rapide. Les matrices qui produisent k,v,β sont des paramètres appris plus lents.
+**Réponse: B.** Mécanismes établis; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 
 ### Question 6
 
-Quelle affirmation décrit correctement « 6. Orientations » ?
+Quand faut-il préférer une référence plus simple à « Poids rapides » ?
 
-- A. Les conventions ligne/colonne peuvent transposer toutes les formules sans changer le mécanisme. Une implémentation doit déclarer ses formes.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Jamais : le mécanisme le plus récent gagne par défaut.
+- B. Dès qu’une seule métrique mémoire baisse, quelle que soit la qualité.
+- C. Dès que le diagramme contient moins de composants.
+- D. Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité.
 
-**Réponse : A.** Les conventions ligne/colonne peuvent transposer toutes les formules sans changer le mécanisme. Une implémentation doit déclarer ses formes. La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
+**Réponse: D.** Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité. Le choix dépend d’un compromis mesuré sur la charge réelle, pas de la nouveauté ni d’une métrique isolée.
 
 ---
 
 ### Question 7
 
-Quelle conclusion respecte la limite de cette session ?
+Un apprenant obtient le bon résultat mais ne peut pas expliquer « Lire avant d’écrire ». Quelle reprise est la plus utile ?
 
-- A. La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
-- B. Le mécanisme garantit un contexte infini, exact et gratuit.
-- C. Le schéma suffit à prouver la valeur utilisateur.
-- D. Toute implémentation portant le même nom a les mêmes performances.
+- A. Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin.
+- B. Valider la réponse puisque le nombre final est correct.
+- C. Donner le résultat final une seconde fois.
+- D. Changer plusieurs variables et demander une intuition.
 
-**Réponse : A.** La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
+**Réponse: A.** Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin. La reprise cible la première rupture causale et exige ensuite un transfert, au lieu de récompenser un résultat deviné.
 
 ---
 
 ### Question 8
 
-Quel exemple est réellement calculé ou tracé dans cette session ?
+Quel livrable démontre réellement l’objectif « Séparer poids rapides et paramètres entraînés. » ?
 
-- A. Si S lit [0,6;0,2] pour une cible [1;0], l’erreur [0,4;−0,2] pilote seulement la correction manquante, contrairement à une addition complète de la cible.
-- B. Une promesse de benchmark sans matériel ni protocole.
-- C. Une affirmation produit sans source primaire.
-- D. Une analogie sans variables ni résultat observable.
+- A. Une liste de termes sans relation causale.
+- B. Une capture d’écran sans valeurs ni interprétation.
+- C. Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience.
+- D. Une affirmation confiante sans référence ni seuil.
 
-**Réponse : A.** Si S lit [0,6;0,2] pour une cible [1;0], l’erreur [0,4;−0,2] pilote seulement la correction manquante, contrairement à une addition complète de la cible.
+**Réponse: C.** Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience. Le livrable correct rend le raisonnement reproductible et le verdict révisable par une mesure future.

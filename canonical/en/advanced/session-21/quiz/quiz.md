@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Which statement correctly describes “1. Before inference”?
+Solve the worked-case variant: Remove MLA from the hybrid and replace it with a full KV cache. Trace the first effect on memory, retrieval fidelity, and latency without assuming a universal winner.
 
-- A. Pre-training learns embeddings, projections, routers, and gates. At inference, these parameters are applied; only context, caches, and fast states evolve.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Per-token cache grows because keys and values are no longer compressed. Retrieval may retain more detail, but memory traffic and capacity rise. The verdict depends on quality, latency, and memory measurements on the actual workload.
+- B. Bounded design: periodic exact-attention layers for faithful retrieval, delta layers between them for fixed state, MLA to reduce per-token cache, MoE for conditional capacity, and spaced depth checkpoints. Verdict depends on quality/latency/memory measurements on the real task.
+- C. There is no universally best assembly. A diagram is a hypothesis; only controlled tests, hardware profiles, and user evaluations establish value.
+- D. Text becomes tokens then embeddings. Residual stream carries one representation per position through blocks.
 
-**Answer : A.** Pre-training learns embeddings, projections, routers, and gates. At inference, these parameters are applied; only context, caches, and fast states evolve.
+**Answer: A.** Per-token cache grows because keys and values are no longer compressed. Retrieval may retain more detail, but memory traffic and capacity rise. The verdict depends on quality, latency, and memory measurements on the actual workload. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 
 ---
 
 ### Question 2
 
-Which statement correctly describes “2. Input and representation”?
+Which causal order correctly connects the first three stages of “Synthesis: a hybrid long-context architecture”?
 
-- A. Text becomes tokens then embeddings. Residual stream carries one representation per position through blocks.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Sequence mixing → Input and representation → Before inference
+- B. Input and representation → Before inference → Sequence mixing
+- C. Before inference → Input and representation → Sequence mixing
+- D. Before inference → Sequence mixing → Input and representation
 
-**Answer : A.** Text becomes tokens then embeddings. Residual stream carries one representation per position through blocks.
+**Answer: C.** Before inference → Input and representation → Sequence mixing The chain follows the taught progression; reversing stages consumes a representation or state before it is produced.
 
 ---
 
 ### Question 3
 
-Which statement correctly describes “3. Sequence mixing”?
+If “Sequence mixing” is removed, which diagnostic method is defensible?
 
-- A. A layer may use Q/K/V attention with cache, fixed delta memory, or a hybrid composition. Each choice defines fidelity, memory growth, and parallelism.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Also change the data to amplify the difference.
+- B. Keep the same input, predict the first output that depends on “Sequence mixing,” then compare the before/after trace.
+- C. Observe only the final output and invent the cause.
+- D. Conclude that the whole system fails before measuring.
 
-**Answer : A.** A layer may use Q/K/V attention with cache, fixed delta memory, or a hybrid composition. Each choice defines fidelity, memory growth, and parallelism.
+**Answer: B.** Keep the same input, predict the first output that depends on “Sequence mixing,” then compare the before/after trace. One intervention and a prior prediction make the delta attributable to the removed mechanism.
 
 ---
 
 ### Question 4
 
-Which statement correctly describes “4. Experts”?
+Which verdict respects this session’s validity boundary?
 
-- A. Router sends each token to a small subset of expert FFNs. Capacity and communication must be budgeted alongside active compute.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. The mechanism guarantees accuracy, speed, and stability for every workload.
+- B. One successful example proves the whole architecture is superior.
+- C. The mechanism name alone is enough for a production choice.
+- D. There is no universally best assembly. A diagram is a hypothesis; only controlled tests, hardware profiles, and user evaluations establish value.
 
-**Answer : A.** Router sends each token to a small subset of expert FFNs. Capacity and communication must be budgeted alongside active compute.
+**Answer: D.** There is no universally best assembly. A diagram is a hypothesis; only controlled tests, hardware profiles, and user evaluations establish value. The correct answer bounds the conclusion; the others turn a local relation into a global guarantee.
 
 ---
 
 ### Question 5
 
-Which statement correctly describes “5. Depth and output”?
+Which evidence best matches the stated status of “Synthesis: a hybrid long-context architecture”?
 
-- A. Residual connections, optionally complemented by depth retrieval, feed normalization then vocabulary projection and next-token softmax.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Mixed: established mechanisms + source-reported Kimi K3-style choices.
+- B. The route loads without an error.
+- C. Every learner opened the file.
+- D. The same result is assumed on every hardware target.
 
-**Answer : A.** Residual connections, optionally complemented by depth retrieval, feed normalization then vocabulary projection and next-token softmax.
+**Answer: A.** Mixed: established mechanisms + source-reported Kimi K3-style choices. Product or mechanism evidence must remain attributed and measured; availability and completion do not prove value.
 
 ---
 
 ### Question 6
 
-Which statement correctly describes “6. Prefill then decode”?
+When should a simpler baseline be preferred to “Depth and output”?
 
-- A. Prefill processes known tokens in parallel chunks and fills caches/states. Each decode step adds one token, reads available past, updates states, and repeats.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Never: the newest mechanism wins by default.
+- B. As soon as one memory metric falls, regardless of quality.
+- C. When a controlled test shows equivalent quality with lower memory, latency, or complexity.
+- D. As soon as the diagram contains fewer components.
 
-**Answer : A.** Prefill processes known tokens in parallel chunks and fills caches/states. Each decode step adds one token, reads available past, updates states, and repeats. There is no universally best assembly. A diagram is a hypothesis; only controlled tests, hardware profiles, and user evaluations establish value.
+**Answer: C.** When a controlled test shows equivalent quality with lower memory, latency, or complexity. The choice depends on a measured trade-off on the real workload, not novelty or one isolated metric.
 
 ---
 
 ### Question 7
 
-Which conclusion respects this session’s limitation?
+A learner gets the right result but cannot explain “Input and representation.” Which remediation is most useful?
 
-- A. There is no universally best assembly. A diagram is a hypothesis; only controlled tests, hardware profiles, and user evaluations establish value.
-- B. The mechanism guarantees infinite, exact, free context.
-- C. The diagram alone proves user value.
-- D. Every implementation with the same name has identical performance.
+- A. Accept the answer because the final number is correct.
+- B. Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case.
+- C. Provide the final result a second time.
+- D. Change several variables and ask for an intuition.
 
-**Answer : A.** There is no universally best assembly. A diagram is a hypothesis; only controlled tests, hardware profiles, and user evaluations establish value.
+**Answer: B.** Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case. The remediation targets the first causal break and then requires transfer instead of rewarding a guessed result.
 
 ---
 
 ### Question 8
 
-Which example is actually calculated or traced in this session?
+Which submission actually demonstrates the outcome “Produce a bounded design verdict.”?
 
-- A. Bounded design: periodic exact-attention layers for faithful retrieval, delta layers between them for fixed state, MLA to reduce per-token cache, MoE for conditional capacity, and spaced depth checkpoints. Verdict depends on quality/latency/memory measurements on the real task.
-- B. A benchmark promise without hardware or protocol.
-- C. A product claim without a primary source.
-- D. An analogy without variables or an observable result.
+- A. A list of terms without causal relations.
+- B. A screenshot without values or interpretation.
+- C. A confident claim without a baseline or threshold.
+- D. A trace with starting data, transformations, observed result, boundary, and next experiment.
 
-**Answer : A.** Bounded design: periodic exact-attention layers for faithful retrieval, delta layers between them for fixed state, MLA to reduce per-token cache, MoE for conditional capacity, and spaced depth checkpoints. Verdict depends on quality/latency/memory measurements on the real task.
+**Answer: D.** A trace with starting data, transformations, observed result, boundary, and next experiment. The correct submission makes the reasoning reproducible and the verdict revisable by future measurement.

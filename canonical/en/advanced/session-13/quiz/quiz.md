@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Which statement correctly describes “1. Matrix foundations”?
+Solve the worked-case variant: For write k=[1,0], replace v=[2,3] with v=[2.4,3]. Recompute S and then read with q=[1,0].
 
-- A. A vector is an ordered list; a matrix organizes rows and columns. Dimensions determine valid multiplications.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. S becomes [[2.4,3],[0,0]] and qᵀS reads [2.4,3]. Only the first coordinate of the written value changes; selection through k and q is unchanged.
+- B. With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.
+- C. Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
+- D. A dot product summarizes vector alignment in one number. It compares a query and a key.
 
-**Answer : A.** A vector is an ordered list; a matrix organizes rows and columns. Dimensions determine valid multiplications.
+**Answer: A.** S becomes [[2.4,3],[0,0]] and qᵀS reads [2.4,3]. Only the first coordinate of the written value changes; selection through k and q is unchanged. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 
 ---
 
 ### Question 2
 
-Which statement correctly describes “2. Dot product”?
+Which causal order correctly connects the first three stages of “Linear attention and fixed-size matrix memory”?
 
-- A. A dot product summarizes vector alignment in one number. It compares a query and a key.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Outer product → Dot product → Matrix foundations
+- B. Dot product → Matrix foundations → Outer product
+- C. Matrix foundations → Dot product → Outer product
+- D. Matrix foundations → Outer product → Dot product
 
-**Answer : A.** A dot product summarizes vector alignment in one number. It compares a query and a key.
+**Answer: C.** Matrix foundations → Dot product → Outer product The chain follows the taught progression; reversing stages consumes a representation or state before it is produced.
 
 ---
 
 ### Question 3
 
-Which statement correctly describes “3. Outer product”?
+If “Outer product” is removed, which diagnostic method is defensible?
 
-- A. Outer product k vᵀ produces a matrix: an associative write linking key and value directions.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Also change the data to amplify the difference.
+- B. Keep the same input, predict the first output that depends on “Outer product,” then compare the before/after trace.
+- C. Observe only the final output and invent the cause.
+- D. Conclude that the whole system fails before measuring.
 
-**Answer : A.** Outer product k vᵀ produces a matrix: an associative write linking key and value directions.
+**Answer: B.** Keep the same input, predict the first output that depends on “Outer product,” then compare the before/after trace. One intervention and a prior prediction make the delta attributable to the removed mechanism.
 
 ---
 
 ### Question 4
 
-Which statement correctly describes “4. Reading state”?
+Which verdict respects this session’s validity boundary?
 
-- A. A query reads memory through qᵀS. Unlike KV cache, stored rows do not grow with every token.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. The mechanism guarantees accuracy, speed, and stability for every workload.
+- B. One successful example proves the whole architecture is superior.
+- C. The mechanism name alone is enough for a production choice.
+- D. Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
 
-**Answer : A.** A query reads memory through qᵀS. Unlike KV cache, stored rows do not grow with every token.
+**Answer: D.** Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded. The correct answer bounds the conclusion; the others turn a local relation into a global guarantee.
 
 ---
 
 ### Question 5
 
-Which statement correctly describes “5. Fixed memory”?
+Which evidence best matches the stated status of “Linear attention and fixed-size matrix memory”?
 
-- A. S size depends on chosen dimensions, not directly on sequence length. This compression trades an exact trace for a superposed summary.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Established mechanisms; numerical simplifications are pedagogical.
+- B. The route loads without an error.
+- C. Every learner opened the file.
+- D. The same result is assumed on every hardware target.
 
-**Answer : A.** S size depends on chosen dimensions, not directly on sequence length. This compression trades an exact trace for a superposed summary.
+**Answer: A.** Established mechanisms; numerical simplifications are pedagogical. Product or mechanism evidence must remain attributed and measured; availability and completion do not prove value.
 
 ---
 
 ### Question 6
 
-Which statement correctly describes “6. Interference”?
+When should a simpler baseline be preferred to “Fixed memory”?
 
-- A. Similar keys write in similar directions. Their values mix; a read may retrieve an unwanted combination.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Never: the newest mechanism wins by default.
+- B. As soon as one memory metric falls, regardless of quality.
+- C. When a controlled test shows equivalent quality with lower memory, latency, or complexity.
+- D. As soon as the diagram contains fewer components.
 
-**Answer : A.** Similar keys write in similar directions. Their values mix; a read may retrieve an unwanted combination. Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
+**Answer: C.** When a controlled test shows equivalent quality with lower memory, latency, or complexity. The choice depends on a measured trade-off on the real workload, not novelty or one isolated metric.
 
 ---
 
 ### Question 7
 
-Which conclusion respects this session’s limitation?
+A learner gets the right result but cannot explain “Dot product.” Which remediation is most useful?
 
-- A. Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
-- B. The mechanism guarantees infinite, exact, free context.
-- C. The diagram alone proves user value.
-- D. Every implementation with the same name has identical performance.
+- A. Accept the answer because the final number is correct.
+- B. Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case.
+- C. Provide the final result a second time.
+- D. Change several variables and ask for an intuition.
 
-**Answer : A.** Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
+**Answer: B.** Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case. The remediation targets the first causal break and then requires transfer instead of rewarding a guessed result.
 
 ---
 
 ### Question 8
 
-Which example is actually calculated or traced in this session?
+Which submission actually demonstrates the outcome “Diagnose interference.”?
 
-- A. With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.
-- B. A benchmark promise without hardware or protocol.
-- C. A product claim without a primary source.
-- D. An analogy without variables or an observable result.
+- A. A list of terms without causal relations.
+- B. A screenshot without values or interpretation.
+- C. A confident claim without a baseline or threshold.
+- D. A trace with starting data, transformations, observed result, boundary, and next experiment.
 
-**Answer : A.** With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.
+**Answer: D.** A trace with starting data, transformations, observed result, boundary, and next experiment. The correct submission makes the reasoning reproducible and the verdict revisable by future measurement.

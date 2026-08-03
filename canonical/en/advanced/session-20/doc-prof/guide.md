@@ -1,70 +1,170 @@
 # Teacher guide — Residual streams and attention over depth
 
-## Frame
+**Duration:** 120 minutes<br>
+**Positioning:** Understand residual dilution, retrieval of earlier states, and depth-checkpoint trade-offs.<br>
+**Expected evidence:** Mixed: established mechanisms + source-reported Kimi K3-style choices.
 
-- Duration: 90 minutes
-- Prerequisites: previous session and algebra stated in the lesson
-- Evidence: Mixed: established mechanisms + source-reported Kimi K3-style choices.
-
-## Observable objectives
+## Observable outcomes and preparation
 
 - Trace a residual stream.
 - Compute a depth mixture.
 - Evaluate storage cost.
 
-## Run of show
+Before class, the instructor runs the worked case and lab, prints the exercise packet, prepares a four-column board—assumption, prediction, observation, delta—and checks that every mathematical notation is paired with dimensions. The demonstration must not become slide reading.
 
-1. 0–10 min — diagnostic and vocabulary
-2. 10–35 min — board mechanism, shapes before formulas
-3. 35–55 min — paired worked example
-4. 55–75 min — causal lab; change one variable at a time
-5. 75–90 min — exercises, correction, and exit ticket
+## Diagnostic
 
-## Concept notes
+1. Explain in one sentence: **Residual connection**. What observation would falsify your explanation?
+2. Explain in one sentence: **Dilution**. What observation would falsify your explanation?
+3. Explain in one sentence: **Depth states**. What observation would falsify your explanation?
 
-### 1. Residual connection
+**Teaching decision:** if two of three answers remain nominal or lack a validity condition, rebuild the vocabulary with a numerical example before any formula. A fluent but unfalsifiable answer does not count as mastery.
 
-A layer produces transformation F(x_l) added to the existing stream. Identity path helps signal propagation and deep training.
+## Timed plan
 
-`x_{l+1}=x_l+F_l(x_l)`
+| Time | Activity | Observable evidence |
+|---|---|---|
+| 0–10 min | Individual diagnostic, then pair comparison | Three answers and one named uncertainty |
+| 10–25 min | Situation and vocabulary | Annotated input → state → output diagram |
+| 25–55 min | Develop the mechanism on the board | Shapes, assumptions, and intermediate calculation visible |
+| 55–75 min | Worked case with deliberate errors | Reasoned correction, not only the right number |
+| 75–95 min | Causal lab: predict, change one variable, run | Prediction / observation / delta table |
+| 95–112 min | Exercises 1 and 2 with peer correction | Retained artifact and applied rubric |
+| 112–120 min | Exit ticket and transfer | Mechanism, boundary, next experiment |
 
-### 2. Dilution
+## Teaching notes
 
-After many additions, useful information from an old layer remains present but mixed with many later transformations.
+# Chapter 15 — Residual dilution and Attention Residuals
 
-### 3. Depth states
+### 15.1 Residual streams
 
-Retaining selected x_j provides retrieval points along depth, analogous to informational checkpoints.
+**Goal:** understand how deep Transformers preserve and update information. A residual connection adds a layer’s change to the current representation: x_next = x + F(x).
 
-### 4. Depth scores
+**Intuition:** Each editor keeps the current draft and adds a revision instead of rewriting from a blank page.
 
-A current-layer query can score earlier states, normalize scores, and mix corresponding values.
+**Step by step**
 
-### 5. Blocking
+- Start x₀=[1,2].
 
-Storing every layer is expensive. Grouping layers into blocks reduces checkpoints but makes retrieval coarser.
+- Layer change F(x₀)=[0.5,−0.2].
 
-### 6. What this does not prove
+- Residual result x₁=[1.5,1.8].
 
-High weight on a layer indicates influence in this module, not a complete explanation of model reasoning.
+- A later layer receives both the old path and the new change.
 
-## Demonstrated example
+**Worked example:** In a very deep network, repeatedly mixing everything into one stream may make some earlier signals difficult to recover. This is called residual dilution in the supplied narrative.
+
+**Why it matters:** Residual connections help optimization, but they do not guarantee every useful earlier feature stays equally accessible.
+
+**Quick check:** If x=[3,1] and F(x)=[−1,2], what is x+F(x)? Answer: [2,3].
+
+### 15.2 Attention over depth
+
+**Goal:** let a layer choose among earlier representations, not only accept the latest accumulated stream. Attention Residuals, abbreviated AttnRes, use attention-like weighting over depth.
+
+**Intuition:** A researcher compares several saved drafts and chooses the most relevant passages for the next revision.
+
+**Step by step**
+
+- Keep selected earlier layer outputs or block summaries.
+
+- Compute relevance scores for the current layer.
+
+- Normalize the scores into weights.
+
+- Form a weighted mixture and use it in the new computation.
+
+**Worked example:** three depth states are h₁=[1,0], h₂=[0,2], h₃=[3,1]. Weights [0.2,0.3,0.5] give 0.2h₁+0.3h₂+0.5h₃ = [1.7,1.1].
+
+**Why it matters:** Attention over depth costs storage and computation. Blockwise AttnRes reduces this cost by keeping or attending to coarser checkpoints rather than every layer output.
+
+**Quick check:** What do AttnRes weights sum to after softmax? Answer: 1.
+
+### 15.3 Evidence boundary
+
+**Goal:** avoid treating an architectural sketch as a released specification. Exact checkpoint spacing, equations and layer placement must be verified from the authoritative Kimi K3 source.
+
+**Intuition:** A building concept drawing explains the idea but is not the final engineering blueprint.
+
+**Step by step**
+
+- Mechanism-level lesson: learned access to earlier depth states may fight dilution.
+
+- Product-level details: exact block sizes and reported gains require primary evidence.
+
+**Worked example:** This distinction keeps the course useful even if future releases revise names or numbers.
+
+**Why it matters:** Scientific reading means tracking what is derived, what is measured and what is merely reported.
+
+**Quick check:** Which source should settle an exact implementation dispute? Answer: official code or an authoritative technical report for the exact model version.
+
+### Running the worked case
 
 Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.
 
-## Misconceptions to intercept
+Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.
 
-- A known formula does not guarantee a precise product implementation.
-- A fixed state is neither perfect nor infinite.
-- A visualization explains local causality, not all model behavior.
+### Lab protocol
 
-## Assessment rubric
+1. Write a qualitative and, where possible, numerical prediction before touching a control.
+2. Change one variable only; retain a capture or record initial and final values.
+3. Explain the delta through the mechanism, not “the tool did that.”
+4. Test one boundary value and state where the model stops representing a real system.
 
-- 0: repeats vocabulary without a causal chain
-- 1: traces the mechanism with help
-- 2: computes and explains one limitation
-- 3: compares an alternative and classifies evidence
+## Misconceptions
 
-## Honest boundary
+| # | Observable misconception | Grounded correction | Probe |
+|---|---|---|---|
+| 1 | “Residual connection guarantees the outcome without assumptions or measurement.” | A layer produces transformation F(x_l) added to the existing stream. Identity path helps signal propagation and deep training. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “Dilution guarantees the outcome without assumptions or measurement.” | After many additions, useful information from an old layer remains present but mixed with many later transformations. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “Depth states guarantees the outcome without assumptions or measurement.” | Retaining selected x_j provides retrieval points along depth, analogous to informational checkpoints. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
-AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
+> **Boundary to maintain:** AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
+
+## Probing questions
+
+1. If we remove or reverse **Residual connection**, which output changes first, and what observation would show it?
+2. If we remove or reverse **Dilution**, which output changes first, and what observation would show it?
+3. If we remove or reverse **Depth states**, which output changes first, and what observation would show it?
+4. If we remove or reverse **Depth scores**, which output changes first, and what observation would show it?
+5. If we remove or reverse **Blocking**, which output changes first, and what observation would show it?
+6. If we remove or reverse **What this does not prove**, which output changes first, and what observation would show it?
+
+## Assessment
+
+| Level | Criterion |
+|---|---|
+| 0 | Repeats terms without connecting input, transformation, and output. |
+| 1 | Describes the chain but checks neither shape nor assumption. |
+| 2 | Executes the case, explains the result, and names one limitation. |
+| 3 | Transfers to a new case, compares an alternative, and proposes a measurement that could invalidate the choice. |
+
+**Exit threshold:** level 2 on the worked case and at least one exercise; a memorized formula without interpretation remains level 1.
+
+## Observation and remediation protocol
+
+During discussion, the instructor records evidence rather than impressions. Evidence of understanding contains a named object, a justified transformation, and a checkable consequence. If a learner gives the right result without a chain, ask for the preceding line. If the chain is coherent but the result is wrong, preserve the chain and isolate the arithmetic error. If vocabulary from another concept is used, compare both mechanisms in an input, state, output, cost, and boundary table. Remediation targets the first break only: vocabulary, shapes, operation, interpretation, or claim scope. After correction, use a neighboring case with a changed value; success on the same example does not prove transfer. For pair work, assign operator and verifier roles, then swap. The verifier does not supply the answer: they request an assumption, check the shape, and ask what observation could contradict the reasoning. The instructor retains the exit ticket and classifies the dominant break. The next session opens with a three-minute problem aimed at that break instead of repeating the whole lesson.
+
+## Differentiation
+
+- **Support:** provide shapes and the first transformation; let the learner complete interpretation and boundary.
+- **Core path:** worked case without result, lab with one assigned variable, diagnostic exercise.
+- **Extension:** change one assumption, compare two mechanisms, and define the metric that would decide between them.
+
+## Post-session follow-up
+
+Within twenty-four hours, return each annotated exit ticket with one priority, the exact resource to reopen, and a mini-case different from the worked case. Revision requires three items: a written prediction, a retained trace, and one sentence explaining the delta. At the next session, sample two submissions: one that repaired the break and one that remains ambiguous. Discuss them anonymously, then state the criterion that separates them. Do not use completion rate as evidence of mastery. Evidence of remediation is a correct chain on a new case with a stated boundary. If the same break appears in more than one third of the group, repair the support or demonstration before blaming learners.
+
+Follow-up closes only when the new artifact shows the causal chain, check, and boundary—not merely when a file has been submitted.
+
+## Sources and evidence boundary
+
+- Owner-supplied bilingual course packet, Chapter 15.
+- Vaswani et al., Attention Is All You Need (2017).
+- Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
+
+> **Scope:** Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.
+
+## Exit ticket
+
+In no more than six lines: mechanism; calculation or trace; observation; boundary; evidence level; next experiment. The instructor marks one priority causal break for revision.

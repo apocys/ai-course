@@ -1,54 +1,145 @@
 # Exercises with solutions — Chunking, causality, and parallel prefill
 
-## Exercise 1 — Trace
+**General instruction:** every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.
 
-Reproduce this mechanism, name each state, and verify shapes: `input → state → output`.
+> **Starting data:** For 8 tokens in chunks of 4, the first computes a 4×4 triangle then passes S₄. The second receives S₄, computes its local triangle, and produces S₈. No token in the first block can read the second.
+>
+> **Boundary to retain:** Chunking improves execution; it does not automatically change the information capacity of state.
 
-<details><summary>Solution</summary>
+## Exercise 1 — Calculated trace — Prefill and decode
 
-Prefill processes a whole prompt; decode then adds one token at a time. They share the mechanism but offer different parallelism. Update S_t depends on S_{t−1}; strict token-by-token execution underuses large GPU matrix operations.
+Reproduce and annotate the chain `input → state → output`. Move from 8 to 10 tokens with chunk size 4. Draw the chunks, local causal masks, and states carried between chunks.
 
-</details>
+**Deliverable:** a data → operation → result → interpretation table, plus two sentences about the changed value.
 
-## Exercise 2 — Compute
+<details><summary>Worked solution</summary>
 
-For 8 tokens in chunks of 4, the first computes a 4×4 triangle then passes S₄. The second receives S₄, computes its local triangle, and produces S₈. No token in the first block can read the second. Redo the calculation after increasing the controllable variable by 20%; explain the direction of change.
+For 8 tokens in chunks of 4, the first computes a 4×4 triangle then passes S₄. The second receives S₄, computes its local triangle, and produces S₈. No token in the first block can read the second.
 
-<details><summary>Solution</summary>
+**Solved variant:** Chunk sizes are [4,4,2]. The first two use 4×4 triangles; the last uses a 2×2 triangle. End states S₄ then S₈ cross boundaries; no position may read a future token.
 
-Correct procedure: write values, apply the formula in order, check units/shapes, then compare output. A 20% increase implies a linear effect only when the formula is locally linear.
-
-</details>
-
-## Exercise 3 — Decide
-
-Propose one case where this mechanism is useful and one where its trade-off is unacceptable. Cite the evidence missing before a product decision.
-
-<details><summary>Solution</summary>
-
-Chunking improves execution; it does not automatically change the information capacity of state. Decision requires at least quality evaluation, memory/latency profiling on target hardware, and a primary source for any named specification.
+Prefill processes a whole prompt; decode then adds one token at a time. They share the mechanism but offer different parallelism. Update S_t depends on S_{t−1}; strict token-by-token execution underuses large GPU matrix operations. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
 
 </details>
 
-## Verification procedure
+### Rubric Exercise 1 — /10
 
-Before concluding, record shapes or units, the value before intervention, the changed variable, the value after intervention, and the experiment boundary. This trace lets another person reproduce the calculation and challenge an overbroad interpretation.
+| Criterion | Points |
+|---|---:|
+| Explicit data and shapes | 2 |
+| Traceable calculation | 3 |
+| Prediction before variation | 2 |
+| Interpretation and check | 2 |
+| Named limitation | 1 |
 
-## Challenge — Contradiction
+## Exercise 2 — Diagnose a seductive explanation — Split into chunks
 
-A colleague claims: “this mechanism proves infinite lossless context.” Write four sentences: state, evidence, boundary, next experiment.
+A colleague claims: « Split into chunks proves the system will be accurate, fast, and stable in every context. »
 
-<details><summary>Possible solution</summary>
+1. Separate mechanism, assumption, observation, and conclusion.
+2. Name two correct lesson elements and two unsupported extrapolations.
+3. Propose a bounded experiment with controlled variable, metric, and stop threshold.
+4. Rewrite the claim as one defensible sentence.
 
-State or cache has a defined size and rule. The mechanism shows how information is written and read, not perfect preservation. The observed limitation is: Chunking improves execution; it does not automatically change the information capacity of state. The next proof is a controlled retrieval test with increasing length and interference.
+<details><summary>Reasoned solution</summary>
+
+A chunk contains multiple tokens. The system computes permitted internal interactions in parallel, then passes summarized state to the next chunk. Within a chunk, token i reads only positions ≤i. A lower-triangular matrix materializes this constraint. Chunking improves execution; it does not automatically change the information capacity of state.
+
+The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.
 
 </details>
 
-## Rubric and extension
+### Rubric Exercise 2 — /10
 
-- 1 point — correct causal chain
-- 1 point — reproducible calculation or shapes
-- 1 point — explicitly named limitation
-- 1 point — concrete next evidence
+2 points per element: separation, lesson grounding, extrapolations, protocol, and rewrite.
 
-Extension: compare this mechanism with an alternative from the previous session while holding task, length, and hardware fixed. Produce a table covering quality, memory, latency, and evidence risk.
+## Exercise 3 — Architecture decision and transfer — Incoming and outgoing state
+
+You must reproduce the worked case “For 8 tokens in chunks of 4, the first computes a 4×4 triangle then passes S₄. The second receives S₄, computes its local triangle, and produces S₈. No token in the first block can read the second.” under two conditions. Option A uses the full chain through “Incoming and outgoing state.” Option B is a transparent baseline that retains “Prefill and decode,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:
+
+- the workload and dominant constraint;
+- each option’s mechanism, without slogans;
+- one quality, memory, or latency prediction;
+- one case where your preferred procedure loses;
+- an A/B protocol, metrics, and rollback threshold;
+- a bounded verdict: choose, defer, or reject.
+
+<details><summary>Elements of a strong solution</summary>
+
+Each chunk reads accumulated prior state and produces local outputs plus a new state. Boundaries must lose neither order nor causality. A large chunk increases parallel work and temporary memory; a small chunk increases recurrent transitions. The right point depends on hardware. Established mechanisms; numerical simplifications are pedagogical.
+
+A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.
+
+</details>
+
+### Rubric Exercise 3 — /15
+
+| Criterion | Points |
+|---|---:|
+| Framing and baseline | 3 |
+| Compared causal chains | 4 |
+| Protocol and metrics | 4 |
+| Rollback threshold | 2 |
+| Bounded verdict | 2 |
+
+## Extension
+
+Repeat Exercise 3 after reversing the dominant constraint. If you optimized memory, impose a strict quality floor; if you optimized fidelity, halve the memory budget. Identify the first part of the verdict that changes and the evidence required.
+
+## Review before submission
+
+Review the packet as if another group had to reproduce it without speaking to you. Are all starting values or assumptions present? Are shapes or roles stated before operations? Does the prediction truly precede the observation? Is the result translated into behavior rather than left as an isolated number? Did you test a boundary value and identify a stop condition? Does the procedure or architecture choice retain a measurable baseline and a rollback threshold set before the test? Finally, highlight one sentence that states what is established, one that remains a hypothesis, and one measurement that could change your verdict. If any element is missing, the work is not reproducible.
+
+## Reference appendix for correction
+
+# Chapter 10 — Chunking and parallel prefill
+
+### 10.1 Why chunks are needed
+
+**Goal:** combine a recurrent memory rule with fast GPU work. Processing one token after another is easy to describe but fails to use all parallel arithmetic units efficiently during prompt reading, called prefill.
+
+**Intuition:** Instead of carrying groceries one item at a time, place many items in a box and move the box.
+
+**Step by step**
+
+- Split N tokens into chunks, perhaps 64 or 128 tokens in an implementation.
+
+- Within a chunk, arrange many reads and updates as large matrix operations.
+
+- Carry the final state S from one chunk to the next.
+
+- Preserve causal order: token t must not use future tokens.
+
+**Worked example:** 12 tokens split into chunks of 4 gives chunks 1–4, 5–8 and 9–12. The second chunk receives the state summarizing tokens 1–4. Its four tokens can perform much of their arithmetic together, then produce a state for the third chunk.
+
+**Why it matters:** Chunking does not change the learning goal. It reorganizes equivalent or carefully derived operations so hardware can execute them efficiently.
+
+**Quick check:** Why not use one enormous chunk automatically? Answer: larger chunks increase temporary work and storage; the best size depends on hardware and kernels.
+
+### 10.2 Causal triangular structure
+
+**Goal:** understand the lower-triangular mask used inside a chunk. A lower-triangular matrix has zeros above its main diagonal.
+
+**Intuition:** It is a school rule saying each student may read only earlier lines, never answers written later.
+
+**Step by step**
+
+- For four positions, allowed links form [[1,0,0,0],[1,1,0,0],[1,1,1,0],[1,1,1,1]].
+
+- Row 3 may use positions 1, 2 and 3.
+
+- Row 1 may use only position 1.
+
+**Worked example:** The triangle protects next-token prediction from cheating during training and prefill.
+
+**Why it matters:** Causality is a correctness condition, not merely an optimization detail.
+
+**Quick check:** In a causal block, may token 2 use token 4? Answer: No.
+
+## Sources and evidence boundary
+
+- Owner-supplied bilingual course packet, Chapter 10.
+- Vaswani et al., Attention Is All You Need (2017).
+- Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
+
+> **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

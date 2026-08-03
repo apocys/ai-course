@@ -1,1 +1,231 @@
-<!doctype html><html lang="en" data-source-chapter="16"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Synthesis: a hybrid long-context architecture — Exercises with solutions</title><style>:root{--ink:#17212d;--teal:#0f7a6c;--mint:#e9f6f3;--paper:#f4f7f6;--line:#d7e2df;--copper:#a45125}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}header{padding:3rem 1.2rem;color:#fff;background:linear-gradient(135deg,var(--ink),var(--teal))}header>div,main{max-width:980px;margin:auto}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.05}h2{margin-top:2.3rem;color:var(--teal)}h3{color:var(--copper)}nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}nav a,.button{padding:.5rem .75rem;border-radius:.6rem;background:var(--mint);color:var(--teal);font-weight:750;text-decoration:none}.locale{background:#fff}.badge{display:inline-block;padding:.25rem .65rem;border:1px solid #ffffff88;border-radius:999px}main{padding:2rem 1rem 4rem;min-width:0}.card,.concept,details{padding:1rem 1.15rem;margin:1rem 0;background:#fff;border:1px solid var(--line);border-radius:12px;min-width:0;overflow-wrap:anywhere}.slide,article{min-width:0;overflow-wrap:anywhere}.formula{max-width:100%;padding:.8rem 1rem;background:var(--ink);color:#fff;border-radius:.6rem;font:600 1rem ui-monospace,monospace;overflow-x:auto;white-space:pre-wrap;word-break:break-word}.boundary{border-left:5px solid var(--copper)}details summary{cursor:pointer;font-weight:800}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.support-nav{position:sticky;top:0;z-index:5;padding:.65rem;background:#17212df2}.support-nav a{background:#fff}.quiz-choice{display:block;padding:.5rem;margin:.35rem 0;background:var(--mint);border-radius:.5rem}.explanation{padding:.7rem;background:#fff7ed;border-left:4px solid var(--copper)}footer{padding:2rem;text-align:center;color:#667}@media(max-width:680px){.grid{grid-template-columns:1fr}h1{overflow-wrap:anywhere}.support-nav{position:static}}</style></head><body><nav class="support-nav"><a href="/en/advanced/session-21/webpage/index.html">Course</a><a href="/en/advanced/session-21/doc-prof/guide.html">Guide</a><a href="/en/advanced/session-21/exercises/exercises.html">Exercises</a><a href="/en/advanced/session-21/quiz/quiz.html">Quiz</a><a href="/en/advanced/session-21/slides/slides.html">Slides</a><a class="locale" hreflang="fr" href="/fr/advanced/session-21/exercises/exercises.html">Français</a></nav><header><div><span class="badge">Exercises with solutions · Session 21</span><h1>Synthesis: a hybrid long-context architecture</h1></div></header><main><article class="card"><h1>Exercises with solutions — Synthesis: a hybrid long-context architecture</h1><br><br><h2>Exercise 1 — Trace</h2><br><br>Reproduce this mechanism, name each state, and verify shapes: `input → state → output`.<br><br><details><summary>Solution</summary><br><br>Pre-training learns embeddings, projections, routers, and gates. At inference, these parameters are applied; only context, caches, and fast states evolve. Text becomes tokens then embeddings. Residual stream carries one representation per position through blocks.<br><br></details><br><br><h2>Exercise 2 — Compute</h2><br><br>Bounded design: periodic exact-attention layers for faithful retrieval, delta layers between them for fixed state, MLA to reduce per-token cache, MoE for conditional capacity, and spaced depth checkpoints. Verdict depends on quality/latency/memory measurements on the real task. Redo the calculation after increasing the controllable variable by 20%; explain the direction of change.<br><br><details><summary>Solution</summary><br><br>Correct procedure: write values, apply the formula in order, check units/shapes, then compare output. A 20% increase implies a linear effect only when the formula is locally linear.<br><br></details><br><br><h2>Exercise 3 — Decide</h2><br><br>Propose one case where this mechanism is useful and one where its trade-off is unacceptable. Cite the evidence missing before a product decision.<br><br><details><summary>Solution</summary><br><br>There is no universally best assembly. A diagram is a hypothesis; only controlled tests, hardware profiles, and user evaluations establish value. Decision requires at least quality evaluation, memory/latency profiling on target hardware, and a primary source for any named specification.<br><br></details><br><br><h2>Verification procedure</h2><br><br>Before concluding, record shapes or units, the value before intervention, the changed variable, the value after intervention, and the experiment boundary. This trace lets another person reproduce the calculation and challenge an overbroad interpretation.<br><br><h2>Challenge — Contradiction</h2><br><br>A colleague claims: “this mechanism proves infinite lossless context.” Write four sentences: state, evidence, boundary, next experiment.<br><br><details><summary>Possible solution</summary><br><br>State or cache has a defined size and rule. The mechanism shows how information is written and read, not perfect preservation. The observed limitation is: There is no universally best assembly. A diagram is a hypothesis; only controlled tests, hardware profiles, and user evaluations establish value. The next proof is a controlled retrieval test with increasing length and interference.<br><br></details><br><br><h2>Rubric and extension</h2><br><br><p>• 1 point — correct causal chain</p><br><p>• 1 point — reproducible calculation or shapes</p><br><p>• 1 point — explicitly named limitation</p><br><p>• 1 point — concrete next evidence</p><br><br>Extension: compare this mechanism with an alternative from the previous session while holding task, length, and hardware fixed. Produce a table covering quality, memory, latency, and evidence risk.<br></article></main><footer>Applied AI Course · SpawnKit</footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercises with solutions — Synthesis: a hybrid long-context architecture</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 21</span><div class="kind">Exercises with solutions — Synthesis: a hybrid long-context architecture</div></div><div class="toolbar"><a class="back" href="/en/">← Back to course</a><a class="back" href="/fr/advanced/session-21/exercises/exercises.html" hreflang="fr">Français</a><a class="src" href="/en/advanced/session-21/exercises/exercises.md">Markdown source</a></div><main class="content"><h1>Exercises with solutions — Synthesis: a hybrid long-context architecture</h1>
+<p><strong>General instruction:</strong> every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.</p>
+<blockquote>
+<p><strong>Starting data:</strong> Bounded design: periodic exact-attention layers for faithful retrieval, delta layers between them for fixed state, MLA to reduce per-token cache, MoE for conditional capacity, and spaced depth checkpoints. Verdict depends on quality/latency/memory measurements on the real task.</p>
+<p><strong>Boundary to retain:</strong> There is no universally best assembly. A diagram is a hypothesis; only controlled tests, hardware profiles, and user evaluations establish value.</p>
+</blockquote>
+<h2>Exercise 1 — Causal trace — Before inference</h2>
+<p>Reproduce and annotate the chain <code>input → state → output</code>. Remove MLA from the hybrid and replace it with a full KV cache. Trace the first effect on memory, retrieval fidelity, and latency without assuming a universal winner.</p>
+<p><strong>Deliverable:</strong> a component → retained information → transformation → output table, followed by the before/after removal trace.</p>
+<details><summary>Worked solution</summary>
+<p>Bounded design: periodic exact-attention layers for faithful retrieval, delta layers between them for fixed state, MLA to reduce per-token cache, MoE for conditional capacity, and spaced depth checkpoints. Verdict depends on quality/latency/memory measurements on the real task.</p>
+<p><strong>Solved variant:</strong> Per-token cache grows because keys and values are no longer compressed. Retrieval may retain more detail, but memory traffic and capacity rise. The verdict depends on quality, latency, and memory measurements on the actual workload.</p>
+<p>Pre-training learns embeddings, projections, routers, and gates. At inference, these parameters are applied; only context, caches, and fast states evolve. Text becomes tokens then embeddings. Residual stream carries one representation per position through blocks. The minimum check confirms that every arrow carries named information and that the claimed output actually depends on the removed component. If the prediction fails, locate the first missing dependency.</p>
+</details>
+<h3>Rubric Exercise 1 — /10</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit components, roles, and assumptions</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Traceable causal chain</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Prediction before removal</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Interpretation and check</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Named limitation</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<h2>Exercise 2 — Diagnose a seductive explanation — Sequence mixing</h2>
+<p>A colleague claims: « Sequence mixing proves the system will be accurate, fast, and stable in every context. »</p>
+<ol>
+<li>Separate mechanism, assumption, observation, and conclusion.</li>
+<li>Name two correct lesson elements and two unsupported extrapolations.</li>
+<li>Propose a bounded experiment with controlled variable, metric, and stop threshold.</li>
+<li>Rewrite the claim as one defensible sentence.</li>
+</ol>
+<details><summary>Reasoned solution</summary>
+<p>A layer may use Q/K/V attention with cache, fixed delta memory, or a hybrid composition. Each choice defines fidelity, memory growth, and parallelism. Router sends each token to a small subset of expert FFNs. Capacity and communication must be budgeted alongside active compute. There is no universally best assembly. A diagram is a hypothesis; only controlled tests, hardware profiles, and user evaluations establish value.</p>
+<p>The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.</p>
+</details>
+<h3>Rubric Exercise 2 — /10</h3>
+<p>2 points per element: separation, lesson grounding, extrapolations, protocol, and rewrite.</p>
+<h2>Exercise 3 — Architecture decision and transfer — Depth and output</h2>
+<p>Compare two architectures for the same long-context service. Option A is the worked hybrid: periodic exact attention, delta memory between layers, MLA, MoE, and depth-retrieval checkpoints. Option B is a dense baseline: exact attention and a dense FFN at every layer, an uncompressed KV cache, with no routing or depth retrieval. Build a decision record containing:</p>
+<ul>
+<li>the workload and dominant constraint;</li>
+<li>each option’s mechanism, without slogans;</li>
+<li>one quality, memory, or latency prediction;</li>
+<li>one case where your preferred procedure loses;</li>
+<li>an A/B protocol, metrics, and rollback threshold;</li>
+<li>a bounded verdict: choose, defer, or reject.</li>
+</ul>
+<details><summary>Elements of a strong solution</summary>
+<p>Residual connections, optionally complemented by depth retrieval, feed normalization then vocabulary projection and next-token softmax. Prefill processes known tokens in parallel chunks and fills caches/states. Each decode step adds one token, reads available past, updates states, and repeats. Mixed: established mechanisms + source-reported Kimi K3-style choices.</p>
+<p>A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.</p>
+</details>
+<h3>Rubric Exercise 3 — /15</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framing and baseline</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Compared causal chains</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Protocol and metrics</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Rollback threshold</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Bounded verdict</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+<h2>Extension</h2>
+<p>Repeat Exercise 3 after reversing the dominant constraint. If you optimized memory, impose a strict quality floor; if you optimized fidelity, halve the memory budget. Identify the first part of the verdict that changes and the evidence required.</p>
+<h2>Review before submission</h2>
+<p>Review the packet as if another group had to reproduce it without speaking to you. Are all starting values or assumptions present? Are shapes or roles stated before operations? Does the prediction truly precede the observation? Is the result translated into behavior rather than left as an isolated number? Did you test a boundary value and identify a stop condition? Does the procedure or architecture choice retain a measurable baseline and a rollback threshold set before the test? Finally, highlight one sentence that states what is established, one that remains a hypothesis, and one measurement that could change your verdict. If any element is missing, the work is not reproducible.</p>
+<h2>Reference appendix for correction</h2>
+<h1>Chapter 16 — Putting the Kimi K3-style system together</h1>
+<h3>16.1 The backbone as a team</h3>
+<p><strong>Goal:</strong> combine the pieces without pretending they all do the same job. The supplied architecture narrative describes a hybrid system using token representations, sequence-mixing mechanisms, feed-forward or expert computation, residual pathways, normalization and an output head.</p>
+<p><strong>Intuition:</strong> Think of a newsroom: archives remember, reporters retrieve context, specialists analyze, editors combine drafts, and the publisher chooses the next word.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Tokenizer: converts text into token IDs.</p>
+</li>
+<li>
+<p>Embedding: converts IDs into vectors.</p>
+</li>
+<li>
+<p>KDA or another sequence mixer: brings information from earlier tokens into the current representation.</p>
+</li>
+<li>
+<p>MLA or exact-attention components, if present: preserve more token-specific access in selected places.</p>
+</li>
+<li>
+<p>MoE/feed-forward component: transforms each token through selected specialists.</p>
+</li>
+<li>
+<p>Residual and normalization paths: stabilize and combine updates.</p>
+</li>
+<li>
+<p>Output projection: creates one logit per vocabulary token; softmax converts logits to probabilities.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> No single component is ‘the intelligence.’ Capability emerges from trained interactions among representations, memory, routing, nonlinear transformations and a large dataset/objective.</p>
+<p><strong>Why it matters:</strong> The architectural lesson is division of labor under hardware constraints.</p>
+<p><strong>Quick check:</strong> Which component converts final hidden vectors to vocabulary scores? Answer: the output projection or language-model head.</p>
+<h3>16.2 A token journey during prefill</h3>
+<p><strong>Goal:</strong> follow a prompt through the model. Prefill means processing the prompt tokens before generating the first new token.</p>
+<p><strong>Intuition:</strong> It is like reading all pages supplied with an exam before writing the first answer.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Tokenize the prompt and look up embeddings.</p>
+</li>
+<li>
+<p>Process many prompt positions in parallel where causality permits.</p>
+</li>
+<li>
+<p>In chunkwise recurrent layers, use large matrix operations inside chunks and carry state between chunks.</p>
+</li>
+<li>
+<p>In cached-attention layers, construct compressed or full per-token cache entries.</p>
+</li>
+<li>
+<p>Route token representations through selected experts.</p>
+</li>
+<li>
+<p>Produce logits at each training position or at the final prompt position for inference.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> Example: for 256 prompt tokens and chunk size 64, there are four recurrent chunks. Hardware can process much of each chunk as matrix batches instead of 256 tiny isolated loops.</p>
+<p><strong>Why it matters:</strong> Prefill performance often depends heavily on parallel compute and memory bandwidth.</p>
+<p><strong>Quick check:</strong> Does prefill generate the whole answer at once? Answer: No. It prepares states/caches; decoding then generates new tokens autoregressively.</p>
+<h3>16.3 A token journey during decode</h3>
+<p><strong>Goal:</strong> follow one newly generated token. Decode means generating tokens one at a time after prefill.</p>
+<p><strong>Intuition:</strong> Write one word, reread the necessary notes, then choose the next word.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Embed the most recent token.</p>
+</li>
+<li>
+<p>At each recurrent layer, read the fixed-size state, compute the layer output and update the state.</p>
+</li>
+<li>
+<p>At each cached-attention layer, compare the current query with cached token records.</p>
+</li>
+<li>
+<p>Run routed experts and residual/depth pathways.</p>
+</li>
+<li>
+<p>Project to logits, obtain a probability distribution, and select the next token.</p>
+</li>
+<li>
+<p>Append the token and repeat until a stopping condition.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> A fixed recurrent state has constant shape per layer during decode. A per-token cache grows as more tokens are generated. A hybrid model inherits both behaviors in the layers where they occur.</p>
+<p><strong>Why it matters:</strong> Decode speed depends on active parameters, cache/state traffic, routing communication, kernels and hardware—not only on theoretical operation counts.</p>
+<p><strong>Quick check:</strong> Why is generation called autoregressive? Answer: each newly chosen token becomes part of the input used to choose the next token.</p>
+<h3>16.4 Final mental model</h3>
+<p><strong>Goal:</strong> compress the whole course into one chain: text → tokens → vectors → layers → memory/context mixing → specialists → logits → next token.</p>
+<p><strong>Intuition:</strong> The model is a very large learned numerical machine. It does not store sentences as little files; it transforms vectors using learned matrices and temporary states.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Exact attention asks individual past records.</p>
+</li>
+<li>
+<p>Linear/KDA-style memory asks a compressed, correctable running state.</p>
+</li>
+<li>
+<p>MLA compresses per-token records.</p>
+</li>
+<li>
+<p>MoE activates selected specialists.</p>
+</li>
+<li>
+<p>AttnRes-style paths can retrieve useful earlier depth representations.</p>
+</li>
+<li>
+<p>The output head predicts the next token.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> The best design is not the one with the fanciest name. It is the one that reaches the required quality, latency, memory use, training stability and cost on real hardware.</p>
+<p><strong>Why it matters:</strong> You now have enough foundations to read architecture diagrams critically: define every object, check shapes, follow information flow and label evidence strength.</p>
+<p><strong>Quick check:</strong> What four questions should you ask about any new mechanism? Answer: What problem does it solve? What information does it store or transform? What are the tensor shapes? What evidence supports the claimed benefit?</p>
+<h2>Sources and evidence boundary</h2>
+<ul>
+<li>Owner-supplied bilingual course packet, Chapter 16.</li>
+<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
+</ul>
+<blockquote>
+<p><strong>Scope:</strong> Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.</p>
+</blockquote>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

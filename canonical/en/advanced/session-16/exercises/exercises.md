@@ -1,54 +1,143 @@
 # Exercises with solutions — Gated DeltaNet and selective forgetting
 
-## Exercise 1 — Trace
+**General instruction:** every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.
 
-Reproduce this mechanism, name each state, and verify shapes: `S_t=α_t S_{t−1}+update_t`.
+> **Starting data:** With α=0.8, a trace of value 1 becomes 0.8 then 0.64 without new writes. Correction β=0.5 then adds only half the observed error.
+>
+> **Boundary to retain:** The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
 
-<details><summary>Solution</summary>
+## Exercise 1 — Calculated trace — Why forget
 
-Without decay, old associations occupy capacity and may contaminate the present. Forgetting can be a feature, not a defect. Coefficient α_t between 0 and 1 shrinks state before a new write. Near 1 retains; near 0 erases quickly.
+Reproduce and annotate the chain `S_t=α_t S_{t−1}+update_t`. Increase α from 0.8 to 0.96 for an initial trace of 1 with no new write. Calculate the next two states and compare retention.
 
-</details>
+**Deliverable:** a data → operation → result → interpretation table, plus two sentences about the changed value.
 
-## Exercise 2 — Compute
+<details><summary>Worked solution</summary>
 
-With α=0.8, a trace of value 1 becomes 0.8 then 0.64 without new writes. Correction β=0.5 then adds only half the observed error. Redo the calculation after increasing the controllable variable by 20%; explain the direction of change.
+With α=0.8, a trace of value 1 becomes 0.8 then 0.64 without new writes. Correction β=0.5 then adds only half the observed error.
 
-<details><summary>Solution</summary>
+**Solved variant:** With α=0.8 the trace becomes 0.8 then 0.64. With α=0.96 it becomes 0.96 then 0.9216. Retention rises sharply, but α near 1 also slows forgetting of stale information.
 
-Correct procedure: write values, apply the formula in order, check units/shapes, then compare output. A 20% increase implies a linear effect only when the formula is locally linear.
-
-</details>
-
-## Exercise 3 — Decide
-
-Propose one case where this mechanism is useful and one where its trade-off is unacceptable. Cite the evidence missing before a product decision.
-
-<details><summary>Solution</summary>
-
-The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable. Decision requires at least quality evaluation, memory/latency profiling on target hardware, and a primary source for any named specification.
+Without decay, old associations occupy capacity and may contaminate the present. Forgetting can be a feature, not a defect. Coefficient α_t between 0 and 1 shrinks state before a new write. Near 1 retains; near 0 erases quickly. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
 
 </details>
 
-## Verification procedure
+### Rubric Exercise 1 — /10
 
-Before concluding, record shapes or units, the value before intervention, the changed variable, the value after intervention, and the experiment boundary. This trace lets another person reproduce the calculation and challenge an overbroad interpretation.
+| Criterion | Points |
+|---|---:|
+| Explicit data and shapes | 2 |
+| Traceable calculation | 3 |
+| Prediction before variation | 2 |
+| Interpretation and check | 2 |
+| Named limitation | 1 |
 
-## Challenge — Contradiction
+## Exercise 2 — Diagnose a seductive explanation — Write gate
 
-A colleague claims: “this mechanism proves infinite lossless context.” Write four sentences: state, evidence, boundary, next experiment.
+A colleague claims: « Write gate proves the system will be accurate, fast, and stable in every context. »
 
-<details><summary>Possible solution</summary>
+1. Separate mechanism, assumption, observation, and conclusion.
+2. Name two correct lesson elements and two unsupported extrapolations.
+3. Propose a bounded experiment with controlled variable, metric, and stop threshold.
+4. Rewrite the claim as one defensible sentence.
 
-State or cache has a defined size and rule. The mechanism shows how information is written and read, not perfect preservation. The observed limitation is: The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable. The next proof is a controlled retrieval test with increasing length and interference.
+<details><summary>Reasoned solution</summary>
+
+β_t controls delta correction intensity. The model can ignore a redundant observation or strongly write an important change. Key normalization, bounded gates, and operation order affect numerical stability. Details are architectural, not decorative. The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
+
+The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.
 
 </details>
 
-## Rubric and extension
+### Rubric Exercise 2 — /10
 
-- 1 point — correct causal chain
-- 1 point — reproducible calculation or shapes
-- 1 point — explicitly named limitation
-- 1 point — concrete next evidence
+2 points per element: separation, lesson grounding, extrapolations, protocol, and rewrite.
 
-Extension: compare this mechanism with an alternative from the previous session while holding task, length, and hardware fixed. Produce a table covering quality, memory, latency, and evidence risk.
+## Exercise 3 — Architecture decision and transfer — Effective capacity
+
+You must reproduce the worked case “With α=0.8, a trace of value 1 becomes 0.8 then 0.64 without new writes. Correction β=0.5 then adds only half the observed error.” under two conditions. Option A uses the full chain through “Effective capacity.” Option B is a transparent baseline that retains “Why forget,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:
+
+- the workload and dominant constraint;
+- each option’s mechanism, without slogans;
+- one quality, memory, or latency prediction;
+- one case where your preferred procedure loses;
+- an A/B protocol, metrics, and rollback threshold;
+- a bounded verdict: choose, defer, or reject.
+
+<details><summary>Elements of a strong solution</summary>
+
+Physical S size is fixed, but useful duration depends on forgetting and key separation. Half-life describes memory better than an “infinite context” slogan. Both families maintain recurrent state and use input-dependent controls. They do not necessarily share the same equation or associative interpretation. Established mechanisms; numerical simplifications are pedagogical.
+
+A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.
+
+</details>
+
+### Rubric Exercise 3 — /15
+
+| Criterion | Points |
+|---|---:|
+| Framing and baseline | 3 |
+| Compared causal chains | 4 |
+| Protocol and metrics | 4 |
+| Rollback threshold | 2 |
+| Bounded verdict | 2 |
+
+## Extension
+
+Repeat Exercise 3 after reversing the dominant constraint. If you optimized memory, impose a strict quality floor; if you optimized fidelity, halve the memory budget. Identify the first part of the verdict that changes and the evidence required.
+
+## Review before submission
+
+Review the packet as if another group had to reproduce it without speaking to you. Are all starting values or assumptions present? Are shapes or roles stated before operations? Does the prediction truly precede the observation? Is the result translated into behavior rather than left as an isolated number? Did you test a boundary value and identify a stop condition? Does the procedure or architecture choice retain a measurable baseline and a rollback threshold set before the test? Finally, highlight one sentence that states what is established, one that remains a hypothesis, and one measurement that could change your verdict. If any element is missing, the work is not reproducible.
+
+## Reference appendix for correction
+
+# Chapter 11 — Forgetting: Gated DeltaNet and the Mamba connection
+
+### 11.1 Why forgetting helps
+
+**Goal:** prevent old information from occupying memory forever. A gate is a learned number, often between 0 and 1, that controls how much information passes.
+
+**Intuition:** A whiteboard is useful because we can partly erase outdated notes before writing new ones.
+
+**Step by step**
+
+- Apply broad decay: S ← αS, where α is near 1 to remember and near 0 to forget strongly.
+
+- Apply the targeted delta correction for the current key.
+
+- Use β to control write strength.
+
+**Worked example:** if S contains 10 and α=0.8, decay leaves 8 before the new write. Repeating 0.8 decay gives 10, 8, 6.4, 5.12… Old influence fades smoothly.
+
+**Why it matters:** Forgetting is selective resource management. It can improve effective capacity when old details are no longer useful.
+
+**Quick check:** Does α=1 erase memory? Answer: No; it keeps the old state unchanged before the new write.
+
+### 11.2 Connection to Mamba
+
+**Goal:** place gated recurrent memory in a broader family. Mamba is a selective state-space model: it carries a fixed-size state through sequence time and lets input-dependent controls decide what to retain and inject.
+
+**Intuition:** Both systems resemble a running scientific experiment: keep a state, decay or transform it, add new evidence, and produce an output.
+
+**Step by step**
+
+- Shared theme: recurrent fixed-size state.
+
+- Shared theme: learned, input-dependent gates.
+
+- Important difference: Delta-style memory explicitly uses key-value association and correction; Mamba is usually written with state-space equations.
+
+**Worked example:** The connection is conceptual, not an assertion that the two architectures are identical.
+
+**Why it matters:** Recognizing families helps us compare design choices without collapsing distinct mechanisms into one name.
+
+**Quick check:** What is the shared central idea? Answer: a learned fixed-size state updated as the sequence advances.
+
+## Sources and evidence boundary
+
+- Owner-supplied bilingual course packet, Chapter 11.
+- Vaswani et al., Attention Is All You Need (2017).
+- Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
+
+> **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

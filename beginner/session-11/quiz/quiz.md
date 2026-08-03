@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Quelle affirmation décrit correctement « 1. Un exemple et une cible » ?
+Résolvez la variante du cas guidé : Remplacez l’entrée 2 par 2,4 en gardant le poids 0,4 et la cible 1. Prédisez si l’erreur augmente ou diminue, puis recalculez prédiction et erreur avant toute mise à jour.
 
-- A. Un exemple montre une entrée et la réponse attendue. Pour « le ciel est… », la cible peut être « bleu ». La cible ne donne pas une règle magique : elle fournit un signal de comparaison.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. La prédiction devient 0,4×2,4=0,96 et l’erreur cible−prédiction passe de 0,20 à 0,04. L’ajustement garde la même direction, mais son amplitude doit diminuer car le modèle est déjà plus proche de la cible.
+- B. Avec poids 0,4, entrée 2 et cible 1 : prédiction 0,8, erreur 0,2. Avec un taux de 0,1, le poids augmente légèrement. Le laboratoire montre que la nouvelle prédiction se rapproche de 1.
+- C. Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.
+- D. Le modèle utilise ses paramètres actuels pour proposer une réponse. Au début, sa prédiction peut être mauvaise parce que ses réglages ne capturent pas encore le motif.
 
-**Réponse : A.** Un exemple montre une entrée et la réponse attendue. Pour « le ciel est… », la cible peut être « bleu ». La cible ne donne pas une règle magique : elle fournit un signal de comparaison.
+**Réponse: A.** La prédiction devient 0,4×2,4=0,96 et l’erreur cible−prédiction passe de 0,20 à 0,04. L’ajustement garde la même direction, mais son amplitude doit diminuer car le modèle est déjà plus proche de la cible. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.
 
 ---
 
 ### Question 2
 
-Quelle affirmation décrit correctement « 2. La prédiction » ?
+Quel ordre causal relie correctement les trois premières étapes de « Comment un modèle apprend à partir d’exemples » ?
 
-- A. Le modèle utilise ses paramètres actuels pour proposer une réponse. Au début, sa prédiction peut être mauvaise parce que ses réglages ne capturent pas encore le motif.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Mesurer l’erreur → La prédiction → Un exemple et une cible
+- B. Un exemple et une cible → La prédiction → Mesurer l’erreur
+- C. La prédiction → Un exemple et une cible → Mesurer l’erreur
+- D. Un exemple et une cible → Mesurer l’erreur → La prédiction
 
-**Réponse : A.** Le modèle utilise ses paramètres actuels pour proposer une réponse. Au début, sa prédiction peut être mauvaise parce que ses réglages ne capturent pas encore le motif.
+**Réponse: B.** Un exemple et une cible → La prédiction → Mesurer l’erreur La chaîne suit la progression enseignée; inverser les étapes fait utiliser une représentation ou un état avant sa production.
 
 ---
 
 ### Question 3
 
-Quelle affirmation décrit correctement « 3. Mesurer l’erreur » ?
+Si « Mesurer l’erreur » est retiré, quelle méthode de diagnostic est défendable ?
 
-- A. Une fonction de perte transforme l’écart entre prédiction et cible en un nombre. Une perte plus petite signifie ici une meilleure prédiction, pas une garantie de vérité générale.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Changer aussi les données pour amplifier la différence.
+- B. Observer uniquement la dernière sortie et inventer la cause.
+- C. Conserver la même entrée, prédire la première sortie dépendante de « Mesurer l’erreur », puis comparer la trace avant/après.
+- D. Conclure que le système entier échoue avant toute mesure.
 
-**Réponse : A.** Une fonction de perte transforme l’écart entre prédiction et cible en un nombre. Une perte plus petite signifie ici une meilleure prédiction, pas une garantie de vérité générale.
+**Réponse: C.** Conserver la même entrée, prédire la première sortie dépendante de « Mesurer l’erreur », puis comparer la trace avant/après. Une seule intervention et une prédiction préalable permettent d’attribuer l’écart au mécanisme retiré.
 
 ---
 
 ### Question 4
 
-Quelle affirmation décrit correctement « 4. Ajuster un paramètre » ?
+Quel verdict respecte la frontière de validité de cette session ?
 
-- A. Un paramètre est un réglage numérique appris. Nous le déplaçons légèrement dans une direction qui réduit l’erreur. Le pas doit rester assez petit pour apprendre sans dépasser la bonne zone.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Le mécanisme garantit exactitude, vitesse et stabilité pour toute charge.
+- B. Un exemple réussi prouve la supériorité de l’architecture complète.
+- C. Le nom du mécanisme suffit pour choisir la production.
+- D. Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.
 
-**Réponse : A.** Un paramètre est un réglage numérique appris. Nous le déplaçons légèrement dans une direction qui réduit l’erreur. Le pas doit rester assez petit pour apprendre sans dépasser la bonne zone.
+**Réponse: D.** Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.
 
 ---
 
 ### Question 5
 
-Quelle affirmation décrit correctement « 5. Répéter sur beaucoup d’exemples » ?
+Quelle preuve répond le mieux au statut annoncé pour « Comment un modèle apprend à partir d’exemples » ?
 
-- A. Un seul exemple ne suffit pas. La pré-formation répète la boucle sur d’immenses collections, avec des lots variés, afin que les paramètres capturent des régularités réutilisables.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Mécanismes établis; les simplifications numériques sont pédagogiques.
+- B. La route charge sans erreur.
+- C. Tous les apprenants ont ouvert le fichier.
+- D. Le même résultat est supposé sur tout matériel.
 
-**Réponse : A.** Un seul exemple ne suffit pas. La pré-formation répète la boucle sur d’immenses collections, avec des lots variés, afin que les paramètres capturent des régularités réutilisables.
+**Réponse: A.** Mécanismes établis; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 
 ### Question 6
 
-Quelle affirmation décrit correctement « 6. Entraînement ≠ conversation » ?
+Quand faut-il préférer une référence plus simple à « Répéter sur beaucoup d’exemples » ?
 
-- A. Pendant une conversation, le modèle applique les paramètres déjà appris. Le contexte du chat influence la réponse courante, mais ne réécrit normalement pas les poids du modèle.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Jamais : le mécanisme le plus récent gagne par défaut.
+- B. Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité.
+- C. Dès qu’une seule métrique mémoire baisse, quelle que soit la qualité.
+- D. Dès que le diagramme contient moins de composants.
 
-**Réponse : A.** Pendant une conversation, le modèle applique les paramètres déjà appris. Le contexte du chat influence la réponse courante, mais ne réécrit normalement pas les poids du modèle. Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.
+**Réponse: B.** Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité. Le choix dépend d’un compromis mesuré sur la charge réelle, pas de la nouveauté ni d’une métrique isolée.
 
 ---
 
 ### Question 7
 
-Quelle conclusion respecte la limite de cette session ?
+Un apprenant obtient le bon résultat mais ne peut pas expliquer « La prédiction ». Quelle reprise est la plus utile ?
 
-- A. Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.
-- B. Le mécanisme garantit un contexte infini, exact et gratuit.
-- C. Le schéma suffit à prouver la valeur utilisateur.
-- D. Toute implémentation portant le même nom a les mêmes performances.
+- A. Valider la réponse puisque le nombre final est correct.
+- B. Donner le résultat final une seconde fois.
+- C. Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin.
+- D. Changer plusieurs variables et demander une intuition.
 
-**Réponse : A.** Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.
+**Réponse: C.** Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin. La reprise cible la première rupture causale et exige ensuite un transfert, au lieu de récompenser un résultat deviné.
 
 ---
 
 ### Question 8
 
-Quel exemple est réellement calculé ou tracé dans cette session ?
+Quel livrable démontre réellement l’objectif « Exécuter une mise à jour numérique simple. » ?
 
-- A. Avec poids 0,4, entrée 2 et cible 1 : prédiction 0,8, erreur 0,2. Avec un taux de 0,1, le poids augmente légèrement. Le laboratoire montre que la nouvelle prédiction se rapproche de 1.
-- B. Une promesse de benchmark sans matériel ni protocole.
-- C. Une affirmation produit sans source primaire.
-- D. Une analogie sans variables ni résultat observable.
+- A. Une liste de termes sans relation causale.
+- B. Une capture d’écran sans valeurs ni interprétation.
+- C. Une affirmation confiante sans référence ni seuil.
+- D. Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience.
 
-**Réponse : A.** Avec poids 0,4, entrée 2 et cible 1 : prédiction 0,8, erreur 0,2. Avec un taux de 0,1, le poids augmente légèrement. Le laboratoire montre que la nouvelle prédiction se rapproche de 1.
+**Réponse: D.** Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience. Le livrable correct rend le raisonnement reproductible et le verdict révisable par une mesure future.

@@ -1,54 +1,171 @@
 # Exercises with solutions — Linear attention and fixed-size matrix memory
 
-## Exercise 1 — Trace
+**General instruction:** every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.
 
-Reproduce this mechanism, name each state, and verify shapes: `q·k=Σqᵢkᵢ`.
+> **Starting data:** With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.
+>
+> **Boundary to retain:** Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
 
-<details><summary>Solution</summary>
+## Exercise 1 — Calculated trace — Matrix foundations
 
-A vector is an ordered list; a matrix organizes rows and columns. Dimensions determine valid multiplications. A dot product summarizes vector alignment in one number. It compares a query and a key.
+Reproduce and annotate the chain `q·k=Σqᵢkᵢ`. For write k=[1,0], replace v=[2,3] with v=[2.4,3]. Recompute S and then read with q=[1,0].
 
-</details>
+**Deliverable:** a data → operation → result → interpretation table, plus two sentences about the changed value.
 
-## Exercise 2 — Compute
+<details><summary>Worked solution</summary>
 
-With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory. Redo the calculation after increasing the controllable variable by 20%; explain the direction of change.
+With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.
 
-<details><summary>Solution</summary>
+**Solved variant:** S becomes [[2.4,3],[0,0]] and qᵀS reads [2.4,3]. Only the first coordinate of the written value changes; selection through k and q is unchanged.
 
-Correct procedure: write values, apply the formula in order, check units/shapes, then compare output. A 20% increase implies a linear effect only when the formula is locally linear.
-
-</details>
-
-## Exercise 3 — Decide
-
-Propose one case where this mechanism is useful and one where its trade-off is unacceptable. Cite the evidence missing before a product decision.
-
-<details><summary>Solution</summary>
-
-Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded. Decision requires at least quality evaluation, memory/latency profiling on target hardware, and a primary source for any named specification.
+A vector is an ordered list; a matrix organizes rows and columns. Dimensions determine valid multiplications. A dot product summarizes vector alignment in one number. It compares a query and a key. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
 
 </details>
 
-## Verification procedure
+### Rubric Exercise 1 — /10
 
-Before concluding, record shapes or units, the value before intervention, the changed variable, the value after intervention, and the experiment boundary. This trace lets another person reproduce the calculation and challenge an overbroad interpretation.
+| Criterion | Points |
+|---|---:|
+| Explicit data and shapes | 2 |
+| Traceable calculation | 3 |
+| Prediction before variation | 2 |
+| Interpretation and check | 2 |
+| Named limitation | 1 |
 
-## Challenge — Contradiction
+## Exercise 2 — Diagnose a seductive explanation — Outer product
 
-A colleague claims: “this mechanism proves infinite lossless context.” Write four sentences: state, evidence, boundary, next experiment.
+A colleague claims: « Outer product proves the system will be accurate, fast, and stable in every context. »
 
-<details><summary>Possible solution</summary>
+1. Separate mechanism, assumption, observation, and conclusion.
+2. Name two correct lesson elements and two unsupported extrapolations.
+3. Propose a bounded experiment with controlled variable, metric, and stop threshold.
+4. Rewrite the claim as one defensible sentence.
 
-State or cache has a defined size and rule. The mechanism shows how information is written and read, not perfect preservation. The observed limitation is: Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded. The next proof is a controlled retrieval test with increasing length and interference.
+<details><summary>Reasoned solution</summary>
+
+Outer product k vᵀ produces a matrix: an associative write linking key and value directions. A query reads memory through qᵀS. Unlike KV cache, stored rows do not grow with every token. Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
+
+The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.
 
 </details>
 
-## Rubric and extension
+### Rubric Exercise 2 — /10
 
-- 1 point — correct causal chain
-- 1 point — reproducible calculation or shapes
-- 1 point — explicitly named limitation
-- 1 point — concrete next evidence
+2 points per element: separation, lesson grounding, extrapolations, protocol, and rewrite.
 
-Extension: compare this mechanism with an alternative from the previous session while holding task, length, and hardware fixed. Produce a table covering quality, memory, latency, and evidence risk.
+## Exercise 3 — Architecture decision and transfer — Fixed memory
+
+You must reproduce the worked case “With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.” under two conditions. Option A uses the full chain through “Fixed memory.” Option B is a transparent baseline that retains “Matrix foundations,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:
+
+- the workload and dominant constraint;
+- each option’s mechanism, without slogans;
+- one quality, memory, or latency prediction;
+- one case where your preferred procedure loses;
+- an A/B protocol, metrics, and rollback threshold;
+- a bounded verdict: choose, defer, or reject.
+
+<details><summary>Elements of a strong solution</summary>
+
+S size depends on chosen dimensions, not directly on sequence length. This compression trades an exact trace for a superposed summary. Similar keys write in similar directions. Their values mix; a read may retrieve an unwanted combination. Established mechanisms; numerical simplifications are pedagogical.
+
+A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.
+
+</details>
+
+### Rubric Exercise 3 — /15
+
+| Criterion | Points |
+|---|---:|
+| Framing and baseline | 3 |
+| Compared causal chains | 4 |
+| Protocol and metrics | 4 |
+| Rollback threshold | 2 |
+| Bounded verdict | 2 |
+
+## Extension
+
+Repeat Exercise 3 after reversing the dominant constraint. If you optimized memory, impose a strict quality floor; if you optimized fidelity, halve the memory budget. Identify the first part of the verdict that changes and the evidence required.
+
+## Review before submission
+
+Review the packet as if another group had to reproduce it without speaking to you. Are all starting values or assumptions present? Are shapes or roles stated before operations? Does the prediction truly precede the observation? Is the result translated into behavior rather than left as an isolated number? Did you test a boundary value and identify a stop condition? Does the procedure or architecture choice retain a measurable baseline and a rollback threshold set before the test? Finally, highlight one sentence that states what is established, one that remains a hypothesis, and one measurement that could change your verdict. If any element is missing, the work is not reproducible.
+
+## Reference appendix for correction
+
+# Chapter 8 — Linear attention and fixed-size matrix memory
+
+### 8.0 Matrix foundations from zero
+
+**Goal:** understand the small pieces of mathematics used from this chapter onward. A scalar is one number, such as 3. A vector is an ordered list, such as [2, 5]. A matrix is a rectangular grid of numbers. Its shape is written rows × columns.
+
+**Intuition:** Think of a vector as one student’s report card and a matrix as the whole class register. Rows can represent students; columns can represent subjects.
+
+**Step by step**
+
+- A = [[1, 2, 3], [4, 5, 6]] has 2 rows and 3 columns, so its shape is 2 × 3.
+
+- The transpose swaps rows and columns: transpose([2, 5]) turns a row into a column.
+
+- A dot product multiplies matching entries and adds them: [2, 3] · [4, 5] = 2×4 + 3×5 = 23.
+
+- An outer product makes a grid: column [2, 3] × row [4, 5] = [[8, 10], [12, 15]].
+
+- Matrix multiplication is repeated dot products. Shapes must connect: (2 × 3)(3 × 4) gives (2 × 4).
+
+**Worked example:** x = [2, 1] and W = [[3, 0], [4, 5]]. Then xW = [2×3 + 1×4, 2×0 + 1×5] = [10, 5]. The matrix mixed the two input coordinates into two new coordinates.
+
+**Why it matters:** These operations are the grammar of neural networks. We will always state what a matrix stores and check its shape.
+
+**Quick check:** What is the shape of a grid with 4 rows and 7 columns? Answer: 4 × 7.
+
+### 8.1 From a growing notebook to a fixed-size summary
+
+**Goal:** see why ordinary attention becomes expensive. Exact causal attention keeps a key and value for every earlier token. During generation, the key-value cache therefore grows with the conversation.
+
+**Intuition:** Exact attention is like keeping every receipt. Linear attention tries to maintain one running accounting table instead.
+
+**Step by step**
+
+- Transform each key k with a feature map φ(k). A feature map simply changes coordinates before comparison.
+
+- Write the key-value association into a state matrix S using an outer product: S ← S + φ(k) vᵀ.
+
+- Read with a query q: output ≈ φ(q)ᵀS. A normalization term may also be used.
+
+- The dimensions of S depend on representation width, not on the number of tokens.
+
+**Worked example:** start with S = [[0,0],[0,0]]. Let k = [1,0] and v = [3,4]. The outer product is [[3,4],[0,0]], so the new S is [[3,4],[0,0]]. Query q = [1,0] reads qᵀS = [3,4]. Query [0,1] reads [0,0].
+
+**Why it matters:** The memory remains the same size even after many tokens. This can reduce memory growth and make recurrent decoding efficient.
+
+**Quick check:** Does fixed-size memory mean unlimited perfect memory? Answer: No. Many associations must share the same limited grid.
+
+### 8.2 Interference
+
+**Goal:** understand the main weakness of simple additive memory. If two keys point in similar directions, their writes overlap inside S. A later query may retrieve a mixture.
+
+**Intuition:** Imagine writing several answers in the same small square of a whiteboard. The ink overlaps.
+
+**Step by step**
+
+- Write k₁ = [1,0], v₁ = [1,0].
+
+- Write k₂ = [1,1], v₂ = [0,1].
+
+- The state becomes [[1,1],[0,1]].
+
+- Reading with q = [1,0] returns [1,1], not the original [1,0]. The second write leaked into the first read.
+
+**Worked example:** This toy example shows cross-talk. Real models use learned projections, gates, normalization and correction rules, but finite memory still creates trade-offs.
+
+**Why it matters:** We need a write rule that can correct what a key currently remembers instead of only adding forever.
+
+**Quick check:** Why can two memories interfere? Answer: Their key directions are not perfectly separate, so their matrix writes overlap.
+
+## Sources and evidence boundary
+
+- Owner-supplied bilingual course packet, Chapter 8.
+- Vaswani et al., Attention Is All You Need (2017).
+- Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
+
+> **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

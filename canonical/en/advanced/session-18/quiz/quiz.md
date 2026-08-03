@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Which statement correctly describes “1. Standard KV cache”?
+Solve the worked-case variant: Double context length from 4,096 to 8,192 tokens while keeping 32 layers, 8 KV heads, d_head=128, and BF16. Recompute the simplified raw cache.
 
-- A. Each past token retains keys and values per layer. Retrieval is faithful to stored representations, but memory grows with sequence length.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. With 32 layers, 8 KV heads, d_head=128, BF16, and 4,096 tokens, simplified raw cache is 4,096×32×2×8×128×2 bytes ≈ 1 GiB. Quartering latent width reduces the per-token term, not linear growth.
+- B. Cache grows from 536,870,912 bytes (512 MiB) to 1,073,741,824 bytes (1 GiB). Growth is linear in token count; MLA or recurrent state can reduce different dimensions but also changes fidelity or retrieval behavior.
+- C. Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint.
+- D. A matrix state summarizes the past in size independent of token count. It pays for stability with compression and interference.
 
-**Answer : A.** Each past token retains keys and values per layer. Retrieval is faithful to stored representations, but memory grows with sequence length.
+**Answer: B.** Cache grows from 536,870,912 bytes (512 MiB) to 1,073,741,824 bytes (1 GiB). Growth is linear in token count; MLA or recurrent state can reduce different dimensions but also changes fidelity or retrieval behavior. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 
 ---
 
 ### Question 2
 
-Which statement correctly describes “2. Fixed recurrent state”?
+Which causal order correctly connects the first three stages of “KV cache, recurrent memory, MLA, and low rank”?
 
-- A. A matrix state summarizes the past in size independent of token count. It pays for stability with compression and interference.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. MLA → Fixed recurrent state → Standard KV cache
+- B. Fixed recurrent state → Standard KV cache → MLA
+- C. Standard KV cache → Fixed recurrent state → MLA
+- D. Standard KV cache → MLA → Fixed recurrent state
 
-**Answer : A.** A matrix state summarizes the past in size independent of token count. It pays for stability with compression and interference.
+**Answer: C.** Standard KV cache → Fixed recurrent state → MLA The chain follows the taught progression; reversing stages consumes a representation or state before it is produced.
 
 ---
 
 ### Question 3
 
-Which statement correctly describes “3. MLA”?
+If “MLA” is removed, which diagnostic method is defensible?
 
-- A. Multi-head Latent Attention compresses each token’s K/V information into a latent representation, then reconstructs useful projections. Cache remains per-token but narrower.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Keep the same input, predict the first output that depends on “MLA,” then compare the before/after trace.
+- B. Also change the data to amplify the difference.
+- C. Observe only the final output and invent the cause.
+- D. Conclude that the whole system fails before measuring.
 
-**Answer : A.** Multi-head Latent Attention compresses each token’s K/V information into a latent representation, then reconstructs useful projections. Cache remains per-token but narrower.
+**Answer: A.** Keep the same input, predict the first output that depends on “MLA,” then compare the before/after trace. One intervention and a prior prediction make the delta attributable to the removed mechanism.
 
 ---
 
 ### Question 4
 
-Which statement correctly describes “4. Low-rank factorization”?
+Which verdict respects this session’s validity boundary?
 
-- A. A large projection can be factored through bottleneck r. Cost decreases when r is well below original dimensions.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. The mechanism guarantees accuracy, speed, and stability for every workload.
+- B. One successful example proves the whole architecture is superior.
+- C. The mechanism name alone is enough for a production choice.
+- D. Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint.
 
-**Answer : A.** A large projection can be factored through bottleneck r. Cost decreases when r is well below original dimensions.
+**Answer: D.** Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint. The correct answer bounds the conclusion; the others turn a local relation into a global guarantee.
 
 ---
 
 ### Question 5
 
-Which statement correctly describes “5. MLA is not fixed memory”?
+Which evidence best matches the stated status of “KV cache, recurrent memory, MLA, and low rank”?
 
-- A. MLA compresses each cache entry; it does not necessarily merge all tokens into one state. Length therefore still matters.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. The route loads without an error.
+- B. Mixed: established mechanisms + source-reported Kimi K3-style choices.
+- C. Every learner opened the file.
+- D. The same result is assumed on every hardware target.
 
-**Answer : A.** MLA compresses each cache entry; it does not necessarily merge all tokens into one state. Length therefore still matters.
+**Answer: B.** Mixed: established mechanisms + source-reported Kimi K3-style choices. Product or mechanism evidence must remain attributed and measured; availability and completion do not prove value.
 
 ---
 
 ### Question 6
 
-Which statement correctly describes “6. Low rank is not LoRA”?
+When should a simpler baseline be preferred to “MLA is not fixed memory”?
 
-- A. LoRA adds trainable low-rank matrices to adapt often-frozen weights. Architectural factorization is part of the model’s normal path.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Never: the newest mechanism wins by default.
+- B. As soon as one memory metric falls, regardless of quality.
+- C. When a controlled test shows equivalent quality with lower memory, latency, or complexity.
+- D. As soon as the diagram contains fewer components.
 
-**Answer : A.** LoRA adds trainable low-rank matrices to adapt often-frozen weights. Architectural factorization is part of the model’s normal path. Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint.
+**Answer: C.** When a controlled test shows equivalent quality with lower memory, latency, or complexity. The choice depends on a measured trade-off on the real workload, not novelty or one isolated metric.
 
 ---
 
 ### Question 7
 
-Which conclusion respects this session’s limitation?
+A learner gets the right result but cannot explain “Fixed recurrent state.” Which remediation is most useful?
 
-- A. Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint.
-- B. The mechanism guarantees infinite, exact, free context.
-- C. The diagram alone proves user value.
-- D. Every implementation with the same name has identical performance.
+- A. Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case.
+- B. Accept the answer because the final number is correct.
+- C. Provide the final result a second time.
+- D. Change several variables and ask for an intuition.
 
-**Answer : A.** Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint.
+**Answer: A.** Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case. The remediation targets the first causal break and then requires transfer instead of rewarding a guessed result.
 
 ---
 
 ### Question 8
 
-Which example is actually calculated or traced in this session?
+Which submission actually demonstrates the outcome “Distinguish architectural low rank from LoRA.”?
 
-- A. With 32 layers, 8 KV heads, d_head=128, BF16, and 4,096 tokens, simplified raw cache is 4,096×32×2×8×128×2 bytes ≈ 1 GiB. Quartering latent width reduces the per-token term, not linear growth.
-- B. A benchmark promise without hardware or protocol.
-- C. A product claim without a primary source.
-- D. An analogy without variables or an observable result.
+- A. A list of terms without causal relations.
+- B. A screenshot without values or interpretation.
+- C. A confident claim without a baseline or threshold.
+- D. A trace with starting data, transformations, observed result, boundary, and next experiment.
 
-**Answer : A.** With 32 layers, 8 KV heads, d_head=128, BF16, and 4,096 tokens, simplified raw cache is 4,096×32×2×8×128×2 bytes ≈ 1 GiB. Quartering latent width reduces the per-token term, not linear growth.
+**Answer: D.** A trace with starting data, transformations, observed result, boundary, and next experiment. The correct submission makes the reasoning reproducible and the verdict revisable by future measurement.

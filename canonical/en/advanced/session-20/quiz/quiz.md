@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Which statement correctly describes “1. Residual connection”?
+Solve the worked-case variant: Increase the third checkpoint score from 2 to 2.4 in [0,1,2]. Recompute depth-softmax weights.
 
-- A. A layer produces transformation F(x_l) added to the existing stream. Identity path helps signal propagation and deep training.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.
+- B. AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
+- C. After many additions, useful information from an old layer remains present but mixed with many later transformations.
+- D. Weights move from about [0.090,0.245,0.665] to [0.068,0.184,0.748]. Retrieval concentrates more on the third checkpoint while retaining nonzero contributions from the other two.
 
-**Answer : A.** A layer produces transformation F(x_l) added to the existing stream. Identity path helps signal propagation and deep training.
+**Answer: D.** Weights move from about [0.090,0.245,0.665] to [0.068,0.184,0.748]. Retrieval concentrates more on the third checkpoint while retaining nonzero contributions from the other two. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 
 ---
 
 ### Question 2
 
-Which statement correctly describes “2. Dilution”?
+Which causal order correctly connects the first three stages of “Residual streams and attention over depth”?
 
-- A. After many additions, useful information from an old layer remains present but mixed with many later transformations.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Residual connection → Dilution → Depth states
+- B. Depth states → Dilution → Residual connection
+- C. Dilution → Residual connection → Depth states
+- D. Residual connection → Depth states → Dilution
 
-**Answer : A.** After many additions, useful information from an old layer remains present but mixed with many later transformations.
+**Answer: A.** Residual connection → Dilution → Depth states The chain follows the taught progression; reversing stages consumes a representation or state before it is produced.
 
 ---
 
 ### Question 3
 
-Which statement correctly describes “3. Depth states”?
+If “Depth states” is removed, which diagnostic method is defensible?
 
-- A. Retaining selected x_j provides retrieval points along depth, analogous to informational checkpoints.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Also change the data to amplify the difference.
+- B. Keep the same input, predict the first output that depends on “Depth states,” then compare the before/after trace.
+- C. Observe only the final output and invent the cause.
+- D. Conclude that the whole system fails before measuring.
 
-**Answer : A.** Retaining selected x_j provides retrieval points along depth, analogous to informational checkpoints.
+**Answer: B.** Keep the same input, predict the first output that depends on “Depth states,” then compare the before/after trace. One intervention and a prior prediction make the delta attributable to the removed mechanism.
 
 ---
 
 ### Question 4
 
-Which statement correctly describes “4. Depth scores”?
+Which verdict respects this session’s validity boundary?
 
-- A. A current-layer query can score earlier states, normalize scores, and mix corresponding values.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. The mechanism guarantees accuracy, speed, and stability for every workload.
+- B. One successful example proves the whole architecture is superior.
+- C. AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
+- D. The mechanism name alone is enough for a production choice.
 
-**Answer : A.** A current-layer query can score earlier states, normalize scores, and mix corresponding values.
+**Answer: C.** AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source. The correct answer bounds the conclusion; the others turn a local relation into a global guarantee.
 
 ---
 
 ### Question 5
 
-Which statement correctly describes “5. Blocking”?
+Which evidence best matches the stated status of “Residual streams and attention over depth”?
 
-- A. Storing every layer is expensive. Grouping layers into blocks reduces checkpoints but makes retrieval coarser.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. The route loads without an error.
+- B. Every learner opened the file.
+- C. The same result is assumed on every hardware target.
+- D. Mixed: established mechanisms + source-reported Kimi K3-style choices.
 
-**Answer : A.** Storing every layer is expensive. Grouping layers into blocks reduces checkpoints but makes retrieval coarser.
+**Answer: D.** Mixed: established mechanisms + source-reported Kimi K3-style choices. Product or mechanism evidence must remain attributed and measured; availability and completion do not prove value.
 
 ---
 
 ### Question 6
 
-Which statement correctly describes “6. What this does not prove”?
+When should a simpler baseline be preferred to “Blocking”?
 
-- A. High weight on a layer indicates influence in this module, not a complete explanation of model reasoning.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Never: the newest mechanism wins by default.
+- B. When a controlled test shows equivalent quality with lower memory, latency, or complexity.
+- C. As soon as one memory metric falls, regardless of quality.
+- D. As soon as the diagram contains fewer components.
 
-**Answer : A.** High weight on a layer indicates influence in this module, not a complete explanation of model reasoning. AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
+**Answer: B.** When a controlled test shows equivalent quality with lower memory, latency, or complexity. The choice depends on a measured trade-off on the real workload, not novelty or one isolated metric.
 
 ---
 
 ### Question 7
 
-Which conclusion respects this session’s limitation?
+A learner gets the right result but cannot explain “Dilution.” Which remediation is most useful?
 
-- A. AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
-- B. The mechanism guarantees infinite, exact, free context.
-- C. The diagram alone proves user value.
-- D. Every implementation with the same name has identical performance.
+- A. Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case.
+- B. Accept the answer because the final number is correct.
+- C. Provide the final result a second time.
+- D. Change several variables and ask for an intuition.
 
-**Answer : A.** AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
+**Answer: A.** Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case. The remediation targets the first causal break and then requires transfer instead of rewarding a guessed result.
 
 ---
 
 ### Question 8
 
-Which example is actually calculated or traced in this session?
+Which submission actually demonstrates the outcome “Evaluate storage cost.”?
 
-- A. Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.
-- B. A benchmark promise without hardware or protocol.
-- C. A product claim without a primary source.
-- D. An analogy without variables or an observable result.
+- A. A list of terms without causal relations.
+- B. A screenshot without values or interpretation.
+- C. A trace with starting data, transformations, observed result, boundary, and next experiment.
+- D. A confident claim without a baseline or threshold.
 
-**Answer : A.** Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.
+**Answer: C.** A trace with starting data, transformations, observed result, boundary, and next experiment. The correct submission makes the reasoning reproducible and the verdict revisable by future measurement.

@@ -1,54 +1,145 @@
 # Exercices corrigés — Kimi Delta Attention : étude de cas bornée
 
-## Exercice 1 — Tracer
+**Consigne générale:** chaque réponse doit montrer les données, la transformation, le résultat, une vérification et une limite. Un nombre seul ou une définition recopiée ne suffit pas.
 
-Reproduisez le mécanisme suivant, nommez chaque état et vérifiez les formes: `input → state → output`.
+> **Données de départ:** Pour une porte vectorielle [0,9;0,2], le premier canal conserve presque toute sa trace tandis que le second oublie rapidement. La même correction delta peut donc avoir des effets temporels différents par canal.
+>
+> **Frontière à conserver:** Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon; elles exigent une publication primaire identifiable.
 
-<details><summary>Solution</summary>
+## Exercice 1 — Trace calculée — Mécanisme établi
 
-Une mémoire delta lit, compare et corrige. Une porte de décroissance contrôle l’héritage de l’état. Ces idées peuvent être étudiées indépendamment d’un produit nommé. Au lieu d’un seul α, un vecteur de portes peut conserver certaines dimensions et en oublier d’autres. Cela augmente la finesse mais aussi la complexité.
+Reproduisez puis commentez la chaîne `input → state → output`. Augmentez le second canal de la porte [0,9;0,2] à [0,9;0,24]. Comparez la trace retenue dans ce canal après un pas, les autres valeurs restant fixes.
 
-</details>
+**Livrable:** un tableau données → opération → résultat → interprétation, plus deux phrases sur la valeur modifiée.
 
-## Exercice 2 — Calculer
+<details><summary>Solution guidée</summary>
 
-Pour une porte vectorielle [0,9;0,2], le premier canal conserve presque toute sa trace tandis que le second oublie rapidement. La même correction delta peut donc avoir des effets temporels différents par canal. Refaites le calcul après avoir augmenté de 20 % la variable contrôlable; expliquez le sens du changement.
+Pour une porte vectorielle [0,9;0,2], le premier canal conserve presque toute sa trace tandis que le second oublie rapidement. La même correction delta peut donc avoir des effets temporels différents par canal.
 
-<details><summary>Solution</summary>
+**Variante résolue:** Pour une trace initiale 1, le second canal retient 0,24 au lieu de 0,20, soit 20 % de plus. Le premier canal reste à 0,9; la porte vectorielle modifie donc la mémoire canal par canal.
 
-La procédure correcte est : écrire les valeurs, appliquer la formule dans l’ordre, contrôler les unités/formes, puis comparer la sortie. Une hausse de 20 % n’implique un effet linéaire que si la formule l’est localement.
-
-</details>
-
-## Exercice 3 — Décider
-
-Proposez un cas où ce mécanisme est utile et un cas où son compromis est inacceptable. Citez la preuve qui manquerait avant une décision produit.
-
-<details><summary>Solution</summary>
-
-Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon; elles exigent une publication primaire identifiable. La décision exige au minimum une évaluation qualité, un profil mémoire/latence sur le matériel cible et une source primaire pour toute spécification nommée.
+Une mémoire delta lit, compare et corrige. Une porte de décroissance contrôle l’héritage de l’état. Ces idées peuvent être étudiées indépendamment d’un produit nommé. Au lieu d’un seul α, un vecteur de portes peut conserver certaines dimensions et en oublier d’autres. Cela augmente la finesse mais aussi la complexité. La vérification minimale consiste à contrôler les dimensions, le signe et l’ordre de grandeur. Si la variation obtenue contredit la prédiction, localiser la première opération qui change de sens au lieu de corriger seulement la dernière ligne.
 
 </details>
 
-## Procédure de vérification
+### Barème Exercice 1 — /10
 
-Avant de conclure, consignez les formes ou unités, la valeur avant intervention, la variable modifiée, la valeur après intervention et la limite de l’expérience. Cette trace permet à une autre personne de reproduire le calcul et de contredire une interprétation trop large.
+| Critère | Points |
+|---|---:|
+| Données et formes explicites | 2 |
+| Calcul traçable | 3 |
+| Prédiction avant variation | 2 |
+| Interprétation et vérification | 2 |
+| Limite nommée | 1 |
 
-## Défi — Contradiction
+## Exercice 2 — Diagnostic d’une explication séduisante — Correction delta
 
-Un collègue affirme : « ce mécanisme prouve un contexte infini et sans perte ». Rédigez une réponse de quatre phrases : état, preuve, frontière, prochaine expérience.
+Un collègue affirme: « Correction delta prouve que le système sera exact, rapide et stable dans tous les contextes. »
 
-<details><summary>Solution possible</summary>
+1. Séparez mécanisme, hypothèse, observation et conclusion.
+2. Citez deux éléments corrects de la leçon et deux extrapolations non justifiées.
+3. Proposez une expérience bornée avec variable contrôlée, métrique et seuil d’arrêt.
+4. Réécrivez l’affirmation en une phrase défendable.
 
-L’état ou le cache a une taille et une règle définies. Le mécanisme montre comment l’information est écrite et lue, pas une conservation parfaite. La limite observée est : Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon; elles exigent une publication primaire identifiable. La prochaine preuve est un test de rappel contrôlé avec longueur et interférence croissantes.
+<details><summary>Solution argumentée</summary>
+
+La cible corrige ce que la mémoire prédit déjà pour la clé courante. La combinaison avec l’oubli évite accumulation brute et inertie totale. Le calcul par blocs vise un préfill parallèle tout en transportant un état fixe entre blocs. C’est une stratégie d’implémentation, pas une preuve de qualité. Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon; elles exigent une publication primaire identifiable.
+
+L’affirmation mélange une relation locale et une garantie globale. Une version défendable décrit seulement le mécanisme observé, les conditions du test et la métrique relevée. Le test doit s’arrêter si les formes deviennent invalides, si la métrique se dégrade au-delà du seuil annoncé ou si une autre variable a changé.
 
 </details>
 
-## Barème et prolongement
+### Barème Exercice 2 — /10
 
-- 1 point — chaîne causale correcte
-- 1 point — calcul ou formes reproductibles
-- 1 point — limite explicitement nommée
-- 1 point — preuve suivante concrète
+2 points par élément : séparation, ancrage dans la leçon, extrapolations, protocole, reformulation.
 
-Prolongement : comparez ce mécanisme à une alternative de la session précédente en gardant fixes la tâche, la longueur et le matériel. Produisez un tableau qualité, mémoire, latence et risque de preuve.
+## Exercice 3 — Décision d’architecture et transfert — Rapporté par la source
+
+Vous devez reproduire le cas guidé « Pour une porte vectorielle [0,9;0,2], le premier canal conserve presque toute sa trace tandis que le second oublie rapidement. La même correction delta peut donc avoir des effets temporels différents par canal. » dans deux conditions. Option A utilise la chaîne complète jusqu’à « Rapporté par la source ». Option B est une référence transparente qui conserve « Mécanisme établi », calcule directement la sortie attendue et n’utilise pas le mécanisme de compression ou d’ajustement étudié. Construisez une fiche de décision comportant:
+
+- la charge et la contrainte dominante;
+- le mécanisme de chaque option, sans slogan;
+- une prédiction qualité, mémoire ou latence;
+- un cas où votre procédure préférée perd;
+- un protocole A/B, métriques et seuil de retour arrière;
+- un verdict borné : choisir, différer ou refuser.
+
+<details><summary>Éléments d’une bonne solution</summary>
+
+Le document fourni attribue cette combinaison à une architecture Kimi K3-style. Sans source primaire attachée, les comptes de couches, ratios et performances restent « rapportés par la source ». Séparer : équation générale vérifiable, choix d’implémentation rapporté, et résultat expérimental. Une affirmation plus précise exige une preuve plus précise. Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source.
+
+Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.
+
+</details>
+
+### Barème Exercice 3 — /15
+
+| Critère | Points |
+|---|---:|
+| Cadrage et référence | 3 |
+| Chaînes causales comparées | 4 |
+| Protocole et métriques | 4 |
+| Seuil de retour arrière | 2 |
+| Verdict borné | 2 |
+
+## Prolongement
+
+Refaites l’exercice 3 en inversant la contrainte dominante. Si vous aviez optimisé la mémoire, imposez maintenant une qualité minimale stricte; si vous aviez optimisé la fidélité, imposez une enveloppe mémoire divisée par deux. Identifiez le premier point du verdict qui change et la preuve nécessaire.
+
+## Relecture avant remise
+
+Relisez votre paquet comme si un autre groupe devait reproduire votre travail sans vous parler. Toutes les valeurs ou hypothèses de départ sont-elles présentes ? Les formes ou rôles sont-ils écrits avant les opérations ? La prédiction précède-t-elle réellement l’observation ? Le résultat est-il traduit en comportement plutôt que laissé comme nombre isolé ? Avez-vous testé une valeur limite et identifié une condition d’arrêt ? Le choix de procédure ou d’architecture conserve-t-il une référence mesurable et un seuil de retour arrière fixé avant le test ? Enfin, surlignez une phrase qui décrit ce qui est établi, une phrase qui reste une hypothèse et une mesure susceptible de changer votre verdict. Si l’un de ces éléments manque, le travail n’est pas reproductible.
+
+## Annexe de référence pour la correction
+
+## Chapitre 12 — Kimi Delta Attention
+
+### 12.1 Décroissance par canal
+
+But : rendre l’oubli plus précis. Un canal est une coordonnée d’une représentation apprise. Un seul scalaire α traite tous les canaux de la même façon ; un vecteur de décroissances peut les traiter différemment.
+
+Au lieu d’un seul variateur pour tout un bâtiment, donne un variateur à chaque pièce.
+
+**Étape par étape**
+
+- Soit le vecteur de décroissance a=[0,9; 0,2].
+
+- Si une ligne de mémoire vaut [10,10], la décroissance par canal donne [9,2].
+
+- Le premier canal conserve l’information ; le second se renouvelle rapidement.
+
+- Le modèle apprend les contrôles de décroissance à partir des données.
+
+**Exemple détaillé :** Différents canaux peuvent se spécialiser dans des motifs ayant des durées utiles différentes, comme la syntaxe locale ou le thème général.
+
+**Pourquoi c’est important :** La décroissance par canal augmente la flexibilité, mais aussi la complexité de l’implémentation et de l’optimisation.
+
+**Vérification rapide :** si la décroissance d’un canal est proche de zéro, que se passe-t-il ? Réponse : son ancien contenu est presque entièrement oublié avant la nouvelle mise à jour.
+
+### 12.2 Ce que nous pouvons affirmer prudemment
+
+But : séparer le mécanisme des spécifications produit incertaines. Kimi Delta Attention, abrégé KDA, est décrit comme combinant des mises à jour associatives de type delta, une décroissance apprise plus fine et un calcul par blocs adapté au matériel.
+
+Traite les descriptions d’architecture comme une carte avec des niveaux de confiance : les routes vérifiées par des sources primaires sont pleines ; les rumeurs sont en pointillés.
+
+**Étape par étape**
+
+- Fondation établie : opérations matricielles, prédiction causale, état récurrent, portes et correction delta.
+
+- Affirmation dépendant de la source : la manière exacte dont un modèle Kimi nommé combine ces composants.
+
+- Les détails non vérifiés — nombre exact de couches, d’experts ou résultats de benchmarks — doivent être contrôlés dans un rapport officiel ou du code publié.
+
+**Exemple détaillé :** La valeur pédagogique de KDA reste claire sans croire chaque chiffre produit : il montre comment une mémoire compressée peut devenir plus sélective et corrigible.
+
+**Pourquoi c’est important :** Ce cours décrira l’architecture au niveau soutenu par la source fournie et signalera les détails incertains au lieu de les inventer.
+
+**Vérification rapide :** faut-il traiter un benchmark annoncé comme une identité mathématique ? Réponse : non. Il dépend de la version du modèle, du protocole, du matériel et de la méthode de mesure.
+
+## Sources et frontière de preuve
+
+- Dossier de cours bilingue fourni par le propriétaire, Chapter 12.
+- Vaswani et al., Attention Is All You Need (2017).
+- Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
+
+> **Portée:** Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.

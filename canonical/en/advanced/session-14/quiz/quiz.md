@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Which statement correctly describes “1. Limit of addition”?
+Solve the worked-case variant: Replace the first target coordinate in [1,0] with 1.2 while keeping readout [0.6,0.2]. Recompute correction error.
 
-- A. Adding k vᵀ on every occurrence can strengthen an old association instead of replacing it.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. If S reads [0.6,0.2] for target [1,0], error [0.4,−0.2] drives only the missing correction, unlike fully adding the target again.
+- B. Target-minus-read error moves from [0.4,−0.2] to [0.6,−0.2]. The first correction rises by 50% while the second is unchanged; the rule corrects observed error rather than rewriting all memory indiscriminately.
+- C. The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
+- D. Memory first predicts the current value associated with the key. This read makes correction depend on what is already stored.
 
-**Answer : A.** Adding k vᵀ on every occurrence can strengthen an old association instead of replacing it.
+**Answer: B.** Target-minus-read error moves from [0.4,−0.2] to [0.6,−0.2]. The first correction rises by 50% while the second is unchanged; the rule corrects observed error rather than rewriting all memory indiscriminately. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 
 ---
 
 ### Question 2
 
-Which statement correctly describes “2. Read before writing”?
+Which causal order correctly connects the first three stages of “DeltaNet: correcting memory”?
 
-- A. Memory first predicts the current value associated with the key. This read makes correction depend on what is already stored.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Local error → Read before writing → Limit of addition
+- B. Read before writing → Limit of addition → Local error
+- C. Limit of addition → Local error → Read before writing
+- D. Limit of addition → Read before writing → Local error
 
-**Answer : A.** Memory first predicts the current value associated with the key. This read makes correction depend on what is already stored.
+**Answer: D.** Limit of addition → Read before writing → Local error The chain follows the taught progression; reversing stages consumes a representation or state before it is produced.
 
 ---
 
 ### Question 3
 
-Which statement correctly describes “3. Local error”?
+If “Local error” is removed, which diagnostic method is defensible?
 
-- A. Difference v−v̂ shows what is missing or must be erased. Zero error avoids unnecessary rewriting.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Keep the same input, predict the first output that depends on “Local error,” then compare the before/after trace.
+- B. Also change the data to amplify the difference.
+- C. Observe only the final output and invent the cause.
+- D. Conclude that the whole system fails before measuring.
 
-**Answer : A.** Difference v−v̂ shows what is missing or must be erased. Zero error avoids unnecessary rewriting.
+**Answer: A.** Keep the same input, predict the first output that depends on “Local error,” then compare the before/after trace. One intervention and a prior prediction make the delta attributable to the removed mechanism.
 
 ---
 
 ### Question 4
 
-Which statement correctly describes “4. Delta update”?
+Which verdict respects this session’s validity boundary?
 
-- A. Correction β k eᵀ mostly changes the direction selected by the key. β controls write strength.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. The mechanism guarantees accuracy, speed, and stability for every workload.
+- B. One successful example proves the whole architecture is superior.
+- C. The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
+- D. The mechanism name alone is enough for a production choice.
 
-**Answer : A.** Correction β k eᵀ mostly changes the direction selected by the key. β controls write strength.
+**Answer: C.** The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization. The correct answer bounds the conclusion; the others turn a local relation into a global guarantee.
 
 ---
 
 ### Question 5
 
-Which statement correctly describes “5. Fast weights”?
+Which evidence best matches the stated status of “DeltaNet: correcting memory”?
 
-- A. S changes token by token during inference: it is fast state. Matrices producing k,v,β are slower trained parameters.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. The route loads without an error.
+- B. Established mechanisms; numerical simplifications are pedagogical.
+- C. Every learner opened the file.
+- D. The same result is assumed on every hardware target.
 
-**Answer : A.** S changes token by token during inference: it is fast state. Matrices producing k,v,β are slower trained parameters.
+**Answer: B.** Established mechanisms; numerical simplifications are pedagogical. Product or mechanism evidence must remain attributed and measured; availability and completion do not prove value.
 
 ---
 
 ### Question 6
 
-Which statement correctly describes “6. Orientations”?
+When should a simpler baseline be preferred to “Fast weights”?
 
-- A. Row/column conventions can transpose every formula without changing the mechanism. An implementation must declare shapes.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Never: the newest mechanism wins by default.
+- B. As soon as one memory metric falls, regardless of quality.
+- C. As soon as the diagram contains fewer components.
+- D. When a controlled test shows equivalent quality with lower memory, latency, or complexity.
 
-**Answer : A.** Row/column conventions can transpose every formula without changing the mechanism. An implementation must declare shapes. The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
+**Answer: D.** When a controlled test shows equivalent quality with lower memory, latency, or complexity. The choice depends on a measured trade-off on the real workload, not novelty or one isolated metric.
 
 ---
 
 ### Question 7
 
-Which conclusion respects this session’s limitation?
+A learner gets the right result but cannot explain “Read before writing.” Which remediation is most useful?
 
-- A. The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
-- B. The mechanism guarantees infinite, exact, free context.
-- C. The diagram alone proves user value.
-- D. Every implementation with the same name has identical performance.
+- A. Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case.
+- B. Accept the answer because the final number is correct.
+- C. Provide the final result a second time.
+- D. Change several variables and ask for an intuition.
 
-**Answer : A.** The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
+**Answer: A.** Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case. The remediation targets the first causal break and then requires transfer instead of rewarding a guessed result.
 
 ---
 
 ### Question 8
 
-Which example is actually calculated or traced in this session?
+Which submission actually demonstrates the outcome “Separate fast weights and trained parameters.”?
 
-- A. If S reads [0.6,0.2] for target [1,0], error [0.4,−0.2] drives only the missing correction, unlike fully adding the target again.
-- B. A benchmark promise without hardware or protocol.
-- C. A product claim without a primary source.
-- D. An analogy without variables or an observable result.
+- A. A list of terms without causal relations.
+- B. A screenshot without values or interpretation.
+- C. A trace with starting data, transformations, observed result, boundary, and next experiment.
+- D. A confident claim without a baseline or threshold.
 
-**Answer : A.** If S reads [0.6,0.2] for target [1,0], error [0.4,−0.2] drives only the missing correction, unlike fully adding the target again.
+**Answer: C.** A trace with starting data, transformations, observed result, boundary, and next experiment. The correct submission makes the reasoning reproducible and the verdict revisable by future measurement.

@@ -1,54 +1,145 @@
 # Exercises with solutions — Kimi Delta Attention: a bounded case study
 
-## Exercise 1 — Trace
+**General instruction:** every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.
 
-Reproduce this mechanism, name each state, and verify shapes: `input → state → output`.
+> **Starting data:** For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.
+>
+> **Boundary to retain:** Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
 
-<details><summary>Solution</summary>
+## Exercise 1 — Calculated trace — Established mechanism
 
-Delta memory reads, compares, and corrects. A decay gate controls inherited state. These ideas can be studied independently of a named product. Instead of one α, a gate vector can retain some dimensions and forget others. This increases control and complexity.
+Reproduce and annotate the chain `input → state → output`. Increase the second gate channel from [0.9,0.2] to [0.9,0.24]. Compare the trace retained in that channel after one step with all other values fixed.
 
-</details>
+**Deliverable:** a data → operation → result → interpretation table, plus two sentences about the changed value.
 
-## Exercise 2 — Compute
+<details><summary>Worked solution</summary>
 
-For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel. Redo the calculation after increasing the controllable variable by 20%; explain the direction of change.
+For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.
 
-<details><summary>Solution</summary>
+**Solved variant:** For an initial trace of 1, the second channel retains 0.24 instead of 0.20, which is 20% more. The first channel stays at 0.9, so the vector gate changes memory channel by channel.
 
-Correct procedure: write values, apply the formula in order, check units/shapes, then compare output. A 20% increase implies a linear effect only when the formula is locally linear.
-
-</details>
-
-## Exercise 3 — Decide
-
-Propose one case where this mechanism is useful and one where its trade-off is unacceptable. Cite the evidence missing before a product decision.
-
-<details><summary>Solution</summary>
-
-Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication. Decision requires at least quality evaluation, memory/latency profiling on target hardware, and a primary source for any named specification.
+Delta memory reads, compares, and corrects. A decay gate controls inherited state. These ideas can be studied independently of a named product. Instead of one α, a gate vector can retain some dimensions and forget others. This increases control and complexity. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
 
 </details>
 
-## Verification procedure
+### Rubric Exercise 1 — /10
 
-Before concluding, record shapes or units, the value before intervention, the changed variable, the value after intervention, and the experiment boundary. This trace lets another person reproduce the calculation and challenge an overbroad interpretation.
+| Criterion | Points |
+|---|---:|
+| Explicit data and shapes | 2 |
+| Traceable calculation | 3 |
+| Prediction before variation | 2 |
+| Interpretation and check | 2 |
+| Named limitation | 1 |
 
-## Challenge — Contradiction
+## Exercise 2 — Diagnose a seductive explanation — Delta correction
 
-A colleague claims: “this mechanism proves infinite lossless context.” Write four sentences: state, evidence, boundary, next experiment.
+A colleague claims: « Delta correction proves the system will be accurate, fast, and stable in every context. »
 
-<details><summary>Possible solution</summary>
+1. Separate mechanism, assumption, observation, and conclusion.
+2. Name two correct lesson elements and two unsupported extrapolations.
+3. Propose a bounded experiment with controlled variable, metric, and stop threshold.
+4. Rewrite the claim as one defensible sentence.
 
-State or cache has a defined size and rule. The mechanism shows how information is written and read, not perfect preservation. The observed limitation is: Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication. The next proof is a controlled retrieval test with increasing length and interference.
+<details><summary>Reasoned solution</summary>
+
+Target corrects what memory already predicts for the current key. Combining with forgetting avoids both raw accumulation and total inertia. Block computation targets parallel prefill while carrying fixed state between blocks. It is an implementation strategy, not proof of quality. Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
+
+The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.
 
 </details>
 
-## Rubric and extension
+### Rubric Exercise 2 — /10
 
-- 1 point — correct causal chain
-- 1 point — reproducible calculation or shapes
-- 1 point — explicitly named limitation
-- 1 point — concrete next evidence
+2 points per element: separation, lesson grounding, extrapolations, protocol, and rewrite.
 
-Extension: compare this mechanism with an alternative from the previous session while holding task, length, and hardware fixed. Produce a table covering quality, memory, latency, and evidence risk.
+## Exercise 3 — Architecture decision and transfer — Source-reported
+
+You must reproduce the worked case “For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.” under two conditions. Option A uses the full chain through “Source-reported.” Option B is a transparent baseline that retains “Established mechanism,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:
+
+- the workload and dominant constraint;
+- each option’s mechanism, without slogans;
+- one quality, memory, or latency prediction;
+- one case where your preferred procedure loses;
+- an A/B protocol, metrics, and rollback threshold;
+- a bounded verdict: choose, defer, or reject.
+
+<details><summary>Elements of a strong solution</summary>
+
+The supplied document attributes this combination to a Kimi K3-style architecture. Without attached primary evidence, layer counts, ratios, and performance remain “source-reported”. Separate: verifiable general equation, reported implementation choice, and experimental result. A more precise claim requires more precise evidence. Mixed: established mechanisms + source-reported Kimi K3-style choices.
+
+A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.
+
+</details>
+
+### Rubric Exercise 3 — /15
+
+| Criterion | Points |
+|---|---:|
+| Framing and baseline | 3 |
+| Compared causal chains | 4 |
+| Protocol and metrics | 4 |
+| Rollback threshold | 2 |
+| Bounded verdict | 2 |
+
+## Extension
+
+Repeat Exercise 3 after reversing the dominant constraint. If you optimized memory, impose a strict quality floor; if you optimized fidelity, halve the memory budget. Identify the first part of the verdict that changes and the evidence required.
+
+## Review before submission
+
+Review the packet as if another group had to reproduce it without speaking to you. Are all starting values or assumptions present? Are shapes or roles stated before operations? Does the prediction truly precede the observation? Is the result translated into behavior rather than left as an isolated number? Did you test a boundary value and identify a stop condition? Does the procedure or architecture choice retain a measurable baseline and a rollback threshold set before the test? Finally, highlight one sentence that states what is established, one that remains a hypothesis, and one measurement that could change your verdict. If any element is missing, the work is not reproducible.
+
+## Reference appendix for correction
+
+# Chapter 12 — Kimi Delta Attention
+
+### 12.1 Per-channel decay
+
+**Goal:** make forgetting more precise. A channel is one coordinate in a learned representation. One scalar α treats every channel alike; a vector of decay values can treat channels differently.
+
+**Intuition:** Instead of one dimmer switch for an entire building, give each room its own dimmer.
+
+**Step by step**
+
+- Let decay vector a=[0.9,0.2].
+
+- If a memory row is [10,10], channel-wise decay gives [9,2].
+
+- The first channel retains information; the second refreshes quickly.
+
+- The model learns decay controls from data.
+
+**Worked example:** Different channels may specialize in patterns with different useful lifetimes, such as local syntax versus a longer-running topic signal.
+
+**Why it matters:** Per-channel decay increases flexibility but adds implementation and optimization complexity.
+
+**Quick check:** If a channel’s decay is near zero, what happens? Answer: its previous content is mostly forgotten before the new update.
+
+### 12.2 What we can safely claim
+
+**Goal:** separate mechanism from uncertain product specifications. Kimi Delta Attention, abbreviated KDA, is described as combining delta-style associative updates with finer learned decay and hardware-aware chunkwise computation.
+
+**Intuition:** Treat architecture descriptions like a map with confidence labels: roads verified by primary sources are solid; rumors are dotted lines.
+
+**Step by step**
+
+- Established foundation: matrix operations, causal prediction, recurrent state, gates and delta correction.
+
+- Source-dependent claim: the exact way a named Kimi model combines these components.
+
+- Unverified details such as exact layer counts, expert counts or benchmark numbers must be checked against an official report or released code.
+
+**Worked example:** KDA’s educational value is clear even without trusting every product number: it shows how compressed memory can become more selective and correctable.
+
+**Why it matters:** This course will describe the architecture at the level supported by the supplied source and mark uncertain details instead of inventing them.
+
+**Quick check:** Should a reported benchmark be treated like a mathematical identity? Answer: No. It depends on model version, setup, hardware and measurement method.
+
+## Sources and evidence boundary
+
+- Owner-supplied bilingual course packet, Chapter 12.
+- Vaswani et al., Attention Is All You Need (2017).
+- Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
+
+> **Scope:** Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.

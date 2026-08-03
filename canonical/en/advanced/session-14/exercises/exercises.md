@@ -1,54 +1,145 @@
 # Exercises with solutions — DeltaNet: correcting memory
 
-## Exercise 1 — Trace
+**General instruction:** every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.
 
-Reproduce this mechanism, name each state, and verify shapes: `v̂=Sᵀk`.
+> **Starting data:** If S reads [0.6,0.2] for target [1,0], error [0.4,−0.2] drives only the missing correction, unlike fully adding the target again.
+>
+> **Boundary to retain:** The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
 
-<details><summary>Solution</summary>
+## Exercise 1 — Calculated trace — Limit of addition
 
-Adding k vᵀ on every occurrence can strengthen an old association instead of replacing it. Memory first predicts the current value associated with the key. This read makes correction depend on what is already stored.
+Reproduce and annotate the chain `v̂=Sᵀk`. Replace the first target coordinate in [1,0] with 1.2 while keeping readout [0.6,0.2]. Recompute correction error.
 
-</details>
+**Deliverable:** a data → operation → result → interpretation table, plus two sentences about the changed value.
 
-## Exercise 2 — Compute
+<details><summary>Worked solution</summary>
 
-If S reads [0.6,0.2] for target [1,0], error [0.4,−0.2] drives only the missing correction, unlike fully adding the target again. Redo the calculation after increasing the controllable variable by 20%; explain the direction of change.
+If S reads [0.6,0.2] for target [1,0], error [0.4,−0.2] drives only the missing correction, unlike fully adding the target again.
 
-<details><summary>Solution</summary>
+**Solved variant:** Target-minus-read error moves from [0.4,−0.2] to [0.6,−0.2]. The first correction rises by 50% while the second is unchanged; the rule corrects observed error rather than rewriting all memory indiscriminately.
 
-Correct procedure: write values, apply the formula in order, check units/shapes, then compare output. A 20% increase implies a linear effect only when the formula is locally linear.
-
-</details>
-
-## Exercise 3 — Decide
-
-Propose one case where this mechanism is useful and one where its trade-off is unacceptable. Cite the evidence missing before a product decision.
-
-<details><summary>Solution</summary>
-
-The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization. Decision requires at least quality evaluation, memory/latency profiling on target hardware, and a primary source for any named specification.
+Adding k vᵀ on every occurrence can strengthen an old association instead of replacing it. Memory first predicts the current value associated with the key. This read makes correction depend on what is already stored. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
 
 </details>
 
-## Verification procedure
+### Rubric Exercise 1 — /10
 
-Before concluding, record shapes or units, the value before intervention, the changed variable, the value after intervention, and the experiment boundary. This trace lets another person reproduce the calculation and challenge an overbroad interpretation.
+| Criterion | Points |
+|---|---:|
+| Explicit data and shapes | 2 |
+| Traceable calculation | 3 |
+| Prediction before variation | 2 |
+| Interpretation and check | 2 |
+| Named limitation | 1 |
 
-## Challenge — Contradiction
+## Exercise 2 — Diagnose a seductive explanation — Local error
 
-A colleague claims: “this mechanism proves infinite lossless context.” Write four sentences: state, evidence, boundary, next experiment.
+A colleague claims: « Local error proves the system will be accurate, fast, and stable in every context. »
 
-<details><summary>Possible solution</summary>
+1. Separate mechanism, assumption, observation, and conclusion.
+2. Name two correct lesson elements and two unsupported extrapolations.
+3. Propose a bounded experiment with controlled variable, metric, and stop threshold.
+4. Rewrite the claim as one defensible sentence.
 
-State or cache has a defined size and rule. The mechanism shows how information is written and read, not perfect preservation. The observed limitation is: The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization. The next proof is a controlled retrieval test with increasing length and interference.
+<details><summary>Reasoned solution</summary>
+
+Difference v−v̂ shows what is missing or must be erased. Zero error avoids unnecessary rewriting. Correction β k eᵀ mostly changes the direction selected by the key. β controls write strength. The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
+
+The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.
 
 </details>
 
-## Rubric and extension
+### Rubric Exercise 2 — /10
 
-- 1 point — correct causal chain
-- 1 point — reproducible calculation or shapes
-- 1 point — explicitly named limitation
-- 1 point — concrete next evidence
+2 points per element: separation, lesson grounding, extrapolations, protocol, and rewrite.
 
-Extension: compare this mechanism with an alternative from the previous session while holding task, length, and hardware fixed. Produce a table covering quality, memory, latency, and evidence risk.
+## Exercise 3 — Architecture decision and transfer — Fast weights
+
+You must reproduce the worked case “If S reads [0.6,0.2] for target [1,0], error [0.4,−0.2] drives only the missing correction, unlike fully adding the target again.” under two conditions. Option A uses the full chain through “Fast weights.” Option B is a transparent baseline that retains “Limit of addition,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:
+
+- the workload and dominant constraint;
+- each option’s mechanism, without slogans;
+- one quality, memory, or latency prediction;
+- one case where your preferred procedure loses;
+- an A/B protocol, metrics, and rollback threshold;
+- a bounded verdict: choose, defer, or reject.
+
+<details><summary>Elements of a strong solution</summary>
+
+S changes token by token during inference: it is fast state. Matrices producing k,v,β are slower trained parameters. Row/column conventions can transpose every formula without changing the mechanism. An implementation must declare shapes. Established mechanisms; numerical simplifications are pedagogical.
+
+A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.
+
+</details>
+
+### Rubric Exercise 3 — /15
+
+| Criterion | Points |
+|---|---:|
+| Framing and baseline | 3 |
+| Compared causal chains | 4 |
+| Protocol and metrics | 4 |
+| Rollback threshold | 2 |
+| Bounded verdict | 2 |
+
+## Extension
+
+Repeat Exercise 3 after reversing the dominant constraint. If you optimized memory, impose a strict quality floor; if you optimized fidelity, halve the memory budget. Identify the first part of the verdict that changes and the evidence required.
+
+## Review before submission
+
+Review the packet as if another group had to reproduce it without speaking to you. Are all starting values or assumptions present? Are shapes or roles stated before operations? Does the prediction truly precede the observation? Is the result translated into behavior rather than left as an isolated number? Did you test a boundary value and identify a stop condition? Does the procedure or architecture choice retain a measurable baseline and a rollback threshold set before the test? Finally, highlight one sentence that states what is established, one that remains a hypothesis, and one measurement that could change your verdict. If any element is missing, the work is not reproducible.
+
+## Reference appendix for correction
+
+# Chapter 9 — DeltaNet: correct the memory
+
+### 9.1 The delta rule
+
+**Goal:** replace blind addition with error correction. Before writing the desired value v, the model asks what the current memory returns for key k. It writes only the difference.
+
+**Intuition:** A teacher does not rewrite an entire answer when only one line is wrong; the teacher marks the difference to correct.
+
+**Step by step**
+
+- Read old value: v_old = kᵀS.
+
+- Compute error: e = v − v_old.
+
+- Choose write strength β between 0 and 1.
+
+- Update: S ← S + β k eᵀ.
+
+**Worked example:** S is zero, k=[1,0], desired v=[2,3], β=1. Old value=[0,0], error=[2,3], so S becomes [[2,3],[0,0]]. Now change the desired value to [5,1]. Old value=[2,3], error=[3,−2], and the update changes the first row to [5,1] rather than adding the whole new value.
+
+**Why it matters:** DeltaNet treats S as fast weights: temporary numbers that change while reading the current sequence. They differ from ordinary model parameters, which are learned during training and then reused.
+
+**Quick check:** If memory already returns the desired value, what is the error? Answer: zero, so no correction is needed.
+
+### 9.2 Orientation and shapes
+
+**Goal:** avoid confusion about transposes. In this course S is a key-by-value matrix. A column key k has shape dₖ × 1, a value row has shape 1 × dᵥ, and k vᵀ has shape dₖ × dᵥ.
+
+**Intuition:** Shapes are like connector sizes. If connectors do not fit, the multiplication is not defined.
+
+**Step by step**
+
+- Write: (dₖ×1)(1×dᵥ) → dₖ×dᵥ.
+
+- Read: (1×dₖ)(dₖ×dᵥ) → 1×dᵥ.
+
+- Some papers transpose every object and use a value-by-key convention. The mechanism can still be equivalent.
+
+**Worked example:** Worked shape example: dₖ=2 and dᵥ=3. Then S has shape 2×3. A 1×2 query multiplied by S produces a 1×3 value.
+
+**Why it matters:** Shape checking lets you read unfamiliar equations safely without memorizing every symbol.
+
+**Quick check:** What shape results from (1×4)(4×6)? Answer: 1×6.
+
+## Sources and evidence boundary
+
+- Owner-supplied bilingual course packet, Chapter 9.
+- Vaswani et al., Attention Is All You Need (2017).
+- Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
+
+> **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

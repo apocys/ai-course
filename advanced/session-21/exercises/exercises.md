@@ -1,54 +1,209 @@
 # Exercices corrigés — Synthèse : architecture hybride long contexte
 
-## Exercice 1 — Tracer
+**Consigne générale:** chaque réponse doit montrer les données, la transformation, le résultat, une vérification et une limite. Un nombre seul ou une définition recopiée ne suffit pas.
 
-Reproduisez le mécanisme suivant, nommez chaque état et vérifiez les formes: `input → state → output`.
+> **Données de départ:** Conception bornée : couches d’attention exacte périodiques pour récupération fidèle, couches delta entre elles pour état fixe, MLA pour réduire le cache par token, MoE pour capacité conditionnelle, checkpoints de profondeur espacés. Le verdict dépend de mesures qualité/latence/mémoire sur la tâche réelle.
+>
+> **Frontière à conserver:** Il n’existe pas de meilleur assemblage universel. Un schéma est une hypothèse; seuls tests contrôlés, profils matériels et évaluations utilisateur établissent sa valeur.
 
-<details><summary>Solution</summary>
+## Exercice 1 — Trace causale — Avant l’inférence
 
-La pré-formation apprend embeddings, projections, routeurs et portes. À l’inférence, ces paramètres sont appliqués; seuls contexte, caches et états rapides évoluent. Le texte devient tokens puis embeddings. Le flux résiduel transporte une représentation par position à travers les blocs.
+Reproduisez puis commentez la chaîne `input → state → output`. Supprimez MLA du montage hybride et remplacez-le par un cache KV complet. Tracez le premier effet sur mémoire, fidélité de récupération et latence, sans supposer un gagnant universel.
 
-</details>
+**Livrable:** un tableau composant → information conservée → transformation → sortie, puis la trace avant/après suppression.
 
-## Exercice 2 — Calculer
+<details><summary>Solution guidée</summary>
 
-Conception bornée : couches d’attention exacte périodiques pour récupération fidèle, couches delta entre elles pour état fixe, MLA pour réduire le cache par token, MoE pour capacité conditionnelle, checkpoints de profondeur espacés. Le verdict dépend de mesures qualité/latence/mémoire sur la tâche réelle. Refaites le calcul après avoir augmenté de 20 % la variable contrôlable; expliquez le sens du changement.
+Conception bornée : couches d’attention exacte périodiques pour récupération fidèle, couches delta entre elles pour état fixe, MLA pour réduire le cache par token, MoE pour capacité conditionnelle, checkpoints de profondeur espacés. Le verdict dépend de mesures qualité/latence/mémoire sur la tâche réelle.
 
-<details><summary>Solution</summary>
+**Variante résolue:** Le cache par token augmente parce que clés et valeurs ne sont plus comprimées. La récupération peut conserver davantage de détail, mais le trafic mémoire et la capacité nécessaire augmentent. Le verdict dépend de mesures qualité/latence/mémoire sur la charge réelle.
 
-La procédure correcte est : écrire les valeurs, appliquer la formule dans l’ordre, contrôler les unités/formes, puis comparer la sortie. Une hausse de 20 % n’implique un effet linéaire que si la formule l’est localement.
-
-</details>
-
-## Exercice 3 — Décider
-
-Proposez un cas où ce mécanisme est utile et un cas où son compromis est inacceptable. Citez la preuve qui manquerait avant une décision produit.
-
-<details><summary>Solution</summary>
-
-Il n’existe pas de meilleur assemblage universel. Un schéma est une hypothèse; seuls tests contrôlés, profils matériels et évaluations utilisateur établissent sa valeur. La décision exige au minimum une évaluation qualité, un profil mémoire/latence sur le matériel cible et une source primaire pour toute spécification nommée.
+La pré-formation apprend embeddings, projections, routeurs et portes. À l’inférence, ces paramètres sont appliqués; seuls contexte, caches et états rapides évoluent. Le texte devient tokens puis embeddings. Le flux résiduel transporte une représentation par position à travers les blocs. La vérification minimale contrôle que chaque flèche transporte une information nommée et que la sortie annoncée dépend réellement du composant supprimé. Si la prédiction échoue, localiser la première dépendance manquante.
 
 </details>
 
-## Procédure de vérification
+### Barème Exercice 1 — /10
 
-Avant de conclure, consignez les formes ou unités, la valeur avant intervention, la variable modifiée, la valeur après intervention et la limite de l’expérience. Cette trace permet à une autre personne de reproduire le calcul et de contredire une interprétation trop large.
+| Critère | Points |
+|---|---:|
+| Composants, rôles et hypothèses explicites | 2 |
+| Chaîne causale traçable | 3 |
+| Prédiction avant suppression | 2 |
+| Interprétation et vérification | 2 |
+| Limite nommée | 1 |
 
-## Défi — Contradiction
+## Exercice 2 — Diagnostic d’une explication séduisante — Mélange séquentiel
 
-Un collègue affirme : « ce mécanisme prouve un contexte infini et sans perte ». Rédigez une réponse de quatre phrases : état, preuve, frontière, prochaine expérience.
+Un collègue affirme: « Mélange séquentiel prouve que le système sera exact, rapide et stable dans tous les contextes. »
 
-<details><summary>Solution possible</summary>
+1. Séparez mécanisme, hypothèse, observation et conclusion.
+2. Citez deux éléments corrects de la leçon et deux extrapolations non justifiées.
+3. Proposez une expérience bornée avec variable contrôlée, métrique et seuil d’arrêt.
+4. Réécrivez l’affirmation en une phrase défendable.
 
-L’état ou le cache a une taille et une règle définies. Le mécanisme montre comment l’information est écrite et lue, pas une conservation parfaite. La limite observée est : Il n’existe pas de meilleur assemblage universel. Un schéma est une hypothèse; seuls tests contrôlés, profils matériels et évaluations utilisateur établissent sa valeur. La prochaine preuve est un test de rappel contrôlé avec longueur et interférence croissantes.
+<details><summary>Solution argumentée</summary>
+
+Une couche peut utiliser attention Q/K/V avec cache, mémoire delta fixe, ou une composition hybride. Chaque choix définit fidélité, croissance mémoire et parallélisme. Le routeur envoie chaque token vers un petit sous-ensemble de FFN experts. Capacité et communication doivent être budgétées avec le calcul actif. Il n’existe pas de meilleur assemblage universel. Un schéma est une hypothèse; seuls tests contrôlés, profils matériels et évaluations utilisateur établissent sa valeur.
+
+L’affirmation mélange une relation locale et une garantie globale. Une version défendable décrit seulement le mécanisme observé, les conditions du test et la métrique relevée. Le test doit s’arrêter si les formes deviennent invalides, si la métrique se dégrade au-delà du seuil annoncé ou si une autre variable a changé.
 
 </details>
 
-## Barème et prolongement
+### Barème Exercice 2 — /10
 
-- 1 point — chaîne causale correcte
-- 1 point — calcul ou formes reproductibles
-- 1 point — limite explicitement nommée
-- 1 point — preuve suivante concrète
+2 points par élément : séparation, ancrage dans la leçon, extrapolations, protocole, reformulation.
 
-Prolongement : comparez ce mécanisme à une alternative de la session précédente en gardant fixes la tâche, la longueur et le matériel. Produisez un tableau qualité, mémoire, latence et risque de preuve.
+## Exercice 3 — Décision d’architecture et transfert — Profondeur et sortie
+
+Comparez deux architectures pour le même service long contexte. Option A est le montage hybride du cas guidé : attention exacte périodique, mémoire delta entre les couches, MLA, MoE et points de récupération en profondeur. Option B est une référence dense : attention exacte et FFN dense à chaque couche, cache KV non comprimé, sans routage ni récupération en profondeur. Construisez une fiche de décision comportant:
+
+- la charge et la contrainte dominante;
+- le mécanisme de chaque option, sans slogan;
+- une prédiction qualité, mémoire ou latence;
+- un cas où votre procédure préférée perd;
+- un protocole A/B, métriques et seuil de retour arrière;
+- un verdict borné : choisir, différer ou refuser.
+
+<details><summary>Éléments d’une bonne solution</summary>
+
+Les connexions résiduelles, éventuellement complétées par une récupération sur la profondeur, alimentent normalisation puis projection vocabulaire et softmax du prochain token. Le préfill traite les tokens connus en parallèle par chunks et remplit caches/états. Chaque pas de décodage ajoute un token, lit le passé disponible, met à jour les états et recommence. Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source.
+
+Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.
+
+</details>
+
+### Barème Exercice 3 — /15
+
+| Critère | Points |
+|---|---:|
+| Cadrage et référence | 3 |
+| Chaînes causales comparées | 4 |
+| Protocole et métriques | 4 |
+| Seuil de retour arrière | 2 |
+| Verdict borné | 2 |
+
+## Prolongement
+
+Refaites l’exercice 3 en inversant la contrainte dominante. Si vous aviez optimisé la mémoire, imposez maintenant une qualité minimale stricte; si vous aviez optimisé la fidélité, imposez une enveloppe mémoire divisée par deux. Identifiez le premier point du verdict qui change et la preuve nécessaire.
+
+## Relecture avant remise
+
+Relisez votre paquet comme si un autre groupe devait reproduire votre travail sans vous parler. Toutes les valeurs ou hypothèses de départ sont-elles présentes ? Les formes ou rôles sont-ils écrits avant les opérations ? La prédiction précède-t-elle réellement l’observation ? Le résultat est-il traduit en comportement plutôt que laissé comme nombre isolé ? Avez-vous testé une valeur limite et identifié une condition d’arrêt ? Le choix de procédure ou d’architecture conserve-t-il une référence mesurable et un seuil de retour arrière fixé avant le test ? Enfin, surlignez une phrase qui décrit ce qui est établi, une phrase qui reste une hypothèse et une mesure susceptible de changer votre verdict. Si l’un de ces éléments manque, le travail n’est pas reproductible.
+
+## Annexe de référence pour la correction
+
+## Chapitre 16 — Assembler un système de type Kimi K3
+
+### 16.1 Le réseau principal comme une équipe
+
+But : combiner les éléments sans prétendre qu’ils remplissent tous le même rôle. Le récit architectural fourni décrit un système hybride utilisant des représentations de jetons, des mécanismes de mélange séquentiel, du calcul feed-forward ou expert, des chemins résiduels, de la normalisation et une tête de sortie.
+
+Imagine une rédaction : les archives mémorisent, les journalistes récupèrent le contexte, les spécialistes analysent, les éditeurs combinent les brouillons et l’éditeur choisit le prochain mot.
+
+**Étape par étape**
+
+- Tokeniseur : convertit le texte en identifiants de jetons.
+
+- Plongement : convertit les identifiants en vecteurs.
+
+- KDA ou autre mélangeur de séquence : apporte l’information des jetons précédents dans la représentation actuelle.
+
+- Composants MLA ou d’attention exacte, s’ils sont présents : conservent un accès plus spécifique à certains jetons.
+
+- Composant MoE/feed-forward : transforme chaque jeton par des spécialistes sélectionnés.
+
+- Chemins résiduels et normalisation : stabilisent et combinent les mises à jour.
+
+- Projection de sortie : crée un logit par jeton du vocabulaire ; softmax transforme les logits en probabilités.
+
+**Exemple détaillé :** Aucun composant isolé n’est « l’intelligence ». Les capacités émergent des interactions entraînées entre représentations, mémoire, routage, transformations non linéaires, données et objectif.
+
+**Pourquoi c’est important :** La leçon architecturale est la division du travail sous contraintes matérielles.
+
+**Vérification rapide :** quel composant convertit les vecteurs cachés finaux en scores de vocabulaire ? Réponse : la projection de sortie, ou tête du modèle de langage.
+
+### 16.2 Le trajet d’un jeton pendant le préremplissage
+
+But : suivre un prompt dans le modèle. Le préremplissage désigne le traitement des jetons du prompt avant de générer le premier nouveau jeton.
+
+C’est comme lire toutes les pages fournies avec un examen avant d’écrire la première réponse.
+
+**Étape par étape**
+
+- Tokeniser le prompt et rechercher les plongements.
+
+- Traiter de nombreuses positions du prompt en parallèle lorsque la causalité le permet.
+
+- Dans les couches récurrentes par blocs, utiliser de grandes opérations matricielles dans chaque bloc et transmettre l’état entre blocs.
+
+- Dans les couches d’attention avec cache, construire des entrées de cache comprimées ou complètes par jeton.
+
+- Router les représentations vers les experts sélectionnés.
+
+- Produire des logits à chaque position pendant l’entraînement, ou à la dernière position du prompt pendant l’inférence.
+
+**Exemple détaillé :** Exemple : pour 256 jetons de prompt et des blocs de 64, il existe quatre blocs récurrents. Le matériel peut traiter une grande partie de chaque bloc comme des lots matriciels, au lieu de 256 petites boucles isolées.
+
+**Pourquoi c’est important :** Les performances du préremplissage dépendent souvent fortement du calcul parallèle et de la bande passante mémoire.
+
+**Vérification rapide :** le préremplissage génère-t-il toute la réponse en une fois ? Réponse : non. Il prépare les états et caches ; le décodage génère ensuite les nouveaux jetons de façon autorégressive.
+
+### 16.3 Le trajet d’un jeton pendant le décodage
+
+But : suivre un nouveau jeton généré. Le décodage consiste à générer les jetons un par un après le préremplissage.
+
+Écris un mot, relis les notes nécessaires, puis choisis le mot suivant.
+
+**Étape par étape**
+
+- Plonger le jeton le plus récent.
+
+- Dans chaque couche récurrente, lire l’état fixe, calculer la sortie de couche et mettre l’état à jour.
+
+- Dans chaque couche d’attention avec cache, comparer la requête actuelle aux enregistrements de jetons en cache.
+
+- Exécuter les experts routés et les chemins résiduels/de profondeur.
+
+- Projeter vers les logits, obtenir une distribution de probabilités et sélectionner le prochain jeton.
+
+- Ajouter le jeton et répéter jusqu’à une condition d’arrêt.
+
+**Exemple détaillé :** Un état récurrent fixe garde une forme constante par couche pendant le décodage. Un cache par jeton grandit à mesure que de nouveaux jetons sont générés. Un modèle hybride hérite des deux comportements dans les couches concernées.
+
+**Pourquoi c’est important :** La vitesse de décodage dépend des paramètres actifs, du trafic de cache/état, de la communication du routage, des noyaux et du matériel — pas seulement du nombre théorique d’opérations.
+
+**Vérification rapide :** pourquoi la génération est-elle dite autorégressive ? Réponse : chaque jeton nouvellement choisi devient une partie de l’entrée utilisée pour choisir le suivant.
+
+### 16.4 Modèle mental final
+
+But : condenser tout le cours en une chaîne : texte → jetons → vecteurs → couches → mélange mémoire/contexte → spécialistes → logits → prochain jeton.
+
+Le modèle est une très grande machine numérique apprise. Il ne stocke pas les phrases sous forme de petits fichiers ; il transforme des vecteurs au moyen de matrices apprises et d’états temporaires.
+
+**Étape par étape**
+
+- L’attention exacte interroge des enregistrements passés individuels.
+
+- La mémoire linéaire/de type KDA interroge un état courant comprimé et corrigible.
+
+- MLA comprime les enregistrements par jeton.
+
+- MoE active des spécialistes sélectionnés.
+
+- Les chemins de type AttnRes peuvent récupérer des représentations utiles de profondeurs antérieures.
+
+- La tête de sortie prédit le prochain jeton.
+
+**Exemple détaillé :** La meilleure conception n’est pas celle qui porte le nom le plus impressionnant. C’est celle qui atteint la qualité, la latence, l’usage mémoire, la stabilité d’entraînement et le coût requis sur du matériel réel.
+
+**Pourquoi c’est important :** Tu possèdes maintenant assez de bases pour lire les schémas architecturaux avec esprit critique : définir chaque objet, vérifier les formes, suivre le flux d’information et indiquer la solidité des preuves.
+
+**Vérification rapide :** quelles quatre questions poser face à un nouveau mécanisme ? Réponse : quel problème résout-il ? Quelle information stocke-t-il ou transforme-t-il ? Quelles sont les formes des tenseurs ? Quelles preuves soutiennent l’avantage annoncé ?
+
+## Sources et frontière de preuve
+
+- Dossier de cours bilingue fourni par le propriétaire, Chapter 16.
+- Vaswani et al., Attention Is All You Need (2017).
+- Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
+
+> **Portée:** Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.

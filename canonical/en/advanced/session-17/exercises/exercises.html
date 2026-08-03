@@ -1,1 +1,159 @@
-<!doctype html><html lang="en" data-source-chapter="12"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kimi Delta Attention: a bounded case study — Exercises with solutions</title><style>:root{--ink:#17212d;--teal:#0f7a6c;--mint:#e9f6f3;--paper:#f4f7f6;--line:#d7e2df;--copper:#a45125}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}header{padding:3rem 1.2rem;color:#fff;background:linear-gradient(135deg,var(--ink),var(--teal))}header>div,main{max-width:980px;margin:auto}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.05}h2{margin-top:2.3rem;color:var(--teal)}h3{color:var(--copper)}nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}nav a,.button{padding:.5rem .75rem;border-radius:.6rem;background:var(--mint);color:var(--teal);font-weight:750;text-decoration:none}.locale{background:#fff}.badge{display:inline-block;padding:.25rem .65rem;border:1px solid #ffffff88;border-radius:999px}main{padding:2rem 1rem 4rem;min-width:0}.card,.concept,details{padding:1rem 1.15rem;margin:1rem 0;background:#fff;border:1px solid var(--line);border-radius:12px;min-width:0;overflow-wrap:anywhere}.slide,article{min-width:0;overflow-wrap:anywhere}.formula{max-width:100%;padding:.8rem 1rem;background:var(--ink);color:#fff;border-radius:.6rem;font:600 1rem ui-monospace,monospace;overflow-x:auto;white-space:pre-wrap;word-break:break-word}.boundary{border-left:5px solid var(--copper)}details summary{cursor:pointer;font-weight:800}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.support-nav{position:sticky;top:0;z-index:5;padding:.65rem;background:#17212df2}.support-nav a{background:#fff}.quiz-choice{display:block;padding:.5rem;margin:.35rem 0;background:var(--mint);border-radius:.5rem}.explanation{padding:.7rem;background:#fff7ed;border-left:4px solid var(--copper)}footer{padding:2rem;text-align:center;color:#667}@media(max-width:680px){.grid{grid-template-columns:1fr}h1{overflow-wrap:anywhere}.support-nav{position:static}}</style></head><body><nav class="support-nav"><a href="/en/advanced/session-17/webpage/index.html">Course</a><a href="/en/advanced/session-17/doc-prof/guide.html">Guide</a><a href="/en/advanced/session-17/exercises/exercises.html">Exercises</a><a href="/en/advanced/session-17/quiz/quiz.html">Quiz</a><a href="/en/advanced/session-17/slides/slides.html">Slides</a><a class="locale" hreflang="fr" href="/fr/advanced/session-17/exercises/exercises.html">Français</a></nav><header><div><span class="badge">Exercises with solutions · Session 17</span><h1>Kimi Delta Attention: a bounded case study</h1></div></header><main><article class="card"><h1>Exercises with solutions — Kimi Delta Attention: a bounded case study</h1><br><br><h2>Exercise 1 — Trace</h2><br><br>Reproduce this mechanism, name each state, and verify shapes: `input → state → output`.<br><br><details><summary>Solution</summary><br><br>Delta memory reads, compares, and corrects. A decay gate controls inherited state. These ideas can be studied independently of a named product. Instead of one α, a gate vector can retain some dimensions and forget others. This increases control and complexity.<br><br></details><br><br><h2>Exercise 2 — Compute</h2><br><br>For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel. Redo the calculation after increasing the controllable variable by 20%; explain the direction of change.<br><br><details><summary>Solution</summary><br><br>Correct procedure: write values, apply the formula in order, check units/shapes, then compare output. A 20% increase implies a linear effect only when the formula is locally linear.<br><br></details><br><br><h2>Exercise 3 — Decide</h2><br><br>Propose one case where this mechanism is useful and one where its trade-off is unacceptable. Cite the evidence missing before a product decision.<br><br><details><summary>Solution</summary><br><br>Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication. Decision requires at least quality evaluation, memory/latency profiling on target hardware, and a primary source for any named specification.<br><br></details><br><br><h2>Verification procedure</h2><br><br>Before concluding, record shapes or units, the value before intervention, the changed variable, the value after intervention, and the experiment boundary. This trace lets another person reproduce the calculation and challenge an overbroad interpretation.<br><br><h2>Challenge — Contradiction</h2><br><br>A colleague claims: “this mechanism proves infinite lossless context.” Write four sentences: state, evidence, boundary, next experiment.<br><br><details><summary>Possible solution</summary><br><br>State or cache has a defined size and rule. The mechanism shows how information is written and read, not perfect preservation. The observed limitation is: Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication. The next proof is a controlled retrieval test with increasing length and interference.<br><br></details><br><br><h2>Rubric and extension</h2><br><br><p>• 1 point — correct causal chain</p><br><p>• 1 point — reproducible calculation or shapes</p><br><p>• 1 point — explicitly named limitation</p><br><p>• 1 point — concrete next evidence</p><br><br>Extension: compare this mechanism with an alternative from the previous session while holding task, length, and hardware fixed. Produce a table covering quality, memory, latency, and evidence risk.<br></article></main><footer>Applied AI Course · SpawnKit</footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercises with solutions — Kimi Delta Attention: a bounded case study</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 17</span><div class="kind">Exercises with solutions — Kimi Delta Attention: a bounded case study</div></div><div class="toolbar"><a class="back" href="/en/">← Back to course</a><a class="back" href="/fr/advanced/session-17/exercises/exercises.html" hreflang="fr">Français</a><a class="src" href="/en/advanced/session-17/exercises/exercises.md">Markdown source</a></div><main class="content"><h1>Exercises with solutions — Kimi Delta Attention: a bounded case study</h1>
+<p><strong>General instruction:</strong> every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.</p>
+<blockquote>
+<p><strong>Starting data:</strong> For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.</p>
+<p><strong>Boundary to retain:</strong> Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.</p>
+</blockquote>
+<h2>Exercise 1 — Calculated trace — Established mechanism</h2>
+<p>Reproduce and annotate the chain <code>input → state → output</code>. Increase the second gate channel from [0.9,0.2] to [0.9,0.24]. Compare the trace retained in that channel after one step with all other values fixed.</p>
+<p><strong>Deliverable:</strong> a data → operation → result → interpretation table, plus two sentences about the changed value.</p>
+<details><summary>Worked solution</summary>
+<p>For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.</p>
+<p><strong>Solved variant:</strong> For an initial trace of 1, the second channel retains 0.24 instead of 0.20, which is 20% more. The first channel stays at 0.9, so the vector gate changes memory channel by channel.</p>
+<p>Delta memory reads, compares, and corrects. A decay gate controls inherited state. These ideas can be studied independently of a named product. Instead of one α, a gate vector can retain some dimensions and forget others. This increases control and complexity. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.</p>
+</details>
+<h3>Rubric Exercise 1 — /10</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit data and shapes</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Traceable calculation</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Prediction before variation</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Interpretation and check</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Named limitation</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<h2>Exercise 2 — Diagnose a seductive explanation — Delta correction</h2>
+<p>A colleague claims: « Delta correction proves the system will be accurate, fast, and stable in every context. »</p>
+<ol>
+<li>Separate mechanism, assumption, observation, and conclusion.</li>
+<li>Name two correct lesson elements and two unsupported extrapolations.</li>
+<li>Propose a bounded experiment with controlled variable, metric, and stop threshold.</li>
+<li>Rewrite the claim as one defensible sentence.</li>
+</ol>
+<details><summary>Reasoned solution</summary>
+<p>Target corrects what memory already predicts for the current key. Combining with forgetting avoids both raw accumulation and total inertia. Block computation targets parallel prefill while carrying fixed state between blocks. It is an implementation strategy, not proof of quality. Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.</p>
+<p>The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.</p>
+</details>
+<h3>Rubric Exercise 2 — /10</h3>
+<p>2 points per element: separation, lesson grounding, extrapolations, protocol, and rewrite.</p>
+<h2>Exercise 3 — Architecture decision and transfer — Source-reported</h2>
+<p>You must reproduce the worked case “For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.” under two conditions. Option A uses the full chain through “Source-reported.” Option B is a transparent baseline that retains “Established mechanism,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:</p>
+<ul>
+<li>the workload and dominant constraint;</li>
+<li>each option’s mechanism, without slogans;</li>
+<li>one quality, memory, or latency prediction;</li>
+<li>one case where your preferred procedure loses;</li>
+<li>an A/B protocol, metrics, and rollback threshold;</li>
+<li>a bounded verdict: choose, defer, or reject.</li>
+</ul>
+<details><summary>Elements of a strong solution</summary>
+<p>The supplied document attributes this combination to a Kimi K3-style architecture. Without attached primary evidence, layer counts, ratios, and performance remain “source-reported”. Separate: verifiable general equation, reported implementation choice, and experimental result. A more precise claim requires more precise evidence. Mixed: established mechanisms + source-reported Kimi K3-style choices.</p>
+<p>A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.</p>
+</details>
+<h3>Rubric Exercise 3 — /15</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framing and baseline</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Compared causal chains</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Protocol and metrics</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Rollback threshold</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Bounded verdict</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+<h2>Extension</h2>
+<p>Repeat Exercise 3 after reversing the dominant constraint. If you optimized memory, impose a strict quality floor; if you optimized fidelity, halve the memory budget. Identify the first part of the verdict that changes and the evidence required.</p>
+<h2>Review before submission</h2>
+<p>Review the packet as if another group had to reproduce it without speaking to you. Are all starting values or assumptions present? Are shapes or roles stated before operations? Does the prediction truly precede the observation? Is the result translated into behavior rather than left as an isolated number? Did you test a boundary value and identify a stop condition? Does the procedure or architecture choice retain a measurable baseline and a rollback threshold set before the test? Finally, highlight one sentence that states what is established, one that remains a hypothesis, and one measurement that could change your verdict. If any element is missing, the work is not reproducible.</p>
+<h2>Reference appendix for correction</h2>
+<h1>Chapter 12 — Kimi Delta Attention</h1>
+<h3>12.1 Per-channel decay</h3>
+<p><strong>Goal:</strong> make forgetting more precise. A channel is one coordinate in a learned representation. One scalar α treats every channel alike; a vector of decay values can treat channels differently.</p>
+<p><strong>Intuition:</strong> Instead of one dimmer switch for an entire building, give each room its own dimmer.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Let decay vector a=[0.9,0.2].</p>
+</li>
+<li>
+<p>If a memory row is [10,10], channel-wise decay gives [9,2].</p>
+</li>
+<li>
+<p>The first channel retains information; the second refreshes quickly.</p>
+</li>
+<li>
+<p>The model learns decay controls from data.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> Different channels may specialize in patterns with different useful lifetimes, such as local syntax versus a longer-running topic signal.</p>
+<p><strong>Why it matters:</strong> Per-channel decay increases flexibility but adds implementation and optimization complexity.</p>
+<p><strong>Quick check:</strong> If a channel’s decay is near zero, what happens? Answer: its previous content is mostly forgotten before the new update.</p>
+<h3>12.2 What we can safely claim</h3>
+<p><strong>Goal:</strong> separate mechanism from uncertain product specifications. Kimi Delta Attention, abbreviated KDA, is described as combining delta-style associative updates with finer learned decay and hardware-aware chunkwise computation.</p>
+<p><strong>Intuition:</strong> Treat architecture descriptions like a map with confidence labels: roads verified by primary sources are solid; rumors are dotted lines.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Established foundation: matrix operations, causal prediction, recurrent state, gates and delta correction.</p>
+</li>
+<li>
+<p>Source-dependent claim: the exact way a named Kimi model combines these components.</p>
+</li>
+<li>
+<p>Unverified details such as exact layer counts, expert counts or benchmark numbers must be checked against an official report or released code.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> KDA’s educational value is clear even without trusting every product number: it shows how compressed memory can become more selective and correctable.</p>
+<p><strong>Why it matters:</strong> This course will describe the architecture at the level supported by the supplied source and mark uncertain details instead of inventing them.</p>
+<p><strong>Quick check:</strong> Should a reported benchmark be treated like a mathematical identity? Answer: No. It depends on model version, setup, hardware and measurement method.</p>
+<h2>Sources and evidence boundary</h2>
+<ul>
+<li>Owner-supplied bilingual course packet, Chapter 12.</li>
+<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
+</ul>
+<blockquote>
+<p><strong>Scope:</strong> Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.</p>
+</blockquote>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

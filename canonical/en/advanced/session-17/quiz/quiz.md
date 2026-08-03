@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Which statement correctly describes “1. Established mechanism”?
+Solve the worked-case variant: Increase the second gate channel from [0.9,0.2] to [0.9,0.24]. Compare the trace retained in that channel after one step with all other values fixed.
 
-- A. Delta memory reads, compares, and corrects. A decay gate controls inherited state. These ideas can be studied independently of a named product.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. For an initial trace of 1, the second channel retains 0.24 instead of 0.20, which is 20% more. The first channel stays at 0.9, so the vector gate changes memory channel by channel.
+- B. For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.
+- C. Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
+- D. Instead of one α, a gate vector can retain some dimensions and forget others. This increases control and complexity.
 
-**Answer : A.** Delta memory reads, compares, and corrects. A decay gate controls inherited state. These ideas can be studied independently of a named product.
+**Answer: A.** For an initial trace of 1, the second channel retains 0.24 instead of 0.20, which is 20% more. The first channel stays at 0.9, so the vector gate changes memory channel by channel. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 
 ---
 
 ### Question 2
 
-Which statement correctly describes “2. Per-channel decay”?
+Which causal order correctly connects the first three stages of “Kimi Delta Attention: a bounded case study”?
 
-- A. Instead of one α, a gate vector can retain some dimensions and forget others. This increases control and complexity.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Delta correction → Per-channel decay → Established mechanism
+- B. Established mechanism → Per-channel decay → Delta correction
+- C. Per-channel decay → Established mechanism → Delta correction
+- D. Established mechanism → Delta correction → Per-channel decay
 
-**Answer : A.** Instead of one α, a gate vector can retain some dimensions and forget others. This increases control and complexity.
+**Answer: B.** Established mechanism → Per-channel decay → Delta correction The chain follows the taught progression; reversing stages consumes a representation or state before it is produced.
 
 ---
 
 ### Question 3
 
-Which statement correctly describes “3. Delta correction”?
+If “Delta correction” is removed, which diagnostic method is defensible?
 
-- A. Target corrects what memory already predicts for the current key. Combining with forgetting avoids both raw accumulation and total inertia.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Also change the data to amplify the difference.
+- B. Observe only the final output and invent the cause.
+- C. Keep the same input, predict the first output that depends on “Delta correction,” then compare the before/after trace.
+- D. Conclude that the whole system fails before measuring.
 
-**Answer : A.** Target corrects what memory already predicts for the current key. Combining with forgetting avoids both raw accumulation and total inertia.
+**Answer: C.** Keep the same input, predict the first output that depends on “Delta correction,” then compare the before/after trace. One intervention and a prior prediction make the delta attributable to the removed mechanism.
 
 ---
 
 ### Question 4
 
-Which statement correctly describes “4. Chunkwise execution”?
+Which verdict respects this session’s validity boundary?
 
-- A. Block computation targets parallel prefill while carrying fixed state between blocks. It is an implementation strategy, not proof of quality.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. The mechanism guarantees accuracy, speed, and stability for every workload.
+- B. One successful example proves the whole architecture is superior.
+- C. The mechanism name alone is enough for a production choice.
+- D. Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
 
-**Answer : A.** Block computation targets parallel prefill while carrying fixed state between blocks. It is an implementation strategy, not proof of quality.
+**Answer: D.** Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication. The correct answer bounds the conclusion; the others turn a local relation into a global guarantee.
 
 ---
 
 ### Question 5
 
-Which statement correctly describes “5. Source-reported”?
+Which evidence best matches the stated status of “Kimi Delta Attention: a bounded case study”?
 
-- A. The supplied document attributes this combination to a Kimi K3-style architecture. Without attached primary evidence, layer counts, ratios, and performance remain “source-reported”.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Mixed: established mechanisms + source-reported Kimi K3-style choices.
+- B. The route loads without an error.
+- C. Every learner opened the file.
+- D. The same result is assumed on every hardware target.
 
-**Answer : A.** The supplied document attributes this combination to a Kimi K3-style architecture. Without attached primary evidence, layer counts, ratios, and performance remain “source-reported”.
+**Answer: A.** Mixed: established mechanisms + source-reported Kimi K3-style choices. Product or mechanism evidence must remain attributed and measured; availability and completion do not prove value.
 
 ---
 
 ### Question 6
 
-Which statement correctly describes “6. Evidence habit”?
+When should a simpler baseline be preferred to “Source-reported”?
 
-- A. Separate: verifiable general equation, reported implementation choice, and experimental result. A more precise claim requires more precise evidence.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Never: the newest mechanism wins by default.
+- B. When a controlled test shows equivalent quality with lower memory, latency, or complexity.
+- C. As soon as one memory metric falls, regardless of quality.
+- D. As soon as the diagram contains fewer components.
 
-**Answer : A.** Separate: verifiable general equation, reported implementation choice, and experimental result. A more precise claim requires more precise evidence. Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
+**Answer: B.** When a controlled test shows equivalent quality with lower memory, latency, or complexity. The choice depends on a measured trade-off on the real workload, not novelty or one isolated metric.
 
 ---
 
 ### Question 7
 
-Which conclusion respects this session’s limitation?
+A learner gets the right result but cannot explain “Per-channel decay.” Which remediation is most useful?
 
-- A. Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
-- B. The mechanism guarantees infinite, exact, free context.
-- C. The diagram alone proves user value.
-- D. Every implementation with the same name has identical performance.
+- A. Accept the answer because the final number is correct.
+- B. Provide the final result a second time.
+- C. Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case.
+- D. Change several variables and ask for an intuition.
 
-**Answer : A.** Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
+**Answer: C.** Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case. The remediation targets the first causal break and then requires transfer instead of rewarding a guessed result.
 
 ---
 
 ### Question 8
 
-Which example is actually calculated or traced in this session?
+Which submission actually demonstrates the outcome “Classify claims by evidence strength.”?
 
-- A. For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.
-- B. A benchmark promise without hardware or protocol.
-- C. A product claim without a primary source.
-- D. An analogy without variables or an observable result.
+- A. A list of terms without causal relations.
+- B. A screenshot without values or interpretation.
+- C. A confident claim without a baseline or threshold.
+- D. A trace with starting data, transformations, observed result, boundary, and next experiment.
 
-**Answer : A.** For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.
+**Answer: D.** A trace with starting data, transformations, observed result, boundary, and next experiment. The correct submission makes the reasoning reproducible and the verdict revisable by future measurement.

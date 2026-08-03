@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Quelle affirmation décrit correctement « 1. Connexion résiduelle » ?
+Résolvez la variante du cas guidé : Augmentez le score du troisième checkpoint de 2 à 2,4 dans [0;1;2]. Recalculez les poids softmax sur la profondeur.
 
-- A. Une couche produit une transformation F(x_l) ajoutée au flux existant. Le chemin identité facilite propagation du signal et entraînement profond.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Scores de profondeur [0;1;2] donnent softmax ≈ [0,09;0,24;0,67]. Le mélange privilégie le troisième checkpoint tout en conservant 33 % des deux autres.
+- B. AttnRes est présenté comme mécanisme de cours et étude de cas rapportée; ses détails exacts dans Kimi K3 nécessitent une source primaire.
+- C. Après de nombreuses additions, une information utile d’une couche ancienne reste présente mais mélangée à beaucoup de transformations ultérieures.
+- D. Les poids passent d’environ [0,090;0,245;0,665] à [0,068;0,184;0,748]. La récupération se concentre davantage sur le troisième checkpoint, tout en conservant une contribution non nulle des deux autres.
 
-**Réponse : A.** Une couche produit une transformation F(x_l) ajoutée au flux existant. Le chemin identité facilite propagation du signal et entraînement profond.
+**Réponse: D.** Les poids passent d’environ [0,090;0,245;0,665] à [0,068;0,184;0,748]. La récupération se concentre davantage sur le troisième checkpoint, tout en conservant une contribution non nulle des deux autres. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.
 
 ---
 
 ### Question 2
 
-Quelle affirmation décrit correctement « 2. Dilution » ?
+Quel ordre causal relie correctement les trois premières étapes de « Flux résiduels et attention sur la profondeur » ?
 
-- A. Après de nombreuses additions, une information utile d’une couche ancienne reste présente mais mélangée à beaucoup de transformations ultérieures.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Connexion résiduelle → Dilution → États de profondeur
+- B. États de profondeur → Dilution → Connexion résiduelle
+- C. Dilution → Connexion résiduelle → États de profondeur
+- D. Connexion résiduelle → États de profondeur → Dilution
 
-**Réponse : A.** Après de nombreuses additions, une information utile d’une couche ancienne reste présente mais mélangée à beaucoup de transformations ultérieures.
+**Réponse: A.** Connexion résiduelle → Dilution → États de profondeur La chaîne suit la progression enseignée; inverser les étapes fait utiliser une représentation ou un état avant sa production.
 
 ---
 
 ### Question 3
 
-Quelle affirmation décrit correctement « 3. États de profondeur » ?
+Si « États de profondeur » est retiré, quelle méthode de diagnostic est défendable ?
 
-- A. Conserver certains x_j fournit des points de récupération le long de la profondeur, analogues à des checkpoints informationnels.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Changer aussi les données pour amplifier la différence.
+- B. Conserver la même entrée, prédire la première sortie dépendante de « États de profondeur », puis comparer la trace avant/après.
+- C. Observer uniquement la dernière sortie et inventer la cause.
+- D. Conclure que le système entier échoue avant toute mesure.
 
-**Réponse : A.** Conserver certains x_j fournit des points de récupération le long de la profondeur, analogues à des checkpoints informationnels.
+**Réponse: B.** Conserver la même entrée, prédire la première sortie dépendante de « États de profondeur », puis comparer la trace avant/après. Une seule intervention et une prédiction préalable permettent d’attribuer l’écart au mécanisme retiré.
 
 ---
 
 ### Question 4
 
-Quelle affirmation décrit correctement « 4. Scores sur la profondeur » ?
+Quel verdict respecte la frontière de validité de cette session ?
 
-- A. Une requête de couche courante peut scorer les états antérieurs, normaliser les scores et mélanger les valeurs correspondantes.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Le mécanisme garantit exactitude, vitesse et stabilité pour toute charge.
+- B. Un exemple réussi prouve la supériorité de l’architecture complète.
+- C. AttnRes est présenté comme mécanisme de cours et étude de cas rapportée; ses détails exacts dans Kimi K3 nécessitent une source primaire.
+- D. Le nom du mécanisme suffit pour choisir la production.
 
-**Réponse : A.** Une requête de couche courante peut scorer les états antérieurs, normaliser les scores et mélanger les valeurs correspondantes.
+**Réponse: C.** AttnRes est présenté comme mécanisme de cours et étude de cas rapportée; ses détails exacts dans Kimi K3 nécessitent une source primaire. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.
 
 ---
 
 ### Question 5
 
-Quelle affirmation décrit correctement « 5. Blocage » ?
+Quelle preuve répond le mieux au statut annoncé pour « Flux résiduels et attention sur la profondeur » ?
 
-- A. Stocker chaque couche coûte cher. Regrouper les couches en blocs réduit le nombre de checkpoints mais rend la récupération plus grossière.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. La route charge sans erreur.
+- B. Tous les apprenants ont ouvert le fichier.
+- C. Le même résultat est supposé sur tout matériel.
+- D. Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source.
 
-**Réponse : A.** Stocker chaque couche coûte cher. Regrouper les couches en blocs réduit le nombre de checkpoints mais rend la récupération plus grossière.
+**Réponse: D.** Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 
 ### Question 6
 
-Quelle affirmation décrit correctement « 6. Ce que cela ne prouve pas » ?
+Quand faut-il préférer une référence plus simple à « Blocage » ?
 
-- A. Une pondération élevée d’une couche indique son influence dans ce module, pas une explication complète du raisonnement du modèle.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Jamais : le mécanisme le plus récent gagne par défaut.
+- B. Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité.
+- C. Dès qu’une seule métrique mémoire baisse, quelle que soit la qualité.
+- D. Dès que le diagramme contient moins de composants.
 
-**Réponse : A.** Une pondération élevée d’une couche indique son influence dans ce module, pas une explication complète du raisonnement du modèle. AttnRes est présenté comme mécanisme de cours et étude de cas rapportée; ses détails exacts dans Kimi K3 nécessitent une source primaire.
+**Réponse: B.** Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité. Le choix dépend d’un compromis mesuré sur la charge réelle, pas de la nouveauté ni d’une métrique isolée.
 
 ---
 
 ### Question 7
 
-Quelle conclusion respecte la limite de cette session ?
+Un apprenant obtient le bon résultat mais ne peut pas expliquer « Dilution ». Quelle reprise est la plus utile ?
 
-- A. AttnRes est présenté comme mécanisme de cours et étude de cas rapportée; ses détails exacts dans Kimi K3 nécessitent une source primaire.
-- B. Le mécanisme garantit un contexte infini, exact et gratuit.
-- C. Le schéma suffit à prouver la valeur utilisateur.
-- D. Toute implémentation portant le même nom a les mêmes performances.
+- A. Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin.
+- B. Valider la réponse puisque le nombre final est correct.
+- C. Donner le résultat final une seconde fois.
+- D. Changer plusieurs variables et demander une intuition.
 
-**Réponse : A.** AttnRes est présenté comme mécanisme de cours et étude de cas rapportée; ses détails exacts dans Kimi K3 nécessitent une source primaire.
+**Réponse: A.** Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin. La reprise cible la première rupture causale et exige ensuite un transfert, au lieu de récompenser un résultat deviné.
 
 ---
 
 ### Question 8
 
-Quel exemple est réellement calculé ou tracé dans cette session ?
+Quel livrable démontre réellement l’objectif « Évaluer le coût de stockage. » ?
 
-- A. Scores de profondeur [0;1;2] donnent softmax ≈ [0,09;0,24;0,67]. Le mélange privilégie le troisième checkpoint tout en conservant 33 % des deux autres.
-- B. Une promesse de benchmark sans matériel ni protocole.
-- C. Une affirmation produit sans source primaire.
-- D. Une analogie sans variables ni résultat observable.
+- A. Une liste de termes sans relation causale.
+- B. Une capture d’écran sans valeurs ni interprétation.
+- C. Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience.
+- D. Une affirmation confiante sans référence ni seuil.
 
-**Réponse : A.** Scores de profondeur [0;1;2] donnent softmax ≈ [0,09;0,24;0,67]. Le mélange privilégie le troisième checkpoint tout en conservant 33 % des deux autres.
+**Réponse: C.** Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience. Le livrable correct rend le raisonnement reproductible et le verdict révisable par une mesure future.

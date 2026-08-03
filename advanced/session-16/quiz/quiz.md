@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Quelle affirmation décrit correctement « 1. Pourquoi oublier » ?
+Résolvez la variante du cas guidé : Augmentez α de 0,8 à 0,96 pour une trace initiale de 1 sans nouvelle écriture. Calculez les deux états suivants et comparez la rétention.
 
-- A. Sans décroissance, des associations anciennes occupent durablement la capacité et peuvent contaminer le présent. Oublier peut être une fonction, pas un défaut.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Avec α=0,8, une trace de valeur 1 devient 0,8 puis 0,64 sans nouvelle écriture. Une correction β=0,5 n’ajoute ensuite que la moitié de l’erreur observée.
+- B. Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables.
+- C. Un coefficient α_t entre 0 et 1 réduit l’état avant la nouvelle écriture. Près de 1 conserve; près de 0 efface rapidement.
+- D. Avec α=0,8, la trace donne 0,8 puis 0,64. Avec α=0,96, elle donne 0,96 puis 0,9216. La rétention augmente nettement, mais un α proche de 1 ralentit aussi l’oubli d’informations devenues inutiles.
 
-**Réponse : A.** Sans décroissance, des associations anciennes occupent durablement la capacité et peuvent contaminer le présent. Oublier peut être une fonction, pas un défaut.
+**Réponse: D.** Avec α=0,8, la trace donne 0,8 puis 0,64. Avec α=0,96, elle donne 0,96 puis 0,9216. La rétention augmente nettement, mais un α proche de 1 ralentit aussi l’oubli d’informations devenues inutiles. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.
 
 ---
 
 ### Question 2
 
-Quelle affirmation décrit correctement « 2. Porte de décroissance » ?
+Quel ordre causal relie correctement les trois premières étapes de « Gated DeltaNet et oubli sélectif » ?
 
-- A. Un coefficient α_t entre 0 et 1 réduit l’état avant la nouvelle écriture. Près de 1 conserve; près de 0 efface rapidement.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Porte d’écriture → Porte de décroissance → Pourquoi oublier
+- B. Pourquoi oublier → Porte de décroissance → Porte d’écriture
+- C. Porte de décroissance → Pourquoi oublier → Porte d’écriture
+- D. Pourquoi oublier → Porte d’écriture → Porte de décroissance
 
-**Réponse : A.** Un coefficient α_t entre 0 et 1 réduit l’état avant la nouvelle écriture. Près de 1 conserve; près de 0 efface rapidement.
+**Réponse: B.** Pourquoi oublier → Porte de décroissance → Porte d’écriture La chaîne suit la progression enseignée; inverser les étapes fait utiliser une représentation ou un état avant sa production.
 
 ---
 
 ### Question 3
 
-Quelle affirmation décrit correctement « 3. Porte d’écriture » ?
+Si « Porte d’écriture » est retiré, quelle méthode de diagnostic est défendable ?
 
-- A. β_t règle l’intensité de la correction delta. Le modèle peut ignorer une observation redondante ou inscrire fortement un changement important.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Changer aussi les données pour amplifier la différence.
+- B. Observer uniquement la dernière sortie et inventer la cause.
+- C. Conserver la même entrée, prédire la première sortie dépendante de « Porte d’écriture », puis comparer la trace avant/après.
+- D. Conclure que le système entier échoue avant toute mesure.
 
-**Réponse : A.** β_t règle l’intensité de la correction delta. Le modèle peut ignorer une observation redondante ou inscrire fortement un changement important.
+**Réponse: C.** Conserver la même entrée, prédire la première sortie dépendante de « Porte d’écriture », puis comparer la trace avant/après. Une seule intervention et une prédiction préalable permettent d’attribuer l’écart au mécanisme retiré.
 
 ---
 
 ### Question 4
 
-Quelle affirmation décrit correctement « 4. Stabilité » ?
+Quel verdict respecte la frontière de validité de cette session ?
 
-- A. Normalisation des clés, bornage des portes et ordre des opérations influencent la stabilité numérique. Les détails sont architecturaux, pas décoratifs.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables.
+- B. Le mécanisme garantit exactitude, vitesse et stabilité pour toute charge.
+- C. Un exemple réussi prouve la supériorité de l’architecture complète.
+- D. Le nom du mécanisme suffit pour choisir la production.
 
-**Réponse : A.** Normalisation des clés, bornage des portes et ordre des opérations influencent la stabilité numérique. Les détails sont architecturaux, pas décoratifs.
+**Réponse: A.** Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.
 
 ---
 
 ### Question 5
 
-Quelle affirmation décrit correctement « 5. Capacité effective » ?
+Quelle preuve répond le mieux au statut annoncé pour « Gated DeltaNet et oubli sélectif » ?
 
-- A. La taille physique de S est fixe, mais la durée utile dépend de l’oubli et de la séparation des clés. Une demi-vie décrit mieux la mémoire qu’un slogan « contexte infini ».
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. La route charge sans erreur.
+- B. Tous les apprenants ont ouvert le fichier.
+- C. Le même résultat est supposé sur tout matériel.
+- D. Mécanismes établis; les simplifications numériques sont pédagogiques.
 
-**Réponse : A.** La taille physique de S est fixe, mais la durée utile dépend de l’oubli et de la séparation des clés. Une demi-vie décrit mieux la mémoire qu’un slogan « contexte infini ».
+**Réponse: D.** Mécanismes établis; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 
 ### Question 6
 
-Quelle affirmation décrit correctement « 6. Lien avec Mamba » ?
+Quand faut-il préférer une référence plus simple à « Capacité effective » ?
 
-- A. Les deux familles maintiennent un état récurrent et utilisent des contrôles dépendants de l’entrée. Elles ne partagent pas nécessairement la même équation ni la même interprétation associative.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Jamais : le mécanisme le plus récent gagne par défaut.
+- B. Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité.
+- C. Dès qu’une seule métrique mémoire baisse, quelle que soit la qualité.
+- D. Dès que le diagramme contient moins de composants.
 
-**Réponse : A.** Les deux familles maintiennent un état récurrent et utilisent des contrôles dépendants de l’entrée. Elles ne partagent pas nécessairement la même équation ni la même interprétation associative. Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables.
+**Réponse: B.** Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité. Le choix dépend d’un compromis mesuré sur la charge réelle, pas de la nouveauté ni d’une métrique isolée.
 
 ---
 
 ### Question 7
 
-Quelle conclusion respecte la limite de cette session ?
+Un apprenant obtient le bon résultat mais ne peut pas expliquer « Porte de décroissance ». Quelle reprise est la plus utile ?
 
-- A. Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables.
-- B. Le mécanisme garantit un contexte infini, exact et gratuit.
-- C. Le schéma suffit à prouver la valeur utilisateur.
-- D. Toute implémentation portant le même nom a les mêmes performances.
+- A. Valider la réponse puisque le nombre final est correct.
+- B. Donner le résultat final une seconde fois.
+- C. Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin.
+- D. Changer plusieurs variables et demander une intuition.
 
-**Réponse : A.** Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables.
+**Réponse: C.** Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin. La reprise cible la première rupture causale et exige ensuite un transfert, au lieu de récompenser un résultat deviné.
 
 ---
 
 ### Question 8
 
-Quel exemple est réellement calculé ou tracé dans cette session ?
+Quel livrable démontre réellement l’objectif « Comparer au principe des modèles d’état. » ?
 
-- A. Avec α=0,8, une trace de valeur 1 devient 0,8 puis 0,64 sans nouvelle écriture. Une correction β=0,5 n’ajoute ensuite que la moitié de l’erreur observée.
-- B. Une promesse de benchmark sans matériel ni protocole.
-- C. Une affirmation produit sans source primaire.
-- D. Une analogie sans variables ni résultat observable.
+- A. Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience.
+- B. Une liste de termes sans relation causale.
+- C. Une capture d’écran sans valeurs ni interprétation.
+- D. Une affirmation confiante sans référence ni seuil.
 
-**Réponse : A.** Avec α=0,8, une trace de valeur 1 devient 0,8 puis 0,64 sans nouvelle écriture. Une correction β=0,5 n’ajoute ensuite que la moitié de l’erreur observée.
+**Réponse: A.** Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience. Le livrable correct rend le raisonnement reproductible et le verdict révisable par une mesure future.

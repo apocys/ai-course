@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Quelle affirmation décrit correctement « 1. Trois projections apprises » ?
+Résolvez la variante du cas guidé : Augmentez la première composante de q de 2 à 2,4, sans changer les clés. Recalculez les deux scores divisés par √4 et les poids d’attention.
 
-- A. Chaque représentation x produit q=xW_Q, k=xW_K et v=xW_V. La requête exprime ce que la position cherche; la clé décrit comment elle peut être retrouvée; la valeur porte l’information à mélanger.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Trace réduite : q=[2,1], clés k_Maya=[1,1], k_livre=[0,2]. Scores bruts : 3 et 2; avec d_head=4, division par √4=2 donne 1,5 et 1. Une multiplication intermédiaire 2 × 4 illustre le contrôle des dimensions. Softmax ≈ [0,62;0,38]. La sortie mélange 62 % de v_Maya et 38 % de v_livre. Pour une position antérieure, le masque causal supprimerait toute clé future.
+- B. Les cartes d’attention ne prouvent pas à elles seules une explication causale du comportement global du modèle.
+- C. Le produit scalaire q·k mesure l’alignement. Dans « Maya posa le livre… Elle le reprit », une tête peut apprendre que la requête de « Elle » s’aligne avec la clé de « Maya ».
+- D. Les scores mis à l’échelle passent de [1,5;1] à [1,7;1]. Les poids softmax passent d’environ [0,622;0,378] à [0,668;0,332] : la clé Maya reçoit davantage de masse, sans devenir une certitude.
 
-**Réponse : A.** Chaque représentation x produit q=xW_Q, k=xW_K et v=xW_V. La requête exprime ce que la position cherche; la clé décrit comment elle peut être retrouvée; la valeur porte l’information à mélanger.
+**Réponse: D.** Les scores mis à l’échelle passent de [1,5;1] à [1,7;1]. Les poids softmax passent d’environ [0,622;0,378] à [0,668;0,332] : la clé Maya reçoit davantage de masse, sans devenir une certitude. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.
 
 ---
 
 ### Question 2
 
-Quelle affirmation décrit correctement « 2. Compatibilité requête-clé » ?
+Quel ordre causal relie correctement les trois premières étapes de « Attention Q/K/V : des projections à la sortie causale » ?
 
-- A. Le produit scalaire q·k mesure l’alignement. Dans « Maya posa le livre… Elle le reprit », une tête peut apprendre que la requête de « Elle » s’aligne avec la clé de « Maya ».
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Trois projections apprises → Compatibilité requête-clé → Mise à l’échelle
+- B. Mise à l’échelle → Compatibilité requête-clé → Trois projections apprises
+- C. Compatibilité requête-clé → Trois projections apprises → Mise à l’échelle
+- D. Trois projections apprises → Mise à l’échelle → Compatibilité requête-clé
 
-**Réponse : A.** Le produit scalaire q·k mesure l’alignement. Dans « Maya posa le livre… Elle le reprit », une tête peut apprendre que la requête de « Elle » s’aligne avec la clé de « Maya ».
+**Réponse: A.** Trois projections apprises → Compatibilité requête-clé → Mise à l’échelle La chaîne suit la progression enseignée; inverser les étapes fait utiliser une représentation ou un état avant sa production.
 
 ---
 
 ### Question 3
 
-Quelle affirmation décrit correctement « 3. Mise à l’échelle » ?
+Si « Mise à l’échelle » est retiré, quelle méthode de diagnostic est défendable ?
 
-- A. Quand d_head augmente, les produits scalaires peuvent devenir grands et saturer la softmax. Diviser par √d_head maintient une échelle plus stable.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Changer aussi les données pour amplifier la différence.
+- B. Conserver la même entrée, prédire la première sortie dépendante de « Mise à l’échelle », puis comparer la trace avant/après.
+- C. Observer uniquement la dernière sortie et inventer la cause.
+- D. Conclure que le système entier échoue avant toute mesure.
 
-**Réponse : A.** Quand d_head augmente, les produits scalaires peuvent devenir grands et saturer la softmax. Diviser par √d_head maintient une échelle plus stable.
+**Réponse: B.** Conserver la même entrée, prédire la première sortie dépendante de « Mise à l’échelle », puis comparer la trace avant/après. Une seule intervention et une prédiction préalable permettent d’attribuer l’écart au mécanisme retiré.
 
 ---
 
 ### Question 4
 
-Quelle affirmation décrit correctement « 4. Masque causal et softmax » ?
+Quel verdict respecte la frontière de validité de cette session ?
 
-- A. Avant softmax, les positions futures reçoivent −∞. La softmax transforme chaque ligne autorisée en poids positifs qui somment à 1.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Le mécanisme garantit exactitude, vitesse et stabilité pour toute charge.
+- B. Un exemple réussi prouve la supériorité de l’architecture complète.
+- C. Les cartes d’attention ne prouvent pas à elles seules une explication causale du comportement global du modèle.
+- D. Le nom du mécanisme suffit pour choisir la production.
 
-**Réponse : A.** Avant softmax, les positions futures reçoivent −∞. La softmax transforme chaque ligne autorisée en poids positifs qui somment à 1.
+**Réponse: C.** Les cartes d’attention ne prouvent pas à elles seules une explication causale du comportement global du modèle. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.
 
 ---
 
 ### Question 5
 
-Quelle affirmation décrit correctement « 5. Mélange pondéré des valeurs » ?
+Quelle preuve répond le mieux au statut annoncé pour « Attention Q/K/V : des projections à la sortie causale » ?
 
-- A. La sortie est AV : les poids choisissent combien de chaque valeur passe. Les scores ne sont pas eux-mêmes le contenu récupéré.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. La route charge sans erreur.
+- B. Tous les apprenants ont ouvert le fichier.
+- C. Le même résultat est supposé sur tout matériel.
+- D. Mécanismes établis; les simplifications numériques sont pédagogiques.
 
-**Réponse : A.** La sortie est AV : les poids choisissent combien de chaque valeur passe. Les scores ne sont pas eux-mêmes le contenu récupéré.
+**Réponse: D.** Mécanismes établis; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 
 ### Question 6
 
-Quelle affirmation décrit correctement « 6. Multi-têtes, projection et cache » ?
+Quand faut-il préférer une référence plus simple à « Mélange pondéré des valeurs » ?
 
-- A. Plusieurs têtes calculent des relations différentes, leurs sorties sont concaténées puis projetées par W_O. En décodage, les K/V passés sont cachés; la nouvelle requête lit ce cache sans recalculer tout le préfixe.
-- B. Le mécanisme supprime toute limite de capacité et toute erreur.
-- C. Il s’agit uniquement d’un changement d’interface sans effet causal.
-- D. La formule garantit les performances d’un produit nommé.
+- A. Jamais : le mécanisme le plus récent gagne par défaut.
+- B. Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité.
+- C. Dès qu’une seule métrique mémoire baisse, quelle que soit la qualité.
+- D. Dès que le diagramme contient moins de composants.
 
-**Réponse : A.** Plusieurs têtes calculent des relations différentes, leurs sorties sont concaténées puis projetées par W_O. En décodage, les K/V passés sont cachés; la nouvelle requête lit ce cache sans recalculer tout le préfixe. Les cartes d’attention ne prouvent pas à elles seules une explication causale du comportement global du modèle.
+**Réponse: B.** Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité. Le choix dépend d’un compromis mesuré sur la charge réelle, pas de la nouveauté ni d’une métrique isolée.
 
 ---
 
 ### Question 7
 
-Quelle conclusion respecte la limite de cette session ?
+Un apprenant obtient le bon résultat mais ne peut pas expliquer « Compatibilité requête-clé ». Quelle reprise est la plus utile ?
 
-- A. Les cartes d’attention ne prouvent pas à elles seules une explication causale du comportement global du modèle.
-- B. Le mécanisme garantit un contexte infini, exact et gratuit.
-- C. Le schéma suffit à prouver la valeur utilisateur.
-- D. Toute implémentation portant le même nom a les mêmes performances.
+- A. Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin.
+- B. Valider la réponse puisque le nombre final est correct.
+- C. Donner le résultat final une seconde fois.
+- D. Changer plusieurs variables et demander une intuition.
 
-**Réponse : A.** Les cartes d’attention ne prouvent pas à elles seules une explication causale du comportement global du modèle.
+**Réponse: A.** Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin. La reprise cible la première rupture causale et exige ensuite un transfert, au lieu de récompenser un résultat deviné.
 
 ---
 
 ### Question 8
 
-Quel exemple est réellement calculé ou tracé dans cette session ?
+Quel livrable démontre réellement l’objectif « Relier préfill, décodage et cache KV. » ?
 
-- A. Trace réduite : q=[2,1], clés k_Maya=[1,1], k_livre=[0,2]. Scores bruts : 3 et 2; avec d_head=4, division par √4=2 donne 1,5 et 1. Une multiplication intermédiaire 2 × 4 illustre le contrôle des dimensions. Softmax ≈ [0,62;0,38]. La sortie mélange 62 % de v_Maya et 38 % de v_livre. Pour une position antérieure, le masque causal supprimerait toute clé future.
-- B. Une promesse de benchmark sans matériel ni protocole.
-- C. Une affirmation produit sans source primaire.
-- D. Une analogie sans variables ni résultat observable.
+- A. Une liste de termes sans relation causale.
+- B. Une capture d’écran sans valeurs ni interprétation.
+- C. Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience.
+- D. Une affirmation confiante sans référence ni seuil.
 
-**Réponse : A.** Trace réduite : q=[2,1], clés k_Maya=[1,1], k_livre=[0,2]. Scores bruts : 3 et 2; avec d_head=4, division par √4=2 donne 1,5 et 1. Une multiplication intermédiaire 2 × 4 illustre le contrôle des dimensions. Softmax ≈ [0,62;0,38]. La sortie mélange 62 % de v_Maya et 38 % de v_livre. Pour une position antérieure, le masque causal supprimerait toute clé future.
+**Réponse: C.** Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience. Le livrable correct rend le raisonnement reproductible et le verdict révisable par une mesure future.

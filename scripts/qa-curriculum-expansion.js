@@ -46,13 +46,21 @@ async function browserQA() {
         text:document.body.innerText.trim().length,
         overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
         details:document.querySelectorAll('details.answer').length,
-        slides:document.querySelectorAll('section.slide').length,
+        slides:document.querySelectorAll('section.slide,svg[data-marpit-svg]').length,
+        htmlBytes:document.documentElement.outerHTML.length,
         quiz:document.querySelectorAll('[data-answer]').length,
         reciprocal:Boolean(document.querySelector('[hreflang="fr"],[hreflang="en"]')),
       }));
+      result.scoreUi=true;
+      if(route.includes('/quiz/')) {
+        await page.locator('.quiz-question input').first().check();
+        await page.locator('#check-quiz').click();
+        result.scoreUi=/\d+\/8/.test(await page.locator('#quiz-result').textContent());
+      }
       const support=route.split('/').slice(-2).join('/');
-      const ok=response?.status()===200 && result.lang===route.split('/')[1] && result.text>1000 && result.overflow<=2 && result.reciprocal &&
-        (!route.includes('/webpage/')||result.details>=3) && (!route.includes('/slides/')||result.slides>=18) && (!route.includes('/quiz/')||result.quiz>=6);
+      const enoughContent=route.includes('/slides/') ? result.htmlBytes>50000 : result.text>1000;
+      const ok=response?.status()===200 && result.lang===route.split('/')[1] && enoughContent && result.overflow<=2 && result.reciprocal &&
+        (!route.includes('/webpage/')||result.details>=3) && (!route.includes('/slides/')||result.slides>=18) && (!route.includes('/quiz/')||(result.quiz>=8&&result.scoreUi));
       checks.push({viewport:viewport.name,route,status:response?.status(),...result,ok});
       if(!ok) failures.push(checks.at(-1));
     }

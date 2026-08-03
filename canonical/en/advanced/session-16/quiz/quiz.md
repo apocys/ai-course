@@ -2,102 +2,102 @@
 
 ### Question 1
 
-Which statement correctly describes “1. Why forget”?
+Solve the worked-case variant: Increase α from 0.8 to 0.96 for an initial trace of 1 with no new write. Calculate the next two states and compare retention.
 
-- A. Without decay, old associations occupy capacity and may contaminate the present. Forgetting can be a feature, not a defect.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. With α=0.8, a trace of value 1 becomes 0.8 then 0.64 without new writes. Correction β=0.5 then adds only half the observed error.
+- B. The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
+- C. Coefficient α_t between 0 and 1 shrinks state before a new write. Near 1 retains; near 0 erases quickly.
+- D. With α=0.8 the trace becomes 0.8 then 0.64. With α=0.96 it becomes 0.96 then 0.9216. Retention rises sharply, but α near 1 also slows forgetting of stale information.
 
-**Answer : A.** Without decay, old associations occupy capacity and may contaminate the present. Forgetting can be a feature, not a defect.
+**Answer: D.** With α=0.8 the trace becomes 0.8 then 0.64. With α=0.96 it becomes 0.96 then 0.9216. Retention rises sharply, but α near 1 also slows forgetting of stale information. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 
 ---
 
 ### Question 2
 
-Which statement correctly describes “2. Decay gate”?
+Which causal order correctly connects the first three stages of “Gated DeltaNet and selective forgetting”?
 
-- A. Coefficient α_t between 0 and 1 shrinks state before a new write. Near 1 retains; near 0 erases quickly.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Write gate → Decay gate → Why forget
+- B. Why forget → Decay gate → Write gate
+- C. Decay gate → Why forget → Write gate
+- D. Why forget → Write gate → Decay gate
 
-**Answer : A.** Coefficient α_t between 0 and 1 shrinks state before a new write. Near 1 retains; near 0 erases quickly.
+**Answer: B.** Why forget → Decay gate → Write gate The chain follows the taught progression; reversing stages consumes a representation or state before it is produced.
 
 ---
 
 ### Question 3
 
-Which statement correctly describes “3. Write gate”?
+If “Write gate” is removed, which diagnostic method is defensible?
 
-- A. β_t controls delta correction intensity. The model can ignore a redundant observation or strongly write an important change.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Also change the data to amplify the difference.
+- B. Observe only the final output and invent the cause.
+- C. Keep the same input, predict the first output that depends on “Write gate,” then compare the before/after trace.
+- D. Conclude that the whole system fails before measuring.
 
-**Answer : A.** β_t controls delta correction intensity. The model can ignore a redundant observation or strongly write an important change.
+**Answer: C.** Keep the same input, predict the first output that depends on “Write gate,” then compare the before/after trace. One intervention and a prior prediction make the delta attributable to the removed mechanism.
 
 ---
 
 ### Question 4
 
-Which statement correctly describes “4. Stability”?
+Which verdict respects this session’s validity boundary?
 
-- A. Key normalization, bounded gates, and operation order affect numerical stability. Details are architectural, not decorative.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
+- B. The mechanism guarantees accuracy, speed, and stability for every workload.
+- C. One successful example proves the whole architecture is superior.
+- D. The mechanism name alone is enough for a production choice.
 
-**Answer : A.** Key normalization, bounded gates, and operation order affect numerical stability. Details are architectural, not decorative.
+**Answer: A.** The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable. The correct answer bounds the conclusion; the others turn a local relation into a global guarantee.
 
 ---
 
 ### Question 5
 
-Which statement correctly describes “5. Effective capacity”?
+Which evidence best matches the stated status of “Gated DeltaNet and selective forgetting”?
 
-- A. Physical S size is fixed, but useful duration depends on forgetting and key separation. Half-life describes memory better than an “infinite context” slogan.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. The route loads without an error.
+- B. Every learner opened the file.
+- C. The same result is assumed on every hardware target.
+- D. Established mechanisms; numerical simplifications are pedagogical.
 
-**Answer : A.** Physical S size is fixed, but useful duration depends on forgetting and key separation. Half-life describes memory better than an “infinite context” slogan.
+**Answer: D.** Established mechanisms; numerical simplifications are pedagogical. Product or mechanism evidence must remain attributed and measured; availability and completion do not prove value.
 
 ---
 
 ### Question 6
 
-Which statement correctly describes “6. Connection to Mamba”?
+When should a simpler baseline be preferred to “Effective capacity”?
 
-- A. Both families maintain recurrent state and use input-dependent controls. They do not necessarily share the same equation or associative interpretation.
-- B. The mechanism removes every capacity limit and every error.
-- C. It is only an interface change with no causal effect.
-- D. The formula guarantees a named product’s performance.
+- A. Never: the newest mechanism wins by default.
+- B. When a controlled test shows equivalent quality with lower memory, latency, or complexity.
+- C. As soon as one memory metric falls, regardless of quality.
+- D. As soon as the diagram contains fewer components.
 
-**Answer : A.** Both families maintain recurrent state and use input-dependent controls. They do not necessarily share the same equation or associative interpretation. The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
+**Answer: B.** When a controlled test shows equivalent quality with lower memory, latency, or complexity. The choice depends on a measured trade-off on the real workload, not novelty or one isolated metric.
 
 ---
 
 ### Question 7
 
-Which conclusion respects this session’s limitation?
+A learner gets the right result but cannot explain “Decay gate.” Which remediation is most useful?
 
-- A. The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
-- B. The mechanism guarantees infinite, exact, free context.
-- C. The diagram alone proves user value.
-- D. Every implementation with the same name has identical performance.
+- A. Accept the answer because the final number is correct.
+- B. Provide the final result a second time.
+- C. Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case.
+- D. Change several variables and ask for an intuition.
 
-**Answer : A.** The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
+**Answer: C.** Rebuild the first missing transformation, label its inputs and outputs, then test a neighboring case. The remediation targets the first causal break and then requires transfer instead of rewarding a guessed result.
 
 ---
 
 ### Question 8
 
-Which example is actually calculated or traced in this session?
+Which submission actually demonstrates the outcome “Compare with state-space principles.”?
 
-- A. With α=0.8, a trace of value 1 becomes 0.8 then 0.64 without new writes. Correction β=0.5 then adds only half the observed error.
-- B. A benchmark promise without hardware or protocol.
-- C. A product claim without a primary source.
-- D. An analogy without variables or an observable result.
+- A. A trace with starting data, transformations, observed result, boundary, and next experiment.
+- B. A list of terms without causal relations.
+- C. A screenshot without values or interpretation.
+- D. A confident claim without a baseline or threshold.
 
-**Answer : A.** With α=0.8, a trace of value 1 becomes 0.8 then 0.64 without new writes. Correction β=0.5 then adds only half the observed error.
+**Answer: A.** A trace with starting data, transformations, observed result, boundary, and next experiment. The correct submission makes the reasoning reproducible and the verdict revisable by future measurement.

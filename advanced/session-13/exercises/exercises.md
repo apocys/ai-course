@@ -1,54 +1,171 @@
 # Exercices corrigés — Attention linéaire et mémoire matricielle fixe
 
-## Exercice 1 — Tracer
+**Consigne générale:** chaque réponse doit montrer les données, la transformation, le résultat, une vérification et une limite. Un nombre seul ou une définition recopiée ne suffit pas.
 
-Reproduisez le mécanisme suivant, nommez chaque état et vérifiez les formes: `q·k=Σqᵢkᵢ`.
+> **Données de départ:** Avec S nul, k=[1,0] et v=[2,3], l’écriture donne [[2,3],[0,0]]. Une requête q=[1,0] lit [2,3]. Ajouter une clé [1,0,2] impossible révèle aussi pourquoi les contrôles de forme sont obligatoires.
+>
+> **Frontière à conserver:** Mémoire fixe ne signifie ni mémoire parfaite ni contexte infini : capacité et interférence restent bornées.
 
-<details><summary>Solution</summary>
+## Exercice 1 — Trace calculée — Fondations matricielles
 
-Un vecteur est une liste ordonnée; une matrice organise lignes et colonnes. Les dimensions imposent quelles multiplications sont valides. Le produit scalaire résume l’alignement de deux vecteurs en un nombre. Il sert à comparer une requête et une clé.
+Reproduisez puis commentez la chaîne `q·k=Σqᵢkᵢ`. Dans l’écriture k=[1,0], remplacez v=[2,3] par v=[2,4;3]. Recalculez S puis la lecture avec q=[1,0].
 
-</details>
+**Livrable:** un tableau données → opération → résultat → interprétation, plus deux phrases sur la valeur modifiée.
 
-## Exercice 2 — Calculer
+<details><summary>Solution guidée</summary>
 
-Avec S nul, k=[1,0] et v=[2,3], l’écriture donne [[2,3],[0,0]]. Une requête q=[1,0] lit [2,3]. Ajouter une clé [1,0,2] impossible révèle aussi pourquoi les contrôles de forme sont obligatoires. Refaites le calcul après avoir augmenté de 20 % la variable contrôlable; expliquez le sens du changement.
+Avec S nul, k=[1,0] et v=[2,3], l’écriture donne [[2,3],[0,0]]. Une requête q=[1,0] lit [2,3]. Ajouter une clé [1,0,2] impossible révèle aussi pourquoi les contrôles de forme sont obligatoires.
 
-<details><summary>Solution</summary>
+**Variante résolue:** S devient [[2,4;3],[0;0]] et qᵀS lit [2,4;3]. Seule la première coordonnée de la valeur écrite change; la structure de sélection par k et q reste identique.
 
-La procédure correcte est : écrire les valeurs, appliquer la formule dans l’ordre, contrôler les unités/formes, puis comparer la sortie. Une hausse de 20 % n’implique un effet linéaire que si la formule l’est localement.
-
-</details>
-
-## Exercice 3 — Décider
-
-Proposez un cas où ce mécanisme est utile et un cas où son compromis est inacceptable. Citez la preuve qui manquerait avant une décision produit.
-
-<details><summary>Solution</summary>
-
-Mémoire fixe ne signifie ni mémoire parfaite ni contexte infini : capacité et interférence restent bornées. La décision exige au minimum une évaluation qualité, un profil mémoire/latence sur le matériel cible et une source primaire pour toute spécification nommée.
+Un vecteur est une liste ordonnée; une matrice organise lignes et colonnes. Les dimensions imposent quelles multiplications sont valides. Le produit scalaire résume l’alignement de deux vecteurs en un nombre. Il sert à comparer une requête et une clé. La vérification minimale consiste à contrôler les dimensions, le signe et l’ordre de grandeur. Si la variation obtenue contredit la prédiction, localiser la première opération qui change de sens au lieu de corriger seulement la dernière ligne.
 
 </details>
 
-## Procédure de vérification
+### Barème Exercice 1 — /10
 
-Avant de conclure, consignez les formes ou unités, la valeur avant intervention, la variable modifiée, la valeur après intervention et la limite de l’expérience. Cette trace permet à une autre personne de reproduire le calcul et de contredire une interprétation trop large.
+| Critère | Points |
+|---|---:|
+| Données et formes explicites | 2 |
+| Calcul traçable | 3 |
+| Prédiction avant variation | 2 |
+| Interprétation et vérification | 2 |
+| Limite nommée | 1 |
 
-## Défi — Contradiction
+## Exercice 2 — Diagnostic d’une explication séduisante — Produit extérieur
 
-Un collègue affirme : « ce mécanisme prouve un contexte infini et sans perte ». Rédigez une réponse de quatre phrases : état, preuve, frontière, prochaine expérience.
+Un collègue affirme: « Produit extérieur prouve que le système sera exact, rapide et stable dans tous les contextes. »
 
-<details><summary>Solution possible</summary>
+1. Séparez mécanisme, hypothèse, observation et conclusion.
+2. Citez deux éléments corrects de la leçon et deux extrapolations non justifiées.
+3. Proposez une expérience bornée avec variable contrôlée, métrique et seuil d’arrêt.
+4. Réécrivez l’affirmation en une phrase défendable.
 
-L’état ou le cache a une taille et une règle définies. Le mécanisme montre comment l’information est écrite et lue, pas une conservation parfaite. La limite observée est : Mémoire fixe ne signifie ni mémoire parfaite ni contexte infini : capacité et interférence restent bornées. La prochaine preuve est un test de rappel contrôlé avec longueur et interférence croissantes.
+<details><summary>Solution argumentée</summary>
+
+Le produit extérieur k vᵀ produit une matrice : une écriture associative reliant directions de clé et de valeur. Une requête lit la mémoire par qᵀS. Contrairement au cache KV, le nombre de lignes stockées ne croît pas avec chaque token. Mémoire fixe ne signifie ni mémoire parfaite ni contexte infini : capacité et interférence restent bornées.
+
+L’affirmation mélange une relation locale et une garantie globale. Une version défendable décrit seulement le mécanisme observé, les conditions du test et la métrique relevée. Le test doit s’arrêter si les formes deviennent invalides, si la métrique se dégrade au-delà du seuil annoncé ou si une autre variable a changé.
 
 </details>
 
-## Barème et prolongement
+### Barème Exercice 2 — /10
 
-- 1 point — chaîne causale correcte
-- 1 point — calcul ou formes reproductibles
-- 1 point — limite explicitement nommée
-- 1 point — preuve suivante concrète
+2 points par élément : séparation, ancrage dans la leçon, extrapolations, protocole, reformulation.
 
-Prolongement : comparez ce mécanisme à une alternative de la session précédente en gardant fixes la tâche, la longueur et le matériel. Produisez un tableau qualité, mémoire, latence et risque de preuve.
+## Exercice 3 — Décision d’architecture et transfert — Mémoire fixe
+
+Vous devez reproduire le cas guidé « Avec S nul, k=[1,0] et v=[2,3], l’écriture donne [[2,3],[0,0]]. Une requête q=[1,0] lit [2,3]. Ajouter une clé [1,0,2] impossible révèle aussi pourquoi les contrôles de forme sont obligatoires. » dans deux conditions. Option A utilise la chaîne complète jusqu’à « Mémoire fixe ». Option B est une référence transparente qui conserve « Fondations matricielles », calcule directement la sortie attendue et n’utilise pas le mécanisme de compression ou d’ajustement étudié. Construisez une fiche de décision comportant:
+
+- la charge et la contrainte dominante;
+- le mécanisme de chaque option, sans slogan;
+- une prédiction qualité, mémoire ou latence;
+- un cas où votre procédure préférée perd;
+- un protocole A/B, métriques et seuil de retour arrière;
+- un verdict borné : choisir, différer ou refuser.
+
+<details><summary>Éléments d’une bonne solution</summary>
+
+La taille de S dépend des dimensions choisies, pas directement de la longueur de séquence. Cette compression échange une trace exacte contre un résumé superposé. Des clés proches écrivent dans des directions similaires. Leurs valeurs se mélangent; une lecture peut récupérer une combinaison indésirable. Mécanismes établis; les simplifications numériques sont pédagogiques.
+
+Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.
+
+</details>
+
+### Barème Exercice 3 — /15
+
+| Critère | Points |
+|---|---:|
+| Cadrage et référence | 3 |
+| Chaînes causales comparées | 4 |
+| Protocole et métriques | 4 |
+| Seuil de retour arrière | 2 |
+| Verdict borné | 2 |
+
+## Prolongement
+
+Refaites l’exercice 3 en inversant la contrainte dominante. Si vous aviez optimisé la mémoire, imposez maintenant une qualité minimale stricte; si vous aviez optimisé la fidélité, imposez une enveloppe mémoire divisée par deux. Identifiez le premier point du verdict qui change et la preuve nécessaire.
+
+## Relecture avant remise
+
+Relisez votre paquet comme si un autre groupe devait reproduire votre travail sans vous parler. Toutes les valeurs ou hypothèses de départ sont-elles présentes ? Les formes ou rôles sont-ils écrits avant les opérations ? La prédiction précède-t-elle réellement l’observation ? Le résultat est-il traduit en comportement plutôt que laissé comme nombre isolé ? Avez-vous testé une valeur limite et identifié une condition d’arrêt ? Le choix de procédure ou d’architecture conserve-t-il une référence mesurable et un seuil de retour arrière fixé avant le test ? Enfin, surlignez une phrase qui décrit ce qui est établi, une phrase qui reste une hypothèse et une mesure susceptible de changer votre verdict. Si l’un de ces éléments manque, le travail n’est pas reproductible.
+
+## Annexe de référence pour la correction
+
+## Chapitre 8 — Attention linéaire et mémoire matricielle de taille fixe
+
+### 8.0 Les matrices depuis le début
+
+But : comprendre les petits outils mathématiques utilisés à partir de ce chapitre. Un scalaire est un seul nombre, par exemple 3. Un vecteur est une liste ordonnée, par exemple [2, 5]. Une matrice est une grille rectangulaire de nombres. Sa forme s’écrit lignes × colonnes.
+
+Imagine un vecteur comme le bulletin d’un élève et une matrice comme le registre de toute la classe. Les lignes peuvent représenter les élèves et les colonnes les matières.
+
+**Étape par étape**
+
+- A = [[1, 2, 3], [4, 5, 6]] possède 2 lignes et 3 colonnes : sa forme est donc 2 × 3.
+
+- La transposée échange lignes et colonnes : transposer [2, 5] transforme une ligne en colonne.
+
+- Un produit scalaire multiplie les éléments correspondants puis les additionne : [2, 3] · [4, 5] = 2×4 + 3×5 = 23.
+
+- Un produit extérieur fabrique une grille : colonne [2, 3] × ligne [4, 5] = [[8, 10], [12, 15]].
+
+- La multiplication matricielle répète des produits scalaires. Les formes doivent s’emboîter : (2 × 3)(3 × 4) donne (2 × 4).
+
+**Exemple détaillé :** x = [2, 1] et W = [[3, 0], [4, 5]]. Alors xW = [2×3 + 1×4, 2×0 + 1×5] = [10, 5]. La matrice a mélangé les deux coordonnées d’entrée pour produire deux nouvelles coordonnées.
+
+**Pourquoi c’est important :** Ces opérations sont la grammaire des réseaux neuronaux. Nous préciserons toujours ce que stocke une matrice et vérifierons sa forme.
+
+**Vérification rapide :** quelle est la forme d’une grille de 4 lignes et 7 colonnes ? Réponse : 4 × 7.
+
+### 8.1 D’un carnet qui grandit à un résumé de taille fixe
+
+But : comprendre pourquoi l’attention ordinaire devient coûteuse. L’attention causale exacte conserve une clé et une valeur pour chaque jeton précédent. Pendant la génération, le cache clés-valeurs grandit donc avec la conversation.
+
+L’attention exacte ressemble à la conservation de chaque ticket de caisse. L’attention linéaire essaie plutôt de maintenir un seul tableau comptable mis à jour.
+
+**Étape par étape**
+
+- Transformer chaque clé k avec une fonction de caractéristiques φ(k). Cette fonction change simplement les coordonnées avant la comparaison.
+
+- Écrire l’association clé-valeur dans une matrice d’état S avec un produit extérieur : S ← S + φ(k) vᵀ.
+
+- Lire avec une requête q : sortie ≈ φ(q)ᵀS. Un terme de normalisation peut aussi être utilisé.
+
+- Les dimensions de S dépendent de la largeur de représentation, pas du nombre de jetons.
+
+**Exemple détaillé :** partons de S = [[0,0],[0,0]]. Soit k = [1,0] et v = [3,4]. Le produit extérieur vaut [[3,4],[0,0]], donc le nouvel état S vaut [[3,4],[0,0]]. La requête q = [1,0] lit qᵀS = [3,4]. La requête [0,1] lit [0,0].
+
+**Pourquoi c’est important :** La mémoire garde la même taille même après de nombreux jetons. Cela peut réduire la croissance de la mémoire et rendre le décodage récurrent efficace.
+
+**Vérification rapide :** une mémoire de taille fixe signifie-t-elle une mémoire parfaite et illimitée ? Réponse : non. De nombreuses associations doivent partager la même grille limitée.
+
+### 8.2 Interférence
+
+But : comprendre la faiblesse principale d’une mémoire additive simple. Si deux clés pointent dans des directions proches, leurs écritures se chevauchent dans S. Une requête ultérieure peut récupérer un mélange.
+
+Imagine plusieurs réponses écrites dans la même petite case d’un tableau blanc. L’encre se superpose.
+
+**Étape par étape**
+
+- Écrire k₁ = [1,0], v₁ = [1,0].
+
+- Écrire k₂ = [1,1], v₂ = [0,1].
+
+- L’état devient [[1,1],[0,1]].
+
+- Lire avec q = [1,0] renvoie [1,1], et non la valeur originale [1,0]. La deuxième écriture a contaminé la première lecture.
+
+**Exemple détaillé :** Ce petit exemple montre la diaphonie. Les vrais modèles utilisent des projections apprises, des portes, une normalisation et des règles de correction, mais une mémoire finie impose toujours des compromis.
+
+**Pourquoi c’est important :** Nous avons besoin d’une règle d’écriture capable de corriger ce qu’une clé mémorise déjà, au lieu d’additionner sans fin.
+
+**Vérification rapide :** pourquoi deux souvenirs peuvent-ils interférer ? Réponse : leurs directions de clé ne sont pas parfaitement séparées ; leurs écritures matricielles se chevauchent.
+
+## Sources et frontière de preuve
+
+- Dossier de cours bilingue fourni par le propriétaire, Chapter 8.
+- Vaswani et al., Attention Is All You Need (2017).
+- Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
+
+> **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.

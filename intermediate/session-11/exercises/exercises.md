@@ -1,54 +1,128 @@
 # Exercices corrigés — La chaîne complète de pré-formation
 
-## Exercice 1 — Tracer
+**Consigne générale:** chaque réponse doit montrer les données, la transformation, le résultat, une vérification et une limite. Un nombre seul ou une définition recopiée ne suffit pas.
 
-Reproduisez le mécanisme suivant, nommez chaque état et vérifiez les formes: `targets = tokens shifted left by one`.
+> **Données de départ:** La phrase « Maya lit un livre » devient cinq tokens. Le lot utilise les quatre premiers comme entrées et les quatre derniers comme cibles. Si le modèle donne 0,25 à la bonne cible, la perte de cette position vaut −log(0,25) ≈ 1,386.
+>
+> **Frontière à conserver:** Un pipeline pédagogique omet le stockage distribué, la sécurité, les politiques de données et de nombreux contrôles de qualité indispensables en production.
 
-<details><summary>Solution</summary>
+## Exercice 1 — Trace calculée — Collecter sans tout accepter
 
-Les données brutes contiennent doublons, secrets, spam et contenu de qualité variable. Le filtrage, la déduplication, la licence et la provenance sont des étapes de conception, pas du ménage tardif. Le tokenizer transforme le texte en identifiants. La séquence « un chat dort » devient une suite de tokens dont les frontières ne correspondent pas toujours aux mots.
+Reproduisez puis commentez la chaîne `targets = tokens shifted left by one`. Ajoutez un sixième token à la séquence de cinq tokens. Tracez les paires entrée→cible avant et après, puis indiquez ce qui change dans le lot sans prétendre que ce seul exemple améliore le modèle.
 
-</details>
+**Livrable:** un tableau données → opération → résultat → interprétation, plus deux phrases sur la valeur modifiée.
 
-## Exercice 2 — Calculer
+<details><summary>Solution guidée</summary>
 
-La phrase « Maya lit un livre » devient cinq tokens. Le lot utilise les quatre premiers comme entrées et les quatre derniers comme cibles. Si le modèle donne 0,25 à la bonne cible, la perte de cette position vaut −log(0,25) ≈ 1,386. Refaites le calcul après avoir augmenté de 20 % la variable contrôlable; expliquez le sens du changement.
+La phrase « Maya lit un livre » devient cinq tokens. Le lot utilise les quatre premiers comme entrées et les quatre derniers comme cibles. Si le modèle donne 0,25 à la bonne cible, la perte de cette position vaut −log(0,25) ≈ 1,386.
 
-<details><summary>Solution</summary>
+**Variante résolue:** Cinq tokens produisent quatre paires de prochain token; six tokens en produisent cinq. Le lot gagne une position supervisée et une étape de calcul, mais la qualité dépend encore du filtrage, de la diversité et de nombreuses mises à jour.
 
-La procédure correcte est : écrire les valeurs, appliquer la formule dans l’ordre, contrôler les unités/formes, puis comparer la sortie. Une hausse de 20 % n’implique un effet linéaire que si la formule l’est localement.
-
-</details>
-
-## Exercice 3 — Décider
-
-Proposez un cas où ce mécanisme est utile et un cas où son compromis est inacceptable. Citez la preuve qui manquerait avant une décision produit.
-
-<details><summary>Solution</summary>
-
-Un pipeline pédagogique omet le stockage distribué, la sécurité, les politiques de données et de nombreux contrôles de qualité indispensables en production. La décision exige au minimum une évaluation qualité, un profil mémoire/latence sur le matériel cible et une source primaire pour toute spécification nommée.
+Les données brutes contiennent doublons, secrets, spam et contenu de qualité variable. Le filtrage, la déduplication, la licence et la provenance sont des étapes de conception, pas du ménage tardif. Le tokenizer transforme le texte en identifiants. La séquence « un chat dort » devient une suite de tokens dont les frontières ne correspondent pas toujours aux mots. La vérification minimale consiste à contrôler les dimensions, le signe et l’ordre de grandeur. Si la variation obtenue contredit la prédiction, localiser la première opération qui change de sens au lieu de corriger seulement la dernière ligne.
 
 </details>
 
-## Procédure de vérification
+### Barème Exercice 1 — /10
 
-Avant de conclure, consignez les formes ou unités, la valeur avant intervention, la variable modifiée, la valeur après intervention et la limite de l’expérience. Cette trace permet à une autre personne de reproduire le calcul et de contredire une interprétation trop large.
+| Critère | Points |
+|---|---:|
+| Données et formes explicites | 2 |
+| Calcul traçable | 3 |
+| Prédiction avant variation | 2 |
+| Interprétation et vérification | 2 |
+| Limite nommée | 1 |
 
-## Défi — Contradiction
+## Exercice 2 — Diagnostic d’une explication séduisante — Construire entrées et cibles
 
-Un collègue affirme : « ce mécanisme prouve un contexte infini et sans perte ». Rédigez une réponse de quatre phrases : état, preuve, frontière, prochaine expérience.
+Un collègue affirme: « Construire entrées et cibles prouve que le système sera exact, rapide et stable dans tous les contextes. »
 
-<details><summary>Solution possible</summary>
+1. Séparez mécanisme, hypothèse, observation et conclusion.
+2. Citez deux éléments corrects de la leçon et deux extrapolations non justifiées.
+3. Proposez une expérience bornée avec variable contrôlée, métrique et seuil d’arrêt.
+4. Réécrivez l’affirmation en une phrase défendable.
 
-L’état ou le cache a une taille et une règle définies. Le mécanisme montre comment l’information est écrite et lue, pas une conservation parfaite. La limite observée est : Un pipeline pédagogique omet le stockage distribué, la sécurité, les politiques de données et de nombreux contrôles de qualité indispensables en production. La prochaine preuve est un test de rappel contrôlé avec longueur et interférence croissantes.
+<details><summary>Solution argumentée</summary>
+
+Pour une séquence [A,B,C,D], l’entrée est [A,B,C] et la cible [B,C,D]. Chaque position apprend à prédire le token suivant sans regarder le futur. Plusieurs séquences sont regroupées dans un lot. Le padding, les masques et la longueur de séquence influencent le calcul utile et la mémoire consommée. Un pipeline pédagogique omet le stockage distribué, la sécurité, les politiques de données et de nombreux contrôles de qualité indispensables en production.
+
+L’affirmation mélange une relation locale et une garantie globale. Une version défendable décrit seulement le mécanisme observé, les conditions du test et la métrique relevée. Le test doit s’arrêter si les formes deviennent invalides, si la métrique se dégrade au-delà du seuil annoncé ou si une autre variable a changé.
 
 </details>
 
-## Barème et prolongement
+### Barème Exercice 2 — /10
 
-- 1 point — chaîne causale correcte
-- 1 point — calcul ou formes reproductibles
-- 1 point — limite explicitement nommée
-- 1 point — preuve suivante concrète
+2 points par élément : séparation, ancrage dans la leçon, extrapolations, protocole, reformulation.
 
-Prolongement : comparez ce mécanisme à une alternative de la session précédente en gardant fixes la tâche, la longueur et le matériel. Produisez un tableau qualité, mémoire, latence et risque de preuve.
+## Exercice 3 — Test de transfert entre deux procédures — Perte et mise à jour
+
+Vous devez reproduire le cas guidé « La phrase « Maya lit un livre » devient cinq tokens. Le lot utilise les quatre premiers comme entrées et les quatre derniers comme cibles. Si le modèle donne 0,25 à la bonne cible, la perte de cette position vaut −log(0,25) ≈ 1,386. » dans deux conditions. Option A utilise la chaîne complète jusqu’à « Perte et mise à jour ». Option B est une référence transparente qui conserve « Collecter sans tout accepter », calcule directement la sortie attendue et n’utilise pas le mécanisme de compression ou d’ajustement étudié. Construisez une fiche de décision comportant:
+
+- les valeurs de départ, la valeur modifiée et le résultat attendu;
+- le mécanisme de chaque option, sans slogan;
+- une prédiction sur l’erreur, le résultat ou le nombre d’étapes avant l’exécution;
+- un cas où votre procédure préférée perd;
+- un protocole A/B, métriques et seuil de retour arrière;
+- un verdict borné : choisir, différer ou refuser.
+
+<details><summary>Éléments d’une bonne solution</summary>
+
+Les logits donnent un score par token possible. La softmax produit des probabilités; la perte pénalise la faible probabilité de la cible. Les gradients répartissent la correction entre les paramètres. La pré-formation produit un modèle de base. L’instruction tuning et l’alignement modifient ensuite son comportement. Un jeu d’évaluation séparé mesure les capacités sans contaminer l’entraînement. Mécanismes établis; les simplifications numériques sont pédagogiques.
+
+Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.
+
+</details>
+
+### Barème Exercice 3 — /15
+
+| Critère | Points |
+|---|---:|
+| Cadrage et référence | 3 |
+| Chaînes causales comparées | 4 |
+| Protocole et métriques | 4 |
+| Seuil de retour arrière | 2 |
+| Verdict borné | 2 |
+
+## Prolongement
+
+Refaites l’exercice 3 avec une nouvelle entrée et une nouvelle cible. Doublez ou divisez par deux la valeur ajustable, prédisez la direction du changement, puis dites à partir de quelle observation vous abandonneriez la procédure.
+
+## Relecture avant remise
+
+Relisez votre paquet comme si un autre groupe devait reproduire votre travail sans vous parler. Toutes les valeurs ou hypothèses de départ sont-elles présentes ? Les formes ou rôles sont-ils écrits avant les opérations ? La prédiction précède-t-elle réellement l’observation ? Le résultat est-il traduit en comportement plutôt que laissé comme nombre isolé ? Avez-vous testé une valeur limite et identifié une condition d’arrêt ? Le choix de procédure ou d’architecture conserve-t-il une référence mesurable et un seuil de retour arrière fixé avant le test ? Enfin, surlignez une phrase qui décrit ce qui est établi, une phrase qui reste une hypothèse et une mesure susceptible de changer votre verdict. Si l’un de ces éléments manque, le travail n’est pas reproductible.
+
+## Annexe de référence pour la correction
+
+### 1. Collecter sans tout accepter
+
+Les données brutes contiennent doublons, secrets, spam et contenu de qualité variable. Le filtrage, la déduplication, la licence et la provenance sont des étapes de conception, pas du ménage tardif.
+
+### 2. Tokeniser
+
+Le tokenizer transforme le texte en identifiants. La séquence « un chat dort » devient une suite de tokens dont les frontières ne correspondent pas toujours aux mots.
+
+### 3. Construire entrées et cibles
+
+Pour une séquence [A,B,C,D], l’entrée est [A,B,C] et la cible [B,C,D]. Chaque position apprend à prédire le token suivant sans regarder le futur.
+
+> **Formule de travail:** `targets = tokens shifted left by one`
+
+### 4. Former des lots
+
+Plusieurs séquences sont regroupées dans un lot. Le padding, les masques et la longueur de séquence influencent le calcul utile et la mémoire consommée.
+
+### 5. Perte et mise à jour
+
+Les logits donnent un score par token possible. La softmax produit des probabilités; la perte pénalise la faible probabilité de la cible. Les gradients répartissent la correction entre les paramètres.
+
+> **Formule de travail:** `loss = −log p(target token)`
+
+### 6. Modèle de base et étapes suivantes
+
+La pré-formation produit un modèle de base. L’instruction tuning et l’alignement modifient ensuite son comportement. Un jeu d’évaluation séparé mesure les capacités sans contaminer l’entraînement.
+
+## Sources et frontière de preuve
+
+- Vaswani et al., Attention Is All You Need (2017).
+- Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
+
+> **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
