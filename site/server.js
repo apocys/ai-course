@@ -51,6 +51,11 @@ function generateFrenchIndex() {
 
 function safeFile(root, relativePath) {
   if (path.isAbsolute(relativePath)) return null;
+  // Reject any traversal segment before resolution. `relativePath` arrives
+  // already percent-decoded, so `%2e%2e%2f` has become `../` by this point and
+  // must be rejected explicitly — resolving it against a broad root (the repo
+  // itself) would otherwise expose non-published files such as .git/config.
+  if (relativePath.split(/[\\/]/).some(segment => segment === '..')) return null;
   const resolvedRoot = path.resolve(root);
   const candidate = path.resolve(resolvedRoot, `.${path.sep}${relativePath}`);
   if (candidate !== resolvedRoot && !candidate.startsWith(`${resolvedRoot}${path.sep}`)) return null;
@@ -106,6 +111,7 @@ function createServer() {
     if (pathname.startsWith('/systems/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (pathname.startsWith('/interactives/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (pathname.startsWith('/core/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
+    if (pathname.startsWith('/assets/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (/^\/(beginner|intermediate|advanced)\//.test(pathname)) { sendFrenchMaterial(res, pathname.slice(1)); return; }
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Not found');
   });
