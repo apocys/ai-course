@@ -12,7 +12,7 @@
 ### From notebook to 10,000 users
 **Applied AI — Session 8 — Yann Isola**
 
-> **Speaker notes:** Welcome. Opening question: “Who has ever seen a great AI prototype… that never came out of the notebook?” » Hands are raised. “Today, we are learning to cross this divide. » Zero code to write: we think like an architect.
+<!-- Speaker notes: Welcome. Opening question: “Who has ever seen a great AI prototype… that never came out of the notebook?” » Hands are raised. “Today, we are learning to cross this divide. » Zero code to write: we think like an architect. -->
 
 ---
 
@@ -22,7 +22,7 @@
 - You know how to evaluate the quality of their answers
 - One thing is missing: making them **run for real**, for real users
 
-> **Speaker notes:** 90 seconds max. Transition: “A brilliant system that no one can use is worth zero. »
+<!-- Speaker notes: 90 seconds max. Transition: “A brilliant system that no one can use is worth zero. » -->
 
 ---
 
@@ -37,7 +37,7 @@ At the end of these 2 hours, you will know:
 5. Set up **observability** and alerts; treat **prompts as code**
 6. Choose a deployment pattern and secure production
 
-> **Speaker notes:** Clear contract. Specify the common thread: “We will follow a single application, SupportBot, from notebook to production. Each concept solves a problem she encountered growing up. »
+<!-- Speaker notes: Clear contract. Specify the common thread: “We will follow a single application, SupportBot, from notebook to production. Each concept solves a problem she encountered growing up. » -->
 
 ---
 
@@ -48,7 +48,7 @@ At the end of these 2 hours, you will know:
 - 1 user · clear API key · no error handling · invisible cost · ignored latency
 - Tomorrow: **5,000 employees, 10,000 requests/day**
 
-> **Speaker Notes:** Set the scene in 60 seconds. Emphasize: nothing is “wrong” in the prototype — it is just designed for a world that does not exist (one user, perfect network, infinite budget).
+<!-- Speaker Notes: Set the scene in 60 seconds. Emphasize: nothing is “wrong” in the prototype — it is just designed for a world that does not exist (one user, perfect network, infinite budget). -->
 
 ---
 
@@ -63,7 +63,7 @@ At the end of these 2 hours, you will know:
 | Latency | “we don’t care” | abort after 5 s |
 | “It doesn’t work” | you debug live | we need **newspapers** |
 
-> **Speaker notes:** Food-truck vs restaurant analogy: same recipe, but the restaurant needs reservations, a sized kitchen, accounting, hygiene and a chef who sees his room. The recipe (the prompt) is the easy part.
+<!-- Speaker notes: Food-truck vs restaurant analogy: same recipe, but the restaurant needs reservations, a sized kitchen, accounting, hygiene and a chef who sees his room. The recipe (the prompt) is the easy part. -->
 
 ---
 
@@ -86,7 +86,7 @@ At the end of these 2 hours, you will know:
 2. **At what rate?** → rate limits
 3. **And when it fails?** → retry & backoff
 
-> **Speaker Notes:** Reframe: In 90% of projects, you are NOT hosting the model — you are calling an API. The entire reliability of your product therefore depends on the quality of this integration.
+<!-- Speaker Notes: Reframe: In 90% of projects, you are NOT hosting the model — you are calling an API. The entire reliability of your product therefore depends on the quality of this integration. -->
 
 ---
 
@@ -99,7 +99,7 @@ At the end of these 2 hours, you will know:
 - ✅ environment variables or secrets manager
 - ✅ rotation: revocable without breaking everything
 
-> **Speaker Notes:** Mental demonstration: “Open F12 in your browser, Network tab. Everything the browser sends, YOU see. A key in the front-end is de facto public — it will be stolen and used at your expense. » This is the #1 safety rule of the session, it will come back on slide 25.
+<!-- Speaker Notes: Mental demonstration: “Open F12 in your browser, Network tab. Everything the browser sends, YOU see. A key in the front-end is de facto public — it will be stolen and used at your expense. » This is the #1 safety rule of the session, it will come back on slide 25. -->
 
 ---
 
@@ -110,7 +110,7 @@ At the end of these 2 hours, you will know:
 - The user **explicitly authorizes** → the application receives a **limited, expirable, revocable token**
 - API key = company badge · OAuth = nominative visitor badge with expiration date
 
-> **Speaker notes:** Do not go into detail about the protocol (flows, scopes) — remember the WHEN: global service identity → API key; action on behalf of a specific user → OAuth. SupportBot example: consult the leave balance of *this* employee → OAuth to the HRIS (HR information system).
+<!-- Speaker notes: Do not go into detail about the protocol (flows, scopes) — remember the WHEN: global service identity → API key; action on behalf of a specific user → OAuth. SupportBot example: consult the leave balance of *this* employee → OAuth to the HRIS (HR information system). -->
 
 ---
 
@@ -123,7 +123,7 @@ At the end of these 2 hours, you will know:
 - Overflow → response **HTTP 429 “Too Many Requests”** + often a `retry-after` header
 - The 429 is not a breakdown: it is an **instruction** — slow down
 
-> **Speaker notes:** SupportBot anecdote: Monday 9 a.m., 800 employees connect at the same time → burst of 429. Distinguish: rate limit = voluntary, predictable, negotiable limitation (quota increase); breakdown = unintentional. Both are managed by retry, but the rate limit is also prevented (smoothing, queue).
+<!-- Speaker notes: SupportBot anecdote: Monday 9 a.m., 800 employees connect at the same time → burst of 429. Distinguish: rate limit = voluntary, predictable, negotiable limitation (quota increase); breakdown = unintentional. Both are managed by retry, but the rate limit is also prevented (smoothing, queue). -->
 
 ---
 
@@ -138,7 +138,7 @@ Tentative 4 → échec → abandon PROPRE (message clair à l'utilisateur)
 ```- **Jitter** = random variation → prevents 1,000 clients from trying again at the same time
 - ❌ Never retry **400/401/403**: an invalid request remains invalid
 
-> **Speaker notes:** Diagram to reproduce on the board if necessary. Explain the “thundering herd” effect: without jitter, all clients try again at the same second and recreate the peak. With backoff + jitter, the Monday 9 a.m. experience goes from “30% errors” to “2–3 s wait for the less lucky”.
+<!-- Speaker notes: Diagram to reproduce on the board if necessary. Explain the “thundering herd” effect: without jitter, all clients try again at the same second and recreate the peak. With backoff + jitter, the Monday 9 a.m. experience goes from “30% errors” to “2–3 s wait for the less lucky”. -->
 
 ---
 
@@ -153,7 +153,7 @@ Starting from the **user**, not from the technique:
 | 3–10 sec | frustrating | **streaming** required |
 | > 10 sec | unacceptable live | switch to **asynchronous** |
 
-> **Speaker Notes:** “How long can the user wait? » is a product question, not a technical question. Set the budget BEFORE choosing model and architecture. A chat user doesn't wait like a nightly batch service.
+<!-- Speaker Notes: “How long can the user wait? » is a product question, not a technical question. Set the budget BEFORE choosing model and architecture. A chat user doesn't wait like a nightly batch service. -->
 
 ---
 
@@ -166,7 +166,7 @@ Latence totale =
 ```- The dominant position: **the generation of output tokens**
 - Consequence: a response 2× shorter ≈ 2× faster
 
-> **Speaker notes:** Counter-intuitive insight: controlling the length of responses (concision guideline, `max_tokens`) is an optimization of LATENCY as well as cost. Participants often believe that latency comes from the network — no, it comes from generation.
+<!-- Speaker notes: Counter-intuitive insight: controlling the length of responses (concision guideline, `max_tokens`) is an optimization of LATENCY as well as cost. Participants often believe that latency comes from the network — no, it comes from generation. -->
 
 ---
 
@@ -177,7 +177,7 @@ Latence totale =
 - **Perceived** latency: collapsed — first word < 1 s
 - This is why all AI chat interfaces stream
 
-> **Speaker notes:** Rhetorical question: “Do you prefer 8 seconds of frozen screen, or a first word at 0.8 s and the rest scrolling? » Mention the hidden cost: error management during the flow and more delicate output filtering (what do we filter, if the response arrives in pieces?). Demo: Monitoring tab of the web page, TTFT line.
+<!-- Speaker notes: Rhetorical question: “Do you prefer 8 seconds of frozen screen, or a first word at 0.8 s and the rest scrolling? » Mention the hidden cost: error management during the flow and more delicate output filtering (what do we filter, if the response arrives in pieces?). Demo: Monitoring tab of the web page, TTFT line. -->
 
 ---
 
@@ -187,7 +187,7 @@ Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
 - The **exit costs 3 to 5 times more expensive** than the entry ⚠
 - Orders of magnitude ⚠ (July 2026): ~0.1–1 $/M tokens d'entrée (petits modèles) à ~2–15 $/M (large) — **check today's grid**
 
-> **Speaker notes:** Do not teach prices (they change every quarter), teach METHOD and the reflex “I check the price list before projecting a budget”. Transition: “Let’s look at the three levers to reduce this bill. » Exercise 1 just brought it to life — rely on their figures.
+<!-- Speaker notes: Do not teach prices (they change every quarter), teach METHOD and the reflex “I check the price list before projecting a budget”. Transition: “Let’s look at the three levers to reduce this bill. » Exercise 1 just brought it to life — rely on their figures. -->
 
 ---
 
@@ -198,7 +198,7 @@ Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
 - **Up to 90% savings ⚠ on the hidden part**
 - Golden rule: **stable at the beginning, variable at the end**
 
-> **Speaker Notes:** Figures from Exercise 1: SupportBot goes from $9,000 to ~$4,100/month just with cache. Classic trap: insert a dynamic timestamp at the top of the system prompt → cache invalidated on each request, zero savings. The cache is managed by the provider, but it is YOUR prompt structure that makes it possible.
+<!-- Speaker Notes: Figures from Exercise 1: SupportBot goes from $9,000 to ~$4,100/month just with cache. Classic trap: insert a dynamic timestamp at the top of the system prompt → cache invalidated on each request, zero savings. The cache is managed by the provider, but it is YOUR prompt structure that makes it possible. -->
 
 ---
 
@@ -210,7 +210,7 @@ Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
 - A router (simple rules or small classifier) directs each request to **the cheapest model capable of processing it**
 - In practice: 70–90% ⚠ of a support assistant's traffic falls under the small model
 
-> **Speaker notes:** This is often THE biggest lever: in Exercise 1, 80/20 routing increases the bill from ~4,100 to ~$1,100/month (−88% vs. naive). The risk: misdirecting a difficult question to the small model → planning an escalation (the small model can say “I’m handing over”).
+<!-- Speaker notes: This is often THE biggest lever: in Exercise 1, 80/20 routing increases the bill from ~4,100 to ~$1,100/month (−88% vs. naive). The risk: misdirecting a difficult question to the small model → planning an escalation (the small model can say “I’m handing over”). -->
 
 ---
 
@@ -222,7 +222,7 @@ Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
 
 > “A surprise bill of €20,000 kills more AI projects than a bug. »
 
-> **Speaker Notes:** Generic true story: the agent loop running all night, or the test script running on the wrong loop. Without a ceiling, we discover it on the invoice. With ceiling + alert, we discover it at 50%. Graceful degradation is better than dead cut: the service continues, in economical mode.
+<!-- Speaker Notes: Generic true story: the agent loop running all night, or the test script running on the wrong loop. Without a ceiling, we discover it on the invoice. With ceiling + alert, we discover it at 50%. Graceful degradation is better than dead cut: the service continues, in economical mode. -->
 
 ---
 
@@ -235,7 +235,7 @@ One model = billions of **weights** (numbers). How many bits per weight?
 
 > Quantization is the **JPEG of models**: a little less quality, a lot less weight.
 
-> **Speaker Notes:** Connect to Session 1: Inference is limited by **memory bandwidth**. Fewer bits to reread per token = faster AND lighter. The JPEG analogy is the key: everyone has already compressed a photo.
+<!-- Speaker Notes: Connect to Session 1: Inference is limited by **memory bandwidth**. Fewer bits to reread per token = faster AND lighter. The JPEG analogy is the key: everyone has already compressed a photo. -->
 
 ---
 
@@ -247,7 +247,7 @@ One model = billions of **weights** (numbers). How many bits per weight?
 
 **Q4 = ~4× lighter than FP16**, for minimal loss → a 70B fits on consumer hardware.
 
-> **Speaker notes:** Bring the figure to life: 140 GB = impossible on a 24 GB card. 40 GB = two 24 GB cards, or a unified memory Mac. Slider: beyond INT4 (e.g. 2 bits), the quality visibly drops — the model becomes “fuzzy”.
+<!-- Speaker notes: Bring the figure to life: 140 GB = impossible on a 24 GB card. 40 GB = two 24 GB cards, or a unified memory Mac. Slider: beyond INT4 (e.g. 2 bits), the quality visibly drops — the model becomes “fuzzy”. -->
 
 ---
 
@@ -257,7 +257,7 @@ ollama run llama3:8b-instruct-q4_K_M "Bonjour !"
 ```- **Supplier API** (default) → quantization **does not concern you**
 - **Self-hosting** (sovereignty, sensitive data, large volume) → **Q4 by default**, upgrade if necessary
 
-> **Speaker notes:** `q4_K_M` = 4 bits, “K” blocks, medium size. Emphasize: quantization does not make a small model as good as a large one — it makes a **large model executable** locally. A 70B-Q4 > an 8B-FP16 with a comparable footprint. Transition to observability.
+<!-- Speaker notes: `q4_K_M` = 4 bits, “K” blocks, medium size. Emphasize: quantization does not make a small model as good as a large one — it makes a **large model executable** locally. A 70B-Q4 > an 8B-FP16 with a comparable footprint. Transition to observability. -->
 
 ---
 
@@ -271,7 +271,7 @@ For **each** request, record:
 
 ⚖️ GDPR (General Data Protection Regulation): defined retention period, pseudonymization if personal data
 
-> **Speaker notes:** Scenario: a user says “yesterday, SupportBot answered me nonsense”. Without log: impossible to diagnose. With log: you find the request, the exact prompt, the version, the model — and you reproduce. The “prompt version” in the newspaper prepares slide 22.
+<!-- Speaker notes: Scenario: a user says “yesterday, SupportBot answered me nonsense”. Without log: impossible to diagnose. With log: you find the request, the exact prompt, the version, the model — and you reproduce. The “prompt version” in the newspaper prepares slide 22. -->
 
 ---
 
@@ -285,7 +285,7 @@ Example: average 1.2 s… and p99 at 9 s 😱
 
 **SLA** (Service Level Agreement) are written in percentiles: “p95 < 3 s” — never “average < 2 s”
 
-> **Speaker notes:** Web demo: the dashboard displays p50/p95/p99 live — show the p95 dropping while the average remains reasonable. Shocking sentence: “Your users do not live average lives; everyone lives HIS request. »
+<!-- Speaker notes: Web demo: the dashboard displays p50/p95/p99 live — show the p95 dropping while the average remains reasonable. Shocking sentence: “Your users do not live average lives; everyone lives HIS request. » -->
 
 ---
 
@@ -300,7 +300,7 @@ The 3 basic alerts:
 2. p95 latency (SLA)
 3. Token budget (50/80/100%)
 
-> **Speaker notes:** Absolute rule: an alert without documented action is noise — it will be ignored from the 3rd time, including when it is serious. If no one knows what to do when it rings: delete it or write down the instructions.
+<!-- Speaker notes: Absolute rule: an alert without documented action is noise — it will be ignored from the 3rd time, including when it is serious. If no one knows what to do when it rings: delete it or write down the instructions. -->
 
 ---
 
@@ -313,7 +313,7 @@ The 3 basic alerts:
 - **tested**: the evaluation suite runs **at each PR** → prompt regression tests
 - This is **CI/CD** (Continuous Integration / Continuous Deployment) applied to AI
 
-> **Speaker Notes:** Bridge to previous sessions: “You learned how to construct evals. Here, we plug them into the tap: they turn automatically with each change. » AI specificity: non-deterministic outputs → test criteria (format, presence of key information, judge's score), not strict equality. Without that, regressions are discovered in production, via users.
+<!-- Speaker Notes: Bridge to previous sessions: “You learned how to construct evals. Here, we plug them into the tap: they turn automatically with each change. » AI specificity: non-deterministic outputs → test criteria (format, presence of key information, judge's score), not strict equality. Without that, regressions are discovered in production, via users. -->
 
 ---
 
@@ -325,7 +325,7 @@ Three final questions:
 2. **How** to protect it? → security
 3.**How** to collect the charge? → scaling & queues
 
-> **Speaker Notes:** Quick transition — Exercise 2 has already manipulated these choices. This part consolidates and names the patterns.
+<!-- Speaker Notes: Quick transition — Exercise 2 has already manipulated these choices. This part consolidates and names the patterns. -->
 
 ---
 
@@ -340,7 +340,7 @@ Three final questions:
 | Limits | max duration, cold start | required skills | cost + expertise |
 | Ideal for | irregular traffic, small team | sustained and regular traffic | **self-hosting** of an open-weights model |
 
-> **Speaker Notes:** Key Point: Dedicated GPU (Graphics Processing Unit) is ONLY necessary if you are hosting the model yourself — data sovereignty or extreme volume. If you call an API, the GPU is with the provider. 90% of projects: serverless or container is enough. Cold start: first request after slower inactivity — acceptable or not depending on the latency budget (loop with slide 12).
+<!-- Speaker Notes: Key Point: Dedicated GPU (Graphics Processing Unit) is ONLY necessary if you are hosting the model yourself — data sovereignty or extreme volume. If you call an API, the GPU is with the provider. 90% of projects: serverless or container is enough. Cold start: first request after slower inactivity — acceptable or not depending on the latency budget (loop with slide 12). -->
 
 ---
 
@@ -350,7 +350,7 @@ Three final questions:
 2. 🧹 **Sanitize inputs** (input sanitization): max length, prompt injection detection
 3. 🚿 **Filter output** (output filtering): sensitive data, inappropriate content — **before** display
 
-> **Speaker notes:** Rule 1 loops with slide 8 — this is intentional, spaced repetition. Rule 2: session callback on prompt injection — in production, the attacker really exists. Rule 3: the model can regurgitate data from the context (e.g. data from another client if the RAG is poorly partitioned) — last trickle before the user's screen.
+<!-- Speaker notes: Rule 1 loops with slide 8 — this is intentional, spaced repetition. Rule 2: session callback on prompt injection — in production, the attacker really exists. Rule 3: the model can regurgitate data from the context (e.g. data from another client if the RAG is poorly partitioned) — last trickle before the user's screen. -->
 
 ---
 
@@ -361,7 +361,7 @@ Three final questions:
 Producteurs → [ File d'attente ] → Workers (au rythme du rate limit) → Résultats
 ```Example: 50,000 documents/night, rate limit 500 req/min ⚠ → the queue absorbs, the workers smooth, everything is ready in the morning
 
-> **Speaker notes:** The queue reconciles two incompatible rhythms: the massive arrival of tasks and the throughput authorized by the supplier. Bonus: free resilience — if the supplier falls for 10 minutes, the line grows then empties, nothing is lost. This was scenario B of Exercise 2.
+<!-- Speaker notes: The queue reconciles two incompatible rhythms: the massive arrival of tasks and the throughput authorized by the supplier. Bonus: free resilience — if the supplier falls for 10 minutes, the line grows then empties, nothing is lost. This was scenario B of Exercise 2. -->
 
 ---
 
@@ -375,7 +375,7 @@ Employé → Passerelle API → Backend (serverless)
               └── Journalisation → Dashboard + alertes
 ```**10,000 req/day · p95 < 3 sec · ~$1,100/month ⚠ · zero keys exposed**
 
-> **Speaker notes:** Summary slide — the loop is closed: each component responds to a problem seen in the session. Have the room name each brick: “What is the gateway for? The router? Why is the newspaper plugged in everywhere? » 2–3 minutes of active recapitulation.
+<!-- Speaker notes: Summary slide — the loop is closed: each component responds to a problem seen in the session. Have the room name each brick: “What is the gateway for? The router? Why is the newspaper plugged in everywhere? » 2–3 minutes of active recapitulation. -->
 
 ---
 
@@ -390,7 +390,7 @@ Employé → Passerelle API → Backend (serverless)
 7. **Prompts are code**: versioned, proofread, tested in CI/CD
 8. API key **never** on the client side
 
-> **Speaker Notes:** Read slowly. Each line corresponds to a project on slide 6. If a participant only remembers one sentence: “production is a discipline, not a detail”.
+<!-- Speaker Notes: Read slowly. Each line corresponds to a project on slide 6. If a participant only remembers one sentence: “production is a discipline, not a detail”. -->
 
 ---
 
@@ -399,7 +399,7 @@ Employé → Passerelle API → Backend (serverless)
 - 📝 Quiz: 12 multiple choice questions — 6 minutes
 - 🎫 Exit ticket: 1 question, 1 minute, before leaving
 
-> **Speaker notes:** Distribute the 5 exit tickets alternately in the room. Take note of them: they calibrate the opening of Session 9.
+<!-- Speaker notes: Distribute the 5 exit tickets alternately in the room. Take note of them: they calibrate the opening of Session 9. -->
 
 ---
 
@@ -411,4 +411,4 @@ Employé → Passerelle API → Backend (serverless)
 **Session 9: advanced evaluation & continuous improvement**
 — production evaluations, user feedback, improvement loops
 
-> **Speaker notes:** Teaser in 30 seconds. Remember the trick question from Exercise 3 (the dashboard does not see the quality): “This is exactly the hole that Session 9 will fill. » Thank you, remain available for individual questions.
+<!-- Speaker notes: Teaser in 30 seconds. Remember the trick question from Exercise 3 (the dashboard does not see the quality): “This is exactly the hole that Session 9 will fill. » Thank you, remain available for individual questions. -->

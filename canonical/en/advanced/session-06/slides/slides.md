@@ -12,7 +12,7 @@
 ### The agent in your terminal — then in your pipeline, at night, without you
 **Applied AI — Advanced Level — Session 6 — Yann Isola**
 
-> **Speaker notes:** Welcome. Teasing: “Today we are hiring a colleague. He works in your terminal, he never sleeps, and at the end of the session he will be an employee of your CI/CD pipeline. The real question of the day: how to write your employment contract. » Announce the certification weight of this chapter.
+<!-- Speaker notes: Welcome. Teasing: “Today we are hiring a colleague. He works in your terminal, he never sleeps, and at the end of the session he will be an employee of your CI/CD pipeline. The real question of the day: how to write your employment contract. » Announce the certification weight of this chapter. -->
 
 ---
 
@@ -22,7 +22,7 @@
 - An MCP server = a **security** dependency to audit
 - The agentic loop: plan → act → observe → correct
 
-> **Speaker notes:** 90 seconds. Question to the room: “Who actually executes a tool call?” » Expected response (Session 5 of the intermediate level, reworked): never the model, always your code. Today, this principle is embodied in a product: Claude Code.
+<!-- Speaker notes: 90 seconds. Question to the room: “Who actually executes a tool call?” » Expected response (Session 5 of the intermediate level, reworked): never the model, always your code. Today, this principle is embodied in a product: Claude Code. -->
 
 ---
 
@@ -38,7 +38,7 @@ At the end of these 2.5 hours, you will know:
 
 🎓Heavily weighted domain on the *Claude Certified Architect* exam
 
-> **Speaker notes:** Clear contract. Make it clear that the exam tests *judgment* (scenarios), not rote flags. Each part ends with a standard certification question.
+<!-- Speaker notes: Clear contract. Make it clear that the exam tests *judgment* (scenarios), not rote flags. Each part ends with a standard certification question. -->
 
 ---
 
@@ -51,7 +51,7 @@ At the end of these 2.5 hours, you will know:
 - Instructions in **natural language**: “fix the VAT bug and add a test”
 - **multi-file** editions: reasons at the scale of the repository
 
-> **Speaker notes:** Emphasize “agentic”: this is the loop of Session 3, embodied. Counterexample: autocompletion suggests the following line; Claude Code completes the *task*, including tests.
+<!-- Speaker notes: Emphasize “agentic”: this is the loop of Session 3, embodied. Counterexample: autocompletion suggests the following line; Claude Code completes the *task*, including tests. -->
 
 ---
 
@@ -64,7 +64,7 @@ At the end of these 2.5 hours, you will know:
 | Hooks | What happens *when he acts* | 📹 Cameras |
 | Headless mode | Unsupervised work | 🏭 The Pipeline Worker |
 
-> **Speaker notes:** THE slide to memorize. Announce: “the session plan is this table, line by line.” You will come back to this at the end. On the exam, many questions boil down to: what level (persuasion/capacity/control) for what need?
+<!-- Speaker notes: THE slide to memorize. Announce: “the session plan is this table, line by line.” You will come back to this at the end. On the exam, many questions boil down to: what level (persuasion/capacity/control) for what need? -->
 
 ---
 
@@ -73,7 +73,7 @@ At the end of these 2.5 hours, you will know:
 - The context is built **incrementally**
 - Only exception: `CLAUDE.md`, loaded **systematically**
 
-> **Speaker notes:** Breaks a common preconception. Architect consequence: what you want him to *always* know must be in CLAUDE.md; the rest he will find when he needs it.
+<!-- Speaker notes: Breaks a common preconception. Architect consequence: what you want him to *always* know must be in CLAUDE.md; the rest he will find when he needs it. -->
 
 ---
 
@@ -85,7 +85,7 @@ At the end of these 2.5 hours, you will know:
 - `/cost` — token consumption and session cost
 - **Customized**: `.claude/commands/deploy-check.md` → `/deploy-check`
 
-> **Speaker Notes:** On custom commands: a Markdown file = a reusable prompt versioned with the project. Useful examples: production launch checklist, review template, migration procedure. It's team tools, not a gadget.
+<!-- Speaker Notes: On custom commands: a Markdown file = a reusable prompt versioned with the project. Useful examples: production launch checklist, review template, migration procedure. It's team tools, not a gadget. -->
 
 ---
 
@@ -97,7 +97,7 @@ At the end of these 2.5 hours, you will know:
 2. “List the test files and tell me what is not covered”
 3. Observe: requests permission for every sensitive action
 
-> **Speaker notes:** 8 minutes max. The permission requests that appear are your Part C teaser: “note that I have to approve — who decides what gets rubber stamp?” Us, in 30 minutes. » If no network: Backup screenshots prepared.
+<!-- Speaker notes: 8 minutes max. The permission requests that appear are your Part C teaser: “note that I have to approve — who decides what gets rubber stamp?” Us, in 30 minutes. » If no network: Backup screenshots prepared. -->
 
 ---
 
@@ -108,7 +108,7 @@ At the end of these 2.5 hours, you will know:
 - Analogy: the onboarding document of a new developer…
 …which he would reread **entirely every morning, without ever forgetting anything**
 
-> **Speaker Notes:** The onboarding analogy works very well. Each line invested in CLAUDE.md saves dozens of downstream corrections — this is the best return on investment of all tooling.
+<!-- Speaker Notes: The onboarding analogy works very well. Each line invested in CLAUDE.md saves dozens of downstream corrections — this is the best return on investment of all tooling. -->
 
 ---
 
@@ -140,7 +140,7 @@ API REST de facturation — Python 3.12 / FastAPI / PostgreSQL.
 - ❌ **The outdated file** — broken commands = time lost in each session
 - ✅ Treat it **like code**: review, update, designated owner
 
-> **Speaker notes:** Test of the generic file: “if this CLAUDE.md could describe any project, it does not describe yours. » You will reuse this test by correcting Exercise 1.
+<!-- Speaker notes: Test of the generic file: “if this CLAUDE.md could describe any project, it does not describe yours. » You will reuse this test by correcting Exercise 1. -->
 
 ---
 
@@ -152,7 +152,7 @@ API REST de facturation — Python 3.12 / FastAPI / PostgreSQL.
 
 The most specific **complete** the most general.
 
-> **Speaker notes:** Monorepo use case: different conventions between the front and the back. Transition exercise: “to you — 20 minutes to write the billing-api CLAUDE.md. The web builder can scaffold, but the final densification is manual. »
+<!-- Speaker notes: Monorepo use case: different conventions between the front and the back. Transition exercise: “to you — 20 minutes to write the billing-api CLAUDE.md. The web builder can scaffold, but the final densification is manual. » -->
 
 ---
 
@@ -163,7 +163,7 @@ The most specific **complete** the most general.
 > “The question is not: can we trust the model?
 > The question is: what scope have we given it? »
 
-> **Speaker Notes:** Slide pivot after exercise and break. Announce: the most important part of the session AND the trickiest in the exam. Slow down the pace.
+<!-- Speaker Notes: Slide pivot after exercise and break. Announce: the most important part of the session AND the trickiest in the exam. Slow down the pace. -->
 
 ---
 
@@ -178,7 +178,7 @@ The most specific **complete** the most general.
 | `Bash` | Run from shell | 🔴 **Review** |
 | `mcp__*` | External MCP Tools | ⚪ Variable |
 
-> **Speaker notes:** Chapter 13 of the guide. Build the leaderboard WITH the room before posting. `WebFetch` surprises in “medium”: unreliable web content = prompt injection vector, plus exfiltration possible. `Bash` unconstrained = SSH access given to the agent.
+<!-- Speaker notes: Chapter 13 of the guide. Build the leaderboard WITH the room before posting. `WebFetch` surprises in “medium”: unreliable web content = prompt injection vector, plus exfiltration possible. `Bash` unconstrained = SSH access given to the agent. -->
 
 ---
 
@@ -188,7 +188,7 @@ The most specific **complete** the most general.
 2. 🟠 **Monitored writing** — Write/Edit: validation or targeted reasons
 3. 🔴 **Locked execution** — Bash: fine-grained whitelist, command by command
 
-> **Speaker Notes:** Simple mental model that solves 80% of scenario questions. Session 5 least privilege, applied to a coding agent.
+<!-- Speaker Notes: Simple mental model that solves 80% of scenario questions. Session 5 least privilege, applied to a coding agent. -->
 
 ---
 
@@ -208,7 +208,7 @@ The most specific **complete** the most general.
 }
 ```⚠ Exact syntax: see official doc of the day — the **logic** is stable
 
-> **Speaker Notes:** Three rules: (1) patterns by command prefix — `Bash(git diff:*)` covers variants; (2) `deny` ALWAYS wins over `allow`; (3) the unlisted → interactive confirmation… or headless refusal. This third rule sets up Part E—set the scene now.
+<!-- Speaker Notes: Three rules: (1) patterns by command prefix — `Bash(git diff:*)` covers variants; (2) `deny` ALWAYS wins over `allow`; (3) the unlisted → interactive confirmation… or headless refusal. This third rule sets up Part E—set the scene now. -->
 
 ---
 
@@ -221,7 +221,7 @@ The most specific **complete** the most general.
 **BUT** — vector n°1 remains **prompt injection**:
 A booby-trapped code comment or web page may contain instructions
 
-> **Speaker notes:** The reassuring point AND the worrying point on the same slide, deliberately. The defense against injection is not “the model is smart” but “even manipulated, it CANNOT execute what is denied”. Permissions protect against manipulation of the model itself.
+<!-- Speaker notes: The reassuring point AND the worrying point on the same slide, deliberately. The defense against injection is not “the model is smart” but “even manipulated, it CANNOT execute what is denied”. Permissions protect against manipulation of the model itself. -->
 
 ---
 
@@ -232,7 +232,7 @@ A booby-trapped code comment or web page may contain instructions
 → What tools in `allow`? Which ones in `deny`?
 *(permissions configurator — web page)*
 
-> **Speaker notes:** 5 minutes, web page projected, the room votes. Response: Read/Glob/Grep/LS + `Bash(git diff:*)`, all else refused. Deliberate trap: someone will propose `Write` “to write the review” — no, the review goes out to standard output, it's the pipeline that posts the comment.
+<!-- Speaker notes: 5 minutes, web page projected, the room votes. Response: Read/Glob/Grep/LS + `Bash(git diff:*)`, all else refused. Deliberate trap: someone will propose `Write` “to write the review” — no, the review goes out to standard output, it's the pipeline that posts the comment. -->
 
 ---
 
@@ -245,7 +245,7 @@ A booby-trapped code comment or web page may contain instructions
 
 **Determinist** vs **probabilistic**: THE architect's distinction
 
-> **Speaker Notes:** This distinction comes up in the exam in ten different forms. Wording to note: security policies go into hooks/permissions (deterministic), preferences and conventions in CLAUDE.md (probabilistic).
+<!-- Speaker Notes: This distinction comes up in the exam in ten different forms. Wording to note: security policies go into hooks/permissions (deterministic), preferences and conventions in CLAUDE.md (probabilistic). -->
 
 ---
 
@@ -258,7 +258,7 @@ A booby-trapped code comment or web page may contain instructions
 | `Notification` | Need for human attention | ❌ No | Ping Slack |
 | `Stop` | End of response/task | ❌ No | Archive log, notify |
 
-> **Speaker notes:** Have the room verbalize one use case per event before showing the example column. PreToolCall subtlety: blocking sends a *message* to the model, which adjusts its strategy — it's a dialogue, not a silent wall.
+<!-- Speaker notes: Have the room verbalize one use case per event before showing the example column. PreToolCall subtlety: blocking sends a *message* to the model, which adjusts its strategy — it's a dialogue, not a silent wall. -->
 
 ---
 
@@ -269,7 +269,7 @@ A booby-trapped code comment or web page may contain instructions
 2. **Quality automation** (`PostToolCall`) — lint, format, build check
 3. **Observability** (all) — complete audit log of each action
 
-> **Speaker notes:** Family 3 speaks to participants in a regulated environment: the audit log of the agent's actions is what the auditor will ask for. A PostToolCall hook that logs tool + parameters + result = native auditability.
+<!-- Speaker notes: Family 3 speaks to participants in a regulated environment: the audit log of the agent's actions is what the auditor will ask for. A PostToolCall hook that logs tool + parameters + result = native auditability. -->
 
 ---
 
@@ -280,7 +280,7 @@ A booby-trapped code comment or web page may contain instructions
 | “`psql` OK except to prod-db” | Hook `PreToolCall` (fine control) |
 | “Reformat after editing” | Hook `PostToolCall` (warranty) |
 
-> **Speaker notes:** THE reading grid for the exam. Typical question: “curl prohibited externally but allowed internally” → hook (conditional logic), not permission (too binary). Have a 2 minute debate then launch Exercise 3 (hook design — 15 min start time).
+<!-- Speaker notes: THE reading grid for the exam. Typical question: “curl prohibited externally but allowed internally” → hook (conditional logic), not permission (too binary). Have a 2 minute debate then launch Exercise 3 (hook design — 15 min start time). -->
 
 ---
 
@@ -291,7 +291,7 @@ claude -p "Révise ce diff et liste les problèmes de sécurité"
 ```- `-p` / `--print`: **no interface**, executes, prints, terminates
 - Exit code usable by the pipeline
 
-> **Speaker Notes:** Transition after the hooks exercise. The same binary, a flag: the agent becomes a pipeline component. Ask the killer question: “Who clicks “allow” at 3 a.m. in a CI runner? » → person. Next slide.
+<!-- Speaker Notes: Transition after the hooks exercise. The same binary, a flag: the agent becomes a pipeline component. Ask the killer question: “Who clicks “allow” at 3 a.m. in a CI runner? » → person. Next slide. -->
 
 ---
 
@@ -305,7 +305,7 @@ claude -p "Révise ce diff et liste les problèmes de sécurité"
 
 ❌ Absolute anti-pattern: “allows everything” on a runner with secrets
 
-> **Speaker notes:** Almost certain question on exam (“job stops, tool refused, cause?” → missing permission). On the anti-pattern: if you really have to allow everything, it's disposable container + no outgoing network + zero secrets. Otherwise it's a flaw, not a pipeline.
+<!-- Speaker notes: Almost certain question on exam (“job stops, tool refused, cause?” → missing permission). On the anti-pattern: if you really have to allow everything, it's disposable container + no outgoing network + zero secrets. Otherwise it's a flaw, not a pipeline. -->
 
 ---
 
@@ -316,7 +316,7 @@ bugs, sécurité, conventions CLAUDE.md" → commentaire sur la PR
 - **Non-blocking** at launch — complements the human, does not replace it
 - Timeout on the job = cost ceiling
 
-> **Speaker notes:** Strengths of the AI review: obvious bugs, conventions, error handling oversights. Weaknesses: business relevance, substantive architecture. Hence “non-blocking” – we harden it later, with supporting data, when the team trusts it.
+<!-- Speaker notes: Strengths of the AI review: obvious bugs, conventions, error handling oversights. Weaknesses: business relevance, substantive architecture. Hence “non-blocking” – we harden it later, with supporting data, when the team trusts it. -->
 
 ---
 
@@ -331,7 +331,7 @@ bugs, sécurité, conventions CLAUDE.md" → commentaire sur la PR
 - Permissions: read + `Edit` limited to `docs/`
 - Output: Documentation PR
 
-> **Speaker notes:** The “permission + hook marriage” is the most elegant pattern of the session: permission opens the capacity, the hook finely restricts it. This is exactly the bonus question in Exercise 2 — say it explicitly.
+<!-- Speaker notes: The “permission + hook marriage” is the most elegant pattern of the session: permission opens the capacity, the hook finely restricts it. This is exactly the bonus question in Exercise 2 — say it explicitly. -->
 
 ---
 
@@ -343,7 +343,7 @@ bugs, sécurité, conventions CLAUDE.md" → commentaire sur la PR
 
 In CI: **timeout** + limit the size of diffs + reasoned triggers
 
-> **Speaker notes:** Order of magnitude, without engraved number: “the cached token costs a fraction of the full token”. The real CI lever is not the price but the trigger discipline: revise each push of a PR of 40 commits = waste; revise upon opening + upon request = reasonable.
+<!-- Speaker notes: Order of magnitude, without engraved number: “the cached token costs a fraction of the full token”. The real CI lever is not the price but the trigger discipline: revise each push of a PR of 40 commits = waste; revise upon opening + upon request = reasonable. -->
 
 ---
 
@@ -356,7 +356,7 @@ In CI: **timeout** + limit the size of diffs + reasoned triggers
 → For each step: permissions, blocking/non-blocking, timeout
 *(pipeline designer — web page)*
 
-> **Speaker notes:** 5 minutes in plenary with the web page, then launch the framework for Exercise 2 (to be completed at home, reread in Session 7). Check that each pair has chosen their pattern before letting them go.
+<!-- Speaker notes: 5 minutes in plenary with the web page, then launch the framework for Exercise 2 (to be completed at home, reread in Session 7). Check that each pair has chosen their pattern before letting them go. -->
 
 ---
 
@@ -369,7 +369,7 @@ In CI: **timeout** + limit the size of diffs + reasoned triggers
 | 📹Hooks | What happens when he acts | **Deterministic** (control) |
 | 🏭 Headless | Work without humans | Pre-calibrated, least privilege |
 
-> **Speaker notes:** Return to slide 5, “nature” column in addition. Have a participant rephrase: “What goes where?” » Security → never in the probabilistic. This is the sentence to take for the exam.
+<!-- Speaker notes: Return to slide 5, “nature” column in addition. Have a participant rephrase: “What goes where?” » Security → never in the probabilistic. This is the sentence to take for the exam. -->
 
 ---
 
@@ -380,4 +380,4 @@ In CI: **timeout** + limit the size of diffs + reasoned triggers
 - 🏠 To submit: Complete exercise 2 (workflow + settings.json + architecture note)
 - 📅 Session 7: *(announce the theme of the program)*
 
-> **Speaker notes:** Recommended flash oral quiz: Q2, Q5, Q9. Collect the exit tickets — they tell you what printed (and what didn't). Remember that Exercise 2 will be reread at the opening of Session 7: the fatal mistake “allows everything + secrets” caps the grade.
+<!-- Speaker notes: Recommended flash oral quiz: Q2, Q5, Q9. Collect the exit tickets — they tell you what printed (and what didn't). Remember that Exercise 2 will be reread at the opening of Session 7: the fatal mistake “allows everything + secrets” caps the grade. -->

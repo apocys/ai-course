@@ -11,7 +11,7 @@ theme: "ink #1A2230 / teal #0F7A6C / copper #B4612A / light-teal #E9F6F3 / bg #F
 **Applied AI — Advanced Level · Session 1**
 Yann Isola · Preparation *Claude Certified Architect*
 
-> Notes: Frame from the start — this session is not prompting, it's architecture. API contract, token economy, failure modes.
+<!-- Notes: Frame from the start — this session is not prompting, it's architecture. API contract, token economy, failure modes. -->
 
 ---
 
@@ -25,7 +25,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 - Arbitrate synchronously / streaming / **API Batches**
 - Design error handling: 429, backoff, `retry-after`
 
-> Notes: 7 objectives = 7 blocks. Everything is evaluated in MCQ certification.
+<!-- Notes: 7 objectives = 7 blocks. Everything is evaluated in MCQ certification. -->
 
 ---
 
@@ -43,7 +43,7 @@ curl https://api.anthropic.com/v1/messages \
   }'
 ```⚠ Volatile model names — always check docs.anthropic.com
 
-> Notes: `anthropic-version` pins API contract. Without him → error. `max_tokens` has NO defect (pitfall Q1 of the quiz).
+<!-- Notes: `anthropic-version` pins API contract. Without him → error. `max_tokens` has NO defect (pitfall Q1 of the quiz). -->
 
 ---
 
@@ -55,7 +55,7 @@ curl https://api.anthropic.com/v1/messages \
 "usage": {"input_tokens": 58, "output_tokens": 1024}
 ````output_tokens == max_tokens` → suspicion of truncation
 
-> Notes: Field anecdote: systems in production delivering truncated JSON for weeks due to failure to test stop_reason. Transition to slide 8.
+<!-- Notes: Field anecdote: systems in production delivering truncated JSON for weeks due to failure to test stop_reason. Transition to slide 8. -->
 
 ---
 
@@ -88,7 +88,7 @@ print(response.usage, response.stop_reason)
 
 **Certif trap:** `temperature: 0` ≠ perfect determinism
 
-> Notes: Correct wording: “strongly reduces variability”. Residual numerical non-determinism.
+<!-- Notes: Correct wording: “strongly reduces variability”. Residual numerical non-determinism. -->
 
 ---
 
@@ -102,7 +102,7 @@ print(response.usage, response.stop_reason)
 Rule: strict alternation, first message = `user`
 Two consecutive identical roles → **400**
 
-> Notes: The system prompt is treated with particular priority by the model — increased resistance to bypasses in user towers. Stateless API: Everything is returned on each call.
+<!-- Notes: The system prompt is treated with particular priority by the model — increased resistance to bypasses in user towers. Stateless API: Everything is returned on each call. -->
 
 ---
 
@@ -115,7 +115,7 @@ messages=[
 - Remove preambles (“Of course! Here…”)
 - ⚠ The prefill is **not** in the response → re-prefix on client side
 
-> Notes: Live demo: same question with/without prefill. JSON = JavaScript Object Notation. Another use: forcing a choice of MCQ with prefill “The answer is (”.
+<!-- Notes: Live demo: same question with/without prefill. JSON = JavaScript Object Notation. Another use: forcing a choice of MCQ with prefill “The answer is (”. -->
 
 ---
 
@@ -128,7 +128,7 @@ messages=[
 | `stop_sequence` | sequence encountered | read `response.stop_sequence` |
 | `tool_use` | requested tool | execute → `tool_result` → loop |
 
-> Notes: LE slide certification. An architect writes a branch by value. max_tokens is NOT an HTTP error — self-detecting business state.
+<!-- Notes: LE slide certification. An architect writes a branch by value. max_tokens is NOT an HTTP error — self-detecting business state. -->
 
 ---
 
@@ -156,7 +156,7 @@ match response.stop_reason:
 
 **3 consequences:** linear cost · lost in the middle · latency (TTFT)
 
-> Notes: TTFT = Time To First Token. Change of mental model: from “constraint” to “resource to be architected”.
+<!-- Notes: TTFT = Time To First Token. Change of mental model: from “constraint” to “resource to be architected”. -->
 
 ---
 
@@ -170,7 +170,7 @@ total = sum(cout(30_000, 500) for _ in range(20))
 
 Parades: summary · sliding truncation · **prompt caching**
 
-> Notes: Sum of prefixes = quadratic growth. Natural transition to caching.
+<!-- Notes: Sum of prefixes = quadratic growth. Natural transition to caching. -->
 
 ---
 
@@ -185,7 +185,7 @@ FIN    ███████████   excellent
 - Critical instructions + question → at the end
 - Key instruction in the middle of 80k log tokens → ❌
 
-> Notes: Question to the group: “RAG with 40 chunks — where does the user question go?” » Answer: after the docs, possibly repeated.
+<!-- Notes: Question to the group: “RAG with 40 chunks — where does the user question go?” » Answer: after the docs, possibly repeated. -->
 
 ---
 
@@ -200,7 +200,7 @@ Reuse a **prefix already processed** via `cache_control`
 
 Profitable from **2 requests**: 1.25 + 0.10 = 1.35 < 2.00
 
-> Notes: TTL = Time To Live. Have the group calculate the profitability before giving the answer.
+<!-- Notes: TTL = Time To Live. Have the group calculate the profitability before giving the answer. -->
 
 ---
 
@@ -230,7 +230,7 @@ u.input_tokens                  # non cachés, plein tarif
 
 **Target design:** stable at the head, variable at the tail
 
-> Notes: Quiz trap Q7: modifying the last user message DOES NOT invalidate the cache (it is after the breakpoint).
+<!-- Notes: Quiz trap Q7: modifying the last user message DOES NOT invalidate the cache (it is after the breakpoint). -->
 
 ---
 
@@ -240,7 +240,7 @@ system = f"[{datetime.now()}] Tu es un assistant..."  # ❌
 - 0% hits + 25% write overhead **on each call**
 - Result: we pay **more** than without cache
 
-> Notes: Frequent real case. Same with a session ID, a nonce, a counter. Anything that varies goes AFTER the breakpoint.
+<!-- Notes: Frequent real case. Same with a session ID, a nonce, a counter. Anything that varies goes AFTER the breakpoint. -->
 
 ---
 
@@ -255,7 +255,7 @@ print(count.input_tokens)   # sans génération
 - ❌ Never reuse a tiktoken count (OpenAI) for Claude
 - Orders of magnitude: ~3.5–4 car./token (English), a little denser in French
 
-> Notes: Uses: validate the window BEFORE paying, size max_tokens, internal chargeback. Pass the FULL request (system+messages+tools).
+<!-- Notes: Uses: validate the window BEFORE paying, size max_tokens, internal chargeback. Pass the FULL request (system+messages+tools). -->
 
 ---
 
@@ -281,7 +281,7 @@ message_stop           ← fin du flux
 
 ★ **Certificate trap: final metadata is in `message_delta`**
 
-> Notes: Demo: viewer of the session web page (offline). Run the “truncation” version to show stop_reason=max_tokens streaming.
+<!-- Notes: Demo: viewer of the session web page (offline). Run the “truncation” version to show stop_reason=max_tokens streaming. -->
 
 ---
 
@@ -297,7 +297,7 @@ with client.messages.stream(
 ```Low level version: `stream=True` + loop on `event.type`
 → required for certification (exercise 2)
 
-> Notes: Even in streaming, max_tokens truncation exists. A front that nicely displays truncated text remains a bug.
+<!-- Notes: Even in streaming, max_tokens truncation exists. A front that nicely displays truncated text remains a bug. -->
 
 ---
 
@@ -313,7 +313,7 @@ with client.messages.stream(
 - In practice: often < 1 hour
 - Results **unordered** → correlation by `custom_id` mandatory
 
-> Notes: SLA = Service Level Agreement. Use cases to find: nightly classification, CRM enrichment, massive evaluation of prompts.
+<!-- Notes: SLA = Service Level Agreement. Use cases to find: nightly classification, CRM enrichment, massive evaluation of prompts. -->
 
 ---
 
@@ -345,7 +345,7 @@ for r in client.messages.batches.results(batch.id):
 
 RPM = Requests Per Minute · ITPM/OTPM = Input/Output Tokens Per Minute
 
-> Notes: Three independent rate limit counters — you can be limited in output tokens while still being under the request limit.
+<!-- Notes: Three independent rate limit counters — you can be limited in output tokens while still being under the request limit. -->
 
 ---
 
@@ -361,7 +361,7 @@ except anthropic.RateLimitError as e:
 2. Mandatory **Jitter** (“thundering herd” effect)
 3. The retry SDK already 2× by default → watch out for multiplicative layers
 
-> Notes: Bonus: `anthropic-ratelimit-*-remaining` headers for PROACTIVE throttling. Remember the opening question of the course (who has experienced a 429?).
+<!-- Notes: Bonus: `anthropic-ratelimit-*-remaining` headers for PROACTIVE throttling. Remember the opening question of the course (who has experienced a 429?). -->
 
 ---
 
@@ -374,7 +374,7 @@ Besoin temps réel ?
                             + prompt caching si préfixe commun
 ```Always: guard `stop_reason` + backoff 429 + log of `usage`
 
-> Notes: Operational summary. The bottom three reflexes apply to all THREE modes.
+<!-- Notes: Operational summary. The bottom three reflexes apply to all THREE modes. -->
 
 ---
 
@@ -388,7 +388,7 @@ Besoin temps réel ?
 6. `stop_reason` final streaming → **`message_delta`**
 7. Unordered batch results → `custom_id`
 
-> Notes: Have a participant read this list out loud again. This is the revision checklist.
+<!-- Notes: Have a participant read this list out loud again. This is the revision checklist. -->
 
 ---
 
@@ -401,4 +401,4 @@ Besoin temps réel ?
 
 ⚠ Permanent reflex: revalidate prices, limits and model names on docs.anthropic.com
 
-> Notes: Distribute exit tickets (5 questions, 3 min). Pick up at exit — they calibrate session 2 opening.
+<!-- Notes: Distribute exit tickets (5 questions, 3 min). Pick up at exit — they calibrate session 2 opening. -->

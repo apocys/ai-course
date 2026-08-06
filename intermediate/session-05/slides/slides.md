@@ -12,7 +12,7 @@
 ### Donner des mains au modèle — sans jamais lâcher le volant
 **Applied AI — Session 5 — Yann Isola**
 
-> **Notes orateur :** Accueil. Teasing : « La dernière fois, on a donné des yeux au modèle (le RAG). Aujourd'hui, des mains. Mais des mains attachées à VOS bras. » Annoncer le plan en une phrase.
+<!-- Notes orateur: Accueil. Teasing : « La dernière fois, on a donné des yeux au modèle (le RAG). Aujourd'hui, des mains. Mais des mains attachées à VOS bras. » Annoncer le plan en une phrase. -->
 
 ---
 
@@ -22,7 +22,7 @@
 - Pipeline : découpage → embeddings → recherche → injection dans le prompt
 - Limite : les documents sont **figés** au moment de l'indexation
 
-> **Notes orateur :** 90 secondes maximum. Interrogez la salle : « Quelle est la limite du RAG face à une question comme "quel temps fait-il maintenant ?" » Réponse : le RAG lit du figé, pas du vivant. Transition parfaite vers la slide 3.
+<!-- Notes orateur: 90 secondes maximum. Interrogez la salle : « Quelle est la limite du RAG face à une question comme "quel temps fait-il maintenant ?" » Réponse : le RAG lit du figé, pas du vivant. Transition parfaite vers la slide 3. -->
 
 ---
 
@@ -36,7 +36,7 @@
 4. Dérouler la boucle `tool_use` de bout en bout
 5. Gérer les erreurs et sécuriser avec le moindre privilège
 
-> **Notes orateur :** Contrat clair. Précisez : « Aucune ligne de code à écrire aujourd'hui — mais vous lirez et écrirez du JSON. » Rassurer les non-développeurs.
+<!-- Notes orateur: Contrat clair. Précisez : « Aucune ligne de code à écrire aujourd'hui — mais vous lirez et écrirez du JSON. » Rassurer les non-développeurs. -->
 
 ---
 
@@ -48,7 +48,7 @@
 | Source | Documents indexés à l'avance | Bases de données, API, calendriers… à l'instant T |
 | Exemples | Politique interne, contrats, doc produit | Météo en direct, solde client, réservation, envoi d'e-mail |
 
-> **Notes orateur :** Le tableau clé. API = Application Programming Interface (interface de programmation applicative) : un service qu'on interroge et qui répond — expliquez l'acronyme, règle du cours. Insistez : complémentaires, pas concurrents.
+<!-- Notes orateur: Le tableau clé. API = Application Programming Interface (interface de programmation applicative) : un service qu'on interroge et qui répond — expliquez l'acronyme, règle du cours. Insistez : complémentaires, pas concurrents. -->
 
 ---
 
@@ -58,7 +58,7 @@
 - 🗄️ `chercher_client` — lit la base de données clients (donnée vivante interne)
 - 🧮 `calculatrice` — évalue une expression (compense une faiblesse du modèle)
 
-> **Notes orateur :** Annoncez que ces trois exemples reviendront toute la session. Le troisième surprend : rappelez la Session 1 — un LLM (Large Language Model, grand modèle de langage) prédit des tokens, il ne calcule pas. « Combien font 12,7 % de 84 392 € ? » → piège classique. La calculatrice est une prothèse, pas un gadget.
+<!-- Notes orateur: Annoncez que ces trois exemples reviendront toute la session. Le troisième surprend : rappelez la Session 1 — un LLM (Large Language Model, grand modèle de langage) prédit des tokens, il ne calcule pas. « Combien font 12,7 % de 84 392 € ? » → piège classique. La calculatrice est une prothèse, pas un gadget. -->
 
 ---
 
@@ -68,7 +68,7 @@
 2. **Lire des systèmes vivants** : la donnée au moment de la question, pas au moment de l'indexation
 3. **Compenser les faiblesses du modèle** : arithmétique, dates, recherches exactes
 
-> **Notes orateur :** Faites générer des exemples métier par la salle (« et dans VOTRE travail ? »). Notez 2-3 réponses au tableau — vous les réutiliserez slide 26 pour la sécurité.
+<!-- Notes orateur: Faites générer des exemples métier par la salle (« et dans VOTRE travail ? »). Notez 2-3 réponses au tableau — vous les réutiliserez slide 26 pour la sécurité. -->
 
 ---
 
@@ -81,7 +81,7 @@
 | « Quel est le solde du client Dupont ? » | 🤔 |
 | « Combien font 12,7 % de 84 392 € ? » | 🤔 |
 
-> **Notes orateur :** Interactif, mains levées. Réponses : RAG / outil (vivant) / outil (vivant) / outil (faiblesse). Verrouillez la distinction avant de passer à la partie architecture.
+<!-- Notes orateur: Interactif, mains levées. Réponses : RAG / outil (vivant) / outil (vivant) / outil (faiblesse). Verrouillez la distinction avant de passer à la partie architecture. -->
 
 ---
 
@@ -92,7 +92,7 @@
 > ## Votre code exécute l'appel réel —
 > ## avec **vos autorisations**, **votre validation**, **votre journalisation**. »
 
-> **Notes orateur :** LA slide de la session. Lisez-la lentement, deux fois. Annoncez : « Cette phrase décrit à la fois l'architecture et le modèle de sécurité. Si vous ne retenez qu'une chose aujourd'hui, c'est celle-ci. » Vous y reviendrez slides 11, 21 et 27.
+<!-- Notes orateur: LA slide de la session. Lisez-la lentement, deux fois. Annoncez : « Cette phrase décrit à la fois l'architecture et le modèle de sécurité. Si vous ne retenez qu'une chose aujourd'hui, c'est celle-ci. » Vous y reviendrez slides 11, 21 et 27. -->
 
 ---
 
@@ -102,7 +102,7 @@
 - **Votre code** = le serveur : il vérifie la commande, va en cuisine, rapporte l'assiette (`tool_result`)
 - Le client **n'entre jamais en cuisine**
 
-> **Notes orateur :** Analogie centrale — dessinez-la au tableau. Poussez-la : « Si le client commande "la caisse enregistreuse", le serveur refuse. Le client peut demander n'importe quoi ; c'est le serveur qui décide de ce qui part en cuisine. »
+<!-- Notes orateur: Analogie centrale — dessinez-la au tableau. Poussez-la : « Si le client commande "la caisse enregistreuse", le serveur refuse. Le client peut demander n'importe quoi ; c'est le serveur qui décide de ce qui part en cuisine. » -->
 
 ---
 
@@ -118,7 +118,7 @@ Le modèle produit **du texte structuré**, rien d'autre :
 
 Ceci est un **souhait exprimé**, pas une action exécutée.
 
-> **Notes orateur :** Montrez le JSON brut. Point crucial : « C'est du texte. Il ne se passe RIEN tant que votre code n'agit pas. » Question de vérification : « Si le modèle demande un outil qui n'existe pas ? » → rien ne s'exécute, votre code rejette.
+<!-- Notes orateur: Montrez le JSON brut. Point crucial : « C'est du texte. Il ne se passe RIEN tant que votre code n'agit pas. » Question de vérification : « Si le modèle demande un outil qui n'existe pas ? » → rien ne s'exécute, votre code rejette. -->
 
 ---
 
@@ -130,7 +130,7 @@ Tout passe par votre code → trois points de contrôle :
 2. ✅ **Votre validation** — chaque paramètre est vérifié avant exécution
 3. 📋 **Votre journalisation** — chaque appel est tracé (audit, débogage, conformité)
 
-> **Notes orateur :** Reliez à la slide 8 : architecture = sécurité, c'est la même phrase. Anecdote : « Le modèle peut être trompé par un texte malveillant. Votre code, non. » (Teaser de la slide 27 sur l'injection de prompt.)
+<!-- Notes orateur: Reliez à la slide 8 : architecture = sécurité, c'est la même phrase. Anecdote : « Le modèle peut être trompé par un texte malveillant. Votre code, non. » (Teaser de la slide 27 sur l'injection de prompt.) -->
 
 ---
 
@@ -142,7 +142,7 @@ Trois éléments, toujours :
 2. **`description`** — le mode d'emploi (⚠️ c'est un prompt !)
 3. **`input_schema`** — les paramètres, au format JSON Schema
 
-> **Notes orateur :** JSON Schema = norme de description de structures JSON (types, valeurs autorisées, champs obligatoires). Si la salle est faible en JSON, faites ici le rappel de 3 min : objet = accolades, paires clé/valeur, types de base.
+<!-- Notes orateur: JSON Schema = norme de description de structures JSON (types, valeurs autorisées, champs obligatoires). Si la salle est faible en JSON, faites ici le rappel de 3 min : objet = accolades, paires clé/valeur, types de base. -->
 
 ---
 
@@ -167,7 +167,7 @@ Trois éléments, toujours :
 }
 ```
 
-> **Notes orateur :** Décortiquez champ par champ, 3 minutes. Soulignez : `enum` pour les listes fermées, `required` pour l'obligatoire, et une description PAR paramètre — « des prompts partout ».
+<!-- Notes orateur: Décortiquez champ par champ, 3 minutes. Soulignez : `enum` pour les listes fermées, `required` pour l'obligatoire, et une description PAR paramètre — « des prompts partout ». -->
 
 ---
 
@@ -182,7 +182,7 @@ Une bonne description dit :
 - ✅ Ce qu'il retourne
 - ✅ Les cas limites (ville inconnue, homonymes, panne…)
 
-> **Notes orateur :** Concept contre-intuitif et essentiel : le routage est de la lecture, pas de la magie. « Vous ne programmez pas le choix de l'outil — vous le *rédigez*. » Les cas limites documentés évitent 80 % des erreurs de routage.
+<!-- Notes orateur: Concept contre-intuitif et essentiel : le routage est de la lecture, pas de la magie. « Vous ne programmez pas le choix de l'outil — vous le *rédigez*. » Les cas limites documentés évitent 80 % des erreurs de routage. -->
 
 ---
 
@@ -192,7 +192,7 @@ Une bonne description dit :
 2. **Son nom est limpide** — verbe + objet : `obtenir_meteo`, `chercher_client`
 3. **Ses cas limites sont documentés** — pannes, ambiguïtés, valeurs hors bornes
 
-> **Notes orateur :** Test pratique : « Si vous hésitez sur le nom de votre outil, c'est qu'il fait trop de choses. » Convention snake_case (mots séparés par des tirets bas) : lisible par le modèle ET par vos collègues.
+<!-- Notes orateur: Test pratique : « Si vous hésitez sur le nom de votre outil, c'est qu'il fait trop de choses. » Convention snake_case (mots séparés par des tirets bas) : lisible par le modèle ET par vos collègues. -->
 
 ---
 
@@ -211,7 +211,7 @@ Une bonne description dit :
 
 **Qu'est-ce qui cloche ?** (tout.)
 
-> **Notes orateur :** Faites chercher la salle 60 secondes avant de corriger : nom vague, description inutile, paramètre `q` mystérieux, pas de `required`, zéro cas limite. Formule choc : « Une description vague, c'est un stagiaire à qui on dit "occupe-toi des trucs". » Transition vers l'Exercice 1.
+<!-- Notes orateur: Faites chercher la salle 60 secondes avant de corriger : nom vague, description inutile, paramètre `q` mystérieux, pas de `required`, zéro cas limite. Formule choc : « Une description vague, c'est un stagiaire à qui on dit "occupe-toi des trucs". » Transition vers l'Exercice 1. -->
 
 ---
 
@@ -227,7 +227,7 @@ Vous ◀──(réponse finale)──── Modèle
 
 Cinq étapes. Toujours dans cet ordre.
 
-> **Notes orateur :** Ouvrez le simulateur web en parallèle (onglet « Simulateur »). Annoncez : « On va dérouler chaque étape sur l'exemple météo. » Option théâtre : 3 volontaires jouent utilisateur / modèle / code — le modèle n'a droit qu'à des post-its.
+<!-- Notes orateur: Ouvrez le simulateur web en parallèle (onglet « Simulateur »). Annoncez : « On va dérouler chaque étape sur l'exemple météo. » Option théâtre : 3 volontaires jouent utilisateur / modèle / code — le modèle n'a droit qu'à des post-its. -->
 
 ---
 
@@ -242,7 +242,7 @@ Cinq étapes. Toujours dans cet ordre.
   "name": "obtenir_meteo", "input": { "ville": "Lyon" } }
 ```
 
-> **Notes orateur :** Le modèle a lu les 3 descriptions, choisi `obtenir_meteo` (routage par lecture !) et rempli les paramètres selon le schéma. L'`id` `toolu_abc123` : retenez-le, il revient à l'étape 4.
+<!-- Notes orateur: Le modèle a lu les 3 descriptions, choisi `obtenir_meteo` (routage par lecture !) et rempli les paramètres selon le schéma. L'`id` `toolu_abc123` : retenez-le, il revient à l'étape 4. -->
 
 ---
 
@@ -256,7 +256,7 @@ Pendant que le modèle attend :
 
 Le modèle ne voit **rien** de tout cela.
 
-> **Notes orateur :** Étape invisible pour le modèle mais capitale pour vous. « Entre les étapes 2 et 4, le modèle est en pause. Il ne connaît ni votre clé, ni vos logs, ni votre validation. » C'est la slide 8 en action.
+<!-- Notes orateur: Étape invisible pour le modèle mais capitale pour vous. « Entre les étapes 2 et 4, le modèle est en pause. Il ne connaît ni votre clé, ni vos logs, ni votre validation. » C'est la slide 8 en action. -->
 
 ---
 
@@ -271,7 +271,7 @@ Le modèle ne voit **rien** de tout cela.
 
 **⑤ Modèle → Vous :** *« Il fait actuellement 18°C à Lyon, avec un ciel dégagé et un vent léger. »*
 
-> **Notes orateur :** LE détail qui tue : `tool_use_id` doit être EXACTEMENT l'`id` de l'étape 2. C'est le fil d'Ariane qui apparie demande et réponse — indispensable quand le modèle demande plusieurs outils en parallèle. Erreur n°1 des débutants.
+<!-- Notes orateur: LE détail qui tue : `tool_use_id` doit être EXACTEMENT l'`id` de l'étape 2. C'est le fil d'Ariane qui apparie demande et réponse — indispensable quand le modèle demande plusieurs outils en parallèle. Erreur n°1 des débutants. -->
 
 ---
 
@@ -287,7 +287,7 @@ Le modèle ne voit **rien** de tout cela.
 
 ⚠️ Le modèle est **sans état** : tout l'historique est renvoyé à chaque tour.
 
-> **Notes orateur :** Deux points : ① la boucle continue jusqu'à `stop_reason: "end_turn"` ; ② stateless (sans état) : à chaque tour, vous renvoyez TOUTE la conversation, `tool_use` et `tool_result` inclus. Démo simulateur, scénario « Multi-outils », mode pas-à-pas. Teaser : « Une boucle qui itère toute seule vers un objectif ? C'est un agent — Session 6. »
+<!-- Notes orateur: Deux points : ① la boucle continue jusqu'à `stop_reason: "end_turn"` ; ② stateless (sans état) : à chaque tour, vous renvoyez TOUTE la conversation, `tool_use` et `tool_result` inclus. Démo simulateur, scénario « Multi-outils », mode pas-à-pas. Teaser : « Une boucle qui itère toute seule vers un objectif ? C'est un agent — Session 6. » -->
 
 ---
 
@@ -299,7 +299,7 @@ Le modèle ne voit **rien** de tout cela.
 | `any` | Un outil obligatoire (au choix du modèle) | Extraction structurée : toujours du JSON, jamais du texte libre |
 | `{"type":"tool","name":"calculatrice"}` | CET outil, imposé | L'action est connue, le modèle remplit les paramètres |
 
-> **Notes orateur :** Piège classique : `any` ≠ forcer un outil précis. Exemple pour `any` : extracteur de contacts depuis des e-mails avec un outil `enregistrer_contact` → le modèle est obligé de produire du JSON structuré. Technique d'extraction très courante en production.
+<!-- Notes orateur: Piège classique : `any` ≠ forcer un outil précis. Exemple pour `any` : extracteur de contacts depuis des e-mails avec un outil `enregistrer_contact` → le modèle est obligé de produire du JSON structuré. Technique d'extraction très courante en production. -->
 
 ---
 
@@ -316,7 +316,7 @@ L'API météo est en panne ? **Ne mentez pas au modèle.**
 
 Le modèle peut alors : **se corriger** (réessayer avec « Lyon ») ou **informer honnêtement** l'utilisateur.
 
-> **Notes orateur :** Message d'erreur = prompt, encore : un message riche donne au modèle une chance de se rattraper ; un « Error 500 » sec, aucune. Question à la salle : « Que se passe-t-il si on renvoie "OK" alors que la base est en panne ? » → réponse slide suivante.
+<!-- Notes orateur: Message d'erreur = prompt, encore : un message riche donne au modèle une chance de se rattraper ; un « Error 500 » sec, aucune. Question à la salle : « Que se passe-t-il si on renvoie "OK" alors que la base est en panne ? » → réponse slide suivante. -->
 
 ---
 
@@ -327,7 +327,7 @@ Le modèle peut alors : **se corriger** (réessayer avec « Lyon ») ou **inform
 
 L'échec d'UN outil ne doit pas saboter le reste.
 
-> **Notes orateur :** Vendez la nuance : une hallucination provoquée par un faux « OK » est une faute du CODE, pas du modèle. La qualité des `tool_result` conditionne l'honnêteté de la réponse finale. Transition vers l'Exercice 2 (débogage) : « Vous allez maintenant chasser 5 erreurs de ce type. »
+<!-- Notes orateur: Vendez la nuance : une hallucination provoquée par un faux « OK » est une faute du CODE, pas du modèle. La qualité des `tool_result` conditionne l'honnêteté de la réponse finale. Transition vers l'Exercice 2 (débogage) : « Vous allez maintenant chasser 5 erreurs de ce type. » -->
 
 ---
 
@@ -338,7 +338,7 @@ L'échec d'UN outil ne doit pas saboter le reste.
 
 Principle of least privilege : n'exposer que les outils dont l'agent a **strictement** besoin.
 
-> **Notes orateur :** Après l'exercice de débogage, la salle est réceptive à la sécurité. Reprenez les exemples métier notés en début de session (slide 6) : pour chacun, demandez « lecture ou écriture ? réversible ou non ? ».
+<!-- Notes orateur: Après l'exercice de débogage, la salle est réceptive à la sécurité. Reprenez les exemples métier notés en début de session (slide 6) : pour chacun, demandez « lecture ou écriture ? réversible ou non ? ». -->
 
 ---
 
@@ -350,7 +350,7 @@ Principle of least privilege : n'exposer que les outils dont l'agent a **stricte
 4. **Confirmation humaine pour l'irréversible** — e-mail, paiement, suppression (human-in-the-loop)
 5. **Journalisation exhaustive** — votre boîte noire d'avion
 
-> **Notes orateur :** Règle 2, insistez : un outil SQL (Structured Query Language, langage de requête structuré) générique = injection + fuite + suppression accidentelle. Règle 3 : le schéma vérifie « c'est un nombre », votre code vérifie « le montant est dans les bornes ET l'utilisateur a le droit ». Démo : check-list interactive de la page web.
+<!-- Notes orateur: Règle 2, insistez : un outil SQL (Structured Query Language, langage de requête structuré) générique = injection + fuite + suppression accidentelle. Règle 3 : le schéma vérifie « c'est un nombre », votre code vérifie « le montant est dans les bornes ET l'utilisateur a le droit ». Démo : check-list interactive de la page web. -->
 
 ---
 
@@ -365,7 +365,7 @@ Principle of least privilege : n'exposer que les outils dont l'agent a **stricte
 
 > ### Le modèle peut être trompé. Votre code, non.
 
-> **Notes orateur :** Bouclez la boucle : c'est POUR ÇA que « le modèle n'exécute jamais rien » est le modèle de sécurité. Les données entrant par `tool_result` sont non fiables au même titre que les entrées utilisateur. Reliez à l'exercice 3 question bonus.
+<!-- Notes orateur: Bouclez la boucle : c'est POUR ÇA que « le modèle n'exécute jamais rien » est le modèle de sécurité. Les données entrant par `tool_result` sont non fiables au même titre que les entrées utilisateur. Reliez à l'exercice 3 question bonus. -->
 
 ---
 
@@ -377,7 +377,7 @@ Principle of least privilege : n'exposer que les outils dont l'agent a **stricte
 4. La boucle : requête → `tool_use` → exécution → `tool_result` → réponse (avec l'`id` en fil d'Ariane)
 5. Moindre privilège : le minimum d'outils, validés, journalisés, confirmés
 
-> **Notes orateur :** Faites reformuler le point 2 par un participant, sans regarder la slide. Si la reformulation est correcte, la session est gagnée.
+<!-- Notes orateur: Faites reformuler le point 2 par un participant, sans regarder la slide. Si la reformulation est correcte, la session est gagnée. -->
 
 ---
 
@@ -387,7 +387,7 @@ Principle of least privilege : n'exposer que les outils dont l'agent a **stricte
 - 🎟️ Exit tickets : 5 questions rapides avant de partir
 - Vos réponses calibrent le début de la Session 6
 
-> **Notes orateur :** Distribuez quiz et tickets. Le quiz peut être corrigé en autonomie (grille fournie) si le temps manque. Insistez sur les exit tickets : 3 minutes, anonymes si besoin, ils vous servent VRAIMENT.
+<!-- Notes orateur: Distribuez quiz et tickets. Le quiz peut être corrigé en autonomie (grille fournie) si le temps manque. Insistez sur les exit tickets : 3 minutes, anonymes si besoin, ils vous servent VRAIMENT. -->
 
 ---
 
@@ -401,7 +401,7 @@ Aujourd'hui : le modèle utilise **un outil à la fois**, sous votre supervision
 
 **Merci ! Questions ?**
 
-> **Notes orateur :** Teaser final : « Un agent, c'est la boucle de la slide 21 qui tourne toute seule. Et tout ce qu'on a dit sur la sécurité devient dix fois plus important. » Restez 5 minutes pour les questions individuelles.
+<!-- Notes orateur: Teaser final : « Un agent, c'est la boucle de la slide 21 qui tourne toute seule. Et tout ce qu'on a dit sur la sécurité devient dix fois plus important. » Restez 5 minutes pour les questions individuelles. -->
 
 ---
 

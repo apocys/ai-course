@@ -12,7 +12,7 @@ Format : chaque slide = titre + contenu projeté + **notes orateur**.
 Applied AI · Niveau intermédiaire · Session 3
 Yann Isola
 
-> **Notes :** Accueil. Annoncer le fil rouge : « Aujourd'hui, on passe de "faire marcher une démo" à "faire tenir un système en production". Trois armes : le schéma, le bon réglage de température, et surtout les évals. »
+<!-- Notes: Accueil. Annoncer le fil rouge : « Aujourd'hui, on passe de "faire marcher une démo" à "faire tenir un système en production". Trois armes : le schéma, le bon réglage de température, et surtout les évals. » -->
 
 ---
 
@@ -24,7 +24,7 @@ Yann Isola
 - Monter une pile d'évaluation à 4 étages
 - Labo : un extracteur de notes de frais qui **survit aux pièges**
 
-> **Notes :** Contrat de session. Insister sur le labo : c'est là que tout se cristallise.
+<!-- Notes: Contrat de session. Insister sur le labo : c'est là que tout se cristallise. -->
 
 ---
 
@@ -41,7 +41,7 @@ Voici le JSON demandé :
 
 Préambule verbeux + virgule manquante = parseur crashé.
 
-> **Notes :** Question à la salle : « Qui a déjà vu un LLM ajouter du texte avant le JSON malgré la consigne "UNIQUEMENT du JSON" ? » Laisser les mains se lever. C'est universel — et c'est le point de départ.
+<!-- Notes: Question à la salle : « Qui a déjà vu un LLM ajouter du texte avant le JSON malgré la consigne "UNIQUEMENT du JSON" ? » Laisser les mains se lever. C'est universel — et c'est le point de départ. -->
 
 ---
 
@@ -51,7 +51,7 @@ Préambule verbeux + virgule manquante = parseur crashé.
 - … à 10 000 documents/jour → **~100 crashs par jour** ⚠ (illustratif)
 - En production, une classe d'erreur ne se *réduit* pas, elle s'**élimine**
 
-> **Notes :** Faire le calcul au tableau. Demander : « Quelles rustines avez-vous déjà essayées ? » Noter les réponses (regex, retry, supplier le modèle) — on les démonte à la slide suivante.
+<!-- Notes: Faire le calcul au tableau. Demander : « Quelles rustines avez-vous déjà essayées ? » Noter les réponses (regex, retry, supplier le modèle) — on les démonte à la slide suivante. -->
 
 ---
 
@@ -63,7 +63,7 @@ Préambule verbeux + virgule manquante = parseur crashé.
 | « Réponds UNIQUEMENT en JSON » | Améliore la probabilité, ne garantit rien |
 | Retry aveugle | Coûte des tokens, converge mal |
 
-> **Notes :** Point d'honnêteté : ces rustines *réduisent* le taux d'échec. Mais réduire ≠ éliminer, et en prod on veut éliminer la classe d'erreur entière.
+<!-- Notes: Point d'honnêteté : ces rustines *réduisent* le taux d'échec. Mais réduire ≠ éliminer, et en prod on veut éliminer la classe d'erreur entière. -->
 
 ---
 
@@ -75,7 +75,7 @@ Préambule verbeux + virgule manquante = parseur crashé.
 
 Noms selon fournisseurs : *tool use* (Anthropic), *function calling / structured outputs* (OpenAI), *function calling* (Google, Mistral)
 
-> **Notes :** Le concept clé : on ne demande plus « du texte qui ressemble à du JSON », on interdit physiquement tout autre token. Analogie : formulaire à cases contre feuille blanche.
+<!-- Notes: Le concept clé : on ne demande plus « du texte qui ressemble à du JSON », on interdit physiquement tout autre token. Analogie : formulaire à cases contre feuille blanche. -->
 
 ---
 
@@ -98,7 +98,7 @@ Noms selon fournisseurs : *tool use* (Anthropic), *function calling / structured
 }
 ```
 
-> **Notes :** Décortiquer : `enum` → le modèle ne peut pas inventer « déplacement » ; `required` → champs garantis présents. Règle d'or à annoncer : tout ce qui peut être contraint dans le schéma doit l'être.
+<!-- Notes: Décortiquer : `enum` → le modèle ne peut pas inventer « déplacement » ; `required` → champs garantis présents. Règle d'or à annoncer : tout ce qui peut être contraint dans le schéma doit l'être. -->
 
 ---
 
@@ -107,7 +107,7 @@ Noms selon fournisseurs : *tool use* (Anthropic), *function calling / structured
 # Le schéma garantit la **FORME**,
 # jamais le **FOND**.
 
-> **Notes :** Slide pivot de la session. Marquer une pause. La slide suivante donne l'exemple qui tue.
+<!-- Notes: Slide pivot de la session. Marquer une pause. La slide suivante donne l'exemple qui tue. -->
 
 ---
 
@@ -125,7 +125,7 @@ Sortie du modèle :
 
 C'est une **erreur sémantique** — invisible pour le validateur.
 
-> **Notes :** DÉMO : ouvrir la page interactive, onglet « Validateur de schéma », coller ce JSON → le validateur affiche ✅. Effet garanti. Transition : « Comment attrape-t-on ce que le schéma ne voit pas ? »
+<!-- Notes: DÉMO : ouvrir la page interactive, onglet « Validateur de schéma », coller ce JSON → le validateur affiche ✅. Effet garanti. Transition : « Comment attrape-t-on ce que le schéma ne voit pas ? » -->
 
 ---
 
@@ -137,7 +137,7 @@ C'est une **erreur sémantique** — invisible pour le validateur.
 | Détection | Parseur, validateur de schéma | Règles métier, recoupement, juge, humain |
 | Parade | Function calling (élimination) | Validation + retry avec feedback |
 
-> **Notes :** Faire remarquer la subtilité : « déplacement » hors enum est une erreur de contenu que le *schéma* capture — un schéma riche déplace des erreurs sémantiques vers l'impossible. D'où l'importance des enums et des `minimum`.
+<!-- Notes: Faire remarquer la subtilité : « déplacement » hors enum est une erreur de contenu que le *schéma* capture — un schéma riche déplace des erreurs sémantiques vers l'impossible. D'où l'importance des enums et des `minimum`. -->
 
 ---
 
@@ -153,7 +153,7 @@ si échec après N tentatives :
     escalader_vers_humain(document)
 ```
 
-> **Notes :** Trois règles non négociables : (1) feedback SPÉCIFIQUE — « le montant 402 ne figure nulle part dans le document », pas « c'est faux, réessaie » ; (2) plafond de tentatives (2–3) ; (3) voie d'escalade humaine. Boucle infinie = facture infinie.
+<!-- Notes: Trois règles non négociables : (1) feedback SPÉCIFIQUE — « le montant 402 ne figure nulle part dans le document », pas « c'est faux, réessaie » ; (2) plafond de tentatives (2–3) ; (3) voie d'escalade humaine. Boucle infinie = facture infinie. -->
 
 ---
 
@@ -168,7 +168,7 @@ Gratuites, déterministes, instantanées :
 
 Elles attrapent une part énorme des erreurs sémantiques — **avant** tout appel coûteux.
 
-> **Notes :** Mini-exercice éclair à l'oral : « Donnez-moi 3 règles métier pour des notes de frais. » 2 minutes, réponses au tableau. Transition vers la pause ensuite (selon timing) ou directement la température.
+<!-- Notes: Mini-exercice éclair à l'oral : « Donnez-moi 3 règles métier pour des notes de frais. » 2 minutes, réponses au tableau. Transition vers la pause ensuite (selon timing) ou directement la température. -->
 
 ---
 
@@ -176,7 +176,7 @@ Elles attrapent une part énorme des erreurs sémantiques — **avant** tout app
 
 À votre retour : **la température**, le paramètre le plus mal compris de l'écosystème.
 
-> **Notes :** Reprendre à l'heure. La deuxième moitié est dense (température + évals + labo).
+<!-- Notes: Reprendre à l'heure. La deuxième moitié est dense (température + évals + labo). -->
 
 ---
 
@@ -189,7 +189,7 @@ Elles attrapent une part énorme des erreurs sémantiques — **avant** tout app
 
 Elle contrôle la **variabilité**. Point.
 
-> **Notes :** Schéma au tableau si besoin : histogramme de probabilités qui s'aplatit quand T monte. Ne pas ouvrir la boîte de Pandore top-p/top-k — mentionner leur existence en une phrase, sans plus.
+<!-- Notes: Schéma au tableau si besoin : histogramme de probabilités qui s'aplatit quand T monte. Ne pas ouvrir la boîte de Pandore top-p/top-k — mentionner leur existence en une phrase, sans plus. -->
 
 ---
 
@@ -203,7 +203,7 @@ Si le token le plus probable est **faux**, T = 0 vous donne
 
 Un mensonge reproductible n'est pas une vérité.
 
-> **Notes :** Phrase à dire mot pour mot. Ajouter la nuance d'honnêteté : même à T = 0, le déterminisme absolu n'est pas garanti chez tous les fournisseurs (parallélisme GPU — Graphics Processing Unit, processeur graphique —, mises à jour de modèles). « Quasi-déterministe » est le terme honnête.
+<!-- Notes: Phrase à dire mot pour mot. Ajouter la nuance d'honnêteté : même à T = 0, le déterminisme absolu n'est pas garanti chez tous les fournisseurs (parallélisme GPU — Graphics Processing Unit, processeur graphique —, mises à jour de modèles). « Quasi-déterministe » est le terme honnête. -->
 
 ---
 
@@ -214,7 +214,7 @@ Un mensonge reproductible n'est pas une vérité.
 - Même prompt, T = 0 : trois sorties **identiques** — y compris l'erreur
 - Même prompt, T = 1 : trois sorties **différentes**
 
-> **Notes :** Lancer la démo. Question à la salle : « Que remarquez-vous sur l'erreur à T = 0 ? » Réponse attendue : elle est là les 3 fois. C'est le mythe détruit visuellement.
+<!-- Notes: Lancer la démo. Question à la salle : « Que remarquez-vous sur l'erreur à T = 0 ? » Réponse attendue : elle est là les 3 fois. C'est le mythe détruit visuellement. -->
 
 ---
 
@@ -228,7 +228,7 @@ Un mensonge reproductible n'est pas une vérité.
 
 Bonus de T basse en prod : débogage et évals plus simples (reproductibilité).
 
-> **Notes :** Repères, pas dogmes — d'où le ⚠. Transition : « Vous savez maintenant produire du JSON valide, attraper les erreurs de fond, régler la variabilité. Reste LA question : comment SAVEZ-VOUS que votre système marche ? »
+<!-- Notes: Repères, pas dogmes — d'où le ⚠. Transition : « Vous savez maintenant produire du JSON valide, attraper les erreurs de fond, régler la variabilité. Reste LA question : comment SAVEZ-VOUS que votre système marche ? » -->
 
 ---
 
@@ -238,7 +238,7 @@ Bonus de T basse en prod : débogage et évals plus simples (reproductibilité).
 
 Une démo = 5 cas choisis par la personne qui **voulait** que ça marche.
 
-> **Notes :** Ton grave, volontairement. Chacun dans la salle a déjà vu (ou fait) ça. Laisser 5 secondes de silence après la lecture.
+<!-- Notes: Ton grave, volontairement. Chacun dans la salle a déjà vu (ou fait) ça. Laisser 5 secondes de silence après la lecture. -->
 
 ---
 
@@ -251,7 +251,7 @@ Une démo = 5 cas choisis par la personne qui **voulait** que ça marche.
 - → la **seule** définition opérationnelle de « ça marche » = les cas d'éval qui passent
 - Comportement non couvert par une éval = comportement **inconnu**
 
-> **Notes :** Slide la plus importante de la session. Reformuler : « Quand vous modifiez un prompt, qu'est-ce qui vous dit que vous n'avez rien cassé ? Si la réponse est "je regarde deux-trois sorties", vous n'avez pas de spec. »
+<!-- Notes: Slide la plus importante de la session. Reformuler : « Quand vous modifiez un prompt, qu'est-ce qui vous dit que vous n'avez rien cassé ? Si la réponse est "je regarde deux-trois sorties", vous n'avez pas de spec. » -->
 
 ---
 
@@ -266,7 +266,7 @@ Une démo = 5 cas choisis par la personne qui **voulait** que ça marche.
    ↓ gratuit, instantané, à chaque commit
 ```
 
-> **Notes :** Principe de la pyramide : chaque étage filtre pour le suivant. Les assertions tournent à chaque changement ; l'humain, sur échantillon. Détailler chaque étage dans les 3 slides suivantes.
+<!-- Notes: Principe de la pyramide : chaque étage filtre pour le suivant. Les assertions tournent à chaque changement ; l'humain, sur échantillon. Détailler chaque étage dans les 3 slides suivantes. -->
 
 ---
 
@@ -280,7 +280,7 @@ Une démo = 5 cas choisis par la personne qui **voulait** que ça marche.
 - chaque bug de prod devient un cas de non-régression
 - **versionné comme du code**
 
-> **Notes :** Objection fréquente : « 500 exemples, trop de travail. » Réponse : commencez à 20, enrichissez à chaque bug. Un golden set vivant bat un golden set parfait jamais construit.
+<!-- Notes: Objection fréquente : « 500 exemples, trop de travail. » Réponse : commencez à 20, enrichissez à chaque bug. Un golden set vivant bat un golden set parfait jamais construit. -->
 
 ---
 
@@ -294,7 +294,7 @@ Une démo = 5 cas choisis par la personne qui **voulait** que ça marche.
 
 **Un juge non calibré = une opinion automatisée.**
 
-> **Notes :** Anti-pattern courant : déployer un juge et croire ses chiffres sans jamais les avoir confrontés à l'humain. La phrase en gras est à faire noter.
+<!-- Notes: Anti-pattern courant : déployer un juge et croire ses chiffres sans jamais les avoir confrontés à l'humain. La phrase en gras est à faire noter. -->
 
 ---
 
@@ -304,7 +304,7 @@ Une démo = 5 cas choisis par la personne qui **voulait** que ça marche.
 - Revue systématique des cas escaladés
 - Coûteux, lent — mais c'est ce qui **recalibre** les 3 étages du dessous
 
-> **Notes :** Boucle complète : l'humain corrige le juge, le juge surveille le golden set en continu, le golden set gate les déploiements, les assertions gardent chaque commit.
+<!-- Notes: Boucle complète : l'humain corrige le juge, le juge surveille le golden set en continu, le golden set gate les déploiements, les assertions gardent chaque commit. -->
 
 ---
 
@@ -316,7 +316,7 @@ Une démo = 5 cas choisis par la personne qui **voulait** que ça marche.
 | Agents | **Complétion de tâche** | La tâche est-elle FAITE, pas juste « répondue » ? |
 | Humain dans la boucle | **Taux d'escalade** | Trop haut = inutile · trop bas = suspect |
 
-> **Notes :** Insister sur « trop bas = suspect » : un taux d'escalade qui chute de 18 % à 4 % après un changement de prompt peut signifier que le modèle répond avec assurance sur des cas qu'il rate. Une métrique isolée qui s'améliore brutalement est une alerte, pas une victoire. (C'est l'exercice 2.4.)
+<!-- Notes: Insister sur « trop bas = suspect » : un taux d'escalade qui chute de 18 % à 4 % après un changement de prompt peut signifier que le modèle répond avec assurance sur des cas qu'il rate. Une métrique isolée qui s'améliore brutalement est une alerte, pas une victoire. (C'est l'exercice 2.4.) -->
 
 ---
 
@@ -329,7 +329,7 @@ Une démo = 5 cas choisis par la personne qui **voulait** que ça marche.
 
 On ne compare pas des **impressions**. On compare des **taux de réussite sur le même jeu de test**.
 
-> **Notes :** Dérouler la démo en direct : lancer v1, montrer les échecs (montant en lettres, injection, chaîne vide), lancer v3, comparer. C'est l'exact aperçu du labo qui suit.
+<!-- Notes: Dérouler la démo en direct : lancer v1, montrer les échecs (montant en lettres, injection, chaîne vide), lancer v3, comparer. C'est l'exact aperçu du labo qui suit. -->
 
 ---
 
@@ -344,7 +344,7 @@ On ne compare pas des **impressions**. On compare des **taux de réussite sur le
 
 **Protocole :** v1 naïf → score /10 → analyse des échecs → v2, v3 → re-score.
 
-> **Notes :** Lancer l'exercice 3. Binômes. Exiger le score v1 AVANT toute amélioration — c'est la discipline de l'éval. Score typique v1 : 4–6/10 ⚠ ; v3 : 9–10.
+<!-- Notes: Lancer l'exercice 3. Binômes. Exiger le score v1 AVANT toute amélioration — c'est la discipline de l'éval. Score typique v1 : 4–6/10 ⚠ ; v3 : 9–10. -->
 
 ---
 
@@ -354,7 +354,7 @@ On ne compare pas des **impressions**. On compare des **taux de réussite sur le
 2. **Température 0 = reproductible, pas correct.**
 3. **Pas d'éval = pas de spec = pas de produit.**
 
-> **Notes :** Faire lire les 3 phrases à voix haute par 3 participants différents. Ça ancre.
+<!-- Notes: Faire lire les 3 phrases à voix haute par 3 participants différents. Ça ancre. -->
 
 ---
 
@@ -366,4 +366,4 @@ On ne compare pas des **impressions**. On compare des **taux de réussite sur le
 
 Merci ! 🎭
 
-> **Notes :** Distribuer les exit tickets (voir guide enseignant §5). Ramasser avant la sortie — c'est votre éval à vous : si les réponses au ticket 3 (température) sont fausses, le mythe n'est pas mort, reprendre en session 4.
+<!-- Notes: Distribuer les exit tickets (voir guide enseignant §5). Ramasser avant la sortie — c'est votre éval à vous : si les réponses au ticket 3 (température) sont fausses, le mythe n'est pas mort, reprendre en session 4. -->

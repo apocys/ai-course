@@ -11,7 +11,7 @@ theme: "ink #1A2230 / teal #0F7A6C / copper #B4612A / light-teal #E9F6F3 / bg #F
 **Applied AI — Niveau Avancé · Session 10 — dernière session**
 Yann Isola · Préparation *Claude Certified Architect*
 
-> Notes : Ton d'ouverture — rien de nouveau aujourd'hui, tout se vérifie. Deux épreuves : seul face aux questions, debout face au groupe.
+<!-- Notes: Ton d'ouverture — rien de nouveau aujourd'hui, tout se vérifie. Deux épreuves : seul face aux questions, debout face au groupe. -->
 
 ---
 
@@ -23,7 +23,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 4. **12 min — Rétrospective** : les 10 sessions, les réflexes qui restent
 5. **8 min — Décision** : réserver l'examen, ou plan de révision daté
 
-> Notes : Annoncer le chronométrage strict d'entrée. La séance ne pardonne pas les débordements.
+<!-- Notes: Annoncer le chronométrage strict d'entrée. La séance ne pardonne pas les débordements. -->
 
 ---
 
@@ -39,7 +39,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 
 ⚠ Chiffres volatils — vérifier la page officielle Anthropic **avant de réserver**.
 
-> Notes : Dernière répétition de la règle d'or : les chiffres marqués ⚠ se vérifient à la source, toujours.
+<!-- Notes: Dernière répétition de la règle d'or : les chiffres marqués ⚠ se vérifient à la source, toujours. -->
 
 ---
 
@@ -53,7 +53,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 | D4 · Prompt engineering & sortie structurée | 20 % | S1, S7 |
 | D5 · Contexte & fiabilité | 15 % | S8 |
 
-> Notes : D1 pèse plus d'un quart de l'examen. Un domaine effondré ne se rattrape pas par les autres.
+<!-- Notes: D1 pèse plus d'un quart de l'examen. Un domaine effondré ne se rattrape pas par les autres. -->
 
 ---
 
@@ -65,7 +65,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 - Méthode des **deux passages** : sûr d'abord, marqué ensuite
 - Support : simulateur web (onglet « Examen blanc ») ou papier
 
-> Notes : Annonces de temps à 20, 10 et 2 minutes. Aucune question de fond pendant l'épreuve.
+<!-- Notes: Annonces de temps à 20, 10 et 2 minutes. Aucune question de fond pendant l'épreuve. -->
 
 ---
 
@@ -79,7 +79,7 @@ Face à un QCM de certification, trois questions :
 
 **Trois distracteurs sur quatre tombent à cette grille.**
 
-> Notes : La projeter 30 secondes avant de lancer le chrono. C'est le dernier rappel méthodologique avant l'épreuve.
+<!-- Notes: La projeter 30 secondes avant de lancer le chrono. C'est le dernier rappel méthodologique avant l'épreuve. -->
 
 ---
 
@@ -89,7 +89,7 @@ Face à un QCM de certification, trois questions :
 
 *(Cette slide reste projetée pendant l'épreuve, avec le chronomètre.)*
 
-> Notes : Silence. Annonces à T-20, T-10, T-2. Pendant ce temps : préparer l'ordre des soutenances et distribuer les grilles.
+<!-- Notes: Silence. Annonces à T-20, T-10, T-2. Pendant ce temps : préparer l'ordre des soutenances et distribuer les grilles. -->
 
 ---
 
@@ -104,7 +104,7 @@ Face à un QCM de certification, trois questions :
 
 **Règle absolue : un domaine < 60 % = zone rouge, même avec un bon total.**
 
-> Notes : Blanc = 30 questions, réel = 60 ⚠ → variance élevée : raisonner en « score ± 2 ».
+<!-- Notes: Blanc = 30 questions, réel = 60 ⚠ → variance élevée : raisonner en « score ± 2 ». -->
 
 ---
 
@@ -114,7 +114,7 @@ Face à un QCM de certification, trois questions :
 2. **« Le prompt système garantit que… »** → consigne ≠ garantie ; seul le code garantit
 3. **« Passer au modèle le plus puissant »** → la puissance ne remplace ni le découpage, ni la spécification, ni la mesure
 
-> Notes : Corriger ici les 3 questions les plus échouées du groupe (main levée). Candidats probables : prefill/stop_sequences, invalidation du cache, workflow vs agent.
+<!-- Notes: Corriger ici les 3 questions les plus échouées du groupe (main levée). Candidats probables : prefill/stop_sequences, invalidation du cache, workflow vs agent. -->
 
 ---
 
@@ -130,7 +130,7 @@ Le modèle génère : `conforme</verdict> et je précise…`
 
 ⚠ Comportement d'API volatil — vérifier la documentation courante.
 
-> Notes : Question qui tombe presque à coup sûr sous une forme ou une autre. La refaire au tableau si nécessaire.
+<!-- Notes: Question qui tombe presque à coup sûr sous une forme ou une autre. La refaire au tableau si nécessaire. -->
 
 ---
 
@@ -143,7 +143,7 @@ Le modèle génère : `conforme</verdict> et je précise…`
 - Schéma d'architecture **obligatoire**
 - Évaluation croisée : 2 pairs + formateur, grille /100
 
-> Notes : Rappeler que tenir 4 minutes EST une compétence évaluée (critère 6). Ordre de passage au tableau.
+<!-- Notes: Rappeler que tenir 4 minutes EST une compétence évaluée (critère 6). Ordre de passage au tableau. -->
 
 ---
 
@@ -158,7 +158,7 @@ Le modèle génère : `conforme</verdict> et je précise…`
 | 5 · Coûts, évaluation, exploitation | 10 |
 | 6 · Clarté de la soutenance | 10 |
 
-> Notes : Les critères 2 et 4 font la moitié de la note — comme dans la vraie vie d'architecte.
+<!-- Notes: Les critères 2 et 4 font la moitié de la note — comme dans la vraie vie d'architecte. -->
 
 ---
 
@@ -172,7 +172,7 @@ Le modèle génère : `conforme</verdict> et je précise…`
 ## Drapeau rouge éliminatoire
 ❌ « Le modèle est intelligent, il gérera »
 
-> Notes : Assumer une limite vaut des points ; la masquer en coûte. C'est un biais à corriger avant les comités d'archi réels.
+<!-- Notes: Assumer une limite vaut des points ; la masquer en coûte. C'est un biais à corriger avant les comités d'archi réels. -->
 
 ---
 
@@ -184,7 +184,7 @@ Le modèle génère : `conforme</verdict> et je précise…`
 - « Comment détectes-tu une baisse de qualité *avant* les plaintes ? »
 - « Que peut faire un utilisateur malveillant à ton système ? »
 
-> Notes : Banque du formateur — en poser au moins une par soutenance si le groupe reste tendre.
+<!-- Notes: Banque du formateur — en poser au moins une par soutenance si le groupe reste tendre. -->
 
 ---
 
@@ -192,7 +192,7 @@ Le modèle génère : `conforme</verdict> et je précise…`
 
 *(Slide de fond pendant les passages — chronomètre visible.)*
 
-> Notes : 6 min par personne, tout compris. > 7 participants → format 3+2 annoncé d'avance.
+<!-- Notes: 6 min par personne, tout compris. > 7 participants → format 3+2 annoncé d'avance. -->
 
 ---
 
@@ -204,7 +204,7 @@ S1 API → S2 Outils → S3 Agent SDK → S4 Multi-agents → S5 MCP
 → S6 Claude Code → S7 Prompt engineering → S8 Fiabilité
 → S9 Scénarios → **S10 Capstone**
 
-> Notes : Ouvrir l'onglet « Parcours » de la page web — carte interactive des sessions et de leurs connexions.
+<!-- Notes: Ouvrir l'onglet « Parcours » de la page web — carte interactive des sessions et de leurs connexions. -->
 
 ---
 
@@ -216,7 +216,7 @@ S1 API → S2 Outils → S3 Agent SDK → S4 Multi-agents → S5 MCP
 **S2 · Tool use avancé**
 → *La description d'outil est un prompt. L'erreur d'outil est une donnée de raisonnement.*
 
-> Notes : Faire réagir : quelle session a le plus changé leur pratique ? Souvent S2 — la découverte que les descriptions pilotent tout.
+<!-- Notes: Faire réagir : quelle session a le plus changé leur pratique ? Souvent S2 — la découverte que les descriptions pilotent tout. -->
 
 ---
 
@@ -228,7 +228,7 @@ S1 API → S2 Outils → S3 Agent SDK → S4 Multi-agents → S5 MCP
 **S4 · Architecture multi-agents**
 → *On découpe pour isoler les contextes, pas pour faire joli sur un schéma.*
 
-> Notes : Le duo qui pèse 27 % de l'examen (D1). La règle workflow/agent est LA question de conception récurrente.
+<!-- Notes: Le duo qui pèse 27 % de l'examen (D1). La règle workflow/agent est LA question de conception récurrente. -->
 
 ---
 
@@ -240,7 +240,7 @@ S1 API → S2 Outils → S3 Agent SDK → S4 Multi-agents → S5 MCP
 **S6 · Claude Code & CI/CD**
 → *`CLAUDE.md` est une consigne ; `settings.json` est une garantie.*
 
-> Notes : La phrase de S6 est probablement la plus rentable de tout le parcours en points d'examen.
+<!-- Notes: La phrase de S6 est probablement la plus rentable de tout le parcours en points d'examen. -->
 
 ---
 
@@ -252,7 +252,7 @@ S1 API → S2 Outils → S3 Agent SDK → S4 Multi-agents → S5 MCP
 **S8 · Contexte, fiabilité & provenance**
 → *Le contexte est une ressource gérée. La confiance se journalise.*
 
-> Notes : Evals et golden sets (S7) + compaction, cache, traçabilité (S8) : le passage de la démo à la production.
+<!-- Notes: Evals et golden sets (S7) + compaction, cache, traçabilité (S8) : le passage de la démo à la production. -->
 
 ---
 
@@ -264,7 +264,7 @@ S1 API → S2 Outils → S3 Agent SDK → S4 Multi-agents → S5 MCP
 **S10 · Capstone**
 → *Une architecture qu'on ne peut pas défendre en 4 minutes n'est pas comprise.*
 
-> Notes : Boucler : la soutenance d'aujourd'hui était l'examen le plus réaliste du parcours — celui du métier.
+<!-- Notes: Boucler : la soutenance d'aujourd'hui était l'examen le plus réaliste du parcours — celui du métier. -->
 
 ---
 
@@ -274,7 +274,7 @@ S1 API → S2 Outils → S3 Agent SDK → S4 Multi-agents → S5 MCP
 2. **Le moindre effort architectural** — appel < chaîne < agent < multi-agents : on ne monte d'un étage que sur preuve d'insuffisance
 3. **Mesurer avant de croire** — evals, golden sets, logs de provenance : l'intuition initie, la mesure décide
 
-> Notes : Les faire formuler PAR le groupe d'abord (2 min), projeter ensuite. Elles doivent venir d'eux.
+<!-- Notes: Les faire formuler PAR le groupe d'abord (2 min), projeter ensuite. Elles doivent venir d'eux. -->
 
 ---
 
@@ -288,7 +288,7 @@ S1 API → S2 Outils → S3 Agent SDK → S4 Multi-agents → S5 MCP
 
 Remplir **honnêtement**, seul, 5 minutes.
 
-> Notes : Insister : un domaine faible à 27 % se révise avant un domaine faible à 15 %. La page fait ce tri automatiquement.
+<!-- Notes: Insister : un domaine faible à 27 % se révise avant un domaine faible à 15 %. La page fait ce tri automatiquement. -->
 
 ---
 
@@ -300,7 +300,7 @@ Avant de partir, une ligne :
 ou
 **« Je révise [domaines] pendant ___ semaines, 2ᵉ blanc le ___, puis je réserve »**
 
-> Notes : Relever les engagements — c'est la seule évaluation du bloc et la base du suivi post-formation.
+<!-- Notes: Relever les engagements — c'est la seule évaluation du bloc et la base du suivi post-formation. -->
 
 ---
 
@@ -310,7 +310,7 @@ ou
 - Créneau matinal si possible ; 15 min de marge technique (surveillance en ligne)
 - La veille : fiches de réflexes uniquement + 10 questions de simulateur pour le rythme — **pas de contenu nouveau**
 
-> Notes : L'anti-bachotage de veille est contre-intuitif mais documenté : on consolide, on n'ingère plus.
+<!-- Notes: L'anti-bachotage de veille est contre-intuitif mais documenté : on consolide, on n'ingère plus. -->
 
 ---
 
@@ -320,7 +320,7 @@ ou
 2. **Veille structurée** — changelog API Anthropic · notes de version Claude Code · spécification MCP : trois sources, une revue mensuelle
 3. **Se faire challenger** — la soutenance d'aujourd'hui est un exercice permanent du métier
 
-> Notes : Tout ce qui porte ⚠ dans leurs notes provient de ces trois sources. La revue mensuelle est le prix de la validité de leurs connaissances.
+<!-- Notes: Tout ce qui porte ⚠ dans leurs notes provient de ces trois sources. La revue mensuelle est le prix de la validité de leurs connaissances. -->
 
 ---
 
@@ -332,7 +332,7 @@ ou
 - Écrire des prompts versionnés, testés, mesurés
 - Construire fiabilité, coût maîtrisé et traçabilité **dès la conception**
 
-> Notes : Relire lentement. C'est la photo d'arrivée — la comparer mentalement à la photo de départ de la session 1.
+<!-- Notes: Relire lentement. C'est la photo d'arrivée — la comparer mentalement à la photo de départ de la session 1. -->
 
 ---
 
@@ -347,4 +347,4 @@ Ce que vous avez défendu aujourd'hui, personne n'a besoin de le certifier :
 
 ## Allez réserver cet examen. 🎓
 
-> Notes : Fin. Rester disponible 10 min après pour les apartés (notamment les scores < 15/30 — voir annexe C du guide).
+<!-- Notes: Fin. Rester disponible 10 min après pour les apartés (notamment les scores < 15/30 — voir annexe C du guide). -->

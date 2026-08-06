@@ -12,7 +12,7 @@
 ### From lone agent to team — and the universal plug that plugs it all
 **Applied AI — Session 7 — Yann Isola**
 
-> **Speaker notes:** Welcome. Teasing: “Session 5: we gave the model hands. Session 6: we put it in a loop. Today, two leaps: we go from the employee to the company, and we invent the USB port for AI. » Announce the two halves of the session: multi-agent (1st hour), MCP (2nd hour).
+<!-- Speaker notes: Welcome. Teasing: “Session 5: we gave the model hands. Session 6: we put it in a loop. Today, two leaps: we go from the employee to the company, and we invent the USB port for AI. » Announce the two halves of the session: multi-agent (1st hour), MCP (2nd hour). -->
 
 ---
 
@@ -23,7 +23,7 @@
 - Mandatory safeguards: max iterations, budget, human validation
 - Golden rule: if a prompt is enough, **no agent**
 
-> **Speaker notes:** 2 minutes max. Have a participant recite the loop. The golden rule from line 4 will return in a multi-agent version: “if one agent is enough, no team”.
+<!-- Speaker notes: 2 minutes max. Have a participant recite the loop. The golden rule from line 4 will return in a multi-agent version: “if one agent is enough, no team”. -->
 
 ---
 
@@ -37,7 +37,7 @@ At the end of these 2 hours, you will know:
 4. Explain **MCP** (Model Context Protocol): Host ↔ Client ↔ Server
 5. Distinguish the 3 primitives: **Tools, Resources, Prompts**
 
-> **Speaker notes:** Clear contract. Reassure: “No code to write today — but at the end, you will be able to draw the complete architecture of a professional multi-agent system, MCP included. »
+<!-- Speaker notes: Clear contract. Reassure: “No code to write today — but at the end, you will be able to draw the complete architecture of a professional multi-agent system, MCP included. » -->
 
 ---
 
@@ -49,7 +49,7 @@ Monolithic version: **one** giant system prompt + **all** tools.
 
 ❓ What will go wrong?
 
-> **Speaker notes:** Common theme of the session: NewsRoom 📰. Let the room listen for 2 minutes before showing the next slide. Write their answers on the board — most of the 4 problems will emerge on their own.
+<!-- Speaker notes: Common theme of the session: NewsRoom 📰. Let the room listen for 2 minutes before showing the next slide. Write their answers on the board — most of the 4 problems will emerge on their own. -->
 
 ---
 
@@ -60,7 +60,7 @@ Monolithic version: **one** giant system prompt + **all** tools.
 3. 🕵️ **Indebuggable**: poor summary… faulty research, writing or verification? Mystery
 4. 🌊 **Drowned context**: searches + drafts + proofreads in a single window
 
-> **Speaker Notes:** Relate each point to past sessions: point 2 = violation of least privilege (S5); point 4 = working memory (S6) which overflows. Punchline: “It works…until the day it doesn’t work anymore, and when that day comes, you won’t know why.” »
+<!-- Speaker Notes: Relate each point to past sessions: point 2 = violation of least privilege (S5); point 4 = working memory (S6) which overflows. Punchline: “It works…until the day it doesn’t work anymore, and when that day comes, you won’t know why.” » -->
 
 ---
 
@@ -74,7 +74,7 @@ Each specialized agent has:| | |
 
 **Analogy: the company.** Accountant ≠ salesman ≠ lawyer. Everyone has their role, everyone has their keys.
 
-> **Speaker notes:** THE conceptual slide of the 1st hour. The business analogy will carry the entire session: “you don't hire ONE person to do everything — not because it's impossible, because it's fragile.” The accountant has the key to the safe, not the intern.
+<!-- Speaker notes: THE conceptual slide of the 1st hour. The business analogy will carry the entire session: “you don't hire ONE person to do everything — not because it's impossible, because it's fragile.” The accountant has the key to the safe, not the intern. -->
 
 ---
 
@@ -87,7 +87,7 @@ Each specialized agent has:| | |
 
 ⚠️ Often **the same model** for all 4! Multi-agent ≠ multi-model.
 
-> **Speaker notes:** Trap No. 1 of the session to be defused immediately: the 4 agents can work on the same Claude/GPT. What's different: prompt, tools, safeguards. Agency was a property of the system (S6); specialization too. Note that the Editor has NO tools: an agent can be “naked”.
+<!-- Speaker notes: Trap No. 1 of the session to be defused immediately: the 4 agents can work on the same Claude/GPT. What's different: prompt, tools, safeguards. Agency was a property of the system (S6); specialization too. Note that the Editor has NO tools: an agent can be “naked”. -->
 
 ---
 
@@ -98,7 +98,7 @@ Each specialized agent has:| | |
 - ✅ Simple, predictable, debuggable (inspectable intermediate deliverables)
 - ❌ Rigid: what if the Verifier rejects?
 
-> **Speaker Notes:** “The assembly line. » Use cases: document processing, content generation, intelligent ETL (Extract-Transform-Load). Ask the question of rejection: we need to go back to the Editor — and already the pure pipeline is cracking. Transition: “what if the steps were not known in advance? »
+<!-- Speaker Notes: “The assembly line. » Use cases: document processing, content generation, intelligent ETL (Extract-Transform-Load). Ask the question of rejection: we need to go back to the Editor — and already the pure pipeline is cracking. Transition: “what if the steps were not known in advance? » -->
 
 ---
 
@@ -113,7 +113,7 @@ Each specialized agent has:| | |
 - ✅ Flexible, parallelizable
 - ❌ Bottleneck + single point of failure
 
-> **Speaker notes:** “The project manager. » THE distinction with the pipeline (quiz question!): pipeline = path set by the developer; orchestrator = path decided by the model at runtime. Use case: “complete file on company X” — the breakdown depends on the case. Insist: everything goes through the boss, so if he breaks it down badly, everything fails.
+<!-- Speaker notes: “The project manager. » THE distinction with the pipeline (quiz question!): pipeline = path set by the developer; orchestrator = path decided by the model at runtime. Use case: “complete file on company X” — the breakdown depends on the case. Insist: everything goes through the boss, so if he breaks it down badly, everything fails. -->
 
 ---
 
@@ -126,7 +126,7 @@ Each specialized agent has:| | |
 - ✅ **Divergences** = information (→ going back to humans)
 - ❌ Cost × number of debaters
 
-> **Speaker notes:** Use case for this audience: validation of a regulatory analysis before sending to the regulator. Convergences give confidence, divergences trigger human review — it is an uncertainty detector. To be reserved for decisions that merit the additional cost: “not for the morning summary, yes for the advice to the regulator”.
+<!-- Speaker notes: Use case for this audience: validation of a regulatory analysis before sending to the regulator. Convergences give confidence, divergences trigger human review — it is an uncertainty detector. To be reserved for decisions that merit the additional cost: “not for the morning summary, yes for the advice to the regulator”. -->
 
 ---
 
@@ -140,7 +140,7 @@ Each specialized agent has:| | |
  Agent 1     Agent 2     Agent 3
 ```**Orchestrator** = distributes work · **Supervisor** = quality & safety control
 
-> **Speaker notes:** The orchestrator/supervisor confusion is THE pitfall of the quiz. Formula to repeat: “the project manager vs quality control + compliance manager”. The two are often combined — especially in finance, health, legal. The supervisor detects: infinite loops, off-topic, rule violations.
+<!-- Speaker notes: The orchestrator/supervisor confusion is THE pitfall of the quiz. Formula to repeat: “the project manager vs quality control + compliance manager”. The two are often combined — especially in finance, health, legal. The supervisor detects: infinite loops, off-topic, rule violations. -->
 
 ---
 
@@ -153,7 +153,7 @@ Each specialized agent has:| | |
 | **Debate** | The judge / the vote | Reliability ×overlap | Cost ×N |
 | **Supervisor** | Agents + continuous monitoring | Security, compliance | Complexity |
 
-> **Speaker notes:** Slide to photograph. The column “who decides the flow?” » is the reading key. Specify that the bosses COMBINE: pipeline + supervisor, orchestrator + debate on a critical step, etc. These are bricks, not exclusive squares.
+<!-- Speaker notes: Slide to photograph. The column “who decides the flow?” » is the reading key. Specify that the bosses COMBINE: pipeline + supervisor, orchestrator + debate on a critical step, etc. These are bricks, not exclusive squares. -->
 
 ---
 
@@ -165,7 +165,7 @@ Multi-agent costs: ×N calls, latency, coordination, points of failure.
 
 We choose it for **robustness** and **mastery** — never for fashion.
 
-> **Speaker notes:** Exact symmetry of the rule of Session 6 (“if a prompt is enough, no agent”). A credible trainer says when NOT to use their tech. Example: “rephrase this email” → a prompt. Point. Transition: “Let’s move on to manipulation. »
+<!-- Speaker notes: Exact symmetry of the rule of Session 6 (“if a prompt is enough, no agent”). A credible trainer says when NOT to use their tech. Example: “rephrase this email” → a prompt. Point. Transition: “Let’s move on to manipulation. » -->
 
 ---
 
@@ -180,7 +180,7 @@ We choose it for **robustness** and **mastery** — never for fashion.
 
 ❓ To compare: the **number of messages** exchanged in pipeline vs orchestrator
 
-> **Speaker notes:** Sequence C of the guide. Circulate around the room. Debrief question: “Who decides the path in each pattern?” » The correct verbalization: pipeline = fixed in advance, orchestrator = decided by an agent. If not enough laptops: you control the video projector, the guide room.
+<!-- Speaker notes: Sequence C of the guide. Circulate around the room. Debrief question: “Who decides the path in each pattern?” » The correct verbalization: pipeline = fixed in advance, orchestrator = decided by an agent. If not enough laptops: you control the video projector, the guide room. -->
 
 ---
 
@@ -188,7 +188,7 @@ We choose it for **robustness** and **mastery** — never for fashion.
 
 **At the restart:** how the agents talk to each other — then the AI's USB port.
 
-> **Speaker notes:** Launch the teaser before the break: “Question to ponder over coffee: your 4 agents must share their results. Like in a business, there is email, the network folder, and the meeting whiteboard. Guess: it's the same for agents. »
+<!-- Speaker notes: Launch the teaser before the break: “Question to ponder over coffee: your 4 agents must share their results. Like in a business, there is email, the network folder, and the meeting whiteboard. Guess: it's the same for agents. » -->
 
 ---
 
@@ -200,7 +200,7 @@ We choose it for **robustness** and **mastery** — never for fashion.
 | **Shared memory** | The common network folder | Simple, everyone sees everything | Swelling context, interference |
 | **Blackboard** (blackboard) | The crisis room whiteboard | Everyone contributes when they can | More complex (triggers) |
 
-> **Speaker Notes:** The business analogy does all the work.The blackboard: STRUCTURED common space (sections, statuses) where an agent “wakes up” when information that concerns them appears — NewsRoom: the Checker is triggered as soon as a draft is posted. Messages = natural mechanism of the pipeline and orchestrator.
+<!-- Speaker Notes: The business analogy does all the work.The blackboard: STRUCTURED common space (sections, statuses) where an agent “wakes up” when information that concerns them appears — NewsRoom: the Checker is triggered as soon as a draft is posted. Messages = natural mechanism of the pipeline and orchestrator. -->
 
 ---
 
@@ -212,7 +212,7 @@ database · web search · GitHub · Slack · files · internal CRM…
 
 And there, historically: **chaos.**
 
-> **Speaker notes:** Pivotal of the session — take care of the transition. “First hour: the agents among themselves. But the Researcher has to talk to web search, the Publisher to Slack… Each connection was custom code. Let's see the extent of the problem. »
+<!-- Speaker notes: Pivotal of the session — take care of the transition. “First hour: the agents among themselves. But the Researcher has to talk to web search, the Publisher to Slack… Each connection was custom code. Let's see the extent of the problem. » -->
 
 ---
 
@@ -228,7 +228,7 @@ And there, historically: **chaos.**
       3 × 4 = 12 intégrations sur mesure 😱
 ```+1 application → +4 integrations · +1 tool → +3 integrations
 
-> **Speaker Notes:** Draw the 12 arrows on the board if possible — the visual effect of the spaghetti dish is worth a thousand words. Each arrow = code, authentication, maintenance, bugs, redone each time. Question to the room: “Does this remind you of a problem that has already been solved in IT? » → next slide.
+<!-- Speaker Notes: Draw the 12 arrows on the board if possible — the visual effect of the spaghetti dish is worth a thousand words. Each arrow = code, authentication, maintenance, bugs, redone each time. Question to the room: “Does this remind you of a problem that has already been solved in IT? » → next slide. -->
 
 ---
 
@@ -243,7 +243,7 @@ And there, historically: **chaos.**
 
 **N × M integrations → N + M connectors**
 
-> **Speaker Notes:** The official analogy — and it is apt. Explain the acronym (course rule): Model Context Protocol. Emphasize “open standard”: initiated by Anthropic but not owned by anyone in practice — this is the condition for a standard to work. ⚠: dates and adoption change quickly, check before each session.
+<!-- Speaker Notes: The official analogy — and it is apt. Explain the acronym (course rule): Model Context Protocol. Emphasize “open standard”: initiated by Anthropic but not owned by anyone in practice — this is the condition for a standard to work. ⚠: dates and adoption change quickly, check before each session. -->
 
 ---
 
@@ -259,7 +259,7 @@ And there, historically: **chaos.**
 └───────────────────────────────┘
 ```**Host** = the computer · **Client** = the USB port · **Server** = the device
 
-> **Speaker notes:** THE slide to know by heart — this is question 8 of the quiz. Expand: the host hosts the model and decides which servers to connect; the client manages ONE connection (3 servers = 3 clients in the host); the server exposes the capabilities. Open tab 2 of the parallel page: the diagram is clickable there.
+<!-- Speaker notes: THE slide to know by heart — this is question 8 of the quiz. Expand: the host hosts the model and decides which servers to connect; the client manages ONE connection (3 servers = 3 clients in the host); the server exposes the capabilities. Open tab 2 of the parallel page: the diagram is clickable there. -->
 
 ---
 
@@ -271,7 +271,7 @@ And there, historically: **chaos.**
 2. ❌ “MCP server contains AI”
 ✅ Server exposes capabilities. **Intelligence remains on the host side.**
 
-> **Speaker notes:** Defuse head-on: half the room imagines the cloud as soon as they hear “server”. Useful reformulation: “an MCP server is an ADAPTER placed in front of an existing service, which translates it into standard MCP language”.
+<!-- Speaker notes: Defuse head-on: half the room imagines the cloud as soon as they hear “server”. Useful reformulation: “an MCP server is an ADAPTER placed in front of an existing service, which translates it into standard MCP language”. -->
 
 ---
 
@@ -296,7 +296,7 @@ Mnemo: **stdio = local · HTTP = remote** ⚠ (remote transport is evolving — 
 | **Resources** 📚 | **The application** | Read data injected into context | content of `README.md` |
 | **Prompts** 📋 | **The user** | Ready-to-use prompt templates | “analyze this pull request” |
 
-> **Speaker notes:** THE column that counts: “who decides”. Tool → the model acts (with guardrails S5–S6). Resource → the app chooses what to show (RAG spirit, S4). Prompt → the user draws from a menu. Trick question to ask: “a tool `lire_fichier` and a resource file, what’s the difference? » → the trigger. Same data, different control — and in production, control is the whole point.
+<!-- Speaker notes: THE column that counts: “who decides”. Tool → the model acts (with guardrails S5–S6). Resource → the app chooses what to show (RAG spirit, S4). Prompt → the user draws from a menu. Trick question to ask: “a tool `lire_fichier` and a resource file, what’s the difference? » → the trigger. Same data, different control — and in production, control is the whole point. -->
 
 ---
 
@@ -311,7 +311,7 @@ Mnemo: **stdio = local · HTTP = remote** ⚠ (remote transport is evolving — 
 
 > ### Nothing new in the loop — only the **connection** is standardized.
 
-> **Speaker notes:** The slide that ties it all together. Insist on continuity: MCP does not replace tool calling, it STANDARDIZES it (analogy: USB has not replaced keyboards, it has standardized the socket).Participants should walk away feeling like they already knew 80% of MCP without knowing it.
+<!-- Speaker notes: The slide that ties it all together. Insist on continuity: MCP does not replace tool calling, it STANDARDIZES it (analogy: USB has not replaced keyboards, it has standardized the socket).Participants should walk away feeling like they already knew 80% of MCP without knowing it. -->
 
 ---
 
@@ -324,7 +324,7 @@ MCP servers available off the shelf (list growing every week ⚠):
 
 > ### Reflex: before coding an integration, find out if the MCP server already exists.
 
-> **Speaker notes:** Message of pure economy: weeks of development avoided. ⚠ on the entire list: the ecosystem moves quickly, possibly show an up-to-date directory if you have a network (otherwise, the page contains a static catalog). Transition: “and when your business logic doesn’t exist on the shelf?” »
+<!-- Speaker notes: Message of pure economy: weeks of development avoided. ⚠ on the entire list: the ecosystem moves quickly, possibly show an up-to-date directory if you have a network (otherwise, the page contains a static catalog). Transition: “and when your business logic doesn’t exist on the shelf?” » -->
 
 ---
 
@@ -354,7 +354,7 @@ serveur.démarrer(transport: stdio)
                                                 + validation humaine ✋
 ```**4 specialized agents · supervised pipeline · tools connected in MCP · human safeguard before publication**
 
-> **Speaker Notes:** The final photo that brings the ENTIRE session (and sessions 5–6) together. Have a participant comment on it: boss? communication ? MCP primitives used? guardrails? If he can explain everything, the session is won. “You now have all the pieces of a professional multi-agent system. »
+<!-- Speaker Notes: The final photo that brings the ENTIRE session (and sessions 5–6) together. Have a participant comment on it: boss? communication ? MCP primitives used? guardrails? If he can explain everything, the session is won. “You now have all the pieces of a professional multi-agent system. » -->
 
 ---
 
@@ -367,7 +367,7 @@ serveur.démarrer(transport: stdio)
 5. **3 primitives**: Tools (the model) · Resources (the app) · Prompts (the user)
 6. **If one agent is enough, don't use four.**
 
-> **Speaker notes:** Quick reading, then express oral quiz (5 questions from the quiz file) and distribution of exit tickets. Point 6 last, voluntarily: it is the discernment which distinguishes a professional from a follower of fashion.
+<!-- Speaker notes: Quick reading, then express oral quiz (5 questions from the quiz file) and distribution of exit tickets. Point 6 last, voluntarily: it is the discernment which distinguishes a professional from a follower of fashion. -->
 
 ---
 
@@ -379,4 +379,4 @@ Evaluation · observability · production
 
 **Challenge of the week:** identify a task in your profession that deserves a *team* of agents. Which boss? Which MCP servers? We open the session with your cases.
 
-> **Speaker Notes:** The weekly challenge creates continuity and provides real cases for the next opening session. Say thanks, stay 5 minutes for individual questions — that's often where the real business use cases come out.
+<!-- Speaker Notes: The weekly challenge creates continuity and provides real cases for the next opening session. Say thanks, stay 5 minutes for individual questions — that's often where the real business use cases come out. -->

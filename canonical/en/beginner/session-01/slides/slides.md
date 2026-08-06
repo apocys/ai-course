@@ -15,7 +15,7 @@
 
 **[Image: warm illustration — a child and a small, round, friendly robot sitting side by side on a bench, looking at a starry sky. Flat design style, teal and copper tones on a cream background.]**
 
-> *Notes: welcome, smile, announce the promise: “In 2 hours, AI will no longer be magic for you. And it's even better that way.”*
+<!-- Notes: welcome, smile, announce the promise: “In 2 hours, AI will no longer be magic for you. And it's even better that way.” -->
 
 ---
 
@@ -25,7 +25,7 @@
 
 **[Image: grid of 6 everyday icons — smartphone, GPS, headphones, TV remote control, camera, keyboard — with a question mark in the center.]**
 
-> *Notes: raise your hands. Few hands. Then: “Who used a GPS? Autocorrect? Watched a recommended video?” → all hands. First wow moment: you've been using AI for years without knowing it.*
+<!-- Notes: raise your hands. Few hands. Then: “Who used a GPS? Autocorrect? Watched a recommended video?” → all hands. First wow moment: you've been using AI for years without knowing it. -->
 
 ---
 
@@ -36,7 +36,7 @@
 
 **[Image: stylized word cloud with “robots?”, “ChatGPT?”, “magic?”, “danger?”, and “future?” in varied typefaces and palette colors.]**
 
-> *Notes: table tour or post-its. DO NOT correct ANYTHING. Write everything down on the board — we’ll come back to it at the end.*
+<!-- Notes: table tour or post-its. DO NOT correct ANYTHING. Write everything down on the board — we’ll come back to it at the end. -->
 
 ---
 
@@ -49,7 +49,7 @@
 
 **[Image: two-column diagram. Left: A human writing down a laundry list of “IF…THEN…” rules looking exhausted. Right: a program that looks at thousands of photos of cats and lights up with a light bulb. Copper arrow to the right: “the AI method”.]**
 
-> *Notes: have the definition repeated out loud. This is THE sentence of the session.*
+<!-- Notes: have the definition repeated out loud. This is THE sentence of the session. -->
 
 ---
 
@@ -64,7 +64,7 @@
 - We adjust 🔧
 - We succeed 🎉
 
-> *Notes: “AI learns the same: from examples and mistakes. Not by the manual.” Introduce ML = Machine Learning = machine learning.*
+<!-- Notes: “AI learns the same: from examples and mistakes. Not by the manual.” Introduce ML = Machine Learning = machine learning. -->
 
 ---
 
@@ -75,7 +75,7 @@
 
 **[Image: elegant horizontal timeline, light teal background, 5 milestones in copper medallions: a stylized portrait of Turing, a speech bubble, a chess board, a go stone, a rocket.]**
 
-> *Notes: announce: “5 stories, not 5 dates.” Switch to the interactive timeline of the web page if projector + browser available.*
+<!-- Notes: announce: “5 stories, not 5 dates.” Switch to the interactive timeline of the web page if projector + browser available. -->
 
 ---
 
@@ -89,7 +89,7 @@
 - 1950: he proposed **the Turing test** — if you cannot tell whether you are talking to a person or a machine, the machine passes
 - At the time, a computer was less powerful than a school calculator!
 
-> *Notes: tell, not recite. Turing = the grandfather of this whole story.*
+<!-- Notes: tell, not recite. Turing = the grandfather of this whole story. -->
 
 ---
 
@@ -103,7 +103,7 @@
 - A very simple trick… and yet people confided in it for hours
 - Its creator himself was frightened by it
 
-> *Notes: Key lesson: Humans easily attribute intelligence to what speaks. That hasn’t changed in 2022…*
+<!-- Notes: Key lesson: Humans easily attribute intelligence to what speaks. That hasn’t changed in 2022… -->
 
 ---
 
@@ -117,7 +117,7 @@
 - Deep Blue (IBM): ~200 million positions calculated per second ⚠
 - **Brute force**, not learning: it calculated; it did not “think”
 
-> *Notes: IBM = International Business Machines. Emphasize: Deep Blue was not learning. The real revolution comes later.*
+<!-- Notes: IBM = International Business Machines. Emphasize: Deep Blue was not learning. The real revolution comes later. -->
 
 ---
 
@@ -131,7 +131,7 @@
 - Impossible to calculate everything → AlphaGo **learned**: millions of games, then games against itself
 - Match 2, move 37: a move so strange that the commentators thought it was an error... it was a stroke of genius
 
-> *Notes: wow moment. “AI surprised its own creators.” AlphaGo = DeepMind (Google).*
+<!-- Notes: wow moment. “AI surprised its own creators.” AlphaGo = DeepMind (Google). -->
 
 ---
 
@@ -145,7 +145,7 @@
 - GPT = “Generative Pre-trained Transformer” — remember: trained on huge amounts of text to **predict next words**
 - For the first time, anyone can chat with an AI
 
-> *Notes: ask who has already used it. Transition: “But then, how does it work in there?”*
+<!-- Notes: ask who has already used it. Transition: “But then, how does it work in there?” -->
 
 ---
 
@@ -161,7 +161,7 @@
 | **General AI** 🧠 | ❌ science fiction | Versatile like a human |
 | **Superintelligence** 🌌 | ❌ philosophical debate | Surpasses humans in everything |
 
-> *Notes: “All the AI you will encounter this year is narrow.” Anticipate the ChatGPT question (see FAQ in the guide).*
+<!-- Notes: “All the AI you will encounter this year is narrow.” Anticipate the ChatGPT question (see FAQ in the guide). -->
 
 ---
 
@@ -175,7 +175,7 @@
 - …but doesn't know how to play tic-tac-toe, or say hello, or add up
 - **Each AI = only one talent**
 
-> *Notes: this image sticks in people's minds. That's the goal.*
+<!-- Notes: this image sticks in people's minds. That's the goal. -->
 
 ---
 
@@ -186,7 +186,7 @@
 
 **[Image: steaming cup of coffee next to a small robot charging its battery, both on a light teal background.]**
 
-> *Notes: leave the web page open on a computer. The curious will come and play — that’s intentional.*
+<!-- Notes: leave the web page open on a computer. The curious will come and play — that’s intentional. -->
 
 ---
 
@@ -197,7 +197,7 @@
 
 **[Image: diagram in 3 blocks connected by copper arrows: 📦 a stack of labeled photos → 🧠 a brain gear which “grinds” the examples → 🔮 a crystal ball which displays “cat: 97%”.]**
 
-> *Notes: announce: “We are going to experience it with a cat story.”*
+<!-- Notes: announce: “We are going to experience it with a cat story.” -->
 
 ---
 
@@ -211,7 +211,7 @@
 2. **Learning**: your brain found the pattern on its own (ears, whiskers, etc.)
 3. **Prediction**: you recognize a cat you have NEVER SEEN before
 
-> *Notes: “No one gave you the definition of cat. AI is exactly the same — in silicon.”*
+<!-- Notes: “No one gave you the definition of cat. AI is exactly the same — in silicon.” -->
 
 ---
 
@@ -221,7 +221,7 @@
 
 **[Image: 4 squiggles labeled (“blorp”, “not blorp”, “blorp”, “not blorp”) — all blorps have spikes — and a mysterious 5th with “??? ”.]**
 
-> *Notes: THE participatory demo. Show the 4 examples, have people guess the 5th. Then: “How did you know? Nobody gave you the rule! You have just done machine learning.” The rules found without being written = everything is there.*
+<!-- Notes: THE participatory demo. Show the 4 examples, have people guess the 5th. Then: “How did you know? Nobody gave you the rule! You have just done machine learning.” The rules found without being written = everything is there. -->
 
 ---
 
@@ -235,7 +235,7 @@
 
 **[Image: three inset icons on a light teal background: a fuel can labeled “data”, a magnifying glass on a pattern, a die.]**
 
-> *Notes: what if the examples are bad? → AI learns from errors and biases. Seed planted for the myths slide.*
+<!-- Notes: what if the examples are bad? → AI learns from errors and biases. Seed planted for the myths slide. -->
 
 ---
 
@@ -248,7 +248,7 @@
 
 **The magic clue:** *did it learn from examples? could it be wrong?*
 
-> *Notes: switch to the interactive game on the web page. Vote in teams or by show of hands. Emphasize the pitfalls: automatic door (sensor, NOT AI), calculator (fixed rules, NOT AI).*
+<!-- Notes: switch to the interactive game on the web page. Vote in teams or by show of hands. Emphasize the pitfalls: automatic door (sensor, NOT AI), calculator (fixed rules, NOT AI). -->
 
 ---
 
@@ -261,7 +261,7 @@
 
 ⚠️ **Golden rule: no personal information in the chatbot!**
 
-> *Notes: pairs, 20 min, exercise sheet 3. Circulate between groups. Collect the best “hallucinations” for the debrief.*
+<!-- Notes: pairs, 20 min, exercise sheet 3. Circulate between groups. Collect the best “hallucinations” for the debrief. -->
 
 ---
 
@@ -275,7 +275,7 @@
 - It can sound just as confident when it is wrong as when it is right
 - 🥇 **Golden rule: check AI output; never take it at face value**
 
-> *Notes: ask the pairs for their best findings from mission 3. Laughing together at the hallucinations = best vaccination against gullibility.*
+<!-- Notes: ask the pairs for their best findings from mission 3. Laughing together at the hallucinations = best vaccination against gullibility. -->
 
 ---
 
@@ -291,7 +291,7 @@
 | “AI will replace everyone” 😱 | Nuanced: it replaces **tasks**, transforms jobs, creates new ones |
 | “AI is infallible” 🎯 | It is often wrong — and with confidence! |
 
-> *Notes: on myth 2, be honest: it's a real social issue, certain jobs change quickly. The best defense: understand the tool. That's exactly what they're doing today.*
+<!-- Notes: on myth 2, be honest: it's a real social issue, certain jobs change quickly. The best defense: understand the tool. That's exactly what they're doing today. -->
 
 ---
 
@@ -308,7 +308,7 @@
 
 ### AI is not just for math people: we need creative people, writers and humanities specialists, skeptics!
 
-> *Notes: emphasize the diversity of profiles. AI ethics is recruiting philosophers and lawyers.*
+<!-- Notes: emphasize the diversity of profiles. AI ethics is recruiting philosophers and lawyers. -->
 
 ---
 
@@ -326,4 +326,4 @@
 
 ### 🔜 Next session: we open the hood — how does a machine really learn?
 
-> *Notes: return to the icebreaker board: “What are we keeping? What are we crossing out?” Give the take-home challenge: note 5 times you encounter AI during the week. End with: “AI is neither magical nor monstrous. It is a powerful, imperfect, fascinating tool. And now you know how it learns.”*
+<!-- Notes: return to the icebreaker board: “What are we keeping? What are we crossing out?” Give the take-home challenge: note 5 times you encounter AI during the week. End with: “AI is neither magical nor monstrous. It is a powerful, imperfect, fascinating tool. And now you know how it learns.” -->

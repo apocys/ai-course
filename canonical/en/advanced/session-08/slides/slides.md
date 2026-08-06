@@ -11,7 +11,7 @@ theme: "ink #1A2230 / teal #0F7A6C / copper #B4612A / light-teal #E9F6F3 / bg #F
 **Applied AI — Advanced Level · Session 8**
 Yann Isola · Preparation *Claude Certified Architect*
 
-> Notes: Framing — the prompt is only the visible part. In production, what kills agents is the management of the context over time; what kills regulated projects is the lack of provenance.
+<!-- Notes: Framing — the prompt is only the visible part. In production, what kills agents is the management of the context over time; what kills regulated projects is the lack of provenance. -->
 
 ---
 
@@ -24,7 +24,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 - **Trace**: citations, audit log, honest reproducibility
 - **Industrialize**: Message Batches API, −50% ⚠, batch + cache
 
-> Notes: 6 axes, all evaluable in multiple choice questions. ⚠ = volatile figure, check the doc — convention for the entire session.
+<!-- Notes: 6 axes, all evaluable in multiple choice questions. ⚠ = volatile figure, check the doc — convention for the entire session. -->
 
 ---
 
@@ -36,7 +36,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 - **Auditable** reports: each statement traceable to its source
 - Nightly reprocessing: **80,000 files** in batch
 
-> Notes: A unique case which brings together the three themes: context (duration), provenance (regulation), batch (mass). Same common thread logic as session 7 (NeoBank).
+<!-- Notes: A unique case which brings together the three themes: context (duration), provenance (regulation), batch (mass). Same common thread logic as session 7 (NeoBank). -->
 
 ---
 
@@ -48,7 +48,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 - What is not returned **does not exist** for the model
 - Context management = **responsibility of the application**
 
-> Notes: Certification point n°1. Stateless. The cache reduces the cost of a returned prefix, it never replaces sending. Classic trick question: “memory: true” does not exist.
+<!-- Notes: Certification point n°1. Stateless. The cache reduces the cost of a returned prefix, it never replaces sending. Classic trick question: “memory: true” does not exist. -->
 
 ---
 
@@ -62,7 +62,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 | Each **raw tool result** | ~2,500 tokens |
 | Output Reserve (`max_tokens`) | 8,000 tokens |
 
-> Notes: Tool results = heaviest and most underestimated item. Tool definitions cost too — a 20-tool agent pays before he even speaks.
+<!-- Notes: Tool results = heaviest and most underestimated item. Tool definitions cost too — a 20-tool agent pays before he even speaks. -->
 
 ---
 
@@ -74,7 +74,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 - Without strategy: the agent **dies before the end of his mission**
 - And the context is **recharged each turn**: capacity *and* cost
 
-> Notes: Do the calculation on the board. 100k tokens replayed × 50 spins = 5M entry tokens charged. The cache mitigates the cost, not the limit. Demo: web page viewer, let the gauge turn red.
+<!-- Notes: Do the calculation on the board. 100k tokens replayed × 50 spins = 5M entry tokens charged. The cache mitigates the cost, not the limit. Demo: web page viewer, let the gauge turn red. -->
 
 ---
 
@@ -86,7 +86,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 - Visible saturation; then application of strategies live
 - Comparison of token counters by strategy
 
-> Notes: Interactive moment. Let a participant pilot. The “red gauge” effect emotionally prepares the compression block.
+<!-- Notes: Interactive moment. Let a participant pilot. The “red gauge” effect emotionally prepares the compression block. -->
 
 ---# Slide 8 — Strategy 1: summary
 
@@ -96,7 +96,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 - **Explicit** conservation instructions: identifiers, decisions, open leads
 - Compression **in stages** (every 30 revolutions), not every revolution
 
-> Notes: Show the compress_history sketch from the guide. The poorly managed summary loses exactly what the agent will need — hence the retention guidelines.
+<!-- Notes: Show the compress_history sketch from the guide. The poorly managed summary loses exactly what the agent will need — hence the retention guidelines. -->
 
 ---
 
@@ -108,7 +108,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 
 **Regulated: the full history is out of context (audit log)**
 
-> Notes: Certification question: “Is a summary at temperature 0 accurate? » No — inference parameters do not create a guarantee of fidelity.
+<!-- Notes: Certification question: “Is a summary at temperature 0 accurate? » No — inference parameters do not create a guarantee of fidelity. -->
 
 ---
 
@@ -122,7 +122,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 
 **Legitimate: conversations where only the recent past counts**
 
-> Notes: For an investigation agent, this is prohibitive. For short assistance or linked independent tasks, it's perfect.
+<!-- Notes: For an investigation agent, this is prohibitive. For short assistance or linked independent tasks, it's perfect. -->
 
 ---
 
@@ -133,7 +133,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 [ réserve de sortie ]
 ```**Overview (summary) + recent clarification (verbatim)**
 
-> Notes: Certif type question: “decisions from 100 rounds ago + precision on the last 5? » → hybrid. Related vocabulary pitfall: max_tokens caps the output, it does not enlarge the window.
+<!-- Notes: Certif type question: “decisions from 100 rounds ago + precision on the last 5? » → hybrid. Related vocabulary pitfall: max_tokens caps the output, it does not enlarge the window. -->
 
 ---
 
@@ -146,7 +146,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 - Contradictions: outdated vs fresh data
 - Billing: each noise token, each turn
 
-> Notes: “The context is not an attic, it is a work plan. » Counterintuitive for participants accustomed to “more context = better”. This is measurable in evals.
+<!-- Notes: “The context is not an attic, it is a work plan. » Counterintuitive for participants accustomed to “more context = better”. This is measurable in evals. -->
 
 ---
 
@@ -161,7 +161,7 @@ def post_tool_use_hook(tool_name, raw_result):
     ...
 ```**40 fields returned, 4 useful → 4 for context, 40 for log**
 
-> Notes: Hook = post-tool call interceptor function. Two reflexes: CAP (a tool can return 10,000 lines) and LOG FIRST, FILTER THEN — the audit_log.record line is the hinge with provenance.
+<!-- Notes: Hook = post-tool call interceptor function. Two reflexes: CAP (a tool can return 10,000 lines) and LOG FIRST, FILTER THEN — the audit_log.record line is the hinge with provenance. -->
 
 ---
 
@@ -173,7 +173,7 @@ def post_tool_use_hook(tool_name, raw_result):
 </instructions>
 ```**Rules / data / task: three natures, three markers**
 
-> Notes: Three benefits: distinction of natures, defense against prompt injection (the content of data_client is declared non-instruction), parsability. Systematization of the XML pattern of session 7 at the architectural level.
+<!-- Notes: Three benefits: distinction of natures, defense against prompt injection (the content of data_client is declared non-instruction), parsability. Systematization of the XML pattern of session 7 at the architectural level. -->
 
 ---
 
@@ -185,7 +185,7 @@ def post_tool_use_hook(tool_name, raw_result):
 - Investigations lasting several hours, hundreds of tool calls
 - You need a memory **outside the context window**
 
-> Notes: Transition to the scratchpad. The summary pushes the wall; it does not delete it.
+<!-- Notes: Transition to the scratchpad. The summary pushes the wall; it does not delete it. -->
 
 ---
 
@@ -198,7 +198,7 @@ def post_tool_use_hook(tool_name, raw_result):
 ## Décisions     — décision, justification, horodatage
 ```**“What is not written there will be lost. »**
 
-> Notes: Tools read_scratchpad / update_scratchpad; discipline comes from the prompt system. Selective and intentional memory: the agent writes down what matters, not everything.
+<!-- Notes: Tools read_scratchpad / update_scratchpad; discipline comes from the prompt system. Selective and intentional memory: the agent writes down what matters, not everything. -->
 
 ---
 
@@ -209,7 +209,7 @@ def post_tool_use_hook(tool_name, raw_result):
 - **Transmissible**: another agent takes over the investigation
 - Completes the summary, does not replace it (different roles)
 
-> Notes: Summary = in context, ephemeral, regenerated. Scratchpad = context-free, persistent, incremental. In serious production: both.
+<!-- Notes: Summary = in context, ephemeral, regenerated. Scratchpad = context-free, persistent, incremental. In serious production: both. -->
 
 ---
 
@@ -221,7 +221,7 @@ def post_tool_use_hook(tool_name, raw_result):
 | Scratchpad **out of date** | Recall hook every N turns |
 | **Blind trust** | Established facts ⇒ always with re-verifiable source |
 
-> Notes: The scratchpad is written by the model: it inherits its errors. Third time “keep the source” comes up — natural transition to provenance.
+<!-- Notes: The scratchpad is written by the model: it inherits its errors. Third time “keep the source” comes up — natural transition to provenance. -->
 
 ---
 
@@ -236,7 +236,7 @@ In a regulated industry, a statement generated **without a traceable source**:
 
 **⇒ it is unusable**
 
-> Notes: Banking, insurance, health, legal. Remind the public: architects for regulated sectors. This is often THE go/no-go criterion for an AI project.
+<!-- Notes: Banking, insurance, health, legal. Remind the public: architects for regulated sectors. This is often THE go/no-go criterion for an AI project. -->
 
 ---
 
@@ -260,7 +260,7 @@ In a regulated industry, a statement generated **without a traceable source**:
 `call_id` exists? is the `record_id` in the **raw** result?
 - Without verification: **compliance theater**
 
-> Notes: Question of certification: asking the model again to confirm its citation does not verify anything — we have the forger verify it himself. Exercise 2: Corrupt a report and verify that the control detects it.
+<!-- Notes: Question of certification: asking the model again to confirm its citation does not verify anything — we have the forger verify it himself. Exercise 2: Corrupt a report and verify that the control detects it. -->
 
 ---
 
@@ -283,7 +283,7 @@ audit/2026-07-02/inv-8842/
 
 ## The conformity guarantee = the **log**, not the regeneration
 
-> Notes: Classic contractual error: promising identical regeneration. Formula to remember: “we logged the exact output produced with all its context” — not “we can reproduce it bit by bit”.
+<!-- Notes: Classic contractual error: promising identical regeneration. Formula to remember: “we logged the exact output produced with all its context” — not “we can reproduce it bit by bit”. -->
 
 ---
 
@@ -296,7 +296,7 @@ audit/2026-07-02/inv-8842/
 - [ ] Legal retention: involve the legal
 - [ ] No promise of bit-to-bit reproducibility
 
-> Notes: To be projected and commented on. Retention (durations) falls outside the technical scope — reflex: escalate to legal matters, do not improvise.
+<!-- Notes: To be projected and commented on. Retention (durations) falls outside the technical scope — reflex: escalate to legal matters, do not improvise. -->
 
 ---
 
@@ -312,7 +312,7 @@ audit/2026-07-02/inv-8842/
 
 **Use case: massive evaluation, enrichment, moderation, reprocessing**
 
-> Notes: SLA = Service Level Agreement. Anti-case: anything that has a human waiting. ComplianceScan: re-score 80,000 files with each new policy.
+<!-- Notes: SLA = Service Level Agreement. Anti-case: anything that has a human waiting. ComplianceScan: re-score 80,000 files with each new policy. -->
 
 ---
 
@@ -325,7 +325,7 @@ audit/2026-07-02/inv-8842/
 - Order of results **not guaranteed**
 - **`custom_id`** = your only key: correlation, recovery, audit
 
-> Notes: Three certification traps in one slide. Break down query by query; retry of errored/expired at your expense; robust custom_id = pipeline backbone (exercise 3).
+<!-- Notes: Three certification traps in one slide. Break down query by query; retry of errored/expired at your expense; robust custom_id = pipeline backbone (exercise 3). -->
 
 ---
 
@@ -336,7 +336,7 @@ audit/2026-07-02/inv-8842/
 ```## −50% batch ⚠ **and** cache discount on the common prefix
 ### The two combine
 
-> Notes: On 80,000 requests sharing 3,200 system tokens, the saving is massive. Demo: web page calculator, compare the 4 configurations (sync/batch × with/without cache). Exact accumulation terms: check the daily price list.
+<!-- Notes: On 80,000 requests sharing 3,200 system tokens, the saving is massive. Demo: web page calculator, compare the 4 configurations (sync/batch × with/without cache). Exact accumulation terms: check the daily price list. -->
 
 ---
 
@@ -350,7 +350,7 @@ audit/2026-07-02/inv-8842/
 6. More context = better? **No — pollution, less is more**
 7. Citation generated = proof? **No — pointer to check**
 
-> Notes: Hands-up quick quiz, immediate corrections. These 7 points cover most of the trap questions in the exam in this area.
+<!-- Notes: Hands-up quick quiz, immediate corrections. These 7 points cover most of the trap questions in the exam in this area. -->
 
 ---
 
@@ -362,7 +362,7 @@ audit/2026-07-02/inv-8842/
 
 **The three come together: the audit log is the common ground.**
 
-> Notes: Emphasize convergence: the hook feeds the log, the scratchpad cites its sources, the custom_id links batch and audit. One architecture, three faces.
+<!-- Notes: Emphasize convergence: the hook feeds the log, the scratchpad cites its sources, the custom_id links batch and audit. One architecture, three faces. -->
 
 ---
 
@@ -374,4 +374,4 @@ audit/2026-07-02/inv-8842/
 - **Web page:** viewer, provenance constructor, batch calculator
 - **Exit tickets:** your context policy · what your system does not log
 
-> Notes: Closing. Remember the convention ⚠: all the figures cited are volatile, the professional reflex (and certification) is to check the official documentation of the moment.
+<!-- Notes: Closing. Remember the convention ⚠: all the figures cited are volatile, the professional reflex (and certification) is to check the official documentation of the moment. -->

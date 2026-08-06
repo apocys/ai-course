@@ -11,7 +11,7 @@ theme: "ink #1A2230 / teal #0F7A6C / copper #B4612A / light-teal #E9F6F3 / bg #F
 **Applied AI — Niveau Avancé · Session 1**
 Yann Isola · Préparation *Claude Certified Architect*
 
-> Notes : Cadrer d'emblée — cette session n'est pas du prompting, c'est de l'architecture. Contrat d'API, économie de tokens, modes de défaillance.
+<!-- Notes: Cadrer d'emblée — cette session n'est pas du prompting, c'est de l'architecture. Contrat d'API, économie de tokens, modes de défaillance. -->
 
 ---
 
@@ -25,7 +25,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 - Arbitrer synchrone / streaming / **Batches API**
 - Concevoir la gestion d'erreurs : 429, backoff, `retry-after`
 
-> Notes : 7 objectifs = 7 blocs. Tout est évalué en QCM certification.
+<!-- Notes: 7 objectifs = 7 blocs. Tout est évalué en QCM certification. -->
 
 ---
 
@@ -47,7 +47,7 @@ curl https://api.anthropic.com/v1/messages \
 
 ⚠ Noms de modèles volatils — toujours vérifier docs.anthropic.com
 
-> Notes : `anthropic-version` épingle le contrat d'API. Sans lui → erreur. `max_tokens` n'a PAS de défaut (piège Q1 du quiz).
+<!-- Notes: `anthropic-version` épingle le contrat d'API. Sans lui → erreur. `max_tokens` n'a PAS de défaut (piège Q1 du quiz). -->
 
 ---
 
@@ -62,7 +62,7 @@ curl https://api.anthropic.com/v1/messages \
 ```
 `output_tokens == max_tokens` → suspicion de troncature
 
-> Notes : Anecdote terrain : systèmes en prod livrant des JSON tronqués pendant des semaines faute de tester stop_reason. Transition vers slide 8.
+<!-- Notes: Anecdote terrain : systèmes en prod livrant des JSON tronqués pendant des semaines faute de tester stop_reason. Transition vers slide 8. -->
 
 ---
 
@@ -84,7 +84,7 @@ print(response.content[0].text)
 print(response.usage, response.stop_reason)
 ```
 
-> Notes : SDK = Software Development Kit. Insister : logger `usage` systématiquement (observabilité des coûts). `content` est un TABLEAU de blocs.
+<!-- Notes: SDK = Software Development Kit. Insister : logger `usage` systématiquement (observabilité des coûts). `content` est un TABLEAU de blocs. -->
 
 ---
 
@@ -99,7 +99,7 @@ print(response.usage, response.stop_reason)
 
 **Piège certif :** `temperature: 0` ≠ déterminisme parfait
 
-> Notes : Formulation correcte : « réduit fortement la variabilité ». Non-déterminisme numérique résiduel.
+<!-- Notes: Formulation correcte : « réduit fortement la variabilité ». Non-déterminisme numérique résiduel. -->
 
 ---
 
@@ -113,7 +113,7 @@ print(response.usage, response.stop_reason)
 Règle : alternance stricte, premier message = `user`
 Deux rôles identiques consécutifs → **400**
 
-> Notes : Le system prompt est traité avec une priorité particulière par le modèle — résistance accrue aux contournements dans les tours user. API sans état : tout est renvoyé à chaque appel.
+<!-- Notes: Le system prompt est traité avec une priorité particulière par le modèle — résistance accrue aux contournements dans les tours user. API sans état : tout est renvoyé à chaque appel. -->
 
 ---
 
@@ -130,7 +130,7 @@ messages=[
 - Supprime les préambules (« Bien sûr ! Voici… »)
 - ⚠ Le prefill n'est **pas** dans la réponse → re-préfixer côté client
 
-> Notes : Démo live : même question avec/sans prefill. JSON = JavaScript Object Notation. Autre usage : forcer un choix de QCM avec prefill « La réponse est ( ».
+<!-- Notes: Démo live : même question avec/sans prefill. JSON = JavaScript Object Notation. Autre usage : forcer un choix de QCM avec prefill « La réponse est ( ». -->
 
 ---
 
@@ -143,7 +143,7 @@ messages=[
 | `stop_sequence` | séquence rencontrée | lire `response.stop_sequence` |
 | `tool_use` | outil demandé | exécuter → `tool_result` → boucler |
 
-> Notes : LE slide certification. Un architecte écrit une branche par valeur. max_tokens n'est PAS une erreur HTTP — état métier à détecter soi-même.
+<!-- Notes: LE slide certification. Un architecte écrit une branche par valeur. max_tokens n'est PAS une erreur HTTP — état métier à détecter soi-même. -->
 
 ---
 
@@ -163,7 +163,7 @@ match response.stop_reason:
         raise UnexpectedStopReason(...)
 ```
 
-> Notes : Le `case _` protège contre les futures valeurs de l'API. À faire écrire en exercice 1.
+<!-- Notes: Le `case _` protège contre les futures valeurs de l'API. À faire écrire en exercice 1. -->
 
 ---
 
@@ -175,7 +175,7 @@ match response.stop_reason:
 
 **3 conséquences :** coût linéaire · lost in the middle · latence (TTFT)
 
-> Notes : TTFT = Time To First Token. Changement de mental model : de « contrainte » à « ressource à architecturer ».
+<!-- Notes: TTFT = Time To First Token. Changement de mental model : de « contrainte » à « ressource à architecturer ». -->
 
 ---
 
@@ -193,7 +193,7 @@ total = sum(cout(30_000, 500) for _ in range(20))
 
 Parades : résumé · troncature glissante · **prompt caching**
 
-> Notes : Somme des préfixes = croissance quadratique. Transition naturelle vers le caching.
+<!-- Notes: Somme des préfixes = croissance quadratique. Transition naturelle vers le caching. -->
 
 ---
 
@@ -212,7 +212,7 @@ FIN    ███████████   excellent
 - Instructions critiques + question → en fin
 - Consigne clé au milieu de 80k tokens de logs → ❌
 
-> Notes : Question au groupe : « RAG avec 40 chunks — où va la question utilisateur ? » Réponse : après les docs, éventuellement répétée.
+<!-- Notes: Question au groupe : « RAG avec 40 chunks — où va la question utilisateur ? » Réponse : après les docs, éventuellement répétée. -->
 
 ---
 
@@ -227,7 +227,7 @@ Réutiliser un **préfixe déjà traité** via `cache_control`
 
 Rentable dès **2 requêtes** : 1,25 + 0,10 = 1,35 < 2,00
 
-> Notes : TTL = Time To Live. Faire faire le calcul de rentabilité au groupe avant de donner la réponse.
+<!-- Notes: TTL = Time To Live. Faire faire le calcul de rentabilité au groupe avant de donner la réponse. -->
 
 ---
 
@@ -248,7 +248,7 @@ u.cache_read_input_tokens       # lus (×0,10 ⚠)
 u.input_tokens                  # non cachés, plein tarif
 ```
 
-> Notes : Trois compteurs distincts dans usage — les montrer, c'est ce qui permet de vérifier que le cache fonctionne réellement en prod.
+<!-- Notes: Trois compteurs distincts dans usage — les montrer, c'est ce qui permet de vérifier que le cache fonctionne réellement en prod. -->
 
 ---
 
@@ -261,7 +261,7 @@ u.input_tokens                  # non cachés, plein tarif
 
 **Design cible :** stable en tête, variable en queue
 
-> Notes : Piège Q7 du quiz : modifier le dernier message user N'invalide PAS le cache (il est après le breakpoint).
+<!-- Notes: Piège Q7 du quiz : modifier le dernier message user N'invalide PAS le cache (il est après le breakpoint). -->
 
 ---
 
@@ -275,7 +275,7 @@ system = f"[{datetime.now()}] Tu es un assistant..."  # ❌
 - 0 % de hit + surcoût d'écriture 25 % **à chaque appel**
 - Résultat : on paie **plus cher** que sans cache
 
-> Notes : Cas réel fréquent. Idem avec un ID de session, un nonce, un compteur. Tout ce qui varie va APRÈS le breakpoint.
+<!-- Notes: Cas réel fréquent. Idem avec un ID de session, un nonce, un compteur. Tout ce qui varie va APRÈS le breakpoint. -->
 
 ---
 
@@ -294,7 +294,7 @@ print(count.input_tokens)   # sans génération
 - ❌ Ne jamais réutiliser un comptage tiktoken (OpenAI) pour Claude
 - Ordres de grandeur : ~3,5–4 car./token (anglais), un peu plus dense en français
 
-> Notes : Usages : valider la fenêtre AVANT de payer, dimensionner max_tokens, chargeback interne. Passer la requête COMPLÈTE (system+messages+tools).
+<!-- Notes: Usages : valider la fenêtre AVANT de payer, dimensionner max_tokens, chargeback interne. Passer la requête COMPLÈTE (system+messages+tools). -->
 
 ---
 
@@ -309,7 +309,7 @@ event: content_block_delta
 data: {"delta":{"type":"text_delta","text":"Le"}}
 ```
 
-> Notes : UX = User eXperience. SSE ≠ WebSocket : unidirectionnel, simple HTTP, compatible proxys (sauf buffering — voir exercice 2C).
+<!-- Notes: UX = User eXperience. SSE ≠ WebSocket : unidirectionnel, simple HTTP, compatible proxys (sauf buffering — voir exercice 2C). -->
 
 ---
 
@@ -328,7 +328,7 @@ message_stop           ← fin du flux
 
 ★ **Piège certif : les métadonnées finales sont dans `message_delta`**
 
-> Notes : Démo : visualiseur de la page web de session (offline). Lancer la version « troncature » pour montrer stop_reason=max_tokens en streaming.
+<!-- Notes: Démo : visualiseur de la page web de session (offline). Lancer la version « troncature » pour montrer stop_reason=max_tokens en streaming. -->
 
 ---
 
@@ -348,7 +348,7 @@ with client.messages.stream(
 Version bas niveau : `stream=True` + boucle sur `event.type`
 → exigée en certification (exercice 2)
 
-> Notes : Même en streaming, la troncature max_tokens existe. Un front qui affiche joliment un texte tronqué reste un bug.
+<!-- Notes: Même en streaming, la troncature max_tokens existe. Un front qui affiche joliment un texte tronqué reste un bug. -->
 
 ---
 
@@ -364,7 +364,7 @@ Version bas niveau : `stream=True` + boucle sur `event.type`
 - En pratique : souvent < 1 h
 - Résultats **non ordonnés** → corrélation par `custom_id` obligatoire
 
-> Notes : SLA = Service Level Agreement. Cas d'usage à faire trouver : classification nocturne, enrichissement CRM, éval massive de prompts.
+<!-- Notes: SLA = Service Level Agreement. Cas d'usage à faire trouver : classification nocturne, enrichissement CRM, éval massive de prompts. -->
 
 ---
 
@@ -384,7 +384,7 @@ for r in client.messages.batches.results(batch.id):
     else: rejouer(r.custom_id, r.result)  # errored/expired/canceled
 ```
 
-> Notes : États finaux : succeeded / errored / expired / canceled — une politique de rejeu pour chacun. Bonus : batch + caching se CUMULENT (hits non garantis).
+<!-- Notes: États finaux : succeeded / errored / expired / canceled — une politique de rejeu pour chacun. Bonus : batch + caching se CUMULENT (hits non garantis). -->
 
 ---
 
@@ -400,7 +400,7 @@ for r in client.messages.batches.results(batch.id):
 
 RPM = Requests Per Minute · ITPM/OTPM = Input/Output Tokens Per Minute
 
-> Notes : Trois compteurs de rate limit indépendants — on peut être limité en tokens de sortie tout en étant sous la limite de requêtes.
+<!-- Notes: Trois compteurs de rate limit indépendants — on peut être limité en tokens de sortie tout en étant sous la limite de requêtes. -->
 
 ---
 
@@ -420,7 +420,7 @@ except anthropic.RateLimitError as e:
 2. **Jitter** obligatoire (effet « thundering herd »)
 3. Le SDK retry déjà 2× par défaut → attention aux couches multiplicatives
 
-> Notes : Bonus : en-têtes `anthropic-ratelimit-*-remaining` pour throttling PROACTIF. Rappeler la question d'ouverture du cours (qui a vécu un 429 ?).
+<!-- Notes: Bonus : en-têtes `anthropic-ratelimit-*-remaining` pour throttling PROACTIF. Rappeler la question d'ouverture du cours (qui a vécu un 429 ?). -->
 
 ---
 
@@ -437,7 +437,7 @@ Besoin temps réel ?
 
 Toujours : garde `stop_reason` + backoff 429 + log de `usage`
 
-> Notes : Synthèse opérationnelle. Les trois réflexes du bas s'appliquent aux TROIS modes.
+<!-- Notes: Synthèse opérationnelle. Les trois réflexes du bas s'appliquent aux TROIS modes. -->
 
 ---
 
@@ -451,7 +451,7 @@ Toujours : garde `stop_reason` + backoff 429 + log de `usage`
 6. `stop_reason` final en streaming → **`message_delta`**
 7. Résultats batch non ordonnés → `custom_id`
 
-> Notes : Faire relire cette liste à voix haute par un participant. C'est la check-list de révision.
+<!-- Notes: Faire relire cette liste à voix haute par un participant. C'est la check-list de révision. -->
 
 ---
 
@@ -464,4 +464,4 @@ Toujours : garde `stop_reason` + backoff 429 + log de `usage`
 
 ⚠ Réflexe permanent : revalider tarifs, limites et noms de modèles sur docs.anthropic.com
 
-> Notes : Distribuer les exit tickets (5 questions, 3 min). Ramasser à la sortie — ils calibrent l'ouverture de la session 2.
+<!-- Notes: Distribuer les exit tickets (5 questions, 3 min). Ramasser à la sortie — ils calibrent l'ouverture de la session 2. -->

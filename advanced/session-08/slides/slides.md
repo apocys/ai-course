@@ -11,7 +11,7 @@ theme: "ink #1A2230 / teal #0F7A6C / copper #B4612A / light-teal #E9F6F3 / bg #F
 **Applied AI — Niveau Avancé · Session 8**
 Yann Isola · Préparation *Claude Certified Architect*
 
-> Notes : Cadrage — le prompt n'est que la partie émergée. En production, ce qui tue les agents, c'est la gestion du contexte dans la durée ; ce qui tue les projets régulés, c'est l'absence de provenance.
+<!-- Notes: Cadrage — le prompt n'est que la partie émergée. En production, ce qui tue les agents, c'est la gestion du contexte dans la durée ; ce qui tue les projets régulés, c'est l'absence de provenance. -->
 
 ---
 
@@ -24,7 +24,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 - **Tracer** : citations, journal d'audit, reproductibilité honnête
 - **Industrialiser** : Message Batches API, −50 % ⚠, batch + cache
 
-> Notes : 6 axes, tous évaluables en QCM. ⚠ = chiffre volatil, vérifier la doc — convention pour toute la session.
+<!-- Notes: 6 axes, tous évaluables en QCM. ⚠ = chiffre volatil, vérifier la doc — convention pour toute la session. -->
 
 ---
 
@@ -36,7 +36,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 - Rapports **auditables** : chaque affirmation traçable jusqu'à sa source
 - Retraitement nocturne : **80 000 dossiers** en batch
 
-> Notes : Un cas unique qui convoque les trois thèmes : contexte (durée), provenance (régulation), batch (masse). Même logique de fil rouge que la session 7 (NéoBanque).
+<!-- Notes: Un cas unique qui convoque les trois thèmes : contexte (durée), provenance (régulation), batch (masse). Même logique de fil rouge que la session 7 (NéoBanque). -->
 
 ---
 
@@ -48,7 +48,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 - Ce qui n'est pas renvoyé **n'existe pas** pour le modèle
 - La gestion du contexte = **responsabilité de l'application**
 
-> Notes : Point de certification n°1. Stateless. Le cache réduit le coût d'un préfixe renvoyé, il ne remplace jamais l'envoi. Question piège classique : « memory: true » n'existe pas.
+<!-- Notes: Point de certification n°1. Stateless. Le cache réduit le coût d'un préfixe renvoyé, il ne remplace jamais l'envoi. Question piège classique : « memory: true » n'existe pas. -->
 
 ---
 
@@ -62,7 +62,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 | Chaque **résultat d'outil brut** | ~2 500 tokens |
 | Réserve de sortie (`max_tokens`) | 8 000 tokens |
 
-> Notes : Les résultats d'outils = poste le plus lourd et le plus sous-estimé. Les définitions d'outils coûtent aussi — un agent à 20 outils paie avant même de parler.
+<!-- Notes: Les résultats d'outils = poste le plus lourd et le plus sous-estimé. Les définitions d'outils coûtent aussi — un agent à 20 outils paie avant même de parler. -->
 
 ---
 
@@ -74,7 +74,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 - Sans stratégie : l'agent **meurt avant la fin de sa mission**
 - Et le contexte est **refacturé à chaque tour** : capacité *et* coût
 
-> Notes : Faire le calcul au tableau. 100k tokens relus × 50 tours = 5M tokens d'entrée facturés. Le cache atténue le coût, pas la limite. Démo : visualiseur de la page web, laisser la jauge passer au rouge.
+<!-- Notes: Faire le calcul au tableau. 100k tokens relus × 50 tours = 5M tokens d'entrée facturés. Le cache atténue le coût, pas la limite. Démo : visualiseur de la page web, laisser la jauge passer au rouge. -->
 
 ---
 
@@ -86,7 +86,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 - Saturation visible ; puis application des stratégies en direct
 - Comparaison des compteurs de tokens par stratégie
 
-> Notes : Moment interactif. Laisser un participant piloter. L'effet « jauge rouge » prépare émotionnellement le bloc compression.
+<!-- Notes: Moment interactif. Laisser un participant piloter. L'effet « jauge rouge » prépare émotionnellement le bloc compression. -->
 
 ---
 
@@ -98,7 +98,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 - Consignes de conservation **explicites** : identifiants, décisions, pistes ouvertes
 - Compression **par paliers** (tous les 30 tours), pas à chaque tour
 
-> Notes : Montrer l'esquisse compress_history du guide. Le résumé mal piloté perd exactement ce dont l'agent aura besoin — d'où les consignes de conservation.
+<!-- Notes: Montrer l'esquisse compress_history du guide. Le résumé mal piloté perd exactement ce dont l'agent aura besoin — d'où les consignes de conservation. -->
 
 ---
 
@@ -110,7 +110,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 
 **En régulé : l'historique intégral vit hors contexte (journal d'audit)**
 
-> Notes : Question de certification : « un résumé à température 0 est-il fidèle ? » Non — les paramètres d'inférence ne créent pas de garantie de fidélité.
+<!-- Notes: Question de certification : « un résumé à température 0 est-il fidèle ? » Non — les paramètres d'inférence ne créent pas de garantie de fidélité. -->
 
 ---
 
@@ -124,7 +124,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 
 **Légitime : conversations où seul le passé récent compte**
 
-> Notes : Pour un agent d'investigation, c'est rédhibitoire. Pour de l'assistance courte ou des tâches indépendantes enchaînées, c'est parfait.
+<!-- Notes: Pour un agent d'investigation, c'est rédhibitoire. Pour de l'assistance courte ou des tâches indépendantes enchaînées, c'est parfait. -->
 
 ---
 
@@ -139,7 +139,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 
 **Vue d'ensemble (résumé) + précision récente (verbatim)**
 
-> Notes : Question type certif : « décisions d'il y a 100 tours + précision sur les 5 derniers ? » → hybride. Piège de vocabulaire associé : max_tokens plafonne la sortie, il n'agrandit pas la fenêtre.
+<!-- Notes: Question type certif : « décisions d'il y a 100 tours + précision sur les 5 derniers ? » → hybride. Piège de vocabulaire associé : max_tokens plafonne la sortie, il n'agrandit pas la fenêtre. -->
 
 ---
 
@@ -152,7 +152,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 - Contradictions : données périmées vs fraîches
 - Facturation : chaque token de bruit, à chaque tour
 
-> Notes : « Le contexte n'est pas un grenier, c'est un plan de travail. » Contre-intuitif pour les participants habitués à « plus de contexte = mieux ». C'est mesurable en evals.
+<!-- Notes: « Le contexte n'est pas un grenier, c'est un plan de travail. » Contre-intuitif pour les participants habitués à « plus de contexte = mieux ». C'est mesurable en evals. -->
 
 ---
 
@@ -171,7 +171,7 @@ def post_tool_use_hook(tool_name, raw_result):
 
 **40 champs renvoyés, 4 utiles → 4 au contexte, 40 au journal**
 
-> Notes : Hook = fonction interceptrice post-appel d'outil. Deux réflexes : PLAFONNER (un outil peut renvoyer 10 000 lignes) et JOURNAL D'ABORD, FILTRE ENSUITE — la ligne audit_log.record est la charnière avec la provenance.
+<!-- Notes: Hook = fonction interceptrice post-appel d'outil. Deux réflexes : PLAFONNER (un outil peut renvoyer 10 000 lignes) et JOURNAL D'ABORD, FILTRE ENSUITE — la ligne audit_log.record est la charnière avec la provenance. -->
 
 ---
 
@@ -187,7 +187,7 @@ def post_tool_use_hook(tool_name, raw_result):
 
 **Règles / données / tâche : trois natures, trois balises**
 
-> Notes : Trois bénéfices : distinction des natures, défense contre l'injection de prompt (le contenu de donnees_client est déclaré non-instruction), parsabilité. Systématisation du patron XML de la session 7 au niveau architecture.
+<!-- Notes: Trois bénéfices : distinction des natures, défense contre l'injection de prompt (le contenu de donnees_client est déclaré non-instruction), parsabilité. Systématisation du patron XML de la session 7 au niveau architecture. -->
 
 ---
 
@@ -199,7 +199,7 @@ def post_tool_use_hook(tool_name, raw_result):
 - Investigations de plusieurs heures, centaines d'appels d'outils
 - Il faut une mémoire **hors de la fenêtre de contexte**
 
-> Notes : Transition vers le scratchpad. Le résumé repousse le mur ; il ne le supprime pas.
+<!-- Notes: Transition vers le scratchpad. Le résumé repousse le mur ; il ne le supprime pas. -->
 
 ---
 
@@ -216,7 +216,7 @@ def post_tool_use_hook(tool_name, raw_result):
 
 **« Ce qui n'y est pas écrit sera perdu. »**
 
-> Notes : Outils read_scratchpad / update_scratchpad ; la discipline vient du prompt système. Mémoire sélective et intentionnelle : l'agent écrit ce qui compte, pas tout.
+<!-- Notes: Outils read_scratchpad / update_scratchpad ; la discipline vient du prompt système. Mémoire sélective et intentionnelle : l'agent écrit ce qui compte, pas tout. -->
 
 ---
 
@@ -227,7 +227,7 @@ def post_tool_use_hook(tool_name, raw_result):
 - **Transmissible** : un autre agent reprend l'investigation
 - Complète le résumé, ne le remplace pas (rôles différents)
 
-> Notes : Résumé = dans le contexte, éphémère, régénéré. Scratchpad = hors contexte, persistant, incrémental. En production sérieuse : les deux.
+<!-- Notes: Résumé = dans le contexte, éphémère, régénéré. Scratchpad = hors contexte, persistant, incrémental. En production sérieuse : les deux. -->
 
 ---
 
@@ -239,7 +239,7 @@ def post_tool_use_hook(tool_name, raw_result):
 | Scratchpad **périmé** | Hook de rappel tous les N tours |
 | **Confiance aveugle** | Faits établis ⇒ toujours avec source re-vérifiable |
 
-> Notes : Le scratchpad est écrit par le modèle : il hérite de ses erreurs. Troisième fois que « garder la source » revient — transition naturelle vers la provenance.
+<!-- Notes: Le scratchpad est écrit par le modèle : il hérite de ses erreurs. Troisième fois que « garder la source » revient — transition naturelle vers la provenance. -->
 
 ---
 
@@ -254,7 +254,7 @@ En industrie régulée, une affirmation générée **sans source traçable** :
 
 **⇒ elle est inutilisable**
 
-> Notes : Banque, assurance, santé, juridique. Rappeler le public : architectes pour secteurs régulés. C'est souvent LE critère de go/no-go d'un projet IA.
+<!-- Notes: Banque, assurance, santé, juridique. Rappeler le public : architectes pour secteurs régulés. C'est souvent LE critère de go/no-go d'un projet IA. -->
 
 ---
 
@@ -269,7 +269,7 @@ En industrie régulée, une affirmation générée **sans source traçable** :
 + enveloppe : prompt_version, modèle, température, horodatage
 ```
 
-> Notes : Deux provenances : celle des DONNÉES (sources) et celle du GÉNÉRATEUR (prompt versionné, modèle, paramètres). Le champ confidence (établi / à vérifier / inféré) est une exigence classique des équipes conformité.
+<!-- Notes: Deux provenances : celle des DONNÉES (sources) et celle du GÉNÉRATEUR (prompt versionné, modèle, paramètres). Le champ confidence (établi / à vérifier / inféré) est une exigence classique des équipes conformité. -->
 
 ---
 
@@ -282,7 +282,7 @@ En industrie régulée, une affirmation générée **sans source traçable** :
   le `call_id` existe ? le `record_id` est dans le résultat **brut** ?
 - Sans vérification : **théâtre de conformité**
 
-> Notes : Question de certification : redemander au modèle de confirmer sa citation ne vérifie rien — on fait vérifier le faussaire par lui-même. Exercice 2 : corrompre un rapport et vérifier que le contrôle le détecte.
+<!-- Notes: Question de certification : redemander au modèle de confirmer sa citation ne vérifie rien — on fait vérifier le faussaire par lui-même. Exercice 2 : corrompre un rapport et vérifier que le contrôle le détecte. -->
 
 ---
 
@@ -297,7 +297,7 @@ audit/2026-07-02/inv-8842/
   manifest.json                  modèle, params, hashes
 ```
 
-> Notes : Le triplet args/raw/ctx est le point subtil : l'auditeur vérifie ce que le modèle a réellement vu et que le filtrage n'a pas altéré le sens. Tout journaliser : prompts, réponses, appels, décisions, horodatages, ids de corrélation.
+<!-- Notes: Le triplet args/raw/ctx est le point subtil : l'auditeur vérifie ce que le modèle a réellement vu et que le filtrage n'a pas altéré le sens. Tout journaliser : prompts, réponses, appels, décisions, horodatages, ids de corrélation. -->
 
 ---
 
@@ -309,7 +309,7 @@ audit/2026-07-02/inv-8842/
 
 ## La garantie de conformité = le **journal**, pas la regénération
 
-> Notes : Erreur contractuelle classique : promettre la regénération à l'identique. Formule à retenir : « on a journalisé la sortie exacte produite avec tout son contexte » — pas « on peut la reproduire bit à bit ».
+<!-- Notes: Erreur contractuelle classique : promettre la regénération à l'identique. Formule à retenir : « on a journalisé la sortie exacte produite avec tout son contexte » — pas « on peut la reproduire bit à bit ». -->
 
 ---
 
@@ -322,7 +322,7 @@ audit/2026-07-02/inv-8842/
 - [ ] Rétention légale : impliquer le juridique
 - [ ] Pas de promesse de reproductibilité bit à bit
 
-> Notes : À projeter et commenter. La rétention (durées) sort du périmètre technique — réflexe : escalader au juridique, ne pas improviser.
+<!-- Notes: À projeter et commenter. La rétention (durées) sort du périmètre technique — réflexe : escalader au juridique, ne pas improviser. -->
 
 ---
 
@@ -338,7 +338,7 @@ audit/2026-07-02/inv-8842/
 
 **Cas d'usage : évaluation massive, enrichissement, modération, retraitements**
 
-> Notes : SLA = Service Level Agreement. Anti-cas : tout ce qui a un humain qui attend. ComplianceScan : re-noter 80 000 dossiers à chaque nouvelle politique.
+<!-- Notes: SLA = Service Level Agreement. Anti-cas : tout ce qui a un humain qui attend. ComplianceScan : re-noter 80 000 dossiers à chaque nouvelle politique. -->
 
 ---
 
@@ -351,7 +351,7 @@ audit/2026-07-02/inv-8842/
 - Ordre des résultats **non garanti**
 - **`custom_id`** = votre seule clé : corrélation, reprise, audit
 
-> Notes : Trois pièges de certif dans une slide. Dépouiller requête par requête ; retry des errored/expired à votre charge ; custom_id robuste = colonne vertébrale du pipeline (exercice 3).
+<!-- Notes: Trois pièges de certif dans une slide. Dépouiller requête par requête ; retry des errored/expired à votre charge ; custom_id robuste = colonne vertébrale du pipeline (exercice 3). -->
 
 ---
 
@@ -366,7 +366,7 @@ audit/2026-07-02/inv-8842/
 ## −50 % batch ⚠ **et** remise cache sur le préfixe commun
 ### Les deux se cumulent
 
-> Notes : Sur 80 000 requêtes partageant 3 200 tokens de système, l'économie est massive. Démo : calculateur de la page web, comparer les 4 configurations (sync/batch × avec/sans cache). Modalités exactes de cumul : vérifier la grille tarifaire du jour.
+<!-- Notes: Sur 80 000 requêtes partageant 3 200 tokens de système, l'économie est massive. Démo : calculateur de la page web, comparer les 4 configurations (sync/batch × avec/sans cache). Modalités exactes de cumul : vérifier la grille tarifaire du jour. -->
 
 ---
 
@@ -380,7 +380,7 @@ audit/2026-07-02/inv-8842/
 6. Plus de contexte = mieux ? **Non — pollution, less is more**
 7. Citation générée = preuve ? **Non — pointeur à vérifier**
 
-> Notes : Quiz éclair mains levées, corrections immédiates. Ces 7 points couvrent l'essentiel des questions piège de l'examen sur ce périmètre.
+<!-- Notes: Quiz éclair mains levées, corrections immédiates. Ces 7 points couvrent l'essentiel des questions piège de l'examen sur ce périmètre. -->
 
 ---
 
@@ -392,7 +392,7 @@ audit/2026-07-02/inv-8842/
 
 **Les trois se rejoignent : le journal d'audit est le sol commun.**
 
-> Notes : Insister sur la convergence : le hook alimente le journal, le scratchpad cite ses sources, le custom_id relie batch et audit. Une seule architecture, trois faces.
+<!-- Notes: Insister sur la convergence : le hook alimente le journal, le scratchpad cite ses sources, le custom_id relie batch et audit. Une seule architecture, trois faces. -->
 
 ---
 
@@ -404,4 +404,4 @@ audit/2026-07-02/inv-8842/
 - **Page web :** visualiseur, constructeur de provenance, calculateur batch
 - **Exit tickets :** votre stratégie de contexte · ce que votre système ne journalise pas
 
-> Notes : Clôture. Rappeler la convention ⚠ : tous les chiffres cités sont volatils, le réflexe professionnel (et de certification) est de vérifier la documentation officielle du moment.
+<!-- Notes: Clôture. Rappeler la convention ⚠ : tous les chiffres cités sont volatils, le réflexe professionnel (et de certification) est de vérifier la documentation officielle du moment. -->

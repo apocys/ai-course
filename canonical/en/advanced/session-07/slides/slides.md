@@ -11,7 +11,7 @@ theme: "ink #1A2230 / teal #0F7A6C / copper #B4612A / light-teal #E9F6F3 / bg #F
 **Applied AI — Advanced Level · Session 7**
 Yann Isola · Preparation *Claude Certified Architect*
 
-> Notes: Opening framing — beginner prompting means talking to a model. Here, we specify a software component: predictable, testable, versioned.
+<!-- Notes: Opening framing — beginner prompting means talking to a model. Here, we specify a software component: predictable, testable, versioned. -->
 
 ---
 
@@ -25,7 +25,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 - Write a **prompt contract system** (rules, format, refusal, escalation)
 - Optimize by **evals + A/B**; avoid certification pitfalls
 
-> Notes: 7 objectives, all evaluable using multiple choice questions. Single common thread: sorting of banking support tickets.
+<!-- Notes: 7 objectives, all evaluable using multiple choice questions. Single common thread: sorting of banking support tickets. -->
 
 ---
 
@@ -38,7 +38,7 @@ sort and process support tickets for an online bank
 - Issues: priority (P1/P2/P3), fraud, escalation, brand tone
 - The same task improves **technique after technique**
 
-> Notes: A single common thread > ten disconnected examples. Participants see the cumulative effect of the techniques.
+<!-- Notes: A single common thread > ten disconnected examples. Participants see the cumulative effect of the techniques. -->
 
 ---
 
@@ -50,7 +50,7 @@ sort and process support tickets for an online bank
 - Require a 1-word answer on a complex task
 = ask for a mental calculation where a **draft** is needed
 
-> Notes: Fundamental architectural point. The CoT gives the model computational space in its own output.
+<!-- Notes: Fundamental architectural point. The CoT gives the model computational space in its own output. -->
 
 ---
 
@@ -64,7 +64,7 @@ sort and process support tickets for an online bank
 
 ⚠ Availability and extended thinking parameters: **volatile** — check the doc
 
-> Notes: Level 2 is the production standard: auditable (we log the reflection), parsable (we extract the response), and the template encodes the business expertise.
+<!-- Notes: Level 2 is the production standard: auditable (we log the reflection), parsable (we extract the response), and the template encodes the business expertise. -->
 
 ---
 
@@ -78,7 +78,7 @@ Puis réponds dans <reponse> au format JSON :
 {"priorite": "P1|P2|P3", "motif": "..."}
 ```**= a business decision tree disguised as a prompt**
 
-> Notes: The questions in the template are the expertise of the profession. The reasoning becomes a loggable debugging artifact.
+<!-- Notes: The questions in the template are the expertise of the profession. The reasoning becomes a loggable debugging artifact. -->
 
 ---
 
@@ -93,7 +93,7 @@ Puis réponds dans <reponse> au format JSON :
 
 **The CoT is measured, it cannot be assumed.**
 
-> Notes: Exit tokens = most expensive. On 50,000 tickets/day, an unnecessary CoT is an unnecessary bill. Web lab demo here (10 min).
+<!-- Notes: Exit tokens = most expensive. On 50,000 tickets/day, an unnecessary CoT is an unnecessary bill. Web lab demo here (10 min). -->
 
 ---
 
@@ -107,7 +107,7 @@ Puis réponds dans <reponse> au format JSON :
 - 2-3 ambiguous **borderline cases**
 - 1 case **out of scope / refusal**
 
-> Notes: The model already handles nominal cases without examples. All the value of the few-shot is in the ambiguities and the boundary of the perimeter.
+<!-- Notes: The model already handles nominal cases without examples. All the value of the few-shot is in the ambiguities and the boundary of the perimeter. -->
 
 ---
 
@@ -118,7 +118,7 @@ Puis réponds dans <reponse> au format JSON :
 3. **Examples ≠ instructions** — in conflict, **examples win** ⚡
 4. **Surface bias** — all P1 = transfers → the model learns “transfer = P1”
 
-> Notes: Point 3 is a certification trap. First reflex when auditing a faulty prompt: consistency of examples/instructions.
+<!-- Notes: Point 3 is a certification trap. First reflex when auditing a faulty prompt: consistency of examples/instructions. -->
 
 ---
 
@@ -129,7 +129,7 @@ Puis réponds dans <reponse> au format JSON :
 - Parades: mix classes, order simple → complex
 - **Test multiple orders in evals** — don't guess
 
-> Notes: Order effects are measured (exercise 2, step 5). Certification trap.
+<!-- Notes: Order effects are measured (exercise 2, step 5). Certification trap. -->
 
 ---
 
@@ -155,7 +155,7 @@ messages=[
 - **Language**: prefill in French → continuation in French
 - **Style**: `[ANALYSTE RISQUE] :` → anchored persona
 
-> Notes: The prefill mechanically constrains the start of generation. The most surgical technique in the catalog.
+<!-- Notes: The prefill mechanically constrains the start of generation. The most surgical technique in the catalog. -->
 
 ---
 
@@ -167,7 +167,7 @@ messages=[
 stop_sequences=["</compte>"]
 ```**Output = value only.** Zero fragile parsing.
 
-> Notes: Canonical extraction pattern with Claude. The prefill opens the tag, the stop_sequence cuts. stop_reason = "stop_sequence".
+<!-- Notes: Canonical extraction pattern with Claude. The prefill opens the tag, the stop_sequence cuts. stop_reason = "stop_sequence". -->
 
 ---
 
@@ -178,13 +178,13 @@ stop_sequences=["</compte>"]
 - Prefill ended with a **trailing space** → API error
 - ⚠ Prefilling **incompatible** with extended thinking (check the doc)
 
-> Notes: Four quirks, four potential exam questions. The invisible final space is also a sneaky production bug.
+<!-- Notes: Four quirks, four potential exam questions. The invisible final space is also a sneaky production bug. -->
 
 ---
 
 # Slide 15 — Break ☕ (10 min)
 
-> Notes: Resumption with XML and long context.
+<!-- Notes: Resumption with XML and long context. -->
 
 ---
 
@@ -197,7 +197,7 @@ stop_sequences=["</compte>"]
 - **Referenceability**: “based only on `<contexte>`”
 - **Parsability**: extraction by prefill + stop_sequence
 
-> Notes: Claude is trained on a lot of XML: it respects marked sections remarkably. Free tag names — consistency is key.
+<!-- Notes: Claude is trained on a lot of XML: it respects marked sections remarkably. Free tag names — consistency is key. -->
 
 ---
 
@@ -211,7 +211,7 @@ stop_sequences=["</compte>"]
 2. Vital instruction: repeated **beginning AND end**
 3. Tag each document (`<document index="1"><source>…`)
 
-> Notes: Cache bonus: large stable blocks at the top = maximized prompt caching hits. XML structure and converged cache strategy.
+<!-- Notes: Cache bonus: large stable blocks at the top = maximized prompt caching hits. XML structure and converged cache strategy. -->
 
 ---
 
@@ -224,7 +224,7 @@ stop_sequences=["</compte>"]
 = Specialized CoT long context
 + extracts **quoted = verifiable** → anti-hallucination
 
-> Notes: Forces a “rereading” before conclusion. Citations are checkable against the source document.
+<!-- Notes: Forces a “rereading” before conclusion. Citations are checkable against the source document. -->
 
 ---
 
@@ -238,7 +238,7 @@ stop_sequences=["</compte>"]
 | Model | Unique | Adapted step by step ⚠ |
 | Cost/latency | 1 call | N appeals — to be arbitrated |
 
-> Notes: We chain when there are natural sequential steps with verifiable intermediate deliverables. We do not chain an atomic task.
+<!-- Notes: We chain when there are natural sequential steps with verifiable intermediate deliverables. We do not chain an atomic task. -->
 
 ---
 
@@ -249,7 +249,7 @@ classification → routage → génération spécialisée → validation
 - Fraud branch → **direct escalation**, never auto response
 - Validation failed → retry **with the injected pattern**
 
-> Notes: THE pattern to know for certification. Each boundary = interface contract: strict JSON schema, defined error case, logging.
+<!-- Notes: THE pattern to know for certification. Each boundary = interface contract: strict JSON schema, defined error case, logging. -->
 
 ---
 
@@ -262,7 +262,7 @@ classification → routage → génération spécialisée → validation
 
 **One link boundary = one API boundary**
 
-> Notes: Chain builder demo (web page): assemble the NéoBanque chain by dragging the steps, visualize the flow.
+<!-- Notes: Chain builder demo (web page): assemble the NéoBanque chain by dragging the steps, visualize the flow. -->
 
 ---
 
@@ -275,7 +275,7 @@ classification → routage → génération spécialisée → validation
 3. **Refusal** — wording **imposed**, never improvised
 4. **Escalation** — conditions for transition to humans + reporting format
 
-> Notes: In production, an improvised refusal = legal and brand risk. The contract specifies behavior like specifying an API.
+<!-- Notes: In production, an improvised refusal = legal and brand risk. The contract specifies behavior like specifying an API. -->
 
 ---
 
@@ -289,7 +289,7 @@ classification → routage → génération spécialisée → validation
 ```**Positive > negative:** “do not invent” describes a void;
 "uses 'unknown'" describes the replacement behavior.
 
-> Notes: Rule 4 = first anti-injection defense (in-depth in safety session). Formula: each “don’t do X” is accompanied by a “do Y instead”. Pair workshop 5 min: add a missing clause.
+<!-- Notes: Rule 4 = first anti-injection defense (in-depth in safety session). Formula: each “don’t do X” is accompanied by a “do Y instead”. Pair workshop 5 min: add a missing clause. -->
 
 ---
 
@@ -301,7 +301,7 @@ classification → routage → génération spécialisée → validation
 **Limit ⚡:** the role selects a *register*,
 it does not create *knowledge* nor *truth*
 
-> Notes: “You are the best lawyer in the world” does not improve legal reliability — it increases confidence. Certification question: style and depth, not veracity.
+<!-- Notes: “You are the best lawyer in the world” does not improve legal reliability — it increases confidence. Certification question: style and depth, not veracity. -->
 
 ---
 
@@ -315,7 +315,7 @@ it does not create *knowledge* nor *truth*
 4. A/B: precision + cost + latency
 5. **Version**: number, changelog, eval score
 
-> Notes: Never three simultaneous changes — impossible to attribute the gain. A prompt is a software artifact: it is versioned.
+<!-- Notes: Never three simultaneous changes — impossible to attribute the gain. A prompt is a software artifact: it is versioned. -->
 
 ---
 
@@ -330,7 +330,7 @@ it does not create *knowledge* nor *truth*
 
 **Anti-boss: “the incantation”** — VERY IMPORTANT!!! ≠ architecture
 
-> Notes: Order of decreasing returns observed. The accumulation of adverbs of emphasis signals a poorly structured prompt.
+<!-- Notes: Order of decreasing returns observed. The accumulation of adverbs of emphasis signals a poorly structured prompt. -->
 
 ---
 
@@ -342,7 +342,7 @@ it does not create *knowledge* nor *truth*
 4. Few-shot: **recency bias** — order is tested
 5. Examples/Instructions Conflict: **Examples often win**
 
-> Notes: Oral flash quiz: state each situation, have people guess the trap before revealing. 2 min per trap.
+<!-- Notes: Oral flash quiz: state each situation, have people guess the trap before revealing. 2 min per trap. -->
 
 ---
 
@@ -358,7 +358,7 @@ it does not create *knowledge* nor *truth*
 | Safe production | Prompt contract system |
 | Provable progress | Evals + A/B + versioning |
 
-> Notes: Each line = a block of the session. The right column is the typical answer to the “what technique for…” questions on the exam.
+<!-- Notes: Each line = a block of the session. The right column is the typical answer to the “what technique for…” questions on the exam. -->
 
 ---
 
@@ -372,4 +372,4 @@ it does not create *knowledge* nor *truth*
 **Next session:** you know how to write the contract —
 we will see how an opponent tries to **break** it.
 
-> Notes: Exit ticket: “a technique applied tomorrow + an open question”. Reminder: any statement without measurement is capped at 50/100.
+<!-- Notes: Exit ticket: “a technique applied tomorrow + an open question”. Reminder: any statement without measurement is capped at 50/100. -->

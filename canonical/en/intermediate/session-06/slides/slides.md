@@ -12,7 +12,7 @@
 ### From the chatbot that responds… to the agent that acts
 Applied AI — Intermediate Level · Session 6 · Yann Isola
 
-> **Notes:** Home. Announce the promise of the session: "By the end, you will know exactly what an agent is, how it works, how to make it safe — and most importantly when NOT to use one." »
+<!-- Notes: Home. Announce the promise of the session: "By the end, you will know exactly what an agent is, how it works, how to make it safe — and most importantly when NOT to use one." » -->
 
 ---
 
@@ -23,7 +23,7 @@ Applied AI — Intermediate Level · Session 6 · Yann Isola
 - The `tool_use` loop: query → block `tool_use` → execution → `tool_result` → the model continues
 - The principle of least privilege
 
-> **Notes:** 2 minutes max. Check question: "Who actually executes the tool call?" » If the room hesitates, repeat the reminder. Session 5 is the hard prerequisite of this session.
+<!-- Notes: 2 minutes max. Check question: "Who actually executes the tool call?" » If the room hesitates, repeat the reminder. Session 5 is the hard prerequisite of this session. -->
 
 ---
 
@@ -35,7 +35,7 @@ Applied AI — Intermediate Level · Session 6 · Yann Isola
 4. Install the essential safeguards
 5. Know when an agent is **over-engineered**
 
-> **Notes:** Emphasize point 5: a session on agents which also teaches not to abuse them, that's what makes it credible.
+<!-- Notes: Emphasize point 5: a session on agents which also teaches not to abuse them, that's what makes it credible. -->
 
 ---
 
@@ -47,7 +47,7 @@ A classic chatbot responds:
 
 **He explains. He doesn't.**
 
-> **Notes:** Hook of Sequence A. Ask the room: “Why doesn't he do it? » Let the answers come: no access to the systems (→ tools, Session 5), and above all… it stops after ONE answer.
+<!-- Notes: Hook of Sequence A. Ask the room: “Why doesn't he do it? » Let the answers come: no access to the systems (→ tools, Session 5), and above all… it stops after ONE answer. -->
 
 ---
 
@@ -60,7 +60,7 @@ A classic chatbot responds:
 | Production | From the text | **actions** + text |
 | Error | False answer | Failed action → **possible catch-up** |
 
-> **Notes:** THE pivotal slide of the session. The “Stop” line is the conceptual distinction: control of “when it’s finished” passes from code to model. Have it written down word for word.
+<!-- Notes: THE pivotal slide of the session. The “Stop” line is the conceptual distinction: control of “when it’s finished” passes from code to model. Have it written down word for word. -->
 
 ---
 
@@ -68,7 +68,7 @@ A classic chatbot responds:
 
 > ### An agent = a language model **in a loop**, with **tools**, and the right to **decide when it is finished**.
 
-> **Notes:** Central message of the session. You will repeat it at least three times. Clarify the common misunderstanding right away: it is NOT another, more intelligent model — often it is exactly the same model, in a different architecture. Agency is a property of the system.
+<!-- Notes: Central message of the session. You will repeat it at least three times. Clarify the common misunderstanding right away: it is NOT another, more intelligent model — often it is exactly the same model, in a different architecture. Agency is a property of the system. -->
 
 ---
 
@@ -77,7 +77,7 @@ A classic chatbot responds:
 - **Chatbot = consultant on the phone**: it tells you what to do, then hangs up.
 - **Agent = personal assistant**: you entrust him with the mission; he makes calls, compares, reserves — and comes back to you when it's done (or to ask for your agreement).
 
-> **Notes:** The analogy holds throughout the session: the assistant has “hands” (tools), a plan, a notepad, and limits that you set for him (guardrails).Transition: “Let’s look at the engine of this wizard. »
+<!-- Notes: The analogy holds throughout the session: the assistant has “hands” (tools), a plan, a notepad, and limits that you set for him (guardrails).Transition: “Let’s look at the engine of this wizard. » -->
 
 ---
 
@@ -89,7 +89,7 @@ A classic chatbot responds:
 
 …until the agent judges the objective to have been achieved ✅
 
-> **Notes:** Announce the plan for the following 4 slides: one time per slide, always illustrated by TripDesk, our travel reservation agent. Present TripDesk and its mission: “Paris–Lisbon flight week of the 14th, calendar compatible, book, confirm”. Its 4 tools: `chercher_vols`, `consulter_agenda`, `reserver_vol`, `envoyer_confirmation`.
+<!-- Notes: Announce the plan for the following 4 slides: one time per slide, always illustrated by TripDesk, our travel reservation agent. Present TripDesk and its mission: “Paris–Lisbon flight week of the 14th, calendar compatible, book, confirm”. Its 4 tools: `chercher_vols`, `consulter_agenda`, `reserver_vol`, `envoyer_confirmation`. -->
 
 ---
 
@@ -100,7 +100,7 @@ A classic chatbot responds:
 - History: what has already been done, found, failed
 - **TripDesk, iteration 1:** “Mission received. I don't know the flights or the schedule. »
 
-> **Notes:** Perceive = reread the entire context. In iteration 1, it's the mission alone; then it includes all accumulated tool results. Memory teaser (slide 16).
+<!-- Notes: Perceive = reread the entire context. In iteration 1, it's the mission alone; then it includes all accumulated tool results. Memory teaser (slide 16). -->
 
 ---
 
@@ -111,7 +111,7 @@ A classic chatbot responds:
 - What am I missing? Which tool gets me closer?
 - **TripDesk:** “I need the flight list first → I'll call `chercher_vols`. »
 
-> **Notes:** This is where the model's reasoning lives. Mention the term *reasoning* and, in one sentence, the “ReAct” motif (Reasoning + Acting) that some participants will come across in the literature — same cycle, different name.
+<!-- Notes: This is where the model's reasoning lives. Mention the term *reasoning* and, in one sentence, the “ReAct” motif (Reasoning + Acting) that some participants will come across in the literature — same cycle, different name. -->
 
 ---
 
@@ -123,7 +123,7 @@ A classic chatbot responds:
                   "semaine": "2026-07-14" } }
 ```**You already know this step: it's the tool calling from Session 5.**
 
-> **Notes:** Explicit link with Session 5: the tool call IS the “act”. Safety reminder: the model requests, your code executes. Without tools, the loop “thinks in a vacuum” — it can only speak.
+<!-- Notes: Explicit link with Session 5: the tool call IS the “act”. Safety reminder: the model requests, your code executes. Without tools, the loop “thinks in a vacuum” — it can only speak. -->
 
 ---
 
@@ -134,7 +134,7 @@ A classic chatbot responds:
 - The result joins the context → new **perceive**
 - **TripDesk:** “3 flights found. Now: check the calendar. » → the loop starts again
 
-> **Notes:** Emphasize: observation only has value if it is *exploited* in the next turn. An agent that receives errors but does not take them into account is a dead loop (exercise 2 later). Transition: “Let’s see the loop turn in real life. »
+<!-- Notes: Emphasize: observation only has value if it is *exploited* in the next turn. An agent that receives errors but does not take them into account is a dead loop (exercise 2 later). Transition: “Let’s see the loop turn in real life. » -->
 
 ---
 
@@ -144,7 +144,7 @@ A classic chatbot responds:
 5 iterations, from mission to confirmation —
 with an agenda conflict, human validation and a breakdown along the way.
 
-> **Notes:** Switch to `webpage/index.html` for ~15 min. Comment on EACH internal step (perceive/think/act/observe) out loud. Three things to note: the iteration/budget counters (guardrails), the growing notepad panel (memory), and the final stopping decision made by the agent. Then break for 10 minutes.
+<!-- Notes: Switch to `webpage/index.html` for ~15 min. Comment on EACH internal step (perceive/think/act/observe) out loud. Three things to note: the iteration/budget counters (guardrails), the growing notepad panel (memory), and the final stopping decision made by the agent. Then break for 10 minutes. -->
 
 ---
 
@@ -165,7 +165,7 @@ Plan : 1. Chercher les vols   2. Consulter l'agenda
 - Iteration 2: agenda conflict discovered → step 3 changes
 - Like a **GPS** (Global Positioning System) which recalculates the route
 
-> **Notes:** Point of emphasis: an agentic plan is a working hypothesis. The strength of an agent is not having a good initial plan, it is revising it when observations contradict it. A rigid agent following an outdated plan = a disguised workflow that fails.
+<!-- Notes: Point of emphasis: an agentic plan is a working hypothesis. The strength of an agent is not having a good initial plan, it is revising it when observations contradict it. A rigid agent following an outdated plan = a disguised workflow that fails. -->
 
 ---
 
@@ -176,7 +176,7 @@ Plan : 1. Chercher les vols   2. Consulter l'agenda
 - Reread in full at each iteration
 - Limited by the **context window**
 
-> **Notes:** Question to the room before displaying: “Between iteration 1 and 4, where are the 3 flights stored? » Analogy: an investigator's notepad during a case. Practical consequence: an agent that loops 50 times with voluminous results saturates its window → summary/truncation techniques.
+<!-- Notes: Question to the room before displaying: “Between iteration 1 and 4, where are the 3 flights stored? » Analogy: an investigator's notepad during a case. Practical consequence: an agent that loops 50 times with voluminous results saturates its window → summary/truncation techniques. -->
 
 ---
 
@@ -186,7 +186,7 @@ Plan : 1. Chercher les vols   2. Consulter l'agenda
 - New mission = working memory **blank**
 - *Persistent* memory (preferences, profiles) is a **distinct** mechanism, to be designed explicitly
 
-> **Notes:** Frequent confusion about killing explicitly: no, the agent will not "remember" the previous mission by default. Nothing is written to the model weights during runtime. Teaser: persistent memory will be the subject of a later session.
+<!-- Notes: Frequent confusion about killing explicitly: no, the agent will not "remember" the previous mission by default. Nothing is written to the model weights during runtime. Teaser: persistent memory will be the subject of a later session. -->
 
 ---
 
@@ -198,7 +198,7 @@ An agent without limits can:
 - 💸 undertake irreversible actions wrongly
 - 🧭 drift away from the mission
 
-> **Notes:** Guardrail sequence. Link explicitly to the key distinction in slide 5: it is BECAUSE the agent decides his end that limits are necessary. The safeguards do not restrict the agent — they make their autonomy acceptable in production.
+<!-- Notes: Guardrail sequence. Link explicitly to the key distinction in slide 5: it is BECAUSE the agent decides his end that limits are necessary. The safeguards do not restrict the agent — they make their autonomy acceptable in production. -->
 
 ---
 
@@ -210,7 +210,7 @@ An agent without limits can:
 | **Budget ceiling** | ⚠ p. ex. €0.50 API per mission (prices change) |
 | **Human-in-the-loop** | Mandatory validation before `reserver_vol` |
 
-> **Notes:** Please note as is: this is the minimum kit for any agent in production, not an option. Practical rule: any irreversible or costly action requires a human. Reading flights: autonomous. Pay for a ticket: validation. Direct extension of least privilege (Session 5).
+<!-- Notes: Please note as is: this is the minimum kit for any agent in production, not an option. Practical rule: any irreversible or costly action requires a human. Reading flights: autonomous. Pay for a ticket: validation. Direct extension of least privilege (Session 5). -->
 
 ---
 
@@ -222,7 +222,7 @@ An agent without limits can:
 3. He **adapts** his strategy: there is no point in trying the same flight again
 4. He **retries differently**: the alternative, after new validation
 
-> **Notes:** Mentally replay iteration 4 of the demo.Anti-pattern to name: retry THE IDENTICAL in a loop — this is exactly what the max iterations guardrail stops. An agent who catches up is what most visibly distinguishes him from a simple script.
+<!-- Notes: Mentally replay iteration 4 of the demo.Anti-pattern to name: retry THE IDENTICAL in a loop — this is exactly what the max iterations guardrail stops. An agent who catches up is what most visibly distinguishes him from a simple script. -->
 
 ---
 
@@ -231,7 +231,7 @@ An agent without limits can:
 ### ❌ `"erreur 500"` → the agent is blind
 ### ✅ `"vol complet — plus de places sur AF1148 ; d'autres vols restent disponibles"` → agent bounces
 
-> **Notes:** Direct echo of Session 5 (“tool descriptions are prompts”). The model only adapts its strategy based on what it READS. The robustness of an agent is conceived on the tools side as much as on the model side. This is bonus question 4 of exercise 2.
+<!-- Notes: Direct echo of Session 5 (“tool descriptions are prompts”). The model only adapts its strategy based on what it READS. The robustness of an agent is conceived on the tools side as much as on the model side. This is bonus question 4 of exercise 2. -->
 
 ---
 
@@ -241,7 +241,7 @@ An agent without limits can:
 - What: summarized thought, tool called, arguments, result
 - Why: diagnose dead loops, audit actions, invoice
 
-> **Notes:** Short (2 min). Without a log, a derailed agent is a black box. With a log, exercise 2 becomes possible: we will read together the log of an agent who has gone into a tailspin. Transition to the critical thinking sequence.
+<!-- Notes: Short (2 min). Without a log, a derailed agent is a black box. With a log, exercise 2 becomes possible: we will read together the log of an agent who has gone into a tailspin. Transition to the critical thinking sequence. -->
 
 ---
 
@@ -252,7 +252,7 @@ An agent without limits can:
 > “What is the weather in Lisbon? » → one tool call is enough.
 > **If a prompt is enough, an agent is a design fault.**
 
-> **Notes:** Have the room vote by show of hands on 3–4 examples (summary, translation, weather, multi-constraint reservation). The contrast should be obvious. Agents are in fashion: your value as a professional is knowing how to say “no agent here”.
+<!-- Notes: Have the room vote by show of hands on 3–4 examples (summary, translation, weather, multi-constraint reservation). The contrast should be obvious. Agents are in fashion: your value as a professional is knowing how to say “no agent here”. -->
 
 ---
 
@@ -263,7 +263,7 @@ An agent without limits can:
 3. Fixed stages, known in advance? → Yes: **workflow**
 4. The order depends on **intermediate results**? → **Agent** (+ safeguards!)
 
-> **Notes:** The tree is interactive on the webpage — show it briefly, participants will explore it at home. Formula to note: “Prompt < unique tool < fixed workflow < agent: always the simplest weapon that accomplishes the mission. »
+<!-- Notes: The tree is interactive on the webpage — show it briefly, participants will explore it at home. Formula to note: “Prompt < unique tool < fixed workflow < agent: always the simplest weapon that accomplishes the mission. » -->
 
 ---
 
@@ -272,7 +272,7 @@ An agent without limits can:
 ### To you: propose a task from your daily life
 Prompt? Unique tool? Workflow? Agent ?
 
-> **Notes:** 3–5 min. Take 2–3 cases proposed by participants and classify them together with the tree. This is often the richest moment of the session — real cases reveal the nuances (many “fake agents” are actually good workflows).
+<!-- Notes: 3–5 min. Take 2–3 cases proposed by participants and classify them together with the tree. This is often the richest moment of the session — real cases reveal the nuances (many “fake agents” are actually good workflows). -->
 
 ---
 
@@ -282,7 +282,7 @@ Prompt? Unique tool? Workflow? Agent ?
 SupportBot Agent: customer complaint → verify → refund (if justified) → prevent.
 **Table: perceive / reflect / act / observe, iteration by iteration.**
 
-> **Notes:** 10 min. Circulate between pairs. Error to watch out for: refund BEFORE checking the order. Trick question to ask quick pairs: “Where do you place human validation, and why not elsewhere? »
+<!-- Notes: 10 min. Circulate between pairs. Error to watch out for: refund BEFORE checking the order. Trick question to ask quick pairs: “Where do you place human validation, and why not elsewhere? » -->
 
 ---
 
@@ -295,7 +295,7 @@ SupportBot Agent: customer complaint → verify → refund (if justified) → pr
 5. The error read is information: adapt, try again differently
 6. **The simplest weapon that accomplishes the mission** — often it's not an agent
 
-> **Notes:** Reread the 6 points out loud, slowly. Then express oral quiz (quiz questions 1, 3, 5, 7, 10) and distribution of exit tickets.
+<!-- Notes: Reread the 6 points out loud, slowly. Then express oral quiz (quiz questions 1, 3, 5, 7, 10) and distribution of exit tickets. -->
 
 ---
 
@@ -307,4 +307,4 @@ The rest of Module 4 awaits you — bring a real case from your profession: we w
 
 **📄 Take away:** the interactive viewer (`index.html`, offline), the exercise sheet, the corrected quiz.
 
-> **Notes:** Finish on time. Remember that the viewer works offline: they can replay TripDesk and the decision tree at home. Collect exit tickets at the exit — it's your thermometer for adjusting Session 7.
+<!-- Notes: Finish on time. Remember that the viewer works offline: they can replay TripDesk and the decision tree at home. Collect exit tickets at the exit — it's your thermometer for adjusting Session 7. -->
