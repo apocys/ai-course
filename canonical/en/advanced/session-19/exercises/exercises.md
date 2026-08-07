@@ -2,7 +2,7 @@
 
 **General instruction:** every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.
 
-> **Starting data:** Scores [2.1,1.8,0.2] give softmax about [0.529,0.392,0.079]. With top-2, experts 1 and 2 are active. If expert 1 has reached capacity, routing must apply the overflow policy.
+> **Starting data:** Routing example reduced to three experts for the calculation: scores [2.1,1.8,0.2] give softmax about [0.529,0.392,0.079]. With top-2, experts 1 and 2 are active. If expert 1 has reached capacity, routing must apply the overflow policy.
 >
 > **Boundary to retain:** Activation names and exact expert counts attributed to a named model remain source-reported until primary evidence is attached.
 
@@ -14,11 +14,11 @@ Reproduce and annotate the chain `input → state → output`. Increase the firs
 
 <details><summary>Worked solution</summary>
 
-Scores [2.1,1.8,0.2] give softmax about [0.529,0.392,0.079]. With top-2, experts 1 and 2 are active. If expert 1 has reached capacity, routing must apply the overflow policy.
+Routing example reduced to three experts for the calculation: scores [2.1,1.8,0.2] give softmax about [0.529,0.392,0.079]. With top-2, experts 1 and 2 are active. If expert 1 has reached capacity, routing must apply the overflow policy.
 
 **Solved variant:** Weights move from about [0.529,0.392,0.079] to [0.631,0.307,0.062]. Experts 1 and 2 remain top-2, but expected load concentrates more on expert 1; capacity and overflow policy become more critical.
 
-A dense block activates the same parameters for every token. MoE has multiple subnetworks and activates only some, increasing total capacity without identical dense cost. Router produces a score per expert from token representation. Scores are learned decisions, not guaranteed human categories. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
+MoE decouples the two: E subnetworks (experts) exist, only k activate per token. In the trace: 64 routed experts + 1 shared = 26B parameters, but (2+1) × 0.4 = 1.2B active per token — a ratio of ≈ 21×. The router is a small projection: h_t → one logit per expert. Worked example over 3 experts: [2.1, 1.8, 0.2] → softmax [0.529, 0.392, 0.079]. These scores are decisions learned through the global loss — not human categories. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
 
 </details>
 
@@ -43,7 +43,7 @@ A colleague claims: « Top-k and mixture proves the system will be accurate, fas
 
 <details><summary>Reasoned solution</summary>
 
-Selected k experts compute outputs that are then weighted. A shared expert may always be active while others are routed. Each expert accepts limited tokens per batch. Excess concentration causes overflow, queues, or dropped tokens depending on implementation. Activation names and exact expert counts attributed to a named model remain source-reported until primary evidence is attached.
+Top-k decides: k = 2 experts per token, weights renormalized — 0.529 and 0.392 become 0.574 and 0.426 (dividing by 0.921). An always-on shared expert completes it: output = Σ weight × expert + shared + residual. Capacity is a tensor dimension: C = ceil(T×k/E × f) = ceil(4 × 1.25) = 5 here. The trace shows it: E1 receives 6 requests for 5 seats — the 6th arrival is dropped, its output carrying only 0.426 of the intended mixture (logits assumed equal to t1’s). Activation names and exact expert counts attributed to a named model remain source-reported until primary evidence is attached.
 
 The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.
 
@@ -55,7 +55,7 @@ The claim mixes a local relation with a global guarantee. A defensible version s
 
 ## Exercise 3 — Architecture decision and transfer — Load balancing
 
-You must reproduce the worked case “Scores [2.1,1.8,0.2] give softmax about [0.529,0.392,0.079]. With top-2, experts 1 and 2 are active. If expert 1 has reached capacity, routing must apply the overflow policy.” under two conditions. Option A uses the full chain through “Load balancing.” Option B is a transparent baseline that retains “Why experts,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:
+You must reproduce the worked case “Routing example reduced to three experts for the calculation: scores [2.1,1.8,0.2] give softmax about [0.529,0.392,0.079]. With top-2, experts 1 and 2 are active. If expert 1 has reached capacity, routing must apply the overflow policy.” under two conditions. Option A uses the full chain through “Load balancing.” Option B is a transparent baseline that retains “Why experts,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:
 
 - the workload and dominant constraint;
 - each option’s mechanism, without slogans;
@@ -66,7 +66,7 @@ You must reproduce the worked case “Scores [2.1,1.8,0.2] give softmax about [0
 
 <details><summary>Elements of a strong solution</summary>
 
-Auxiliary loss encourages more uniform distribution. Too strong may fight useful specialization; too weak permits overloaded experts. Across devices, tokens travel to experts and back. All-to-all can dominate latency even when active compute looks small. Mixed: established mechanisms + source-reported Kimi K3-style choices.
+An auxiliary loss pushes the distribution toward uniform. It is a slider, not a switch: too weak, collapse onto one expert; too strong, it overrules the router even when E1 genuinely is the right choice. The all-to-all paces the step: two round trips per top-2 token, a rhythm set by the busiest expert (E1 at 100%). The 1.2B active parameters measure compute; the network bills the slots — used or not. Mixed: established mechanisms + source-reported Kimi K3-style choices.
 
 A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.
 
@@ -163,7 +163,9 @@ Review the packet as if another group had to reproduce it without speaking to yo
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 14.
-- Vaswani et al., Attention Is All You Need (2017).
+- Shazeer et al., “Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer”, ICLR (2017).
+- Fedus, Zoph & Shazeer, “Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity”, JMLR (2022).
+- Dai et al., “DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models”, ACL (2024).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.

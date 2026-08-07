@@ -129,7 +129,7 @@
 <p><strong>Pourquoi c’est important :</strong> Comprendre la base permet d’évaluer toute modification proposée.</p>
 <p><strong>Vérification rapide :</strong> dans une unité à porte, que signifie multiplication élément par élément ? Réponse : multiplier les coordonnées correspondantes, et non chaque coordonnée par toutes les autres.</p>
 <h3>Conduite du cas guidé</h3>
-<p>Scores [2,1;1,8;0,2] donnent après softmax environ [0,529;0,392;0,079]. Avec top-2, experts 1 et 2 sont actifs. Si l’expert 1 a déjà atteint sa capacité, le routeur doit appliquer la politique de débordement.</p>
+<p>Exemple de routage réduit à trois experts pour le calcul : scores [2,1;1,8;0,2] donnent après softmax environ [0,529;0,392;0,079]. Avec top-2, experts 1 et 2 sont actifs. Si l’expert 1 a déjà atteint sa capacité, le routeur doit appliquer la politique de débordement.</p>
 <p>Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opération, sa forme et le signe attendu. Après chaque ligne, demandez : « Qu’est-ce qui a changé ? Qu’est-ce qui est resté fixe ? Quelle hypothèse avons-nous utilisée ? » Une erreur de calcul corrigée avec une chaîne causale vaut davantage qu’un résultat deviné.</p>
 <h3>Protocole du laboratoire</h3>
 <ol>
@@ -152,19 +152,19 @@
 <tr>
 <td>1</td>
 <td>« Pourquoi des experts suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>Un bloc dense active les mêmes paramètres pour chaque token. Un MoE dispose de plusieurs sous-réseaux et n’en active qu’une partie, augmentant la capacité totale sans coût dense identique.</td>
+<td>Le MoE découple les deux : E sous-réseaux (experts) existent, k seulement s’activent par token. Dans la trace : 64 experts routés + 1 partagé = 26 Md de paramètres, mais (2+1) × 0,4 = 1,2 Md actifs par token — un ratio ≈ 21×.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>« Routeur suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>Le routeur produit un score par expert à partir de la représentation du token. Ces scores sont des décisions apprises, pas des catégories humaines garanties.</td>
+<td>Le routeur est une petite projection : h_t → un logit par expert. Exemple de calcul sur 3 experts : [2,1 ; 1,8 ; 0,2] → softmax [0,529 ; 0,392 ; 0,079]. Ces scores sont des décisions apprises par la perte globale — pas des catégories humaines.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>« Top-k et mélange suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>Les k experts retenus calculent des sorties ensuite pondérées. Un expert partagé peut être toujours actif tandis que d’autres sont routés.</td>
+<td>Top-k tranche : k = 2 experts par token, poids renormalisés — 0,529 et 0,392 deviennent 0,574 et 0,426 (division par 0,921). Un expert partagé, toujours actif, complète : sortie = Σ poids × expert + partagé + résiduel.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 </tbody>
@@ -223,7 +223,9 @@
 <h2>Sources et frontière de preuve</h2>
 <ul>
 <li>Dossier de cours bilingue fourni par le propriétaire, chapitre 14.</li>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Shazeer et al., “Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer”, ICLR (2017).</li>
+<li>Fedus, Zoph &amp; Shazeer, “Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity”, JMLR (2022).</li>
+<li>Dai et al., “DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models”, ACL (2024).</li>
 <li>Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.</li>
 </ul>
 <blockquote>

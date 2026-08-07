@@ -2321,12 +2321,12 @@ assets['advanced-18'] = {
 
 assets['advanced-19'] = {
   "diagram": {
-    "fr": "           h_t (représentation du token t)\n                      │\n                      ▼\n              ┌───────────────┐\n              │    ROUTEUR    │  logits [2,1 ; 1,8 ; 0,2 ; …]\n              └───────┬───────┘\n                      ▼  softmax → [0,529 ; 0,392 ; 0,079]\n              ┌───────────────┐\n              │  TOP-k (k=2)  │  garde E1, E2\n              └───────┬───────┘\n        ┌─────────────┼─────────────┬──────────────┐\n        ▼             ▼             ▼              ▼\n   ┌────────┐   ┌────────┐    ┌────────┐    ┌──────────┐\n   │ E1 C=5 │   │ E2 C=5 │    │ E3 C=5 │    │ PARTAGÉ  │\n   │ 6 dem. │   │ 4 dem. │    │ 3 dem. │    │ toujours │\n   │ ❌ 1   │   │   ok   │    │   ok   │    │  actif   │\n   │ rejeté │   │        │    │        │    │          │\n   └───┬────┘   └───┬────┘    └───┬────┘    └────┬─────┘\n       └────────────┴─────────────┴──────────────┘\n                      ▼  somme pondérée + résiduel\n                   h_t′  (all-to-all retour si multi-GPU)",
-    "en": "           h_t (representation of token t)\n                      │\n                      ▼\n              ┌───────────────┐\n              │    ROUTER     │  logits [2.1, 1.8, 0.2, …]\n              └───────┬───────┘\n                      ▼  softmax → [0.529, 0.392, 0.079]\n              ┌───────────────┐\n              │  TOP-k (k=2)  │  keeps E1, E2\n              └───────┬───────┘\n        ┌─────────────┼─────────────┬──────────────┐\n        ▼             ▼             ▼              ▼\n   ┌────────┐   ┌────────┐    ┌────────┐    ┌──────────┐\n   │ E1 C=5 │   │ E2 C=5 │    │ E3 C=5 │    │  SHARED  │\n   │ 6 req. │   │ 4 req. │    │ 3 req. │    │  always  │\n   │ ❌ 1   │   │   ok   │    │   ok   │    │   on     │\n   │dropped │   │        │    │        │    │          │\n   └───┬────┘   └───┬────┘    └───┬────┘    └────┬─────┘\n       └────────────┴─────────────┴──────────────┘\n                      ▼  weighted sum + residual\n                   h_t′  (all-to-all return if multi-GPU)"
+    "fr": "           h_t (représentation du token t)\n                      │\n                      ▼\n              ┌───────────────┐  E = 4 logits par token ;\n              │    ROUTEUR    │  exemple de calcul sur 3 :\n              └───────┬───────┘  [2,1 ; 1,8 ; 0,2]\n                      ▼  softmax → [0,529 ; 0,392 ; 0,079]\n              ┌───────────────┐\n              │  TOP-k (k=2)  │  garde E1, E2\n              └───────┬───────┘\n      ┌──────────┬────┴─────┬──────────┬──────────┐\n      ▼          ▼          ▼          ▼          ▼\n ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌──────────┐\n │ E1 C=5 │ │ E2 C=5 │ │ E3 C=5 │ │ E4 C=5 │ │ PARTAGÉ  │\n │ 6 dem. │ │ 4 dem. │ │ 3 dem. │ │ 3 dem. │ │ toujours │\n │ ❌ 1   │ │   ok   │ │   ok   │ │   ok   │ │  actif   │\n │ rejeté │ │        │ │        │ │        │ │          │\n └───┬────┘ └───┬────┘ └───┬────┘ └───┬────┘ └────┬─────┘\n     └──────────┴──────────┴──────────┴───────────┘\n                      ▼  somme pondérée + résiduel\n                   h_t′  (all-to-all retour si multi-GPU)",
+    "en": "           h_t (representation of token t)\n                      │\n                      ▼\n              ┌───────────────┐  E = 4 logits per token;\n              │    ROUTER     │  worked example over 3:\n              └───────┬───────┘  [2.1, 1.8, 0.2]\n                      ▼  softmax → [0.529, 0.392, 0.079]\n              ┌───────────────┐\n              │  TOP-k (k=2)  │  keeps E1, E2\n              └───────┬───────┘\n      ┌──────────┬────┴─────┬──────────┬──────────┐\n      ▼          ▼          ▼          ▼          ▼\n ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐ ┌──────────┐\n │ E1 C=5 │ │ E2 C=5 │ │ E3 C=5 │ │ E4 C=5 │ │  SHARED  │\n │ 6 req. │ │ 4 req. │ │ 3 req. │ │ 3 req. │ │  always  │\n │ ❌ 1   │ │   ok   │ │   ok   │ │   ok   │ │   on     │\n │dropped │ │        │ │        │ │        │ │          │\n └───┬────┘ └───┬────┘ └───┬────┘ └───┬────┘ └────┬─────┘\n     └──────────┴──────────┴──────────┴───────────┘\n                      ▼  weighted sum + residual\n                   h_t′  (all-to-all return if multi-GPU)"
   },
   "trace": {
-    "fr": "LOT : T = 8 tokens, E = 4 experts, k = 2, facteur de capacité f = 1,25\nCAPACITÉ C = ceil(T×k/E × f) = ceil(8×2/4 × 1,25) = ceil(5) = 5\n\nROUTEUR sur t1 : logits [2,1 ; 1,8 ; 0,2]\n  exp = [8,166 ; 6,050 ; 1,221]   somme = 15,437\n  softmax = [0,529 ; 0,392 ; 0,079]\n  top-2 → E1, E2 ; poids renormalisés 0,529/0,921 = 0,574 et 0,426\n\nAFFECTATIONS (ordre d’arrivée dans le lot) :\n  t1 → E1,E2   t2 → E1,E3   t3 → E1,E2   t4 → E1,E4\n  t5 → E1,E3   t6 → E1,E2   t7 → E2,E4   t8 → E3,E4\n\nCOMPTAGE      E1 = 6   E2 = 4   E3 = 3   E4 = 3   (total 16 = 8×2 ✅)\n\nE2, E3, E4 ≤ 5 → acceptés                              ✅\nE1 = 6 > C = 5 → le 6ᵉ arrivé (t6) est rejeté          ❌\n  t6 ne reçoit que E2 : sa sortie ne porte que 0,426\n  du mélange prévu ; 57,4 % du signal expert est perdu,\n  seul le résiduel + l’expert partagé sauvent le token.\n\nUTILISATION : E1 5/5=100 %  E2 4/5=80 %  E3 3/5=60 %  E4 3/5=60 %\n  slots réservés 4×5 = 20, utilisés 15 → 25 % de padding payé au all-to-all\n\nCONTRÔLE DE FORME : logits [T=8, E=4] → dispatch [E=4, C=5, d_model].\nUn buffer [4, 4, d] refuserait E1 dès le 5ᵉ token : la capacité est une\ndimension de tenseur, pas une politique optionnelle.\n\nPARAMÈTRES : 64 experts routés × 0,4 Md + 1 partagé × 0,4 Md = 26 Md total\n  actifs par token = (2 + 1) × 0,4 Md = 1,2 Md → ratio ≈ 21×",
-    "en": "BATCH: T = 8 tokens, E = 4 experts, k = 2, capacity factor f = 1.25\nCAPACITY C = ceil(T×k/E × f) = ceil(8×2/4 × 1.25) = ceil(5) = 5\n\nROUTER on t1: logits [2.1, 1.8, 0.2]\n  exp = [8.166, 6.050, 1.221]   sum = 15.437\n  softmax = [0.529, 0.392, 0.079]\n  top-2 → E1, E2; renormalized weights 0.529/0.921 = 0.574 and 0.426\n\nASSIGNMENTS (arrival order within the batch):\n  t1 → E1,E2   t2 → E1,E3   t3 → E1,E2   t4 → E1,E4\n  t5 → E1,E3   t6 → E1,E2   t7 → E2,E4   t8 → E3,E4\n\nCOUNTS        E1 = 6   E2 = 4   E3 = 3   E4 = 3   (total 16 = 8×2 ✅)\n\nE2, E3, E4 ≤ 5 → accepted                              ✅\nE1 = 6 > C = 5 → the 6th arrival (t6) is dropped       ❌\n  t6 only gets E2: its output carries just 0.426 of the\n  intended mixture; 57.4% of the expert signal is lost,\n  and only the residual + shared expert rescue the token.\n\nUTILIZATION: E1 5/5=100%  E2 4/5=80%  E3 3/5=60%  E4 3/5=60%\n  slots reserved 4×5 = 20, used 15 → 25% padding paid over all-to-all\n\nSHAPE CHECK: logits [T=8, E=4] → dispatch [E=4, C=5, d_model].\nA [4, 4, d] buffer would refuse E1 at its 5th token: capacity is a\ntensor dimension, not an optional policy.\n\nPARAMETERS: 64 routed experts × 0.4B + 1 shared × 0.4B = 26B total\n  active per token = (2 + 1) × 0.4B = 1.2B → ratio ≈ 21×"
+    "fr": "LOT : T = 8 tokens, E = 4 experts, k = 2, facteur de capacité f = 1,25\nCAPACITÉ C = ceil(T×k/E × f) = ceil(8×2/4 × 1,25) = ceil(5) = 5\n\nROUTEUR sur t1 (exemple de calcul réduit à 3 experts ; le lot utilise E = 4) :\n  logits [2,1 ; 1,8 ; 0,2]\n  exp = [8,166 ; 6,050 ; 1,221]   somme = 15,437\n  softmax = [0,529 ; 0,392 ; 0,079]\n  top-2 → E1, E2 ; poids renormalisés 0,529/0,921 = 0,574 et 0,426\n\nAFFECTATIONS (ordre d’arrivée dans le lot) :\n  t1 → E1,E2   t2 → E1,E3   t3 → E1,E2   t4 → E1,E4\n  t5 → E1,E3   t6 → E1,E2   t7 → E2,E4   t8 → E3,E4\n\nCOMPTAGE      E1 = 6   E2 = 4   E3 = 3   E4 = 3   (total 16 = 8×2 ✅)\n\nE2, E3, E4 ≤ 5 → acceptés                              ✅\nE1 = 6 > C = 5 → le 6ᵉ arrivé (t6) est rejeté          ❌\n  (hypothèse d’illustration : t6 a les mêmes logits que t1)\n  t6 ne reçoit que E2 : sa sortie ne porte que 0,426\n  du mélange prévu ; 57,4 % du signal expert est perdu,\n  seul le résiduel + l’expert partagé sauvent le token.\n\nUTILISATION : E1 5/5=100 %  E2 4/5=80 %  E3 3/5=60 %  E4 3/5=60 %\n  slots réservés 4×5 = 20, utilisés 15 → 25 % de padding payé au all-to-all\n\nCONTRÔLE DE FORME : logits [T=8, E=4] → dispatch [E=4, C=5, d_model].\nUn buffer [4, 4, d] refuserait E1 dès le 5ᵉ token : la capacité est une\ndimension de tenseur, pas une politique optionnelle.\n\nPARAMÈTRES : 64 experts routés × 0,4 Md + 1 partagé × 0,4 Md = 26 Md total\n  actifs par token = (2 + 1) × 0,4 Md = 1,2 Md → ratio ≈ 21×",
+    "en": "BATCH: T = 8 tokens, E = 4 experts, k = 2, capacity factor f = 1.25\nCAPACITY C = ceil(T×k/E × f) = ceil(8×2/4 × 1.25) = ceil(5) = 5\n\nROUTER on t1 (worked example reduced to 3 experts; the batch uses E = 4):\n  logits [2.1, 1.8, 0.2]\n  exp = [8.166, 6.050, 1.221]   sum = 15.437\n  softmax = [0.529, 0.392, 0.079]\n  top-2 → E1, E2; renormalized weights 0.529/0.921 = 0.574 and 0.426\n\nASSIGNMENTS (arrival order within the batch):\n  t1 → E1,E2   t2 → E1,E3   t3 → E1,E2   t4 → E1,E4\n  t5 → E1,E3   t6 → E1,E2   t7 → E2,E4   t8 → E3,E4\n\nCOUNTS        E1 = 6   E2 = 4   E3 = 3   E4 = 3   (total 16 = 8×2 ✅)\n\nE2, E3, E4 ≤ 5 → accepted                              ✅\nE1 = 6 > C = 5 → the 6th arrival (t6) is dropped       ❌\n  (illustration assumption: t6 shares t1’s logits)\n  t6 only gets E2: its output carries just 0.426 of the\n  intended mixture; 57.4% of the expert signal is lost,\n  and only the residual + shared expert rescue the token.\n\nUTILIZATION: E1 5/5=100%  E2 4/5=80%  E3 3/5=60%  E4 3/5=60%\n  slots reserved 4×5 = 20, used 15 → 25% padding paid over all-to-all\n\nSHAPE CHECK: logits [T=8, E=4] → dispatch [E=4, C=5, d_model].\nA [4, 4, d] buffer would refuse E1 at its 5th token: capacity is a\ntensor dimension, not an optional policy.\n\nPARAMETERS: 64 routed experts × 0.4B + 1 shared × 0.4B = 26B total\n  active per token = (2 + 1) × 0.4B = 1.2B → ratio ≈ 21×"
   },
   "table": {
     "title": {
@@ -2349,7 +2349,7 @@ assets['advanced-19'] = {
       "fr": [
         [
           "Abandon (drop)",
-          "perd E1, garde 0,426 de mélange",
+          "perd E1, garde 0,426 du mélange (logits de t1 supposés)",
           "qualité dégradée, latence stable"
         ],
         [
@@ -2371,7 +2371,7 @@ assets['advanced-19'] = {
       "en": [
         [
           "Drop",
-          "loses E1, keeps 0.426 of the mixture",
+          "loses E1, keeps 0.426 of the mixture (t1’s logits assumed)",
           "degraded quality, stable latency"
         ],
         [
@@ -2465,7 +2465,101 @@ assets['advanced-19'] = {
       "fr": "Faire dessiner les 4 GPU au tableau et tracer le trajet de t7 (E2 puis E4) aller-retour. Compter les flèches à voix haute recadre le débat « MoE = gratuit » en trente secondes.",
       "en": "Have the 4 GPUs drawn on the board and trace t7’s path (E2 then E4) there and back. Counting arrows aloud reframes the “MoE is free” debate in thirty seconds."
     }
-  ]
+  ],
+  problemNotes: [
+    {
+      fr: 'Vote d’ouverture : « 26 Md ou 1,2 Md — lequel dimensionne votre commande de GPU ? ». Garder le décompte affiché : le beat montre que les deux chiffres servent, mais pas au même poste de budget.',
+      en: 'Opening vote: “26B or 1.2B — which sizes your GPU order?”. Keep the tally posted: the beat shows both numbers matter, but on different budget lines.',
+    },
+    {
+      fr: 'Demander d’abord : « comment VOUS aiguilleriez les tokens ? » — par langue ? par thème ? Les règles proposées sont toutes rigides : c’est le contraste voulu avec l’aiguillage appris du beat.',
+      en: 'Ask first: “how would YOU route the tokens?” — by language? by topic? Every proposed rule is rigid: exactly the intended contrast with the beat’s learned switchboard.',
+    },
+    {
+      fr: 'Question éclair : « pourquoi pas k = 64 ? pourquoi pas k = 1 ? ». Chaque extrême se réfute en une phrase — coût dense d’un côté, gradient fragile de l’autre. Le beat justifie le milieu.',
+      en: 'Flash question: “why not k = 64? why not k = 1?”. Each extreme refutes itself in one sentence — dense cost on one side, fragile gradient on the other. The beat justifies the middle.',
+    },
+    {
+      fr: 'Faire jouer la scène avant la formule : 4 apprenants-experts, 5 jetons chacun, 16 affectations à distribuer selon la trace. Le rejet de t6 doit ARRIVER physiquement avant d’être expliqué.',
+      en: 'Stage it before the formula: 4 learner-experts, 5 chips each, 16 assignments dealt out per the trace. t6’s rejection must physically HAPPEN before being explained.',
+    },
+    {
+      fr: 'Écrire 6/4/3/3 au tableau et demander : « faut-il forcer 4/4/4/4 ? ». Laisser le débat pour/contre s’installer deux minutes — ce débat est précisément le curseur que le beat formalise.',
+      en: 'Write 6/4/3/3 on the board and ask: “should we force 4/4/4/4?”. Let the for/against debate run two minutes — that debate is precisely the slider the beat formalizes.',
+    },
+    {
+      fr: 'Faire dessiner les 4 GPU et tracer le trajet complet de t7 (vers E2, vers E4, deux retours). Compter les traversées à voix haute AVANT d’introduire le mot « all-to-all ».',
+      en: 'Have the 4 GPUs drawn and t7’s full path traced (to E2, to E4, two returns). Count the crossings aloud BEFORE introducing the word “all-to-all”.',
+    },
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse : la mémoire au chargement suit les 26 Md — tous les experts résident ; les FLOPs par token suivent les 1,2 Md actifs. Erreur attendue, à récolter explicitement : « les 26 Md déterminent les FLOPs ». Les deux chiffres servent, sur deux postes différents.',
+      en: 'Answer: load-time memory follows the 26B — every expert resides; FLOPs per token follow the 1.2B active. Expected wrong answer, worth harvesting explicitly: “the 26B determines FLOPs”. Both numbers matter, on two different budget lines.',
+    },
+    {
+      fr: 'Réponse : logits [2,1 ; 1,8 ; 1,9] → softmax ≈ [0,391 ; 0,289 ; 0,320] : le top-2 devient E1 et E3 — E3 remplace E2. Et non, le routeur n’a rien « compris » : un score appris a bougé, la décision a basculé. Erreur attendue : chercher une explication sémantique au basculement.',
+      en: 'Answer: logits [2.1, 1.8, 1.9] → softmax ≈ [0.391, 0.289, 0.320]: the top-2 becomes E1 and E3 — E3 replaces E2. And no, the router “understood” nothing: a learned score moved, the decision flipped. Expected wrong answer: hunting for a semantic explanation of the flip.',
+    },
+    {
+      fr: 'Réponse : 0,529/0,921 = 0,574 et 0,392/0,921 = 0,426, avec 0,921 = 0,529 + 0,392. L’expert partagé s’ajoute hors renormalisation — toujours actif, il n’est pas en compétition : il traite tous les tokens. Erreur attendue : renormaliser sur les trois scores.',
+      en: 'Answer: 0.529/0.921 = 0.574 and 0.392/0.921 = 0.426, with 0.921 = 0.529 + 0.392. The shared expert adds outside the renormalization — always on, it competes with nobody: it processes every token. Expected wrong answer: renormalizing over all three scores.',
+    },
+    {
+      fr: 'Réponse : f = 1,0 → C = 4 : E1 rejette 2 tokens (6 − 4), 16 slots dont 14 remplis (2 vides) ; f = 2,0 → C = 8 : zéro rejet, 32 slots dont 16 utilisés (16 vides). Erreurs attendues : oublier le ceil, ou compter des rejets chez E2-E4 — seul E1 déborde.',
+      en: 'Answer: f = 1.0 → C = 4: E1 drops 2 tokens (6 − 4), 16 slots with 14 filled (2 empty); f = 2.0 → C = 8: zero drops, 32 slots with 16 used (16 empty). Expected misses: forgetting the ceil, or counting drops at E2-E4 — only E1 overflows.',
+    },
+    {
+      fr: 'Réponse : si E1 est réellement le meilleur pour ces tokens, forcer 4/4/4/4 les envoie vers des experts moins bons — la qualité paie l’uniformité. La perte d’équilibrage combat alors la spécialisation utile : c’est un curseur, pas un objectif. Erreur attendue : « l’uniforme est toujours la cible ».',
+      en: 'Answer: if E1 genuinely is best for those tokens, forcing 4/4/4/4 sends them to worse experts — quality pays for uniformity. The balancing loss then fights useful specialization: it is a slider, not a goal. Expected wrong answer: “uniform is always the target”.',
+    },
+    {
+      fr: 'Réponse : deux experts distants = deux allers + deux retours = quatre traversées réseau pour UN token ; et le buffer [E, C, d] voyage en entier, padding compris. Les 1,2 Md actifs mesurent le calcul, pas le réseau. Erreur attendue : « moins de FLOPs = plus rapide ».',
+      en: 'Answer: two remote experts = two out + two back = four network crossings for ONE token; and the [E, C, d] buffer travels whole, padding included. The 1.2B active parameters measure compute, not the network. Expected wrong answer: “fewer FLOPs = faster”.',
+    },
+  ],
+  conceptVisuals: {
+    0: {
+      body: {
+        fr: '                    dense 26 Md        MoE 64 + 1 experts\nparamètres          26 Md              26 Md\nen mémoire GPU      26 Md              26 Md    ← identique !\nFLOPs par token     ∝ 26 Md            ∝ 1,2 Md (top-2 + partagé)\n\n                    ratio ≈ 21× — sur les FLOPs, et seulement là',
+        en: '                    dense 26B          MoE 64 + 1 experts\nparameters          26B                26B\nin GPU memory       26B                26B      ← identical!\nFLOPs per token     ∝ 26B              ∝ 1.2B  (top-2 + shared)\n\n                    ratio ≈ 21× — on FLOPs, and only there',
+      },
+      note: {
+        fr: 'Faire entourer la ligne « en mémoire GPU » : c’est elle qui casse l’intuition « MoE = petit modèle ». Revenir à cette ligne au beat communication, quand la latence s’ajoutera au tableau.',
+        en: 'Have the “in GPU memory” row circled: it is the one that breaks the “MoE = small model” intuition. Return to this row in the communication beat, when latency joins the picture.',
+      },
+    },
+    3: {
+      body: {
+        fr: 'buffer de dispatch [E, C, d]  avec C = 5\n\n       slot →   1     2     3     4     5     demandes\nE1             t1    t2    t3    t4    t5     6 → ❌ t6 rejeté\nE2             t1    t3    t6    t7     ·     4\nE3             t2    t5    t8     ·     ·     3\nE4             t4    t7    t8     ·     ·     3\n\n16 affectations, 20 slots : 15 remplis, 5 vides, 1 rejet',
+        en: 'dispatch buffer [E, C, d]  with C = 5\n\n       slot →   1     2     3     4     5     requests\nE1             t1    t2    t3    t4    t5     6 → ❌ t6 dropped\nE2             t1    t3    t6    t7     ·     4\nE3             t2    t5    t8     ·     ·     3\nE4             t4    t7    t8     ·     ·     3\n\n16 assignments, 20 slots: 15 filled, 5 empty, 1 dropped',
+      },
+      note: {
+        fr: 'Faire vérifier les comptes ligne par ligne contre la liste d’affectations de la trace, puis demander : « qui décide que c’est t6 qui saute, et pas t1 ? » — l’ordre d’arrivée, une décision d’implémentation, pas de qualité.',
+        en: 'Have the counts checked row by row against the trace’s assignment list, then ask: “who decides t6 is the one to go, and not t1?” — arrival order, an implementation decision, not a quality one.',
+      },
+    },
+    5: {
+      body: {
+        fr: 'trajet d’UN token top-2 (experts sur des GPU distincts)\n\n        t1 (top-2 : E1, E2)\nGPU d’origine ──▶ GPU(E1) ──▶ retour   ┐ deux allers-retours\nGPU d’origine ──▶ GPU(E2) ──▶ retour   ┘ par token top-2\n\nle buffer [4 experts × 5 slots] fait le même voyage —\n15 slots utiles et 5 vides paient le même all-to-all',
+        en: 'the journey of ONE top-2 token (experts on separate GPUs)\n\n        t1 (top-2: E1, E2)\norigin GPU ──▶ GPU(E1) ──▶ return      ┐ two round trips\norigin GPU ──▶ GPU(E2) ──▶ return      ┘ per top-2 token\n\nthe [4 experts × 5 slots] buffer makes the same trip —\n15 useful slots and 5 empty ones pay the same all-to-all',
+      },
+      note: {
+        fr: 'Faire multiplier : 8 tokens × 2 experts × 2 sens = 32 traversées pour un seul pas de couche MoE. Puis demander ce qui change si les 4 experts partagent un GPU — tout le beat tient dans cette réponse.',
+        en: 'Have them multiply: 8 tokens × 2 experts × 2 directions = 32 crossings for a single MoE layer step. Then ask what changes if all 4 experts share one GPU — the whole beat sits in that answer.',
+      },
+    },
+  },
+  transfer: {
+    body: {
+      fr: 'Reprenez le lot de la trace (T = 8, E = 4, k = 2, f = 1,25).\n\n1. Pré-enregistrez : que devient le nombre de rejets si k passe à 1 (f inchangé) ? Et si f passe à 1,5 (k = 2) ?\n2. Calculez C et les rejets dans les deux cas, en réutilisant les affectations de la trace (premier expert de chaque paire pour k = 1).\n3. Concluez : lequel des deux leviers achète de la qualité, et avec quelle monnaie ?',
+      en: 'Rerun the trace’s batch (T = 8, E = 4, k = 2, f = 1.25).\n\n1. Pre-register: what happens to the drop count if k goes to 1 (f unchanged)? And if f goes to 1.5 (k = 2)?\n2. Compute C and the drops in both cases, reusing the trace’s assignments (first expert of each pair for k = 1).\n3. Conclude: which of the two levers buys quality, and in what currency?',
+    },
+    notes: {
+      fr: 'Réponses : k = 1 → C = ceil(8×1/4 × 1,25) = 3 ; la charge top-1 devient 6/1/1/0 et E1 rejette 3 tokens sur 6 — moins de calcul, plus de casse. f = 1,5 → C = 6 : zéro rejet, mais 24 slots pour 16 affectations = 33 % de padding payé au all-to-all. Conclusion attendue : f achète de la qualité (moins de rejets) en monnaie de padding et de latence ; k achète du calcul en monnaie de robustesse du mélange. Vérifier les pré-enregistrements avant tout calcul. 10 minutes.',
+      en: 'Answers: k = 1 → C = ceil(8×1/4 × 1.25) = 3; the top-1 load becomes 6/1/1/0 and E1 drops 3 of its 6 — less compute, more breakage. f = 1.5 → C = 6: zero drops, but 24 slots for 16 assignments = 33% padding paid over the all-to-all. Expected conclusion: f buys quality (fewer drops) in the currency of padding and latency; k buys compute in the currency of mixture robustness. Check pre-registrations before any computation. Ten minutes.',
+    },
+  },
 };
 
 assets['advanced-20'] = {

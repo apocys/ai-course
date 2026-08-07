@@ -104,7 +104,7 @@ Before class, the instructor runs the worked case and lab, prints the exercise p
 
 ### Running the worked case
 
-Scores [2.1,1.8,0.2] give softmax about [0.529,0.392,0.079]. With top-2, experts 1 and 2 are active. If expert 1 has reached capacity, routing must apply the overflow policy.
+Routing example reduced to three experts for the calculation: scores [2.1,1.8,0.2] give softmax about [0.529,0.392,0.079]. With top-2, experts 1 and 2 are active. If expert 1 has reached capacity, routing must apply the overflow policy.
 
 Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.
 
@@ -119,9 +119,9 @@ Do not reveal the result at once. Ask learners to predict the next operation, it
 
 | # | Observable misconception | Grounded correction | Probe |
 |---|---|---|---|
-| 1 | “Why experts guarantees the outcome without assumptions or measurement.” | A dense block activates the same parameters for every token. MoE has multiple subnetworks and activates only some, increasing total capacity without identical dense cost. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 2 | “Router guarantees the outcome without assumptions or measurement.” | Router produces a score per expert from token representation. Scores are learned decisions, not guaranteed human categories. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 3 | “Top-k and mixture guarantees the outcome without assumptions or measurement.” | Selected k experts compute outputs that are then weighted. A shared expert may always be active while others are routed. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 1 | “Why experts guarantees the outcome without assumptions or measurement.” | MoE decouples the two: E subnetworks (experts) exist, only k activate per token. In the trace: 64 routed experts + 1 shared = 26B parameters, but (2+1) × 0.4 = 1.2B active per token — a ratio of ≈ 21×. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “Router guarantees the outcome without assumptions or measurement.” | The router is a small projection: h_t → one logit per expert. Worked example over 3 experts: [2.1, 1.8, 0.2] → softmax [0.529, 0.392, 0.079]. These scores are decisions learned through the global loss — not human categories. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “Top-k and mixture guarantees the outcome without assumptions or measurement.” | Top-k decides: k = 2 experts per token, weights renormalized — 0.529 and 0.392 become 0.574 and 0.426 (dividing by 0.921). An always-on shared expert completes it: output = Σ weight × expert + shared + residual. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
 > **Boundary to maintain:** Activation names and exact expert counts attributed to a named model remain source-reported until primary evidence is attached.
 
@@ -164,7 +164,9 @@ Follow-up closes only when the new artifact shows the causal chain, check, and b
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 14.
-- Vaswani et al., Attention Is All You Need (2017).
+- Shazeer et al., “Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer”, ICLR (2017).
+- Fedus, Zoph & Shazeer, “Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity”, JMLR (2022).
+- Dai et al., “DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models”, ACL (2024).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.
