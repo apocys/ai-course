@@ -330,7 +330,9 @@ store.save(mission_id, state)                    # après CHAQUE jalon
 ```
 réserver stock → débiter compte → créer expédition ✗
    compensations en ordre INVERSE : recréditer, puis libérer le stock
-```---
+```
+
+---
 
 # Slide 23 — Circuit breaker: the 3 states
 

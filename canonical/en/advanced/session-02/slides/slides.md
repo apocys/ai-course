@@ -170,7 +170,9 @@ while True:
                             "tool_use_id": block.id,
                             "content": out})
     messages.append({"role": "user", "content": results})
-```---
+```
+
+---
 
 ## Anatomy of a tool definition
 
@@ -243,7 +245,9 @@ The model guesses → it guesses **wrong**.
     "required": ["query"]
   }
 }
-```---
+```
+
+---
 
 ## Design principles (certification)
 

@@ -115,7 +115,9 @@ Preparation *Claude Certified Architect*
 { "jsonrpc": "2.0", "id": 42, "method": "tools/call",
   "params": { "name": "rechercher_commande",
               "arguments": { "numero": "CMD-2026-0193" } } }
-```---
+```
+
+---
 
 # Session lifecycle
 
@@ -154,7 +156,9 @@ The server = **subprocess** of the host. JSON-RPC to stdin/stdout.
 { "mcpServers": { "commandes": {
     "command": "python",
     "args": ["/opt/mcp/serveur_commandes.py"] } } }
-```---
+```
+
+---
 
 # The stdio trap (exercise demo)
 
@@ -236,7 +240,9 @@ but “WHO decides to invoke it?” »**
     "properties": { "numero": {"type": "string"},
                     "montant": {"type": "number"} },
     "required": ["numero", "montant"] } }
-```---
+```
+
+---
 
 # Resources — exposed by the application
 

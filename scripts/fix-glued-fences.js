@@ -31,7 +31,10 @@ const ROOT = path.join(__dirname, '..');
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
 const CHECK_ONLY = process.argv.includes('--check');
 
-const FENCE_OK = /^```[A-Za-z0-9_+-]*\s*$/;
+// A fence's info string must START with an alphanumeric. Allowing '-' to lead
+// makes "```---" (a closing fence glued to a slide separator) look like a
+// fence with language "---", which silently hid 9 real defects.
+const FENCE_OK = /^```([A-Za-z0-9][A-Za-z0-9_+-]*)?\s*$/;
 
 function deckPaths() {
   const out = [];
@@ -55,6 +58,27 @@ function isGlued(line) {
 function pushProse(out, text) {
   const t = text.replace(/\s+$/, '');
   if (t.trim()) out.push(t);
+}
+
+// Third glue variant: a slide separator glued to the heading that follows it,
+// e.g. "---# Slide 8 — Strategy 1: summary". Marp reads that as an <h1> whose
+// text starts with "---", so the slide break never happens and the deck loses
+// a slide. Split into "---", blank line, heading.
+const SEP_HEADING_GLUE = /^---(#{1,6}\s.*)$/m;
+
+function splitSeparatorHeading(src) {
+  const out = [];
+  let inFence = false;
+  for (const line of src.split('\n')) {
+    if (/^```/.test(line)) { inFence = !inFence; out.push(line); continue; }
+    const m = !inFence && SEP_HEADING_GLUE.exec(line);
+    if (m) {
+      out.push('---', '', m[1]);
+      continue;
+    }
+    out.push(line);
+  }
+  return out.join('\n');
 }
 
 function fixText(src) {
@@ -83,7 +107,7 @@ function fixText(src) {
       if (!inFence) {
         before = rest.slice(0, start + (runLen - 3));
         after = rest.slice(end);
-        const m = after.match(/^([A-Za-z0-9_+-]+)/);
+        const m = after.match(/^([A-Za-z0-9][A-Za-z0-9_+-]*)/);
         if (m) { fenceLang = m[1]; after = after.slice(m[1].length); }
       } else {
         before = rest.slice(0, start);
@@ -109,21 +133,35 @@ let scanned = 0, changed = 0, problems = [];
 for (const md of deckPaths()) {
   scanned++;
   const src = fs.readFileSync(md, 'utf8');
-  const bad = src.split('\n').filter(isGlued);
-  if (!bad.length) continue;
+  const lines = src.split('\n');
+  const bad = lines.filter(isGlued);
+  const gluedHeadings = [];
+  {
+    let inFence = false;
+    for (const l of lines) {
+      if (/^```/.test(l)) { inFence = !inFence; continue; }
+      if (!inFence && SEP_HEADING_GLUE.test(l)) gluedHeadings.push(l);
+    }
+  }
+  if (!bad.length && !gluedHeadings.length) continue;
   const rel = path.relative(ROOT, md);
+  const detail = [
+    bad.length ? `${bad.length} glued fence line(s)` : null,
+    gluedHeadings.length ? `${gluedHeadings.length} separator/heading glue` : null,
+  ].filter(Boolean).join(', ');
 
-  if (CHECK_ONLY) { problems.push(`${rel}: ${bad.length} glued fence line(s)`); continue; }
+  if (CHECK_ONLY) { problems.push(`${rel}: ${detail}`); continue; }
 
-  const fixed = fixText(src);
+  const fixed = splitSeparatorHeading(fixText(src));
   const stillBad = fixed.split('\n').filter(isGlued);
   const fenceCount = (fixed.match(/^```/gm) || []).length;
   if (fenceCount % 2 !== 0) { problems.push(`${rel}: UNBALANCED fences after fix (${fenceCount})`); continue; }
   if (stillBad.length) { problems.push(`${rel}: ${stillBad.length} unresolved`); continue; }
+  if (SEP_HEADING_GLUE.test(fixed)) { problems.push(`${rel}: separator/heading glue unresolved`); continue; }
 
   fs.writeFileSync(md, fixed, 'utf8');
   changed++;
-  console.log(`fixed ${rel}: ${bad.length} glued fence line(s)`);
+  console.log(`fixed ${rel}: ${detail}`);
 }
 
 console.log(`\nScanned ${scanned} decks; ${CHECK_ONLY ? 'flagged' : 'fixed'} ${CHECK_ONLY ? problems.length : changed}.`);
@@ -132,4 +170,4 @@ if (problems.length) {
   problems.forEach(p => console.log('  - ' + p));
   process.exit(1);
 }
-console.log('✅ No glued code fences.');
+console.log('✅ No glued code fences or separator/heading glue.');

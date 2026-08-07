@@ -320,7 +320,9 @@ def consulter_factures(ctx: RunContextWrapper[ContexteClient]) -> str:
 
 agent = Agent[ContexteClient](name="support", ...)
 Runner.run(agent, msg, context=ContexteClient("C-4812", "premium"))
-```---
+```
+
+---
 
 ## Slide 22 — ⚠ Safety rule (exam classic)
 
@@ -399,7 +401,9 @@ except asyncio.TimeoutError:
     res = reponse_degradee(...)
 except OutputGuardrailTripwireTriggered:
     res = escalade_humaine(msg)
-```---
+```
+
+---
 
 ## Slide 28 — Idempotence: the case of reimbursement
 

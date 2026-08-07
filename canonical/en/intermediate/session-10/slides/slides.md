@@ -301,7 +301,9 @@ An AI project cannot be planned like a CRUD: **we don't know in advance if it wi
 
 <!-- Trainer notes: rapid sequence (compressible if delayed). Anchor question: “In your organization, who wears the ethics hat today? » Silence is frequent — and instructive. -->
 
----# Slide 22 — 🎓 Time for the final project!
+---
+
+# Slide 22 — 🎓 Time for the final project!
 
 **Format: 4 min lightning pitch + 1 min of questions, merciless timer ⏱️**
 

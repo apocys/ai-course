@@ -148,7 +148,9 @@ but not in **wheelbarrow** 🛞?
   chien • • chat
         • hamster        • pizza
                          • sushi
-```---
+```
+
+---
 
 # Slide 12 — The magic of word arithmetic ✨
 

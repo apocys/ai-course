@@ -87,7 +87,9 @@ The product must be designed **knowing** that:
 
 <!-- Notes: This is THE difference with classic (deterministic) software. A “save” button works or crashes. An AI response may be *plausibly wrong*. The whole UX flows from that. -->
 
----## Slide 8 — Three pillars of AI UX
+---
+
+## Slide 8 — Three pillars of AI UX
 
 1. **Manage uncertainty** — anticipate the error in the journey
 2. **Trust Indicators** — show when AI is safe… and when it is not
