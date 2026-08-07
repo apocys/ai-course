@@ -94,7 +94,7 @@ Each specialized agent has:| | |
 ## Slide 8 — Pattern 1: the pipeline (the chain)
 
 ```
-🔍 Chercheur → ✍️ Rédacteur → 🕵️ Vérificateur → 📣 Publieur
+🔍 Researcher → ✍️ Writer → 🕵️ Fact-checker → 📣 Publisher
 ```
 
 - Each agent transforms the output of the previous one
@@ -110,11 +110,11 @@ Each specialized agent has:| | |
 
 ```
             ┌────────────────┐
-            │ ORCHESTRATEUR  │  décompose · délègue · assemble
+            │ ORCHESTRATOR   │  decomposes · delegates · assembles
             └──┬─────┬────┬──┘
                ▼     ▼    ▼
            🔍       ✍️      🕵️
-        (les exécutants ne se parlent pas entre eux)
+        (the workers do not talk to each other)
 ```
 
 - The decomposition is **decided at execution**, by an agent
@@ -128,9 +128,9 @@ Each specialized agent has:| | |
 ## Slide 10 — Pattern 3: debate / consensus
 
 ```
-✍️ Rédacteur A ──┐
-                 ├──▶ ⚖️ JUGE ──▶ meilleure version / synthèse
-✍️ Rédacteur B ──┘
+✍️ Writer A ──┐
+              ├──▶ ⚖️ JUDGE ──▶ best version / synthesis
+✍️ Writer B ──┘
 ```
 
 - **Independent** answers → a judge decides (or a vote)
@@ -146,7 +146,7 @@ Each specialized agent has:| | |
 
 ```
         ┌──────────────┐
-        │ SUPERVISEUR  │  observe · valide · interrompt · réassigne
+        │ SUPERVISOR   │  observes · validates · interrupts · reassigns
         └──────┬───────┘
            surveille
    ┌───────────┼───────────┐
@@ -237,13 +237,13 @@ And there, historically: **chaos.**
 ```
   3 applications          4 outils
   ┌──────────┐           ┌──────────────┐
-  │ Claude   │──┬──┬──┬──│ Base de       │
-  │ GPT      │──┼──┼──┼──│  données      │
-  │ Votre app│──┼──┼──┼──│ Recherche web │
+  │ Claude   │──┬──┬──┬──│ Database      │
+  │ GPT      │──┼──┼──┼──│  data         │
+  │ Your app │──┼──┼──┼──│ Web search    │
   └──────────┘  └──┴──┴──│ GitHub        │
                          │ Slack         │
                          └──────────────┘
-      3 × 4 = 12 intégrations sur mesure 😱
+      3 × 4 = 12 custom integrations 😱
 ```
 
 +1 application → +4 integrations · +1 tool → +3 integrations
@@ -271,12 +271,12 @@ And there, historically: **chaos.**
 
 ```
 ┌───────────────────────────────┐        ┌────────────────────────┐
-│  HÔTE  = votre application    │        │  SERVEUR MCP           │
-│  (Claude Desktop, IDE,        │        │  = expose des capacités│
+│  HOST  = your application     │        │  MCP SERVER            │
+│  (Claude Desktop, IDE,        │        │  = exposes capabilities│
 │   votre app NewsRoom…)        │        │  · Tools               │
 │   ┌───────────────────┐       │        │  · Resources           │
 │   │  CLIENT MCP       │◀──────┼───────▶│  · Prompts             │
-│   │  1 client ↔ 1 serveur     │        │  (ex. serveur GitHub)  │
+│   │  1 client ↔ 1 server      │        │  (e.g. GitHub server)  │
 │   └───────────────────┘       │        └────────────────────────┘
 └───────────────────────────────┘
 ```
@@ -316,7 +316,7 @@ Mnemo: **stdio = local · HTTP = remote** ⚠ (remote transport is evolving — 
 
 | Primitive | Who decides? | What | Example (GitHub server) |
 |---|---|---|---|
-| **Tools** 🔧 | **The model** | Executable actions (= tool calling S5, standardized) | `créer_issue(titre, corps)` |
+| **Tools** 🔧 | **The model** | Executable actions (= tool calling S5, standardized) | `create_issue(title, body)` |
 | **Resources** 📚 | **The application** | Read data injected into context | content of `README.md` |
 | **Prompts** 📋 | **The user** | Ready-to-use prompt templates | “analyze this pull request” |
 
@@ -328,7 +328,7 @@ Mnemo: **stdio = local · HTTP = remote** ⚠ (remote transport is evolving — 
 
 1. The Seeker (host) needs to search
 2. Host → client: “list of web search server tools?”
-3. The model chooses `recherche_web(requête)`
+3. The model chooses `web_search(query)`
 4. Client → server: executes the call
 5. The server returns the result
 6. The result enters the loop: this is the **“observe”** step of Session 6!
@@ -355,18 +355,18 @@ MCP servers available off the shelf (list growing every week ⚠):
 ## Slide 26 — Build YOUR MCP server (pseudo-code)
 
 ```
-serveur = nouveau ServeurMCP("crm-interne")
+server = new MCPServer("crm-internal")
 
-serveur.tool("chercher_client",
-  description: "Recherche un client par nom ou e-mail",
-  schéma: { requete: string },
-  exécution: (args) => crm.chercher(args.requete))
+server.tool("search_client",
+  description: "Search for a client by name or e-mail",
+  schema: { query: string },
+  execution: (args) => crm.search(args.query))
 
-serveur.resource("crm://clients/actifs",
-  description: "Liste des clients actifs",
-  lecture: () => crm.listeActifs())
+server.resource("crm://clients/active",
+  description: "List of active clients",
+  read: () => crm.listActive())
 
-serveur.démarrer(transport: stdio)
+server.start(transport: stdio)
 ```
 
 <!-- Speaker Notes: Three messages: (1) each `tool` = exactly the S5 tool definition — name, description, diagram: “you already know how to do it”; (2) written ONCE → all your hosts benefit (the N+M gain); (3) security does not change — least privilege, human validation for the irreversible. No one should copy the code: it is conceptual pseudo-code. -->
@@ -376,12 +376,12 @@ serveur.démarrer(transport: stdio)
 ## Slide 27 — NewsRoom, final version 🏗️
 
 ```
-              ┌─ SUPERVISEUR (conformité) ─┐
+              ┌─ SUPERVISOR (compliance) ──┐
               ▼             ▼              ▼
- 🔍 Chercheur → ✍️ Rédacteur → 🕵️ Vérificateur → 📣 Publieur
+ 🔍 Researcher → ✍️ Writer → 🕵️ Fact-checker → 📣 Publisher
      │                             │                │
-  [MCP: recherche web]      [MCP: recherche]   [MCP: Slack]
-                                                + validation humaine ✋
+  [MCP: web search]         [MCP: search]     [MCP: Slack]
+                                                + human validation ✋
 ```
 
 **4 specialized agents · supervised pipeline · tools connected in MCP · human safeguard before publication**

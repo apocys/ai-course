@@ -48,7 +48,7 @@ MCP = <em>Model Context Protocol</em>, open standard initiated by Anthropic <img
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="4" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="architecture-the-three-components">Architecture: the three components</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>┌──────────────── HÔTE (IDE, app de chat) ────────────────┐
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>┌──────────────── HOST (IDE, chat app) ───────────────────┐
 │   ┌──────────┐     ┌──────────┐     ┌──────────┐        │
 │   │ Client 1 │     │ Client 2 │     │ Client 3 │        │
 │   └────┬─────┘     └────┬─────┘     └────┬─────┘        │
@@ -118,8 +118,8 @@ MCP = <em>Model Context Protocol</em>, open standard initiated by Anthropic <img
 </tbody>
 </table>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;jsonrpc&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2.0&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;method&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tools/call&quot;</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;params&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rechercher_commande&quot;</span><span class="hljs-punctuation">,</span>
-              <span class="hljs-attr">&quot;arguments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;numero&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CMD-2026-0193&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-attr">&quot;params&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;search_commande&quot;</span><span class="hljs-punctuation">,</span>
+              <span class="hljs-attr">&quot;arguments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;order_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CMD-2026-0193&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span>
 </code></pre>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="7" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -163,8 +163,8 @@ Old client + recent server = cooperation on the common base.</p>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="10" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="the-stdio-trap-exercise-demo">The stdio trap (exercise demo)</h1>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-meta">@mcp.tool()</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">rechercher</span>(<span class="hljs-params">numero: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">dict</span>:
-    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;debug: étape 2 OK&quot;</span>)   <span class="hljs-comment"># ← <img class="emoji" draggable="false" alt="💥" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f4a5.svg" data-marp-twemoji=""/> BOUM</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">order_id: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">dict</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;debug: step 2 OK&quot;</span>)     <span class="hljs-comment"># ← <img class="emoji" draggable="false" alt="💥" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f4a5.svg" data-marp-twemoji=""/> BOOM</span>
     ...
 </code></pre>
 <ul>
@@ -276,12 +276,12 @@ but “WHO decides to invoke it?”</strong></p>
 <li>Output: structured content blocks (<code>text</code>, <code>image</code>, embedded resource)</li>
 <li><strong>Side effects allowed</strong> ⇒ user consent required</li>
 </ul>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;rembourser_commande&quot;</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Rembourse une commande. Refusé &gt; 500 $.&quot;</span><span class="hljs-punctuation">,</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;refund_order&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Refunds an order. Refused &gt; $500.&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;inputSchema&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;numero&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-                    <span class="hljs-attr">&quot;montant&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;number&quot;</span><span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;numero&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;montant&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span>
+    <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;order_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+                    <span class="hljs-attr">&quot;amount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;number&quot;</span><span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;order_id&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;amount&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span>
 </code></pre>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="16" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
@@ -289,7 +289,7 @@ but “WHO decides to invoke it?”</strong></p>
 <ul>
 <li>Identified by <strong>URI</strong>: <code>file:///rapports/q2.pdf</code> · <code>db://clients/12345</code> · <code>api://meteo/paris</code></li>
 <li><strong>Read only</strong> — if it modifies a state, it's a Tool</li>
-<li><strong>Templates</strong>: <code>db://commandes/{numero}</code> — resource families</li>
+<li><strong>Templates</strong>: <code>db://commandes/{order_id}</code> — resource families</li>
 <li><strong>Subscriptions</strong>: <code>resources/subscribe</code> → <code>notifications/resources/updated</code></li>
 </ul>
 <blockquote>
@@ -337,30 +337,30 @@ but “WHO decides to invoke it?”</strong></p>
 mcp = FastMCP(<span class="hljs-string">&quot;commandes&quot;</span>)
 
 <span class="hljs-meta">@mcp.tool()</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">rechercher_commande</span>(<span class="hljs-params">numero: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">dict</span>:
-    <span class="hljs-string">&quot;&quot;&quot;Le modèle décide QUAND appeler — rédigez pour lui.&quot;&quot;&quot;</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">search_commande</span>(<span class="hljs-params">order_id: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">dict</span>:
+    <span class="hljs-string">&quot;&quot;&quot;The model decides WHEN to call — write it for the model.&quot;&quot;&quot;</span>
     ...
 
-<span class="hljs-meta">@mcp.resource(<span class="hljs-params"><span class="hljs-string">&quot;db://commandes/{numero}&quot;</span></span>)</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">fiche</span>(<span class="hljs-params">numero: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>: ...
+<span class="hljs-meta">@mcp.resource(<span class="hljs-params"><span class="hljs-string">&quot;db://commandes/{order_id}&quot;</span></span>)</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fiche</span>(<span class="hljs-params">order_id: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>: ...
 
 <span class="hljs-meta">@mcp.prompt()</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">analyse_litige</span>(<span class="hljs-params">numero: <span class="hljs-built_in">str</span>, motif: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>: ...
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">analyse_litige</span>(<span class="hljs-params">order_id: <span class="hljs-built_in">str</span>, motif: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>: ...
 
-mcp.run()   <span class="hljs-comment"># stdio par défaut</span>
+mcp.run()   <span class="hljs-comment"># stdio by default</span>
 </code></pre>
 <p><img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> <em>SDK API evolving — check version.</em></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="21" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="server-side-safeguard-the-500">Server-side safeguard: the $500</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">MAX_REMBOURSEMENT = <span class="hljs-number">500.0</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">MAX_REFUND = <span class="hljs-number">500.0</span>
 
 <span class="hljs-meta">@mcp.tool()</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">rembourser_commande</span>(<span class="hljs-params">numero: <span class="hljs-built_in">str</span>, montant: <span class="hljs-built_in">float</span></span>) -&gt; <span class="hljs-built_in">dict</span>:
-    <span class="hljs-keyword">if</span> montant &gt; MAX_REMBOURSEMENT:
-        <span class="hljs-keyword">return</span> { <span class="hljs-string">&quot;statut&quot;</span>: <span class="hljs-string">&quot;refuse&quot;</span>, <span class="hljs-string">&quot;escalade&quot;</span>: <span class="hljs-literal">True</span>,
-                 <span class="hljs-string">&quot;raison&quot;</span>: <span class="hljs-string">&quot;Validation humaine requise&quot;</span> }
-    <span class="hljs-keyword">return</span> { <span class="hljs-string">&quot;statut&quot;</span>: <span class="hljs-string">&quot;effectue&quot;</span>, ... }
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">refund_order</span>(<span class="hljs-params">order_id: <span class="hljs-built_in">str</span>, amount: <span class="hljs-built_in">float</span></span>) -&gt; <span class="hljs-built_in">dict</span>:
+    <span class="hljs-keyword">if</span> amount &gt; MAX_REFUND:
+        <span class="hljs-keyword">return</span> { <span class="hljs-string">&quot;status&quot;</span>: <span class="hljs-string">&quot;refused&quot;</span>, <span class="hljs-string">&quot;escalate&quot;</span>: <span class="hljs-literal">True</span>,
+                 <span class="hljs-string">&quot;reason&quot;</span>: <span class="hljs-string">&quot;Human validation required&quot;</span> }
+    <span class="hljs-keyword">return</span> { <span class="hljs-string">&quot;status&quot;</span>: <span class="hljs-string">&quot;completed&quot;</span>, ... }
 </code></pre>
 <blockquote>
 <p><img class="emoji" draggable="false" alt="🛡️" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f6e1.svg" data-marp-twemoji=""/> In the <strong>prompt</strong>: a <em>suggestion</em>, bypassable by injection.<br />
@@ -386,18 +386,18 @@ In the <strong>server</strong>: a <em>law</em>, which holds even if the model is
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="23" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h1 id="mcp-client-in-python">MCP client in Python</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">with</span> stdio_client(params) <span class="hljs-keyword">as</span> (lecture, ecriture):
-    <span class="hljs-keyword">async</span> <span class="hljs-keyword">with</span> ClientSession(lecture, ecriture) <span class="hljs-keyword">as</span> session:
-        init = <span class="hljs-keyword">await</span> session.initialize()        <span class="hljs-comment"># négociation</span>
-        outils = <span class="hljs-keyword">await</span> session.list_tools()      <span class="hljs-comment"># découverte</span>
-        resultat = <span class="hljs-keyword">await</span> session.call_tool(      <span class="hljs-comment"># invocation</span>
-            <span class="hljs-string">&quot;rembourser_commande&quot;</span>,
-            {<span class="hljs-string">&quot;numero&quot;</span>: <span class="hljs-string">&quot;CMD-1&quot;</span>, <span class="hljs-string">&quot;montant&quot;</span>: <span class="hljs-number">750.0</span>})
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">async</span> <span class="hljs-keyword">with</span> stdio_client(params) <span class="hljs-keyword">as</span> (read, write):
+    <span class="hljs-keyword">async</span> <span class="hljs-keyword">with</span> ClientSession(read, write) <span class="hljs-keyword">as</span> session:
+        init = <span class="hljs-keyword">await</span> session.initialize()        <span class="hljs-comment"># negotiation</span>
+        tools = <span class="hljs-keyword">await</span> session.list_tools()      <span class="hljs-comment"># discovery</span>
+        result = <span class="hljs-keyword">await</span> session.call_tool(      <span class="hljs-comment"># invocation</span>
+            <span class="hljs-string">&quot;refund_order&quot;</span>,
+            {<span class="hljs-string">&quot;order_id&quot;</span>: <span class="hljs-string">&quot;CMD-1&quot;</span>, <span class="hljs-string">&quot;amount&quot;</span>: <span class="hljs-number">750.0</span>})
 </code></pre>
 <ul>
 <li><code>ClientSession</code> manages handshake, <code>id</code>, request/response correlation</li>
 <li>Multiple servers ⇒ multiple sessions + <strong>namespacing</strong> tools<br />
-(<code>nordcommerce.rechercher</code> / <code>transporteur.statut</code>)</li>
+(<code>nordcommerce.search</code> / <code>carrier.status</code>)</li>
 </ul>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="24" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">

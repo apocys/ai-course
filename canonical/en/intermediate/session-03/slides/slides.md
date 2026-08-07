@@ -35,8 +35,8 @@ Yann Isola
 The model returned, on the 3,412th invoice:
 
 ```
-Voici le JSON demandé :
-{"montant": 1250, "devise": "EUR"
+Here is the requested JSON:
+{"amount": 1250, "currency": "EUR"
 ```
 
 Verbous preamble + missing comma = parser crashed.
@@ -83,17 +83,17 @@ Names according to suppliers: *tool use* (Anthropic), *function calling / struct
 
 ```json
 {
-  "name": "extraire_note_de_frais",
+  "name": "extract_expense_report",
   "input_schema": {
     "type": "object",
     "properties": {
-      "montant":   { "type": "number" },
-      "devise":    { "type": "string", "enum": ["EUR","USD","GBP","CHF"] },
-      "date":      { "type": "string", "description": "AAAA-MM-JJ" },
-      "categorie": { "type": "string",
-                     "enum": ["transport","repas","hebergement","autre"] }
+      "amount":   { "type": "number" },
+      "currency":    { "type": "string", "enum": ["EUR","USD","GBP","CHF"] },
+      "date":      { "type": "string", "description": "YYYY-MM-DD" },
+      "category": { "type": "string",
+                     "enum": ["transport","meal","accommodation","other"] }
     },
-    "required": ["montant","devise","date","categorie"]
+    "required": ["amount","currency","date","category"]
   }
 }
 ```
@@ -118,7 +118,7 @@ Received: “Customer dinner, **forty-two euros**”
 Model output:
 
 ```json
-{"montant": 402, "devise": "EUR", "categorie": "repas", ...}
+{"amount": 402, "currency": "EUR", "category": "meal", ...}
 ```
 
 ✅ Diagram: **valid** · ❌ Reality: **false** (402 ≠ 42)
@@ -144,12 +144,12 @@ This is a **semantic error** — invisible to the validator.
 ## Slide 11 — The pattern: validate → retry with feedback
 
 ```
-resultat = appel_llm(document, schema)
-erreurs  = valider_metier(resultat)   # montant > 0, date ≤ aujourd'hui…
-si erreurs :
-    resultat = appel_llm(document, schema,
-        feedback = "Erreur : " + erreurs + ". Corrige et renvoie.")
-si échec après N tentatives :
+result = llm_call(document, schema)
+errors  = validate_business_rules(result)   # amount > 0, date ≤ today…
+if errors :
+    result = llm_call(document, schema,
+        feedback = "Error: " + errors + ". Fix it and resend.")
+if failure after N attempts:
     escalader_vers_humain(document)
 ```
 
@@ -161,10 +161,10 @@ si échec après N tentatives :
 
 Free, deterministic, instantaneous:
 
-- `montant > 0`
-- `date ≤ aujourd'hui` (and not older than N years)
-- `devise ∈ liste autorisée`
-- `TVA ≤ montant TTC`
+- `amount > 0`
+- `date ≤ today` (and not older than N years)
+- `currency ∈ allowed list`
+- `VAT ≤ amount TTC`
 
 They catch a huge share of semantic errors — **before** any costly calls.
 
@@ -258,12 +258,12 @@ A demo = 5 cases chosen by the person who **wanted** it to work.
 ## Slide 20 — The evaluation stack: 4 floors
 
 ```
-   ↑ coût, lenteur, fiabilité "vérité terrain"
-4. Évaluation humaine       — échantillonnage, cas escaladés
-3. Juge LLM                 — grille de notation, À CALIBRER
-2. Golden set               — 50–500 exemples ⚠ validés
-1. Assertions (code)        — parse ? champs requis ? montant > 0 ?
-   ↓ gratuit, instantané, à chaque commit
+   ↑ cost, slowness, "ground truth" reliability
+4. Human evaluation       — sampling, escalated cases
+3. LLM judge              — scoring rubric, TO CALIBRATE
+2. Golden set             — 50–500 validated examples ⚠
+1. Assertions (code)        — parse ? required fields ? amount > 0 ?
+   ↓ free, instant, on every commit
 ```
 
 <!-- Notes: Principle of the pyramid: each level filters for the next. Assertions rotate with each change; humans, on sample. Detail each floor in the following 3 slides. -->
@@ -273,7 +273,7 @@ A demo = 5 cases chosen by the person who **wanted** it to work.
 ## Slide 21 — Floor 1 & 2: assertions and golden set
 
 **Assertions** — deterministic code, free:
-- the JSON parses, the required fields are there, `montant > 0`…
+- the JSON parses, the required fields are there, `amount > 0`…
 
 **Golden set** — 50 to 500 ⚠ expected input → output pairs, validated by a human:
 - nominal cases + **borderline cases** + **adverse cases** (injection!) + case “the correct answer is: I don’t know”

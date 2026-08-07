@@ -119,7 +119,7 @@ Faced with a certification MCQ, three questions:
 # Slide 10 — Prefill + stop_sequences: know by heart
 
 Prefill `{"role":"assistant","content":"<verdict>"}` + `stop_sequences:["</verdict>"]`
-The model generates: `conforme</verdict> et je précise…`
+The model generates: `compliant</verdict> and I clarify…`
 
 **Application receives: `conforme`** — nothing else.
 

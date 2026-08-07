@@ -42,14 +42,14 @@ It is <strong>your code</strong>, with <strong>your authentications</strong>, wh
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="4" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="the-life-cycle-in-5-stages">The life cycle in 5 stages</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>┌─────────────┐  1. requête + tools[]          ┌──────────┐
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>┌─────────────┐  1. request + tools[]          ┌──────────┐
 │             │ ─────────────────────────────► │          │
-│  VOTRE CODE │  2. stop_reason:&quot;tool_use&quot;     │  MODÈLE  │
+│  YOUR CODE  │  2. stop_reason:&quot;tool_use&quot;     │  MODEL   │
 │  (client)   │ ◄───────────────────────────── │ (Claude) │
 │             │                                │          │
-│ 3. exécuter │  4. tool_result (role:user)    │          │
-│   l'outil   │ ─────────────────────────────► │          │
-│             │  5. réponse finale (end_turn)  │          │
+│ 3. execute  │  4. tool_result (role:user)    │          │
+│   the tool  │ ─────────────────────────────► │          │
+│             │  5. final response (end_turn)  │          │
 └─────────────┘ ◄───────────────────────────── └──────────┘
 </code></pre>
 <p>Cycle 2→4 can <strong>loop</strong>: it is the heart of any agent.</p>
@@ -62,17 +62,17 @@ It is <strong>your code</strong>, with <strong>your authentications</strong>, wh
   <span class="hljs-attr">&quot;max_tokens&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1024</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;tools&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;get_weather&quot;</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Récupère la météo actuelle d&#x27;une ville...&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Gets the current weather for a city...&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;input_schema&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
       <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
       <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
         <span class="hljs-attr">&quot;city&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
-                 <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Ville, ex. \&quot;Paris\&quot;.&quot;</span><span class="hljs-punctuation">}</span>
+                 <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;City, e.g. \&quot;Paris\&quot;.&quot;</span><span class="hljs-punctuation">}</span>
       <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
       <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;city&quot;</span><span class="hljs-punctuation">]</span>
     <span class="hljs-punctuation">}</span>
   <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;messages&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Il fait combien à Lyon ?&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
+  <span class="hljs-attr">&quot;messages&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;What&#x27;s the temperature in Lyon?&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
 <span class="hljs-punctuation">}</span>
 </code></pre>
 <p><img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> Model name volatile — check documentation.</p>
@@ -83,7 +83,7 @@ It is <strong>your code</strong>, with <strong>your authentications</strong>, wh
   <span class="hljs-attr">&quot;role&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;assistant&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;stop_reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tool_use&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
-    <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;text&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Je vérifie la météo à Lyon.&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;text&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;text&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Let me check the weather in Lyon.&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
     <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tool_use&quot;</span><span class="hljs-punctuation">,</span>
      <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;toolu_01XyZ...&quot;</span><span class="hljs-punctuation">,</span>
      <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;get_weather&quot;</span><span class="hljs-punctuation">,</span>
@@ -104,7 +104,7 @@ It is <strong>your code</strong>, with <strong>your authentications</strong>, wh
   <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tool_result&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;tool_use_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;toolu_01XyZ...&quot;</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;18°C, nuageux avec éclaircies&quot;</span>
+    <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;18°C, cloudy with sunny spells&quot;</span>
   <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
 <span class="hljs-punctuation">}</span>
 </code></pre>
@@ -122,7 +122,7 @@ It is <strong>your code</strong>, with <strong>your authentications</strong>, wh
     resp = client.messages.create(model=MODEL, max_tokens=<span class="hljs-number">1024</span>,
                                   tools=tools, messages=messages)
     <span class="hljs-keyword">if</span> resp.stop_reason != <span class="hljs-string">&quot;tool_use&quot;</span>:
-        <span class="hljs-keyword">break</span>                                   <span class="hljs-comment"># réponse finale</span>
+        <span class="hljs-keyword">break</span>                                   <span class="hljs-comment"># final response</span>
     messages.append({<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;assistant&quot;</span>,
                      <span class="hljs-string">&quot;content&quot;</span>: resp.content})  <span class="hljs-comment"># historique intact</span>
     results = []
@@ -139,7 +139,7 @@ It is <strong>your code</strong>, with <strong>your authentications</strong>, wh
 <h2 id="anatomy-of-a-tool-definition">Anatomy of a tool definition</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;search_client_contracts&quot;</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;…c&#x27;est un PROMPT, pas de la doc…&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;…this is a PROMPT, not documentation…&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;input_schema&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>…<span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 </code></pre>
@@ -181,7 +181,7 @@ It is <strong>your code</strong>, with <strong>your authentications</strong>, wh
 <h2 id="counterexample">Counterexample</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;search&quot;</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Recherche&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Search&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;input_schema&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;q&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
@@ -196,18 +196,18 @@ The model guesses → it guesses <strong>wrong</strong>.</p>
 <h2 id="corrected-version">Corrected version</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;search_client_contracts&quot;</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Recherche en texte intégral dans les contrats
-    clients signés. À utiliser quand l&#x27;utilisateur mentionne un
-    contrat, une clause ou une échéance. Ne couvre PAS les devis
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Full-text search across signed client
+    contracts. Use when the user mentions a contract, a
+    clause or a deadline. Does NOT cover quotes or
     (utiliser search_invoices). Retourne max 10 contrats
-    {id, titre, client, extrait} ; liste vide si aucun résultat.&quot;</span><span class="hljs-punctuation">,</span>
+    {id, title, client, excerpt} ; empty list if no result.&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;input_schema&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
       <span class="hljs-attr">&quot;query&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Langage naturel, pas d&#x27;opérateurs booléens.&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Natural language, no boolean operators.&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
       <span class="hljs-attr">&quot;max_results&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;integer&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;minimum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;maximum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Défaut : 5.&quot;</span><span class="hljs-punctuation">}</span>
+        <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Default: 5.&quot;</span><span class="hljs-punctuation">}</span>
     <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;query&quot;</span><span class="hljs-punctuation">]</span>
   <span class="hljs-punctuation">}</span>
@@ -278,7 +278,7 @@ The model guesses → it guesses <strong>wrong</strong>.</p>
     messages=[{<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">f&quot;Analyse :\n<span class="hljs-subst">{ticket}</span>&quot;</span>}],
 )
 data = <span class="hljs-built_in">next</span>(b <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> resp.content
-            <span class="hljs-keyword">if</span> b.<span class="hljs-built_in">type</span> == <span class="hljs-string">&quot;tool_use&quot;</span>).<span class="hljs-built_in">input</span>   <span class="hljs-comment"># dict déjà parsé !</span>
+            <span class="hljs-keyword">if</span> b.<span class="hljs-built_in">type</span> == <span class="hljs-string">&quot;tool_use&quot;</span>).<span class="hljs-built_in">input</span>   <span class="hljs-comment"># dict already parsed!</span>
 </code></pre>
 <p>No <code>tool_result</code> to return: one-way call.</p>
 </section>
@@ -343,7 +343,7 @@ data = <span class="hljs-built_in">next</span>(b <span class="hljs-keyword">for<
 <p>The JSON of <code>input</code> may be <strong>truncated in mid-flight</strong>.</p>
 <p>Architect's reflex:</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">if</span> resp.stop_reason == <span class="hljs-string">&quot;max_tokens&quot;</span>:
-    <span class="hljs-comment"># NE PAS parser : relancer avec un budget plus grand</span>
+    <span class="hljs-comment"># DO NOT parse: retry with a larger budget</span>
     ...
 </code></pre>
 <p><strong>Always check <code>stop_reason</code> before parsing.</strong></p>
@@ -354,8 +354,8 @@ data = <span class="hljs-built_in">next</span>(b <span class="hljs-keyword">for<
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tool_result&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;tool_use_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;toolu_01XyZ...&quot;</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Erreur : ville \&quot;Lyno\&quot; introuvable.
-              Villes proches : Lyon, Lens.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;content&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Error: city \&quot;Lyno\&quot; not found.
+              Nearby cities: Lyon, Lens.&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;is_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
 <span class="hljs-punctuation">}</span>
 </code></pre>
@@ -410,7 +410,7 @@ data = <span class="hljs-built_in">next</span>(b <span class="hljs-keyword">for<
 <h2 id="pattern-3--results-cache">Pattern 3 — Results cache</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">key = (tool_name, json.dumps(args, sort_keys=<span class="hljs-literal">True</span>))
 <span class="hljs-keyword">if</span> key <span class="hljs-keyword">in</span> cache:
-    <span class="hljs-keyword">return</span> cache[key]          <span class="hljs-comment"># hit : 0 latence, 0 coût externe</span>
+    <span class="hljs-keyword">return</span> cache[key]          <span class="hljs-comment"># hit: 0 latency, 0 external cost</span>
 </code></pre>
 <ul>
 <li>Short TTL (Time To Live) for volatile data</li>

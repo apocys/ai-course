@@ -124,20 +124,20 @@
 <h2 id="slide-10--the-canonical-structure">Slide 10 — The canonical structure</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-markdown"><span class="hljs-section"># facturation-api</span>
 
-<span class="hljs-section">## Vue d&#x27;ensemble</span>
+<span class="hljs-section">## Overview</span>
 API REST de facturation — Python 3.12 / FastAPI / PostgreSQL.
 
 <span class="hljs-section">## Conventions</span>
-<span class="hljs-bullet">-</span> Docstrings en français, identifiants en anglais
+<span class="hljs-bullet">-</span> Docstrings in English, identifiers in English
 <span class="hljs-bullet">-</span> Montants TOUJOURS en centimes (entiers), jamais en flottants
 
 <span class="hljs-section">## Commandes courantes</span>
 <span class="hljs-bullet">-</span> Tests : poetry run pytest
 <span class="hljs-bullet">-</span> Lint : poetry run ruff check .
 
-<span class="hljs-section">## Pièges connus</span>
+<span class="hljs-section">## Known pitfalls</span>
 <span class="hljs-bullet">-</span> tests/integration/ exige : docker compose up -d db
-<span class="hljs-bullet">-</span> NE JAMAIS éditer app/migrations/ à la main (Alembic)
+<span class="hljs-bullet">-</span> NEVER edit app/migrations/ by hand (Alembic)
 </code></pre>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="12" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
@@ -341,7 +341,7 @@ A booby-trapped code comment or web page may contain instructions</p>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="24" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h2 id="slide-23--exercise-3-then-the-pipeline-employee-%F0%9F%8F%AD">Slide 23 — [Exercise 3] then… the pipeline employee <img class="emoji" draggable="false" alt="🏭" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f3ed.svg" data-marp-twemoji=""/></h2>
 <p><strong>Part E — Headless &amp; CI/CD mode</strong></p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">claude -p <span class="hljs-string">&quot;Révise ce diff et liste les problèmes de sécurité&quot;</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-bash">claude -p <span class="hljs-string">&quot;Review this diff and list the security issues&quot;</span>
 </code></pre>
 <ul>
 <li><code>-p</code> / <code>--print</code>: <strong>no interface</strong>, executes, prints, terminates</li>
@@ -361,7 +361,7 @@ A booby-trapped code comment or web page may contain instructions</p>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="26" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="26" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h2 id="slide-25--pattern-1-automatic-pr-review">Slide 25 — Pattern 1: automatic PR review</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code>PR ouverte → checkout → claude -p &quot;revue du diff :
-bugs, sécurité, conventions CLAUDE.md&quot; → commentaire sur la PR
+bugs, security, CLAUDE.md conventions&quot; → comment on the PR
 </code></pre>
 <ul>
 <li>Permissions: <strong>read only</strong> + <code>Bash(git diff:*)</code></li>
@@ -395,7 +395,7 @@ bugs, sécurité, conventions CLAUDE.md&quot; → commentaire sur la PR
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="29" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="29" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h2 id="slide-28--workshop-the-pipeline-designer-%F0%9F%94%A7">Slide 28 — Workshop: the pipeline designer <img class="emoji" draggable="false" alt="🔧" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f527.svg" data-marp-twemoji=""/></h2>
 <p><strong>Let's build the full flow:</strong></p>
-<p><code>PR → Revue Claude Code → Tests → Déploiement</code></p>
+<p><code>PR → Claude Code review → Tests → Deployment</code></p>
 <p>→ For each step: permissions, blocking/non-blocking, timeout<br />
 <em>(pipeline designer — web page)</em></p>
 </section>

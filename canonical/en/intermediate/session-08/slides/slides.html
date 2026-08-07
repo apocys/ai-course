@@ -149,13 +149,13 @@
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="12" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="34">
 <h2 id="slide-11--retry--exponential-backoff">Slide 11 — Retry &amp; exponential backoff</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Tentative 1 → échec (429/5xx)
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Attempt 1 → failure (429/5xx)
    attendre 1 s (+ jitter)
-Tentative 2 → échec
+Attempt 2 → failure
    attendre 2 s (+ jitter)
-Tentative 3 → échec
+Attempt 3 → failure
    attendre 4 s (+ jitter)
-Tentative 4 → échec → abandon PROPRE (message clair à l'utilisateur)
+Attempt 4 → failure → CLEAN abort (clear message to the user)
 </code></pre>
 <ul>
 <li><strong>Jitter</strong> = random variation → prevents 1,000 clients from trying again at the same time</li>
@@ -200,10 +200,10 @@ Tentative 4 → échec → abandon PROPRE (message clair à l'utilisateur)
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="14" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="34">
 <h2 id="slide-13--where-does-time-go">Slide 13 — Where does time go?</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code>Latence totale =
-   réseau aller (~50–100 ms)
- + TTFT (Time To First Token, délai avant le 1er token : ~0,2–1 s <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>)
- + génération (proportionnelle aux tokens de SORTIE)
- + réseau retour
+   outbound network (~50–100 ms)
+ + TTFT (Time To First Token, delay before the 1st token: ~0.2–1 s <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>)
+ + generation (proportional to OUTPUT tokens)
+ + return network
 </code></pre>
 <ul>
 <li>The dominant position: <strong>the generation of output tokens</strong></li>
@@ -221,12 +221,12 @@ Tentative 4 → échec → abandon PROPRE (message clair à l'utilisateur)
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="16" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="34">
 <h2 id="slide-15--project-3-the-invoice-is-counted-in-tokens">Slide 15 — Project 3: the invoice is counted in tokens</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Cost = input_tokens × input_price + output_tokens × output_price
 </code></pre>
 <ul>
 <li>1 token ≈ ¾ word in English; in French ≈ 1.3–2 tokens/word <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></li>
 <li>The <strong>exit costs 3 to 5 times more expensive</strong> than the entry <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></li>
-<li>Orders of magnitude <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> (July 2026): ~0.1–1 $/M tokens d'entrée (petits modèles) à ~2–15 $/M (large) — <strong>check today's grid</strong></li>
+<li>Orders of magnitude <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> (July 2026): ~0.1–1 $/M input tokens (small models) to ~2–15 $/M (large) — <strong>check today's grid</strong></li>
 </ul>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="17" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="34">
@@ -338,7 +338,7 @@ Tentative 4 → échec → abandon PROPRE (message clair à l'utilisateur)
 <h2 id="slide-21--alerts-each-alarm-has-instructions-for-use">Slide 21 — Alerts: each alarm has instructions for use</h2>
 <p>Format of an alert rule:</p>
 <blockquote>
-<p><strong>IF</strong> <code>taux d'erreur &gt; 2 %</code> <strong>WHILE</strong> <code>5 min</code> <strong>THEN</strong> <code>astreinte notifiée</code> <strong>DONE</strong> <code>vérifier statut fournisseur, activer mode dégradé</code></p>
+<p><strong>IF</strong> <code>error rate &gt; 2 %</code> <strong>WHILE</strong> <code>5 min</code> <strong>THEN</strong> <code>on-call notified</code> <strong>DONE</strong> <code>check provider status, enable degraded mode</code></p>
 </blockquote>
 <p>The 3 basic alerts:</p>
 <ol>
@@ -432,15 +432,15 @@ Tentative 4 → échec → abandon PROPRE (message clair à l'utilisateur)
 <li><strong>Horizontal</strong>: several identical instances behind a <strong>load balancer</strong> — rather than a giant machine</li>
 <li>For <strong>massive asynchronous</strong>: architecture with <strong>queue</strong> (queue)</li>
 </ul>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Producteurs → [ File d'attente ] → Workers (au rythme du rate limit) → Résultats
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Producers → [ Queue ] → Workers (at the rate limit's pace) → Results
 </code></pre>
 <p>Example: 50,000 documents/night, rate limit 500 req/min <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> → the queue absorbs, the workers smooth, everything is ready in the morning</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="31" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="31" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="34">
 <h2 id="slide-27--supportbot-architecture-in-production">Slide 27 — SupportBot architecture in production</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Employé → Passerelle API → Backend (serverless)
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Employee → API Gateway → Backend (serverless)
               │                 │  ├── cache de prompt (fournisseur)
-              │                 │  ├── routeur petit/grand modèle
+              │                 │  ├── small/large model router
               │                 │  └── retry + backoff
               │                 ▼
               │          Fournisseur LLM (streaming SSE)

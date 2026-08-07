@@ -34,8 +34,8 @@ Yann Isola</p>
 <h2 id="slide-3--true-story-composite">Slide 3 — True story (composite)</h2>
 <p><strong>2:04 a.m. The pipeline is dead.</strong></p>
 <p>The model returned, on the 3,412th invoice:</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Voici le JSON demandé :
-{&quot;montant&quot;: 1250, &quot;devise&quot;: &quot;EUR&quot;
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Here is the requested JSON:
+{&quot;amount&quot;: 1250, &quot;currency&quot;: &quot;EUR&quot;
 </code></pre>
 <p>Verbous preamble + missing comma = parser crashed.</p>
 </section>
@@ -84,17 +84,17 @@ Yann Isola</p>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="8" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="slide-7--the-diagram-in-practice">Slide 7 — The diagram in practice</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span>
-  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;extraire_note_de_frais&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;extract_expense_report&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;input_schema&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;object&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;properties&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-      <span class="hljs-attr">&quot;montant&quot;</span><span class="hljs-punctuation">:</span>   <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;number&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;devise&quot;</span><span class="hljs-punctuation">:</span>    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;enum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;EUR&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;USD&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;GBP&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;CHF&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;date&quot;</span><span class="hljs-punctuation">:</span>      <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;AAAA-MM-JJ&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;categorie&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
-                     <span class="hljs-attr">&quot;enum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;transport&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;repas&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;hebergement&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;autre&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+      <span class="hljs-attr">&quot;amount&quot;</span><span class="hljs-punctuation">:</span>   <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;number&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span>    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;enum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;EUR&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;USD&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;GBP&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;CHF&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;date&quot;</span><span class="hljs-punctuation">:</span>      <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;YYYY-MM-DD&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;string&quot;</span><span class="hljs-punctuation">,</span>
+                     <span class="hljs-attr">&quot;enum&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;transport&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;meal&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;accommodation&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;other&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
     <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;montant&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;devise&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;date&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;categorie&quot;</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-attr">&quot;required&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;amount&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;currency&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;date&quot;</span><span class="hljs-punctuation">,</span><span class="hljs-string">&quot;category&quot;</span><span class="hljs-punctuation">]</span>
   <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">}</span>
 </code></pre>
@@ -108,7 +108,7 @@ Yann Isola</p>
 <h2 id="slide-9--the-killer-example">Slide 9 — The killer example</h2>
 <p>Received: “Customer dinner, <strong>forty-two euros</strong>”</p>
 <p>Model output:</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;montant&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">402</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;devise&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EUR&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;categorie&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;repas&quot;</span><span class="hljs-punctuation">,</span> ...<span class="hljs-punctuation">}</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;amount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">402</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EUR&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;meal&quot;</span><span class="hljs-punctuation">,</span> ...<span class="hljs-punctuation">}</span>
 </code></pre>
 <p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> Diagram: <strong>valid</strong> · <img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/> Reality: <strong>false</strong> (402 ≠ 42)</p>
 <p>This is a <strong>semantic error</strong> — invisible to the validator.</p>
@@ -144,12 +144,12 @@ Yann Isola</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="12" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="slide-11--the-pattern-validate-%E2%86%92-retry-with-feedback">Slide 11 — The pattern: validate → retry with feedback</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>resultat = appel_llm(document, schema)
-erreurs  = valider_metier(resultat)   # montant &gt; 0, date ≤ aujourd'hui…
-si erreurs :
-    resultat = appel_llm(document, schema,
-        feedback = &quot;Erreur : &quot; + erreurs + &quot;. Corrige et renvoie.&quot;)
-si échec après N tentatives :
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>result = llm_call(document, schema)
+errors  = validate_business_rules(result)   # amount &gt; 0, date ≤ today…
+if errors :
+    result = llm_call(document, schema,
+        feedback = &quot;Error: &quot; + errors + &quot;. Fix it and resend.&quot;)
+if failure after N attempts:
     escalader_vers_humain(document)
 </code></pre>
 </section>
@@ -157,10 +157,10 @@ si échec après N tentatives :
 <h2 id="slide-12--business-validations-stupid-and-nasty-code">Slide 12 — Business validations: stupid and nasty code</h2>
 <p>Free, deterministic, instantaneous:</p>
 <ul>
-<li><code>montant &gt; 0</code></li>
-<li><code>date ≤ aujourd'hui</code> (and not older than N years)</li>
-<li><code>devise ∈ liste autorisée</code></li>
-<li><code>TVA ≤ montant TTC</code></li>
+<li><code>amount &gt; 0</code></li>
+<li><code>date ≤ today</code> (and not older than N years)</li>
+<li><code>currency ∈ allowed list</code></li>
+<li><code>VAT ≤ amount TTC</code></li>
 </ul>
 <p>They catch a huge share of semantic errors — <strong>before</strong> any costly calls.</p>
 </section>
@@ -237,19 +237,19 @@ si échec après N tentatives :
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="21" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="slide-20--the-evaluation-stack-4-floors">Slide 20 — The evaluation stack: 4 floors</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>   ↑ coût, lenteur, fiabilité &quot;vérité terrain&quot;
-4. Évaluation humaine       — échantillonnage, cas escaladés
-3. Juge LLM                 — grille de notation, À CALIBRER
-2. Golden set               — 50–500 exemples <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> validés
-1. Assertions (code)        — parse ? champs requis ? montant &gt; 0 ?
-   ↓ gratuit, instantané, à chaque commit
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>   ↑ cost, slowness, &quot;ground truth&quot; reliability
+4. Human evaluation       — sampling, escalated cases
+3. LLM judge              — scoring rubric, TO CALIBRATE
+2. Golden set             — 50–500 validated examples <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>
+1. Assertions (code)        — parse ? required fields ? amount &gt; 0 ?
+   ↓ free, instant, on every commit
 </code></pre>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="22" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h2 id="slide-21--floor-1--2-assertions-and-golden-set">Slide 21 — Floor 1 &amp; 2: assertions and golden set</h2>
 <p><strong>Assertions</strong> — deterministic code, free:</p>
 <ul>
-<li>the JSON parses, the required fields are there, <code>montant &gt; 0</code>…</li>
+<li>the JSON parses, the required fields are there, <code>amount &gt; 0</code>…</li>
 </ul>
 <p><strong>Golden set</strong> — 50 to 500 <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> expected input → output pairs, validated by a human:</p>
 <ul>

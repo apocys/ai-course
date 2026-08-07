@@ -117,20 +117,20 @@ At the end of these 2.5 hours, you will know:
 ```markdown
 # facturation-api
 
-## Vue d'ensemble
+## Overview
 API REST de facturation — Python 3.12 / FastAPI / PostgreSQL.
 
 ## Conventions
-- Docstrings en français, identifiants en anglais
+- Docstrings in English, identifiers in English
 - Montants TOUJOURS en centimes (entiers), jamais en flottants
 
 ## Commandes courantes
 - Tests : poetry run pytest
 - Lint : poetry run ruff check .
 
-## Pièges connus
+## Known pitfalls
 - tests/integration/ exige : docker compose up -d db
-- NE JAMAIS éditer app/migrations/ à la main (Alembic)
+- NEVER edit app/migrations/ by hand (Alembic)
 ```
 
 <!-- Speaker notes: The 4 sections: overview, conventions, commands, gotchas. Emphasize *exact and copyable* commands: `poetry run pytest`, not “run tests”. Certification question: which section reduces execution errors the most? → the exact commands. -->
@@ -299,7 +299,7 @@ A booby-trapped code comment or web page may contain instructions
 **Part E — Headless & CI/CD mode**
 
 ```bash
-claude -p "Révise ce diff et liste les problèmes de sécurité"
+claude -p "Review this diff and list the security issues"
 ```
 
 - `-p` / `--print`: **no interface**, executes, prints, terminates
@@ -327,7 +327,7 @@ claude -p "Révise ce diff et liste les problèmes de sécurité"
 
 ```
 PR ouverte → checkout → claude -p "revue du diff :
-bugs, sécurité, conventions CLAUDE.md" → commentaire sur la PR
+bugs, security, CLAUDE.md conventions" → comment on the PR
 ```
 
 - Permissions: **read only** + `Bash(git diff:*)`
@@ -369,7 +369,7 @@ In CI: **timeout** + limit the size of diffs + reasoned triggers
 
 **Let's build the full flow:**
 
-`PR → Revue Claude Code → Tests → Déploiement`
+`PR → Claude Code review → Tests → Deployment`
 
 → For each step: permissions, blocking/non-blocking, timeout
 *(pipeline designer — web page)*

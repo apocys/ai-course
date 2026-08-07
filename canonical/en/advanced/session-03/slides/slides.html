@@ -92,7 +92,7 @@ agent_support = Agent(
         <span class="hljs-string">&quot;You are Acme&#x27;s support agent. Reply in English. &quot;</span>
         <span class="hljs-string">&quot;Always cite the internal source you used.&quot;</span>
     ),
-    tools=[chercher_kb, creer_ticket],
+    tools=[search_kb, creer_ticket],
 )
 </code></pre>
 <p><code>instructions</code> = <strong>the behavioral contract</strong>. Anything not there is left to interpretation of the model.</p>
@@ -139,14 +139,14 @@ res = Runner.run(agent_support, <span class="hljs-string">&quot;Billed twice thi
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="9" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-9--tools-the-decorator-tool">Slide 9 — Tools: the decorator <code>@tool</code></h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-meta">@tool</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">chercher_kb</span>(<span class="hljs-params">requete: <span class="hljs-built_in">str</span>, max_resultats: <span class="hljs-built_in">int</span> = <span class="hljs-number">5</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">search_kb</span>(<span class="hljs-params">query: <span class="hljs-built_in">str</span>, max_results: <span class="hljs-built_in">int</span> = <span class="hljs-number">5</span></span>) -&gt; <span class="hljs-built_in">str</span>:
     <span class="hljs-string">&quot;&quot;&quot;Search the internal knowledge base.
 
     Use for any product or procedure question.
 
     Args:
-        requete: natural-language search terms.
-        max_resultats: maximum number of documents.
+        query: natural-language search terms.
+        max_results: maximum number of documents.
     &quot;&quot;&quot;</span>
     ...
 </code></pre>
@@ -192,9 +192,9 @@ res = Runner.run(agent_support, <span class="hljs-string">&quot;Billed twice thi
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="12" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="30">
 <h2 id="slide-12--good-tool-practices">Slide 12 — Good tool practices</h2>
 <ul>
-<li>One tool = <strong>one responsibility</strong> (no <code>faire_tout(action)</code>)</li>
-<li>Naming from a model perspective (<code>requete</code>, not <code>q</code>)</li>
-<li><strong>Always limited</strong>: <code>max_resultats</code>, timeouts, pagination</li>
+<li>One tool = <strong>one responsibility</strong> (no <code>do_everything(action)</code>)</li>
+<li>Naming from a model perspective (<code>query</code>, not <code>q</code>)</li>
+<li><strong>Always limited</strong>: <code>max_results</code>, timeouts, pagination</li>
 <li>Concise and structured feedback — not a 50 KB JSON dump</li>
 </ul>
 </section>

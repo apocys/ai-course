@@ -132,13 +132,13 @@ At the end of these 2 hours, you will know:
 ## Slide 11 — Retry & exponential backoff
 
 ```
-Tentative 1 → échec (429/5xx)
+Attempt 1 → failure (429/5xx)
    attendre 1 s (+ jitter)
-Tentative 2 → échec
+Attempt 2 → failure
    attendre 2 s (+ jitter)
-Tentative 3 → échec
+Attempt 3 → failure
    attendre 4 s (+ jitter)
-Tentative 4 → échec → abandon PROPRE (message clair à l'utilisateur)
+Attempt 4 → failure → CLEAN abort (clear message to the user)
 ```
 
 - **Jitter** = random variation → prevents 1,000 clients from trying again at the same time
@@ -167,10 +167,10 @@ Starting from the **user**, not from the technique:
 
 ```
 Latence totale =
-   réseau aller (~50–100 ms)
- + TTFT (Time To First Token, délai avant le 1er token : ~0,2–1 s ⚠)
- + génération (proportionnelle aux tokens de SORTIE)
- + réseau retour
+   outbound network (~50–100 ms)
+ + TTFT (Time To First Token, delay before the 1st token: ~0.2–1 s ⚠)
+ + generation (proportional to OUTPUT tokens)
+ + return network
 ```
 
 - The dominant position: **the generation of output tokens**
@@ -194,12 +194,12 @@ Latence totale =
 ## Slide 15 — Project 3: the invoice is counted in tokens
 
 ```
-Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
+Cost = input_tokens × input_price + output_tokens × output_price
 ```
 
 - 1 token ≈ ¾ word in English; in French ≈ 1.3–2 tokens/word ⚠
 - The **exit costs 3 to 5 times more expensive** than the entry ⚠
-- Orders of magnitude ⚠ (July 2026): ~0.1–1 $/M tokens d'entrée (petits modèles) à ~2–15 $/M (large) — **check today's grid**
+- Orders of magnitude ⚠ (July 2026): ~0.1–1 $/M input tokens (small models) to ~2–15 $/M (large) — **check today's grid**
 
 <!-- Speaker notes: Do not teach prices (they change every quarter), teach METHOD and the reflex “I check the price list before projecting a budget”. Transition: “Let’s look at the three levers to reduce this bill.” Exercise 1 just brought it to life — rely on their figures. -->
 
@@ -313,7 +313,7 @@ Example: average 1.2 s… and p99 at 9 s 😱
 
 Format of an alert rule:
 
-> **IF** `taux d'erreur > 2 %` **WHILE** `5 min` **THEN** `astreinte notifiée` **DONE** `vérifier statut fournisseur, activer mode dégradé`
+> **IF** `error rate > 2 %` **WHILE** `5 min` **THEN** `on-call notified` **DONE** `check provider status, enable degraded mode`
 
 The 3 basic alerts:
 1. Error rate (threshold on sliding window)
@@ -380,7 +380,7 @@ Three final questions:
 - For **massive asynchronous**: architecture with **queue** (queue)
 
 ```
-Producteurs → [ File d'attente ] → Workers (au rythme du rate limit) → Résultats
+Producers → [ Queue ] → Workers (at the rate limit's pace) → Results
 ```
 
 Example: 50,000 documents/night, rate limit 500 req/min ⚠ → the queue absorbs, the workers smooth, everything is ready in the morning
@@ -392,9 +392,9 @@ Example: 50,000 documents/night, rate limit 500 req/min ⚠ → the queue absorb
 ## Slide 27 — SupportBot architecture in production
 
 ```
-Employé → Passerelle API → Backend (serverless)
+Employee → API Gateway → Backend (serverless)
               │                 │  ├── cache de prompt (fournisseur)
-              │                 │  ├── routeur petit/grand modèle
+              │                 │  ├── small/large model router
               │                 │  └── retry + backoff
               │                 ▼
               │          Fournisseur LLM (streaming SSE)

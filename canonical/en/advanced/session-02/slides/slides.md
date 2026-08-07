@@ -66,14 +66,14 @@ Architect consequences:
 ## The life cycle in 5 stages
 
 ```
-┌─────────────┐  1. requête + tools[]          ┌──────────┐
+┌─────────────┐  1. request + tools[]          ┌──────────┐
 │             │ ─────────────────────────────► │          │
-│  VOTRE CODE │  2. stop_reason:"tool_use"     │  MODÈLE  │
+│  YOUR CODE  │  2. stop_reason:"tool_use"     │  MODEL   │
 │  (client)   │ ◄───────────────────────────── │ (Claude) │
 │             │                                │          │
-│ 3. exécuter │  4. tool_result (role:user)    │          │
-│   l'outil   │ ─────────────────────────────► │          │
-│             │  5. réponse finale (end_turn)  │          │
+│ 3. execute  │  4. tool_result (role:user)    │          │
+│   the tool  │ ─────────────────────────────► │          │
+│             │  5. final response (end_turn)  │          │
 └─────────────┘ ◄───────────────────────────── └──────────┘
 ```
 
@@ -90,17 +90,17 @@ POST /v1/messages
   "max_tokens": 1024,
   "tools": [{
     "name": "get_weather",
-    "description": "Récupère la météo actuelle d'une ville...",
+    "description": "Gets the current weather for a city...",
     "input_schema": {
       "type": "object",
       "properties": {
         "city": {"type": "string",
-                 "description": "Ville, ex. \"Paris\"."}
+                 "description": "City, e.g. \"Paris\"."}
       },
       "required": ["city"]
     }
   }],
-  "messages": [{"role": "user", "content": "Il fait combien à Lyon ?"}]
+  "messages": [{"role": "user", "content": "What's the temperature in Lyon?"}]
 }
 ```
 
@@ -115,7 +115,7 @@ POST /v1/messages
   "role": "assistant",
   "stop_reason": "tool_use",
   "content": [
-    {"type": "text", "text": "Je vérifie la météo à Lyon."},
+    {"type": "text", "text": "Let me check the weather in Lyon."},
     {"type": "tool_use",
      "id": "toolu_01XyZ...",
      "name": "get_weather",
@@ -138,7 +138,7 @@ POST /v1/messages
   "content": [{
     "type": "tool_result",
     "tool_use_id": "toolu_01XyZ...",
-    "content": "18°C, nuageux avec éclaircies"
+    "content": "18°C, cloudy with sunny spells"
   }]
 }
 ```
@@ -159,7 +159,7 @@ while True:
     resp = client.messages.create(model=MODEL, max_tokens=1024,
                                   tools=tools, messages=messages)
     if resp.stop_reason != "tool_use":
-        break                                   # réponse finale
+        break                                   # final response
     messages.append({"role": "assistant",
                      "content": resp.content})  # historique intact
     results = []
@@ -179,7 +179,7 @@ while True:
 ```json
 {
   "name": "search_client_contracts",
-  "description": "…c'est un PROMPT, pas de la doc…",
+  "description": "…this is a PROMPT, not documentation…",
   "input_schema": { "type": "object", "properties": {…} }
 }
 ```
@@ -210,7 +210,7 @@ Template in 4 sentences:
 ```json
 {
   "name": "search",
-  "description": "Recherche",
+  "description": "Search",
   "input_schema": {
     "type": "object",
     "properties": {"q": {"type": "string"}},
@@ -229,18 +229,18 @@ The model guesses → it guesses **wrong**.
 ```json
 {
   "name": "search_client_contracts",
-  "description": "Recherche en texte intégral dans les contrats
-    clients signés. À utiliser quand l'utilisateur mentionne un
-    contrat, une clause ou une échéance. Ne couvre PAS les devis
+  "description": "Full-text search across signed client
+    contracts. Use when the user mentions a contract, a
+    clause or a deadline. Does NOT cover quotes or
     (utiliser search_invoices). Retourne max 10 contrats
-    {id, titre, client, extrait} ; liste vide si aucun résultat.",
+    {id, title, client, excerpt} ; empty list if no result.",
   "input_schema": {
     "type": "object",
     "properties": {
       "query": {"type": "string",
-        "description": "Langage naturel, pas d'opérateurs booléens."},
+        "description": "Natural language, no boolean operators."},
       "max_results": {"type": "integer", "minimum": 1, "maximum": 10,
-        "description": "Défaut : 5."}
+        "description": "Default: 5."}
     },
     "required": ["query"]
   }
@@ -294,7 +294,7 @@ resp = client.messages.create(
     messages=[{"role": "user", "content": f"Analyse :\n{ticket}"}],
 )
 data = next(b for b in resp.content
-            if b.type == "tool_use").input   # dict déjà parsé !
+            if b.type == "tool_use").input   # dict already parsed!
 ```
 
 No `tool_result` to return: one-way call.
@@ -346,7 +346,7 @@ Architect's reflex:
 
 ```python
 if resp.stop_reason == "max_tokens":
-    # NE PAS parser : relancer avec un budget plus grand
+    # DO NOT parse: retry with a larger budget
     ...
 ```
 
@@ -362,8 +362,8 @@ Does your tool fail (404, timeout, exception)? **Do not break the loop.**
 {
   "type": "tool_result",
   "tool_use_id": "toolu_01XyZ...",
-  "content": "Erreur : ville \"Lyno\" introuvable.
-              Villes proches : Lyon, Lens.",
+  "content": "Error: city \"Lyno\" not found.
+              Nearby cities: Lyon, Lens.",
   "is_error": true
 }
 ```
@@ -437,7 +437,7 @@ if session.user.role == "admin":
 ```python
 key = (tool_name, json.dumps(args, sort_keys=True))
 if key in cache:
-    return cache[key]          # hit : 0 latence, 0 coût externe
+    return cache[key]          # hit: 0 latency, 0 external cost
 ```
 
 - Short TTL (Time To Live) for volatile data
