@@ -6,8 +6,8 @@ Solve the worked-case variant: Increase the second gate channel from [0.9,0.2] t
 
 - A. For an initial trace of 1, the second channel retains 0.24 instead of 0.20, which is 20% more. The first channel stays at 0.9, so the vector gate changes memory channel by channel.
 - B. For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.
-- C. Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
-- D. Instead of one α, a gate vector can retain some dimensions and forget others. This increases control and complexity.
+- C. Exact Kimi K3 specifications are not claimed as verified in this lesson; the vendor technical report (Kimi Linear, arXiv:2510.26692, to verify) is cited without independent replication.
+- D. Replace the scalar with a vector: a = [0.9, 0.2], S′ = diag(a)·S. Channel 1 retains — half-life ln(0.5)/ln(0.9) ≈ 6.6 tokens — while channel 2 flushes (≈ 0.43): a 15× ratio inside the same state.
 
 **Answer: A.** For an initial trace of 1, the second channel retains 0.24 instead of 0.20, which is 20% more. The first channel stays at 0.9, so the vector gate changes memory channel by channel. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 
@@ -46,9 +46,9 @@ Which verdict respects this session’s validity boundary?
 - A. The mechanism guarantees accuracy, speed, and stability for every workload.
 - B. One successful example proves the whole architecture is superior.
 - C. The mechanism name alone is enough for a production choice.
-- D. Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
+- D. Exact Kimi K3 specifications are not claimed as verified in this lesson; the vendor technical report (Kimi Linear, arXiv:2510.26692, to verify) is cited without independent replication.
 
-**Answer: D.** Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication. The correct answer bounds the conclusion; the others turn a local relation into a global guarantee.
+**Answer: D.** Exact Kimi K3 specifications are not claimed as verified in this lesson; the vendor technical report (Kimi Linear, arXiv:2510.26692, to verify) is cited without independent replication. The correct answer bounds the conclusion; the others turn a local relation into a global guarantee.
 
 ---
 

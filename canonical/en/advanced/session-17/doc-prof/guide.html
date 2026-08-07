@@ -128,25 +128,25 @@
 <tr>
 <td>1</td>
 <td>“Established mechanism guarantees the outcome without assumptions or measurement.”</td>
-<td>Delta memory reads, compares, and corrects. A decay gate controls inherited state. These ideas can be studied independently of a named product.</td>
+<td>First sort: KDA’s core can be studied without any product. Read-compare-correct (session 14) plus a forgetting gate (session 16) — every number in that part can be recomputed here, on the board.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>“Per-channel decay guarantees the outcome without assumptions or measurement.”</td>
-<td>Instead of one α, a gate vector can retain some dimensions and forget others. This increases control and complexity.</td>
+<td>Replace the scalar with a vector: a = [0.9, 0.2], S′ = diag(a)·S. Channel 1 retains — half-life ln(0.5)/ln(0.9) ≈ 6.6 tokens — while channel 2 flushes (≈ 0.43): a 15× ratio inside the same state.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>“Delta correction guarantees the outcome without assumptions or measurement.”</td>
-<td>Target corrects what memory already predicts for the current key. Combining with forgetting avoids both raw accumulation and total inertia.</td>
+<td>The trace quantifies it: a β=1 correction on channel 2 → exactly [4,4]; two steps of a 0.2 gate later: 4×0.2² = 0.160. The correction succeeded AND the value vanished — “corrected” and “retained” are independent properties.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>Boundary to maintain:</strong> Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.</p>
+<p><strong>Boundary to maintain:</strong> Exact Kimi K3 specifications are not claimed as verified in this lesson; the vendor technical report (Kimi Linear, arXiv:2510.26692, to verify) is cited without independent replication.</p>
 </blockquote>
 <h2>Probing questions</h2>
 <ol>
@@ -199,7 +199,8 @@
 <h2>Sources and evidence boundary</h2>
 <ul>
 <li>Owner-supplied bilingual course packet, Chapter 12.</li>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Kimi Linear / Kimi Delta Attention technical report, arXiv:2510.26692 (à vérifier / to verify).</li>
+<li>Yang, Kautz &amp; Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025).</li>
 <li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
 </ul>
 <blockquote>

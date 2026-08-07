@@ -95,11 +95,11 @@ Do not reveal the result at once. Ask learners to predict the next operation, it
 
 | # | Observable misconception | Grounded correction | Probe |
 |---|---|---|---|
-| 1 | “Established mechanism guarantees the outcome without assumptions or measurement.” | Delta memory reads, compares, and corrects. A decay gate controls inherited state. These ideas can be studied independently of a named product. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 2 | “Per-channel decay guarantees the outcome without assumptions or measurement.” | Instead of one α, a gate vector can retain some dimensions and forget others. This increases control and complexity. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 3 | “Delta correction guarantees the outcome without assumptions or measurement.” | Target corrects what memory already predicts for the current key. Combining with forgetting avoids both raw accumulation and total inertia. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 1 | “Established mechanism guarantees the outcome without assumptions or measurement.” | First sort: KDA’s core can be studied without any product. Read-compare-correct (session 14) plus a forgetting gate (session 16) — every number in that part can be recomputed here, on the board. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “Per-channel decay guarantees the outcome without assumptions or measurement.” | Replace the scalar with a vector: a = [0.9, 0.2], S′ = diag(a)·S. Channel 1 retains — half-life ln(0.5)/ln(0.9) ≈ 6.6 tokens — while channel 2 flushes (≈ 0.43): a 15× ratio inside the same state. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “Delta correction guarantees the outcome without assumptions or measurement.” | The trace quantifies it: a β=1 correction on channel 2 → exactly [4,4]; two steps of a 0.2 gate later: 4×0.2² = 0.160. The correction succeeded AND the value vanished — “corrected” and “retained” are independent properties. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
-> **Boundary to maintain:** Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
+> **Boundary to maintain:** Exact Kimi K3 specifications are not claimed as verified in this lesson; the vendor technical report (Kimi Linear, arXiv:2510.26692, to verify) is cited without independent replication.
 
 ## Probing questions
 
@@ -140,7 +140,8 @@ Follow-up closes only when the new artifact shows the causal chain, check, and b
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 12.
-- Vaswani et al., Attention Is All You Need (2017).
+- Kimi Linear / Kimi Delta Attention technical report, arXiv:2510.26692 (à vérifier / to verify).
+- Yang, Kautz & Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.

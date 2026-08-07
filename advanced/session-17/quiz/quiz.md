@@ -6,8 +6,8 @@ Résolvez la variante du cas guidé : Augmentez le second canal de la porte [0,9
 
 - A. Pour une trace initiale 1, le second canal retient 0,24 au lieu de 0,20, soit 20 % de plus. Le premier canal reste à 0,9; la porte vectorielle modifie donc la mémoire canal par canal.
 - B. Pour une porte vectorielle [0,9;0,2], le premier canal conserve presque toute sa trace tandis que le second oublie rapidement. La même correction delta peut donc avoir des effets temporels différents par canal.
-- C. Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon; elles exigent une publication primaire identifiable.
-- D. Au lieu d’un seul α, un vecteur de portes peut conserver certaines dimensions et en oublier d’autres. Cela augmente la finesse mais aussi la complexité.
+- C. Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon ; le rapport technique du fournisseur (Kimi Linear, arXiv:2510.26692, à vérifier) est cité sans réplication indépendante.
+- D. Remplacer le scalaire par un vecteur : a = [0,9 ; 0,2], S′ = diag(a)·S. Le canal 1 retient — demi-vie ln(0,5)/ln(0,9) ≈ 6,6 tokens — quand le canal 2 purge (≈ 0,43) : un rapport de 15× dans le même état.
 
 **Réponse: A.** Pour une trace initiale 1, le second canal retient 0,24 au lieu de 0,20, soit 20 % de plus. Le premier canal reste à 0,9; la porte vectorielle modifie donc la mémoire canal par canal. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.
 
@@ -46,9 +46,9 @@ Quel verdict respecte la frontière de validité de cette session ?
 - A. Le mécanisme garantit exactitude, vitesse et stabilité pour toute charge.
 - B. Un exemple réussi prouve la supériorité de l’architecture complète.
 - C. Le nom du mécanisme suffit pour choisir la production.
-- D. Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon; elles exigent une publication primaire identifiable.
+- D. Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon ; le rapport technique du fournisseur (Kimi Linear, arXiv:2510.26692, à vérifier) est cité sans réplication indépendante.
 
-**Réponse: D.** Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon; elles exigent une publication primaire identifiable. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.
+**Réponse: D.** Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon ; le rapport technique du fournisseur (Kimi Linear, arXiv:2510.26692, à vérifier) est cité sans réplication indépendante. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.
 
 ---
 

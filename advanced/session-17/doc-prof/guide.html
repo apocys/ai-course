@@ -128,25 +128,25 @@
 <tr>
 <td>1</td>
 <td>« Mécanisme établi suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>Une mémoire delta lit, compare et corrige. Une porte de décroissance contrôle l’héritage de l’état. Ces idées peuvent être étudiées indépendamment d’un produit nommé.</td>
+<td>Premier tri : le noyau de KDA s’étudie sans produit. Lire-comparer-corriger (session 14) plus une porte d’oubli (session 16) — chaque nombre de cette partie se recalcule ici, au tableau.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>« Décroissance par canal suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>Au lieu d’un seul α, un vecteur de portes peut conserver certaines dimensions et en oublier d’autres. Cela augmente la finesse mais aussi la complexité.</td>
+<td>Remplacer le scalaire par un vecteur : a = [0,9 ; 0,2], S′ = diag(a)·S. Le canal 1 retient — demi-vie ln(0,5)/ln(0,9) ≈ 6,6 tokens — quand le canal 2 purge (≈ 0,43) : un rapport de 15× dans le même état.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>« Correction delta suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>La cible corrige ce que la mémoire prédit déjà pour la clé courante. La combinaison avec l’oubli évite accumulation brute et inertie totale.</td>
+<td>La trace le chiffre : correction β=1 sur le canal 2 → exactement [4,4] ; deux pas de porte 0,2 plus tard : 4×0,2² = 0,160. La correction a réussi ET la valeur a disparu — « corrigé » et « conservé » sont deux propriétés indépendantes.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>Frontière à maintenir:</strong> Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon; elles exigent une publication primaire identifiable.</p>
+<p><strong>Frontière à maintenir:</strong> Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon ; le rapport technique du fournisseur (Kimi Linear, arXiv:2510.26692, à vérifier) est cité sans réplication indépendante.</p>
 </blockquote>
 <h2>Questions de relance</h2>
 <ol>
@@ -199,7 +199,8 @@
 <h2>Sources et frontière de preuve</h2>
 <ul>
 <li>Dossier de cours bilingue fourni par le propriétaire, chapitre 12.</li>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Kimi Linear / Kimi Delta Attention technical report, arXiv:2510.26692 (à vérifier / to verify).</li>
+<li>Yang, Kautz &amp; Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025).</li>
 <li>Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.</li>
 </ul>
 <blockquote>

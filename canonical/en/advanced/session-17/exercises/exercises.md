@@ -4,7 +4,7 @@
 
 > **Starting data:** For vector gate [0.9,0.2], the first channel retains almost all its trace while the second forgets quickly. The same delta correction can therefore have different temporal effects by channel.
 >
-> **Boundary to retain:** Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
+> **Boundary to retain:** Exact Kimi K3 specifications are not claimed as verified in this lesson; the vendor technical report (Kimi Linear, arXiv:2510.26692, to verify) is cited without independent replication.
 
 ## Exercise 1 — Calculated trace — Established mechanism
 
@@ -18,7 +18,7 @@ For vector gate [0.9,0.2], the first channel retains almost all its trace while 
 
 **Solved variant:** For an initial trace of 1, the second channel retains 0.24 instead of 0.20, which is 20% more. The first channel stays at 0.9, so the vector gate changes memory channel by channel.
 
-Delta memory reads, compares, and corrects. A decay gate controls inherited state. These ideas can be studied independently of a named product. Instead of one α, a gate vector can retain some dimensions and forget others. This increases control and complexity. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
+First sort: KDA’s core can be studied without any product. Read-compare-correct (session 14) plus a forgetting gate (session 16) — every number in that part can be recomputed here, on the board. Replace the scalar with a vector: a = [0.9, 0.2], S′ = diag(a)·S. Channel 1 retains — half-life ln(0.5)/ln(0.9) ≈ 6.6 tokens — while channel 2 flushes (≈ 0.43): a 15× ratio inside the same state. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
 
 </details>
 
@@ -43,7 +43,7 @@ A colleague claims: « Delta correction proves the system will be accurate, fast
 
 <details><summary>Reasoned solution</summary>
 
-Target corrects what memory already predicts for the current key. Combining with forgetting avoids both raw accumulation and total inertia. Block computation targets parallel prefill while carrying fixed state between blocks. It is an implementation strategy, not proof of quality. Exact Kimi K3 specifications are not claimed as verified in this lesson; they require an identifiable primary publication.
+The trace quantifies it: a β=1 correction on channel 2 → exactly [4,4]; two steps of a 0.2 gate later: 4×0.2² = 0.160. The correction succeeded AND the value vanished — “corrected” and “retained” are independent properties. Chunkwise execution carries state block to block and parallelizes the interior — shown EXACT in session 15 (o₅ = [3,5] with or without chunks). It is an execution strategy: it changes cost, never the numbers. Exact Kimi K3 specifications are not claimed as verified in this lesson; the vendor technical report (Kimi Linear, arXiv:2510.26692, to verify) is cited without independent replication.
 
 The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.
 
@@ -66,7 +66,7 @@ You must reproduce the worked case “For vector gate [0.9,0.2], the first chann
 
 <details><summary>Elements of a strong solution</summary>
 
-The supplied document attributes this combination to a Kimi K3-style architecture. Without attached primary evidence, layer counts, ratios, and performance remain “source-reported”. Separate: verifiable general equation, reported implementation choice, and experimental result. A more precise claim requires more precise evidence. Mixed: established mechanisms + source-reported Kimi K3-style choices.
+The exact status: “reported”. The primary source is a vendor technical report (Kimi Linear, arXiv:2510.26692 — to verify): citable, informative, not independently replicated here. The information travels with its label, neither suppressed nor laundered. The habit: systematically separate (a) the verifiable equation, (b) the reported implementation choice, (c) the experimental result — and demand evidence proportional to each claim’s precision. Mixed: established mechanisms + source-reported Kimi K3-style choices.
 
 A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.
 
@@ -139,7 +139,8 @@ Review the packet as if another group had to reproduce it without speaking to yo
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 12.
-- Vaswani et al., Attention Is All You Need (2017).
+- Kimi Linear / Kimi Delta Attention technical report, arXiv:2510.26692 (à vérifier / to verify).
+- Yang, Kautz & Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.

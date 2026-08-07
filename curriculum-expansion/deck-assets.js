@@ -1831,12 +1831,12 @@ assets['advanced-16'] = {
 
 assets['advanced-17'] = {
   "diagram": {
-    "fr": "MÉCANISME (vérifiable)                 │  STATUT DE PREUVE\n                                       │\nS_{t−1} = [[2,3],                      │\n           [5,1]]                      │\n      │                                │\n      ▼                                │\n┌───────────────────────────┐          │  ✅ algèbre vérifiable\n│ ① DÉCROISSANCE PAR CANAL  │          │     par le lecteur\n│   a = [0,9 ; 0,2]         │          │\n│   S′ = diag(a)·S_{t−1}    │          │\n└───────────────────────────┘          │\n      │  S′ = [[1,80 ; 2,70],          │\n      ▼        [1,00 ; 0,20]]          │\n┌───────────────────────────┐          │  ✅ même règle qu’en 14\n│ ② LIRE, COMPARER, CORRIGER│          │\n│   S = S′ + β k (v − S′ᵀk)ᵀ│          │\n└───────────────────────────┘          │\n      │                                │\n      ▼                                │\n┌───────────────────────────┐          │  ❌ rapporté par la source\n│ ③ EXÉCUTION CHUNKWISE     │          │     (comptes de couches,\n│   assemblage « K3-style » │          │      ratios, performances)\n└───────────────────────────┘          │\n                                       │  ⚠ une affirmation plus\ndemi-vie canal 1 ≈ 6,6 tokens          │    précise exige une preuve\ndemi-vie canal 2 ≈ 0,43 token          │    plus précise",
-    "en": "MECHANISM (verifiable)                │  EVIDENCE STATUS\n                                      │\nS_{t−1} = [[2,3],                     │\n           [5,1]]                     │\n      │                               │\n      ▼                               │\n┌──────────────────────────┐          │  ✅ algebra the reader\n│ ① PER-CHANNEL DECAY      │          │     can check\n│   a = [0.9, 0.2]         │          │\n│   S′ = diag(a)·S_{t−1}   │          │\n└──────────────────────────┘          │\n      │  S′ = [[1.80, 2.70],          │\n      ▼        [1.00, 0.20]]          │\n┌──────────────────────────┐          │  ✅ same rule as session 14\n│ ② READ, COMPARE, CORRECT │          │\n│   S = S′ + β k (v − S′ᵀk)ᵀ│         │\n└──────────────────────────┘          │\n      │                               │\n      ▼                               │\n┌──────────────────────────┐          │  ❌ source-reported\n│ ③ CHUNKWISE EXECUTION    │          │     (layer counts, ratios,\n│   “K3-style” assembly    │          │      performance figures)\n└──────────────────────────┘          │\n                                      │  ⚠ a more precise claim\nchannel-1 half-life ≈ 6.6 tokens      │    demands more precise\nchannel-2 half-life ≈ 0.43 token      │    evidence"
+    "fr": "MÉCANISME (vérifiable)                 │  STATUT DE PREUVE\n                                       │\nS_{t−1} = [[2 ; 3],                    │\n           [5 ; 1]]                    │\n      │                                │\n      ▼                                │\n┌───────────────────────────┐          │  ✅ algèbre vérifiable\n│ ① DÉCROISSANCE PAR CANAL  │          │     par le lecteur\n│   a = [0,9 ; 0,2]         │          │\n│   S′ = diag(a)·S_{t−1}    │          │\n└───────────────────────────┘          │\n      │  S′ = [[1,80 ; 2,70],          │\n      ▼        [1,00 ; 0,20]]          │\n┌───────────────────────────┐          │  ✅ même règle qu’en 14\n│ ② LIRE, COMPARER, CORRIGER│          │\n│   S = S′ + β k (v − S′ᵀk)ᵀ│          │\n└───────────────────────────┘          │\n      │                                │\n      ▼                                │\n┌───────────────────────────┐          │  ❌ rapporté par la source\n│ ③ EXÉCUTION CHUNKWISE     │          │     (comptes de couches,\n│   assemblage « K3-style » │          │      ratios, performances)\n└───────────────────────────┘          │\n                                       │  ⚠ une affirmation plus\ndemi-vie canal 1 ≈ 6,6 tokens          │    précise exige une preuve\ndemi-vie canal 2 ≈ 0,43 token          │    plus précise",
+    "en": "MECHANISM (verifiable)                │  EVIDENCE STATUS\n                                      │\nS_{t−1} = [[2,3],                     │\n           [5,1]]                     │\n      │                               │\n      ▼                               │\n┌──────────────────────────┐          │  ✅ algebra the reader\n│ ① PER-CHANNEL DECAY      │          │     can check\n│   a = [0.9, 0.2]         │          │\n│   S′ = diag(a)·S_{t−1}   │          │\n└──────────────────────────┘          │\n      │  S′ = [[1.80, 2.70],          │\n      ▼        [1.00, 0.20]]          │\n┌──────────────────────────┐          │  ✅ same rule as session 14\n│ ② READ, COMPARE, CORRECT │          │\n│  S = S′ + β k (v − S′ᵀk)ᵀ│          │\n└──────────────────────────┘          │\n      │                               │\n      ▼                               │\n┌──────────────────────────┐          │  ❌ source-reported\n│ ③ CHUNKWISE EXECUTION    │          │     (layer counts, ratios,\n│   “K3-style” assembly    │          │      performance figures)\n└──────────────────────────┘          │\n                                      │  ⚠ a more precise claim\nchannel-1 half-life ≈ 6.6 tokens      │    demands more precise\nchannel-2 half-life ≈ 0.43 token      │    evidence"
   },
   "trace": {
-    "fr": "S₀ = [[2,3],[5,1]]   ligne i = canal de clé i\nporte VECTORIELLE a = [0,9 ; 0,2]  →  S ← diag(a)·S  (ligne i × a_i)\n\n── A. Décroissance par canal, trois pas sans écriture ─────────────\n  t+1 : [[1,800 ; 2,700],[1,000 ; 0,200]]\n  t+2 : [[1,620 ; 2,430],[0,200 ; 0,040]]\n  t+3 : [[1,458 ; 2,187],[0,040 ; 0,008]]\n  demi-vie canal 1 : ln(0,5)/ln(0,9) = 6,58 tokens\n  demi-vie canal 2 : ln(0,5)/ln(0,2) = 0,43 token\n  → rapport ≈ 15× entre deux canaux du MÊME état   ✅ c’est tout l’intérêt\n\n── B. Même correction delta, effets temporels différents ──────────\n  à t+2, écriture sur le canal 2 : k=[0,1], v=[4,4], β=1\n    v̂ = S′ᵀk = [0,200 ; 0,040]   ;  e = [3,800 ; 3,960]\n    S  = [[1,620 ; 2,430],[4,000 ; 4,000]]   ✅ correction exacte\n  deux pas plus tard, sans nouvelle écriture :\n    canal 2 → 4 × 0,2² = 0,160   ❌ presque tout est déjà parti\n    (la même écriture sur le canal 1 vaudrait 4 × 0,9² = 3,240)\n  « corrigé » et « conservé » sont donc deux propriétés distinctes.\n\n── C. Contrôle de forme ───────────────────────────────────────────\n  a a d_k = 2 composantes, une par LIGNE de S. Une porte de longueur\n  d_v mettrait diag(a) à droite et éteindrait des dimensions de valeur,\n  pas des adresses : autre mécanisme, mêmes symboles.\n  Coût : d_k portes par token au lieu de 1 scalaire.\n\n── D. ÉTIQUETAGE DES AFFIRMATIONS (l’exercice de la séance) ────────\n  « S ← diag(a)S + βk(v−S′ᵀk)ᵀ »          ✅ VÉRIFIABLE — refaites A et B\n  « une porte vectorielle coûte d_k valeurs/token, pas 1 » ✅ VÉRIFIABLE\n    — comptage direct\n  « l’architecture K3-style empile N couches KDA pour 1 couche\n    d’attention complète »                ❌ RAPPORTÉ PAR LA SOURCE\n    — aucune publication primaire attachée à ce cours\n  « KDA améliore la qualité en contexte long »  ❌ RÉSULTAT EXPÉRIMENTAL\n    — exige protocole, jeux de test, ablations, intervalles\n\nRÈGLE : ce qui est calculé ici est enseigné comme établi. Ce qui vient\ndu document fourni est enseigné comme « rapporté », avec l’étiquette.",
-    "en": "S₀ = [[2,3],[5,1]]   row i = key channel i\nVECTOR gate a = [0.9, 0.2]  →  S ← diag(a)·S  (row i × a_i)\n\n── A. Per-channel decay, three steps with no write ────────────────\n  t+1 : [[1.800, 2.700],[1.000, 0.200]]\n  t+2 : [[1.620, 2.430],[0.200, 0.040]]\n  t+3 : [[1.458, 2.187],[0.040, 0.008]]\n  channel-1 half-life: ln(0.5)/ln(0.9) = 6.58 tokens\n  channel-2 half-life: ln(0.5)/ln(0.2) = 0.43 token\n  → ≈ 15× ratio between two channels of the SAME state   ✅ the whole point\n\n── B. Same delta correction, different temporal effect ────────────\n  at t+2, write on channel 2: k=[0,1], v=[4,4], β=1\n    v̂ = S′ᵀk = [0.200, 0.040]   ;  e = [3.800, 3.960]\n    S  = [[1.620, 2.430],[4.000, 4.000]]   ✅ exact correction\n  two steps later, with no further write:\n    channel 2 → 4 × 0.2² = 0.160   ❌ almost all of it is already gone\n    (the same write on channel 1 would be 4 × 0.9² = 3.240)\n  “corrected” and “retained” are therefore two distinct properties.\n\n── C. Shape check ─────────────────────────────────────────────────\n  a has d_k = 2 components, one per ROW of S. A gate of length d_v\n  would put diag(a) on the right and switch off value dimensions,\n  not addresses: different mechanism, identical symbols.\n  Cost: d_k gates per token instead of 1 scalar.\n\n── D. LABELLING THE CLAIMS (the exercise of this session) ─────────\n  “S ← diag(a)S + βk(v−S′ᵀk)ᵀ”             ✅ VERIFIABLE — redo A and B\n  “a vector gate costs d_k values/token, not 1”  ✅ VERIFIABLE\n    — direct counting\n  “the K3-style architecture stacks N KDA layers per full-attention\n    layer”                                 ❌ SOURCE-REPORTED\n    — no primary publication is attached to this course\n  “KDA improves long-context quality”      ❌ EXPERIMENTAL RESULT\n    — needs protocol, test sets, ablations, confidence intervals\n\nRULE: what is computed here is taught as established. What comes from\nthe supplied document is taught as “reported”, label attached."
+    "fr": "S₀ = [[2 ; 3],[5 ; 1]]   ligne i = canal de clé i\nporte VECTORIELLE a = [0,9 ; 0,2]  →  S ← diag(a)·S  (ligne i × a_i)\n\n── A. Décroissance par canal, trois pas sans écriture ─────────────\n  t+1 : [[1,800 ; 2,700],[1,000 ; 0,200]]\n  t+2 : [[1,620 ; 2,430],[0,200 ; 0,040]]\n  t+3 : [[1,458 ; 2,187],[0,040 ; 0,008]]\n  demi-vie canal 1 : ln(0,5)/ln(0,9) = 6,58 tokens\n  demi-vie canal 2 : ln(0,5)/ln(0,2) = 0,43 token\n  → rapport ≈ 15× entre deux canaux du MÊME état   ✅ c’est tout l’intérêt\n\n── B. Même correction delta, effets temporels différents ──────────\n  à t+2, écriture sur le canal 2 : k=[0,1], v=[4,4], β=1\n    v̂ = S′ᵀk = [0,200 ; 0,040]   ;  e = [3,800 ; 3,960]\n    S  = [[1,620 ; 2,430],[4,000 ; 4,000]]   ✅ correction exacte\n  deux pas plus tard, sans nouvelle écriture :\n    canal 2 → 4 × 0,2² = 0,160   ❌ presque tout est déjà parti\n    (la même écriture sur le canal 1 vaudrait 4 × 0,9² = 3,240)\n  « corrigé » et « conservé » sont donc deux propriétés distinctes.\n\n── C. Contrôle de forme ───────────────────────────────────────────\n  a a d_k = 2 composantes, une par LIGNE de S. Une porte de longueur\n  d_v mettrait diag(a) à droite et éteindrait des dimensions de valeur,\n  pas des adresses : autre mécanisme, mêmes symboles.\n  Coût : d_k portes par token au lieu de 1 scalaire.\n\n── D. ÉTIQUETAGE DES AFFIRMATIONS (l’exercice de la séance) ────────\n  « S ← diag(a)S + βk(v−S′ᵀk)ᵀ »          ✅ VÉRIFIABLE — refaites A et B\n  « une porte vectorielle coûte d_k valeurs/token, pas 1 » ✅ VÉRIFIABLE\n    — comptage direct\n  « l’architecture K3-style empile N couches KDA pour 1 couche\n    d’attention complète »                ❌ RAPPORTÉ — rapport technique\n    fournisseur (arXiv:2510.26692), non répliqué indépendamment ici\n  « KDA améliore la qualité en contexte long »  ❌ RÉSULTAT EXPÉRIMENTAL\n    — exige protocole, jeux de test, ablations, intervalles\n\nRÈGLE : ce qui est calculé ici est enseigné comme établi. Ce qui vient\ndu document fourni est enseigné comme « rapporté », avec l’étiquette.",
+    "en": "S₀ = [[2,3],[5,1]]   row i = key channel i\nVECTOR gate a = [0.9, 0.2]  →  S ← diag(a)·S  (row i × a_i)\n\n── A. Per-channel decay, three steps with no write ────────────────\n  t+1 : [[1.800, 2.700],[1.000, 0.200]]\n  t+2 : [[1.620, 2.430],[0.200, 0.040]]\n  t+3 : [[1.458, 2.187],[0.040, 0.008]]\n  channel-1 half-life: ln(0.5)/ln(0.9) = 6.58 tokens\n  channel-2 half-life: ln(0.5)/ln(0.2) = 0.43 token\n  → ≈ 15× ratio between two channels of the SAME state   ✅ the whole point\n\n── B. Same delta correction, different temporal effect ────────────\n  at t+2, write on channel 2: k=[0,1], v=[4,4], β=1\n    v̂ = S′ᵀk = [0.200, 0.040]   ;  e = [3.800, 3.960]\n    S  = [[1.620, 2.430],[4.000, 4.000]]   ✅ exact correction\n  two steps later, with no further write:\n    channel 2 → 4 × 0.2² = 0.160   ❌ almost all of it is already gone\n    (the same write on channel 1 would be 4 × 0.9² = 3.240)\n  “corrected” and “retained” are therefore two distinct properties.\n\n── C. Shape check ─────────────────────────────────────────────────\n  a has d_k = 2 components, one per ROW of S. A gate of length d_v\n  would put diag(a) on the right and switch off value dimensions,\n  not addresses: different mechanism, identical symbols.\n  Cost: d_k gates per token instead of 1 scalar.\n\n── D. LABELLING THE CLAIMS (the exercise of this session) ─────────\n  “S ← diag(a)S + βk(v−S′ᵀk)ᵀ”             ✅ VERIFIABLE — redo A and B\n  “a vector gate costs d_k values/token, not 1”  ✅ VERIFIABLE\n    — direct counting\n  “the K3-style architecture stacks N KDA layers per full-attention\n    layer”                                 ❌ REPORTED — vendor technical\n    report (arXiv:2510.26692), not independently replicated here\n  “KDA improves long-context quality”      ❌ EXPERIMENTAL RESULT\n    — needs protocol, test sets, ablations, confidence intervals\n\nRULE: what is computed here is taught as established. What comes from\nthe supplied document is taught as “reported”, label attached."
   },
   "table": {
     "title": {
@@ -1870,7 +1870,7 @@ assets['advanced-17'] = {
         [
           "K3-style mêle couches KDA et attention complète dans un ratio donné",
           "Rapporté par la source",
-          "une publication primaire identifiable, citée"
+          "réplication indépendante du rapport cité (arXiv:2510.26692)"
         ],
         [
           "KDA améliore la qualité en contexte long",
@@ -1892,7 +1892,7 @@ assets['advanced-17'] = {
         [
           "K3-style mixes KDA and full-attention layers at a given ratio",
           "Source-reported",
-          "an identifiable, cited primary publication"
+          "independent replication of the cited report (arXiv:2510.26692)"
         ],
         [
           "KDA improves long-context quality",
@@ -1900,6 +1900,10 @@ assets['advanced-17'] = {
           "protocol, test sets, ablations, variance"
         ]
       ]
+    },
+    "note": {
+      "fr": "Faire attribuer les statuts de la colonne 2 par les apprenants, affirmation par affirmation, avant de révéler la colonne. Le désaccord attendu porte sur la ligne 3 : c’est exactement là que « rapporté » se distingue d’« établi ».",
+      "en": "Have learners assign the column-2 statuses claim by claim before revealing the column. The expected disagreement is on row 3: that is exactly where “reported” separates from “established”."
     }
   },
   "prompts": [
@@ -1908,12 +1912,12 @@ assets['advanced-17'] = {
       "en": "Take the delta rule from session 14 and the gate from session 16 without ever saying “Kimi”. What remains teachable, and why does that part depend on no product source?"
     },
     {
-      "fr": "Avec a = [0,9 ; 0,2], donnez les demi-vies des deux canaux (6,58 et 0,43) et le coût par token d’une porte vectorielle contre un α scalaire, pour d_k = 128. Le gain de finesse est-il gratuit ?",
-      "en": "With a = [0.9, 0.2], give both channel half-lives (6.58 and 0.43) and the per-token cost of a vector gate versus a scalar α, for d_k = 128. Is the extra control free?"
+      "fr": "Avec a = [0,9 ; 0,2], calculez la demi-vie de chaque canal, puis le coût par token d’une porte vectorielle contre un α scalaire, pour d_k = 128. Le gain de finesse est-il gratuit ?",
+      "en": "With a = [0.9, 0.2], compute each channel’s half-life, then the per-token cost of a vector gate versus a scalar α, for d_k = 128. Is the extra control free?"
     },
     {
-      "fr": "À t+2, la correction β=1 sur k=[0,1] porte le canal 2 à exactement [4,4]. Deux pas plus tard il vaut 0,160. La correction a-t-elle échoué ? Distinguez « corriger » et « conserver » avec ces deux nombres.",
-      "en": "At t+2 the β=1 correction on k=[0,1] brings channel 2 to exactly [4,4]. Two steps later it is 0.160. Did the correction fail? Separate “correct” from “retain” using those two numbers."
+      "fr": "Sur un canal dont la porte vaut a₂ = 0,2 : une correction β=1 (k=[0,1], v=[4,4]) le porte exactement à [4,4] ; deux pas plus tard, sans réécriture, il ne reste que 4×0,2² = 0,160. La correction a-t-elle échoué ? Distinguez « corriger » et « conserver » avec ces deux nombres.",
+      "en": "On a channel whose gate is a₂ = 0.2: a β=1 correction (k=[0,1], v=[4,4]) brings it to exactly [4,4]; two steps later, with no rewrite, only 4×0.2² = 0.160 remains. Did the correction fail? Separate “correct” from “retain” using those two numbers."
     },
     {
       "fr": "Le calcul chunkwise a été démontré exact à la séance 15 (o₅ = [3,5] avec ou sans chunks). Qu’est-ce que cette exactitude prouve — et ne prouve pas — sur la qualité d’un modèle qui l’utilise ?",
@@ -1975,7 +1979,101 @@ assets['advanced-17'] = {
       "fr": "Clore en appliquant l’étiquetage au cours lui-même : demander quelle affirmation de VOS diapositives est la plus faible en preuve. Un formateur qui accepte cette question enseigne mieux la discipline de preuve que dix diapositives sur le sujet.",
       "en": "Close by applying the labelling to the course itself: ask which claim on YOUR slides is weakest in evidence. An instructor who welcomes that question teaches evidence discipline better than ten slides about it."
     }
-  ]
+  ],
+  problemNotes: [
+    {
+      fr: 'Écrire l’annonce complète au tableau — équation, ratio, benchmark — et demander : « qu’est-ce qu’on peut vérifier d’ici, sans réseau ? ». Le tri spontané de la salle donne le plan de la séance ; le garder affiché.',
+      en: 'Write the full announcement on the board — equation, ratio, benchmark — and ask: “what can we verify from here, offline?”. The room’s spontaneous sort gives the session its outline; keep it posted.',
+    },
+    {
+      fr: 'Question d’accroche : « avec UN bouton d’oubli, comment garder le nom du client et oublier la météo ? ». L’impossibilité ressentie crée le besoin du vecteur — c’est la limite exacte du α scalaire de la session 16.',
+      en: 'Hook question: “with ONE forgetting dial, how do you keep the customer’s name and flush the weather?”. The felt impossibility creates the need for the vector — the exact limit of session 16’s scalar α.',
+    },
+    {
+      fr: 'Faire parier : « une correction parfaite sur un canal rapide, que vaut-elle deux tokens plus tard ? ». Recueillir des paris chiffrés avant le calcul 4×0,2² — l’écart entre les paris et 0,160 est le beat.',
+      en: 'Take bets: “a perfect correction on a fast channel — what is it worth two tokens later?”. Collect numeric bets before computing 4×0.2² — the gap between the bets and 0.160 is the beat.',
+    },
+    {
+      fr: 'Demander qui se souvient du verdict de la session 15 (chunking exact). Si personne, le refaire en 60 secondes avec o₅ = [3,5] : ce beat n’a de sens qu’adossé à ce résultat.',
+      en: 'Ask who remembers session 15’s verdict (chunking is exact). If nobody, redo it in sixty seconds with o₅ = [3,5]: this beat only makes sense leaning on that result.',
+    },
+    {
+      fr: 'Distribuer trois phrases imprimées — équation, ratio, benchmark — et les faire coller sur une échelle de preuve affichée au mur. Les désaccords de placement SONT le contenu du beat ; ne pas trancher trop vite.',
+      en: 'Hand out three printed sentences — equation, ratio, benchmark — and have them pinned on a wall-mounted evidence ladder. The placement disagreements ARE the beat’s content; do not adjudicate too fast.',
+    },
+    {
+      fr: 'Jouer la réunion : un apprenant lit la phrase fusionnée, un autre l’interrompt poliment et la trie en trois statuts. Deux minutes, puis inverser les rôles — la compétence visée est verbale, pas conceptuelle.',
+      en: 'Role-play the meeting: one learner reads the fused sentence, another politely interrupts and sorts it into three statuses. Two minutes, then swap roles — the target skill is verbal, not conceptual.',
+    },
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse : tout le noyau reste — lire-comparer-corriger, portes, demi-vies : de l’algèbre recalculable, indépendante de tout produit. Erreur attendue : croire que sans le nom il ne reste « que de la théorie » — chaque nombre de la trace se refait au crayon.',
+      en: 'Answer: the whole core remains — read-compare-correct, gates, half-lives: recomputable algebra, independent of any product. Expected wrong answer: believing that without the name only “theory” remains — every number in the trace can be redone with a pencil.',
+    },
+    {
+      fr: 'Réponse : demi-vies ln(0,5)/ln(0,9) ≈ 6,58 tokens et ln(0,5)/ln(0,2) ≈ 0,43 ; coût : 128 valeurs de porte par token contre 1. Non, pas gratuit : production, bornage dans [0,1] et débogage canal par canal. Erreur attendue : oublier la contrainte de bornage (stabilité, session 16).',
+      en: 'Answer: half-lives ln(0.5)/ln(0.9) ≈ 6.58 tokens and ln(0.5)/ln(0.2) ≈ 0.43; cost: 128 gate values per token versus 1. No, not free: production, bounding within [0,1], and per-channel debugging. Expected wrong answer: forgetting the bounding constraint (stability, session 16).',
+    },
+    {
+      fr: 'Réponse : la correction n’a PAS échoué — elle a atteint exactement [4,4] ; c’est la rétention qui est courte (0,160 après deux pas de porte 0,2). Corriger = l’état atteint à t ; conserver = ce qui en survit à t+n. Erreur attendue : « il fallait un β plus grand » — β n’y change rien.',
+      en: 'Answer: the correction did NOT fail — it landed exactly on [4,4]; retention is what is short (0.160 after two steps of a 0.2 gate). Correcting = the state reached at t; retaining = what survives at t+n. Expected wrong answer: “β should have been larger” — β changes nothing here.',
+    },
+    {
+      fr: 'Réponse : l’exactitude prouve que le chunkwise n’abîme rien — mêmes nombres — donc aussi qu’il n’améliore rien : tout gain de qualité vient d’ailleurs. Erreur attendue : compter « préfill parallèle » comme un argument de qualité — c’est un argument de coût.',
+      en: 'Answer: exactness proves chunkwise breaks nothing — same numbers — hence also improves nothing: any quality gain comes from elsewhere. Expected wrong answer: counting “parallel prefill” as a quality argument — it is a cost argument.',
+    },
+    {
+      fr: 'Réponse type : « le rapport technique du fournisseur annonce un ratio de N couches KDA par couche d’attention ; c’est rapporté, non répliqué indépendamment — je le traite comme une hypothèse d’architecture ». Faire voter le groupe sur deux ou trois formulations ; refuser celles qui suppriment l’attribution.',
+      en: 'Model answer: “the vendor technical report states a ratio of N KDA layers per attention layer; that is reported, not independently replicated — I treat it as an architecture hypothesis”. Have the group vote on two or three phrasings; reject those that drop the attribution.',
+    },
+    {
+      fr: 'Réponse : (a) établi — refaire le calcul suffit ; (b) rapporté — exiger le rapport technique cité et son périmètre exact ; (c) non évalué — exiger protocole, jeux de test, ablations et variance avant de le répéter. Erreur attendue : exiger le même niveau de preuve pour les trois.',
+      en: 'Answer: (a) established — redoing the arithmetic suffices; (b) reported — require the cited technical report and its exact scope; (c) not evaluated — require protocol, test sets, ablations, and variance before repeating it. Expected wrong answer: demanding the same evidence level for all three.',
+    },
+  ],
+  conceptVisuals: {
+    1: {
+      body: {
+        fr: 'trace de 1, sans réécriture        t :   0      1      2      3\ncanal 1 (a₁ = 0,9)                       1,000  0,900  0,810  0,729\ncanal 2 (a₂ = 0,2)                       1,000  0,200  0,040  0,008\n                                                ▲\ndemi-vies : 6,6 tokens contre 0,43 —     dès t=1, le canal 2\nun rapport de 15× dans le MÊME état      a déjà presque tout perdu',
+        en: 'trace of 1, never rewritten        t :   0      1      2      3\nchannel 1 (a₁ = 0.9)                     1.000  0.900  0.810  0.729\nchannel 2 (a₂ = 0.2)                     1.000  0.200  0.040  0.008\n                                                ▲\nhalf-lives: 6.6 tokens versus 0.43 —     by t=1, channel 2 has\na 15× ratio inside the SAME state        already lost nearly all',
+      },
+      note: {
+        fr: 'Faire compléter la colonne t=4 par la salle (0,656 et 0,0016), puis demander quel canal choisir pour un prénom, lequel pour un ton de phrase. Le choix par usage rend le vecteur concret.',
+        en: 'Have the room fill in the t=4 column (0.656 and 0.0016), then ask which channel they would pick for a first name, which for a sentence’s tone. Choosing by use case makes the vector concrete.',
+      },
+    },
+    4: {
+      body: {
+        fr: 'ÉCHELLE DE PREUVE — du plus fort au plus faible\n\n✅ refait au tableau       « diag(a)·S décroît la ligne i par a_i »\n✅ compté directement      « une porte/canal = d_k valeurs par token »\n⚠ rapport cité             « ratio de couches K3-style »\n   (non répliqué)            (arXiv:2510.26692, à vérifier)\n❌ non évalué ici          « + X % de qualité en contexte long »\n\nrègle : répéter une affirmation = hériter de sa charge de preuve',
+        en: 'EVIDENCE LADDER — strongest to weakest\n\n✅ redone on the board     “diag(a)·S decays row i by a_i”\n✅ counted directly        “one gate/channel = d_k values per token”\n⚠ cited report             “K3-style layer ratio”\n   (not replicated)          (arXiv:2510.26692, to verify)\n❌ not evaluated here      “+ X% long-context quality”\n\nrule: repeating a claim = inheriting its burden of proof',
+      },
+      note: {
+        fr: 'Faire placer sur l’échelle deux affirmations extérieures au cours (une du dernier communiqué lu par la salle). L’échelle n’est acquise que si elle fonctionne sur du matériel neuf.',
+        en: 'Have two claims from outside the course placed on the ladder (one from the last press release the room read). The ladder is only learned once it works on fresh material.',
+      },
+    },
+    5: {
+      body: {
+        fr: 'phrase entendue en réunion :\n« KDA décroît par canal, K3 l’empile 3:1, ça bat la référence de X % »\n                         │ tri │\n                         ▼\n(a) établi     : la décroissance par canal — recalculable ici\n(b) rapporté   : le ratio 3:1 — rapport fournisseur, à vérifier\n(c) non évalué : le X % — ni protocole ni réplication\n\nphrase défendable :\n« le mécanisme est vérifiable ; le ratio et le gain restent rapportés »',
+        en: 'sentence heard in a meeting:\n“KDA decays per channel, K3 stacks it 3:1, it beats the baseline by X%”\n                         │ sort │\n                         ▼\n(a) established  : per-channel decay — recomputable here\n(b) reported     : the 3:1 ratio — vendor report, to verify\n(c) not evaluated: the X% — no protocol, no replication\n\ndefensible sentence:\n“the mechanism is verifiable; the ratio and the gain remain reported”',
+      },
+      note: {
+        fr: 'Faire réécrire la phrase défendable par chacun avec ses propres mots, puis en lire trois à voix haute. La compétence visée est une phrase prononçable en réunion, pas une taxonomie.',
+        en: 'Have everyone rewrite the defensible sentence in their own words, then read three aloud. The target skill is a sentence speakable in a meeting, not a taxonomy.',
+      },
+    },
+  },
+  transfer: {
+    body: {
+      fr: 'Le document fourni décrit une architecture K3-style : ratio de couches KDA/attention donné, gains annoncés.\n\n1. Rédigez trois phrases sur cette architecture — une par statut : établi, rapporté, non évalué.\n2. Pour la phrase « rapportée », listez les deux vérifications qui la feraient monter d’un cran.\n3. Décidez : sur quelle base votre équipe pourrait-elle prototyper KDA dès maintenant, sans attendre ces vérifications ?',
+      en: 'The supplied document describes a K3-style architecture: a given KDA/attention layer ratio, announced gains.\n\n1. Write three sentences about this architecture — one per status: established, reported, not evaluated.\n2. For the “reported” sentence, list the two checks that would move it up one rung.\n3. Decide: on what basis could your team prototype KDA right now, without waiting for those checks?',
+    },
+    notes: {
+      fr: 'Attendus : (1) p. ex. « diag(a)·S décroît chaque canal » / « le rapport annonce un ratio 3:1 » / « le gain long-contexte n’est pas évalué ici » ; (2) réplication indépendante + protocole publié (jeux de test, budget, ablations) ; (3) le mécanisme établi suffit pour prototyper — c’est le point clé : on peut construire sur (a) sans certifier (b) ni (c). Idée fausse à récolter : « tant que rien n’est vérifié, on ne peut rien faire ». 8 minutes, individuel puis mise en commun.',
+      en: 'Expected: (1) e.g. “diag(a)·S decays each channel” / “the report states a 3:1 ratio” / “the long-context gain is not evaluated here”; (2) independent replication + published protocol (test sets, budget, ablations); (3) the established mechanism is enough to prototype — the key point: you can build on (a) without certifying (b) or (c). Misconception to harvest: “until it is verified, nothing can be done”. Eight minutes, solo then debrief.',
+    },
+  },
 };
 
 assets['advanced-18'] = {
