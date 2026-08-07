@@ -123,7 +123,7 @@
 <p><strong>Why it matters:</strong> Scientific reading means tracking what is derived, what is measured and what is merely reported.</p>
 <p><strong>Quick check:</strong> Which source should settle an exact implementation dispute? Answer: official code or an authoritative technical report for the exact model version.</p>
 <h3>Running the worked case</h3>
-<p>Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.</p>
+<p>Depth scores [2,1,0] over {x₂₄,x₁₂,x₀} give softmax ≈ [0.67,0.24,0.09]. The mixture favors x₂₄, the most recent checkpoint, while the other two together retain 33%.</p>
 <p>Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.</p>
 <h3>Lab protocol</h3>
 <ol>
@@ -146,19 +146,19 @@
 <tr>
 <td>1</td>
 <td>“Residual connection guarantees the outcome without assumptions or measurement.”</td>
-<td>A layer produces transformation F(x_l) added to the existing stream. Identity path helps signal propagation and deep training.</td>
+<td>Addition changes everything: x_{l+1} = x_l + F_l(x_l). Each layer ADDS its transformation to the stream instead of replacing it; if F ≡ 0, x passes through unchanged — the identity path guarantees a direct gradient to every layer.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>“Dilution guarantees the outcome without assumptions or measurement.”</td>
-<td>After many additions, useful information from an old layer remains present but mixed with many later transformations.</td>
+<td>Under the assumption of roughly orthogonal contributions (‖F_l‖ = 0.5), the energy follows ‖x_l‖² ≈ 1 + 0.25·l: x₀’s share goes from 100% to 25% (l = 12), 14.3% (l = 24), 7.7% (l = 48). Diluted, never erased — addition is conservative.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>“Depth states guarantees the outcome without assumptions or measurement.”</td>
-<td>Retaining selected x_j provides retrieval points along depth, analogous to informational checkpoints.</td>
+<td>The solution: photograph along the way. Keep a few chosen x_j — {x₀, x₁₂, x₂₄} — as retrieval points along depth, the informational analogue of training checkpoints.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 </tbody>
@@ -217,7 +217,8 @@
 <h2>Sources and evidence boundary</h2>
 <ul>
 <li>Owner-supplied bilingual course packet, Chapter 15.</li>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>He et al., “Deep Residual Learning for Image Recognition”, CVPR (2016).</li>
+<li>Elhage et al., “A Mathematical Framework for Transformer Circuits” (residual-stream view), Anthropic (2021).</li>
 <li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
 </ul>
 <blockquote>

@@ -100,7 +100,7 @@ Un dessin conceptuel d’un bâtiment explique l’idée, mais ne constitue pas 
 
 ### Conduite du cas guidé
 
-Scores de profondeur [0;1;2] donnent softmax ≈ [0,09;0,24;0,67]. Le mélange privilégie le troisième checkpoint tout en conservant 33 % des deux autres.
+Scores de profondeur [2;1;0] sur {x₂₄;x₁₂;x₀} donnent softmax ≈ [0,67;0,24;0,09]. Le mélange privilégie x₂₄, le checkpoint le plus récent, tandis que les deux autres conservent ensemble 33 %.
 
 Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opération, sa forme et le signe attendu. Après chaque ligne, demandez : « Qu’est-ce qui a changé ? Qu’est-ce qui est resté fixe ? Quelle hypothèse avons-nous utilisée ? » Une erreur de calcul corrigée avec une chaîne causale vaut davantage qu’un résultat deviné.
 
@@ -115,9 +115,9 @@ Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opérati
 
 | # | Idée fausse observable | Correction ancrée | Relance |
 |---|---|---|---|
-| 1 | « Connexion résiduelle suffit à garantir le résultat, sans hypothèse ni mesure. » | Une couche produit une transformation F(x_l) ajoutée au flux existant. Le chemin identité facilite propagation du signal et entraînement profond. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
-| 2 | « Dilution suffit à garantir le résultat, sans hypothèse ni mesure. » | Après de nombreuses additions, une information utile d’une couche ancienne reste présente mais mélangée à beaucoup de transformations ultérieures. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
-| 3 | « États de profondeur suffit à garantir le résultat, sans hypothèse ni mesure. » | Conserver certains x_j fournit des points de récupération le long de la profondeur, analogues à des checkpoints informationnels. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 1 | « Connexion résiduelle suffit à garantir le résultat, sans hypothèse ni mesure. » | L’addition change tout : x_{l+1} = x_l + F_l(x_l). Chaque couche AJOUTE sa transformation au flux au lieu de le remplacer ; si F ≡ 0, x traverse inchangé — le chemin identité garantit un gradient direct vers chaque couche. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 2 | « Dilution suffit à garantir le résultat, sans hypothèse ni mesure. » | Sous l’hypothèse de contributions à peu près orthogonales (‖F_l‖ = 0,5), l’énergie suit ‖x_l‖² ≈ 1 + 0,25·l : la part de x₀ passe de 100 % à 25 % (l = 12), 14,3 % (l = 24), 7,7 % (l = 48). Diluée, jamais effacée — l’addition est conservatrice. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 3 | « États de profondeur suffit à garantir le résultat, sans hypothèse ni mesure. » | La solution : photographier en route. Conserver quelques x_j choisis — {x₀, x₁₂, x₂₄} — comme points de récupération le long de la profondeur, analogues informationnels des checkpoints d’entraînement. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 
 > **Frontière à maintenir:** AttnRes est présenté comme mécanisme de cours et étude de cas rapportée; ses détails exacts dans Kimi K3 nécessitent une source primaire.
 
@@ -160,7 +160,8 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 ## Sources et frontière de preuve
 
 - Dossier de cours bilingue fourni par le propriétaire, chapitre 15.
-- Vaswani et al., Attention Is All You Need (2017).
+- He et al., “Deep Residual Learning for Image Recognition”, CVPR (2016).
+- Elhage et al., “A Mathematical Framework for Transformer Circuits” (residual-stream view), Anthropic (2021).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
 > **Portée:** Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.

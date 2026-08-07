@@ -2564,8 +2564,8 @@ assets['advanced-19'] = {
 
 assets['advanced-20'] = {
   "diagram": {
-    "fr": "  x₀ ──┬───────────────────────────────────────────┐\n        │                                           │ checkpoint\n   ┌────▼────┐                                       │\n   │  F₀(x)  │──▶ ⊕ ──▶ x₁ = x₀ + F₀(x₀)             │\n   └─────────┘                                       │\n             … 12 couches d’additions …              │\n  x₁₂ ─┬──────────────────────────────────────────┐  │ checkpoint\n   ┌───▼─────┐                                    │  │\n   │ F₁₂(x)  │──▶ ⊕ ──▶ …                         │  │\n   └─────────┘                                    │  │\n             … 12 couches d’additions …           │  │\n  x₂₄ ─┬───────────────────────────────────────┐  │  │ checkpoint\n       │                                       │  │  │\n   ┌───▼─────────┐   q₂₄                       ▼  ▼  ▼\n   │ COUCHE 24   │──────▶ scores [0 ; 1 ; 2] sur {x₂₄,x₁₂,x₀}\n   │  requête    │        softmax [0,67 ; 0,24 ; 0,09]\n   └─────────────┘              │\n                                ▼\n                     y = 0,67·x₂₄ + 0,24·x₁₂ + 0,09·x₀\n                                │\n                                ▼  ⊕ résiduel → couche 25",
-    "en": "  x₀ ──┬───────────────────────────────────────────┐\n        │                                           │ checkpoint\n   ┌────▼────┐                                       │\n   │  F₀(x)  │──▶ ⊕ ──▶ x₁ = x₀ + F₀(x₀)             │\n   └─────────┘                                       │\n              … 12 layers of additions …             │\n  x₁₂ ─┬──────────────────────────────────────────┐  │ checkpoint\n   ┌───▼─────┐                                    │  │\n   │ F₁₂(x)  │──▶ ⊕ ──▶ …                         │  │\n   └─────────┘                                    │  │\n              … 12 layers of additions …          │  │\n  x₂₄ ─┬───────────────────────────────────────┐  │  │ checkpoint\n       │                                       │  │  │\n   ┌───▼─────────┐   q₂₄                       ▼  ▼  ▼\n   │  LAYER 24   │──────▶ scores [0, 1, 2] over {x₂₄,x₁₂,x₀}\n   │   query     │        softmax [0.67, 0.24, 0.09]\n   └─────────────┘              │\n                                ▼\n                     y = 0.67·x₂₄ + 0.24·x₁₂ + 0.09·x₀\n                                │\n                                ▼  ⊕ residual → layer 25"
+    "fr": "  x₀ ──┬───────────────────────────────────────────┐\n        │                                           │ checkpoint\n   ┌────▼────┐                                       │\n   │  F₀(x)  │──▶ ⊕ ──▶ x₁ = x₀ + F₀(x₀)             │\n   └─────────┘                                       │\n             … 12 couches d’additions …              │\n  x₁₂ ─┬──────────────────────────────────────────┐  │ checkpoint\n   ┌───▼─────┐                                    │  │\n   │ F₁₂(x)  │──▶ ⊕ ──▶ …                         │  │\n   └─────────┘                                    │  │\n             … 12 couches d’additions …           │  │\n  x₂₄ ─┬───────────────────────────────────────┐  │  │ checkpoint\n       │                                       │  │  │\n   ┌───▼─────────┐   q₂₄                       ▼  ▼  ▼\n   │ COUCHE 24   │──────▶ scores [2 ; 1 ; 0] sur {x₂₄,x₁₂,x₀}\n   │  requête    │        softmax [0,67 ; 0,24 ; 0,09]\n   └─────────────┘              │\n                                ▼\n                     y = 0,67·x₂₄ + 0,24·x₁₂ + 0,09·x₀\n                                │\n                                ▼  ⊕ résiduel → couche 25",
+    "en": "  x₀ ──┬───────────────────────────────────────────┐\n        │                                           │ checkpoint\n   ┌────▼────┐                                       │\n   │  F₀(x)  │──▶ ⊕ ──▶ x₁ = x₀ + F₀(x₀)             │\n   └─────────┘                                       │\n              … 12 layers of additions …             │\n  x₁₂ ─┬──────────────────────────────────────────┐  │ checkpoint\n   ┌───▼─────┐                                    │  │\n   │ F₁₂(x)  │──▶ ⊕ ──▶ …                         │  │\n   └─────────┘                                    │  │\n              … 12 layers of additions …          │  │\n  x₂₄ ─┬───────────────────────────────────────┐  │  │ checkpoint\n       │                                       │  │  │\n   ┌───▼─────────┐   q₂₄                       ▼  ▼  ▼\n   │  LAYER 24   │──────▶ scores [2, 1, 0] over {x₂₄,x₁₂,x₀}\n   │   query     │        softmax [0.67, 0.24, 0.09]\n   └─────────────┘              │\n                                ▼\n                     y = 0.67·x₂₄ + 0.24·x₁₂ + 0.09·x₀\n                                │\n                                ▼  ⊕ residual → layer 25"
   },
   "trace": {
     "fr": "RÈGLE : x_{l+1} = x_l + F_l(x_l)\n\nDILUTION (contributions approximativement orthogonales, ‖F_l‖ = 0,5)\n  ‖x_l‖² ≈ ‖x₀‖² + l × 0,25   avec ‖x₀‖ = 1\n  l = 0   → ‖x‖² = 1     part de x₀ = 100 %\n  l = 12  → ‖x‖² = 4     part de x₀ = 25 %\n  l = 24  → ‖x‖² = 7     part de x₀ ≈ 14,3 %\n  l = 48  → ‖x‖² = 13    part de x₀ ≈ 7,7 %   ← présent, mais noyé\n\nMÉLANGE SUR LA PROFONDEUR, checkpoints {x₂₄, x₁₂, x₀}, scores [2 ; 1 ; 0]\n  exp = [7,389 ; 2,718 ; 1,000]   somme = 11,107\n  softmax = [0,665 ; 0,245 ; 0,090]                 ✅ somme = 1,000\n  y = 0,665·x₂₄ + 0,245·x₁₂ + 0,090·x₀\n  x₀ pèse 9 % après le mélange contre 14,3 % de part d’énergie\n  résiduelle : la récupération se choisit, elle ne se subit plus.\n\nCAS DÉGÉNÉRÉ : scores [1,0 ; 1,0 ; 1,0]\n  softmax = [0,333 ; 0,333 ; 0,333]                 ❌\n  y = moyenne des trois checkpoints. Le module ne récupère rien :\n  il refait, en plus cher, ce que le résiduel faisait déjà gratuitement.\n\nCOÛT DE STOCKAGE (d_model = 4096, 4 096 tokens, BF16)\n  1 checkpoint = 4096 × 4096 × 2 = 33 554 432 o = 32 Mio\n  48 couches toutes stockées → 48 × 32 Mio = 1 536 Mio = 1,5 Gio  ❌\n  blocs de 12 → 4 checkpoints  → 128 Mio                          ✅ ÷12\n\nCONTRÔLE DE FORME : q ∈ R^{4096}, états empilés [J=3, 4096]\n  → scores [3] → poids [3] → y ∈ R^{4096}. Passer à J=4 change [3]→[4],\n  jamais la dimension de y.",
@@ -2641,8 +2641,8 @@ assets['advanced-20'] = {
       "en": "In x_{l+1} = x_l + F_l(x_l), suppose F_l ≡ 0 for twelve layers. What is x₁₂, and what does that say about the gradient flowing back along that path?"
     },
     {
-      "fr": "La part d’énergie de x₀ tombe de 100 % à 7,7 % entre la couche 0 et la couche 48. Vérifiez ce 7,7 % avec ‖x_l‖² ≈ 1 + 0,25·l, puis dites si l’information de x₀ a été effacée ou seulement diluée.",
-      "en": "The energy share of x₀ falls from 100% to 7.7% between layer 0 and layer 48. Verify that 7.7% using ‖x_l‖² ≈ 1 + 0.25·l, then say whether x₀’s information was erased or merely diluted."
+      "fr": "La part d’énergie de x₀ tombe de 100 % à 7,7 % entre la couche 0 et la couche 48. Vérifiez ce 7,7 % avec ‖x_l‖² ≈ 1 + 0,25·l (hypothèse : contributions orthogonales), puis dites si l’information de x₀ a été effacée ou seulement diluée.",
+      "en": "The energy share of x₀ falls from 100% to 7.7% between layer 0 and layer 48. Verify that 7.7% using ‖x_l‖² ≈ 1 + 0.25·l (assumption: orthogonal contributions), then say whether x₀’s information was erased or merely diluted."
     },
     {
       "fr": "On conserve {x₀, x₁₂, x₂₄} et pas les 45 autres états. Sur quel critère choisiriez-vous ces trois indices plutôt que {x₀, x₁, x₂}, et que perdez-vous exactement en ne gardant pas x₂₃ ?",
@@ -2708,7 +2708,101 @@ assets['advanced-20'] = {
       "fr": "Terminer en demandant explicitement : « quelle expérience réfuterait votre interprétation du 0,665 ? » Refuser toute réponse qui ne propose pas une mesure ; c’est le seul garde-fou contre l’interprétabilité décorative.",
       "en": "Close by asking outright: “what experiment would refute your reading of the 0.665?” Reject any answer that does not propose a measurement; it is the only guard against decorative interpretability."
     }
-  ]
+  ],
+  problemNotes: [
+    {
+      fr: 'Ouvrir par l’histoire d’échec : « avant 2015, au-delà d’environ vingt couches, les réseaux étaient PIRES en entraînement comme en test ». Recueillir des hypothèses ; noter « gradient » au tableau dès qu’il apparaît — le beat le matérialise avec F ≡ 0.',
+      en: 'Open with the failure story: “before 2015, past roughly twenty layers, networks got WORSE in training and in test”. Collect hypotheses; write “gradient” on the board the moment it appears — the beat makes it concrete with F ≡ 0.',
+    },
+    {
+      fr: 'Faire voter avant tout calcul : « après 48 couches, que reste-t-il de x₀ — 0 %, 8 %, 50 % ? ». Le vote majoritaire pour « zéro » est le matériau du beat ; l’afficher pour y revenir après le 7,7 %.',
+      en: 'Vote before any computation: “after 48 layers, how much of x₀ remains — 0%, 8%, 50%?”. The majority vote for “zero” is the beat’s raw material; post it and return to it after the 7.7%.',
+    },
+    {
+      fr: 'Analogie d’accroche : un document sans historique de versions. « Comment revenir au brouillon d’origine ? » — impossible, sauf à avoir enregistré des copies en route. C’est exactement ce que le beat installe.',
+      en: 'Hook analogy: a document with no version history. “How do you get back to the original draft?” — you cannot, unless you saved copies along the way. That is exactly what the beat installs.',
+    },
+    {
+      fr: 'Rappeler la session 12 en une question : « les trois rôles q, k, v — qui s’en souvient ? ». La rotation tokens → profondeurs tient en une phrase si la base est là ; sinon, 90 secondes de rappel avant le beat.',
+      en: 'Recall session 12 with one question: “the three roles q, k, v — who remembers?”. The tokens → depths rotation takes one sentence if the base is there; otherwise, ninety seconds of recall before the beat.',
+    },
+    {
+      fr: 'Budget en main : « 1,5 Gio de photos pour UNE séquence — qui signe ? ». Personne ne signe. Le blocage arrive alors comme une nécessité comptable, pas comme une astuce d’implémentation.',
+      en: 'Budget in hand: “1.5 GiB of snapshots for ONE sequence — who signs off?”. Nobody signs. Blocking then arrives as an accounting necessity, not an implementation trick.',
+    },
+    {
+      fr: 'Jouer l’avocat de l’excès : présenter le 0,665 comme « la preuve que la couche 24 pense ». Laisser la salle démonter l’argument elle-même ; le beat fournit ensuite le vocabulaire de la lecture bornée.',
+      en: 'Play the over-claimer: present the 0.665 as “proof that layer 24 thinks”. Let the room dismantle the argument itself; the beat then supplies the vocabulary of the bounded reading.',
+    },
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse : x₁₂ = x₀ — le flux traverse inchangé, et le gradient remonte par le chemin identité sans atténuation (jacobienne = I). Erreur attendue : « x₁₂ = 0 », en confondant F ≡ 0 avec x ≡ 0.',
+      en: 'Answer: x₁₂ = x₀ — the stream passes through unchanged, and the gradient flows back along the identity path unattenuated (Jacobian = I). Expected wrong answer: “x₁₂ = 0”, confusing F ≡ 0 with x ≡ 0.',
+    },
+    {
+      fr: 'Réponse : ‖x₄₈‖² ≈ 1 + 48 × 0,25 = 13, part de x₀ = 1/13 ≈ 7,7 % — diluée, pas effacée : l’addition conserve tout, c’est le rapport signal/bruit qui chute. Rappeler que le chiffre vaut sous l’hypothèse d’orthogonalité (maquette). Erreur attendue : conclure « effacée » du chiffre faible.',
+      en: 'Answer: ‖x₄₈‖² ≈ 1 + 48 × 0.25 = 13, x₀’s share = 1/13 ≈ 7.7% — diluted, not erased: addition keeps everything, it is the signal-to-noise ratio that drops. Recall the figure holds under the orthogonality assumption (toy model). Expected wrong answer: concluding “erased” from the small number.',
+    },
+    {
+      fr: 'Réponse : un critère de couverture — {x₀, x₁₂, x₂₄} échantillonne des phases de traitement distinctes ; {x₀, x₁, x₂} stocke trois états quasi identiques. Sans x₂₃, tout adressage fin de la fin du bloc 12-24 disparaît : « juste avant x₂₄ » devient une question impossible. Erreur attendue : « les premières couches comptent le plus ».',
+      en: 'Answer: a coverage criterion — {x₀, x₁₂, x₂₄} samples distinct processing phases; {x₀, x₁, x₂} stores three nearly identical states. Without x₂₃, fine addressing of the end of block 12-24 disappears: “just before x₂₄” becomes an unaskable question. Expected wrong answer: “the earliest layers matter most”.',
+    },
+    {
+      fr: 'Réponse : softmax([4 ; 1 ; 0]) ≈ [0,936 ; 0,047 ; 0,017] — x₀ tombe de 0,090 à 0,017. Mais non : x₀ reste intégralement dans le flux résiduel ; le module a seulement cessé de le resélectionner. Erreur attendue : « x₀ est supprimé » — la confusion module/flux de l’erreur fréquente 1.',
+      en: 'Answer: softmax([4, 1, 0]) ≈ [0.936, 0.047, 0.017] — x₀ falls from 0.090 to 0.017. But no: x₀ remains fully in the residual stream; the module merely stopped re-selecting it. Expected wrong answer: “x₀ is removed” — the module/stream confusion of common error 1.',
+    },
+    {
+      fr: 'Réponse : toute question visant l’intérieur d’un bloc — par exemple « l’état juste avant la couche 20 » : entre x₁₂ et x₂₄, plus rien n’est adressable. Erreur attendue : répondre en Mio (le coût) au lieu de répondre en questions perdues (la granularité).',
+      en: 'Answer: any question aimed inside a block — for instance “the state just before layer 20”: between x₁₂ and x₂₄ nothing is addressable any more. Expected wrong answer: answering in MiB (the cost) instead of in lost questions (the granularity).',
+    },
+    {
+      fr: 'Réponse attendue : une mesure du type « sur un jeu contrôlé, les poids restent ≈ [0,333…] ET la performance ne bouge pas quand on retire le module » — des poids lisibles sans effet causal réfutent la lecture. Exiger une mesure ; refuser toute reformulation narrative.',
+      en: 'Expected answer: a measurement like “on a controlled set, the weights stay ≈ [0.333…] AND performance does not move when the module is removed” — readable weights with no causal effect refute the reading. Demand a measurement; reject any narrative rephrasing.',
+    },
+  ],
+  conceptVisuals: {
+    1: {
+      body: {
+        fr: 'part de x₀ dans ‖x_l‖²   (hypothèse : contributions orthogonales)\n\n100 % ●\n      │\n 25 % ┤             ●\n14,3 %┤                      ●\n 7,7 %┤                               ●   présent, mais noyé\n      └────┬────────┬─────────┬───────┬─▶ couche\n           0       12        24      48\n\nl’addition n’efface rien : elle enterre',
+        en: 'share of x₀ in ‖x_l‖²    (assumption: orthogonal contributions)\n\n100 % ●\n      │\n 25 % ┤             ●\n14.3 %┤                      ●\n 7.7 %┤                               ●   present, but drowned\n      └────┬────────┬─────────┬───────┬─▶ layer\n           0       12        24      48\n\naddition erases nothing: it buries',
+      },
+      note: {
+        fr: 'Confronter la courbe au vote d’ouverture (« zéro ») : le point 7,7 % est bas mais n’est pas zéro, et c’est toute la différence — on peut resélectionner ce qui est enterré, pas ce qui est effacé.',
+        en: 'Confront the curve with the opening vote (“zero”): the 7.7% point is low but not zero, and that is the whole difference — you can re-select what is buried, not what is erased.',
+      },
+    },
+    3: {
+      body: {
+        fr: 'attention (s.12) : une position lit d’AUTRES TOKENS, même couche\nattention (s.20) : une couche lit d’AUTRES PROFONDEURS, même token\n\n   tokens ────────▶                 profondeur ────────▶\n   t1   t2   t3   t4                x₀    x₁₂    x₂₄\n                   ▲                                ▲\n               q (de t4)                    q (de la couche 24)\n\nmême mécanique : requête, scores, softmax, mélange',
+        en: 'attention (s.12): a position reads OTHER TOKENS, same layer\nattention (s.20): a layer reads OTHER DEPTHS, same token\n\n   tokens ────────▶                 depth ────────▶\n   t1   t2   t3   t4                x₀    x₁₂    x₂₄\n                   ▲                                ▲\n               q (from t4)                  q (from layer 24)\n\nsame machinery: query, scores, softmax, mixture',
+      },
+      note: {
+        fr: 'Faire nommer, pour la version profondeur, ce qui joue le rôle des clés et des valeurs (les états conservés, deux fois). La symétrie avec la session 12 doit être énoncée par un apprenant, pas par le slide.',
+        en: 'Have someone name, for the depth version, what plays the roles of keys and values (the retained states, both times). The symmetry with session 12 must be stated by a learner, not by the slide.',
+      },
+    },
+    5: {
+      body: {
+        fr: 'ce que 0,665 sur x₂₄ DIT           ce qu’il NE DIT PAS\n─────────────────────────          ─────────────────────────\ninfluence de x₂₄ dans CE           ce que la couche 24\nmodule, cette couche,              calcule réellement\nce token\n                                   que le raisonnement\npoids re-mesurable,                « habite » la couche 24\nexpérience reproductible\n                                   test : poids plats [0,333…]\n                                   → lisibles, zéro explication',
+        en: 'what 0.665 on x₂₄ SAYS            what it does NOT say\n─────────────────────────          ─────────────────────────\nx₂₄’s influence inside THIS        what layer 24 actually\nmodule, this layer,                computes\nthis token\n                                   that the reasoning\nre-measurable weight,              “lives” in layer 24\nreproducible experiment\n                                   test: flat weights [0.333…]\n                                   → readable, zero explanation',
+      },
+      note: {
+        fr: 'Faire ajouter une troisième colonne à l’oral : « quelle expérience départagerait ? » (ablation du module, sonde sur x₂₄, comparaison de tâches). Le tableau n’est complet qu’avec cette colonne-là.',
+        en: 'Have a third column added aloud: “which experiment would decide?” (module ablation, probe on x₂₄, task comparison). The table is only complete with that column.',
+      },
+    },
+  },
+  transfer: {
+    body: {
+      fr: 'Votre budget de checkpoints est de 256 Mio pour 48 couches (32 Mio l’unité).\n\n1. Choisissez un placement — combien d’états, quels indices — et pré-enregistrez ce que votre choix rend impossible à récupérer.\n2. Incident : la couche 30 aurait eu besoin de l’état de la couche 18. Votre placement s’en sort-il ? Chiffrez l’écart avec la maquette de dilution.\n3. Donnez la mesure qui vous ferait changer de placement.',
+      en: 'Your checkpoint budget is 256 MiB for 48 layers (32 MiB each).\n\n1. Choose a placement — how many states, which indices — and pre-register what your choice makes impossible to retrieve.\n2. Incident: layer 30 turns out to need the state of layer 18. Does your placement cope? Quantify the gap with the dilution toy model.\n3. State the measurement that would make you change placements.',
+    },
+    notes: {
+      fr: 'Attendus : 8 états au maximum (256/32). Placement uniforme tous les 6 — x₀, x₆, …, x₄₂ — : la couche 30 lit x₁₈ exactement, l’incident est absorbé. Avec 4 états tous les 12, le plus proche est x₁₂ ou x₂₄ : 6 couches d’écart, soit ≈ 1,5 unité d’énergie ajoutée dans la maquette (0,25 × 6) entre l’état voulu et l’état disponible. Mesure de bascule : une sonde de reconstruction sur les couches réellement demandées, pas une intuition. Idée fausse à récolter : « denser au début » — la dilution rend surtout les PHASES TARDIVES difficiles à adresser. 10 minutes, binômes.',
+      en: 'Expected: 8 states at most (256/32). Uniform placement every 6 — x₀, x₆, …, x₄₂ —: layer 30 reads x₁₈ exactly, the incident is absorbed. With 4 states every 12, the nearest is x₁₂ or x₂₄: 6 layers away, ≈ 1.5 added energy units in the toy model (0.25 × 6) between the wanted state and the available one. Switch measurement: a reconstruction probe on the layers actually requested, not an intuition. Misconception to harvest: “denser at the start” — dilution mostly makes LATE phases hard to address. Ten minutes, pairs.',
+    },
+  },
 };
 
 assets['advanced-21'] = {

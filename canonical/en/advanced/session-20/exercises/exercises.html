@@ -1,16 +1,16 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercises with solutions — Residual streams and attention over depth</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 20</span><div class="kind">Exercises with solutions — Residual streams and attention over depth</div></div><div class="toolbar"><a class="back" href="/en/">← Back to course</a><a class="back" href="/fr/advanced/session-20/exercises/exercises.html" hreflang="fr">Français</a><a class="src" href="/en/advanced/session-20/exercises/exercises.md">Markdown source</a></div><main class="content"><h1>Exercises with solutions — Residual streams and attention over depth</h1>
 <p><strong>General instruction:</strong> every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.</p>
 <blockquote>
-<p><strong>Starting data:</strong> Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.</p>
+<p><strong>Starting data:</strong> Depth scores [2,1,0] over {x₂₄,x₁₂,x₀} give softmax ≈ [0.67,0.24,0.09]. The mixture favors x₂₄, the most recent checkpoint, while the other two together retain 33%.</p>
 <p><strong>Boundary to retain:</strong> AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.</p>
 </blockquote>
 <h2>Exercise 1 — Calculated trace — Residual connection</h2>
 <p>Reproduce and annotate the chain <code>x_{l+1}=x_l+F_l(x_l)</code>. Increase the third checkpoint score from 2 to 2.4 in [0,1,2]. Recompute depth-softmax weights.</p>
 <p><strong>Deliverable:</strong> a data → operation → result → interpretation table, plus two sentences about the changed value.</p>
 <details><summary>Worked solution</summary>
-<p>Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.</p>
+<p>Depth scores [2,1,0] over {x₂₄,x₁₂,x₀} give softmax ≈ [0.67,0.24,0.09]. The mixture favors x₂₄, the most recent checkpoint, while the other two together retain 33%.</p>
 <p><strong>Solved variant:</strong> Weights move from about [0.090,0.245,0.665] to [0.068,0.184,0.748]. Retrieval concentrates more on the third checkpoint while retaining nonzero contributions from the other two.</p>
-<p>A layer produces transformation F(x_l) added to the existing stream. Identity path helps signal propagation and deep training. After many additions, useful information from an old layer remains present but mixed with many later transformations. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.</p>
+<p>Addition changes everything: x_{l+1} = x_l + F_l(x_l). Each layer ADDS its transformation to the stream instead of replacing it; if F ≡ 0, x passes through unchanged — the identity path guarantees a direct gradient to every layer. Under the assumption of roughly orthogonal contributions (‖F_l‖ = 0.5), the energy follows ‖x_l‖² ≈ 1 + 0.25·l: x₀’s share goes from 100% to 25% (l = 12), 14.3% (l = 24), 7.7% (l = 48). Diluted, never erased — addition is conservative. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.</p>
 </details>
 <h3>Rubric Exercise 1 — /10</h3>
 <table>
@@ -52,13 +52,13 @@
 <li>Rewrite the claim as one defensible sentence.</li>
 </ol>
 <details><summary>Reasoned solution</summary>
-<p>Retaining selected x_j provides retrieval points along depth, analogous to informational checkpoints. A current-layer query can score earlier states, normalize scores, and mix corresponding values. AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.</p>
+<p>The solution: photograph along the way. Keep a few chosen x_j — {x₀, x₁₂, x₂₄} — as retrieval points along depth, the informational analogue of training checkpoints. Session 12’s mechanism, rotated 90°: a query from the current layer scores the retained states — scores [2, 1, 0] over {x₂₄, x₁₂, x₀} → softmax [0.665, 0.245, 0.090] — then mixes the values. Retrieval is chosen, no longer endured. AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.</p>
 <p>The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.</p>
 </details>
 <h3>Rubric Exercise 2 — /10</h3>
 <p>2 points per element: separation, lesson grounding, extrapolations, protocol, and rewrite.</p>
 <h2>Exercise 3 — Architecture decision and transfer — Blocking</h2>
-<p>You must reproduce the worked case “Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.” under two conditions. Option A uses the full chain through “Blocking.” Option B is a transparent baseline that retains “Residual connection,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:</p>
+<p>You must reproduce the worked case “Depth scores [2,1,0] over {x₂₄,x₁₂,x₀} give softmax ≈ [0.67,0.24,0.09]. The mixture favors x₂₄, the most recent checkpoint, while the other two together retain 33%.” under two conditions. Option A uses the full chain through “Blocking.” Option B is a transparent baseline that retains “Residual connection,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:</p>
 <ul>
 <li>the workload and dominant constraint;</li>
 <li>each option’s mechanism, without slogans;</li>
@@ -68,7 +68,7 @@
 <li>a bounded verdict: choose, defer, or reject.</li>
 </ul>
 <details><summary>Elements of a strong solution</summary>
-<p>Storing every layer is expensive. Grouping layers into blocks reduces checkpoints but makes retrieval coarser. High weight on a layer indicates influence in this module, not a complete explanation of model reasoning. Mixed: established mechanisms + source-reported Kimi K3-style choices.</p>
+<p>Group: one checkpoint per block of 12 layers → 4 states, 128 MiB (÷12). Granularity becomes a slider — 48, 12, 4, or 1 states: from “nearly redundant” to “no choice left”. The bounded reading: 0.665 measures x₂₄’s influence in THIS module, at THIS layer, for THIS token. The residual path carries x₂₄ regardless, and perfectly readable weights can accompany a module that explains nothing — the [0.333…] case proves it. Mixed: established mechanisms + source-reported Kimi K3-style choices.</p>
 <p>A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.</p>
 </details>
 <h3>Rubric Exercise 3 — /15</h3>
@@ -168,7 +168,8 @@
 <h2>Sources and evidence boundary</h2>
 <ul>
 <li>Owner-supplied bilingual course packet, Chapter 15.</li>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>He et al., “Deep Residual Learning for Image Recognition”, CVPR (2016).</li>
+<li>Elhage et al., “A Mathematical Framework for Transformer Circuits” (residual-stream view), Anthropic (2021).</li>
 <li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
 </ul>
 <blockquote>

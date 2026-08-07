@@ -4,9 +4,9 @@
 
 Solve the worked-case variant: Increase the third checkpoint score from 2 to 2.4 in [0,1,2]. Recompute depth-softmax weights.
 
-- A. Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.
+- A. Depth scores [2,1,0] over {x₂₄,x₁₂,x₀} give softmax ≈ [0.67,0.24,0.09]. The mixture favors x₂₄, the most recent checkpoint, while the other two together retain 33%.
 - B. AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
-- C. After many additions, useful information from an old layer remains present but mixed with many later transformations.
+- C. Under the assumption of roughly orthogonal contributions (‖F_l‖ = 0.5), the energy follows ‖x_l‖² ≈ 1 + 0.25·l: x₀’s share goes from 100% to 25% (l = 12), 14.3% (l = 24), 7.7% (l = 48). Diluted, never erased — addition is conservative.
 - D. Weights move from about [0.090,0.245,0.665] to [0.068,0.184,0.748]. Retrieval concentrates more on the third checkpoint while retaining nonzero contributions from the other two.
 
 **Answer: D.** Weights move from about [0.090,0.245,0.665] to [0.068,0.184,0.748]. Retrieval concentrates more on the third checkpoint while retaining nonzero contributions from the other two. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.

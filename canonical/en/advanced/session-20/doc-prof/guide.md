@@ -100,7 +100,7 @@ Before class, the instructor runs the worked case and lab, prints the exercise p
 
 ### Running the worked case
 
-Depth scores [0,1,2] give softmax ≈ [0.09,0.24,0.67]. The mixture favors the third checkpoint while retaining 33% from the other two.
+Depth scores [2,1,0] over {x₂₄,x₁₂,x₀} give softmax ≈ [0.67,0.24,0.09]. The mixture favors x₂₄, the most recent checkpoint, while the other two together retain 33%.
 
 Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.
 
@@ -115,9 +115,9 @@ Do not reveal the result at once. Ask learners to predict the next operation, it
 
 | # | Observable misconception | Grounded correction | Probe |
 |---|---|---|---|
-| 1 | “Residual connection guarantees the outcome without assumptions or measurement.” | A layer produces transformation F(x_l) added to the existing stream. Identity path helps signal propagation and deep training. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 2 | “Dilution guarantees the outcome without assumptions or measurement.” | After many additions, useful information from an old layer remains present but mixed with many later transformations. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 3 | “Depth states guarantees the outcome without assumptions or measurement.” | Retaining selected x_j provides retrieval points along depth, analogous to informational checkpoints. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 1 | “Residual connection guarantees the outcome without assumptions or measurement.” | Addition changes everything: x_{l+1} = x_l + F_l(x_l). Each layer ADDS its transformation to the stream instead of replacing it; if F ≡ 0, x passes through unchanged — the identity path guarantees a direct gradient to every layer. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “Dilution guarantees the outcome without assumptions or measurement.” | Under the assumption of roughly orthogonal contributions (‖F_l‖ = 0.5), the energy follows ‖x_l‖² ≈ 1 + 0.25·l: x₀’s share goes from 100% to 25% (l = 12), 14.3% (l = 24), 7.7% (l = 48). Diluted, never erased — addition is conservative. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “Depth states guarantees the outcome without assumptions or measurement.” | The solution: photograph along the way. Keep a few chosen x_j — {x₀, x₁₂, x₂₄} — as retrieval points along depth, the informational analogue of training checkpoints. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
 > **Boundary to maintain:** AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.
 
@@ -160,7 +160,8 @@ Follow-up closes only when the new artifact shows the causal chain, check, and b
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 15.
-- Vaswani et al., Attention Is All You Need (2017).
+- He et al., “Deep Residual Learning for Image Recognition”, CVPR (2016).
+- Elhage et al., “A Mathematical Framework for Transformer Circuits” (residual-stream view), Anthropic (2021).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.
