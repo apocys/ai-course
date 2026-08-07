@@ -18,7 +18,7 @@ Si S lit [0,6;0,2] pour une cible [1;0], l’erreur [0,4;−0,2] pilote seulemen
 
 **Variante résolue:** L’erreur cible−lecture passe de [0,4;−0,2] à [0,6;−0,2]. La première correction augmente de 50 %, tandis que la seconde ne change pas; la règle corrige l’écart observé, pas toute la mémoire indistinctement.
 
-Ajouter k vᵀ à chaque occurrence peut renforcer une ancienne association au lieu de la remplacer. La mémoire prédit d’abord la valeur actuelle associée à la clé. Cette lecture rend la correction dépendante de ce qui est déjà stocké. La vérification minimale consiste à contrôler les dimensions, le signe et l’ordre de grandeur. Si la variation obtenue contredit la prédiction, localiser la première opération qui change de sens au lieu de corriger seulement la dernière ligne.
+Le diagnostic est structurel : S ← S + k vᵀ ne consulte jamais S. L’écriture est décidée sans savoir ce que la mémoire contient déjà — répéter une information l’amplifie, la corriger l’entremêle. La mémoire prédit d’abord : v̂ = Sᵀk. Sur S = [[2,3],[5,1]] avec k=[1,0], v̂ = [2,3] — exactement ce qu’une requête alignée lirait. L’écriture devient conditionnelle à l’état, plus seulement à l’entrée. La vérification minimale consiste à contrôler les dimensions, le signe et l’ordre de grandeur. Si la variation obtenue contredit la prédiction, localiser la première opération qui change de sens au lieu de corriger seulement la dernière ligne.
 
 </details>
 
@@ -43,7 +43,7 @@ Un collègue affirme: « Erreur locale prouve que le système sera exact, rapide
 
 <details><summary>Solution argumentée</summary>
 
-La différence v−v̂ indique ce qui manque ou ce qui doit être effacé. Une erreur nulle évite une réécriture inutile. La correction β k eᵀ modifie surtout la direction sélectionnée par la clé. β contrôle la force d’écriture. La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
+Seulement la différence : e = v − v̂ = [7,6]. Elle contient à la fois ce qui manque (composantes positives) et ce qui doit s’effacer (négatives). Et si v̂ = v, alors e = [0,0] : le token redondant n’écrit rien. S ← S + β k eᵀ : k localise (ligne 1 seulement), e porte le contenu, β dose. Avec β=1 et ‖k‖=1 : remplacement exact, [2,3] → [9,9], ligne 2 intacte. Avec β=0,5 : à mi-chemin, [5,5 ; 6]. La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
 
 L’affirmation mélange une relation locale et une garantie globale. Une version défendable décrit seulement le mécanisme observé, les conditions du test et la métrique relevée. Le test doit s’arrêter si les formes deviennent invalides, si la métrique se dégrade au-delà du seuil annoncé ou si une autre variable a changé.
 
@@ -66,7 +66,7 @@ Vous devez reproduire le cas guidé « Si S lit [0,6;0,2] pour une cible [1;0], 
 
 <details><summary>Éléments d’une bonne solution</summary>
 
-S évolue token par token pendant l’inférence : c’est un état rapide. Les matrices qui produisent k,v,β sont des paramètres appris plus lents. Les conventions ligne/colonne peuvent transposer toutes les formules sans changer le mécanisme. Une implémentation doit déclarer ses formes. Mécanismes établis; les simplifications numériques sont pédagogiques.
+Deux vitesses coexistent : S est un poids RAPIDE, réécrit token par token et jeté en fin de séquence ; les matrices qui produisent k, v, β sont des paramètres LENTS, figés à l’inférence. L’entraînement apprend à piloter la mémoire, pas son contenu. Ni l’une ni l’autre : toute la présentation se transpose (lignes ↔ colonnes) sans changer le mécanisme. Ce qui est immuable : lire, comparer, corriger — et les FORMES déclarées : k(d_k), e(d_v), S(d_k×d_v) dans une convention, transposées dans l’autre. Mécanismes établis; les simplifications numériques sont pédagogiques.
 
 Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.
 
@@ -139,7 +139,8 @@ Les formes ressemblent à des tailles de connecteurs. Si les connecteurs ne s’
 ## Sources et frontière de preuve
 
 - Dossier de cours bilingue fourni par le propriétaire, chapitre 9.
-- Vaswani et al., Attention Is All You Need (2017).
+- Schlag, Irie & Schmidhuber, “Linear Transformers Are Secretly Fast Weight Programmers”, ICML (2021).
+- Yang et al., “Parallelizing Linear Transformers with the Delta Rule over Sequence Length” (DeltaNet), NeurIPS (2024).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
 > **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.

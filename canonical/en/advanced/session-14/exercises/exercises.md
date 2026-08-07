@@ -18,7 +18,7 @@ If S reads [0.6,0.2] for target [1,0], error [0.4,−0.2] drives only the missin
 
 **Solved variant:** Target-minus-read error moves from [0.4,−0.2] to [0.6,−0.2]. The first correction rises by 50% while the second is unchanged; the rule corrects observed error rather than rewriting all memory indiscriminately.
 
-Adding k vᵀ on every occurrence can strengthen an old association instead of replacing it. Memory first predicts the current value associated with the key. This read makes correction depend on what is already stored. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
+The diagnosis is structural: S ← S + k vᵀ never consults S. The write is decided without knowing what memory already holds — repeating information amplifies it, correcting it entangles it. Memory predicts first: v̂ = Sᵀk. On S = [[2,3],[5,1]] with k=[1,0], v̂ = [2,3] — exactly what an aligned query would read. The write becomes conditional on the state, no longer only on the input. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
 
 </details>
 
@@ -43,7 +43,7 @@ A colleague claims: « Local error proves the system will be accurate, fast, and
 
 <details><summary>Reasoned solution</summary>
 
-Difference v−v̂ shows what is missing or must be erased. Zero error avoids unnecessary rewriting. Correction β k eᵀ mostly changes the direction selected by the key. β controls write strength. The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
+Only the difference: e = v − v̂ = [7,6]. It carries both what is missing (positive components) and what must be erased (negative ones). And if v̂ = v, then e = [0,0]: the redundant token writes nothing. S ← S + β k eᵀ: k localizes (row 1 only), e carries the content, β sets the dose. With β=1 and ‖k‖=1: exact replacement, [2,3] → [9,9], row 2 untouched. With β=0.5: halfway, [5.5, 6]. The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
 
 The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.
 
@@ -66,7 +66,7 @@ You must reproduce the worked case “If S reads [0.6,0.2] for target [1,0], err
 
 <details><summary>Elements of a strong solution</summary>
 
-S changes token by token during inference: it is fast state. Matrices producing k,v,β are slower trained parameters. Row/column conventions can transpose every formula without changing the mechanism. An implementation must declare shapes. Established mechanisms; numerical simplifications are pedagogical.
+Two speeds coexist: S is a FAST weight, rewritten token by token and discarded at sequence end; the matrices producing k, v, β are SLOW parameters, frozen at inference. Training learns how to drive the memory, not its contents. Neither: the whole presentation transposes (rows ↔ columns) without changing the mechanism. What is immutable: read, compare, correct — and the DECLARED shapes: k(d_k), e(d_v), S(d_k×d_v) in one convention, transposed in the other. Established mechanisms; numerical simplifications are pedagogical.
 
 A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.
 
@@ -139,7 +139,8 @@ Review the packet as if another group had to reproduce it without speaking to yo
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 9.
-- Vaswani et al., Attention Is All You Need (2017).
+- Schlag, Irie & Schmidhuber, “Linear Transformers Are Secretly Fast Weight Programmers”, ICML (2021).
+- Yang et al., “Parallelizing Linear Transformers with the Delta Rule over Sequence Length” (DeltaNet), NeurIPS (2024).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

@@ -16,16 +16,6 @@ Remplacer l’écriture additive aveugle par lire, comparer, corriger.
 
 ---
 
-# Contrat de la séance
-
-- Calculer une erreur de mémoire.
-- Appliquer une règle delta.
-- Séparer poids rapides et paramètres entraînés.
-
-<!-- Notes formateur: Ces objectifs sont observables : trace, calcul, comparaison. Une définition récitée ne clôt aucun objectif. -->
-
----
-
 # Carte du mécanisme
 
 ```text
@@ -56,25 +46,60 @@ TOKEN t :  k=[1,0]   v=[9,9]        état hérité S = [[2,3],
 
 ---
 
-# 1. Limite de l’addition
+# Le problème — Limite de l’addition
 
-Ajouter k vᵀ à chaque occurrence peut renforcer une ancienne association au lieu de la remplacer.
+Session 13, dernière écriture : k=[1,0] resservi, lecture [11,12] — ni [2,3] ni [9,9]. Une mémoire additive ne sait que renforcer : mettre à jour une association (« le prix est passé à 9 ») produit un mélange des deux versions au lieu d’un remplacement.
+
+<!-- Notes formateur: Réafficher le S = [[11,12],[5,1]] de la session 13 et faire voter : « bug d’implémentation ou propriété mathématique ? ». Le vote « bug » est souvent majoritaire — parfait : le beat montre que l’addition a fait exactement ce qu’on lui a demandé. -->
+
+---
+
+# L’idée — Limite de l’addition
+
+Le diagnostic est structurel : S ← S + k vᵀ ne consulte jamais S. L’écriture est décidée sans savoir ce que la mémoire contient déjà — répéter une information l’amplifie, la corriger l’entremêle.
 
 <!-- Notes formateur: Ouvrir en réaffichant le S = [[11,12],[5,1]] de la séance précédente et demander « qu’est-ce qui aurait dû se passer ? » avant d’introduire la moindre formule. La règle delta doit arriver comme une réponse à un problème déjà ressenti. -->
 
 ---
 
-# Contrôle — Limite de l’addition
+# Pourquoi / à quel prix — Limite de l’addition
 
-> La séance 13 finissait sur S ligne 1 = [11,12] après avoir réécrit k=[1,0] avec v=[9,9]. Quelle information exacte a été perdue là, et pourquoi la simple addition ne peut jamais la récupérer ?
+Nommer la cause — l’écriture aveugle — désigne le remède : lire avant d’écrire. Le prix de l’addition reste sa simplicité : une seule opération, aucun état consulté ; tout ce que la suite ajoute se paiera en calcul par token.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : La séance 13 finissait sur S ligne 1 = [11,12] après avoir réécrit k=[1,0] avec v=[9,9]. Quelle information exacte a été perdue là, et pourquoi la simple addition ne peut jamais la récupérer ?
+
+<!-- Notes formateur: Réponse : l’attribution est perdue — rien n’indique que [11,12] = [2,3] + [9,9] plutôt qu’une autre décomposition ; une somme a une infinité d’antécédents, l’addition est donc irréversible. Erreur attendue : « on soustrait l’ancienne valeur » — encore faudrait-il la connaître. -->
 
 ---
 
-# 2. Lire avant d’écrire
+# Support visuel — Limite de l’addition
 
-La mémoire prédit d’abord la valeur actuelle associée à la clé. Cette lecture rend la correction dépendante de ce qui est déjà stocké.
+```text
+addition aveugle (s.13)            règle delta (s.14)
+k=[1,0] réécrit avec [9,9]         même token
+        │                                  │
+        ▼                                  ▼
+ligne 1 : [2,3] + [9,9]            lit v̂ = [2,3], e = [7,6]
+        = [11,12]   ❌             écrit k eᵀ → [9,9]   ✅
+
+mélange des deux versions          remplacement propre
+```
+
+<!-- Notes formateur: Faire lire les deux colonnes de droite à gauche : le même token produit deux mémoires différentes. La seule différence de code est la lecture préalable — la faire souligner. -->
+
+---
+
+# Le problème — Lire avant d’écrire
+
+Pour corriger sans mélanger, il faut savoir ce que la mémoire répondrait AVANT d’écrire. Sinon, impossible de distinguer « information nouvelle » (écrire fort) d’« information déjà connue » (ne rien faire).
+
+<!-- Notes formateur: Demander : « avant de corriger quelqu’un, que faut-il savoir ? » — ce qu’il croit déjà. L’analogie pédagogique porte le beat : une mémoire se corrige comme un apprenant, en partant de sa réponse actuelle. -->
+
+---
+
+# L’idée — Lire avant d’écrire
+
+La mémoire prédit d’abord : v̂ = Sᵀk. Sur S = [[2,3],[5,1]] avec k=[1,0], v̂ = [2,3] — exactement ce qu’une requête alignée lirait. L’écriture devient conditionnelle à l’état, plus seulement à l’entrée.
 
 `v̂=Sᵀk`
 
@@ -82,17 +107,27 @@ La mémoire prédit d’abord la valeur actuelle associée à la clé. Cette lec
 
 ---
 
-# Contrôle — Lire avant d’écrire
+# Pourquoi / à quel prix — Lire avant d’écrire
 
-> Sur S = [[2,3],[5,1]], calculez v̂ = Sᵀk pour k=[0,1] puis pour k=[0,5;0,5]. Dans quel cas la lecture ne correspond à aucune valeur écrite, et qu’est-ce que cela dit du choix des clés ?
+Cette lecture est ce qui rend la correction possible — et c’est une multiplication de plus par token, avant même d’écrire. Le prix : v̂ n’est fiable que si k s’aligne sur ce qui fut écrit ; une clé mal placée fait « corriger » une prédiction qui n’existait pas.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : Sur S = [[2,3],[5,1]], calculez v̂ = Sᵀk pour k=[0,1] puis pour k=[0,5;0,5]. Dans quel cas la lecture ne correspond à aucune valeur écrite, et qu’est-ce que cela dit du choix des clés ?
+
+<!-- Notes formateur: Réponse : k=[0,1] lit [5,1], une valeur réellement stockée ; k=[0,5;0,5] lit 0,5·[2,3] + 0,5·[5,1] = [3,5 ; 2] — aucune valeur écrite. Le choix des clés décide si « lire » signifie récupérer ou mélanger. Erreur attendue : renormaliser le mélange pour « retrouver » une valeur. -->
 
 ---
 
-# 3. Erreur locale
+# Le problème — Erreur locale
 
-La différence v−v̂ indique ce qui manque ou ce qui doit être effacé. Une erreur nulle évite une réécriture inutile.
+La lecture donne v̂ = [2,3], la cible est v = [9,9]. Écrire v en entier re-superposerait tout — retour au problème de la session 13. Que faut-il écrire, exactement, pour passer de l’un à l’autre ?
+
+<!-- Notes formateur: Faire calculer e sur deux cas dégénérés d’abord : v̂ = v (rien à faire) et v̂ = 0 (tout à écrire). Les deux extrêmes rendent le cas général [7,6] immédiatement lisible. -->
+
+---
+
+# L’idée — Erreur locale
+
+Seulement la différence : e = v − v̂ = [7,6]. Elle contient à la fois ce qui manque (composantes positives) et ce qui doit s’effacer (négatives). Et si v̂ = v, alors e = [0,0] : le token redondant n’écrit rien.
 
 `e=v−v̂`
 
@@ -100,17 +135,27 @@ La différence v−v̂ indique ce qui manque ou ce qui doit être effacé. Une e
 
 ---
 
-# Contrôle — Erreur locale
+# Pourquoi / à quel prix — Erreur locale
 
-> Un token arrive avec v = [9,9] alors que la mémoire prédit déjà v̂ = [9,9]. Écrivez e, écrivez k eᵀ, et dites précisément ce que la mémoire fait à ce pas.
+L’erreur nulle est le premier mécanisme d’économie : pas de réécriture inutile, pas de dérive sur les répétitions. Le prix : e est local à la clé courante — il corrige ce que k lit, pas la mémoire entière ; une erreur vue d’une mauvaise clé reste invisible.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : Un token arrive avec v = [9,9] alors que la mémoire prédit déjà v̂ = [9,9]. Écrivez e, écrivez k eᵀ, et dites précisément ce que la mémoire fait à ce pas.
+
+<!-- Notes formateur: Réponse : e = [0,0], k eᵀ = [[0,0],[0,0]] — la mémoire ne fait RIEN, et c’est le comportement voulu sur un token redondant. Erreur attendue : « elle renforce l’association », le réflexe hérité de l’addition de la session 13. -->
 
 ---
 
-# 4. Mise à jour delta
+# Le problème — Mise à jour delta
 
-La correction β k eᵀ modifie surtout la direction sélectionnée par la clé. β contrôle la force d’écriture.
+e dit quoi corriger ; reste à l’appliquer au bon endroit et à la bonne force. Une correction diffusée partout dégraderait les autres lignes ; une correction trop forte dépasse la cible — le cas D lit [−5,−4].
+
+<!-- Notes formateur: Annoncer « une seule formule, trois boutons » et faire identifier les rôles avant de donner la décomposition : qui localise ? qui porte le contenu ? qui dose ? Les trois réponses (k, e, β) structurent le beat. -->
+
+---
+
+# L’idée — Mise à jour delta
+
+S ← S + β k eᵀ : k localise (ligne 1 seulement), e porte le contenu, β dose. Avec β=1 et ‖k‖=1 : remplacement exact, [2,3] → [9,9], ligne 2 intacte. Avec β=0,5 : à mi-chemin, [5,5 ; 6].
 
 `S←S+βk(v−Sᵀk)ᵀ`
 
@@ -118,55 +163,102 @@ La correction β k eᵀ modifie surtout la direction sélectionnée par la clé.
 
 ---
 
-# Contrôle — Mise à jour delta
+# Pourquoi / à quel prix — Mise à jour delta
 
-> Avec e = [7,6] et k = [1,0], donnez S après β=1 puis après β=0,5. Formulez ensuite la règle générale : quelle fraction de l’erreur reste après une mise à jour de force β ?
+Après un pas, il reste (1 − β·‖k‖²) de l’erreur : le remplacement exact exige β=1 ET une clé normalisée. Le prix : le calibrage — β mal réglé ou ‖k‖ ≠ 1 fait dépasser ou osciller, comme le taux d’apprentissage de la session débutant… au rythme d’un token.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : Avec e = [7,6] et k = [1,0], donnez S après β=1 puis après β=0,5. Formulez ensuite la règle générale : quelle fraction de l’erreur reste après une mise à jour de force β ?
+
+<!-- Notes formateur: Réponse : β=1 → ligne 1 = [9,9] ; β=0,5 → [5,5 ; 6]. Règle : il reste (1 − β·‖k‖²) de l’erreur — ici ‖k‖² = 1, donc (1 − β). Erreur attendue : généraliser (1 − β) à toute clé en oubliant ‖k‖² ; le cas D la démentira deux slides plus loin. -->
 
 ---
 
-# 5. Poids rapides
+# Support visuel — Mise à jour delta
 
-S évolue token par token pendant l’inférence : c’est un état rapide. Les matrices qui produisent k,v,β sont des paramètres appris plus lents.
+```text
+S ← S + β · k · eᵀ
+         │    │    │
+         │    │    └── QUOI corriger : e = v − v̂ = [7,6]
+         │    └─────── OÙ écrire : k = [1,0] → ligne 1 seule
+         └──────────── COMBIEN : β = 1 → tout ; β = 0,5 → moitié
+
+reste après un pas : (1 − β·‖k‖²) × e
+```
+
+<!-- Notes formateur: Cacher les trois légendes et les faire retrouver. Puis tester la formule du reste sur le cas D : β = 1 mais ‖k‖² = 2 → reste (1 − 2) = −1 : le signe négatif EST le dépassement. -->
+
+---
+
+# Le problème — Poids rapides
+
+S change à chaque token pendant l’inférence — alors qu’a-t-on « appris » à l’entraînement ? Si tout bouge tout le temps, la distinction entraînement/conversation de la session débutant semble s’effondrer.
+
+<!-- Notes formateur: Question éclair : « pendant que vous parlez à un assistant, qu’est-ce qui change dans la machine ? ». Recueillir les réponses en vrac, puis les ranger dans les deux colonnes du support visuel. -->
+
+---
+
+# L’idée — Poids rapides
+
+Deux vitesses coexistent : S est un poids RAPIDE, réécrit token par token et jeté en fin de séquence ; les matrices qui produisent k, v, β sont des paramètres LENTS, figés à l’inférence. L’entraînement apprend à piloter la mémoire, pas son contenu.
 
 <!-- Notes formateur: Tracer deux colonnes au tableau, « change à chaque token » et « change à chaque pas de gradient », et faire ranger S, W_k, W_v, β, k. La confusion poids rapides / paramètres est ce qui bloque les séances 16 et 17. -->
 
 ---
 
-# Contrôle — Poids rapides
+# Pourquoi / à quel prix — Poids rapides
 
-> Pendant l’inférence, S passe de [[2,3],[5,1]] à [[9,9],[5,1]] entre deux tokens. Les matrices qui produisent k, v et β ont-elles bougé ? Classez chaque objet en « rapide » ou « lent » et justifiez.
+Cette séparation réconcilie les deux régimes : le contexte s’écrit dans S sans toucher aux paramètres. Le prix : le débogage change de nature — un comportement étrange peut venir de l’état (cette séquence-ci) ou des paramètres (l’entraînement), et les remèdes n’ont rien en commun.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : Pendant l’inférence, S passe de [[2,3],[5,1]] à [[9,9],[5,1]] entre deux tokens. Les matrices qui produisent k, v et β ont-elles bougé ? Classez chaque objet en « rapide » ou « lent » et justifiez.
+
+<!-- Notes formateur: Réponse : non — W_k, W_v, W_β sont figées à l’inférence. Classement : S rapide ; k, v, β recalculés à chaque token à partir de paramètres lents ; W_* lentes. Erreur attendue : classer β en hyperparamètre — c’est l’erreur fréquente 2 du deck. -->
 
 ---
 
-# 6. Orientations
+# Support visuel — Poids rapides
 
-Les conventions ligne/colonne peuvent transposer toutes les formules sans changer le mécanisme. Une implémentation doit déclarer ses formes.
+```text
+                PARAMÈTRES (lents)      ÉTAT (rapide)
+                W_k, W_v, W_β           S
+changent…       à l’entraînement        à chaque token
+à l’inférence   figés                   réécrit sans cesse
+portée          tous les contextes      cette séquence-ci
+analogie        la grammaire apprise    la conversation en cours
+```
+
+<!-- Notes formateur: Faire ranger dans le tableau les objets cités par la salle au début du beat, puis demander : « où vit une correction faite en chat ? ». Colonne de droite — c’est le rappel direct de la session débutant 11. -->
+
+---
+
+# Le problème — Orientations
+
+Vous ouvrez deux implémentations : l’une écrit S + βk eᵀ et lit qᵀS ; l’autre écrit S + βe kᵀ et lit Sq. Les formules diffèrent — l’une des deux est-elle fausse ?
+
+<!-- Notes formateur: Montrer les deux extraits de code côte à côte pendant 30 secondes et faire voter : « même mécanisme ou pas ? ». Noter le score du vote — on le comparera après le beat. -->
+
+---
+
+# L’idée — Orientations
+
+Ni l’une ni l’autre : toute la présentation se transpose (lignes ↔ colonnes) sans changer le mécanisme. Ce qui est immuable : lire, comparer, corriger — et les FORMES déclarées : k(d_k), e(d_v), S(d_k×d_v) dans une convention, transposées dans l’autre.
 
 <!-- Notes formateur: Écrire volontairement la formule transposée au tableau et demander qui proteste. Conclure par une règle de séance : aucune formule n’est discutée sans que les formes soient écrites à côté. -->
 
 ---
 
-# Contrôle — Orientations
+# Pourquoi / à quel prix — Orientations
 
-> Une bibliothèque écrit S ← S + βe kᵀ au lieu de S ← S + βk eᵀ, et lit y = Sq. Le mécanisme est-il différent, ou est-ce la même chose transposée ? Quelle forme déclarer pour trancher ?
+Savoir cela évite de « corriger » un code juste. Le prix : la liberté de convention est un piège d’équipe — mélanger les deux dans un même fichier produit des bugs silencieux. D’où la règle de séance : déclarer les formes à côté de chaque formule.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : Une bibliothèque écrit S ← S + βe kᵀ au lieu de S ← S + βk eᵀ, et lit y = Sq. Le mécanisme est-il différent, ou est-ce la même chose transposée ? Quelle forme déclarer pour trancher ?
 
----
-
-# Cas guidé — données
-
-Si S lit [0,6;0,2] pour une cible [1;0], l’erreur [0,4;−0,2] pilote seulement la correction manquante, contrairement à une addition complète de la cible.
-
-<!-- Notes formateur: Masquer le résultat final. Faire annoncer le signe, la forme et l’ordre de grandeur avant chaque opération. -->
+<!-- Notes formateur: Réponse : même mécanisme transposé — déclarer la forme de S, (d_k×d_v) ou (d_v×d_k), tranche immédiatement ; vérifier ensuite que écriture ET lecture utilisent la même convention. Erreur attendue : déclarer le second code faux parce que « la formule du cours » est l’autre. -->
 
 ---
 
 # Cas guidé — trace complète
+
+Si S lit [0,6;0,2] pour une cible [1;0], l’erreur [0,4;−0,2] pilote seulement la correction manquante, contrairement à une addition complète de la cible.
 
 ```text
 État hérité de la séance 13 (deux écritures orthogonales) :
@@ -186,8 +278,8 @@ Si S lit [0,6;0,2] pour une cible [1;0], l’erreur [0,4;−0,2] pilote seulemen
   v̂ = [9,9] → e = [0,0] → k eᵀ = 0 → S inchangée   ✅ pas de réécriture
 
 ── Cas C : β partiel, β=0,5 sur l’état de départ ─────────────────
-  S = [[2+0,5·7, 3+0,5·6],[5,1]] = [[5,5 , 6],[5,1]]
-  lecture q=[1,0] → [5,5 , 6]   ❌ ni [2,3] ni [9,9] : à mi-chemin
+  S = [[2+0,5·7 ; 3+0,5·6],[5,1]] = [[5,5 ; 6],[5,1]]
+  lecture q=[1,0] → [5,5 ; 6]   ❌ ni [2,3] ni [9,9] : à mi-chemin
 
 ── Cas D : clé non normalisée k=[1,1], cible v=[1,0], β=1 ────────
   v̂ = Sᵀk = [2,3]+[5,1] = [7,4]   ;  e = [−6,−4]
@@ -227,61 +319,48 @@ déjà autre chose qu’un facteur d’intensité — l’implémentation ment.
 
 ---
 
-# Erreur fréquente 1
+# Erreurs fréquentes
 
 > « La règle delta efface l’ancienne valeur et écrit la nouvelle. »
 
 Elle n’efface rien : elle ajoute βk eᵀ. Le remplacement exact du cas A n’arrive que parce que β=1 et ‖k‖²=1. Le cas D, avec k=[1,1], dépasse la cible et lit [−5,−4] — la même formule, sans normalisation.
 
-<!-- Notes formateur: Faire produire le contre-exemple minimal par le groupe avant de donner la correction. -->
-
----
-
-# Erreur fréquente 2
-
 > « β est un taux d’apprentissage, donc un hyperparamètre qu’on règle une fois. »
 
 β est produit par le réseau à chaque token, comme k et v : c’est un poids rapide, pas un réglage. Il peut valoir 1 sur un token qui corrige et ~0 sur le token redondant du cas B, dans la même séquence.
 
-<!-- Notes formateur: Faire produire le contre-exemple minimal par le groupe avant de donner la correction. -->
+<!-- Notes formateur: Pour chaque affirmation, faire produire le contre-exemple minimal par le groupe avant de donner la correction. -->
 
 ---
 
-# Frontière de validité
+# Frontière, preuve et sources
 
 La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
 
-<!-- Notes formateur: La limite n’est pas une note de bas de page : elle définit les cas où le mécanisme ne suffit plus. -->
+**Statut de preuve :** Mécanismes établis; les simplifications numériques sont pédagogiques.
 
----
-
-# Statut de preuve
-
-Mécanismes établis; les simplifications numériques sont pédagogiques.
+- Dossier de cours bilingue fourni par le propriétaire, chapitre 9.
+- Schlag, Irie & Schmidhuber, “Linear Transformers Are Secretly Fast Weight Programmers”, ICML (2021).
+- Yang et al., “Parallelizing Linear Transformers with the Delta Rule over Sequence Length” (DeltaNet), NeurIPS (2024).
+- Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
 <!-- Notes formateur: Séparer mécanisme vérifiable, choix d’implémentation rapporté et résultat expérimental. La précision de la preuve doit suivre celle de l’affirmation. -->
 
 ---
 
-# Sources à vérifier
-
-- Dossier de cours bilingue fourni par le propriétaire, chapitre 9.
-- Vaswani et al., Attention Is All You Need (2017).
-- Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
-
-<!-- Notes formateur: Attribuer chaque choix de produit au dossier fourni et conserver le statut rapporté tant qu’aucune source primaire indépendante ne le confirme. -->
-
----
-
 # Défi de transfert
 
-Changer une hypothèse. Comparer une référence. Définir une métrique et un seuil de retour arrière.
+Rejouez le cas D avec la clé normalisée k = [1/√2 ; 1/√2] ≈ [0,707 ; 0,707], cible v = [1,0], β = 1, sur S = [[2,3],[5,1]].
 
-<!-- Notes formateur: S évolue token par token pendant l’inférence : c’est un état rapide. Les matrices qui produisent k,v,β sont des paramètres appris plus lents. Les conventions ligne/colonne peuvent transposer toutes les formules sans changer le mécanisme. Une implémentation doit déclarer ses formes. -->
+1. Prédisez : la lecture q = k après mise à jour atteindra-t-elle exactement [1,0] ?
+2. Calculez v̂, e, puis la lecture après correction.
+3. Concluez : que garantit ‖k‖ = 1, et que ne garantit-il PAS pour les autres clés ?
+
+<!-- Notes formateur: Réponses : v̂ = 0,707·[7,4] ≈ [4,95 ; 2,83], e ≈ [−3,95 ; −2,83] ; comme β·‖k‖² = 1, la lecture q = k retombe exactement sur [1,0] — le dépassement du cas D disparaît. MAIS la correction s’écrit sur les DEUX lignes (k n’a aucun zéro) : les lectures q=[1,0] et q=[0,1] sont polluées. ‖k‖ = 1 garantit le remplacement exact sur CETTE clé ; l’isolation des autres vient de l’orthogonalité, pas de la norme. 10 minutes, binômes. -->
 
 ---
 
-# Synthèse
+# Synthèse et ticket de sortie
 
 - Limite de l’addition
 - Lire avant d’écrire
@@ -290,12 +369,6 @@ Changer une hypothèse. Comparer une référence. Définir une métrique et un s
 - Poids rapides
 - Orientations
 
-<!-- Notes formateur: Faire reconstruire la chaîne sans regarder les slides. Réouvrir uniquement le premier point de rupture. -->
+**Ticket : mécanisme · trace · observation · frontière · preuve · prochaine expérience**
 
----
-
-# Ticket de sortie
-
-**Mécanisme · trace · observation · frontière · preuve · prochaine expérience**
-
-<!-- Notes formateur: Six lignes maximum. Comparer à la prédiction initiale et nommer ce qui a réellement changé. Citer une trace conservée qui permet à un pair de vérifier la conclusion. -->
+<!-- Notes formateur: Faire reconstruire la chaîne sans regarder les slides, puis remplir le ticket en six lignes maximum. Comparer à la prédiction initiale du premier slide et nommer ce qui a réellement changé. -->

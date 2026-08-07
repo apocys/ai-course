@@ -95,9 +95,9 @@ Do not reveal the result at once. Ask learners to predict the next operation, it
 
 | # | Observable misconception | Grounded correction | Probe |
 |---|---|---|---|
-| 1 | “Limit of addition guarantees the outcome without assumptions or measurement.” | Adding k vᵀ on every occurrence can strengthen an old association instead of replacing it. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 2 | “Read before writing guarantees the outcome without assumptions or measurement.” | Memory first predicts the current value associated with the key. This read makes correction depend on what is already stored. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 3 | “Local error guarantees the outcome without assumptions or measurement.” | Difference v−v̂ shows what is missing or must be erased. Zero error avoids unnecessary rewriting. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 1 | “Limit of addition guarantees the outcome without assumptions or measurement.” | The diagnosis is structural: S ← S + k vᵀ never consults S. The write is decided without knowing what memory already holds — repeating information amplifies it, correcting it entangles it. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “Read before writing guarantees the outcome without assumptions or measurement.” | Memory predicts first: v̂ = Sᵀk. On S = [[2,3],[5,1]] with k=[1,0], v̂ = [2,3] — exactly what an aligned query would read. The write becomes conditional on the state, no longer only on the input. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “Local error guarantees the outcome without assumptions or measurement.” | Only the difference: e = v − v̂ = [7,6]. It carries both what is missing (positive components) and what must be erased (negative ones). And if v̂ = v, then e = [0,0]: the redundant token writes nothing. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
 > **Boundary to maintain:** The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
 
@@ -140,7 +140,8 @@ Follow-up closes only when the new artifact shows the causal chain, check, and b
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 9.
-- Vaswani et al., Attention Is All You Need (2017).
+- Schlag, Irie & Schmidhuber, “Linear Transformers Are Secretly Fast Weight Programmers”, ICML (2021).
+- Yang et al., “Parallelizing Linear Transformers with the Delta Rule over Sequence Length” (DeltaNet), NeurIPS (2024).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

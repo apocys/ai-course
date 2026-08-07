@@ -7,7 +7,7 @@ Solve the worked-case variant: Replace the first target coordinate in [1,0] with
 - A. If S reads [0.6,0.2] for target [1,0], error [0.4,−0.2] drives only the missing correction, unlike fully adding the target again.
 - B. Target-minus-read error moves from [0.4,−0.2] to [0.6,−0.2]. The first correction rises by 50% while the second is unchanged; the rule corrects observed error rather than rewriting all memory indiscriminately.
 - C. The delta rule reduces some interference; it does not create unlimited capacity, and stability depends on keys, gates, and normalization.
-- D. Memory first predicts the current value associated with the key. This read makes correction depend on what is already stored.
+- D. Memory predicts first: v̂ = Sᵀk. On S = [[2,3],[5,1]] with k=[1,0], v̂ = [2,3] — exactly what an aligned query would read. The write becomes conditional on the state, no longer only on the input.
 
 **Answer: B.** Target-minus-read error moves from [0.4,−0.2] to [0.6,−0.2]. The first correction rises by 50% while the second is unchanged; the rule corrects observed error rather than rewriting all memory indiscriminately. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 

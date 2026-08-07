@@ -128,19 +128,19 @@
 <tr>
 <td>1</td>
 <td>“Limit of addition guarantees the outcome without assumptions or measurement.”</td>
-<td>Adding k vᵀ on every occurrence can strengthen an old association instead of replacing it.</td>
+<td>The diagnosis is structural: S ← S + k vᵀ never consults S. The write is decided without knowing what memory already holds — repeating information amplifies it, correcting it entangles it.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>“Read before writing guarantees the outcome without assumptions or measurement.”</td>
-<td>Memory first predicts the current value associated with the key. This read makes correction depend on what is already stored.</td>
+<td>Memory predicts first: v̂ = Sᵀk. On S = [[2,3],[5,1]] with k=[1,0], v̂ = [2,3] — exactly what an aligned query would read. The write becomes conditional on the state, no longer only on the input.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>“Local error guarantees the outcome without assumptions or measurement.”</td>
-<td>Difference v−v̂ shows what is missing or must be erased. Zero error avoids unnecessary rewriting.</td>
+<td>Only the difference: e = v − v̂ = [7,6]. It carries both what is missing (positive components) and what must be erased (negative ones). And if v̂ = v, then e = [0,0]: the redundant token writes nothing.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 </tbody>
@@ -199,7 +199,8 @@
 <h2>Sources and evidence boundary</h2>
 <ul>
 <li>Owner-supplied bilingual course packet, Chapter 9.</li>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Schlag, Irie &amp; Schmidhuber, “Linear Transformers Are Secretly Fast Weight Programmers”, ICML (2021).</li>
+<li>Yang et al., “Parallelizing Linear Transformers with the Delta Rule over Sequence Length” (DeltaNet), NeurIPS (2024).</li>
 <li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
 </ul>
 <blockquote>

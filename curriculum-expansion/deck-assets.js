@@ -1106,8 +1106,8 @@ assets['advanced-14'] = {
     "en": "TOKEN t :  k=[1,0]   v=[9,9]        inherited state S = [[2,3],\n                                                          [5,1]]\n      │\n      ▼\n┌──────────────┐   ① READ      v̂ = Sᵀk = [2,3]\n│   read       │───────────────────────────────┐\n└──────────────┘                               ▼\n                                 ┌───────────────────────┐\n                                 │ ② COMPARE             │\n                                 │   e = v − v̂ = [7,6]   │\n                                 └───────────────────────┘\n                                               │\n      ┌────────────────────────────────────────┘\n      ▼\n┌──────────────────────────────────────────────┐\n│ ③ CORRECT     S ← S + β k eᵀ     (β = 1)     │\n└──────────────────────────────────────────────┘\n      │\n      ▼\n   S = [[9,9],      read q=[1,0] → [9,9]   ✅ replaced\n        [5,1]]      row 2 never touched    ✅ preserved"
   },
   "trace": {
-    "fr": "État hérité de la séance 13 (deux écritures orthogonales) :\n  S = [[2,3],      ligne 1 ↔ clé [1,0]\n       [5,1]]      ligne 2 ↔ clé [0,1]\n\n── Cas A : réécrire la clé [1,0] avec v=[9,9], β=1 ──────────────\n  v̂ = Sᵀk = 1·[2,3] + 0·[5,1] = [2,3]\n  e  = v − v̂ = [9−2, 9−3] = [7,6]\n  k eᵀ = [[7,6],[0,0]]\n  S  = [[2+7, 3+6],[5,1]] = [[9,9],[5,1]]\n  lecture q=[1,0] → [9,9]   ✅ ancienne valeur écrasée, pas empilée\n  lecture q=[0,1] → [5,1]   ✅ l’autre association est intacte\n  (rappel séance 13, addition brute : S = [[11,12],[5,1]] → ❌ [11,12])\n\n── Cas B : token redondant, v = [9,9] déjà en mémoire ────────────\n  v̂ = [9,9] → e = [0,0] → k eᵀ = 0 → S inchangée   ✅ pas de réécriture\n\n── Cas C : β partiel, β=0,5 sur l’état de départ ─────────────────\n  S = [[2+0,5·7, 3+0,5·6],[5,1]] = [[5,5 , 6],[5,1]]\n  lecture q=[1,0] → [5,5 , 6]   ❌ ni [2,3] ni [9,9] : à mi-chemin\n\n── Cas D : clé non normalisée k=[1,1], cible v=[1,0], β=1 ────────\n  v̂ = Sᵀk = [2,3]+[5,1] = [7,4]   ;  e = [−6,−4]\n  S = [[2−6, 3−4],[5−6, 1−4]] = [[−4,−1],[−1,−3]]\n  lecture q=[1,1] → [−5,−4]   ❌ dépassement : ‖k‖² = 2, pas 1\n  correction : le β qui annule l’erreur vaut 1/‖k‖² = 0,5\n\nCONTRÔLE DE FORME : k(2×1) eᵀ(1×2) → correction 2×2 = forme de S.\nβ est un SCALAIRE ; si β sortait en vecteur (2), le produit βk est\ndéjà autre chose qu’un facteur d’intensité — l’implémentation ment.",
-    "en": "State inherited from session 13 (two orthogonal writes):\n  S = [[2,3],      row 1 ↔ key [1,0]\n       [5,1]]      row 2 ↔ key [0,1]\n\n── Case A: rewrite key [1,0] with v=[9,9], β=1 ──────────────────\n  v̂ = Sᵀk = 1·[2,3] + 0·[5,1] = [2,3]\n  e  = v − v̂ = [9−2, 9−3] = [7,6]\n  k eᵀ = [[7,6],[0,0]]\n  S  = [[2+7, 3+6],[5,1]] = [[9,9],[5,1]]\n  read q=[1,0] → [9,9]    ✅ old value overwritten, not stacked\n  read q=[0,1] → [5,1]    ✅ the other association is untouched\n  (session 13 raw addition, for contrast: S = [[11,12],[5,1]] → ❌ [11,12])\n\n── Case B: redundant token, v = [9,9] already stored ─────────────\n  v̂ = [9,9] → e = [0,0] → k eᵀ = 0 → S unchanged   ✅ no rewrite\n\n── Case C: partial β, β=0.5 from the starting state ──────────────\n  S = [[2+0.5·7, 3+0.5·6],[5,1]] = [[5.5, 6],[5,1]]\n  read q=[1,0] → [5.5, 6]   ❌ neither [2,3] nor [9,9]: halfway\n\n── Case D: unnormalized key k=[1,1], target v=[1,0], β=1 ─────────\n  v̂ = Sᵀk = [2,3]+[5,1] = [7,4]   ;  e = [−6,−4]\n  S = [[2−6, 3−4],[5−6, 1−4]] = [[−4,−1],[−1,−3]]\n  read q=[1,1] → [−5,−4]   ❌ overshoot: ‖k‖² = 2, not 1\n  fix: the β that cancels the error is 1/‖k‖² = 0.5\n\nSHAPE CHECK: k(2×1) eᵀ(1×2) → 2×2 correction = shape of S.\nβ is a SCALAR; if it came out as a vector (2), βk is no longer an\nintensity factor at all — the implementation is lying about shapes."
+    "fr": "État hérité de la séance 13 (deux écritures orthogonales) :\n  S = [[2,3],      ligne 1 ↔ clé [1,0]\n       [5,1]]      ligne 2 ↔ clé [0,1]\n\n── Cas A : réécrire la clé [1,0] avec v=[9,9], β=1 ──────────────\n  v̂ = Sᵀk = 1·[2,3] + 0·[5,1] = [2,3]\n  e  = v − v̂ = [9−2, 9−3] = [7,6]\n  k eᵀ = [[7,6],[0,0]]\n  S  = [[2+7, 3+6],[5,1]] = [[9,9],[5,1]]\n  lecture q=[1,0] → [9,9]   ✅ ancienne valeur écrasée, pas empilée\n  lecture q=[0,1] → [5,1]   ✅ l’autre association est intacte\n  (rappel séance 13, addition brute : S = [[11,12],[5,1]] → ❌ [11,12])\n\n── Cas B : token redondant, v = [9,9] déjà en mémoire ────────────\n  v̂ = [9,9] → e = [0,0] → k eᵀ = 0 → S inchangée   ✅ pas de réécriture\n\n── Cas C : β partiel, β=0,5 sur l’état de départ ─────────────────\n  S = [[2+0,5·7 ; 3+0,5·6],[5,1]] = [[5,5 ; 6],[5,1]]\n  lecture q=[1,0] → [5,5 ; 6]   ❌ ni [2,3] ni [9,9] : à mi-chemin\n\n── Cas D : clé non normalisée k=[1,1], cible v=[1,0], β=1 ────────\n  v̂ = Sᵀk = [2,3]+[5,1] = [7,4]   ;  e = [−6,−4]\n  S = [[2−6, 3−4],[5−6, 1−4]] = [[−4,−1],[−1,−3]]\n  lecture q=[1,1] → [−5,−4]   ❌ dépassement : ‖k‖² = 2, pas 1\n  correction : le β qui annule l’erreur vaut 1/‖k‖² = 0,5\n\nCONTRÔLE DE FORME : k(2×1) eᵀ(1×2) → correction 2×2 = forme de S.\nβ est un SCALAIRE ; si β sortait en vecteur (2), le produit βk est\ndéjà autre chose qu’un facteur d’intensité — l’implémentation ment.",
+    "en": "State inherited from session 13 (two orthogonal writes):\n  S = [[2,3],      row 1 ↔ key [1,0]\n       [5,1]]      row 2 ↔ key [0,1]\n\n── Case A: rewrite key [1,0] with v=[9,9], β=1 ──────────────────\n  v̂ = Sᵀk = 1·[2,3] + 0·[5,1] = [2,3]\n  e  = v − v̂ = [9−2, 9−3] = [7,6]\n  k eᵀ = [[7,6],[0,0]]\n  S  = [[2+7, 3+6],[5,1]] = [[9,9],[5,1]]\n  read q=[1,0] → [9,9]    ✅ old value overwritten, not stacked\n  read q=[0,1] → [5,1]    ✅ the other association is untouched\n  (session 13 raw addition, for contrast: S = [[11,12],[5,1]] → ❌ [11,12])\n\n── Case B: redundant token, v = [9,9] already stored ─────────────\n  v̂ = [9,9] → e = [0,0] → k eᵀ = 0 → S unchanged   ✅ no rewrite\n\n── Case C: partial β, β=0.5 from the starting state ──────────────\n  S = [[2+0.5·7, 3+0.5·6],[5,1]] = [[5.5, 6],[5,1]]\n  read q=[1,0] → [5.5, 6]   ❌ neither [2,3] nor [9,9]: halfway\n\n── Case D: unnormalized key k=[1,1], target v=[1,0], β=1 ─────────\n  v̂ = Sᵀk = [2,3]+[5,1] = [7,4];   e = [−6,−4]\n  S = [[2−6, 3−4],[5−6, 1−4]] = [[−4,−1],[−1,−3]]\n  read q=[1,1] → [−5,−4]   ❌ overshoot: ‖k‖² = 2, not 1\n  fix: the β that cancels the error is 1/‖k‖² = 0.5\n\nSHAPE CHECK: k(2×1) eᵀ(1×2) → 2×2 correction = shape of S.\nβ is a SCALAR; if it came out as a vector (2), βk is no longer an\nintensity factor at all — the implementation is lying about shapes."
   },
   "table": {
     "title": {
@@ -1246,7 +1246,101 @@ assets['advanced-14'] = {
       "fr": "Écrire volontairement la formule transposée au tableau et demander qui proteste. Conclure par une règle de séance : aucune formule n’est discutée sans que les formes soient écrites à côté.",
       "en": "Deliberately write the transposed formula on the board and see who objects. Close with a house rule: no formula is discussed unless its shapes are written next to it."
     }
-  ]
+  ],
+  problemNotes: [
+    {
+      fr: 'Réafficher le S = [[11,12],[5,1]] de la session 13 et faire voter : « bug d’implémentation ou propriété mathématique ? ». Le vote « bug » est souvent majoritaire — parfait : le beat montre que l’addition a fait exactement ce qu’on lui a demandé.',
+      en: 'Re-display session 13’s S = [[11,12],[5,1]] and take a vote: “implementation bug or mathematical property?”. “Bug” usually wins — perfect: the beat shows the addition did exactly what it was told.',
+    },
+    {
+      fr: 'Demander : « avant de corriger quelqu’un, que faut-il savoir ? » — ce qu’il croit déjà. L’analogie pédagogique porte le beat : une mémoire se corrige comme un apprenant, en partant de sa réponse actuelle.',
+      en: 'Ask: “before correcting someone, what must you know?” — what they currently believe. The teaching analogy carries the beat: a memory is corrected like a learner, starting from its present answer.',
+    },
+    {
+      fr: 'Faire calculer e sur deux cas dégénérés d’abord : v̂ = v (rien à faire) et v̂ = 0 (tout à écrire). Les deux extrêmes rendent le cas général [7,6] immédiatement lisible.',
+      en: 'Have e computed on two degenerate cases first: v̂ = v (nothing to do) and v̂ = 0 (write everything). The two extremes make the general case [7,6] immediately readable.',
+    },
+    {
+      fr: 'Annoncer « une seule formule, trois boutons » et faire identifier les rôles avant de donner la décomposition : qui localise ? qui porte le contenu ? qui dose ? Les trois réponses (k, e, β) structurent le beat.',
+      en: 'Announce “one formula, three dials” and have the roles identified before giving the breakdown: what localizes? what carries content? what sets the dose? The three answers (k, e, β) structure the beat.',
+    },
+    {
+      fr: 'Question éclair : « pendant que vous parlez à un assistant, qu’est-ce qui change dans la machine ? ». Recueillir les réponses en vrac, puis les ranger dans les deux colonnes du support visuel.',
+      en: 'Flash question: “while you talk to an assistant, what is changing inside the machine?”. Collect answers loosely, then sort them into the two columns of the visual support.',
+    },
+    {
+      fr: 'Montrer les deux extraits de code côte à côte pendant 30 secondes et faire voter : « même mécanisme ou pas ? ». Noter le score du vote — on le comparera après le beat.',
+      en: 'Show the two code snippets side by side for thirty seconds and vote: “same mechanism or not?”. Record the tally — it gets compared after the beat.',
+    },
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse : l’attribution est perdue — rien n’indique que [11,12] = [2,3] + [9,9] plutôt qu’une autre décomposition ; une somme a une infinité d’antécédents, l’addition est donc irréversible. Erreur attendue : « on soustrait l’ancienne valeur » — encore faudrait-il la connaître.',
+      en: 'Answer: attribution is lost — nothing says [11,12] = [2,3] + [9,9] rather than any other decomposition; a sum has infinitely many preimages, so addition is irreversible. Expected wrong answer: “subtract the old value” — you would need to still know it.',
+    },
+    {
+      fr: 'Réponse : k=[0,1] lit [5,1], une valeur réellement stockée ; k=[0,5;0,5] lit 0,5·[2,3] + 0,5·[5,1] = [3,5 ; 2] — aucune valeur écrite. Le choix des clés décide si « lire » signifie récupérer ou mélanger. Erreur attendue : renormaliser le mélange pour « retrouver » une valeur.',
+      en: 'Answer: k=[0,1] reads [5,1], a genuinely stored value; k=[0.5,0.5] reads 0.5·[2,3] + 0.5·[5,1] = [3.5, 2] — no written value. Key choice decides whether “reading” means retrieving or blending. Expected wrong answer: renormalizing the blend to “recover” a value.',
+    },
+    {
+      fr: 'Réponse : e = [0,0], k eᵀ = [[0,0],[0,0]] — la mémoire ne fait RIEN, et c’est le comportement voulu sur un token redondant. Erreur attendue : « elle renforce l’association », le réflexe hérité de l’addition de la session 13.',
+      en: 'Answer: e = [0,0], k eᵀ = [[0,0],[0,0]] — memory does NOTHING, and that is the desired behavior on a redundant token. Expected wrong answer: “it reinforces the association”, the reflex inherited from session 13’s addition.',
+    },
+    {
+      fr: 'Réponse : β=1 → ligne 1 = [9,9] ; β=0,5 → [5,5 ; 6]. Règle : il reste (1 − β·‖k‖²) de l’erreur — ici ‖k‖² = 1, donc (1 − β). Erreur attendue : généraliser (1 − β) à toute clé en oubliant ‖k‖² ; le cas D la démentira deux slides plus loin.',
+      en: 'Answer: β=1 → row 1 = [9,9]; β=0.5 → [5.5, 6]. Rule: (1 − β·‖k‖²) of the error remains — here ‖k‖² = 1, hence (1 − β). Expected wrong answer: generalizing (1 − β) to any key while forgetting ‖k‖²; case D refutes it two slides later.',
+    },
+    {
+      fr: 'Réponse : non — W_k, W_v, W_β sont figées à l’inférence. Classement : S rapide ; k, v, β recalculés à chaque token à partir de paramètres lents ; W_* lentes. Erreur attendue : classer β en hyperparamètre — c’est l’erreur fréquente 2 du deck.',
+      en: 'Answer: no — W_k, W_v, W_β are frozen at inference. Sorting: S fast; k, v, β recomputed each token from slow parameters; the W_* slow. Expected wrong answer: filing β as a hyperparameter — the deck’s common error 2.',
+    },
+    {
+      fr: 'Réponse : même mécanisme transposé — déclarer la forme de S, (d_k×d_v) ou (d_v×d_k), tranche immédiatement ; vérifier ensuite que écriture ET lecture utilisent la même convention. Erreur attendue : déclarer le second code faux parce que « la formule du cours » est l’autre.',
+      en: 'Answer: the same mechanism transposed — declaring S’s shape, (d_k×d_v) or (d_v×d_k), settles it immediately; then check that write AND read use the same convention. Expected wrong answer: declaring the second code wrong because “the course formula” is the other one.',
+    },
+  ],
+  conceptVisuals: {
+    0: {
+      body: {
+        fr: 'addition aveugle (s.13)            règle delta (s.14)\nk=[1,0] réécrit avec [9,9]         même token\n        │                                  │\n        ▼                                  ▼\nligne 1 : [2,3] + [9,9]            lit v̂ = [2,3], e = [7,6]\n        = [11,12]   ❌             écrit k eᵀ → [9,9]   ✅\n\nmélange des deux versions          remplacement propre',
+        en: 'blind addition (s.13)              delta rule (s.14)\nk=[1,0] rewritten with [9,9]       same token\n        │                                  │\n        ▼                                  ▼\nrow 1 : [2,3] + [9,9]              reads v̂ = [2,3], e = [7,6]\n      = [11,12]   ❌               writes k eᵀ → [9,9]   ✅\n\na blend of both versions           a clean replacement',
+      },
+      note: {
+        fr: 'Faire lire les deux colonnes de droite à gauche : le même token produit deux mémoires différentes. La seule différence de code est la lecture préalable — la faire souligner.',
+        en: 'Read both columns right to left: the same token produces two different memories. The only code difference is the prior read — have it underlined.',
+      },
+    },
+    3: {
+      body: {
+        fr: 'S ← S + β · k · eᵀ\n         │    │    │\n         │    │    └── QUOI corriger : e = v − v̂ = [7,6]\n         │    └─────── OÙ écrire : k = [1,0] → ligne 1 seule\n         └──────────── COMBIEN : β = 1 → tout ; β = 0,5 → moitié\n\nreste après un pas : (1 − β·‖k‖²) × e',
+        en: 'S ← S + β · k · eᵀ\n         │    │    │\n         │    │    └── WHAT to correct: e = v − v̂ = [7,6]\n         │    └─────── WHERE to write: k = [1,0] → row 1 only\n         └──────────── HOW MUCH: β = 1 → all; β = 0.5 → half\n\nleft after one step: (1 − β·‖k‖²) × e',
+      },
+      note: {
+        fr: 'Cacher les trois légendes et les faire retrouver. Puis tester la formule du reste sur le cas D : β = 1 mais ‖k‖² = 2 → reste (1 − 2) = −1 : le signe négatif EST le dépassement.',
+        en: 'Hide the three captions and have them recovered. Then test the residual formula on case D: β = 1 but ‖k‖² = 2 → residual (1 − 2) = −1: the negative sign IS the overshoot.',
+      },
+    },
+    4: {
+      body: {
+        fr: '                PARAMÈTRES (lents)      ÉTAT (rapide)\n                W_k, W_v, W_β           S\nchangent…       à l’entraînement        à chaque token\nà l’inférence   figés                   réécrit sans cesse\nportée          tous les contextes      cette séquence-ci\nanalogie        la grammaire apprise    la conversation en cours',
+        en: '                PARAMETERS (slow)       STATE (fast)\n                W_k, W_v, W_β           S\nchange…         during training         at every token\nat inference    frozen                  rewritten constantly\nscope           every context           this very sequence\nanalogy         the learned grammar     the ongoing conversation',
+      },
+      note: {
+        fr: 'Faire ranger dans le tableau les objets cités par la salle au début du beat, puis demander : « où vit une correction faite en chat ? ». Colonne de droite — c’est le rappel direct de la session débutant 11.',
+        en: 'Sort the objects the room named at the start of the beat into the table, then ask: “where does a chat correction live?”. Right column — a direct callback to beginner session 11.',
+      },
+    },
+  },
+  transfer: {
+    body: {
+      fr: 'Rejouez le cas D avec la clé normalisée k = [1/√2 ; 1/√2] ≈ [0,707 ; 0,707], cible v = [1,0], β = 1, sur S = [[2,3],[5,1]].\n\n1. Prédisez : la lecture q = k après mise à jour atteindra-t-elle exactement [1,0] ?\n2. Calculez v̂, e, puis la lecture après correction.\n3. Concluez : que garantit ‖k‖ = 1, et que ne garantit-il PAS pour les autres clés ?',
+      en: 'Replay case D with the normalized key k = [1/√2, 1/√2] ≈ [0.707, 0.707], target v = [1,0], β = 1, on S = [[2,3],[5,1]].\n\n1. Predict: will the read q = k after the update land exactly on [1,0]?\n2. Compute v̂, e, then the post-correction read.\n3. Conclude: what does ‖k‖ = 1 guarantee, and what does it NOT guarantee for the other keys?',
+    },
+    notes: {
+      fr: 'Réponses : v̂ = 0,707·[7,4] ≈ [4,95 ; 2,83], e ≈ [−3,95 ; −2,83] ; comme β·‖k‖² = 1, la lecture q = k retombe exactement sur [1,0] — le dépassement du cas D disparaît. MAIS la correction s’écrit sur les DEUX lignes (k n’a aucun zéro) : les lectures q=[1,0] et q=[0,1] sont polluées. ‖k‖ = 1 garantit le remplacement exact sur CETTE clé ; l’isolation des autres vient de l’orthogonalité, pas de la norme. 10 minutes, binômes.',
+      en: 'Answers: v̂ = 0.707·[7,4] ≈ [4.95, 2.83], e ≈ [−3.95, −2.83]; since β·‖k‖² = 1, the read q = k lands exactly on [1,0] — case D’s overshoot disappears. BUT the correction writes into BOTH rows (k has no zero): the reads q=[1,0] and q=[0,1] get polluted. ‖k‖ = 1 guarantees exact replacement on THIS key; isolation of the others comes from orthogonality, not from the norm. Ten minutes, pairs.',
+    },
+  },
 };
 
 assets['advanced-15'] = {
