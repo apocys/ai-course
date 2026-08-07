@@ -298,7 +298,7 @@ Besoin identifié
       le produit / budget conséquent ? ────────────── OUI → 🏗️ BUILD (rare)
 ```
 
-> **Notes:** Fine-tuning = refining an existing model on its own data. Build from scratch = build from scratch. Important reading order: we go down the tree, we don't jump floors. “Buy” is the default; the other two are justified by proof.
+<!-- Notes: Fine-tuning = refining an existing model on its own data. Build from scratch = build from scratch. Important reading order: we go down the tree, we don't jump floors. “Buy” is the default; the other two are justified by proof. -->
 
 ---
 

@@ -85,7 +85,7 @@ print(response.content[0].text)
 print(response.usage, response.stop_reason)
 ```
 
-> Notes: SDK = Software Development Kit. Insist: log `usage` systematically (cost observability). `content` is an ARRAY of blocks.
+<!-- Notes: SDK = Software Development Kit. Insist: log `usage` systematically (cost observability). `content` is an ARRAY of blocks. -->
 
 ---
 
@@ -164,7 +164,7 @@ match response.stop_reason:
         raise UnexpectedStopReason(...)
 ```
 
-> Notes: The `case _` protects against future API values. To be written in exercise 1.
+<!-- Notes: The `case _` protects against future API values. To be written in exercise 1. -->
 
 ---
 
@@ -249,7 +249,7 @@ u.cache_read_input_tokens       # lus (×0,10 ⚠)
 u.input_tokens                  # non cachés, plein tarif
 ```
 
-> Notes: Three separate counters in usage — showing them is what allows you to verify that the cache is really working in prod.
+<!-- Notes: Three separate counters in usage — showing them is what allows you to verify that the cache is really working in prod. -->
 
 ---
 
@@ -310,7 +310,7 @@ event: content_block_delta
 data: {"delta":{"type":"text_delta","text":"Le"}}
 ```
 
-> Notes: UX = User eXperience. SSE ≠ WebSocket: unidirectional, simple HTTP, proxy compatible (except buffering — see exercise 2C).
+<!-- Notes: UX = User eXperience. SSE ≠ WebSocket: unidirectional, simple HTTP, proxy compatible (except buffering — see exercise 2C). -->
 
 ---
 
@@ -385,7 +385,7 @@ for r in client.messages.batches.results(batch.id):
     else: rejouer(r.custom_id, r.result)  # errored/expired/canceled
 ```
 
-> Notes: Final states: succeeded / errored / expired / canceled — a replay policy for everyone. Bonus: batch + caching CUMULATES (hits not guaranteed).
+<!-- Notes: Final states: succeeded / errored / expired / canceled — a replay policy for everyone. Bonus: batch + caching CUMULATES (hits not guaranteed). -->
 
 ---
 

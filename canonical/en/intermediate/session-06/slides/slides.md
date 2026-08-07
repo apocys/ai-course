@@ -163,7 +163,7 @@ Plan : 1. Chercher les vols   2. Consulter l'agenda
        5. Réserver             6. Confirmer
 ```
 
-> **Notes:** Resume after the break. The plan is produced by the model itself (often triggered by the system prompt: “make a plan before you act”). It's text in context — nothing magical, not a hidden feature of the Application Programming Interface (API).
+<!-- Notes: Resume after the break. The plan is produced by the model itself (often triggered by the system prompt: “make a plan before you act”). It's text in context — nothing magical, not a hidden feature of the Application Programming Interface (API). -->
 
 ---
 
