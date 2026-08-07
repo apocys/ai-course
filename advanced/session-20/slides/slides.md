@@ -37,7 +37,7 @@ Comprendre dilution résiduelle, récupération d’états antérieurs et compro
              … 12 couches d’additions …              │
   x₁₂ ─┬──────────────────────────────────────────┐  │ checkpoint
    ┌───▼─────┐                                    │  │
-   │ F₁₂(x)  │──▶ ⊕ ──▶ …                          │  │
+   │ F₁₂(x)  │──▶ ⊕ ──▶ …                         │  │
    └─────────┘                                    │  │
              … 12 couches d’additions …           │  │
   x₂₄ ─┬───────────────────────────────────────┐  │  │ checkpoint

@@ -29,7 +29,7 @@ lang: fr
 # Carte du mécanisme
 
 ```text
-MÉCANISME (vérifiable)                │  STATUT DE PREUVE
+MÉCANISME (vérifiable)                 │  STATUT DE PREUVE
                                        │
 S_{t−1} = [[2,3],                      │
            [5,1]]                      │

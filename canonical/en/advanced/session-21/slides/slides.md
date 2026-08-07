@@ -33,12 +33,12 @@ BEFORE: pre-training freezes embeddings, W_Q/K/V, routers, gates
 ════════════════════════════════════════════════════════════════
  text ─▶ tokens ─▶ embeddings ─▶ RESIDUAL STREAM x₀
                                         │
- ┌──────────────────────────────────────▼──────────────────────┐
- │ BLOCK ×48   (pattern: 3 delta layers, then 1 exact)          │
- │  ┌───────────────┐         ┌───────────────┐                 │
- │  │ SEQUENCE MIX  │  or     │ MLA ATTENTION │ ← c_t cache     │
- │  │ delta state S │         │ exact, Q/K/V  │   (1 KiB/token) │
- │  │ (32 KiB fixed)│         └───────────────┘                 │
+ ┌────────────────────────────────────────▼──────────────────────┐
+ │ BLOCK ×48   (pattern: 3 delta layers, then 1 exact)           │
+ │  ┌───────────────┐         ┌───────────────┐                  │
+ │  │ SEQUENCE MIX  │  or     │ MLA ATTENTION │ ← c_t cache      │
+ │  │ delta state S │         │ exact, Q/K/V  │   (1 KiB/token)  │
+ │  │ (32 KiB fixed)│         └───────────────┘                  │
  │  └───────┬───────┘                 │                          │
  │          └────────────┬────────────┘                          │
  │                       ▼  ⊕ residual                           │

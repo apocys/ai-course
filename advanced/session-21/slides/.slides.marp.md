@@ -33,12 +33,12 @@ AVANT : pré-formation fige embeddings, W_Q/K/V, routeurs, portes
 ════════════════════════════════════════════════════════════════
  texte ─▶ tokens ─▶ embeddings ─▶ FLUX RÉSIDUEL x₀
                                         │
- ┌──────────────────────────────────────▼──────────────────────┐
- │ BLOC ×48   (motif : 3 couches delta, puis 1 exacte)          │
- │  ┌───────────────┐         ┌───────────────┐                 │
- │  │ MÉLANGE SÉQ.  │  ou     │ ATTENTION MLA │ ← cache c_t     │
- │  │ état delta S  │         │ exacte, Q/K/V │   (1 Kio/token) │
- │  │ (32 Kio fixe) │         └───────────────┘                 │
+ ┌────────────────────────────────────────▼──────────────────────┐
+ │ BLOC ×48   (motif : 3 couches delta, puis 1 exacte)           │
+ │  ┌───────────────┐         ┌───────────────┐                  │
+ │  │ MÉLANGE SÉQ.  │  ou     │ ATTENTION MLA │ ← cache c_t      │
+ │  │ état delta S  │         │ exacte, Q/K/V │   (1 Kio/token)  │
+ │  │ (32 Kio fixe) │         └───────────────┘                  │
  │  └───────┬───────┘                 │                          │
  │          └────────────┬────────────┘                          │
  │                       ▼  ⊕ résiduel                           │

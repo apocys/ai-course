@@ -37,7 +37,7 @@ Understand residual dilution, retrieval of earlier states, and depth-checkpoint 
               … 12 layers of additions …             │
   x₁₂ ─┬──────────────────────────────────────────┐  │ checkpoint
    ┌───▼─────┐                                    │  │
-   │ F₁₂(x)  │──▶ ⊕ ──▶ …                          │  │
+   │ F₁₂(x)  │──▶ ⊕ ──▶ …                         │  │
    └─────────┘                                    │  │
               … 12 layers of additions …          │  │
   x₂₄ ─┬───────────────────────────────────────┐  │  │ checkpoint
