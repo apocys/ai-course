@@ -2200,7 +2200,7 @@ assets['advanced-18'] = {
   "notes": [
     {
       "fr": "Faire poser le calcul au tableau facteur par facteur, sans calculatrice, jusqu’à 128 Kio/token. Puis demander de doubler d_head à voix haute : le réflexe « quel facteur bouge » est l’objectif de la diapositive.",
-      "en": "Have the computation written on the board factor by factor, no calculator, down to 128 KiB/token. Then have them double d_head aloud: the reflex “which factor moves” is the point of this slide."
+      "en": "Have the computation written on the board factor by factor, no calculator, until it lands on 128 KiB/token. Then have them double d_head aloud: the reflex “which factor moves” is the point of this slide."
     },
     {
       "fr": "Demander avant tout commentaire : « à 524 288 tokens, combien pèse l’état ? » La réponse « toujours 1 Mio » doit venir de la salle, pas de l’instructeur — c’est ce qui rend le compromis crédible ensuite.",
@@ -2222,7 +2222,101 @@ assets['advanced-18'] = {
       "fr": "Écrire W ≈ AB une seule fois au tableau et faire annoter deux colonnes : « entraîné depuis zéro / greffé sur gelé », « inamovible / fusionnable ». La même algèbre, deux colonnes : c’est tout le message.",
       "en": "Write W ≈ AB once on the board and have two columns annotated: “trained from scratch / grafted onto frozen”, “immovable / mergeable”. Same algebra, two columns: that is the whole message."
     }
-  ]
+  ],
+  problemNotes: [
+    {
+      fr: 'Ouvrir par la facture : « votre PM veut 131 072 tokens de contexte — combien de mémoire par requête ? ». Recueillir trois estimations avant tout calcul ; l’écart entre les réponses et 16 Gio structure toute la séance.',
+      en: 'Open with the bill: “your PM wants 131,072 tokens of context — how much memory per request?”. Collect three estimates before any computation; the gap between the answers and 16 GiB structures the whole session.',
+    },
+    {
+      fr: 'Rappel éclair des sessions 13-16 en une question : « quelle taille fait S après un million de tokens ? ». La réponse « la même » doit fuser de la salle — sinon, refaire soixante secondes de session 13 avant d’avancer.',
+      en: 'Flash recall of sessions 13-16 in one question: “how big is S after a million tokens?”. “The same” must shoot back from the room — otherwise redo sixty seconds of session 13 before moving on.',
+    },
+    {
+      fr: 'Question d’accroche : « peut-on payer moins par token sans renoncer au par-token ? ». Laisser la salle formuler l’espace du compromis — fidélité structurée contre coefficient — avant de prononcer « MLA ».',
+      en: 'Hook question: “can you pay less per token without giving up per-token?”. Let the room articulate the trade-off space — structured fidelity versus coefficient — before saying “MLA”.',
+    },
+    {
+      fr: 'Écrire 16 777 216 au tableau et demander : « couper W en deux matrices, ça gagne toujours ? ». Faire voter oui/non ; le vote prépare la découverte du seuil r = 2048 dans le beat.',
+      en: 'Write 16,777,216 on the board and ask: “does splitting W into two matrices always save?”. Take a yes/no vote; the vote sets up the beat’s discovery of the r = 2048 threshold.',
+    },
+    {
+      fr: 'Relire les deux annonces côte à côte : « cache compressé 4× » et « mémoire constante ». Demander qui budgète quoi à 524 288 tokens — les erreurs de budget récoltées sont le contenu du beat.',
+      en: 'Reread the two announcements side by side: “4× compressed cache” and “constant memory”. Ask who budgets what at 524,288 tokens — the harvested budgeting errors are the beat’s content.',
+    },
+    {
+      fr: 'Afficher W ≈ AB seul, sans contexte, et demander : « architecture ou adaptation ? ». L’impossibilité de répondre sans contexte EST la leçon du beat — la formuler explicitement à la fin.',
+      en: 'Show W ≈ AB alone, with no context, and ask: “architecture or adaptation?”. The impossibility of answering without context IS the beat’s lesson — state it explicitly at the end.',
+    },
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse : 32 × 2 × 8 × 128 × 2 = 131 072 o — couches × (K et V) × têtes × d_head × octets/valeur. En INT8, le dernier facteur passe de 2 à 1 : 64 Kio/token. Erreur attendue : « INT8 supprime un facteur » — non, il le divise par deux ; aucun facteur ne disparaît.',
+      en: 'Answer: 32 × 2 × 8 × 128 × 2 = 131,072 B — layers × (K and V) × heads × d_head × bytes/value. Under INT8 the last factor goes from 2 to 1: 64 KiB/token. Expected wrong answer: “INT8 removes a factor” — no, it halves one; no factor disappears.',
+    },
+    {
+      fr: 'Réponse : la qualité du rappel se dégrade (interférence accumulée), pas la mémoire ; on le remarque quand une lecture ancienne revient mélangée — d’où un test de rappel contrôlé, pas un moniteur de RAM. Erreur attendue : « rien ne se dégrade puisque la taille est constante ».',
+      en: 'Answer: recall quality degrades (accumulated interference), not memory; you notice when an old read comes back blended — hence a controlled recall test, not a RAM monitor. Expected wrong answer: “nothing degrades since the size is constant”.',
+    },
+    {
+      fr: 'Réponse : on déplace de la mémoire (cache 4× plus étroit) vers du calcul (reconstruction via W_UK/W_UV à chaque lecture) ; le surcoût pèse surtout au décodage, où chaque nouveau token relit tout le cache. Erreur attendue : « au préfill » — le préfill est déjà dominé par le calcul.',
+      en: 'Answer: you move memory (a 4× narrower cache) into compute (reconstruction through W_UK/W_UV on every read); the overhead lands mostly at decode, where each new token re-reads the whole cache. Expected wrong answer: “at prefill” — prefill is already compute-bound.',
+    },
+    {
+      fr: 'Réponse : coût factorisé r(d+m) < d·m ⇔ r < d·m/(d+m) ; avec d = m = 4096, r* = 4096/2 = 2048, et à r = 2048 l’égalité est exacte : zéro gain. Erreur attendue : croire le seuil à d/2 « par hasard » — faire refaire avec d = 4096, m = 1024 (r* ≈ 819).',
+      en: 'Answer: factored cost r(d+m) < d·m ⇔ r < d·m/(d+m); with d = m = 4096, r* = 4096/2 = 2048, and at r = 2048 the equality is exact: zero gain. Expected wrong answer: assuming the threshold is d/2 “by luck” — redo it with d = 4096, m = 1024 (r* ≈ 819).',
+    },
+    {
+      fr: 'Réponse : un gain constant — un facteur ÷4 sur une croissance qui reste linéaire ; l’ordre O(n) est inchangé. Erreur attendue : « asymptotique, puisque 4× moins à toute longueur » — c’est précisément la définition d’un gain constant. Renvoyer au support visuel : deux droites, coefficients différents.',
+      en: 'Answer: a constant gain — a ÷4 factor on growth that stays linear; the O(n) order is unchanged. Expected wrong answer: “asymptotic, since it is 4× less at every length” — which is precisely the definition of a constant gain. Point to the visual: two straight lines, different coefficients.',
+    },
+    {
+      fr: 'Réponse : l’adaptation LoRA est retirable — un delta posé à côté de poids gelés ; W_DKV et W_UK sont le chemin avant du modèle, les retirer le casse. Erreur attendue : confondre « LoRA peut être fusionné » (choix) avec « LoRA est indispensable » (faux), et l’inverse pour MLA.',
+      en: 'Answer: the LoRA adapter is removable — a delta beside frozen weights; W_DKV and W_UK are the model’s forward path, removing them breaks it. Expected wrong answer: confusing “LoRA can be merged” (a choice) with “LoRA is required” (false), and the reverse for MLA.',
+    },
+  ],
+  conceptVisuals: {
+    3: {
+      body: {
+        fr: 'W : 4096 × 4096 = 16 777 216 paramètres\n\nr =  512 : 4096·512 + 512·4096   =  4 194 304   ✅ ÷ 4\nr = 1024 : 4096·1024 + 1024·4096 =  8 388 608   ✅ ÷ 2\nr = 2048 : 4096·2048 + 2048·4096 = 16 777 216   ❌ = W entier\n\nseuil : r* = d·m/(d+m) = 4096·4096/8192 = 2048\nau-delà du goulot d’équilibre, la « compression » coûte plus cher',
+        en: 'W: 4096 × 4096 = 16,777,216 parameters\n\nr =  512 : 4096·512 + 512·4096   =  4,194,304   ✅ ÷ 4\nr = 1024 : 4096·1024 + 1024·4096 =  8,388,608   ✅ ÷ 2\nr = 2048 : 4096·2048 + 2048·4096 = 16,777,216   ❌ = all of W\n\nthreshold: r* = d·m/(d+m) = 4096·4096/8192 = 2048\npast the break-even bottleneck, the “compression” costs more',
+      },
+      note: {
+        fr: 'Faire calculer la ligne r = 1024 par la salle avant de l’afficher, puis demander r* pour d = 4096, m = 1024 (≈ 819) : le seuil dépend des DEUX dimensions, pas d’une règle « moitié ».',
+        en: 'Have the room compute the r = 1024 row before revealing it, then ask for r* at d = 4096, m = 1024 (≈ 819): the threshold depends on BOTH dimensions, not on a “half” rule.',
+      },
+    },
+    4: {
+      body: {
+        fr: '                 4 096 t     131 072 t     524 288 t\ncache standard   512 Mio     16 Gio        64 Gio      droite, 128 Kio/t\nMLA (c ÷ 4)      128 Mio      4 Gio        16 Gio      droite, 32 Kio/t\nétat fixe          1 Mio      1 Mio         1 Mio      plate\n                              ▲\n     MLA à 524 288 t = cache standard à 131 072 t :\n     un coefficient se rattrape, une pente ne se rattrape pas',
+        en: '                 4,096 t     131,072 t     524,288 t\nstandard cache   512 MiB     16 GiB        64 GiB      line, 128 KiB/t\nMLA (c ÷ 4)      128 MiB      4 GiB        16 GiB      line, 32 KiB/t\nfixed state        1 MiB      1 MiB         1 MiB      flat\n                              ▲\n     MLA at 524,288 t = standard cache at 131,072 t:\n     a coefficient can be caught up, a slope cannot',
+      },
+      note: {
+        fr: 'Faire lire la table en diagonale : la case MLA à 524 288 égale la case standard à 131 072. Demander ensuite : « quelle ligne changerait si on passait c ÷ 8 ? » — seules les deux droites bougent, jamais la plate.',
+        en: 'Read the table diagonally: the MLA cell at 524,288 equals the standard cell at 131,072. Then ask: “which row changes if we go to c ÷ 8?” — only the two lines move, never the flat one.',
+      },
+    },
+    5: {
+      body: {
+        fr: 'même algèbre W ≈ A·B       MLA (architecture)     LoRA (adaptation)\n\nentraîné…                  depuis zéro            après coup\nà côté de…                 rien : c’est W         poids gelés\nretirable ?                jamais                 fusion ou retrait\nobjectif                   cache plus étroit      spécialiser à bas coût',
+        en: 'same algebra W ≈ A·B      MLA (architecture)     LoRA (adaptation)\n\ntrained…                  from scratch           after the fact\nbeside…                   nothing: it IS W       frozen weights\nremovable?                never                  merge or detach\ngoal                      narrower cache         cheap specialization',
+      },
+      note: {
+        fr: 'Masquer les en-têtes de colonnes et faire deviner, ligne par ligne, de quel côté chaque case appartient. Les hésitations sur « retirable ? » sont le vrai diagnostic de compréhension.',
+        en: 'Hide the column headers and have each cell attributed row by row. Hesitations on “removable?” are the real comprehension diagnostic.',
+      },
+    },
+  },
+  transfer: {
+    body: {
+      fr: 'Choisissez UNE hypothèse de la trace — d_head, largeur latente c, ou longueur servie — et modifiez-la d’un facteur 2.\n\n1. Pré-enregistrez l’effet attendu sur le coût par token ET sur la mémoire à 131 072 tokens.\n2. Recalculez les deux chiffres et comparez à votre prédiction.\n3. Laquelle des trois modifications changerait aussi la qualité, et pourquoi les deux autres pas directement ?',
+      en: 'Pick ONE assumption from the trace — d_head, latent width c, or served length — and change it by a factor of 2.\n\n1. Pre-register the expected effect on per-token cost AND on memory at 131,072 tokens.\n2. Recompute both figures and compare with your prediction.\n3. Which of the three changes would also affect quality, and why not the other two directly?',
+    },
+    notes: {
+      fr: 'Réponses : d_head ×2 → 256 Kio/token et 32 Gio (qualité potentiellement touchée : têtes plus larges) ; c ÷2 → 16 Kio/token et 2 Gio (qualité touchée : reconstruction plus contrainte) ; longueur ÷2 → coût par token INCHANGÉ, mémoire 8 Gio (qualité touchée seulement si le contenu utile dépasse la fenêtre). Erreur à récolter : « diviser la longueur divise le coût par token ». Vérifier que chaque binôme a pré-enregistré avant de calculer. 10 minutes.',
+      en: 'Answers: d_head ×2 → 256 KiB/token and 32 GiB (quality possibly affected: wider heads); c ÷2 → 16 KiB/token and 2 GiB (quality affected: a tighter reconstruction); length ÷2 → per-token cost UNCHANGED, memory 8 GiB (quality affected only if useful content exceeds the window). Error to harvest: “halving the length halves the per-token cost”. Check that every pair pre-registered before computing. Ten minutes.',
+    },
+  },
 };
 
 assets['advanced-19'] = {

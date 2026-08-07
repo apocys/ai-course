@@ -7,7 +7,7 @@ Résolvez la variante du cas guidé : Doublez la longueur de contexte de 4 096 �
 - A. Avec 32 couches, 8 têtes KV, d_head=128, BF16 et 4 096 tokens, le cache brut simplifié vaut 4 096×32×2×8×128×2 octets = 536 870 912 octets = 512 Mio (0,5 Gio). Diviser la largeur latente par quatre réduit le terme par token, pas sa croissance linéaire.
 - B. Le cache passe de 536 870 912 octets (512 Mio) à 1 073 741 824 octets (1 Gio). La croissance est linéaire avec le nombre de tokens; MLA ou un état récurrent peuvent réduire des dimensions différentes mais changent aussi la fidélité ou le mode de récupération.
 - C. Les formules simplifiées omettent alignement, quantification, buffers et détails de partage. Elles servent à comparer des tendances, pas à promettre une empreinte réelle.
-- D. Un état matriciel résume le passé dans une taille indépendante du nombre de tokens. Il paie cette stabilité par compression et interférence.
+- D. L’état S — 32 couches × 128 × 128 × BF16 = 1 Mio — résume tout le passé : 4 096 ou 524 288 tokens, toujours 1 Mio. La croissance disparaît ; c’est l’aboutissement des mémoires des sessions précédentes.
 
 **Réponse: B.** Le cache passe de 536 870 912 octets (512 Mio) à 1 073 741 824 octets (1 Gio). La croissance est linéaire avec le nombre de tokens; MLA ou un état récurrent peuvent réduire des dimensions différentes mais changent aussi la fidélité ou le mode de récupération. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.
 

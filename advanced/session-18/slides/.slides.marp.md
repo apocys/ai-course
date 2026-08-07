@@ -16,16 +16,6 @@ Comparer trois budgets mémoire et distinguer compression par token, état fixe 
 
 ---
 
-# Contrat de la séance
-
-- Calculer la croissance d’un cache KV.
-- Comparer MLA et état fixe.
-- Distinguer bas rang architectural et LoRA.
-
-<!-- Notes formateur: Ces objectifs sont observables : trace, calcul, comparaison. Une définition récitée ne clôt aucun objectif. -->
-
----
-
 # Carte du mécanisme
 
 ```text
@@ -54,9 +44,17 @@ CACHE  = t × couches × c × 2 o     ← TOUJOURS LINÉAIRE EN t
 
 ---
 
-# 1. Cache KV standard
+# Le problème — Cache KV standard
 
-Chaque token passé conserve clés et valeurs par couche. La récupération est fidèle aux représentations stockées, mais la mémoire croît avec la séquence.
+Votre service vise 131 072 tokens de contexte. Avant toute optimisation, il faut le chiffre brut : à 32 couches, 8 têtes KV, d_head=128 et BF16, chaque token coûte 128 Kio de cache — 16 Gio par requête à pleine longueur. Et cette facture revient à chaque requête.
+
+<!-- Notes formateur: Ouvrir par la facture : « votre PM veut 131 072 tokens de contexte — combien de mémoire par requête ? ». Recueillir trois estimations avant tout calcul ; l’écart entre les réponses et 16 Gio structure toute la séance. -->
+
+---
+
+# L’idée — Cache KV standard
+
+Le cache conserve clés et valeurs de chaque token passé, par couche : bytes ≈ tokens × couches × 2 × têtes × d_head × octets. La lecture est fidèle — attention exacte sur tout le passé — et le calcul se refait facteur par facteur, sans calculatrice.
 
 `bytes≈tokens×layers×2×heads×d_head×bytes/value`
 
@@ -64,49 +62,79 @@ Chaque token passé conserve clés et valeurs par couche. La récupération est 
 
 ---
 
-# Contrôle — Cache KV standard
+# Pourquoi / à quel prix — Cache KV standard
 
-> Avec couches=32, têtes_KV=8, d_head=128 et BF16, le cache vaut 128 Kio par token. Recalculez ce 131 072 facteur par facteur, puis dites lequel disparaît si l’on passe en INT8.
+La fidélité est totale : rappel exact de n’importe quel token. Le prix est structurel : croissance strictement linéaire — ×32 tokens = ×32 mémoire — et une bande passante de relecture qui suit. Aucun réglage ne change la pente, seulement le coefficient.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : Avec couches=32, têtes_KV=8, d_head=128 et BF16, le cache vaut 128 Kio par token. Recalculez ce 131 072 facteur par facteur, puis dites lequel disparaît si l’on passe en INT8.
+
+<!-- Notes formateur: Réponse : 32 × 2 × 8 × 128 × 2 = 131 072 o — couches × (K et V) × têtes × d_head × octets/valeur. En INT8, le dernier facteur passe de 2 à 1 : 64 Kio/token. Erreur attendue : « INT8 supprime un facteur » — non, il le divise par deux ; aucun facteur ne disparaît. -->
 
 ---
 
-# 2. État récurrent fixe
+# Le problème — État récurrent fixe
 
-Un état matriciel résume le passé dans une taille indépendante du nombre de tokens. Il paie cette stabilité par compression et interférence.
+16 Gio par requête interdit la plupart des déploiements. Les sessions 13 à 16 ont construit l’alternative radicale : et si le passé tenait dans une matrice de taille fixe, quel que soit le nombre de tokens ?
+
+<!-- Notes formateur: Rappel éclair des sessions 13-16 en une question : « quelle taille fait S après un million de tokens ? ». La réponse « la même » doit fuser de la salle — sinon, refaire soixante secondes de session 13 avant d’avancer. -->
+
+---
+
+# L’idée — État récurrent fixe
+
+L’état S — 32 couches × 128 × 128 × BF16 = 1 Mio — résume tout le passé : 4 096 ou 524 288 tokens, toujours 1 Mio. La croissance disparaît ; c’est l’aboutissement des mémoires des sessions précédentes.
 
 <!-- Notes formateur: Demander avant tout commentaire : « à 524 288 tokens, combien pèse l’état ? » La réponse « toujours 1 Mio » doit venir de la salle, pas de l’instructeur — c’est ce qui rend le compromis crédible ensuite. -->
 
 ---
 
-# Contrôle — État récurrent fixe
+# Pourquoi / à quel prix — État récurrent fixe
 
-> L’état fixe de 1 Mio ne bouge pas entre 4 096 et 524 288 tokens. Quelle quantité, elle, se dégrade sur cet intervalle, et à quel moment le remarqueriez-vous dans une sortie ?
+Un budget constant et dérisoire — 16 000 fois moins que le cache à 131 072 tokens. Le prix, connu des sessions 13-16 : compression et interférence — le rappel n’est plus exact et se dégrade avec la longueur, même si la mémoire, elle, ne bouge pas.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : L’état fixe de 1 Mio ne bouge pas entre 4 096 et 524 288 tokens. Quelle quantité, elle, se dégrade sur cet intervalle, et à quel moment le remarqueriez-vous dans une sortie ?
+
+<!-- Notes formateur: Réponse : la qualité du rappel se dégrade (interférence accumulée), pas la mémoire ; on le remarque quand une lecture ancienne revient mélangée — d’où un test de rappel contrôlé, pas un moniteur de RAM. Erreur attendue : « rien ne se dégrade puisque la taille est constante ». -->
 
 ---
 
-# 3. MLA
+# Le problème — MLA
 
-Multi-head Latent Attention compresse les informations K/V de chaque token dans une représentation latente, puis reconstruit les projections utiles. Le cache reste par token, mais plus étroit.
+Entre 16 Gio exacts et 1 Mio approximatif, l’écart est brutal. Existe-t-il un milieu : garder une entrée PAR token — la fidélité structurée — mais payer moins par entrée ?
+
+<!-- Notes formateur: Question d’accroche : « peut-on payer moins par token sans renoncer au par-token ? ». Laisser la salle formuler l’espace du compromis — fidélité structurée contre coefficient — avant de prononcer « MLA ». -->
+
+---
+
+# L’idée — MLA
+
+Multi-head Latent Attention compresse chaque token en un vecteur latent c_t (512 valeurs) — la seule chose mise en cache — puis reconstruit K et V via W_UK et W_UV au moment de lire. Largeur ÷ 4 ⇒ 32 Kio/token, 4 Gio à 131 072 tokens.
 
 <!-- Notes formateur: Faire tracer la flèche du schéma au feutre : qu’est-ce qui est stocké, qu’est-ce qui est recalculé ? Tant que la salle n’a pas désigné c_t seul, ne pas avancer. -->
 
 ---
 
-# Contrôle — MLA
+# Pourquoi / à quel prix — MLA
 
-> MLA met en cache c_t (512 valeurs) et reconstruit K_t et V_t via W_UK et W_UV. Quel coût déplace-t-on de la mémoire vers le calcul, et à quel pas — préfill ou décodage ?
+Le cache garde sa structure par token et la facture est divisée par 4. Le prix : une reconstruction à chaque lecture — de la mémoire troquée contre du calcul, surtout au décodage — et la croissance reste O(n) : le gain est un coefficient, pas un changement d’asymptote.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : MLA met en cache c_t (512 valeurs) et reconstruit K_t et V_t via W_UK et W_UV. Quel coût déplace-t-on de la mémoire vers le calcul, et à quel pas — préfill ou décodage ?
+
+<!-- Notes formateur: Réponse : on déplace de la mémoire (cache 4× plus étroit) vers du calcul (reconstruction via W_UK/W_UV à chaque lecture) ; le surcoût pèse surtout au décodage, où chaque nouveau token relit tout le cache. Erreur attendue : « au préfill » — le préfill est déjà dominé par le calcul. -->
 
 ---
 
-# 4. Factorisation bas rang
+# Le problème — Factorisation bas rang
 
-Une grande projection peut être factorisée via un goulot d’étranglement r. Le coût diminue si r est bien inférieur aux dimensions originales.
+La compression de MLA repose sur une question d’algèbre pure : quand remplacer une grande matrice W par un produit de deux petites fait-il vraiment économiser ? Mal choisi, le goulot r ne gagne rien du tout.
+
+<!-- Notes formateur: Écrire 16 777 216 au tableau et demander : « couper W en deux matrices, ça gagne toujours ? ». Faire voter oui/non ; le vote prépare la découverte du seuil r = 2048 dans le beat. -->
+
+---
+
+# L’idée — Factorisation bas rang
+
+W (d×m) ≈ A(d×r)·B(r×m) coûte r(d+m) paramètres au lieu de d·m. Pour 4096×4096 : r=512 divise par 4 ; r=2048 donne 16 777 216 — exactement le coût d’origine. Le seuil d’équilibre est r = d·m/(d+m) = 2048 ici.
 
 `W≈AB, A∈R^{d×r}, B∈R^{r×m}`
 
@@ -114,55 +142,119 @@ Une grande projection peut être factorisée via un goulot d’étranglement r. 
 
 ---
 
-# Contrôle — Factorisation bas rang
+# Pourquoi / à quel prix — Factorisation bas rang
 
-> Pour W ∈ R^{4096×4096}, r=512 divise les paramètres par 4 mais r=2048 n’économise rien. Retrouvez le seuil r = d·m/(d+m) et expliquez pourquoi il vaut exactement 2048 ici.
+Sous le seuil, l’économie est réelle et le calcul plus rapide. Le prix : la capacité de la projection est plafonnée au rang r — toute transformation qui exigerait un rang supérieur est structurellement hors de portée, quel que soit l’entraînement.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : Pour W ∈ R^{4096×4096}, r=512 divise les paramètres par 4 mais r=2048 n’économise rien. Retrouvez le seuil r = d·m/(d+m) et expliquez pourquoi il vaut exactement 2048 ici.
+
+<!-- Notes formateur: Réponse : coût factorisé r(d+m) < d·m ⇔ r < d·m/(d+m) ; avec d = m = 4096, r* = 4096/2 = 2048, et à r = 2048 l’égalité est exacte : zéro gain. Erreur attendue : croire le seuil à d/2 « par hasard » — faire refaire avec d = 4096, m = 1024 (r* ≈ 819). -->
 
 ---
 
-# 5. MLA n’est pas mémoire fixe
+# Support visuel — Factorisation bas rang
 
-MLA compresse chaque entrée du cache; il ne fusionne pas nécessairement tous les tokens dans un seul état. La longueur continue donc de compter.
+```text
+W : 4096 × 4096 = 16 777 216 paramètres
+
+r =  512 : 4096·512 + 512·4096   =  4 194 304   ✅ ÷ 4
+r = 1024 : 4096·1024 + 1024·4096 =  8 388 608   ✅ ÷ 2
+r = 2048 : 4096·2048 + 2048·4096 = 16 777 216   ❌ = W entier
+
+seuil : r* = d·m/(d+m) = 4096·4096/8192 = 2048
+au-delà du goulot d’équilibre, la « compression » coûte plus cher
+```
+
+<!-- Notes formateur: Faire calculer la ligne r = 1024 par la salle avant de l’afficher, puis demander r* pour d = 4096, m = 1024 (≈ 819) : le seuil dépend des DEUX dimensions, pas d’une règle « moitié ». -->
+
+---
+
+# Le problème — MLA n’est pas mémoire fixe
+
+Deux annonces se ressemblent : « cache compressé 4× » et « mémoire constante ». Une équipe budgète 4 Gio « pour toujours » avec MLA — et découvre 16 Gio à 524 288 tokens. Où est passée la promesse ?
+
+<!-- Notes formateur: Relire les deux annonces côte à côte : « cache compressé 4× » et « mémoire constante ». Demander qui budgète quoi à 524 288 tokens — les erreurs de budget récoltées sont le contenu du beat. -->
+
+---
+
+# L’idée — MLA n’est pas mémoire fixe
+
+Il n’y en avait pas : MLA compresse chaque entrée, il ne fusionne pas les tokens. Une entrée par token ⇒ croissance linéaire à coefficient réduit. Seul un état récurrent fusionne le passé en un objet de taille fixe.
 
 <!-- Notes formateur: Provoquer explicitement l’erreur : demander un vote à main levée sur « MLA est-il à mémoire fixe ? » avant de montrer les 4 Gio → 16 Gio. Le vote rend la correction mémorable. -->
 
 ---
 
-# Contrôle — MLA n’est pas mémoire fixe
+# Pourquoi / à quel prix — MLA n’est pas mémoire fixe
 
-> Passer de 131 072 à 524 288 tokens ramène MLA à 16 Gio, soit le budget du cache standard de départ. Quel type de gain la compression par token offre-t-elle donc — constant ou asymptotique ?
+Distinguer les deux évite l’erreur de capacité en production : MLA borne le coefficient, l’état borne la croissance. Le prix de la confusion se lit dans la trace : le gain ×4 de MLA est ravalé par ×4 tokens — la longueur continue de commander.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : Passer de 131 072 à 524 288 tokens ramène MLA à 16 Gio, soit le budget du cache standard de départ. Quel type de gain la compression par token offre-t-elle donc — constant ou asymptotique ?
+
+<!-- Notes formateur: Réponse : un gain constant — un facteur ÷4 sur une croissance qui reste linéaire ; l’ordre O(n) est inchangé. Erreur attendue : « asymptotique, puisque 4× moins à toute longueur » — c’est précisément la définition d’un gain constant. Renvoyer au support visuel : deux droites, coefficients différents. -->
 
 ---
 
-# 6. Bas rang n’est pas LoRA
+# Support visuel — MLA n’est pas mémoire fixe
 
-LoRA ajoute des matrices bas rang entraînables pour adapter des poids souvent gelés. Une factorisation architecturale fait partie du chemin normal du modèle.
+```text
+                 4 096 t     131 072 t     524 288 t
+cache standard   512 Mio     16 Gio        64 Gio      droite, 128 Kio/t
+MLA (c ÷ 4)      128 Mio      4 Gio        16 Gio      droite, 32 Kio/t
+état fixe          1 Mio      1 Mio         1 Mio      plate
+                              ▲
+     MLA à 524 288 t = cache standard à 131 072 t :
+     un coefficient se rattrape, une pente ne se rattrape pas
+```
+
+<!-- Notes formateur: Faire lire la table en diagonale : la case MLA à 524 288 égale la case standard à 131 072. Demander ensuite : « quelle ligne changerait si on passait c ÷ 8 ? » — seules les deux droites bougent, jamais la plate. -->
+
+---
+
+# Le problème — Bas rang n’est pas LoRA
+
+Même formule W ≈ AB dans deux contextes : la factorisation architecturale de MLA et l’adaptation LoRA. Un lecteur pressé conclut « MLA, c’est du LoRA intégré » — et propose de « retirer l’adaptateur » d’un modèle qui n’en a pas.
+
+<!-- Notes formateur: Afficher W ≈ AB seul, sans contexte, et demander : « architecture ou adaptation ? ». L’impossibilité de répondre sans contexte EST la leçon du beat — la formuler explicitement à la fin. -->
+
+---
+
+# L’idée — Bas rang n’est pas LoRA
+
+Rôles opposés : dans MLA, A et B SONT le chemin normal, entraînés depuis zéro, inamovibles. LoRA ajoute un delta bas rang À CÔTÉ de poids gelés, pour adapter après coup — fusionnable ou désactivable à volonté.
 
 <!-- Notes formateur: Écrire W ≈ AB une seule fois au tableau et faire annoter deux colonnes : « entraîné depuis zéro / greffé sur gelé », « inamovible / fusionnable ». La même algèbre, deux colonnes : c’est tout le message. -->
 
 ---
 
-# Contrôle — Bas rang n’est pas LoRA
+# Pourquoi / à quel prix — Bas rang n’est pas LoRA
 
-> W_DKV et W_UK sont dans le chemin avant du modèle et entraînés avec lui ; une adaptation LoRA ajoute A et B à côté de poids gelés. Sur les deux, laquelle peut être retirée après coup sans casser le modèle ?
+Le discernement évite des décisions absurdes — geler « l’adaptateur » de MLA, ou croire LoRA indispensable à l’inférence. Le prix : une vigilance permanente ; la même algèbre sert des architectures et des procédés d’adaptation, et seul le contexte décide du sens.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+> Contrôle : W_DKV et W_UK sont dans le chemin avant du modèle et entraînés avec lui ; une adaptation LoRA ajoute A et B à côté de poids gelés. Sur les deux, laquelle peut être retirée après coup sans casser le modèle ?
+
+<!-- Notes formateur: Réponse : l’adaptation LoRA est retirable — un delta posé à côté de poids gelés ; W_DKV et W_UK sont le chemin avant du modèle, les retirer le casse. Erreur attendue : confondre « LoRA peut être fusionné » (choix) avec « LoRA est indispensable » (faux), et l’inverse pour MLA. -->
 
 ---
 
-# Cas guidé — données
+# Support visuel — Bas rang n’est pas LoRA
 
-Avec 32 couches, 8 têtes KV, d_head=128, BF16 et 4 096 tokens, le cache brut simplifié vaut 4 096×32×2×8×128×2 octets = 536 870 912 octets = 512 Mio (0,5 Gio). Diviser la largeur latente par quatre réduit le terme par token, pas sa croissance linéaire.
+```text
+même algèbre W ≈ A·B       MLA (architecture)     LoRA (adaptation)
 
-<!-- Notes formateur: Masquer le résultat final. Faire annoncer le signe, la forme et l’ordre de grandeur avant chaque opération. -->
+entraîné…                  depuis zéro            après coup
+à côté de…                 rien : c’est W         poids gelés
+retirable ?                jamais                 fusion ou retrait
+objectif                   cache plus étroit      spécialiser à bas coût
+```
+
+<!-- Notes formateur: Masquer les en-têtes de colonnes et faire deviner, ligne par ligne, de quel côté chaque case appartient. Les hésitations sur « retirable ? » sont le vrai diagnostic de compréhension. -->
 
 ---
 
 # Cas guidé — trace complète
+
+Avec 32 couches, 8 têtes KV, d_head=128, BF16 et 4 096 tokens, le cache brut simplifié vaut 4 096×32×2×8×128×2 octets = 536 870 912 octets = 512 Mio (0,5 Gio). Diviser la largeur latente par quatre réduit le terme par token, pas sa croissance linéaire.
 
 ```text
 CONFIG : couches=32, têtes_KV=8, d_head=128, BF16 (2 o/valeur)
@@ -216,61 +308,48 @@ CONTRÔLE D’UNITÉS : 512 Mio ≠ 512 Mo. 1 Gio = 1 024 Mio = 2³⁰ o.
 
 ---
 
-# Erreur fréquente 1
+# Erreurs fréquentes
 
 > « MLA transforme le cache en mémoire de taille fixe. »
 
 MLA compresse chaque entrée du cache, il ne fusionne pas les tokens. Le cache reste une entrée par token : 4 Gio à 131 072 tokens, 16 Gio à 524 288. Seul un état récurrent (1 Mio ici) est réellement indépendant de la longueur.
 
-<!-- Notes formateur: Faire produire le contre-exemple minimal par le groupe avant de donner la correction. -->
-
----
-
-# Erreur fréquente 2
-
 > « La factorisation bas rang du modèle, c’est du LoRA intégré. »
 
 Même algèbre (W ≈ AB), rôles opposés. Ici A et B sont le chemin normal du modèle, entraînés depuis zéro et jamais retirables. LoRA ajoute un delta bas rang entraînable à côté de poids gelés, pour adapter après coup et se fusionner ou se désactiver à volonté.
 
-<!-- Notes formateur: Faire produire le contre-exemple minimal par le groupe avant de donner la correction. -->
+<!-- Notes formateur: Pour chaque affirmation, faire produire le contre-exemple minimal par le groupe avant de donner la correction. -->
 
 ---
 
-# Frontière de validité
+# Frontière, preuve et sources
 
 Les formules simplifiées omettent alignement, quantification, buffers et détails de partage. Elles servent à comparer des tendances, pas à promettre une empreinte réelle.
 
-<!-- Notes formateur: La limite n’est pas une note de bas de page : elle définit les cas où le mécanisme ne suffit plus. -->
+**Statut de preuve :** Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.
 
----
-
-# Statut de preuve
-
-Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.
+- Dossier de cours bilingue fourni par le propriétaire, chapitre 13.
+- DeepSeek-AI, “DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model” (introduces Multi-head Latent Attention), arXiv:2405.04434 (2024).
+- Hu et al., “LoRA: Low-Rank Adaptation of Large Language Models”, ICLR (2022).
+- Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
 <!-- Notes formateur: Séparer mécanisme vérifiable, choix d’implémentation rapporté et résultat expérimental. La précision de la preuve doit suivre celle de l’affirmation. -->
 
 ---
 
-# Sources à vérifier
-
-- Dossier de cours bilingue fourni par le propriétaire, chapitre 13.
-- Vaswani et al., Attention Is All You Need (2017).
-- Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
-
-<!-- Notes formateur: Attribuer chaque choix de produit au dossier fourni et conserver le statut rapporté tant qu’aucune source primaire indépendante ne le confirme. -->
-
----
-
 # Défi de transfert
 
-Changer une hypothèse. Comparer une référence. Définir une métrique et un seuil de retour arrière.
+Choisissez UNE hypothèse de la trace — d_head, largeur latente c, ou longueur servie — et modifiez-la d’un facteur 2.
 
-<!-- Notes formateur: MLA compresse chaque entrée du cache; il ne fusionne pas nécessairement tous les tokens dans un seul état. La longueur continue donc de compter. LoRA ajoute des matrices bas rang entraînables pour adapter des poids souvent gelés. Une factorisation architecturale fait partie du chemin normal du modèle. -->
+1. Pré-enregistrez l’effet attendu sur le coût par token ET sur la mémoire à 131 072 tokens.
+2. Recalculez les deux chiffres et comparez à votre prédiction.
+3. Laquelle des trois modifications changerait aussi la qualité, et pourquoi les deux autres pas directement ?
+
+<!-- Notes formateur: Réponses : d_head ×2 → 256 Kio/token et 32 Gio (qualité potentiellement touchée : têtes plus larges) ; c ÷2 → 16 Kio/token et 2 Gio (qualité touchée : reconstruction plus contrainte) ; longueur ÷2 → coût par token INCHANGÉ, mémoire 8 Gio (qualité touchée seulement si le contenu utile dépasse la fenêtre). Erreur à récolter : « diviser la longueur divise le coût par token ». Vérifier que chaque binôme a pré-enregistré avant de calculer. 10 minutes. -->
 
 ---
 
-# Synthèse
+# Synthèse et ticket de sortie
 
 - Cache KV standard
 - État récurrent fixe
@@ -279,12 +358,6 @@ Changer une hypothèse. Comparer une référence. Définir une métrique et un s
 - MLA n’est pas mémoire fixe
 - Bas rang n’est pas LoRA
 
-<!-- Notes formateur: Faire reconstruire la chaîne sans regarder les slides. Réouvrir uniquement le premier point de rupture. -->
+**Ticket : mécanisme · trace · observation · frontière · preuve · prochaine expérience**
 
----
-
-# Ticket de sortie
-
-**Mécanisme · trace · observation · frontière · preuve · prochaine expérience**
-
-<!-- Notes formateur: Six lignes maximum. Comparer à la prédiction initiale et nommer ce qui a réellement changé. Citer une trace conservée qui permet à un pair de vérifier la conclusion. -->
+<!-- Notes formateur: Faire reconstruire la chaîne sans regarder les slides, puis remplir le ticket en six lignes maximum. Comparer à la prédiction initiale du premier slide et nommer ce qui a réellement changé. -->

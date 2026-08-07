@@ -7,7 +7,7 @@ Solve the worked-case variant: Double context length from 4,096 to 8,192 tokens 
 - A. With 32 layers, 8 KV heads, d_head=128, BF16, and 4,096 tokens, simplified raw cache is 4,096×32×2×8×128×2 bytes = 536,870,912 bytes = 512 MiB (0.5 GiB). Quartering latent width reduces the per-token term, not linear growth.
 - B. Cache grows from 536,870,912 bytes (512 MiB) to 1,073,741,824 bytes (1 GiB). Growth is linear in token count; MLA or recurrent state can reduce different dimensions but also changes fidelity or retrieval behavior.
 - C. Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint.
-- D. A matrix state summarizes the past in size independent of token count. It pays for stability with compression and interference.
+- D. The state S — 32 layers × 128 × 128 × BF16 = 1 MiB — summarizes the whole past: 4,096 or 524,288 tokens, still 1 MiB. Growth disappears; this is where the previous sessions’ memories were heading.
 
 **Answer: B.** Cache grows from 536,870,912 bytes (512 MiB) to 1,073,741,824 bytes (1 GiB). Growth is linear in token count; MLA or recurrent state can reduce different dimensions but also changes fidelity or retrieval behavior. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 

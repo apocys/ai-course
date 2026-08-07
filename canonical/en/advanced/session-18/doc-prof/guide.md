@@ -117,9 +117,9 @@ Do not reveal the result at once. Ask learners to predict the next operation, it
 
 | # | Observable misconception | Grounded correction | Probe |
 |---|---|---|---|
-| 1 | “Standard KV cache guarantees the outcome without assumptions or measurement.” | Each past token retains keys and values per layer. Retrieval is faithful to stored representations, but memory grows with sequence length. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 2 | “Fixed recurrent state guarantees the outcome without assumptions or measurement.” | A matrix state summarizes the past in size independent of token count. It pays for stability with compression and interference. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 3 | “MLA guarantees the outcome without assumptions or measurement.” | Multi-head Latent Attention compresses each token’s K/V information into a latent representation, then reconstructs useful projections. Cache remains per-token but narrower. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 1 | “Standard KV cache guarantees the outcome without assumptions or measurement.” | The cache keeps every past token’s keys and values, per layer: bytes ≈ tokens × layers × 2 × heads × d_head × bytes. Reads are faithful — exact attention over the whole past — and the arithmetic can be redone factor by factor, no calculator. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “Fixed recurrent state guarantees the outcome without assumptions or measurement.” | The state S — 32 layers × 128 × 128 × BF16 = 1 MiB — summarizes the whole past: 4,096 or 524,288 tokens, still 1 MiB. Growth disappears; this is where the previous sessions’ memories were heading. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “MLA guarantees the outcome without assumptions or measurement.” | Multi-head Latent Attention compresses each token into a latent vector c_t (512 values) — the only thing cached — then reconstructs K and V through W_UK and W_UV at read time. Width ÷ 4 ⇒ 32 KiB/token, 4 GiB at 131,072 tokens. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
 > **Boundary to maintain:** Simplified formulas omit alignment, quantization, buffers, and sharing details. They compare trends, not promise real footprint.
 
@@ -162,7 +162,8 @@ Follow-up closes only when the new artifact shows the causal chain, check, and b
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 13.
-- Vaswani et al., Attention Is All You Need (2017).
+- DeepSeek-AI, “DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model” (introduces Multi-head Latent Attention), arXiv:2405.04434 (2024).
+- Hu et al., “LoRA: Low-Rank Adaptation of Large Language Models”, ICLR (2022).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.

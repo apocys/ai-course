@@ -149,19 +149,19 @@
 <tr>
 <td>1</td>
 <td>“Standard KV cache guarantees the outcome without assumptions or measurement.”</td>
-<td>Each past token retains keys and values per layer. Retrieval is faithful to stored representations, but memory grows with sequence length.</td>
+<td>The cache keeps every past token’s keys and values, per layer: bytes ≈ tokens × layers × 2 × heads × d_head × bytes. Reads are faithful — exact attention over the whole past — and the arithmetic can be redone factor by factor, no calculator.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>“Fixed recurrent state guarantees the outcome without assumptions or measurement.”</td>
-<td>A matrix state summarizes the past in size independent of token count. It pays for stability with compression and interference.</td>
+<td>The state S — 32 layers × 128 × 128 × BF16 = 1 MiB — summarizes the whole past: 4,096 or 524,288 tokens, still 1 MiB. Growth disappears; this is where the previous sessions’ memories were heading.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>“MLA guarantees the outcome without assumptions or measurement.”</td>
-<td>Multi-head Latent Attention compresses each token’s K/V information into a latent representation, then reconstructs useful projections. Cache remains per-token but narrower.</td>
+<td>Multi-head Latent Attention compresses each token into a latent vector c_t (512 values) — the only thing cached — then reconstructs K and V through W_UK and W_UV at read time. Width ÷ 4 ⇒ 32 KiB/token, 4 GiB at 131,072 tokens.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 </tbody>
@@ -220,7 +220,8 @@
 <h2>Sources and evidence boundary</h2>
 <ul>
 <li>Owner-supplied bilingual course packet, Chapter 13.</li>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>DeepSeek-AI, “DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model” (introduces Multi-head Latent Attention), arXiv:2405.04434 (2024).</li>
+<li>Hu et al., “LoRA: Low-Rank Adaptation of Large Language Models”, ICLR (2022).</li>
 <li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
 </ul>
 <blockquote>
