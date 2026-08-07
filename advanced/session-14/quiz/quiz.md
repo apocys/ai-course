@@ -57,11 +57,11 @@ Quel verdict respecte la frontière de validité de cette session ?
 Quelle preuve répond le mieux au statut annoncé pour « DeltaNet : corriger la mémoire » ?
 
 - A. La route charge sans erreur.
-- B. Mécanismes établis; les simplifications numériques sont pédagogiques.
+- B. Mécanismes établis ; les simplifications numériques sont pédagogiques.
 - C. Tous les apprenants ont ouvert le fichier.
 - D. Le même résultat est supposé sur tout matériel.
 
-**Réponse: B.** Mécanismes établis; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
+**Réponse: B.** Mécanismes établis ; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 

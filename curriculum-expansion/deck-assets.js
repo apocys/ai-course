@@ -1588,11 +1588,11 @@ assets['advanced-15'] = {
 
 assets['advanced-16'] = {
   "diagram": {
-    "fr": "état hérité   S_{t−1} = [[2,3],\n                            [5,1]]\n      │\n      ▼\n┌──────────────────────────┐   α_t = 0,8   ① DÉCROISSANCE\n│  S′ = α_t · S_{t−1}      │   (porte, dépend du token)\n└──────────────────────────┘\n      │   S′ = [[1,6 ; 2,4],\n      ▼         [4,0 ; 0,8]]\n┌──────────────────────────┐   v̂ = S′ᵀk = [1,6 ; 2,4]\n│  ② LIRE / COMPARER       │   e  = v − v̂ = [7,4 ; 6,6]\n└──────────────────────────┘   (k=[1,0], v=[9,9])\n      │\n      ▼\n┌──────────────────────────┐   β_t = 0,5   ③ PORTE D’ÉCRITURE\n│  S_t = S′ + β_t k eᵀ     │   0 → ignorer, 1 → corriger à fond\n└──────────────────────────┘\n      │\n      ▼   S_t = [[5,3 ; 5,7],\n              [4,0 ; 0,8]]     demi-vie à α=0,8 ≈ 3,1 tokens\nDEUX PORTES INDÉPENDANTES : α = ce que je garde, β = ce que j’inscris",
+    "fr": "état hérité   S_{t−1} = [[2 ; 3],\n                            [5 ; 1]]\n      │\n      ▼\n┌──────────────────────────┐   α_t = 0,8   ① DÉCROISSANCE\n│  S′ = α_t · S_{t−1}      │   (porte, dépend du token)\n└──────────────────────────┘\n      │   S′ = [[1,6 ; 2,4],\n      ▼         [4,0 ; 0,8]]\n┌──────────────────────────┐   v̂ = S′ᵀk = [1,6 ; 2,4]\n│  ② LIRE / COMPARER       │   e  = v − v̂ = [7,4 ; 6,6]\n└──────────────────────────┘   (k=[1,0], v=[9,9])\n      │\n      ▼\n┌──────────────────────────┐   β_t = 0,5   ③ PORTE D’ÉCRITURE\n│  S_t = S′ + β_t k eᵀ     │   0 → ignorer, 1 → corriger à fond\n└──────────────────────────┘\n      │\n      ▼   S_t = [[5,3 ; 5,7],\n              [4,0 ; 0,8]]     demi-vie à α=0,8 ≈ 3,1 tokens\nDEUX PORTES INDÉPENDANTES : α = ce que je garde, β = ce que j’inscris",
     "en": "inherited state   S_{t−1} = [[2,3],\n                                [5,1]]\n      │\n      ▼\n┌──────────────────────────┐   α_t = 0.8   ① DECAY\n│  S′ = α_t · S_{t−1}      │   (gate, token-dependent)\n└──────────────────────────┘\n      │   S′ = [[1.6, 2.4],\n      ▼         [4.0, 0.8]]\n┌──────────────────────────┐   v̂ = S′ᵀk = [1.6, 2.4]\n│  ② READ / COMPARE        │   e  = v − v̂ = [7.4, 6.6]\n└──────────────────────────┘   (k=[1,0], v=[9,9])\n      │\n      ▼\n┌──────────────────────────┐   β_t = 0.5   ③ WRITE GATE\n│  S_t = S′ + β_t k eᵀ     │   0 → ignore, 1 → correct fully\n└──────────────────────────┘\n      │\n      ▼   S_t = [[5.3, 5.7],\n              [4.0, 0.8]]      half-life at α=0.8 ≈ 3.1 tokens\nTWO INDEPENDENT GATES: α = what I keep, β = what I write"
   },
   "trace": {
-    "fr": "S₀ = [[2,3],[5,1]]   (état hérité des séances 13-14)\n\n── A. Décroissance seule, α = 0,8, aucune écriture ────────────────\n  t+1 : S = 0,8·S₀        = [[1,60 ; 2,40],[4,00 ; 0,80]]\n  t+2 : S = 0,8·S        = [[1,28 ; 1,92],[3,20 ; 0,64]]\n  la trace de valeur 1 suit 1 → 0,80 → 0,64 → 0,512 …\n  demi-vie : ln(0,5)/ln(0,8) = 3,106 → ≈ 3,1 tokens   ✅ borne mesurable\n\n── B. Décroissance PUIS correction, α=0,8 β=0,5, k=[1,0] v=[9,9] ──\n  S′  = [[1,60 ; 2,40],[4,00 ; 0,80]]\n  v̂   = S′ᵀk = [1,60 ; 2,40]\n  e   = [9−1,60 ; 9−2,40] = [7,40 ; 6,60]\n  β k eᵀ = [[3,70 ; 3,30],[0 ; 0]]\n  S₁  = [[5,30 ; 5,70],[4,00 ; 0,80]]\n  lecture q=[1,0] → [5,30 ; 5,70]   ❌ pas [9,9]\n  erreur résiduelle = [3,70 ; 3,30] = exactement (1−β)·e   ✅ prévisible\n  ligne 2 : jamais écrite, mais décrue de 0,8 → l’oubli, lui, est GLOBAL\n\n── C. ❌ Porte non bornée, α = 1,05 ────────────────────────────────\n  1,05⁴⁰ ≈ 7,0   ;   1,05¹⁰⁰ ≈ 131,5\n  sans écriture, l’état diverge : le bornage de α dans [0,1] n’est pas\n  cosmétique, c’est ce qui rend la récurrence stable sur 100 000 tokens\n\n── D. ❌ Ordre inversé : corriger PUIS décroître ───────────────────\n  S = 0,8·([[2,3],[5,1]] + 0,5·k(v−S₀ᵀk)ᵀ) = 0,8·[[5,5 ; 6,0],[5,1]]\n    = [[4,40 ; 4,80],[4,00 ; 0,80]]  ≠  [[5,30 ; 5,70],[4,00 ; 0,80]]\n  la correction fraîche subit un oubli qu’elle n’a pas vécu : même\n  formule, autre modèle. L’ordre est une décision d’architecture.\n\nCONTRÔLE D’UNITÉS : α et β sont des scalaires SANS unité ; e est dans\nl’unité de v ; α·S et βk eᵀ sont donc homogènes à S. Un α négatif ferait\nosciller le signe de la mémoire — d’où la borne, pas seulement |α|≤1.",
+    "fr": "S₀ = [[2 ; 3],[5 ; 1]]   (état hérité des séances 13-14)\n\n── A. Décroissance seule, α = 0,8, aucune écriture ────────────────\n  t+1 : S = 0,8·S₀        = [[1,60 ; 2,40],[4,00 ; 0,80]]\n  t+2 : S = 0,8·S        = [[1,28 ; 1,92],[3,20 ; 0,64]]\n  la trace de valeur 1 suit 1 → 0,80 → 0,64 → 0,512 …\n  demi-vie : ln(0,5)/ln(0,8) = 3,106 → ≈ 3,1 tokens   ✅ borne mesurable\n\n── B. Décroissance PUIS correction, α=0,8 β=0,5, k=[1,0] v=[9,9] ──\n  S′  = [[1,60 ; 2,40],[4,00 ; 0,80]]\n  v̂   = S′ᵀk = [1,60 ; 2,40]\n  e   = [9−1,60 ; 9−2,40] = [7,40 ; 6,60]\n  β k eᵀ = [[3,70 ; 3,30],[0 ; 0]]\n  S₁  = [[5,30 ; 5,70],[4,00 ; 0,80]]\n  lecture q=[1,0] → [5,30 ; 5,70]   ❌ pas [9,9]\n  erreur résiduelle = [3,70 ; 3,30] = exactement (1−β)·e   ✅ prévisible\n  ligne 2 : jamais écrite, mais décrue de 0,8 → l’oubli, lui, est GLOBAL\n\n── C. ❌ Porte non bornée, α = 1,05 ────────────────────────────────\n  1,05⁴⁰ ≈ 7,0   ;   1,05¹⁰⁰ ≈ 131,5\n  sans écriture, l’état diverge : le bornage de α dans [0,1] n’est pas\n  cosmétique, c’est ce qui rend la récurrence stable sur 100 000 tokens\n\n── D. ❌ Ordre inversé : corriger PUIS décroître ───────────────────\n  S = 0,8·([[2 ; 3],[5 ; 1]] + 0,5·k(v−S₀ᵀk)ᵀ) = 0,8·[[5,5 ; 6,0],[5 ; 1]]\n    = [[4,40 ; 4,80],[4,00 ; 0,80]]  ≠  [[5,30 ; 5,70],[4,00 ; 0,80]]\n  la correction fraîche subit un oubli qu’elle n’a pas vécu : même\n  formule, autre modèle. L’ordre est une décision d’architecture.\n\nCONTRÔLE D’UNITÉS : α et β sont des scalaires SANS unité ; e est dans\nl’unité de v ; α·S et βk eᵀ sont donc homogènes à S. Un α négatif ferait\nosciller le signe de la mémoire — d’où la borne, pas seulement |α|≤1.",
     "en": "S₀ = [[2,3],[5,1]]   (state inherited from sessions 13-14)\n\n── A. Decay only, α = 0.8, no write ───────────────────────────────\n  t+1 : S = 0.8·S₀        = [[1.60, 2.40],[4.00, 0.80]]\n  t+2 : S = 0.8·S         = [[1.28, 1.92],[3.20, 0.64]]\n  a trace of value 1 follows 1 → 0.80 → 0.64 → 0.512 …\n  half-life: ln(0.5)/ln(0.8) = 3.106 → ≈ 3.1 tokens   ✅ measurable bound\n\n── B. Decay THEN correction, α=0.8 β=0.5, k=[1,0] v=[9,9] ─────────\n  S′  = [[1.60, 2.40],[4.00, 0.80]]\n  v̂   = S′ᵀk = [1.60, 2.40]\n  e   = [9−1.60, 9−2.40] = [7.40, 6.60]\n  β k eᵀ = [[3.70, 3.30],[0, 0]]\n  S₁  = [[5.30, 5.70],[4.00, 0.80]]\n  read q=[1,0] → [5.30, 5.70]   ❌ not [9,9]\n  residual error = [3.70, 3.30] = exactly (1−β)·e   ✅ predictable\n  row 2: never written, yet decayed by 0.8 → forgetting is GLOBAL\n\n── C. ❌ Unbounded gate, α = 1.05 ──────────────────────────────────\n  1.05⁴⁰ ≈ 7.0   ;   1.05¹⁰⁰ ≈ 131.5\n  with no write at all the state diverges: bounding α to [0,1] is not\n  cosmetic, it is what keeps the recurrence stable over 100,000 tokens\n\n── D. ❌ Reversed order: correct THEN decay ────────────────────────\n  S = 0.8·([[2,3],[5,1]] + 0.5·k(v−S₀ᵀk)ᵀ) = 0.8·[[5.5, 6.0],[5,1]]\n    = [[4.40, 4.80],[4.00, 0.80]]  ≠  [[5.30, 5.70],[4.00, 0.80]]\n  the fresh correction suffers a decay it never lived through: same\n  formula, different model. Ordering is an architectural decision.\n\nUNIT CHECK: α and β are UNITLESS scalars; e carries the units of v;\nso α·S and βk eᵀ are both homogeneous with S. A negative α would flip\nthe sign of memory each step — hence the bound, not merely |α|≤1."
   },
   "table": {
@@ -1673,16 +1673,16 @@ assets['advanced-16'] = {
       "en": "On the decayed state S′ = [[1.6, 2.4],[4, 0.8]] with e = [7.4, 6.6], give S for β=0 then β=1. Which kind of token in the text would justify each of those two settings?"
     },
     {
-      "fr": "Comparez les cas B et D de la trace : [[5,30 ; 5,70]] contre [[4,40 ; 4,80]]. Un seul détail change — lequel ? Pourquoi un rapport qui écrit « S = αS + βk eᵀ » sans préciser l’ordre est-il irreproductible ?",
-      "en": "Compare cases B and D of the trace: [[5.30, 5.70]] versus [[4.40, 4.80]]. Only one detail changed — which? Why is a report writing “S = αS + βk eᵀ” without stating the order irreproducible?"
+      "fr": "Deux implémentations partent de S₀ = [[2 ; 3],[5 ; 1]] avec α=0,8, β=0,5, k=[1,0], v=[9,9]. L’une décroît puis corrige : [[5,30 ; 5,70],[4,00 ; 0,80]]. L’autre corrige puis décroît : [[4,40 ; 4,80],[4,00 ; 0,80]]. Un seul détail change — lequel ? Pourquoi un rapport qui écrit « S = αS + βk eᵀ » sans préciser l’ordre est-il irreproductible ?",
+      "en": "Two implementations start from S₀ = [[2,3],[5,1]] with α=0.8, β=0.5, k=[1,0], v=[9,9]. One decays then corrects: [[5.30, 5.70],[4.00, 0.80]]. The other corrects then decays: [[4.40, 4.80],[4.00, 0.80]]. Only one detail changed — which? Why is a report writing “S = αS + βk eᵀ” without stating the order irreproducible?"
     },
     {
-      "fr": "La taille de S reste 2×2 dans toute la trace. Qu’est-ce qui a changé entre α=0,99 et α=0,80 si ce n’est pas la capacité physique ? Reformulez « contexte de 1 M de tokens » en une phrase avec une demi-vie.",
-      "en": "The size of S stays 2×2 throughout the trace. What changed between α=0.99 and α=0.80 if not physical capacity? Restate “1 M token context” as one sentence containing a half-life."
+      "fr": "La taille de S reste 2×2 dans toute la séance. À α=0,99, la demi-vie d’une trace vaut ≈ 69 tokens ; à α=0,80, ≈ 3,1. Qu’est-ce qui a changé si ce n’est pas la capacité physique ? Reformulez « contexte de 1 M de tokens » en une phrase contenant une demi-vie.",
+      "en": "The size of S stays 2×2 throughout the session. At α=0.99 a trace’s half-life is ≈ 69 tokens; at α=0.80, ≈ 3.1. What changed if not physical capacity? Restate “1 M token context” as one sentence containing a half-life."
     },
     {
-      "fr": "Mamba et Gated DeltaNet ont tous deux un état récurrent et des contrôles dépendants de l’entrée. Nommez une chose que fait le pas B (v̂ = S′ᵀk, e = v − v̂) et que « état récurrent + porte » ne suffit pas à décrire.",
-      "en": "Mamba and Gated DeltaNet both keep recurrent state with input-dependent controls. Name one thing step B does (v̂ = S′ᵀk, e = v − v̂) that “recurrent state + gate” alone does not describe."
+      "fr": "Mamba et Gated DeltaNet ont tous deux un état récurrent et des contrôles dépendants de l’entrée. Nommez une chose que fait l’étape lire-comparer (v̂ = S′ᵀk, e = v − v̂) et que « état récurrent + porte » ne suffit pas à décrire.",
+      "en": "Mamba and Gated DeltaNet both keep recurrent state with input-dependent controls. Name one thing the read-and-compare step does (v̂ = S′ᵀk, e = v − v̂) that “recurrent state + gate” alone does not describe."
     }
   ],
   "misconceptions": [
@@ -1732,7 +1732,101 @@ assets['advanced-16'] = {
       "fr": "Sur Mamba, résister à la tentation d’unifier. Demander explicitement « qu’est-ce que l’un fait que l’autre ne fait pas ? » et accepter un « je ne sais pas » collectif plutôt qu’une analogie fausse qu’ils répéteront.",
       "en": "On Mamba, resist the urge to unify. Ask explicitly “what does one do that the other does not?” and accept a collective “we don’t know” rather than a false analogy they will go on repeating."
     }
-  ]
+  ],
+  problemNotes: [
+    {
+      fr: 'Ouvrir sur l’exemple vécu avant tout mécanisme : « votre interlocuteur a déménagé — que faites-vous de l’ancienne adresse ? ». La salle répond « je l’oublie » sans hésiter ; noter que personne ne considère cela comme une perte.',
+      en: 'Open with the lived example before any mechanism: “your contact moved house — what do you do with the old address?”. The room answers “forget it” without hesitating; note that nobody counts that as a loss.',
+    },
+    {
+      fr: 'Demander : « l’oubli doit-il aller à la même vitesse dans un SMS et dans un contrat ? ». Le non unanime justifie la porte APPRISE avant même d’en écrire la formule.',
+      en: 'Ask: “should forgetting run at the same speed in a text message and in a contract?”. The unanimous no justifies the LEARNED gate before its formula is even written.',
+    },
+    {
+      fr: 'Faire chercher deux tokens réels : un qui ne mérite pas d’écrire (« le ») et un qui l’exige (« en fait, le prix est passé à 9 »). Les deux exemples serviront de bornes β≈0 et β=1 pour tout le beat.',
+      en: 'Have two real tokens found: one that deserves no write (“the”) and one that demands it (“actually, the price moved to 9”). The two examples serve as the β≈0 and β=1 anchors for the whole beat.',
+    },
+    {
+      fr: 'Annoncer le chiffre avant l’explication : « 5 % d’écart sur α, et l’état est multiplié par 131 en 100 tokens ». Laisser l’énormité s’installer, puis demander d’où elle vient — la géométrie de l’exponentielle fait le travail.',
+      en: 'Announce the number before the explanation: “5% off on α, and the state is multiplied by 131 within 100 tokens”. Let the enormity land, then ask where it comes from — exponential geometry does the work.',
+    },
+    {
+      fr: 'Écrire au tableau « S : 2×2 hier, 2×2 aujourd’hui » et demander ce qui a bien pu changer. Le paradoxe apparent (même taille, autre mémoire) est l’accroche du beat — ne pas le résoudre trop vite.',
+      en: 'Write “S: 2×2 yesterday, 2×2 today” on the board and ask what could possibly have changed. The apparent paradox (same size, different memory) is the beat’s hook — do not resolve it too fast.',
+    },
+    {
+      fr: 'Afficher les deux argumentaires marketing (SSM / delta) côte à côte, mots identiques surlignés. Demander : « peut-on choisir sur cette base ? ». Le non collectif motive la recherche de la différence d’équation.',
+      en: 'Show both marketing pitches (SSM / delta) side by side with identical words highlighted. Ask: “can you choose on this basis?”. The collective no motivates hunting for the equation-level difference.',
+    },
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse attendue : le nouveau sujet hérite d’associations de l’ancien — p. ex. un personnage disparu qui resurgit dans la génération ; le mécanisme correcteur est la porte de décroissance α. Erreur attendue : invoquer la règle delta seule — elle corrige une clé à la fois, pas l’accumulation globale.',
+      en: 'Expected answer: the new topic inherits associations from the old one — e.g. a departed character resurfacing in generation; the corrective mechanism is the decay gate α. Expected wrong answer: invoking the delta rule alone — it corrects one key at a time, not global accumulation.',
+    },
+    {
+      fr: 'Réponse : 0,8ⁿ < 0,1 → n = 11 tokens depuis l’écriture ; demi-vie = ln(0,5)/ln(0,8) = 3,106. Erreur attendue : raisonner linéairement (« encore deux fois deux pas ») sur un processus géométrique — renvoyer à la courbe du support visuel.',
+      en: 'Answer: 0.8ⁿ < 0.1 → n = 11 tokens since the write; half-life = ln(0.5)/ln(0.8) = 3.106. Expected wrong answer: linear reasoning (“two more double-steps”) on a geometric process — point back to the visual-support curve.',
+    },
+    {
+      fr: 'Réponse : β=0 → S = S′, aucune écriture (token redondant, « le ») ; β=1 → ligne 1 = [1,6+7,4 ; 2,4+6,6] = [9 ; 9] exactement (correction critique). Erreur attendue : appliquer la correction aussi à la ligne 2 — k = [1,0] ne la sélectionne pas.',
+      en: 'Answer: β=0 → S = S′, no write (redundant token, “the”); β=1 → row 1 = [1.6+7.4, 2.4+6.6] = [9, 9] exactly (critical correction). Expected wrong answer: applying the correction to row 2 as well — k = [1,0] does not select it.',
+    },
+    {
+      fr: 'Réponse : seul l’ORDRE change — décroître puis corriger contre corriger puis décroître ; dans le second cas la correction fraîche subit un oubli qu’elle n’a pas vécu. Sans l’ordre, « S = αS + βk eᵀ » ne dit ni ce que voit la lecture (S ou S′) ni qui subit α : les nombres sont irreproductibles. Erreur attendue : « les deux finissent par converger ».',
+      en: 'Answer: only the ORDER changes — decay-then-correct versus correct-then-decay; in the second, the fresh correction suffers a decay it never lived through. Without the order, “S = αS + βk eᵀ” says neither what the read sees (S or S′) nor who undergoes α: the numbers are irreproducible. Expected wrong answer: “both eventually converge”.',
+    },
+    {
+      fr: 'Réponse : la durée utile a changé, pas la capacité physique — demi-vie 69 contre 3,1 tokens. Reformulation attendue : « le contexte affiche 1 M de tokens, mais une trace non réécrite y survit ~69 tokens à α=0,99 ». Erreur attendue : répondre en gigaoctets.',
+      en: 'Answer: the useful lifetime changed, not the physical capacity — half-life 69 versus 3.1 tokens. Expected restatement: “the context advertises 1 M tokens, but an unrewritten trace survives ~69 tokens at α=0.99”. Expected wrong answer: answering in gigabytes.',
+    },
+    {
+      fr: 'Réponse : la lecture associative de l’état suivie de l’écriture de l’erreur — un simple « état récurrent + porte » décrit aussi un filtre qui ne lit jamais sa mémoire. Erreur attendue : répondre par un écart de performance rapporté plutôt que par une différence de mécanisme.',
+      en: 'Answer: the associative read of the state followed by writing the error — a bare “recurrent state + gate” also describes a filter that never reads its memory. Expected wrong answer: answering with a reported performance gap instead of a mechanism difference.',
+    },
+  ],
+  conceptVisuals: {
+    1: {
+      body: {
+        fr: 'trace d’une écriture de valeur 1, sans réécriture (α = 0,8)\n\n1,00 ●\n0,80 │  ●\n0,64 │     ●\n0,51 │        ●\n     │           ●\n     │              ●  …\n0,10 ┤─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ● ─   franchi vers 11 tokens\n     └────────────────────────▶ tokens\n\ndemi-vie = ln(0,5)/ln(α) ≈ 3,1 tokens',
+        en: 'trace of a value-1 write, never rewritten (α = 0.8)\n\n1.00 ●\n0.80 │  ●\n0.64 │     ●\n0.51 │        ●\n     │           ●\n     │              ●  …\n0.10 ┤─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ● ─   crossed around 11 tokens\n     └────────────────────────▶ tokens\n\nhalf-life = ln(0.5)/ln(α) ≈ 3.1 tokens',
+      },
+      note: {
+        fr: 'Faire vérifier le point 0,10 à la calculatrice (0,8¹¹ ≈ 0,086) puis refaire la courbe de tête pour α = 0,99 : elle devient presque plate — c’est la ligne « quasi-rétention » de la table des régimes.',
+        en: 'Have the 0.10 point checked on a calculator (0.8¹¹ ≈ 0.086), then re-sketch the curve mentally for α = 0.99: it goes nearly flat — the regime table’s “near-retention” row.',
+      },
+    },
+    3: {
+      body: {
+        fr: 'même formule, deux ordres, deux modèles\n\n① décroître → corriger : S₁ = α·S₀ + β k e′ᵀ → [[5,30 ; 5,70],…]\n② corriger → décroître : S₁ = α·(S₀ + β k eᵀ) → [[4,40 ; 4,80],…]\n                                   ↑\n                 en ②, la correction fraîche subit\n                 un oubli qu’elle n’a pas vécu',
+        en: 'same formula, two orders, two models\n\n① decay → correct : S₁ = α·S₀ + β k e′ᵀ → [[5.30, 5.70],…]\n② correct → decay : S₁ = α·(S₀ + β k eᵀ) → [[4.40, 4.80],…]\n                                  ↑\n                in ②, the fresh correction suffers\n                a decay it never lived through',
+      },
+      note: {
+        fr: 'Préciser que e′ est l’erreur mesurée sur l’état décru S′, e celle mesurée sur S₀ : les deux ordres changent aussi ce que voit la lecture. Faire cocher dans un pseudo-code réel où se joue la différence.',
+        en: 'Point out that e′ is the error measured on the decayed state S′, e the one measured on S₀: the two orders also change what the read sees. Have the difference located in a real pseudo-code listing.',
+      },
+    },
+    4: {
+      body: {
+        fr: 'α           0,50           0,80           0,99\n            │              │              │\ndemi-vie    1 token        3,1 tokens     69 tokens\n            mémoire de     contexte       quasi-rétention,\n            travail        local          interférence accumulée\n\n« contexte 1 M de tokens » sans demi-vie :\nla longueur du papier, pas celle de la mémoire',
+        en: 'α           0.50           0.80           0.99\n            │              │              │\nhalf-life   1 token        3.1 tokens     69 tokens\n            working        local          near-retention,\n            memory         context        accumulated interference\n\n“1 M token context” without a half-life:\nthe length of the paper, not of the memory',
+      },
+      note: {
+        fr: 'Faire placer un cas d’usage réel sur la règle (dialogue court, résumé de rapport, base de code) avant de donner la lecture. Chaque placement exige de choisir une demi-vie — c’est l’exercice.',
+        en: 'Have a real use case placed on the ruler (short dialogue, report summary, codebase) before giving the reading. Each placement forces choosing a half-life — that is the exercise.',
+      },
+    },
+  },
+  transfer: {
+    body: {
+      fr: 'Un assistant de support doit retenir le nom du client — posé une fois vers le token 20 — pendant environ 2 000 tokens d’échanges.\n\n1. Avec un α constant, quelle valeur faut-il pour garder ≥ 50 % de la trace à 2 000 tokens ? (résolvez α²⁰⁰⁰ = 0,5)\n2. Ce α est-il vivable pour le reste de la mémoire ? Citez le régime de la table.\n3. Proposez la solution par portes apprises : que doivent faire α_t et β_t aux moments clés ?',
+      en: 'A support assistant must retain the customer’s name — stated once around token 20 — across roughly 2,000 tokens of conversation.\n\n1. With a constant α, what value keeps ≥ 50% of the trace at 2,000 tokens? (solve α²⁰⁰⁰ = 0.5)\n2. Is that α livable for the rest of the memory? Cite the regime from the table.\n3. Propose the learned-gate solution: what must α_t and β_t do at the key moments?',
+    },
+    notes: {
+      fr: 'Réponses : (1) α = 0,5^(1/2000) ≈ 0,99965 — pratiquement 1 ; (2) non : c’est le régime « quasi-rétention » de la table — tout le reste s’accumule aussi, interférence et saturation garanties ; (3) portes apprises : α_t proche de 1 par défaut, abaissé aux changements de sujet, et β_t élevé quand le nom réapparaît — la vraie réponse est « réécrire ce qui doit durer », pas « ne jamais oublier ». Idée fausse à récolter : chercher LE α parfait. 10 minutes, binômes.',
+      en: 'Answers: (1) α = 0.5^(1/2000) ≈ 0.99965 — practically 1; (2) no: that is the table’s “near-retention” regime — everything else accumulates too, interference and saturation guaranteed; (3) learned gates: α_t near 1 by default, lowered at topic changes, and β_t high whenever the name reappears — the real answer is “rewrite what must last”, not “never forget”. Misconception to harvest: hunting for THE perfect α. Ten minutes, pairs.',
+    },
+  },
 };
 
 assets['advanced-17'] = {

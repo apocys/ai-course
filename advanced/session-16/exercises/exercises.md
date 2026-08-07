@@ -18,7 +18,7 @@ Avec α=0,8, une trace de valeur 1 devient 0,8 puis 0,64 sans nouvelle écriture
 
 **Variante résolue:** Avec α=0,8, la trace donne 0,8 puis 0,64. Avec α=0,96, elle donne 0,96 puis 0,9216. La rétention augmente nettement, mais un α proche de 1 ralentit aussi l’oubli d’informations devenues inutiles.
 
-Sans décroissance, des associations anciennes occupent durablement la capacité et peuvent contaminer le présent. Oublier peut être une fonction, pas un défaut. Un coefficient α_t entre 0 et 1 réduit l’état avant la nouvelle écriture. Près de 1 conserve; près de 0 efface rapidement. La vérification minimale consiste à contrôler les dimensions, le signe et l’ordre de grandeur. Si la variation obtenue contredit la prédiction, localiser la première opération qui change de sens au lieu de corriger seulement la dernière ligne.
+Renverser le réflexe : l’oubli est une fonction, pas une panne. Une mémoire de capacité fixe qui ne libère jamais rien finit par ne plus rien distinguer ; effacer l’obsolète est précisément ce qui garde le présent lisible. Une porte α_t ∈ [0,1], produite à chaque token, multiplie l’état avant l’écriture : S′ = α_t·S_{t−1}. À 0,8, une trace suit 1 → 0,8 → 0,64, et sa demi-vie vaut ln(0,5)/ln(0,8) ≈ 3,1 tokens. Le modèle apprend quand serrer ou ouvrir la porte. La vérification minimale consiste à contrôler les dimensions, le signe et l’ordre de grandeur. Si la variation obtenue contredit la prédiction, localiser la première opération qui change de sens au lieu de corriger seulement la dernière ligne.
 
 </details>
 
@@ -43,7 +43,7 @@ Un collègue affirme: « Porte d’écriture prouve que le système sera exact, 
 
 <details><summary>Solution argumentée</summary>
 
-β_t règle l’intensité de la correction delta. Le modèle peut ignorer une observation redondante ou inscrire fortement un changement important. Normalisation des clés, bornage des portes et ordre des opérations influencent la stabilité numérique. Les détails sont architecturaux, pas décoratifs. Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables.
+β_t dose la correction delta : S_t = S′ + β_t k eᵀ. Sur la trace, β = 0,5 n’applique que la moitié de l’erreur — il reste exactement (1−β)·e. β ≈ 0 ignore, β = 1 corrige à fond, décidé token par token. La stabilité tient à des détails contraignants : α borné dans [0,1] — pas seulement |α| ≤ 1, un α négatif ferait osciller le signe —, clés normalisées, et un ordre d’opérations déclaré : décroître, lire, corriger. Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables.
 
 L’affirmation mélange une relation locale et une garantie globale. Une version défendable décrit seulement le mécanisme observé, les conditions du test et la métrique relevée. Le test doit s’arrêter si les formes deviennent invalides, si la métrique se dégrade au-delà du seuil annoncé ou si une autre variable a changé.
 
@@ -66,7 +66,7 @@ Vous devez reproduire le cas guidé « Avec α=0,8, une trace de valeur 1 devien
 
 <details><summary>Éléments d’une bonne solution</summary>
 
-La taille physique de S est fixe, mais la durée utile dépend de l’oubli et de la séparation des clés. Une demi-vie décrit mieux la mémoire qu’un slogan « contexte infini ». Les deux familles maintiennent un état récurrent et utilisent des contrôles dépendants de l’entrée. Elles ne partagent pas nécessairement la même équation ni la même interprétation associative. Mécanismes établis; les simplifications numériques sont pédagogiques.
+La bonne grandeur est la durée utile : demi-vie ≈ 69 tokens à α = 0,99, ≈ 3,1 à α = 0,80, 1,0 à α = 0,5. La capacité effective combine taille de S, oubli et séparation des clés — pas la longueur maximale affichée du contexte. Le recouvrement est réel : récurrence plus contrôles appris. La différence aussi : la mémoire delta LIT son état (v̂ = S′ᵀk) et écrit l’erreur ; un SSM classique filtre le signal sans lecture associative. Même famille de motivations, équations distinctes. Établis : règle delta, décroissance exponentielle et demi-vies calculées ici. Pédagogiques : les valeurs α, β et les matrices 2×2 de la trace. Rapportés : les choix de portes exacts des modèles nommés.
 
 Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.
 
@@ -137,7 +137,8 @@ Les deux systèmes ressemblent à une expérience scientifique continue : conser
 ## Sources et frontière de preuve
 
 - Dossier de cours bilingue fourni par le propriétaire, chapitre 11.
-- Vaswani et al., Attention Is All You Need (2017).
+- Yang, Kautz & Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025), arXiv:2412.06464.
+- Gu & Dao, “Mamba: Linear-Time Sequence Modeling with Selective State Spaces”, arXiv:2312.00752 (2023).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
-> **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
+> **Portée:** Établis : règle delta, décroissance exponentielle et demi-vies calculées ici. Pédagogiques : les valeurs α, β et les matrices 2×2 de la trace. Rapportés : les choix de portes exacts des modèles nommés. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.

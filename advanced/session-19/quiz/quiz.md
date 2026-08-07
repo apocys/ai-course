@@ -58,10 +58,10 @@ Quelle preuve répond le mieux au statut annoncé pour « Mixture-of-Experts : r
 
 - A. La route charge sans erreur.
 - B. Tous les apprenants ont ouvert le fichier.
-- C. Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source.
+- C. Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.
 - D. Le même résultat est supposé sur tout matériel.
 
-**Réponse: C.** Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
+**Réponse: C.** Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 

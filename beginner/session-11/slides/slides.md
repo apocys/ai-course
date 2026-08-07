@@ -327,7 +327,7 @@ La trace le contredit : avec un taux de 3, w saute à 1,00 puis à −2,00 et l�
 
 Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.
 
-**Statut de preuve :** Mécanismes établis; les simplifications numériques sont pédagogiques.
+**Statut de preuve :** Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
 - Rumelhart, Hinton & Williams, “Learning representations by back-propagating errors”, Nature (1986).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.

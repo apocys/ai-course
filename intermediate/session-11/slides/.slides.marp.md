@@ -333,7 +333,7 @@ Pas si le padding est compté : diviser par 18 au lieu de 13 fait baisser la moy
 
 Un pipeline pédagogique omet le stockage distribué, la sécurité, les politiques de données et de nombreux contrôles de qualité indispensables en production.
 
-**Statut de preuve :** Mécanismes établis; les simplifications numériques sont pédagogiques.
+**Statut de preuve :** Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
 - Raffel et al., “Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer” (T5/C4 corpus curation), JMLR (2020).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.

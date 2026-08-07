@@ -66,7 +66,7 @@ Comparez deux architectures pour le même service long contexte. Option A est le
 
 <details><summary>Éléments d’une bonne solution</summary>
 
-Les connexions résiduelles, éventuellement complétées par une récupération sur la profondeur, alimentent normalisation puis projection vocabulaire et softmax du prochain token. Le préfill traite les tokens connus en parallèle par chunks et remplit caches/états. Chaque pas de décodage ajoute un token, lit le passé disponible, met à jour les états et recommence. Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source.
+Les connexions résiduelles, éventuellement complétées par une récupération sur la profondeur, alimentent normalisation puis projection vocabulaire et softmax du prochain token. Le préfill traite les tokens connus en parallèle par chunks et remplit caches/états. Chaque pas de décodage ajoute un token, lit le passé disponible, met à jour les états et recommence. Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.
 
 Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.
 
@@ -206,4 +206,4 @@ Le modèle est une très grande machine numérique apprise. Il ne stocke pas les
 - Vaswani et al., Attention Is All You Need (2017).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
-> **Portée:** Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
+> **Portée:** Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.

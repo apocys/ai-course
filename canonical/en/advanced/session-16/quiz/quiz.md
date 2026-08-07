@@ -6,7 +6,7 @@ Solve the worked-case variant: Increase α from 0.8 to 0.96 for an initial trace
 
 - A. With α=0.8, a trace of value 1 becomes 0.8 then 0.64 without new writes. Correction β=0.5 then adds only half the observed error.
 - B. The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
-- C. Coefficient α_t between 0 and 1 shrinks state before a new write. Near 1 retains; near 0 erases quickly.
+- C. A gate α_t ∈ [0,1], produced at every token, multiplies the state before the write: S′ = α_t·S_{t−1}. At 0.8 a trace follows 1 → 0.8 → 0.64, and its half-life is ln(0.5)/ln(0.8) ≈ 3.1 tokens. The model learns when to tighten or open the gate.
 - D. With α=0.8 the trace becomes 0.8 then 0.64. With α=0.96 it becomes 0.96 then 0.9216. Retention rises sharply, but α near 1 also slows forgetting of stale information.
 
 **Answer: D.** With α=0.8 the trace becomes 0.8 then 0.64. With α=0.96 it becomes 0.96 then 0.9216. Retention rises sharply, but α near 1 also slows forgetting of stale information. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
@@ -59,9 +59,9 @@ Which evidence best matches the stated status of “Gated DeltaNet and selective
 - A. The route loads without an error.
 - B. Every learner opened the file.
 - C. The same result is assumed on every hardware target.
-- D. Established mechanisms; numerical simplifications are pedagogical.
+- D. Established: the delta rule, exponential decay, and the half-lives computed here. Pedagogical: the α, β values and the 2×2 matrices of the trace. Reported: the exact gate choices of named models.
 
-**Answer: D.** Established mechanisms; numerical simplifications are pedagogical. Product or mechanism evidence must remain attributed and measured; availability and completion do not prove value.
+**Answer: D.** Established: the delta rule, exponential decay, and the half-lives computed here. Pedagogical: the α, β values and the 2×2 matrices of the trace. Reported: the exact gate choices of named models. Product or mechanism evidence must remain attributed and measured; availability and completion do not prove value.
 
 ---
 

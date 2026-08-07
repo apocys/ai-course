@@ -58,10 +58,10 @@ Quelle preuve répond le mieux au statut annoncé pour « Systèmes de pré-form
 
 - A. La route charge sans erreur.
 - B. Tous les apprenants ont ouvert le fichier.
-- C. Mécanismes établis; les simplifications numériques sont pédagogiques.
+- C. Mécanismes établis ; les simplifications numériques sont pédagogiques.
 - D. Le même résultat est supposé sur tout matériel.
 
-**Réponse: C.** Mécanismes établis; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
+**Réponse: C.** Mécanismes établis ; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 

@@ -334,7 +334,7 @@ Le triangle temporaire croît en C² : de C=64 à C=128, il est multiplié par 4
 
 Le chunking améliore l’exécution; il ne change pas automatiquement la capacité informationnelle de l’état.
 
-**Statut de preuve :** Mécanismes établis; les simplifications numériques sont pédagogiques.
+**Statut de preuve :** Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
 - Dossier de cours bilingue fourni par le propriétaire, chapitre 10.
 - Katharopoulos et al., “Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention”, ICML (2020).

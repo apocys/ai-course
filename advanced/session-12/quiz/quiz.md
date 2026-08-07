@@ -59,9 +59,9 @@ Quelle preuve répond le mieux au statut annoncé pour « Attention Q/K/V : des 
 - A. La route charge sans erreur.
 - B. Tous les apprenants ont ouvert le fichier.
 - C. Le même résultat est supposé sur tout matériel.
-- D. Mécanismes établis; les simplifications numériques sont pédagogiques.
+- D. Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
-**Réponse: D.** Mécanismes établis; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
+**Réponse: D.** Mécanismes établis ; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 

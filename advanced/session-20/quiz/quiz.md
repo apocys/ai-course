@@ -59,9 +59,9 @@ Quelle preuve répond le mieux au statut annoncé pour « Flux résiduels et att
 - A. La route charge sans erreur.
 - B. Tous les apprenants ont ouvert le fichier.
 - C. Le même résultat est supposé sur tout matériel.
-- D. Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source.
+- D. Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.
 
-**Réponse: D.** Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
+**Réponse: D.** Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 

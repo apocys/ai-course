@@ -18,7 +18,7 @@ With α=0.8, a trace of value 1 becomes 0.8 then 0.64 without new writes. Correc
 
 **Solved variant:** With α=0.8 the trace becomes 0.8 then 0.64. With α=0.96 it becomes 0.96 then 0.9216. Retention rises sharply, but α near 1 also slows forgetting of stale information.
 
-Without decay, old associations occupy capacity and may contaminate the present. Forgetting can be a feature, not a defect. Coefficient α_t between 0 and 1 shrinks state before a new write. Near 1 retains; near 0 erases quickly. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
+Reverse the reflex: forgetting is a function, not a failure. A fixed-capacity memory that never frees anything eventually distinguishes nothing; erasing the stale is exactly what keeps the present readable. A gate α_t ∈ [0,1], produced at every token, multiplies the state before the write: S′ = α_t·S_{t−1}. At 0.8 a trace follows 1 → 0.8 → 0.64, and its half-life is ln(0.5)/ln(0.8) ≈ 3.1 tokens. The model learns when to tighten or open the gate. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
 
 </details>
 
@@ -43,7 +43,7 @@ A colleague claims: « Write gate proves the system will be accurate, fast, and 
 
 <details><summary>Reasoned solution</summary>
 
-β_t controls delta correction intensity. The model can ignore a redundant observation or strongly write an important change. Key normalization, bounded gates, and operation order affect numerical stability. Details are architectural, not decorative. The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
+β_t doses the delta correction: S_t = S′ + β_t k eᵀ. In the trace, β = 0.5 applies only half the error — exactly (1−β)·e remains. β ≈ 0 ignores, β = 1 fully corrects, decided token by token. Stability rests on binding details: α bounded in [0,1] — not merely |α| ≤ 1, a negative α would flip the sign each step —, normalized keys, and a declared operation order: decay, read, correct. The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
 
 The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.
 
@@ -66,7 +66,7 @@ You must reproduce the worked case “With α=0.8, a trace of value 1 becomes 0.
 
 <details><summary>Elements of a strong solution</summary>
 
-Physical S size is fixed, but useful duration depends on forgetting and key separation. Half-life describes memory better than an “infinite context” slogan. Both families maintain recurrent state and use input-dependent controls. They do not necessarily share the same equation or associative interpretation. Established mechanisms; numerical simplifications are pedagogical.
+The right quantity is useful lifetime: half-life ≈ 69 tokens at α = 0.99, ≈ 3.1 at α = 0.80, 1.0 at α = 0.5. Effective capacity combines S’s size, forgetting, and key separation — not the advertised maximum context length. The overlap is real: recurrence plus learned controls. So is the difference: the delta memory READS its state (v̂ = S′ᵀk) and writes the error; a classical SSM filters the signal with no associative read. Same family of motivations, distinct equations. Established: the delta rule, exponential decay, and the half-lives computed here. Pedagogical: the α, β values and the 2×2 matrices of the trace. Reported: the exact gate choices of named models.
 
 A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.
 
@@ -137,7 +137,8 @@ Review the packet as if another group had to reproduce it without speaking to yo
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 11.
-- Vaswani et al., Attention Is All You Need (2017).
+- Yang, Kautz & Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025), arXiv:2412.06464.
+- Gu & Dao, “Mamba: Linear-Time Sequence Modeling with Selective State Spaces”, arXiv:2312.00752 (2023).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
-> **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.
+> **Scope:** Established: the delta rule, exponential decay, and the half-lives computed here. Pedagogical: the α, β values and the 2×2 matrices of the trace. Reported: the exact gate choices of named models. These references support the session frame; they do not turn a reported product choice into an independently verified result.

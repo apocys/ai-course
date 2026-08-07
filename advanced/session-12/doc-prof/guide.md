@@ -2,7 +2,7 @@
 
 **Durée:** 120 minutes<br>
 **Positionnement:** Calculer une attention complète : W_Q, W_K, W_V, scores, √d_head, masque causal, softmax, mélange des valeurs, multi-têtes et projection de sortie.<br>
-**Preuve attendue:** Mécanismes établis; les simplifications numériques sont pédagogiques.
+**Preuve attendue:** Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
 ## Résultats observables et préparation
 
@@ -132,7 +132,7 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 - Vaswani et al., “Attention Is All You Need”, NeurIPS (2017).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
-> **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
+> **Portée:** Mécanismes établis ; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
 
 ## Ticket de sortie
 

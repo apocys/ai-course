@@ -66,7 +66,7 @@ Vous devez reproduire le cas guidé « Scores de profondeur [0;1;2] donnent soft
 
 <details><summary>Éléments d’une bonne solution</summary>
 
-Stocker chaque couche coûte cher. Regrouper les couches en blocs réduit le nombre de checkpoints mais rend la récupération plus grossière. Une pondération élevée d’une couche indique son influence dans ce module, pas une explication complète du raisonnement du modèle. Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source.
+Stocker chaque couche coûte cher. Regrouper les couches en blocs réduit le nombre de checkpoints mais rend la récupération plus grossière. Une pondération élevée d’une couche indique son influence dans ce module, pas une explication complète du raisonnement du modèle. Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.
 
 Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.
 
@@ -162,4 +162,4 @@ Un dessin conceptuel d’un bâtiment explique l’idée, mais ne constitue pas 
 - Vaswani et al., Attention Is All You Need (2017).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
-> **Portée:** Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
+> **Portée:** Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.

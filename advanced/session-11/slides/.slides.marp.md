@@ -242,7 +242,7 @@ Les performances distribuées dépendent du matériel, du réseau, de la taille 
 
 # Statut de preuve
 
-Mécanismes établis; les simplifications numériques sont pédagogiques.
+Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
 <!-- Notes formateur: Séparer mécanisme vérifiable, choix d’implémentation rapporté et résultat expérimental. La précision de la preuve doit suivre celle de l’affirmation. -->
 

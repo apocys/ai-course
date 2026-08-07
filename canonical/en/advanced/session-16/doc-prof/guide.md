@@ -2,7 +2,7 @@
 
 **Duration:** 120 minutes<br>
 **Positioning:** Add decay and write gates to correctable memory.<br>
-**Expected evidence:** Established mechanisms; numerical simplifications are pedagogical.
+**Expected evidence:** Established: the delta rule, exponential decay, and the half-lives computed here. Pedagogical: the α, β values and the 2×2 matrices of the trace. Reported: the exact gate choices of named models.
 
 ## Observable outcomes and preparation
 
@@ -93,9 +93,9 @@ Do not reveal the result at once. Ask learners to predict the next operation, it
 
 | # | Observable misconception | Grounded correction | Probe |
 |---|---|---|---|
-| 1 | “Why forget guarantees the outcome without assumptions or measurement.” | Without decay, old associations occupy capacity and may contaminate the present. Forgetting can be a feature, not a defect. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 2 | “Decay gate guarantees the outcome without assumptions or measurement.” | Coefficient α_t between 0 and 1 shrinks state before a new write. Near 1 retains; near 0 erases quickly. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 3 | “Write gate guarantees the outcome without assumptions or measurement.” | β_t controls delta correction intensity. The model can ignore a redundant observation or strongly write an important change. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 1 | “Why forget guarantees the outcome without assumptions or measurement.” | Reverse the reflex: forgetting is a function, not a failure. A fixed-capacity memory that never frees anything eventually distinguishes nothing; erasing the stale is exactly what keeps the present readable. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “Decay gate guarantees the outcome without assumptions or measurement.” | A gate α_t ∈ [0,1], produced at every token, multiplies the state before the write: S′ = α_t·S_{t−1}. At 0.8 a trace follows 1 → 0.8 → 0.64, and its half-life is ln(0.5)/ln(0.8) ≈ 3.1 tokens. The model learns when to tighten or open the gate. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “Write gate guarantees the outcome without assumptions or measurement.” | β_t doses the delta correction: S_t = S′ + β_t k eᵀ. In the trace, β = 0.5 applies only half the error — exactly (1−β)·e remains. β ≈ 0 ignores, β = 1 fully corrects, decided token by token. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
 > **Boundary to maintain:** The Mamba parallel is conceptual. It does not imply Gated DeltaNet and Mamba are interchangeable.
 
@@ -138,10 +138,11 @@ Follow-up closes only when the new artifact shows the causal chain, check, and b
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 11.
-- Vaswani et al., Attention Is All You Need (2017).
+- Yang, Kautz & Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025), arXiv:2412.06464.
+- Gu & Dao, “Mamba: Linear-Time Sequence Modeling with Selective State Spaces”, arXiv:2312.00752 (2023).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
-> **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.
+> **Scope:** Established: the delta rule, exponential decay, and the half-lives computed here. Pedagogical: the α, β values and the 2×2 matrices of the trace. Reported: the exact gate choices of named models. These references support the session frame; they do not turn a reported product choice into an independently verified result.
 
 ## Exit ticket
 

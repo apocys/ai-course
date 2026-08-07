@@ -2,7 +2,7 @@
 
 **Durée:** 120 minutes<br>
 **Positionnement:** Réconcilier état récurrent et parallélisme GPU par calcul en blocs causaux.<br>
-**Preuve attendue:** Mécanismes établis; les simplifications numériques sont pédagogiques.
+**Preuve attendue:** Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
 ## Résultats observables et préparation
 
@@ -144,7 +144,7 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 - Yang et al., “Gated Linear Attention Transformers with Hardware-Efficient Training” (chunkwise parallel form), ICML (2024).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
-> **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
+> **Portée:** Mécanismes établis ; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
 
 ## Ticket de sortie
 

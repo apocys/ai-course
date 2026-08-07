@@ -2,7 +2,7 @@
 
 **Durée:** 120 minutes<br>
 **Positionnement:** Étudier une combinaison rapportée de correction delta, décroissance par canal et calcul chunkwise sans transformer les chiffres produit en faits établis.<br>
-**Preuve attendue:** Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source.
+**Preuve attendue:** Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.
 
 ## Résultats observables et préparation
 
@@ -143,7 +143,7 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 - Vaswani et al., Attention Is All You Need (2017).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
-> **Portée:** Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
+> **Portée:** Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
 
 ## Ticket de sortie
 

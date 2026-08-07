@@ -56,12 +56,12 @@ Quel verdict respecte la frontière de validité de cette session ?
 
 Quelle preuve répond le mieux au statut annoncé pour « Comment un modèle apprend à partir d’exemples » ?
 
-- A. Mécanismes établis; les simplifications numériques sont pédagogiques.
+- A. Mécanismes établis ; les simplifications numériques sont pédagogiques.
 - B. La route charge sans erreur.
 - C. Tous les apprenants ont ouvert le fichier.
 - D. Le même résultat est supposé sur tout matériel.
 
-**Réponse: A.** Mécanismes établis; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
+**Réponse: A.** Mécanismes établis ; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Durée:** 120 minutes<br>
 **Positionnement:** Ajouter décroissance et portes d’écriture à une mémoire correctible.<br>
-**Preuve attendue:** Mécanismes établis; les simplifications numériques sont pédagogiques.
+**Preuve attendue:** Établis : règle delta, décroissance exponentielle et demi-vies calculées ici. Pédagogiques : les valeurs α, β et les matrices 2×2 de la trace. Rapportés : les choix de portes exacts des modèles nommés.
 
 ## Résultats observables et préparation
 
@@ -93,9 +93,9 @@ Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opérati
 
 | # | Idée fausse observable | Correction ancrée | Relance |
 |---|---|---|---|
-| 1 | « Pourquoi oublier suffit à garantir le résultat, sans hypothèse ni mesure. » | Sans décroissance, des associations anciennes occupent durablement la capacité et peuvent contaminer le présent. Oublier peut être une fonction, pas un défaut. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
-| 2 | « Porte de décroissance suffit à garantir le résultat, sans hypothèse ni mesure. » | Un coefficient α_t entre 0 et 1 réduit l’état avant la nouvelle écriture. Près de 1 conserve; près de 0 efface rapidement. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
-| 3 | « Porte d’écriture suffit à garantir le résultat, sans hypothèse ni mesure. » | β_t règle l’intensité de la correction delta. Le modèle peut ignorer une observation redondante ou inscrire fortement un changement important. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 1 | « Pourquoi oublier suffit à garantir le résultat, sans hypothèse ni mesure. » | Renverser le réflexe : l’oubli est une fonction, pas une panne. Une mémoire de capacité fixe qui ne libère jamais rien finit par ne plus rien distinguer ; effacer l’obsolète est précisément ce qui garde le présent lisible. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 2 | « Porte de décroissance suffit à garantir le résultat, sans hypothèse ni mesure. » | Une porte α_t ∈ [0,1], produite à chaque token, multiplie l’état avant l’écriture : S′ = α_t·S_{t−1}. À 0,8, une trace suit 1 → 0,8 → 0,64, et sa demi-vie vaut ln(0,5)/ln(0,8) ≈ 3,1 tokens. Le modèle apprend quand serrer ou ouvrir la porte. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 3 | « Porte d’écriture suffit à garantir le résultat, sans hypothèse ni mesure. » | β_t dose la correction delta : S_t = S′ + β_t k eᵀ. Sur la trace, β = 0,5 n’applique que la moitié de l’erreur — il reste exactement (1−β)·e. β ≈ 0 ignore, β = 1 corrige à fond, décidé token par token. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 
 > **Frontière à maintenir:** Le parallèle avec Mamba est conceptuel. Il ne faut pas conclure que Gated DeltaNet et Mamba sont interchangeables.
 
@@ -138,10 +138,11 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 ## Sources et frontière de preuve
 
 - Dossier de cours bilingue fourni par le propriétaire, chapitre 11.
-- Vaswani et al., Attention Is All You Need (2017).
+- Yang, Kautz & Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025), arXiv:2412.06464.
+- Gu & Dao, “Mamba: Linear-Time Sequence Modeling with Selective State Spaces”, arXiv:2312.00752 (2023).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
-> **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
+> **Portée:** Établis : règle delta, décroissance exponentielle et demi-vies calculées ici. Pédagogiques : les valeurs α, β et les matrices 2×2 de la trace. Rapportés : les choix de portes exacts des modèles nommés. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
 
 ## Ticket de sortie
 

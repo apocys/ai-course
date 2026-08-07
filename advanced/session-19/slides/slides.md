@@ -251,7 +251,7 @@ Les noms d’activations et nombres exacts d’experts attribués à un modèle 
 
 # Statut de preuve
 
-Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source.
+Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.
 
 <!-- Notes formateur: Séparer mécanisme vérifiable, choix d’implémentation rapporté et résultat expérimental. La précision de la preuve doit suivre celle de l’affirmation. -->
 

@@ -337,7 +337,7 @@ Elle n’efface rien : elle ajoute βk eᵀ. Le remplacement exact du cas A n’
 
 La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
 
-**Statut de preuve :** Mécanismes établis; les simplifications numériques sont pédagogiques.
+**Statut de preuve :** Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
 - Dossier de cours bilingue fourni par le propriétaire, chapitre 9.
 - Schlag, Irie & Schmidhuber, “Linear Transformers Are Secretly Fast Weight Programmers”, ICML (2021).

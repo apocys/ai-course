@@ -2,7 +2,7 @@
 
 **Durée:** 120 minutes<br>
 **Positionnement:** Relier données brutes, filtrage, tokenisation, lots, cibles, perte, mises à jour et modèle de base.<br>
-**Preuve attendue:** Mécanismes établis; les simplifications numériques sont pédagogiques.
+**Preuve attendue:** Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
 ## Résultats observables et préparation
 
@@ -126,7 +126,7 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 - Raffel et al., “Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer” (T5/C4 corpus curation), JMLR (2020).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
-> **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
+> **Portée:** Mécanismes établis ; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
 
 ## Ticket de sortie
 

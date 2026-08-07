@@ -57,11 +57,11 @@ Quel verdict respecte la frontière de validité de cette session ?
 Quelle preuve répond le mieux au statut annoncé pour « Cache KV, mémoire récurrente, MLA et bas rang » ?
 
 - A. La route charge sans erreur.
-- B. Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source.
+- B. Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.
 - C. Tous les apprenants ont ouvert le fichier.
 - D. Le même résultat est supposé sur tout matériel.
 
-**Réponse: B.** Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
+**Réponse: B.** Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.
 
 ---
 

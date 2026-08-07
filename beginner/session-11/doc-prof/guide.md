@@ -2,7 +2,7 @@
 
 **Durée:** 120 minutes<br>
 **Positionnement:** Suivre une boucle d’apprentissage complète sans calcul avancé : exemple, prédiction, erreur, petit ajustement, répétition.<br>
-**Preuve attendue:** Mécanismes établis; les simplifications numériques sont pédagogiques.
+**Preuve attendue:** Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
 ## Résultats observables et préparation
 
@@ -126,7 +126,7 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 - Rumelhart, Hinton & Williams, “Learning representations by back-propagating errors”, Nature (1986).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
-> **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
+> **Portée:** Mécanismes établis ; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
 
 ## Ticket de sortie
 

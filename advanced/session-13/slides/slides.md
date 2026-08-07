@@ -326,7 +326,7 @@ Seulement si les clés sont orthogonales — c’est le cas des deux premières 
 
 Mémoire fixe ne signifie ni mémoire parfaite ni contexte infini : capacité et interférence restent bornées.
 
-**Statut de preuve :** Mécanismes établis; les simplifications numériques sont pédagogiques.
+**Statut de preuve :** Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
 - Dossier de cours bilingue fourni par le propriétaire, chapitre 8.
 - Katharopoulos et al., “Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention”, ICML (2020).
