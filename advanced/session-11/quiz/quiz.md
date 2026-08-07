@@ -5,7 +5,7 @@
 Résolvez la variante du cas guidé : Augmentez le logit cible de 2 à 2,4 en gardant les deux autres logits à 1 et 0. Recalculez softmax et entropie croisée pour la cible 0.
 
 - A. Pour logits [2,1,0] et cible 0, softmax ≈ [0,665;0,245;0,090], donc CE ≈ 0,408. Le laboratoire modifie taux, gradient et poids, puis montre les champs nécessaires à une reprise.
-- B. Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation; aucune estimation du laboratoire n’est un benchmark.
+- B. Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation ; aucune estimation du laboratoire n’est un benchmark.
 - C. Softmax passe d’environ [0,665;0,245;0,090] à [0,748;0,184;0,068]. La perte −log p(cible) passe d’environ 0,408 à 0,291 : augmenter le logit cible relativement aux autres réduit la perte.
 - D. La log-softmax stabilisée soustrait le log-sum-exp. La perte choisit ensuite le log-probabilité de la cible. Des logits plus grands ne sont utiles que relativement aux autres.
 
@@ -44,11 +44,11 @@ Si « Rétropropagation » est retiré, quelle méthode de diagnostic est défen
 Quel verdict respecte la frontière de validité de cette session ?
 
 - A. Le mécanisme garantit exactitude, vitesse et stabilité pour toute charge.
-- B. Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation; aucune estimation du laboratoire n’est un benchmark.
+- B. Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation ; aucune estimation du laboratoire n’est un benchmark.
 - C. Un exemple réussi prouve la supériorité de l’architecture complète.
 - D. Le nom du mécanisme suffit pour choisir la production.
 
-**Réponse: B.** Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation; aucune estimation du laboratoire n’est un benchmark. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.
+**Réponse: B.** Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation ; aucune estimation du laboratoire n’est un benchmark. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.
 
 ---
 

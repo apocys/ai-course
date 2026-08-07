@@ -1939,8 +1939,8 @@ assets['advanced-17'] = {
         "en": "“The course describes the Kimi K3 architecture, so it is documented.”"
       },
       "repair": {
-        "fr": "Le cours rapporte ce qu’un document fourni attribue à une architecture K3-style. Aucune publication primaire n’est attachée ici. Les demi-vies 6,58 et 0,43 sont vérifiables au crayon ; les comptes de couches et les ratios ne le sont pas. « Rapporté par la source » n’est pas une formule de prudence, c’est le statut réel.",
-        "en": "The course reports what a supplied document attributes to a K3-style architecture. No primary publication is attached here. The 6.58 and 0.43 half-lives are checkable with a pencil; layer counts and ratios are not. “Source-reported” is not hedging, it is the actual status."
+        "fr": "Le cours rapporte ce qu’un document fourni attribue à une architecture K3-style. La publication primaire est un rapport technique du fournisseur (arXiv:2510.26692), cité mais non répliqué ici. Les demi-vies 6,58 et 0,43 sont vérifiables au crayon ; les comptes de couches et les ratios ne le sont pas. « Rapporté par la source » n’est pas une formule de prudence, c’est le statut réel.",
+        "en": "The course reports what a supplied document attributes to a K3-style architecture. The primary publication is a vendor technical report (arXiv:2510.26692), cited but not replicated here. The 6.58 and 0.43 half-lives are checkable with a pencil; layer counts and ratios are not. “Source-reported” is not hedging, it is the actual status."
       }
     },
     {

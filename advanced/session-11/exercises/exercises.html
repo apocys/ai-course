@@ -2,7 +2,7 @@
 <p><strong>Consigne générale:</strong> chaque réponse doit montrer les données, la transformation, le résultat, une vérification et une limite. Un nombre seul ou une définition recopiée ne suffit pas.</p>
 <blockquote>
 <p><strong>Données de départ:</strong> Pour logits [2,1,0] et cible 0, softmax ≈ [0,665;0,245;0,090], donc CE ≈ 0,408. Le laboratoire modifie taux, gradient et poids, puis montre les champs nécessaires à une reprise.</p>
-<p><strong>Frontière à conserver:</strong> Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation; aucune estimation du laboratoire n’est un benchmark.</p>
+<p><strong>Frontière à conserver:</strong> Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation ; aucune estimation du laboratoire n’est un benchmark.</p>
 </blockquote>
 <h2>Exercice 1 — Trace calculée — Objectif causal</h2>
 <p>Reproduisez puis commentez la chaîne <code>L = −Σ log p(x_t | x_&lt;t)</code>. Augmentez le logit cible de 2 à 2,4 en gardant les deux autres logits à 1 et 0. Recalculez softmax et entropie croisée pour la cible 0.</p>
@@ -52,7 +52,7 @@
 <li>Réécrivez l’affirmation en une phrase défendable.</li>
 </ol>
 <details><summary>Solution argumentée</summary>
-<p>La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire; le checkpointing d’activations échange du recalcul contre de la mémoire. AdamW combine moments des gradients, taux d’apprentissage et décroissance des poids. Le clipping peut borner des gradients extrêmes, mais ne répare pas une donnée ou une architecture défectueuse. Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation; aucune estimation du laboratoire n’est un benchmark.</p>
+<p>La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire ; le checkpointing d’activations échange du recalcul contre de la mémoire. AdamW combine moments des gradients, taux d’apprentissage et décroissance des poids. Le clipping peut borner des gradients extrêmes, mais ne répare pas une donnée ou une architecture défectueuse. Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation ; aucune estimation du laboratoire n’est un benchmark.</p>
 <p>L’affirmation mélange une relation locale et une garantie globale. Une version défendable décrit seulement le mécanisme observé, les conditions du test et la métrique relevée. Le test doit s’arrêter si les formes deviennent invalides, si la métrique se dégrade au-delà du seuil annoncé ou si une autre variable a changé.</p>
 </details>
 <h3>Barème Exercice 2 — /10</h3>
@@ -68,7 +68,7 @@
 <li>un verdict borné : choisir, différer ou refuser.</li>
 </ul>
 <details><summary>Éléments d’une bonne solution</summary>
-<p>BF16 réduit la mémoire des tenseurs sans représenter tous les états en pleine précision. Le parallélisme de données réplique les poids; tensor/pipeline parallel répartissent d’autres dimensions avec communication. Une reprise exacte exige poids, état de l’optimiseur, scheduler, scaler éventuel, position dans les données et états aléatoires. Un fichier de poids seul n’est pas un checkpoint d’entraînement complet. Mécanismes établis ; les simplifications numériques sont pédagogiques.</p>
+<p>BF16 réduit la mémoire des tenseurs sans représenter tous les états en pleine précision. Le parallélisme de données réplique les poids ; tensor/pipeline parallel répartissent d’autres dimensions avec communication. Une reprise exacte exige poids, état de l’optimiseur, scheduler, scaler éventuel, position dans les données et états aléatoires. Un fichier de poids seul n’est pas un checkpoint d’entraînement complet. Mécanismes établis ; les simplifications numériques sont pédagogiques.</p>
 <p>Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.</p>
 </details>
 <h3>Barème Exercice 3 — /15</h3>
@@ -118,11 +118,11 @@
 <p><strong>Formule de travail:</strong> <code>CE(z,y)=−z_y+log Σ exp(z_j)</code></p>
 </blockquote>
 <h3>3. Rétropropagation</h3>
-<p>La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire; le checkpointing d’activations échange du recalcul contre de la mémoire.</p>
+<p>La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire ; le checkpointing d’activations échange du recalcul contre de la mémoire.</p>
 <h3>4. Optimiseur</h3>
 <p>AdamW combine moments des gradients, taux d’apprentissage et décroissance des poids. Le clipping peut borner des gradients extrêmes, mais ne répare pas une donnée ou une architecture défectueuse.</p>
 <h3>5. Précision et parallélisme</h3>
-<p>BF16 réduit la mémoire des tenseurs sans représenter tous les états en pleine précision. Le parallélisme de données réplique les poids; tensor/pipeline parallel répartissent d’autres dimensions avec communication.</p>
+<p>BF16 réduit la mémoire des tenseurs sans représenter tous les états en pleine précision. Le parallélisme de données réplique les poids ; tensor/pipeline parallel répartissent d’autres dimensions avec communication.</p>
 <h3>6. Checkpoint complet</h3>
 <p>Une reprise exacte exige poids, état de l’optimiseur, scheduler, scaler éventuel, position dans les données et états aléatoires. Un fichier de poids seul n’est pas un checkpoint d’entraînement complet.</p>
 <h2>Sources et frontière de preuve</h2>

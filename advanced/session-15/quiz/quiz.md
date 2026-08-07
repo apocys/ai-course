@@ -5,7 +5,7 @@
 Résolvez la variante du cas guidé : Passez de 8 à 10 tokens avec des chunks de taille 4. Dessinez les chunks, les masques causaux locaux et les états transmis entre chunks.
 
 - A. Pour 8 tokens en chunks de 4, le premier calcule un triangle 4×4 puis transmet S₄. Le second reçoit S₄, calcule son triangle local et produit S₈. Aucun token du premier bloc ne peut lire le second.
-- B. Le chunking améliore l’exécution; il ne change pas automatiquement la capacité informationnelle de l’état.
+- B. Le chunking améliore l’exécution ; il ne change pas automatiquement la capacité informationnelle de l’état.
 - C. Les chunks ont les tailles [4,4,2]. Les deux premiers utilisent des triangles 4×4; le dernier un triangle 2×2. L’état de fin S₄ puis S₈ traverse les frontières; aucune position ne peut lire un token futur.
 - D. Le diagnostic précis : la DÉPENDANCE est séquentielle (chaque S_t dépend de S_{t−1}), mais la majorité du CALCUL par token — produits q·k locaux, écritures k vᵀ — ne l’est pas. La récurrence naïve sérialise tout parce qu’elle ne sépare pas les deux.
 
@@ -44,11 +44,11 @@ Si « Découper en chunks » est retiré, quelle méthode de diagnostic est déf
 Quel verdict respecte la frontière de validité de cette session ?
 
 - A. Le mécanisme garantit exactitude, vitesse et stabilité pour toute charge.
-- B. Le chunking améliore l’exécution; il ne change pas automatiquement la capacité informationnelle de l’état.
+- B. Le chunking améliore l’exécution ; il ne change pas automatiquement la capacité informationnelle de l’état.
 - C. Un exemple réussi prouve la supériorité de l’architecture complète.
 - D. Le nom du mécanisme suffit pour choisir la production.
 
-**Réponse: B.** Le chunking améliore l’exécution; il ne change pas automatiquement la capacité informationnelle de l’état. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.
+**Réponse: B.** Le chunking améliore l’exécution ; il ne change pas automatiquement la capacité informationnelle de l’état. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.
 
 ---
 

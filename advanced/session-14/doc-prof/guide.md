@@ -99,7 +99,7 @@ Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opérati
 | 2 | « Lire avant d’écrire suffit à garantir le résultat, sans hypothèse ni mesure. » | La mémoire prédit d’abord : v̂ = Sᵀk. Sur S = [[2,3],[5,1]] avec k=[1,0], v̂ = [2,3] — exactement ce qu’une requête alignée lirait. L’écriture devient conditionnelle à l’état, plus seulement à l’entrée. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 | 3 | « Erreur locale suffit à garantir le résultat, sans hypothèse ni mesure. » | Seulement la différence : e = v − v̂ = [7,6]. Elle contient à la fois ce qui manque (composantes positives) et ce qui doit s’effacer (négatives). Et si v̂ = v, alors e = [0,0] : le token redondant n’écrit rien. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 
-> **Frontière à maintenir:** La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
+> **Frontière à maintenir:** La règle delta réduit certaines interférences ; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
 
 ## Questions de relance
 

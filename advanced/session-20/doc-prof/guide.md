@@ -119,7 +119,7 @@ Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opérati
 | 2 | « Dilution suffit à garantir le résultat, sans hypothèse ni mesure. » | Sous l’hypothèse de contributions à peu près orthogonales (‖F_l‖ = 0,5), l’énergie suit ‖x_l‖² ≈ 1 + 0,25·l : la part de x₀ passe de 100 % à 25 % (l = 12), 14,3 % (l = 24), 7,7 % (l = 48). Diluée, jamais effacée — l’addition est conservatrice. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 | 3 | « États de profondeur suffit à garantir le résultat, sans hypothèse ni mesure. » | La solution : photographier en route. Conserver quelques x_j choisis — {x₀, x₁₂, x₂₄} — comme points de récupération le long de la profondeur, analogues informationnels des checkpoints d’entraînement. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 
-> **Frontière à maintenir:** AttnRes est présenté comme mécanisme de cours et étude de cas rapportée; ses détails exacts dans Kimi K3 nécessitent une source primaire.
+> **Frontière à maintenir:** AttnRes est présenté comme mécanisme de cours et étude de cas rapportée ; ses détails exacts dans Kimi K3 nécessitent une source primaire.
 
 ## Questions de relance
 

@@ -340,7 +340,7 @@ Deux choses distinctes portent le même mot. Les poids appris hors ligne — emb
 
 # Frontière, preuve et sources
 
-Il n’existe pas de meilleur assemblage universel. Un schéma est une hypothèse; seuls tests contrôlés, profils matériels et évaluations utilisateur établissent sa valeur.
+Il n’existe pas de meilleur assemblage universel. Un schéma est une hypothèse ; seuls tests contrôlés, profils matériels et évaluations utilisateur établissent sa valeur.
 
 **Statut de preuve :** Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.
 

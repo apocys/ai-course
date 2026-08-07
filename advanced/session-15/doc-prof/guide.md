@@ -99,7 +99,7 @@ Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opérati
 | 2 | « Récurrence naïve suffit à garantir le résultat, sans hypothèse ni mesure. » | Le diagnostic précis : la DÉPENDANCE est séquentielle (chaque S_t dépend de S_{t−1}), mais la majorité du CALCUL par token — produits q·k locaux, écritures k vᵀ — ne l’est pas. La récurrence naïve sérialise tout parce qu’elle ne sépare pas les deux. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 | 3 | « Découper en chunks suffit à garantir le résultat, sans hypothèse ni mesure. » | Un chunk de C tokens calcule d’un coup ses interactions internes autorisées (matrice C×C triangulaire) et lit le passé antérieur via l’état entrant : O = M·V + K·S_entrant. Sur la trace, le chunk 1 produit S₄, le chunk 2 le consomme — et o₅..o₈ sont exactement ceux de la récurrence. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 
-> **Frontière à maintenir:** Le chunking améliore l’exécution; il ne change pas automatiquement la capacité informationnelle de l’état.
+> **Frontière à maintenir:** Le chunking améliore l’exécution ; il ne change pas automatiquement la capacité informationnelle de l’état.
 
 ## Questions de relance
 

@@ -36,7 +36,7 @@ Avant la séance, le formateur exécute lui-même le cas guidé et le laboratoir
 
 ### 1. Trois projections apprises
 
-Chaque représentation x produit q=xW_Q, k=xW_K et v=xW_V. La requête exprime ce que la position cherche; la clé décrit comment elle peut être retrouvée; la valeur porte l’information à mélanger.
+Chaque représentation x produit q=xW_Q, k=xW_K et v=xW_V. La requête exprime ce que la position cherche ; la clé décrit comment elle peut être retrouvée ; la valeur porte l’information à mélanger.
 
 > **Formule de travail:** `Q=XW_Q, K=XW_K, V=XW_V`
 
@@ -70,7 +70,7 @@ Plusieurs têtes calculent des relations différentes, leurs sorties sont concat
 
 ### Conduite du cas guidé
 
-Trace réduite : q=[2,1], clés k_Maya=[1,1], k_livre=[0,2]. La tête réelle a d_head=4 ; nos vecteurs n’affichent que 2 coordonnées (illustration tronquée), mais la mise à l’échelle garde la vraie dimension. Scores bruts : 3 et 2; division par √4=2 donne 1,5 et 1. Softmax ≈ [0,62;0,38]. La sortie mélange 62 % de v_Maya et 38 % de v_livre. Pour une position antérieure, le masque causal supprimerait toute clé future.
+Trace réduite : q=[2,1], clés k_Maya=[1,1], k_livre=[0,2]. La tête réelle a d_head=4 ; nos vecteurs n’affichent que 2 coordonnées (illustration tronquée), mais la mise à l’échelle garde la vraie dimension. Scores bruts : 3 et 2 ; division par √4=2 donne 1,5 et 1. Softmax ≈ [0,62;0,38]. La sortie mélange 62 % de v_Maya et 38 % de v_livre. Pour une position antérieure, le masque causal supprimerait toute clé future.
 
 Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opération, sa forme et le signe attendu. Après chaque ligne, demandez : « Qu’est-ce qui a changé ? Qu’est-ce qui est resté fixe ? Quelle hypothèse avons-nous utilisée ? » Une erreur de calcul corrigée avec une chaîne causale vaut davantage qu’un résultat deviné.
 
@@ -85,7 +85,7 @@ Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opérati
 
 | # | Idée fausse observable | Correction ancrée | Relance |
 |---|---|---|---|
-| 1 | « Trois projections apprises suffit à garantir le résultat, sans hypothèse ni mesure. » | Chaque représentation x produit q=xW_Q, k=xW_K et v=xW_V. La requête exprime ce que la position cherche; la clé décrit comment elle peut être retrouvée; la valeur porte l’information à mélanger. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 1 | « Trois projections apprises suffit à garantir le résultat, sans hypothèse ni mesure. » | Chaque représentation x produit q=xW_Q, k=xW_K et v=xW_V. La requête exprime ce que la position cherche ; la clé décrit comment elle peut être retrouvée ; la valeur porte l’information à mélanger. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 | 2 | « Compatibilité requête-clé suffit à garantir le résultat, sans hypothèse ni mesure. » | Le produit scalaire q·k mesure l’alignement. Dans « Maya posa le livre… Elle le reprit », une tête peut apprendre que la requête de « Elle » s’aligne avec la clé de « Maya ». | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 | 3 | « Mise à l’échelle suffit à garantir le résultat, sans hypothèse ni mesure. » | Quand d_head augmente, les produits scalaires peuvent devenir grands et saturer la softmax. Diviser par √d_head maintient une échelle plus stable. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 

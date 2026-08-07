@@ -340,7 +340,7 @@ Ce poids décrit l’influence de x₂₄ dans ce module de récupération préc
 
 # Frontière, preuve et sources
 
-AttnRes est présenté comme mécanisme de cours et étude de cas rapportée; ses détails exacts dans Kimi K3 nécessitent une source primaire.
+AttnRes est présenté comme mécanisme de cours et étude de cas rapportée ; ses détails exacts dans Kimi K3 nécessitent une source primaire.
 
 **Statut de preuve :** Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.
 

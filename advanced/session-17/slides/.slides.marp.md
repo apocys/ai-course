@@ -335,7 +335,7 @@ du document fourni est enseigné comme « rapporté », avec l’étiquette.
 
 > « Le cours décrit l’architecture de Kimi K3, donc c’est documenté. »
 
-Le cours rapporte ce qu’un document fourni attribue à une architecture K3-style. Aucune publication primaire n’est attachée ici. Les demi-vies 6,58 et 0,43 sont vérifiables au crayon ; les comptes de couches et les ratios ne le sont pas. « Rapporté par la source » n’est pas une formule de prudence, c’est le statut réel.
+Le cours rapporte ce qu’un document fourni attribue à une architecture K3-style. La publication primaire est un rapport technique du fournisseur (arXiv:2510.26692), cité mais non répliqué ici. Les demi-vies 6,58 et 0,43 sont vérifiables au crayon ; les comptes de couches et les ratios ne le sont pas. « Rapporté par la source » n’est pas une formule de prudence, c’est le statut réel.
 
 > « Une porte par canal est strictement meilleure qu’un α scalaire, sinon personne ne la mettrait dans un produit. »
 

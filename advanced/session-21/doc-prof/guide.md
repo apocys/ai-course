@@ -163,7 +163,7 @@ Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opérati
 | 2 | « Entrée et représentation suffit à garantir le résultat, sans hypothèse ni mesure. » | Ce support est le flux résiduel : le texte devient tokens puis embeddings, et un vecteur de d_model = 4096 par position traverse les 48 blocs, chacun AJOUTANT sa contribution (session 20). Le flux est le bus de données de toute l’architecture. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 | 3 | « Mélange séquentiel suffit à garantir le résultat, sans hypothèse ni mesure. » | Le motif hybride : trois couches delta (état fixe, longueur quasi gratuite) puis une couche exacte sous MLA (rappel fidèle, cache réduit). Résultat de la trace : 1,5 Gio de cache et 1,1 Mio d’état — ÷16 sur le poste dominant. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 
-> **Frontière à maintenir:** Il n’existe pas de meilleur assemblage universel. Un schéma est une hypothèse; seuls tests contrôlés, profils matériels et évaluations utilisateur établissent sa valeur.
+> **Frontière à maintenir:** Il n’existe pas de meilleur assemblage universel. Un schéma est une hypothèse ; seuls tests contrôlés, profils matériels et évaluations utilisateur établissent sa valeur.
 
 ## Questions de relance
 

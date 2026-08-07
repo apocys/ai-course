@@ -335,7 +335,7 @@ the supplied document is taught as “reported”, label attached.
 
 > “The course describes the Kimi K3 architecture, so it is documented.”
 
-The course reports what a supplied document attributes to a K3-style architecture. No primary publication is attached here. The 6.58 and 0.43 half-lives are checkable with a pencil; layer counts and ratios are not. “Source-reported” is not hedging, it is the actual status.
+The course reports what a supplied document attributes to a K3-style architecture. The primary publication is a vendor technical report (arXiv:2510.26692), cited but not replicated here. The 6.58 and 0.43 half-lives are checkable with a pencil; layer counts and ratios are not. “Source-reported” is not hedging, it is the actual status.
 
 > “A per-channel gate is strictly better than a scalar α, otherwise nobody would ship it.”
 

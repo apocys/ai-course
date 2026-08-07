@@ -332,7 +332,7 @@ Le triangle temporaire croît en C² : de C=64 à C=128, il est multiplié par 4
 
 # Frontière, preuve et sources
 
-Le chunking améliore l’exécution; il ne change pas automatiquement la capacité informationnelle de l’état.
+Le chunking améliore l’exécution ; il ne change pas automatiquement la capacité informationnelle de l’état.
 
 **Statut de preuve :** Mécanismes établis ; les simplifications numériques sont pédagogiques.
 

@@ -48,7 +48,7 @@ La log-softmax stabilisée soustrait le log-sum-exp. La perte choisit ensuite le
 
 ### 3. Rétropropagation
 
-La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire; le checkpointing d’activations échange du recalcul contre de la mémoire.
+La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire ; le checkpointing d’activations échange du recalcul contre de la mémoire.
 
 ### 4. Optimiseur
 
@@ -56,7 +56,7 @@ AdamW combine moments des gradients, taux d’apprentissage et décroissance des
 
 ### 5. Précision et parallélisme
 
-BF16 réduit la mémoire des tenseurs sans représenter tous les états en pleine précision. Le parallélisme de données réplique les poids; tensor/pipeline parallel répartissent d’autres dimensions avec communication.
+BF16 réduit la mémoire des tenseurs sans représenter tous les états en pleine précision. Le parallélisme de données réplique les poids ; tensor/pipeline parallel répartissent d’autres dimensions avec communication.
 
 ### 6. Checkpoint complet
 
@@ -81,9 +81,9 @@ Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opérati
 |---|---|---|---|
 | 1 | « Objectif causal suffit à garantir le résultat, sans hypothèse ni mesure. » | Le modèle maximise la vraisemblance du prochain token à chaque position autorisée par le masque causal. La perte moyenne agrège les positions et les exemples valides. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 | 2 | « Entropie croisée depuis les logits suffit à garantir le résultat, sans hypothèse ni mesure. » | La log-softmax stabilisée soustrait le log-sum-exp. La perte choisit ensuite le log-probabilité de la cible. Des logits plus grands ne sont utiles que relativement aux autres. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
-| 3 | « Rétropropagation suffit à garantir le résultat, sans hypothèse ni mesure. » | La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire; le checkpointing d’activations échange du recalcul contre de la mémoire. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 3 | « Rétropropagation suffit à garantir le résultat, sans hypothèse ni mesure. » | La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire ; le checkpointing d’activations échange du recalcul contre de la mémoire. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 
-> **Frontière à maintenir:** Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation; aucune estimation du laboratoire n’est un benchmark.
+> **Frontière à maintenir:** Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation ; aucune estimation du laboratoire n’est un benchmark.
 
 ## Questions de relance
 

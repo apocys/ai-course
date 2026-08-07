@@ -75,11 +75,11 @@
 <p><strong>Formule de travail:</strong> <code>CE(z,y)=−z_y+log Σ exp(z_j)</code></p>
 </blockquote>
 <h3>3. Rétropropagation</h3>
-<p>La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire; le checkpointing d’activations échange du recalcul contre de la mémoire.</p>
+<p>La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire ; le checkpointing d’activations échange du recalcul contre de la mémoire.</p>
 <h3>4. Optimiseur</h3>
 <p>AdamW combine moments des gradients, taux d’apprentissage et décroissance des poids. Le clipping peut borner des gradients extrêmes, mais ne répare pas une donnée ou une architecture défectueuse.</p>
 <h3>5. Précision et parallélisme</h3>
-<p>BF16 réduit la mémoire des tenseurs sans représenter tous les états en pleine précision. Le parallélisme de données réplique les poids; tensor/pipeline parallel répartissent d’autres dimensions avec communication.</p>
+<p>BF16 réduit la mémoire des tenseurs sans représenter tous les états en pleine précision. Le parallélisme de données réplique les poids ; tensor/pipeline parallel répartissent d’autres dimensions avec communication.</p>
 <h3>6. Checkpoint complet</h3>
 <p>Une reprise exacte exige poids, état de l’optimiseur, scheduler, scaler éventuel, position dans les données et états aléatoires. Un fichier de poids seul n’est pas un checkpoint d’entraînement complet.</p>
 <h3>Conduite du cas guidé</h3>
@@ -118,13 +118,13 @@
 <tr>
 <td>3</td>
 <td>« Rétropropagation suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire; le checkpointing d’activations échange du recalcul contre de la mémoire.</td>
+<td>La règle de chaîne calcule comment chaque paramètre a contribué à la perte. Les activations sauvegardées coûtent de la mémoire ; le checkpointing d’activations échange du recalcul contre de la mémoire.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>Frontière à maintenir:</strong> Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation; aucune estimation du laboratoire n’est un benchmark.</p>
+<p><strong>Frontière à maintenir:</strong> Les performances distribuées dépendent du matériel, du réseau, de la taille du modèle et de l’implémentation ; aucune estimation du laboratoire n’est un benchmark.</p>
 </blockquote>
 <h2>Questions de relance</h2>
 <ol>

@@ -335,7 +335,7 @@ Elle n’efface rien : elle ajoute βk eᵀ. Le remplacement exact du cas A n’
 
 # Frontière, preuve et sources
 
-La règle delta réduit certaines interférences; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
+La règle delta réduit certaines interférences ; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.
 
 **Statut de preuve :** Mécanismes établis ; les simplifications numériques sont pédagogiques.
 
