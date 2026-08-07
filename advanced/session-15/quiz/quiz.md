@@ -7,7 +7,7 @@ Résolvez la variante du cas guidé : Passez de 8 à 10 tokens avec des chunks d
 - A. Pour 8 tokens en chunks de 4, le premier calcule un triangle 4×4 puis transmet S₄. Le second reçoit S₄, calcule son triangle local et produit S₈. Aucun token du premier bloc ne peut lire le second.
 - B. Le chunking améliore l’exécution; il ne change pas automatiquement la capacité informationnelle de l’état.
 - C. Les chunks ont les tailles [4,4,2]. Les deux premiers utilisent des triangles 4×4; le dernier un triangle 2×2. L’état de fin S₄ puis S₈ traverse les frontières; aucune position ne peut lire un token futur.
-- D. Une mise à jour S_t dépend de S_{t−1}; exécuter strictement token après token sous-utilise les grandes opérations matricielles du GPU.
+- D. Le diagnostic précis : la DÉPENDANCE est séquentielle (chaque S_t dépend de S_{t−1}), mais la majorité du CALCUL par token — produits q·k locaux, écritures k vᵀ — ne l’est pas. La récurrence naïve sérialise tout parce qu’elle ne sépare pas les deux.
 
 **Réponse: C.** Les chunks ont les tailles [4,4,2]. Les deux premiers utilisent des triangles 4×4; le dernier un triangle 2×2. L’état de fin S₄ puis S₈ traverse les frontières; aucune position ne peut lire un token futur. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.
 

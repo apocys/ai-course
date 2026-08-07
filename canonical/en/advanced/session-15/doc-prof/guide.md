@@ -95,9 +95,9 @@ Do not reveal the result at once. Ask learners to predict the next operation, it
 
 | # | Observable misconception | Grounded correction | Probe |
 |---|---|---|---|
-| 1 | “Prefill and decode guarantees the outcome without assumptions or measurement.” | Prefill processes a whole prompt; decode then adds one token at a time. They share the mechanism but offer different parallelism. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 2 | “Naive recurrence guarantees the outcome without assumptions or measurement.” | Update S_t depends on S_{t−1}; strict token-by-token execution underuses large GPU matrix operations. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 3 | “Split into chunks guarantees the outcome without assumptions or measurement.” | A chunk contains multiple tokens. The system computes permitted internal interactions in parallel, then passes summarized state to the next chunk. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 1 | “Prefill and decode guarantees the outcome without assumptions or measurement.” | Two phases, two regimes: prefill sees all prompt tokens at once (massively parallelizable work); decode adds one token per step (intrinsically sequential work). Same mechanism, opposite execution profiles. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “Naive recurrence guarantees the outcome without assumptions or measurement.” | The precise diagnosis: the DEPENDENCY is sequential (each S_t depends on S_{t−1}), but most of the per-token COMPUTE — local q·k products, k vᵀ writes — is not. Naive recurrence serializes everything because it never separates the two. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “Split into chunks guarantees the outcome without assumptions or measurement.” | A chunk of C tokens computes all its permitted internal interactions at once (a triangular C×C matrix) and reads the earlier past through the incoming state: O = M·V + K·S_in. In the trace, chunk 1 produces S₄, chunk 2 consumes it — and o₅..o₈ are exactly those of the recurrence. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
 > **Boundary to maintain:** Chunking improves execution; it does not automatically change the information capacity of state.
 
@@ -140,7 +140,8 @@ Follow-up closes only when the new artifact shows the causal chain, check, and b
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 10.
-- Vaswani et al., Attention Is All You Need (2017).
+- Katharopoulos et al., “Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention”, ICML (2020).
+- Yang et al., “Gated Linear Attention Transformers with Hardware-Efficient Training” (chunkwise parallel form), ICML (2024).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

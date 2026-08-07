@@ -1345,12 +1345,12 @@ assets['advanced-14'] = {
 
 assets['advanced-15'] = {
   "diagram": {
-    "fr": "PROMPT : 8 tokens, chunks de 4          PRÉFILL (parallèle)\n┌──────── CHUNK 1 : t1..t4 ────────┐   ┌──────── CHUNK 2 : t5..t8 ────────┐\n│  M = tril(Q Kᵀ)   4×4            │   │  M = tril(Q Kᵀ)   4×4            │\n│    ┌1 . . .┐   « . » = masqué    │   │    ┌1 . . .┐                     │\n│    │. 1 . .│     (futur)         │   │    │. 1 . .│                     │\n│    │1 . 1 .│                     │   │    │1 . 1 .│                     │\n│    └. 1 . 1┘                     │   │    └. 1 . 1┘                     │\n│  O = M·V + K·S₀                  │   │  O = M·V + K·S₄                  │\n└───────────────┬──────────────────┘   └───────────────┬──────────────────┘\n   S₀ = 0 ──────┤                            S₄ ───────┤\n                ▼  S₄ = S₀ + K₁ᵀV₁                     ▼  S₈ = S₄ + K₂ᵀV₂\n          S₄ = [[3,4],          ───SÉQUENTIEL───▶ S₈ = [[4,5],\n                [5,5]]           (1 seule passe)        [7,7]]\n\nDÉCODAGE : 1 token → M est 1×1, il ne reste que O = q ᵀS  (aucun triangle)",
-    "en": "PROMPT: 8 tokens, chunks of 4            PREFILL (parallel)\n┌──────── CHUNK 1 : t1..t4 ────────┐   ┌──────── CHUNK 2 : t5..t8 ────────┐\n│  M = tril(Q Kᵀ)   4×4            │   │  M = tril(Q Kᵀ)   4×4            │\n│    ┌1 . . .┐   “ . ” = masked    │   │    ┌1 . . .┐                     │\n│    │. 1 . .│     (future)        │   │    │. 1 . .│                     │\n│    │1 . 1 .│                     │   │    │1 . 1 .│                     │\n│    └. 1 . 1┘                     │   │    └. 1 . 1┘                     │\n│  O = M·V + K·S₀                  │   │  O = M·V + K·S₄                  │\n└───────────────┬──────────────────┘   └───────────────┬──────────────────┘\n   S₀ = 0 ──────┤                            S₄ ───────┤\n                ▼  S₄ = S₀ + K₁ᵀV₁                     ▼  S₈ = S₄ + K₂ᵀV₂\n          S₄ = [[3,4],          ──SEQUENTIAL──▶  S₈ = [[4,5],\n                [5,5]]           (one hop only)        [7,7]]\n\nDECODE: 1 token → M is 1×1, all that remains is O = qᵀS  (no triangle)"
+    "fr": "PROMPT : 8 tokens, chunks de 4          PRÉFILL (parallèle)\n┌──────── CHUNK 1 : t1..t4 ────────┐   ┌──────── CHUNK 2 : t5..t8 ────────┐\n│  M = tril(Q Kᵀ)   4×4            │   │  M = tril(Q Kᵀ)   4×4            │\n│    ┌1 . . .┐   « . » = masqué    │   │    ┌1 . . .┐                     │\n│    │0 1 . .│     (futur)         │   │    │0 1 . .│                     │\n│    │1 0 1 .│   « 0 » = q·k nul   │   │    │1 0 1 .│                     │\n│    └0 1 0 1┘     (autorisé)      │   │    └0 1 0 1┘                     │\n│  O = M·V + K·S₀                  │   │  O = M·V + K·S₄                  │\n└───────────────┬──────────────────┘   └───────────────┬──────────────────┘\n   S₀ = 0 ──────┤                            S₄ ───────┤\n                ▼  S₄ = S₀ + K₁ᵀV₁                     ▼  S₈ = S₄ + K₂ᵀV₂\n          S₄ = [[3,4],          ───SÉQUENTIEL───▶ S₈ = [[4,5],\n                [5,5]]           (1 seule passe)        [7,7]]\n\nDÉCODAGE : 1 token → M est 1×1, il ne reste que O = qᵀS  (aucun triangle)",
+    "en": "PROMPT: 8 tokens, chunks of 4            PREFILL (parallel)\n┌──────── CHUNK 1 : t1..t4 ────────┐   ┌──────── CHUNK 2 : t5..t8 ────────┐\n│  M = tril(Q Kᵀ)   4×4            │   │  M = tril(Q Kᵀ)   4×4            │\n│    ┌1 . . .┐   “ . ” = masked    │   │    ┌1 . . .┐                     │\n│    │0 1 . .│     (future)        │   │    │0 1 . .│                     │\n│    │1 0 1 .│   “ 0 ” = zero q·k  │   │    │1 0 1 .│                     │\n│    └0 1 0 1┘     (allowed)       │   │    └0 1 0 1┘                     │\n│  O = M·V + K·S₀                  │   │  O = M·V + K·S₄                  │\n└───────────────┬──────────────────┘   └───────────────┬──────────────────┘\n   S₀ = 0 ──────┤                            S₄ ───────┤\n                ▼  S₄ = S₀ + K₁ᵀV₁                     ▼  S₈ = S₄ + K₂ᵀV₂\n          S₄ = [[3,4],          ──SEQUENTIAL──▶  S₈ = [[4,5],\n                [5,5]]           (one hop only)        [7,7]]\n\nDECODE: 1 token → M is 1×1, all that remains is O = qᵀS  (no triangle)"
   },
   "trace": {
     "fr": "8 tokens, d=2, chunk C=4, q_t = k_t, S₀ = [[0,0],[0,0]]\n  chunk 1 : k=[1,0],[0,1],[1,0],[0,1]   v=[2,3],[5,1],[1,1],[0,4]\n  chunk 2 : k=[1,0],[0,1],[1,0],[0,1]   v=[0,1],[2,2],[1,0],[0,0]\n\n── CHUNK 1 ───────────────────────────────────────────────────────\n  Q Kᵀ masqué en triangle inférieur (i lit j ≤ i) :\n      ┌1 0 0 0┐\n      │0 1 0 0│      les zéros au-dessus de la diagonale\n      │1 0 1 0│      sont la causalité, pas une valeur nulle\n      └0 1 0 1┘\n  O = M·V + K·S₀ ,  S₀=0 :\n    o₁=[2,3]  o₂=[5,1]  o₃=v₁+v₃=[3,4]  o₄=v₂+v₄=[5,5]\n  état sortant  S₄ = K₁ᵀV₁ = [[3,4],[5,5]]\n\n── CHUNK 2 (reçoit S₄, ne voit jamais v₁..v₄ individuellement) ────\n  terme inter-chunk : q₅ᵀS₄ = [3,4]   ;  q₆ᵀS₄ = [5,5]\n    o₅ = [3,4] + v₅        = [3,4]+[0,1] = [3,5]\n    o₆ = [5,5] + v₆        = [5,5]+[2,2] = [7,7]\n    o₇ = [3,4] + v₅+v₇     = [3,4]+[1,1] = [4,5]\n    o₈ = [5,5] + v₆+v₈     = [5,5]+[2,2] = [7,7]\n  S₈ = S₄ + K₂ᵀV₂ = [[3+1,4+1],[5+2,5+2]] = [[4,5],[7,7]]\n  ✅ o₅..o₈ sont EXACTEMENT ceux de la récurrence token par token\n\n── ❌ ERREUR 1 : oublier le terme d’état entrant ──────────────────\n  o₅ = v₅ = [0,1]  au lieu de [3,5] : le chunk 2 a perdu tout le prompt\n\n── ❌ ERREUR 2 : masque plein au lieu du triangle ─────────────────\n  o₅ inclurait v₇ : [3,4]+[0,1]+[1,0] = [4,5] ≠ [3,5]\n  le token 5 lit le token 7 → fuite du futur, invisible en préfill,\n  impossible à reproduire en décodage : la perplexité chute « trop bien »\n\nCONTRÔLE DE FORME : K(4×2)·Kᵀ(2×4) → M(4×4) ; M(4×4)·V(4×2) → O(4×2) ;\nK(4×2)·S(2×2) → (4×2). Mémoire temporaire du triangle = C² = 16, pas 4.",
-    "en": "8 tokens, d=2, chunk C=4, q_t = k_t, S₀ = [[0,0],[0,0]]\n  chunk 1: k=[1,0],[0,1],[1,0],[0,1]   v=[2,3],[5,1],[1,1],[0,4]\n  chunk 2: k=[1,0],[0,1],[1,0],[0,1]   v=[0,1],[2,2],[1,0],[0,0]\n\n── CHUNK 1 ───────────────────────────────────────────────────────\n  Q Kᵀ masked to the lower triangle (i reads j ≤ i):\n      ┌1 0 0 0┐\n      │0 1 0 0│      the zeros above the diagonal are\n      │1 0 1 0│      causality, not a numerically null value\n      └0 1 0 1┘\n  O = M·V + K·S₀ , with S₀=0:\n    o₁=[2,3]  o₂=[5,1]  o₃=v₁+v₃=[3,4]  o₄=v₂+v₄=[5,5]\n  outgoing state  S₄ = K₁ᵀV₁ = [[3,4],[5,5]]\n\n── CHUNK 2 (receives S₄, never sees v₁..v₄ individually) ──────────\n  inter-chunk term: q₅ᵀS₄ = [3,4]   ;  q₆ᵀS₄ = [5,5]\n    o₅ = [3,4] + v₅        = [3,4]+[0,1] = [3,5]\n    o₆ = [5,5] + v₆        = [5,5]+[2,2] = [7,7]\n    o₇ = [3,4] + v₅+v₇     = [3,4]+[1,1] = [4,5]\n    o₈ = [5,5] + v₆+v₈     = [5,5]+[2,2] = [7,7]\n  S₈ = S₄ + K₂ᵀV₂ = [[3+1,4+1],[5+2,5+2]] = [[4,5],[7,7]]\n  ✅ o₅..o₈ are EXACTLY those of the token-by-token recurrence\n\n── ❌ BUG 1: dropping the incoming-state term ─────────────────────\n  o₅ = v₅ = [0,1] instead of [3,5]: chunk 2 lost the whole prompt\n\n── ❌ BUG 2: full mask instead of the triangle ────────────────────\n  o₅ would include v₇: [3,4]+[0,1]+[1,0] = [4,5] ≠ [3,5]\n  token 5 reads token 7 → future leakage, invisible during prefill,\n  unreproducible at decode: perplexity drops “suspiciously well”\n\nSHAPE CHECK: K(4×2)·Kᵀ(2×4) → M(4×4); M(4×4)·V(4×2) → O(4×2);\nK(4×2)·S(2×2) → (4×2). Triangle scratch memory = C² = 16, not 4."
+    "en": "8 tokens, d=2, chunk C=4, q_t = k_t, S₀ = [[0,0],[0,0]]\n  chunk 1: k=[1,0],[0,1],[1,0],[0,1]   v=[2,3],[5,1],[1,1],[0,4]\n  chunk 2: k=[1,0],[0,1],[1,0],[0,1]   v=[0,1],[2,2],[1,0],[0,0]\n\n── CHUNK 1 ───────────────────────────────────────────────────────\n  Q Kᵀ masked to the lower triangle (i reads j ≤ i):\n      ┌1 0 0 0┐\n      │0 1 0 0│      the zeros above the diagonal are\n      │1 0 1 0│      causality, not a numerically null value\n      └0 1 0 1┘\n  O = M·V + K·S₀ , with S₀=0:\n    o₁=[2,3]  o₂=[5,1]  o₃=v₁+v₃=[3,4]  o₄=v₂+v₄=[5,5]\n  outgoing state  S₄ = K₁ᵀV₁ = [[3,4],[5,5]]\n\n── CHUNK 2 (receives S₄, never sees v₁..v₄ individually) ──────────\n  inter-chunk term: q₅ᵀS₄ = [3,4];   q₆ᵀS₄ = [5,5]\n    o₅ = [3,4] + v₅        = [3,4]+[0,1] = [3,5]\n    o₆ = [5,5] + v₆        = [5,5]+[2,2] = [7,7]\n    o₇ = [3,4] + v₅+v₇     = [3,4]+[1,1] = [4,5]\n    o₈ = [5,5] + v₆+v₈     = [5,5]+[2,2] = [7,7]\n  S₈ = S₄ + K₂ᵀV₂ = [[3+1,4+1],[5+2,5+2]] = [[4,5],[7,7]]\n  ✅ o₅..o₈ are EXACTLY those of the token-by-token recurrence\n\n── ❌ BUG 1: dropping the incoming-state term ─────────────────────\n  o₅ = v₅ = [0,1] instead of [3,5]: chunk 2 lost the whole prompt\n\n── ❌ BUG 2: full mask instead of the triangle ────────────────────\n  o₅ would include v₇: [3,4]+[0,1]+[1,0] = [4,5] ≠ [3,5]\n  token 5 reads token 7 → future leakage, invisible during prefill,\n  unreproducible at decode: perplexity drops “suspiciously well”\n\nSHAPE CHECK: K(4×2)·Kᵀ(2×4) → M(4×4); M(4×4)·V(4×2) → O(4×2);\nK(4×2)·S(2×2) → (4×2). Triangle scratch memory = C² = 16, not 4."
   },
   "table": {
     "title": {
@@ -1489,7 +1489,101 @@ assets['advanced-15'] = {
       "fr": "Faire calculer C² pour C = 16, 64, 128 et comparer à un budget SRAM annoncé. Terminer sur « il n’y a pas de bon C, il y a un bon C pour ce GPU » — c’est la seule conclusion honnête.",
       "en": "Have them compute C² for C = 16, 64, 128 and compare against a stated SRAM budget. Close on “there is no good C, there is a good C for this GPU” — the only honest conclusion."
     }
-  ]
+  ],
+  problemNotes: [
+    {
+      fr: 'Chronométrer un vrai chat à main levée : « le premier mot met deux secondes, les suivants trente millisecondes — pourquoi ? ». La question du vécu utilisateur amorce mieux le beat que le vocabulaire préfill/décodage.',
+      en: 'Time a real chat by show of hands: “the first word takes two seconds, the next ones thirty milliseconds — why?”. The lived-experience question primes the beat better than the prefill/decode vocabulary.',
+    },
+    {
+      fr: 'Faire mimer la chaîne : huit apprenants, chacun ne calcule qu’après avoir reçu le papier du précédent. Pointer les sept qui attendent : « voilà le GPU ». L’image reste toute la séance.',
+      en: 'Act out the chain: eight learners, each may compute only after receiving the previous one’s slip. Point at the seven who are waiting: “that is the GPU”. The image lasts the whole session.',
+    },
+    {
+      fr: 'Demander : « que faudrait-il pour que la moitié droite du tableau travaille en même temps que la gauche ? ». Les propositions spontanées — copier le passé ? tout renvoyer ? — préparent la valeur d’un état unique S₄.',
+      en: 'Ask: “what would it take for the right half of the board to work at the same time as the left?”. The spontaneous proposals — copy the past? resend everything? — set up the value of a single state S₄.',
+    },
+    {
+      fr: 'Poser le piège avant la solution : « dans un bloc calculé d’un coup, qu’est-ce qui empêche t5 de lire t7 ? ». Réponse honnête : rien — sauf le masque. Laisser le malaise s’installer avant de montrer le triangle.',
+      en: 'Set the trap before the solution: “in a block computed all at once, what stops t5 from reading t7?”. Honest answer: nothing — except the mask. Let the discomfort settle before showing the triangle.',
+    },
+    {
+      fr: 'Écrire S₄ = [[3,4],[5,5]] au tableau et demander : « v₁ était [2,3] — où est-il ? ». Le silence est la leçon : il est dedans, mais plus séparable. Rappel explicite de la superposition de la session 13.',
+      en: 'Write S₄ = [[3,4],[5,5]] on the board and ask: “v₁ was [2,3] — where is it?”. The silence is the lesson: it is in there, but no longer separable. An explicit callback to session 13’s superposition.',
+    },
+    {
+      fr: 'Sonder : « chunk de 4, de 64, de 4 096 : qui dit mieux ? ». Faire voter pour un C avant d’exposer le compromis — voter force chacun à choisir un critère, et les critères divergents font le débat du beat.',
+      en: 'Poll: “chunk of 4, of 64, of 4,096: any advance?”. Have them vote for a C before exposing the trade-off — voting forces everyone to pick a criterion, and the diverging criteria fuel the beat’s debate.',
+    },
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse : le triangle devient 1×1, c’est-à-dire trivial — il ne reste que la lecture d’état O = qᵀS plus le terme local. Toute la machinerie chunkwise est une optimisation du préfill ; le décodage n’en profite pas. Erreur attendue : « un 4×4 avec du padding ».',
+      en: 'Answer: the triangle becomes 1×1, i.e. trivial — only the state read O = qᵀS plus the local term remains. The whole chunkwise machinery is a prefill optimization; decode gains nothing from it. Expected wrong answer: “a 4×4 with padding”.',
+    },
+    {
+      fr: 'Réponse : les mises à jour d’état forment une chaîne — les paralléliser telles quelles changerait le résultat ; mais une par une, chaque pas n’offre qu’un produit vecteur-matrice et les unités matricielles restent inoccupées. Nuance à exiger : le GPU n’est pas « lent », il est inoccupé.',
+      en: 'Answer: the state updates form a chain — parallelizing them as-is would change the result; but one at a time, each step offers only a vector-matrix product and the matrix units sit idle. Nuance to demand: the GPU is not “slow”, it is idle.',
+    },
+    {
+      fr: 'Réponse : chunks {1-2}{3-4}{5-6}{7-8} → transmettre S₂, S₄, S₆, soit trois passages au lieu d’un ; o₅..o₈ = [3,5],[7,7],[4,5],[7,7], inchangés — le chunking est exact, seule l’exécution change. Erreur attendue : « retrouver » des écarts d’arrondi imaginaires.',
+      en: 'Answer: chunks {1-2}{3-4}{5-6}{7-8} → hand off S₂, S₄, S₆, three passes instead of one; o₅..o₈ = [3,5],[7,7],[4,5],[7,7], unchanged — chunking is exact, only the execution changes. Expected wrong answer: “finding” imaginary rounding differences.',
+    },
+    {
+      fr: 'Réponse : causes différentes — (3,4) est au-dessus de la diagonale, interdite par la causalité ; k₃·k₄ = 0 est un zéro CALCULÉ qui avait le droit d’être non nul. Si k₃·k₄ valait 1, la case (4,3) — sous la diagonale — deviendrait 1, mais (3,4) resterait masquée. Erreur attendue : « c’est zéro partout, même chose ».',
+      en: 'Answer: different causes — (3,4) sits above the diagonal, forbidden by causality; k₃·k₄ = 0 is a COMPUTED zero that was allowed to be nonzero. If k₃·k₄ were 1, cell (4,3) — below the diagonal — would become 1, but (3,4) would stay masked. Expected wrong answer: “it is zero everywhere, same thing”.',
+    },
+    {
+      fr: 'Réponse : o₅ = q₅ᵀS₄ + v₅ = [3,4] + [0,1] = [3,5] — terme hérité plus terme local. Le chunk 2 ne peut plus savoir COMMENT [3,4] se décompose entre v₁ et v₃ : l’attribution est perdue à la frontière (superposition, session 13). Erreur attendue : croire v₁ et v₃ récupérables « quelque part » dans S₄.',
+      en: 'Answer: o₅ = q₅ᵀS₄ + v₅ = [3,4] + [0,1] = [3,5] — inherited term plus local term. Chunk 2 can no longer know HOW [3,4] decomposes into v₁ and v₃: attribution is lost at the boundary (superposition, session 13). Expected wrong answer: believing v₁ and v₃ are recoverable “somewhere” in S₄.',
+    },
+    {
+      fr: 'Réponse : C² passe de 4 096 à 16 384 — ×4 pour un doublement. Si la SRAM déborde, le triangle migre vers la mémoire lente et chaque accès coûte un ordre de grandeur de plus : le débit chute malgré deux fois moins de transitions. Erreur attendue : raisonner en FLOPs seuls, sans hiérarchie mémoire.',
+      en: 'Answer: C² goes from 4,096 to 16,384 — ×4 for one doubling. If SRAM overflows, the triangle spills into slow memory and every access costs an order of magnitude more: throughput drops despite half the transitions. Expected wrong answer: reasoning in FLOPs alone, without the memory hierarchy.',
+    },
+  ],
+  conceptVisuals: {
+    1: {
+      body: {
+        fr: 'récurrence naïve : 8 pas séquentiels\nt1 ▶ t2 ▶ t3 ▶ t4 ▶ t5 ▶ t6 ▶ t7 ▶ t8    GPU : ~1 token utile/pas\n\nchunking C=4 : 2 pas séquentiels\n┌ t1 t2 t3 t4 ┐ ──S₄──▶ ┌ t5 t6 t7 t8 ┐   GPU : 4 tokens/pas\n└ en parallèle┘         └ en parallèle┘\n\nla dépendance demeure (S₈ après S₄) —\nmais elle ne porte plus chaque token',
+        en: 'naive recurrence: 8 sequential steps\nt1 ▶ t2 ▶ t3 ▶ t4 ▶ t5 ▶ t6 ▶ t7 ▶ t8    GPU: ~1 useful token/step\n\nchunking C=4: 2 sequential steps\n┌ t1 t2 t3 t4 ┐ ──S₄──▶ ┌ t5 t6 t7 t8 ┐   GPU: 4 tokens/step\n└ in parallel ┘         └ in parallel ┘\n\nthe dependency remains (S₈ after S₄) —\nbut it no longer carries every token',
+      },
+      note: {
+        fr: 'Faire compter les flèches ▶ de chaque régime : 7 contre 1. Puis demander ce que devient ce compte pour 8 000 tokens et C = 64 — la division du chemin critique est la seule chose que le chunking achète.',
+        en: 'Have the ▶ arrows counted in each regime: 7 versus 1. Then ask what the count becomes for 8,000 tokens and C = 64 — dividing the critical path is the only thing chunking buys.',
+      },
+    },
+    3: {
+      body: {
+        fr: '        colonne j (token lu)\n          1  2  3  4\n   ligne ┌1  .  .  .┐    « . » au-dessus de la diagonale :\n   i     │0  1  .  .│    interdit — c’est le futur\n  (token │1  0  1  .│\n   lisant└0  1  0  1┘    « 0 » en dessous : autorisé,\n                          produit scalaire nul\n\n  deux zéros visuellement proches, deux causes distinctes',
+        en: '        column j (token read)\n          1  2  3  4\n    row  ┌1  .  .  .┐    “ . ” above the diagonal:\n    i    │0  1  .  .│    forbidden — that is the future\n (reading│1  0  1  .│\n  token) └0  1  0  1┘    “ 0 ” below: allowed,\n                          just a zero dot product\n\n  two visually similar zeros, two distinct causes',
+      },
+      note: {
+        fr: 'Faire colorier les deux familles de zéros en deux couleurs avant d’énoncer la règle. Le contrôle « Ces deux zéros ont-ils la même cause ? » revient exactement là-dessus — cette diapositive est sa préparation.',
+        en: 'Have the two families of zeros colored differently before stating the rule. The check “do these two zeros share a cause?” returns exactly here — this slide is its preparation.',
+      },
+    },
+    5: {
+      body: {
+        fr: '   C      transitions (8/C)     triangle C²\n   1             8                    1\n   2             4                    4\n   4             2                   16\n   8             1                   64\n\n transitions ÷2  ⇔  triangle ×4\n l’optimum : le plus grand C dont le triangle tient en SRAM',
+        en: '   C      transitions (8/C)     triangle C²\n   1             8                    1\n   2             4                    4\n   4             2                   16\n   8             1                   64\n\n transitions ÷2  ⇔  triangle ×4\n the optimum: the largest C whose triangle still fits in SRAM',
+      },
+      note: {
+        fr: 'Faire prolonger la table jusqu’à C = 128 et donner un budget SRAM fictif (p. ex. 8 192 cases) : le groupe doit trouver seul le C qui déborde. La règle finale s’énonce alors sans aide.',
+        en: 'Have the table extended to C = 128 with a fictional SRAM budget (e.g. 8,192 cells): the group must find on its own which C overflows. The final rule then states itself.',
+      },
+    },
+  },
+  transfer: {
+    body: {
+      fr: 'Refaites la trace complète avec C = 2 : chunks {t1,t2}{t3,t4}{t5,t6}{t7,t8}.\n\n1. Avant calcul : combien de passages d’état, et de quelle taille chacun ?\n2. Calculez S₂, S₄, S₆, puis vérifiez o₅..o₈ contre la trace en C = 4.\n3. Concluez : qu’est-ce qui a changé, et qu’est-ce qui n’a pas le droit de changer ?',
+      en: 'Redo the full trace with C = 2: chunks {t1,t2}{t3,t4}{t5,t6}{t7,t8}.\n\n1. Before computing: how many state hand-offs, and of what size each?\n2. Compute S₂, S₄, S₆, then check o₅..o₈ against the C = 4 trace.\n3. Conclude: what changed, and what is not allowed to change?',
+    },
+    notes: {
+      fr: 'Réponses : trois passages (S₂, S₄, S₆), chacun 2×2 — la taille de l’état ne dépend pas de C. S₂ = [[2,3],[5,1]] ; S₄ = [[3,4],[5,5]] (identique à la trace) ; S₆ = [[3,5],[7,7]]. o₅..o₈ = [3,5],[7,7],[4,5],[7,7] — inchangés : le chunking est exact (erreur fréquente 1). Ce qui change : le nombre de transitions et la taille des triangles (quatre 2×2 au lieu de deux 4×4). Idée fausse attendue : chercher des écarts d’arrondi. 12 minutes, binômes.',
+      en: 'Answers: three hand-offs (S₂, S₄, S₆), each 2×2 — state size does not depend on C. S₂ = [[2,3],[5,1]]; S₄ = [[3,4],[5,5]] (identical to the trace); S₆ = [[3,5],[7,7]]. o₅..o₈ = [3,5],[7,7],[4,5],[7,7] — unchanged: chunking is exact (common error 1). What changes: transition count and triangle sizes (four 2×2 instead of two 4×4). Expected misconception: hunting for rounding differences. Twelve minutes, pairs.',
+    },
+  },
 };
 
 assets['advanced-16'] = {

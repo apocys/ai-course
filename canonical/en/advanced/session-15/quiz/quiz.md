@@ -7,7 +7,7 @@ Solve the worked-case variant: Move from 8 to 10 tokens with chunk size 4. Draw 
 - A. For 8 tokens in chunks of 4, the first computes a 4×4 triangle then passes S₄. The second receives S₄, computes its local triangle, and produces S₈. No token in the first block can read the second.
 - B. Chunking improves execution; it does not automatically change the information capacity of state.
 - C. Chunk sizes are [4,4,2]. The first two use 4×4 triangles; the last uses a 2×2 triangle. End states S₄ then S₈ cross boundaries; no position may read a future token.
-- D. Update S_t depends on S_{t−1}; strict token-by-token execution underuses large GPU matrix operations.
+- D. The precise diagnosis: the DEPENDENCY is sequential (each S_t depends on S_{t−1}), but most of the per-token COMPUTE — local q·k products, k vᵀ writes — is not. Naive recurrence serializes everything because it never separates the two.
 
 **Answer: C.** Chunk sizes are [4,4,2]. The first two use 4×4 triangles; the last uses a 2×2 triangle. End states S₄ then S₈ cross boundaries; no position may read a future token. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 
