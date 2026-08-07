@@ -49,35 +49,35 @@ palette: [&quot;#1A2230&quot;, &quot;#0F7A6C&quot;, &quot;#B4612A&quot;, &quot;#
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="5" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-4--vertical-decomposition-by-depth">Slide 4 — Vertical decomposition (by depth)</h1>
 <p><strong>Sequential</strong> steps of <strong>different types</strong>:</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Planification  →  Exécution  →  Vérification
- (le plan =        (outils,       (audit contre les
-  contrat           artefacts)     critères de succès)
-  auditable)
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Planning       →  Execution  →  Verification
+ (the plan =       (tools,        (audit against the
+  auditable         artifacts)     success criteria)
+  contract)
 </code></pre>
 <p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> Short and targeted prompts · independent verifier (anti-bias self-assessment)<br />
 <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> Cumulative latency · plan that may become obsolete → replanning loop</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="6" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-5--vertical-the-code">Slide 5 — Vertical: the code</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">plan   = planner.plan(task)              <span class="hljs-comment"># plan + critères de succès</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">plan   = planner.plan(task)              <span class="hljs-comment"># plan + success criteria</span>
 result = executor.execute(plan)
-<span class="hljs-keyword">for</span> attempt <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(max_repairs):       <span class="hljs-comment"># boucle de réparation bornée</span>
+<span class="hljs-keyword">for</span> attempt <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(max_repairs):       <span class="hljs-comment"># bounded repair loop</span>
     report = verifier.check(result, plan.success_criteria)
     <span class="hljs-keyword">if</span> report.ok:
         <span class="hljs-keyword">return</span> Result(<span class="hljs-string">&quot;success&quot;</span>, result)
     result = executor.repair(result, report.issues)
-<span class="hljs-keyword">return</span> Result(<span class="hljs-string">&quot;needs_human_review&quot;</span>, result)   <span class="hljs-comment"># → escalade (chap. 9)</span>
+<span class="hljs-keyword">return</span> Result(<span class="hljs-string">&quot;needs_human_review&quot;</span>, result)   <span class="hljs-comment"># → escalation (chap. 9)</span>
 </code></pre>
 <p><strong>Note:</strong> the <code>needs_human_review</code> output — decomposition <em>natively</em> interfaces with escalation.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="7" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-6--horizontal-breakdown-by-domain">Slide 6 — Horizontal breakdown (by domain)</h1>
 <p>Each agent <strong>has a domain</strong>, processed end-to-end:</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>              Orchestrateur
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>              Orchestrator
       ┌──────────┼──────────┬──────────┐
       ▼          ▼          ▼          ▼
-  Juridique   Fiscal     Risque    (parallèle !)
-      └──────────┴──────────┴──────► Synthèse (fan-in)
+    Legal       Tax       Risk      (parallel !)
+      └──────────┴──────────┴──────► Synthesis (fan-in)
 </code></pre>
 <p><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> Latency ≈ slowest agent (not the sum) · max specialization · fault isolation<br />
 <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> Inter-domain contradictions → obligatory <strong>reconciliation</strong> step</p>
@@ -85,16 +85,16 @@ result = executor.execute(plan)
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="8" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-7--recursive-decomposition-tree">Slide 7 — Recursive decomposition (tree)</h1>
 <p>Each agent can <strong>decompose its own subtask</strong>:</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Racine ── Agent A ── Sous-agent A1
-      │           └─ Sous-agent A2 ── A2a
-      └── Agent B ── Sous-agent B1
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Root   ── Agent A ── Sub-agent A1
+      │           └─ Sub-agent A2 ── A2a
+      └── Agent B ── Sub-agent B1
 </code></pre>
 <p><strong>Ideal for:</strong> unpredictable or fractal structures (monorepos, documentary trees)</p>
 <p><strong>MANDATORY guardrails:</strong></p>
 <ol>
 <li><code>max_depth</code> (2–3 levels <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>)</li>
 <li><strong>Inherited</strong> token budget per level (e.g.: 30% of parent)</li>
-<li><strong>Structured results contract</strong>: <code>{statut, artefacts, coût}</code> — never free text</li>
+<li><strong>Structured results contract</strong>: <code>{status, artifacts, cost}</code> — never free text</li>
 </ol>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="9" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
@@ -153,7 +153,7 @@ but in chaos mode: tickets, incidents, loss of confidence.<br />
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="12" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-11--trigger-1-confidence-below-the-threshold">Slide 11 — Trigger 1: confidence below the threshold</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">CONFIDENCE_THRESHOLD = <span class="hljs-number">0.75</span>   <span class="hljs-comment"># <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> à calibrer sur données réelles</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">CONFIDENCE_THRESHOLD = <span class="hljs-number">0.75</span>   <span class="hljs-comment"># <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> calibrate on real data</span>
 
 <span class="hljs-keyword">if</span> judge_agent.evaluate(answer).confidence &lt; CONFIDENCE_THRESHOLD:
     escalate(task, reason=<span class="hljs-string">&quot;low_confidence&quot;</span>)
@@ -219,7 +219,7 @@ The confidence threshold alone does not catch it → hence this independent trig
 <li><img class="emoji" draggable="false" alt="🔧" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f527.svg" data-marp-twemoji=""/> Requirement: agent state <strong>serializable</strong> (human can respond in 4 hours)</li>
 <li><img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> Risk: accumulation of suspended tasks → <strong>mandatory timeout</strong></li>
 </ul>
-<p>Timeline: <code>travail → <img class="emoji" draggable="false" alt="⏸" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/23f8.svg" data-marp-twemoji=""/> pause → humain répond → <img class="emoji" draggable="false" alt="▶" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/25b6.svg" data-marp-twemoji=""/> reprise → fin</code></p>
+<p>Timeline: <code>work → <img class="emoji" draggable="false" alt="⏸" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/23f8.svg" data-marp-twemoji=""/> pause → human replies → <img class="emoji" draggable="false" alt="▶" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/25b6.svg" data-marp-twemoji=""/> resume → end</code></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="16" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="16" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-15--pattern-2-queue-for-review">Slide 15 — Pattern 2: Queue-for-review</h1>
@@ -229,7 +229,7 @@ The confidence threshold alone does not catch it → hence this independent trig
 <li><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> Human processes <strong>in batches</strong> with a review interface (diff, approve/reject)</li>
 <li><img class="emoji" draggable="false" alt="📊" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f4ca.svg" data-marp-twemoji=""/> Key metric: approval rate without modification &gt; ~98% <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> sustainably → consider autonomy (with sampling)</li>
 </ul>
-<p>Timeline: <code>travail complet → <img class="emoji" draggable="false" alt="📥" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f4e5.svg" data-marp-twemoji=""/> file → humain valide → publication</code></p>
+<p>Timeline: <code>complete work → <img class="emoji" draggable="false" alt="📥" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f4e5.svg" data-marp-twemoji=""/> queue → human validates → publication</code></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="17" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-16--pattern-3-fallback-to-human">Slide 16 — Pattern 3: Fallback-to-human</h1>
@@ -280,10 +280,10 @@ The confidence threshold alone does not catch it → hence this independent trig
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="19" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-18--the-human-feedback-loop">Slide 18 — The human feedback loop</h1>
 <p>Each human correction = <strong>learning data</strong>.</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>1. CAPTURE     {task_id, sortie_agent, action_humaine, correction, motif}
-2. AGRÉGATION  quelles catégories sont le plus corrigées ? quels motifs ?
-3. INJECTION   prompt système → exemples/RAG → fine-tuning (<img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> coûteux, en dernier)
-4. MESURE      le taux de correction baisse-t-il ? sinon = théâtre de feedback
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>1. CAPTURE     {task_id, agent_output, human_action, correction, reason}
+2. AGGREGATION which categories are corrected most? which reasons?
+3. INJECTION   system prompt → examples/RAG → fine-tuning (<img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> costly, last resort)
+4. MEASURE     is the correction rate dropping? otherwise = feedback theatre
 </code></pre>
 <p><strong>Audit Question:</strong> “Show me the last prompt change caused by human correction — and the date.”</p>
 </section>
@@ -326,10 +326,10 @@ The confidence threshold alone does not catch it → hence this independent trig
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="21" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-20--mistakes-the-domino-effect">Slide 20 — Mistakes: the domino effect</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Sous-agent C échoue
-  → Agent B attend C → timeout → B échoue
-    → L'orchestrateur reçoit 2 échecs → abandonne TOUT
-      → 45 min de travail de A, D, E : perdues
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Sub-agent C fails
+  → Agent B waits for C → timeout → B fails
+    → The orchestrator receives 2 failures → abandons EVERYTHING
+      → 45 min of work by A, D, E: lost
 </code></pre>
 <p><strong>3 anti-cascade principles:</strong></p>
 <ol>
@@ -342,39 +342,39 @@ The confidence threshold alone does not catch it → hence this independent trig
 <h1 id="slide-21--retry-idempotence-first">Slide 21 — Retry: idempotence first</h1>
 <p>A timeout is <strong>ambiguous</strong>: the 1st attempt may have succeeded on the server side.<br />
 Replaying “create an invoice” without caution = <strong>duplicate</strong>.</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">idem_key = <span class="hljs-string">f&quot;inv-<span class="hljs-subst">{uuid.uuid4()}</span>&quot;</span>        <span class="hljs-comment"># UNE clé par INTENTION</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">idem_key = <span class="hljs-string">f&quot;inv-<span class="hljs-subst">{uuid.uuid4()}</span>&quot;</span>        <span class="hljs-comment"># ONE key per INTENT</span>
 <span class="hljs-keyword">for</span> attempt <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>):
     <span class="hljs-keyword">try</span>:
         <span class="hljs-keyword">return</span> api.post(<span class="hljs-string">&quot;/invoices&quot;</span>, json=payload,
                         headers={<span class="hljs-string">&quot;Idempotency-Key&quot;</span>: idem_key})
     <span class="hljs-keyword">except</span> TransientError:
-        sleep(backoff(attempt))          <span class="hljs-comment"># exponentiel + jitter</span>
+        sleep(backoff(attempt))          <span class="hljs-comment"># exponential + jitter</span>
 </code></pre>
 <p><strong>Architect rule:</strong> each tool documents <code>idempotent: true/false</code>. Auto retry <strong>only</strong> on idempotent tools. Backoff with <strong>jitter</strong> (anti <em>thundering herd</em>).</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="23" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="23" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-22--checkpointing--partial-rollback">Slide 22 — Checkpointing &amp; partial rollback</h1>
 <p><strong>Checkpointing</strong> — save the state at each milestone → restart without replaying everything:</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">if</span> step.<span class="hljs-built_in">id</span> <span class="hljs-keyword">in</span> state.completed_steps: <span class="hljs-keyword">continue</span>   <span class="hljs-comment"># déjà fait</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">if</span> step.<span class="hljs-built_in">id</span> <span class="hljs-keyword">in</span> state.completed_steps: <span class="hljs-keyword">continue</span>   <span class="hljs-comment"># already done</span>
 result = execute(step); state.record(step.<span class="hljs-built_in">id</span>, result)
-store.save(mission_id, state)                    <span class="hljs-comment"># après CHAQUE jalon</span>
+store.save(mission_id, state)                    <span class="hljs-comment"># after EACH milestone</span>
 </code></pre>
 <p><strong>Partial rollback (Saga boss)</strong> — each action has its <strong>compensation</strong>:</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>réserver stock → débiter compte → créer expédition ✗
-   compensations en ordre INVERSE : recréditer, puis libérer le stock
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>reserve stock → debit account → create shipment ✗
+   compensations in REVERSE order: re-credit, then release the stock
 </code></pre>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="24" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-23--circuit-breaker-the-3-states">Slide 23 — Circuit breaker: the 3 states</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>              N échecs consécutifs
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>              N consecutive failures
   ┌────────┐ ───────────────────► ┌────────┐
-  │ FERMÉ  │                      │ OUVERT │  rejet immédiat
-  │        │ ◄── succès ──┐       │        │  (fail fast)
+  │ CLOSED │                      │  OPEN  │  immediate reject
+  │        │ ◄─ success ──┐       │        │  (fail fast)
   └────────┘              │       └───┬────┘
-  appels normaux          │           │ après cooldown
+  normal calls            │           │ after cooldown
                     ┌─────┴───────────▼──┐
-                    │    SEMI-OUVERT     │── échec ──► OUVERT
-                    │ (1 appel d'essai)  │
+                    │     HALF-OPEN      │─ failure ─► OPEN
+                    │  (1 trial call)    │
                     └────────────────────┘
 </code></pre>
 <p>Threshold: 5 failures <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> · Cooldown: 30 s <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> (to be calibrated)<br />
@@ -426,7 +426,7 @@ store.save(mission_id, state)                    <span class="hljs-comment"># ap
 <p>A task that has exhausted its retries is <strong>never silently deleted</strong> → dead letter queue, with all the diagnostic context:</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;task_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;task-8842&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;correlation_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;corr-a1b9f3&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;attempts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;last_error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ToolTimeoutError&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;agent_chain&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;orchestrator&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;agent-juridique&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;sub-registre&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;agent_chain&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;orchestrator&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;agent-legal&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;sub-registry&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;state_checkpoint_ref&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ckpt://missions/8842/step-3&quot;</span> <span class="hljs-punctuation">}</span>
 </code></pre>
 <p><strong>Operation:</strong> deposit alert (DLQ which grows silently = anti-boss) · <strong>replay</strong> after correction (thanks to idempotency keys + checkpoints) · trend analysis (80% of the same timeout = infrastructure problem, no agents).</p>
@@ -436,7 +436,7 @@ store.save(mission_id, state)                    <span class="hljs-comment"># ap
 <p>A unique identifier generated <strong>on entry</strong>, propagated everywhere: agents, tools, files, logs.</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">cid = headers.get(<span class="hljs-string">&quot;X-Correlation-ID&quot;</span>) <span class="hljs-keyword">or</span> <span class="hljs-string">f&quot;corr-<span class="hljs-subst">{uuid4().<span class="hljs-built_in">hex</span>[:<span class="hljs-number">8</span>]}</span>&quot;</span>
 log.info(<span class="hljs-string">&quot;request.received&quot;</span>, cid=cid)
-orchestrator.run(request, cid=cid)   <span class="hljs-comment"># propagation explicite</span>
+orchestrator.run(request, cid=cid)   <span class="hljs-comment"># explicit propagation</span>
 </code></pre>
 <p><strong>Liquid test:</strong> <code>grep corr-a1b9f3 logs/*</code> must reconstruct <strong>the entire</strong> course.<br />
 A component that “loses” the ID = broken observability at that specific location.</p>
