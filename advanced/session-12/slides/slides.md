@@ -29,28 +29,31 @@ Calculer une attention complète : W_Q, W_K, W_V, scores, √d_head, masque caus
 # Carte du mécanisme
 
 ```text
-            x = représentation de « Elle »
-                        │
-        ┌───────────────┼───────────────┐
-        ▼               ▼               ▼
-     x·W_Q           x·W_K           x·W_V
-        │               │               │
-      q=[2,1]     k_Maya=[1,1]      v_Maya=[1,0]
-        │         k_livre=[0,2]     v_livre=[0,1]
-        └───────┬───────┘
-                ▼   q·k  →  scores bruts : 3  et  2
-        ┌───────────────┐
-        │ ÷ √d_head     │  √4 = 2   →  1,5  et  1,0
-        └───────┬───────┘
-                ▼
-        ┌───────────────┐  positions futures ← −∞
-        │ masque causal │
-        └───────┬───────┘
-                ▼
-          softmax → A = [0,62 ; 0,38]
-                ▼
-          O = A·V ──▶ Concat(tête₁…tête_h) ──▶ W_O
-                       (en décodage : K/V lus depuis le cache)
+  Maya             livre            Elle
+ x_Maya           x_livre          x_Elle       chaque token projette
+    │                │                │         SES propres q, k, v
+    ▼                ▼                ▼         (W_Q, W_K, W_V partagées)
+ k_Maya=[1,1]     k_livre=[0,2]    q=[2,1]
+ v_Maya=[1,0]     v_livre=[0,1]       │
+    │                │                │
+    └────────────────┴───────┬────────┘
+                             ▼
+        q(Elle)·k → scores bruts : 3 (Maya) et 2 (livre)
+                             │
+                    ┌─────────────────┐  d_head = 4 ; vecteurs
+                    │ ÷ √d_head : √4=2│  affichés en 2 dim
+                    └────────┬────────┘  (illustration tronquée)
+                             ▼   1,5  et  1,0
+                    ┌─────────────────┐
+                    │  masque causal  │  positions futures ← −∞
+                    └────────┬────────┘
+                             ▼
+                softmax → A = [0,62 ; 0,38]
+                             ▼
+        O = 0,62·v_Maya + 0,38·v_livre = [0,62 ; 0,38]
+                             ▼
+              Concat(tête₁…tête_h) ──▶ W_O
+          (en décodage : K/V lus depuis le cache)
 ```
 
 <!-- Notes formateur: Faire relier chaque étape à la suivante par un verbe causal. Signaler toute flèche purement décorative. -->
@@ -71,7 +74,7 @@ Chaque représentation x produit q=xW_Q, k=xW_K et v=xW_V. La requête exprime c
 
 > q, k et v sortent tous du même x via W_Q, W_K et W_V. Si l’on impose W_Q = W_K, que devient le score d’une position avec elle-même, et pourquoi cela appauvrit-il la tête ?
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse : le score d’une position avec elle-même devient q·q = ‖q‖² ≥ 0, systématiquement favorable : la tête se regarde elle-même et perd la liberté de chercher ce qui ne lui ressemble pas (la compatibilité devient symétrique). Erreur attendue : « rien ne change, ce sont deux matrices apprises ». -->
 
 ---
 
@@ -87,7 +90,7 @@ Le produit scalaire q·k mesure l’alignement. Dans « Maya posa le livre… El
 
 > Avec q = [2,1], on obtient q·k_Maya = 3 et q·k_livre = 2. Construisez une clé qui ferait ignorer complètement « Maya » par « Elle », et justifiez géométriquement.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse : une clé fortement anti-alignée avec q = [2,1], p. ex. k_Maya = [−4,−2] : q·k = −10 et le poids devient négligeable après softmax. Nuance à faire émerger : une clé orthogonale (q·k = 0) ne suffit PAS à annuler le poids — elle cesse seulement de le favoriser. -->
 
 ---
 
@@ -105,7 +108,7 @@ Quand d_head augmente, les produits scalaires peuvent devenir grands et saturer 
 
 > Ici d_head = 4, donc on divise par 2 : les scores 3 et 2 deviennent 1,5 et 1,0. Recalculez la softmax SANS division et chiffrez de combien le poids du premier token augmente.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse : softmax(3 ; 2) = [0,731 ; 0,269] contre [0,622 ; 0,378] avec division : le premier poids monte de +0,11. Erreur attendue : croire que l’ordre des tokens change — il ne change pas, seule la netteté de la distribution augmente. -->
 
 ---
 
@@ -123,7 +126,7 @@ Avant softmax, les positions futures reçoivent −∞. La softmax transforme ch
 
 > À la position de « Maya », première du contexte, quelles clés le masque autorise-t-il ? Donnez la ligne de softmax obtenue et expliquez pourquoi elle ne dépend d’aucun poids appris.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse : seule k_Maya est autorisée → ligne softmax [1,000], indépendante de tout poids appris — une seule entrée non-(−∞) donne toujours 1 après normalisation. Erreur attendue : [0,62 ; 0,38], c’est-à-dire la ligne SANS masque, celle qui lit le futur. -->
 
 ---
 
@@ -141,13 +144,13 @@ La sortie est AV : les poids choisissent combien de chaque valeur passe. Les sco
 
 > Avec A = [0,62 ; 0,38], v_Maya = [1,0] et v_livre = [0,1], calculez O. Pourquoi O n’est-il égal à aucune des deux valeurs stockées, et que cela dit-il sur « récupérer » un token ?
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse : O = [0,622 ; 0,378] — une combinaison qui n’est ni v_Maya ni v_livre : « récupérer » est toujours un mélange pondéré, jamais une copie de token. Erreur attendue : annoncer v_Maya parce que son poids domine. Renvoyer à l’erreur fréquente 1. -->
 
 ---
 
 # 6. Multi-têtes, projection et cache
 
-Plusieurs têtes calculent des relations différentes, leurs sorties sont concaténées puis projetées par W_O. En décodage, les K/V passés sont cachés; la nouvelle requête lit ce cache sans recalculer tout le préfixe.
+Plusieurs têtes calculent des relations différentes, leurs sorties sont concaténées puis projetées par W_O. En décodage, les K/V passés sont mis en cache ; la nouvelle requête lit ce cache sans recalculer tout le préfixe.
 
 `MHA(X)=Concat(head₁…head_h)W_O`
 
@@ -159,13 +162,13 @@ Plusieurs têtes calculent des relations différentes, leurs sorties sont concat
 
 > En décodage, le nouveau token ajoute 1 clé et 1 valeur par tête. Pour 32 têtes et 2 000 tokens déjà en cache, dites précisément ce qui est recalculé, ce qui est seulement relu, et où passe le temps.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse : recalculé = q, k, v du seul nouveau token, plus une ligne de scores 1×2001 par tête ; seulement relu = les 2 000 paires k/v × 32 têtes depuis le cache ; le temps part en bande passante mémoire, pas en calcul. Erreur attendue : « tout le préfixe est recalculé à chaque token ». -->
 
 ---
 
 # Cas guidé — données
 
-Trace réduite : q=[2,1], clés k_Maya=[1,1], k_livre=[0,2]. Scores bruts : 3 et 2; avec d_head=4, division par √4=2 donne 1,5 et 1. Une multiplication intermédiaire 2 × 4 illustre le contrôle des dimensions. Softmax ≈ [0,62;0,38]. La sortie mélange 62 % de v_Maya et 38 % de v_livre. Pour une position antérieure, le masque causal supprimerait toute clé future.
+Trace réduite : q=[2,1], clés k_Maya=[1,1], k_livre=[0,2]. La tête réelle a d_head=4 ; nos vecteurs n’affichent que 2 coordonnées (illustration tronquée), mais la mise à l’échelle garde la vraie dimension. Scores bruts : 3 et 2; division par √4=2 donne 1,5 et 1. Softmax ≈ [0,62;0,38]. La sortie mélange 62 % de v_Maya et 38 % de v_livre. Pour une position antérieure, le masque causal supprimerait toute clé future.
 
 <!-- Notes formateur: Masquer le résultat final. Faire annoncer le signe, la forme et l’ordre de grandeur avant chaque opération. -->
 
@@ -177,17 +180,20 @@ Trace réduite : q=[2,1], clés k_Maya=[1,1], k_livre=[0,2]. Scores bruts : 3 et
 q = [2,1]   k_Maya = [1,1]   k_livre = [0,2]   v_Maya = [1,0]   v_livre = [0,1]
 
 produits scalaires : q·k_Maya = 2·1 + 1·1 = 3      q·k_livre = 2·0 + 1·2 = 2
-mise à l’échelle   : d_head = 4, √4 = 2  →  S = [1,5 ; 1,0]
+mise à l’échelle   : d_head = 4 (tête réelle ; vecteurs affichés tronqués à
+                     2 dim), √4 = 2  →  S = [1,5 ; 1,0]
 
 softmax : e^1,5 = 4,482   e^1,0 = 2,718   Σ = 7,200
   A = [0,622 ; 0,378]      (somme = 1,000 ✅)
 O = A·V = 0,622·[1,0] + 0,378·[0,1] = [0,622 ; 0,378]   ✅
 
 SANS la division par √d_head : softmax(3 ; 2) = [0,731 ; 0,269]
-  ❌ distribution nettement plus dure pour la même géométrie de vecteurs
+  ❌ distribution nettement plus piquée pour la même géométrie de vecteurs
 
 MASQUE CAUSAL, position de « Maya » (première du contexte)
-  scores autorisés = [3] ; k_livre ← −∞ → A = [1,000]  ✅ O = v_Maya = [1,0]
+  (illustration : on donne à q_Maya les mêmes valeurs numériques [2,1])
+  scores autorisés = [q_Maya·k_Maya] = [3] ; k_livre ← −∞ → A = [1,000]
+  ✅ O = v_Maya = [1,0]
   masque oublié → A = [0,622 ; 0,378] : la position lit un token FUTUR   ❌
 
 CONTRÔLE DE FORME : q(1×2) · Kᵀ(2×2) → S(1×2) ; A(1×2) · V(2×2) → O(1×2).
@@ -205,7 +211,7 @@ Multi-têtes : h têtes × d_head = 4 → Concat(1×4h) puis W_O(4h × d_model).
 | Q, K, V calculés | n requêtes, n clés, n valeurs | 1 requête, 1 clé, 1 valeur ajoutées |
 | Matrice de scores | n × n, triangulaire par le masque | 1 × (n+1), une seule ligne |
 | Facteur limitant | Calcul (matmuls denses) | Bande passante mémoire (relecture du cache) |
-| Rôle du masque causal | Indispensable : annule tout le triangle futur | Implicite : le cache ne contient que le passé |
+| Rôle du masque causal | Indispensable : triangle futur mis à −∞ avant softmax | Implicite : le cache ne contient que le passé |
 
 <!-- Notes formateur: Faire remplir la dernière ligne par les apprenants avant de la révéler : c’est le compromis qui décide en production. -->
 
@@ -259,7 +265,7 @@ Mécanismes établis; les simplifications numériques sont pédagogiques.
 
 # Sources à vérifier
 
-- Vaswani et al., Attention Is All You Need (2017).
+- Vaswani et al., “Attention Is All You Need”, NeurIPS (2017).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
 <!-- Notes formateur: Attribuer chaque choix de produit au dossier fourni et conserver le statut rapporté tant qu’aucune source primaire indépendante ne le confirme. -->
@@ -268,9 +274,13 @@ Mécanismes établis; les simplifications numériques sont pédagogiques.
 
 # Défi de transfert
 
-Changer une hypothèse. Comparer une référence. Définir une métrique et un seuil de retour arrière.
+Passez la même phrase de 2 à 3 clés : ajoutez k_chat = [1,0] et v_chat = [0,5 ; 0,5] au contexte.
 
-<!-- Notes formateur: La sortie est AV : les poids choisissent combien de chaque valeur passe. Les scores ne sont pas eux-mêmes le contenu récupéré. Plusieurs têtes calculent des relations différentes, leurs sorties sont concaténées puis projetées par W_O. En décodage, les K/V passés sont cachés; la nouvelle requête lit ce cache sans recalculer tout le préfixe. -->
+1. Avant tout calcul, prédisez si le poids de Maya monte ou descend.
+2. Recalculez scores (÷ √4), softmax et O.
+3. Comparez au cas à 2 clés : que dit ce déplacement sur l’idée « l’attention se dilue » ?
+
+<!-- Notes formateur: Réponses : scores mis à l’échelle [1,5 ; 1,0 ; 1,0] → A ≈ [0,452 ; 0,274 ; 0,274] : le poids de Maya tombe de 0,622 à 0,452 sans qu’aucun vecteur de Maya n’ait changé — chaque nouvelle clé prend sa part du budget softmax (somme = 1). O ≈ [0,59 ; 0,41]. Idée fausse à récolter : « ajouter un token n’affecte que ce token ». 6 à 8 minutes, binômes. -->
 
 ---
 

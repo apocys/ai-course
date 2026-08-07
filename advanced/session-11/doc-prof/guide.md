@@ -123,7 +123,9 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 
 ## Sources et frontière de preuve
 
-- Vaswani et al., Attention Is All You Need (2017).
+- Kingma & Ba, “Adam: A Method for Stochastic Optimization”, ICLR (2015).
+- Loshchilov & Hutter, “Decoupled Weight Decay Regularization” (AdamW), ICLR (2019).
+- Micikevicius et al., “Mixed Precision Training”, ICLR (2018).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
 > **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.

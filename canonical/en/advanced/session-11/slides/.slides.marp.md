@@ -29,7 +29,7 @@ Connect the causal objective, cross-entropy, backpropagation, optimizer, mixed p
 # Mechanism map
 
 ```text
-batch (B,T) ─▶ ┌──────────────┐ logits z (B,T,V)
+ batch (B,T) ─▶ ┌──────────────┐ logits z (B,T,V)
                 │ forward pass │────────────────┐
                 └──────┬───────┘                ▼
                        │ saved           ┌────────────────────┐
@@ -66,7 +66,7 @@ The model maximizes next-token likelihood at every position permitted by the cau
 
 > L = −Σ log p(x_t | x_<t) on a batch B = 2, T = 4 with 3 padded positions. How many terms do you divide by, and what happens to the curve if you divide by 8?
 
-<!-- Instructor notes: Allow thirty seconds of individual writing before any oral answer. Take one wrong answer and repair it publicly. -->
+<!-- Instructor notes: Answer: divide by 5 — the unmasked positions — never by 8. Dividing by 8 flattens the curve optimistically while no prediction improves. Expected wrong answer: B×T = 8. Useful callback: the same denominator bug as intermediate session 11 (18 vs 13). -->
 
 ---
 
@@ -84,7 +84,7 @@ Stable log-softmax subtracts log-sum-exp. Loss then selects the target log-proba
 
 > CE(z,y) = −z_y + log Σ exp(z_j). Add +10 to each of the logits [2,1,0] and recompute: what is the loss, and which log-softmax property have you just demonstrated?
 
-<!-- Instructor notes: Allow thirty seconds of individual writing before any oral answer. Take one wrong answer and repair it publicly. -->
+<!-- Instructor notes: Answer: the loss stays exactly 0.408 — shift invariance of the log-softmax; only logit differences matter. Expected wrong answer: “bigger logits, so lower loss”. Have them redo the trace line −12 + 12.408 before correcting. -->
 
 ---
 
@@ -100,7 +100,7 @@ The chain rule computes how each parameter contributed to loss. Saved activation
 
 > Activation checkpointing frees the memory of activations saved between forward and backward. What do you pay in exchange, and on which axis do you measure the net gain?
 
-<!-- Instructor notes: Allow thirty seconds of individual writing before any oral answer. Take one wrong answer and repair it publicly. -->
+<!-- Instructor notes: Answer: you pay a forward recomputation, roughly 30% more time; the net gain is measured in freed activation memory, hence in feasible batch or model size. Expected wrong answer: “it is free since memory goes down”. -->
 
 ---
 
@@ -116,7 +116,7 @@ AdamW combines gradient moments, learning rate, and weight decay. Clipping can b
 
 > AdamW keeps m and v per parameter. For 7 billion parameters in FP32, quantify optimizer-state memory alone, and say why counting weights only underestimates the requirement by a large factor.
 
-<!-- Instructor notes: Allow thirty seconds of individual writing before any oral answer. Take one wrong answer and repair it publicly. -->
+<!-- Instructor notes: Answer: m + v in FP32 = 2 × 7 × 10⁹ × 4 bytes ≈ 56 GB — twice the FP32 weights (28 GB); weights + states ≈ 84 GB, i.e. 3× weights alone. Expected misses: counting one moment only, or forgetting FP32’s 4 bytes. The gap between their estimate and 56 GB is this slide’s content. -->
 
 ---
 
@@ -132,7 +132,7 @@ BF16 reduces tensor memory without storing every state at full precision. Data p
 
 > In BF16 compute is 16-bit but a master copy stays FP32. Why not move everything to BF16? Name what degrades first: the forward pass or the accumulation of updates.
 
-<!-- Instructor notes: Allow thirty seconds of individual writing before any oral answer. Take one wrong answer and repair it publicly. -->
+<!-- Instructor notes: Answer: the accumulation of updates degrades first — tiny increments vanish in BF16’s short mantissa; the FP32 master copy preserves them. Expected wrong answer: “the forward pass goes wrong” — it tolerates reduced precision far better. -->
 
 ---
 
@@ -148,7 +148,7 @@ Exact recovery requires weights, optimizer state, scheduler, optional scaler, da
 
 > You resume training at step 12,000 from a weights-only file. Name three missing checkpoint fields and the observable effect of each on the loss curve over the next 200 steps.
 
-<!-- Instructor notes: Allow thirty seconds of individual writing before any oral answer. Take one wrong answer and repair it publicly. -->
+<!-- Instructor notes: Answer — three fields and their symptoms: missing m,v → badly calibrated first AdamW step; missing scheduler → lr restarts, transient loss spike; missing data position → repeated or skipped samples; missing RNG states → non-reproducible run. Require the observable 200-step effect for every field named. -->
 
 ---
 
@@ -178,7 +178,8 @@ NAIVE SOFTMAX, z = [1000, 999, 998]
 
 RESUME FROM WEIGHTS ONLY (step 12,000)
   m = 0, v = 0 → the first AdamW step is badly calibrated
-  lr restarted at the top of the scheduler → loss spike 1.9 then recovery  ❌
+  lr restarted at the top of the scheduler → transient loss spike
+  (e.g. 0.4 → ~1.9 in the lab), then recovery  ❌
 
 SHAPE CHECK: z is (B,T,V) and y is (B,T). The mean divides by the number of
 UNMASKED positions, not by B×T.
@@ -249,7 +250,9 @@ Established mechanisms; numerical simplifications are pedagogical.
 
 # Sources to inspect
 
-- Vaswani et al., Attention Is All You Need (2017).
+- Kingma & Ba, “Adam: A Method for Stochastic Optimization”, ICLR (2015).
+- Loshchilov & Hutter, “Decoupled Weight Decay Regularization” (AdamW), ICLR (2019).
+- Micikevicius et al., “Mixed Precision Training”, ICLR (2018).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 <!-- Instructor notes: Attribute each product choice to the supplied packet and retain reported status until an independent primary source confirms it. -->
@@ -258,9 +261,13 @@ Established mechanisms; numerical simplifications are pedagogical.
 
 # Transfer challenge
 
-Change one assumption. Compare a baseline. Define a metric and rollback threshold.
+Your 7B run dies at step 12,000. Two possible resumes: A) a weights-only file at the right step; B) a complete checkpoint that is 2,000 steps old.
 
-<!-- Instructor notes: BF16 reduces tensor memory without storing every state at full precision. Data parallelism replicates weights; tensor and pipeline parallelism split other dimensions with communication. Exact recovery requires weights, optimizer state, scheduler, optional scaler, data position, and random states. A weights-only file is not a complete training checkpoint. -->
+1. Predict the loss curve over the first 200 steps for each option.
+2. Cost each option (full checkpoint size; steps to replay).
+3. Choose, and set the threshold that would change your mind.
+
+<!-- Instructor notes: Expected: A resumes at the right step but with m = v = 0 and a restarted scheduler → transient spike then recovery; B replays 2,000 steps (pure GPU cost) with a healthy curve. Costing: full checkpoint ≈ 28 GB FP32 weights + 56 GB moments; B costs 2,000 × cost/step. Misconception to harvest: “weights are enough, the optimizer recalibrates quickly” — true only at small lr. Switch to B once the spike exceeds ~2× current loss. Eight minutes, pairs. -->
 
 ---
 

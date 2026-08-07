@@ -630,12 +630,12 @@ assets['intermediate-11'] = {
 
 assets['advanced-11'] = {
   "diagram": {
-    "fr": "lot (B,T) ──▶ ┌──────────────┐ logits z (B,T,V)\n                │  passe avant │────────────────┐\n                └──────┬───────┘                ▼\n                       │ activations     ┌────────────────────┐\n                       │ sauvegardées    │ CE = −z_y + logΣe^z│  L = 0,408\n                       │ (mémoire)       └─────────┬──────────┘\n                       ▼                           │\n                ┌──────────────┐  règle de chaîne  │\n                │ rétropropag. │◀──────────────────┘\n                └──────┬───────┘  g = ∂L/∂θ\n                       ▼\n                ┌──────────────┐  m, v par paramètre\n                │    AdamW     │  θ ← θ − lr·m̂/(√v̂+ε) − lr·λ·θ\n                └──────┬───────┘  calcul BF16 │ maître FP32\n                       ▼\n CHECKPOINT = θ + (m,v) + scheduler + scaler + position données + états RNG\n              └─ poids seuls = reprise APPROXIMATIVE, pas exacte ─┘",
-    "en": "batch (B,T) ─▶ ┌──────────────┐ logits z (B,T,V)\n                │ forward pass │────────────────┐\n                └──────┬───────┘                ▼\n                       │ saved           ┌────────────────────┐\n                       │ activations     │ CE = −z_y + logΣe^z│  L = 0.408\n                       │ (memory)        └─────────┬──────────┘\n                       ▼                           │\n                ┌──────────────┐   chain rule      │\n                │ backward     │◀──────────────────┘\n                └──────┬───────┘  g = ∂L/∂θ\n                       ▼\n                ┌──────────────┐  m, v per parameter\n                │    AdamW     │  θ ← θ − lr·m̂/(√v̂+ε) − lr·λ·θ\n                └──────┬───────┘  BF16 compute │ FP32 master\n                       ▼\n CHECKPOINT = θ + (m,v) + scheduler + scaler + data position + RNG states\n              └─ weights only = APPROXIMATE resume, not exact ─┘"
+    "fr": "  lot (B,T) ──▶ ┌──────────────┐ logits z (B,T,V)\n                │  passe avant │────────────────┐\n                └──────┬───────┘                ▼\n                       │ activations     ┌────────────────────┐\n                       │ sauvegardées    │ CE = −z_y + logΣe^z│  L = 0,408\n                       │ (mémoire)       └─────────┬──────────┘\n                       ▼                           │\n                ┌──────────────┐  règle de chaîne  │\n                │ rétropropag. │◀──────────────────┘\n                └──────┬───────┘  g = ∂L/∂θ\n                       ▼\n                ┌──────────────┐  m, v par paramètre\n                │    AdamW     │  θ ← θ − lr·m̂/(√v̂+ε) − lr·λ·θ\n                └──────┬───────┘  calcul BF16 │ maître FP32\n                       ▼\n CHECKPOINT = θ + (m,v) + scheduler + scaler + position données + états RNG\n              └─ poids seuls = reprise APPROXIMATIVE, pas exacte ─┘",
+    "en": " batch (B,T) ─▶ ┌──────────────┐ logits z (B,T,V)\n                │ forward pass │────────────────┐\n                └──────┬───────┘                ▼\n                       │ saved           ┌────────────────────┐\n                       │ activations     │ CE = −z_y + logΣe^z│  L = 0.408\n                       │ (memory)        └─────────┬──────────┘\n                       ▼                           │\n                ┌──────────────┐   chain rule      │\n                │ backward     │◀──────────────────┘\n                └──────┬───────┘  g = ∂L/∂θ\n                       ▼\n                ┌──────────────┐  m, v per parameter\n                │    AdamW     │  θ ← θ − lr·m̂/(√v̂+ε) − lr·λ·θ\n                └──────┬───────┘  BF16 compute │ FP32 master\n                       ▼\n CHECKPOINT = θ + (m,v) + scheduler + scaler + data position + RNG states\n              └─ weights only = APPROXIMATE resume, not exact ─┘"
   },
   "trace": {
-    "fr": "logits z = [2, 1, 0], cible y = 0\n\nexp : e² = 7,389   e¹ = 2,718   e⁰ = 1,000   Σ = 11,107\nsoftmax        ≈ [0,665 ; 0,245 ; 0,090]     (somme = 1,000 ✅)\nCE = −z_y + log Σ e^z = −2 + log(11,107) = −2 + 2,408 = 0,408   ✅\n\nINVARIANCE PAR DÉCALAGE : z + 10 = [12, 11, 10]\n  −12 + log(e¹² + e¹¹ + e¹⁰) = −12 + 12,408 = 0,408   ✅ perte identique\n\nSOFTMAX NAÏVE, z = [1000, 999, 998]\n  exp(1000) → inf ;  inf/inf → NaN                     ❌ perte détruite\n  version stable : soustraire max(z) → [0,−1,−2] → 0,408 ✅\n\nREPRISE DEPUIS POIDS SEULS (étape 12 000)\n  m = 0, v = 0 → le premier pas AdamW est mal calibré\n  lr relancé au début du scheduler → pic de perte 1,9 puis retour  ❌\n\nCONTRÔLE DE FORME : z (B,T,V) et y (B,T). La moyenne divise par le nombre de\npositions NON masquées, pas par B×T.",
-    "en": "logits z = [2, 1, 0], target y = 0\n\nexp: e² = 7.389   e¹ = 2.718   e⁰ = 1.000   Σ = 11.107\nsoftmax       ≈ [0.665, 0.245, 0.090]       (sum = 1.000 ✅)\nCE = −z_y + log Σ e^z = −2 + log(11.107) = −2 + 2.408 = 0.408   ✅\n\nSHIFT INVARIANCE: z + 10 = [12, 11, 10]\n  −12 + log(e¹² + e¹¹ + e¹⁰) = −12 + 12.408 = 0.408   ✅ identical loss\n\nNAIVE SOFTMAX, z = [1000, 999, 998]\n  exp(1000) → inf;  inf/inf → NaN                      ❌ loss destroyed\n  stable version: subtract max(z) → [0,−1,−2] → 0.408  ✅\n\nRESUME FROM WEIGHTS ONLY (step 12,000)\n  m = 0, v = 0 → the first AdamW step is badly calibrated\n  lr restarted at the top of the scheduler → loss spike 1.9 then recovery  ❌\n\nSHAPE CHECK: z is (B,T,V) and y is (B,T). The mean divides by the number of\nUNMASKED positions, not by B×T."
+    "fr": "logits z = [2, 1, 0], cible y = 0\n\nexp : e² = 7,389   e¹ = 2,718   e⁰ = 1,000   Σ = 11,107\nsoftmax        ≈ [0,665 ; 0,245 ; 0,090]     (somme = 1,000 ✅)\nCE = −z_y + log Σ e^z = −2 + log(11,107) = −2 + 2,408 = 0,408   ✅\n\nINVARIANCE PAR DÉCALAGE : z + 10 = [12, 11, 10]\n  −12 + log(e¹² + e¹¹ + e¹⁰) = −12 + 12,408 = 0,408   ✅ perte identique\n\nSOFTMAX NAÏVE, z = [1000, 999, 998]\n  exp(1000) → inf ;  inf/inf → NaN                     ❌ perte détruite\n  version stable : soustraire max(z) → [0,−1,−2] → 0,408 ✅\n\nREPRISE DEPUIS POIDS SEULS (étape 12 000)\n  m = 0, v = 0 → le premier pas AdamW est mal calibré\n  lr relancé au début du scheduler → pic de perte transitoire\n  (p. ex. 0,4 → ~1,9 dans le laboratoire), puis retour  ❌\n\nCONTRÔLE DE FORME : z (B,T,V) et y (B,T). La moyenne divise par le nombre de\npositions NON masquées, pas par B×T.",
+    "en": "logits z = [2, 1, 0], target y = 0\n\nexp: e² = 7.389   e¹ = 2.718   e⁰ = 1.000   Σ = 11.107\nsoftmax       ≈ [0.665, 0.245, 0.090]       (sum = 1.000 ✅)\nCE = −z_y + log Σ e^z = −2 + log(11.107) = −2 + 2.408 = 0.408   ✅\n\nSHIFT INVARIANCE: z + 10 = [12, 11, 10]\n  −12 + log(e¹² + e¹¹ + e¹⁰) = −12 + 12.408 = 0.408   ✅ identical loss\n\nNAIVE SOFTMAX, z = [1000, 999, 998]\n  exp(1000) → inf;  inf/inf → NaN                      ❌ loss destroyed\n  stable version: subtract max(z) → [0,−1,−2] → 0.408  ✅\n\nRESUME FROM WEIGHTS ONLY (step 12,000)\n  m = 0, v = 0 → the first AdamW step is badly calibrated\n  lr restarted at the top of the scheduler → transient loss spike\n  (e.g. 0.4 → ~1.9 in the lab), then recovery  ❌\n\nSHAPE CHECK: z is (B,T,V) and y is (B,T). The mean divides by the number of\nUNMASKED positions, not by B×T."
   },
   "table": {
     "title": {
@@ -774,17 +774,53 @@ assets['advanced-11'] = {
       "fr": "Distribuer une liste de champs de checkpoint dont trois manquent et faire diagnostiquer le symptôme attendu pour chacun. C’est l’exercice qui transfère le mieux vers un incident réel.",
       "en": "Hand out a checkpoint field list with three fields missing and have them diagnose the expected symptom of each. This is the exercise that transfers best to a real incident."
     }
-  ]
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse : diviser par 5 — les positions non masquées — jamais par 8. Diviser par 8 aplatit la courbe de façon optimiste sans qu’aucune prédiction ne s’améliore. Erreur attendue : B×T = 8. Rappel utile : même bug de dénominateur qu’en session intermédiaire 11 (18 contre 13).',
+      en: 'Answer: divide by 5 — the unmasked positions — never by 8. Dividing by 8 flattens the curve optimistically while no prediction improves. Expected wrong answer: B×T = 8. Useful callback: the same denominator bug as intermediate session 11 (18 vs 13).',
+    },
+    {
+      fr: 'Réponse : la perte reste exactement 0,408 — invariance par décalage de la log-softmax, seuls les écarts entre logits comptent. Erreur attendue : « des logits plus grands, donc perte plus faible ». Faire refaire la ligne de trace −12 + 12,408 avant de corriger.',
+      en: 'Answer: the loss stays exactly 0.408 — shift invariance of the log-softmax; only logit differences matter. Expected wrong answer: “bigger logits, so lower loss”. Have them redo the trace line −12 + 12.408 before correcting.',
+    },
+    {
+      fr: 'Réponse : on paie un recalcul de la passe avant, environ 30 % de temps en plus ; le gain net se mesure en mémoire d’activations libérée, donc en taille de lot ou de modèle rendue possible. Erreur attendue : « c’est gratuit puisque la mémoire baisse ».',
+      en: 'Answer: you pay a forward recomputation, roughly 30% more time; the net gain is measured in freed activation memory, hence in feasible batch or model size. Expected wrong answer: “it is free since memory goes down”.',
+    },
+    {
+      fr: 'Réponse : m + v en FP32 = 2 × 7 × 10⁹ × 4 octets ≈ 56 Go — deux fois les poids FP32 (28 Go) ; poids + états ≈ 84 Go, soit 3× les poids seuls. Erreurs attendues : compter un seul moment, ou oublier les 4 octets du FP32. L’écart entre leur estimation et 56 Go est le contenu du slide.',
+      en: 'Answer: m + v in FP32 = 2 × 7 × 10⁹ × 4 bytes ≈ 56 GB — twice the FP32 weights (28 GB); weights + states ≈ 84 GB, i.e. 3× weights alone. Expected misses: counting one moment only, or forgetting FP32’s 4 bytes. The gap between their estimate and 56 GB is this slide’s content.',
+    },
+    {
+      fr: 'Réponse : l’accumulation des mises à jour se dégrade en premier — les petits incréments disparaissent dans la mantisse courte du BF16 ; la copie maître FP32 les préserve. Erreur attendue : « la passe avant devient fausse » — elle tolère bien mieux la précision réduite.',
+      en: 'Answer: the accumulation of updates degrades first — tiny increments vanish in BF16’s short mantissa; the FP32 master copy preserves them. Expected wrong answer: “the forward pass goes wrong” — it tolerates reduced precision far better.',
+    },
+    {
+      fr: 'Réponse — trois champs et leurs symptômes : m,v absents → premier pas AdamW mal calibré ; scheduler absent → lr relancé, pic de perte transitoire ; position de données absente → échantillons répétés ou sautés ; états RNG absents → run non reproductible. Exiger l’effet observable sur 200 pas pour chaque champ cité.',
+      en: 'Answer — three fields and their symptoms: missing m,v → badly calibrated first AdamW step; missing scheduler → lr restarts, transient loss spike; missing data position → repeated or skipped samples; missing RNG states → non-reproducible run. Require the observable 200-step effect for every field named.',
+    },
+  ],
+  transfer: {
+    body: {
+      fr: 'Votre run de 7 B s’arrête à l’étape 12 000. Deux reprises possibles : A) fichier de poids seul, au bon pas ; B) checkpoint complet, mais vieux de 2 000 pas.\n\n1. Prédisez la courbe de perte des 200 premiers pas pour chaque option.\n2. Chiffrez le coût de chaque option (taille du checkpoint complet ; pas à rejouer).\n3. Choisissez, et fixez le seuil qui vous ferait changer d’avis.',
+      en: 'Your 7B run dies at step 12,000. Two possible resumes: A) a weights-only file at the right step; B) a complete checkpoint that is 2,000 steps old.\n\n1. Predict the loss curve over the first 200 steps for each option.\n2. Cost each option (full checkpoint size; steps to replay).\n3. Choose, and set the threshold that would change your mind.',
+    },
+    notes: {
+      fr: 'Attendus : A repart au bon pas mais m = v = 0 et scheduler relancé → pic transitoire puis récupération ; B rejoue 2 000 pas (coût GPU pur) avec une courbe saine. Chiffrage : checkpoint complet ≈ 28 Go de poids FP32 + 56 Go de moments ; B coûte 2 000 × coût/pas. Idée fausse à récolter : « les poids suffisent, l’optimiseur se recalibre vite » — vrai seulement à petit lr. Basculer vers B dès que le pic dépasse ~2× la perte courante. 8 minutes, binômes.',
+      en: 'Expected: A resumes at the right step but with m = v = 0 and a restarted scheduler → transient spike then recovery; B replays 2,000 steps (pure GPU cost) with a healthy curve. Costing: full checkpoint ≈ 28 GB FP32 weights + 56 GB moments; B costs 2,000 × cost/step. Misconception to harvest: “weights are enough, the optimizer recalibrates quickly” — true only at small lr. Switch to B once the spike exceeds ~2× current loss. Eight minutes, pairs.',
+    },
+  },
 };
 
 assets['advanced-12'] = {
   "diagram": {
-    "fr": "            x = représentation de « Elle »\n                        │\n        ┌───────────────┼───────────────┐\n        ▼               ▼               ▼\n     x·W_Q           x·W_K           x·W_V\n        │               │               │\n      q=[2,1]     k_Maya=[1,1]      v_Maya=[1,0]\n        │         k_livre=[0,2]     v_livre=[0,1]\n        └───────┬───────┘\n                ▼   q·k  →  scores bruts : 3  et  2\n        ┌───────────────┐\n        │ ÷ √d_head     │  √4 = 2   →  1,5  et  1,0\n        └───────┬───────┘\n                ▼\n        ┌───────────────┐  positions futures ← −∞\n        │ masque causal │\n        └───────┬───────┘\n                ▼\n          softmax → A = [0,62 ; 0,38]\n                ▼\n          O = A·V ──▶ Concat(tête₁…tête_h) ──▶ W_O\n                       (en décodage : K/V lus depuis le cache)",
-    "en": "             x = representation of “She”\n                        │\n        ┌───────────────┼───────────────┐\n        ▼               ▼               ▼\n     x·W_Q           x·W_K           x·W_V\n        │               │               │\n      q=[2,1]     k_Maya=[1,1]      v_Maya=[1,0]\n        │         k_book=[0,2]      v_book=[0,1]\n        └───────┬───────┘\n                ▼   q·k  →  raw scores: 3  and  2\n        ┌───────────────┐\n        │ ÷ √d_head     │  √4 = 2   →  1.5  and  1.0\n        └───────┬───────┘\n                ▼\n        ┌───────────────┐  future positions ← −∞\n        │  causal mask  │\n        └───────┬───────┘\n                ▼\n          softmax → A = [0.62, 0.38]\n                ▼\n          O = A·V ──▶ Concat(head₁…head_h) ──▶ W_O\n                       (during decode: K/V read from the cache)"
+    "fr": "  Maya             livre            Elle\n x_Maya           x_livre          x_Elle       chaque token projette\n    │                │                │         SES propres q, k, v\n    ▼                ▼                ▼         (W_Q, W_K, W_V partagées)\n k_Maya=[1,1]     k_livre=[0,2]    q=[2,1]\n v_Maya=[1,0]     v_livre=[0,1]       │\n    │                │                │\n    └────────────────┴───────┬────────┘\n                             ▼\n        q(Elle)·k → scores bruts : 3 (Maya) et 2 (livre)\n                             │\n                    ┌─────────────────┐  d_head = 4 ; vecteurs\n                    │ ÷ √d_head : √4=2│  affichés en 2 dim\n                    └────────┬────────┘  (illustration tronquée)\n                             ▼   1,5  et  1,0\n                    ┌─────────────────┐\n                    │  masque causal  │  positions futures ← −∞\n                    └────────┬────────┘\n                             ▼\n                softmax → A = [0,62 ; 0,38]\n                             ▼\n        O = 0,62·v_Maya + 0,38·v_livre = [0,62 ; 0,38]\n                             ▼\n              Concat(tête₁…tête_h) ──▶ W_O\n          (en décodage : K/V lus depuis le cache)",
+    "en": "  Maya             book             She\n x_Maya           x_book           x_She        every token projects\n    │                │                │         ITS own q, k, v\n    ▼                ▼                ▼         (shared W_Q, W_K, W_V)\n k_Maya=[1,1]     k_book=[0,2]     q=[2,1]\n v_Maya=[1,0]     v_book=[0,1]        │\n    │                │                │\n    └────────────────┴───────┬────────┘\n                             ▼\n        q(She)·k → raw scores: 3 (Maya) and 2 (book)\n                             │\n                    ┌─────────────────┐  d_head = 4; vectors\n                    │ ÷ √d_head: √4=2 │  shown in 2 dims\n                    └────────┬────────┘  (truncated illustration)\n                             ▼   1.5  and  1.0\n                    ┌─────────────────┐\n                    │   causal mask   │  future positions ← −∞\n                    └────────┬────────┘\n                             ▼\n                softmax → A = [0.62, 0.38]\n                             ▼\n        O = 0.62·v_Maya + 0.38·v_book = [0.62, 0.38]\n                             ▼\n              Concat(head₁…head_h) ──▶ W_O\n          (during decode: K/V read from the cache)"
   },
   "trace": {
-    "fr": "q = [2,1]   k_Maya = [1,1]   k_livre = [0,2]   v_Maya = [1,0]   v_livre = [0,1]\n\nproduits scalaires : q·k_Maya = 2·1 + 1·1 = 3      q·k_livre = 2·0 + 1·2 = 2\nmise à l’échelle   : d_head = 4, √4 = 2  →  S = [1,5 ; 1,0]\n\nsoftmax : e^1,5 = 4,482   e^1,0 = 2,718   Σ = 7,200\n  A = [0,622 ; 0,378]      (somme = 1,000 ✅)\nO = A·V = 0,622·[1,0] + 0,378·[0,1] = [0,622 ; 0,378]   ✅\n\nSANS la division par √d_head : softmax(3 ; 2) = [0,731 ; 0,269]\n  ❌ distribution nettement plus dure pour la même géométrie de vecteurs\n\nMASQUE CAUSAL, position de « Maya » (première du contexte)\n  scores autorisés = [3] ; k_livre ← −∞ → A = [1,000]  ✅ O = v_Maya = [1,0]\n  masque oublié → A = [0,622 ; 0,378] : la position lit un token FUTUR   ❌\n\nCONTRÔLE DE FORME : q(1×2) · Kᵀ(2×2) → S(1×2) ; A(1×2) · V(2×2) → O(1×2).\nMulti-têtes : h têtes × d_head = 4 → Concat(1×4h) puis W_O(4h × d_model).",
-    "en": "q = [2,1]   k_Maya = [1,1]   k_book = [0,2]   v_Maya = [1,0]   v_book = [0,1]\n\ndot products : q·k_Maya = 2·1 + 1·1 = 3      q·k_book = 2·0 + 1·2 = 2\nscaling      : d_head = 4, √4 = 2  →  S = [1.5, 1.0]\n\nsoftmax: e^1.5 = 4.482   e^1.0 = 2.718   Σ = 7.200\n  A = [0.622, 0.378]       (sum = 1.000 ✅)\nO = A·V = 0.622·[1,0] + 0.378·[0,1] = [0.622, 0.378]   ✅\n\nWITHOUT dividing by √d_head: softmax(3, 2) = [0.731, 0.269]\n  ❌ a markedly harder distribution for the very same vector geometry\n\nCAUSAL MASK, position of “Maya” (first in the context)\n  allowed scores = [3]; k_book ← −∞ → A = [1.000]  ✅ O = v_Maya = [1,0]\n  mask forgotten → A = [0.622, 0.378]: the position reads a FUTURE token  ❌\n\nSHAPE CHECK: q(1×2) · Kᵀ(2×2) → S(1×2); A(1×2) · V(2×2) → O(1×2).\nMulti-head: h heads × d_head = 4 → Concat(1×4h) then W_O(4h × d_model)."
+    "fr": "q = [2,1]   k_Maya = [1,1]   k_livre = [0,2]   v_Maya = [1,0]   v_livre = [0,1]\n\nproduits scalaires : q·k_Maya = 2·1 + 1·1 = 3      q·k_livre = 2·0 + 1·2 = 2\nmise à l’échelle   : d_head = 4 (tête réelle ; vecteurs affichés tronqués à\n                     2 dim), √4 = 2  →  S = [1,5 ; 1,0]\n\nsoftmax : e^1,5 = 4,482   e^1,0 = 2,718   Σ = 7,200\n  A = [0,622 ; 0,378]      (somme = 1,000 ✅)\nO = A·V = 0,622·[1,0] + 0,378·[0,1] = [0,622 ; 0,378]   ✅\n\nSANS la division par √d_head : softmax(3 ; 2) = [0,731 ; 0,269]\n  ❌ distribution nettement plus piquée pour la même géométrie de vecteurs\n\nMASQUE CAUSAL, position de « Maya » (première du contexte)\n  (illustration : on donne à q_Maya les mêmes valeurs numériques [2,1])\n  scores autorisés = [q_Maya·k_Maya] = [3] ; k_livre ← −∞ → A = [1,000]\n  ✅ O = v_Maya = [1,0]\n  masque oublié → A = [0,622 ; 0,378] : la position lit un token FUTUR   ❌\n\nCONTRÔLE DE FORME : q(1×2) · Kᵀ(2×2) → S(1×2) ; A(1×2) · V(2×2) → O(1×2).\nMulti-têtes : h têtes × d_head = 4 → Concat(1×4h) puis W_O(4h × d_model).",
+    "en": "q = [2,1]   k_Maya = [1,1]   k_book = [0,2]   v_Maya = [1,0]   v_book = [0,1]\n\ndot products : q·k_Maya = 2·1 + 1·1 = 3      q·k_book = 2·0 + 1·2 = 2\nscaling      : d_head = 4 (real head size; vectors shown truncated to\n               2 dims), √4 = 2  →  S = [1.5, 1.0]\n\nsoftmax: e^1.5 = 4.482   e^1.0 = 2.718   Σ = 7.200\n  A = [0.622, 0.378]       (sum = 1.000 ✅)\nO = A·V = 0.622·[1,0] + 0.378·[0,1] = [0.622, 0.378]   ✅\n\nWITHOUT dividing by √d_head: softmax(3, 2) = [0.731, 0.269]\n  ❌ a markedly sharper distribution for the very same vector geometry\n\nCAUSAL MASK, position of “Maya” (first in the context)\n  (illustration: q_Maya is given the same numeric values [2,1])\n  allowed scores = [q_Maya·k_Maya] = [3]; k_book ← −∞ → A = [1.000]\n  ✅ O = v_Maya = [1,0]\n  mask forgotten → A = [0.622, 0.378]: the position reads a FUTURE token  ❌\n\nSHAPE CHECK: q(1×2) · Kᵀ(2×2) → S(1×2); A(1×2) · V(2×2) → O(1×2).\nMulti-head: h heads × d_head = 4 → Concat(1×4h) then W_O(4h × d_model)."
   },
   "table": {
     "title": {
@@ -822,7 +858,7 @@ assets['advanced-12'] = {
         ],
         [
           "Rôle du masque causal",
-          "Indispensable : annule tout le triangle futur",
+          "Indispensable : triangle futur mis à −∞ avant softmax",
           "Implicite : le cache ne contient que le passé"
         ]
       ],
@@ -844,7 +880,7 @@ assets['advanced-12'] = {
         ],
         [
           "Role of the causal mask",
-          "Essential: zeroes the whole future triangle",
+          "Essential: future triangle set to −∞ before softmax",
           "Implicit: the cache holds only the past"
         ]
       ]
@@ -923,7 +959,43 @@ assets['advanced-12'] = {
       "fr": "Faire estimer la taille du cache KV pour 32 têtes, d_head = 128 et 2 000 tokens avant de parler d’optimisation. Le chiffre obtenu justifie à lui seul MQA, GQA et la quantisation du cache.",
       "en": "Have them estimate KV cache size for 32 heads, d_head = 128 and 2,000 tokens before any talk of optimization. The resulting number alone justifies MQA, GQA and cache quantization."
     }
-  ]
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse : le score d’une position avec elle-même devient q·q = ‖q‖² ≥ 0, systématiquement favorable : la tête se regarde elle-même et perd la liberté de chercher ce qui ne lui ressemble pas (la compatibilité devient symétrique). Erreur attendue : « rien ne change, ce sont deux matrices apprises ».',
+      en: 'Answer: a position’s score with itself becomes q·q = ‖q‖² ≥ 0, systematically favorable: the head stares at itself and loses the freedom to look for what does not resemble it (compatibility turns symmetric). Expected wrong answer: “nothing changes, they are two learned matrices”.',
+    },
+    {
+      fr: 'Réponse : une clé fortement anti-alignée avec q = [2,1], p. ex. k_Maya = [−4,−2] : q·k = −10 et le poids devient négligeable après softmax. Nuance à faire émerger : une clé orthogonale (q·k = 0) ne suffit PAS à annuler le poids — elle cesse seulement de le favoriser.',
+      en: 'Answer: a key strongly anti-aligned with q = [2,1], e.g. k_Maya = [−4,−2]: q·k = −10 and the weight becomes negligible after softmax. Nuance to surface: an orthogonal key (q·k = 0) does NOT zero the weight — it merely stops favoring it.',
+    },
+    {
+      fr: 'Réponse : softmax(3 ; 2) = [0,731 ; 0,269] contre [0,622 ; 0,378] avec division : le premier poids monte de +0,11. Erreur attendue : croire que l’ordre des tokens change — il ne change pas, seule la netteté de la distribution augmente.',
+      en: 'Answer: softmax(3, 2) = [0.731, 0.269] versus [0.622, 0.378] with the division: the first weight rises by +0.11. Expected wrong answer: thinking the token order changes — it does not; only the sharpness of the distribution does.',
+    },
+    {
+      fr: 'Réponse : seule k_Maya est autorisée → ligne softmax [1,000], indépendante de tout poids appris — une seule entrée non-(−∞) donne toujours 1 après normalisation. Erreur attendue : [0,62 ; 0,38], c’est-à-dire la ligne SANS masque, celle qui lit le futur.',
+      en: 'Answer: only k_Maya is allowed → softmax row [1.000], independent of any learned weight — a single non-(−∞) entry always normalizes to 1. Expected wrong answer: [0.62, 0.38], i.e. the UNMASKED row, the one that reads the future.',
+    },
+    {
+      fr: 'Réponse : O = [0,622 ; 0,378] — une combinaison qui n’est ni v_Maya ni v_livre : « récupérer » est toujours un mélange pondéré, jamais une copie de token. Erreur attendue : annoncer v_Maya parce que son poids domine. Renvoyer à l’erreur fréquente 1.',
+      en: 'Answer: O = [0.622, 0.378] — a combination that is neither v_Maya nor v_book: “retrieval” is always a weighted blend, never a token copy. Expected wrong answer: announcing v_Maya because its weight dominates. Point back to common error 1.',
+    },
+    {
+      fr: 'Réponse : recalculé = q, k, v du seul nouveau token, plus une ligne de scores 1×2001 par tête ; seulement relu = les 2 000 paires k/v × 32 têtes depuis le cache ; le temps part en bande passante mémoire, pas en calcul. Erreur attendue : « tout le préfixe est recalculé à chaque token ».',
+      en: 'Answer: recomputed = q, k, v of the single new token, plus one 1×2001 score row per head; merely re-read = the 2,000 k/v pairs × 32 heads from the cache; the time goes to memory bandwidth, not compute. Expected wrong answer: “the whole prefix is recomputed at every token”.',
+    },
+  ],
+  transfer: {
+    body: {
+      fr: 'Passez la même phrase de 2 à 3 clés : ajoutez k_chat = [1,0] et v_chat = [0,5 ; 0,5] au contexte.\n\n1. Avant tout calcul, prédisez si le poids de Maya monte ou descend.\n2. Recalculez scores (÷ √4), softmax et O.\n3. Comparez au cas à 2 clés : que dit ce déplacement sur l’idée « l’attention se dilue » ?',
+      en: 'Grow the same sentence from 2 to 3 keys: add k_cat = [1,0] and v_cat = [0.5, 0.5] to the context.\n\n1. Before computing, predict whether Maya’s weight rises or falls.\n2. Recompute scores (÷ √4), softmax, and O.\n3. Compare with the 2-key case: what does the shift say about “attention diluting”?',
+    },
+    notes: {
+      fr: 'Réponses : scores mis à l’échelle [1,5 ; 1,0 ; 1,0] → A ≈ [0,452 ; 0,274 ; 0,274] : le poids de Maya tombe de 0,622 à 0,452 sans qu’aucun vecteur de Maya n’ait changé — chaque nouvelle clé prend sa part du budget softmax (somme = 1). O ≈ [0,59 ; 0,41]. Idée fausse à récolter : « ajouter un token n’affecte que ce token ». 6 à 8 minutes, binômes.',
+      en: 'Answers: scaled scores [1.5, 1.0, 1.0] → A ≈ [0.452, 0.274, 0.274]: Maya’s weight drops from 0.622 to 0.452 although none of Maya’s vectors changed — every new key takes its share of the softmax budget (sum = 1). O ≈ [0.59, 0.41]. Misconception to harvest: “adding a token only affects that token”. Six to eight minutes, pairs.',
+    },
+  },
 };
 
 assets['advanced-14'] = {

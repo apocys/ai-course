@@ -92,7 +92,7 @@
 <p><strong>Working formula:</strong> <code>MHA(X)=Concat(head₁…head_h)W_O</code></p>
 </blockquote>
 <h3>Running the worked case</h3>
-<p>Reduced trace: q=[2,1], keys k_Maya=[1,1], k_book=[0,2]. Raw scores: 3 and 2; with d_head=4, division by √4=2 gives 1.5 and 1. An intermediate 2 × 4 multiplication illustrates the dimension check. Softmax ≈ [0.62,0.38]. Output mixes 62% of v_Maya and 38% of v_book. For an earlier position, the causal mask would remove every future key.</p>
+<p>Reduced trace: q=[2,1], keys k_Maya=[1,1], k_book=[0,2]. The real head has d_head=4; our vectors show only 2 coordinates (a truncated illustration), but the scaling keeps the true dimension. Raw scores: 3 and 2; division by √4=2 gives 1.5 and 1. Softmax ≈ [0.62,0.38]. Output mixes 62% of v_Maya and 38% of v_book. For an earlier position, the causal mask would remove every future key.</p>
 <p>Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.</p>
 <h3>Lab protocol</h3>
 <ol>
@@ -185,7 +185,7 @@
 <p>Follow-up closes only when the new artifact shows the causal chain, check, and boundary—not merely when a file has been submitted.</p>
 <h2>Sources and evidence boundary</h2>
 <ul>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Vaswani et al., “Attention Is All You Need”, NeurIPS (2017).</li>
 <li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
 </ul>
 <blockquote>

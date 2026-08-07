@@ -2,7 +2,7 @@
 
 **General instruction:** every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.
 
-> **Starting data:** Reduced trace: q=[2,1], keys k_Maya=[1,1], k_book=[0,2]. Raw scores: 3 and 2; with d_head=4, division by √4=2 gives 1.5 and 1. An intermediate 2 × 4 multiplication illustrates the dimension check. Softmax ≈ [0.62,0.38]. Output mixes 62% of v_Maya and 38% of v_book. For an earlier position, the causal mask would remove every future key.
+> **Starting data:** Reduced trace: q=[2,1], keys k_Maya=[1,1], k_book=[0,2]. The real head has d_head=4; our vectors show only 2 coordinates (a truncated illustration), but the scaling keeps the true dimension. Raw scores: 3 and 2; division by √4=2 gives 1.5 and 1. Softmax ≈ [0.62,0.38]. Output mixes 62% of v_Maya and 38% of v_book. For an earlier position, the causal mask would remove every future key.
 >
 > **Boundary to retain:** Attention maps alone do not prove a causal explanation of the model’s overall behavior.
 
@@ -14,7 +14,7 @@ Reproduce and annotate the chain `Q=XW_Q, K=XW_K, V=XW_V`. Increase q’s first 
 
 <details><summary>Worked solution</summary>
 
-Reduced trace: q=[2,1], keys k_Maya=[1,1], k_book=[0,2]. Raw scores: 3 and 2; with d_head=4, division by √4=2 gives 1.5 and 1. An intermediate 2 × 4 multiplication illustrates the dimension check. Softmax ≈ [0.62,0.38]. Output mixes 62% of v_Maya and 38% of v_book. For an earlier position, the causal mask would remove every future key.
+Reduced trace: q=[2,1], keys k_Maya=[1,1], k_book=[0,2]. The real head has d_head=4; our vectors show only 2 coordinates (a truncated illustration), but the scaling keeps the true dimension. Raw scores: 3 and 2; division by √4=2 gives 1.5 and 1. Softmax ≈ [0.62,0.38]. Output mixes 62% of v_Maya and 38% of v_book. For an earlier position, the causal mask would remove every future key.
 
 **Solved variant:** Scaled scores move from [1.5,1] to [1.7,1]. Softmax weights move from about [0.622,0.378] to [0.668,0.332]: the Maya key receives more mass without becoming certain.
 
@@ -55,7 +55,7 @@ The claim mixes a local relation with a global guarantee. A defensible version s
 
 ## Exercise 3 — Architecture decision and transfer — Weighted value mixture
 
-You must reproduce the worked case “Reduced trace: q=[2,1], keys k_Maya=[1,1], k_book=[0,2]. Raw scores: 3 and 2; with d_head=4, division by √4=2 gives 1.5 and 1. An intermediate 2 × 4 multiplication illustrates the dimension check. Softmax ≈ [0.62,0.38]. Output mixes 62% of v_Maya and 38% of v_book. For an earlier position, the causal mask would remove every future key.” under two conditions. Option A uses the full chain through “Weighted value mixture.” Option B is a transparent baseline that retains “Three learned projections,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:
+You must reproduce the worked case “Reduced trace: q=[2,1], keys k_Maya=[1,1], k_book=[0,2]. The real head has d_head=4; our vectors show only 2 coordinates (a truncated illustration), but the scaling keeps the true dimension. Raw scores: 3 and 2; division by √4=2 gives 1.5 and 1. Softmax ≈ [0.62,0.38]. Output mixes 62% of v_Maya and 38% of v_book. For an earlier position, the causal mask would remove every future key.” under two conditions. Option A uses the full chain through “Weighted value mixture.” Option B is a transparent baseline that retains “Three learned projections,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:
 
 - the workload and dominant constraint;
 - each option’s mechanism, without slogans;
@@ -128,7 +128,7 @@ Multiple heads compute different relations, their outputs are concatenated then 
 
 ## Sources and evidence boundary
 
-- Vaswani et al., Attention Is All You Need (2017).
+- Vaswani et al., “Attention Is All You Need”, NeurIPS (2017).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

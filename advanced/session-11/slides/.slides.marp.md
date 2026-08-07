@@ -29,7 +29,7 @@ Relier objectif causal, entropie croisée, rétropropagation, optimiseur, préci
 # Carte du mécanisme
 
 ```text
-lot (B,T) ──▶ ┌──────────────┐ logits z (B,T,V)
+  lot (B,T) ──▶ ┌──────────────┐ logits z (B,T,V)
                 │  passe avant │────────────────┐
                 └──────┬───────┘                ▼
                        │ activations     ┌────────────────────┐
@@ -66,7 +66,7 @@ Le modèle maximise la vraisemblance du prochain token à chaque position autori
 
 > L = −Σ log p(x_t | x_<t) sur un lot B = 2, T = 4 dont 3 positions sont padées. Sur combien de termes divisez-vous, et que devient la courbe si vous divisez par 8 ?
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse : diviser par 5 — les positions non masquées — jamais par 8. Diviser par 8 aplatit la courbe de façon optimiste sans qu’aucune prédiction ne s’améliore. Erreur attendue : B×T = 8. Rappel utile : même bug de dénominateur qu’en session intermédiaire 11 (18 contre 13). -->
 
 ---
 
@@ -84,7 +84,7 @@ La log-softmax stabilisée soustrait le log-sum-exp. La perte choisit ensuite le
 
 > CE(z,y) = −z_y + log Σ exp(z_j). Ajoutez +10 à chacun des logits [2,1,0] et recalculez : que vaut la perte, et quelle propriété de la log-softmax venez-vous de démontrer ?
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse : la perte reste exactement 0,408 — invariance par décalage de la log-softmax, seuls les écarts entre logits comptent. Erreur attendue : « des logits plus grands, donc perte plus faible ». Faire refaire la ligne de trace −12 + 12,408 avant de corriger. -->
 
 ---
 
@@ -100,7 +100,7 @@ La règle de chaîne calcule comment chaque paramètre a contribué à la perte.
 
 > Le checkpointing d’activations libère la mémoire des activations sauvegardées entre la passe avant et la rétropropagation. Que payez-vous en échange, et sur quel axe mesurez-vous le gain net ?
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse : on paie un recalcul de la passe avant, environ 30 % de temps en plus ; le gain net se mesure en mémoire d’activations libérée, donc en taille de lot ou de modèle rendue possible. Erreur attendue : « c’est gratuit puisque la mémoire baisse ». -->
 
 ---
 
@@ -116,7 +116,7 @@ AdamW combine moments des gradients, taux d’apprentissage et décroissance des
 
 > AdamW conserve m et v par paramètre. Pour 7 milliards de paramètres en FP32, chiffrez la mémoire des seuls états d’optimiseur, et dites pourquoi compter les poids seuls sous-estime le besoin d’un facteur important.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse : m + v en FP32 = 2 × 7 × 10⁹ × 4 octets ≈ 56 Go — deux fois les poids FP32 (28 Go) ; poids + états ≈ 84 Go, soit 3× les poids seuls. Erreurs attendues : compter un seul moment, ou oublier les 4 octets du FP32. L’écart entre leur estimation et 56 Go est le contenu du slide. -->
 
 ---
 
@@ -132,7 +132,7 @@ BF16 réduit la mémoire des tenseurs sans représenter tous les états en plein
 
 > En BF16 le calcul est en 16 bits mais une copie maître reste en FP32. Pourquoi ne pas tout passer en BF16 ? Nommez ce qui se dégrade en premier : la passe avant ou l’accumulation des mises à jour.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse : l’accumulation des mises à jour se dégrade en premier — les petits incréments disparaissent dans la mantisse courte du BF16 ; la copie maître FP32 les préserve. Erreur attendue : « la passe avant devient fausse » — elle tolère bien mieux la précision réduite. -->
 
 ---
 
@@ -148,7 +148,7 @@ Une reprise exacte exige poids, état de l’optimiseur, scheduler, scaler éven
 
 > Vous reprenez l’entraînement à l’étape 12 000 depuis un fichier de poids seul. Citez trois champs manquants du checkpoint et l’effet observable de chacun sur la courbe de perte des 200 pas suivants.
 
-<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
+<!-- Notes formateur: Réponse — trois champs et leurs symptômes : m,v absents → premier pas AdamW mal calibré ; scheduler absent → lr relancé, pic de perte transitoire ; position de données absente → échantillons répétés ou sautés ; états RNG absents → run non reproductible. Exiger l’effet observable sur 200 pas pour chaque champ cité. -->
 
 ---
 
@@ -178,7 +178,8 @@ SOFTMAX NAÏVE, z = [1000, 999, 998]
 
 REPRISE DEPUIS POIDS SEULS (étape 12 000)
   m = 0, v = 0 → le premier pas AdamW est mal calibré
-  lr relancé au début du scheduler → pic de perte 1,9 puis retour  ❌
+  lr relancé au début du scheduler → pic de perte transitoire
+  (p. ex. 0,4 → ~1,9 dans le laboratoire), puis retour  ❌
 
 CONTRÔLE DE FORME : z (B,T,V) et y (B,T). La moyenne divise par le nombre de
 positions NON masquées, pas par B×T.
@@ -249,7 +250,9 @@ Mécanismes établis; les simplifications numériques sont pédagogiques.
 
 # Sources à vérifier
 
-- Vaswani et al., Attention Is All You Need (2017).
+- Kingma & Ba, “Adam: A Method for Stochastic Optimization”, ICLR (2015).
+- Loshchilov & Hutter, “Decoupled Weight Decay Regularization” (AdamW), ICLR (2019).
+- Micikevicius et al., “Mixed Precision Training”, ICLR (2018).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
 <!-- Notes formateur: Attribuer chaque choix de produit au dossier fourni et conserver le statut rapporté tant qu’aucune source primaire indépendante ne le confirme. -->
@@ -258,9 +261,13 @@ Mécanismes établis; les simplifications numériques sont pédagogiques.
 
 # Défi de transfert
 
-Changer une hypothèse. Comparer une référence. Définir une métrique et un seuil de retour arrière.
+Votre run de 7 B s’arrête à l’étape 12 000. Deux reprises possibles : A) fichier de poids seul, au bon pas ; B) checkpoint complet, mais vieux de 2 000 pas.
 
-<!-- Notes formateur: BF16 réduit la mémoire des tenseurs sans représenter tous les états en pleine précision. Le parallélisme de données réplique les poids; tensor/pipeline parallel répartissent d’autres dimensions avec communication. Une reprise exacte exige poids, état de l’optimiseur, scheduler, scaler éventuel, position dans les données et états aléatoires. Un fichier de poids seul n’est pas un checkpoint d’entraînement complet. -->
+1. Prédisez la courbe de perte des 200 premiers pas pour chaque option.
+2. Chiffrez le coût de chaque option (taille du checkpoint complet ; pas à rejouer).
+3. Choisissez, et fixez le seuil qui vous ferait changer d’avis.
+
+<!-- Notes formateur: Attendus : A repart au bon pas mais m = v = 0 et scheduler relancé → pic transitoire puis récupération ; B rejoue 2 000 pas (coût GPU pur) avec une courbe saine. Chiffrage : checkpoint complet ≈ 28 Go de poids FP32 + 56 Go de moments ; B coûte 2 000 × coût/pas. Idée fausse à récolter : « les poids suffisent, l’optimiseur se recalibre vite » — vrai seulement à petit lr. Basculer vers B dès que le pic dépasse ~2× la perte courante. 8 minutes, binômes. -->
 
 ---
 

@@ -87,12 +87,12 @@
 <p><strong>Formule de travail:</strong> <code>O=AV</code></p>
 </blockquote>
 <h3>6. Multi-têtes, projection et cache</h3>
-<p>Plusieurs têtes calculent des relations différentes, leurs sorties sont concaténées puis projetées par W_O. En décodage, les K/V passés sont cachés; la nouvelle requête lit ce cache sans recalculer tout le préfixe.</p>
+<p>Plusieurs têtes calculent des relations différentes, leurs sorties sont concaténées puis projetées par W_O. En décodage, les K/V passés sont mis en cache ; la nouvelle requête lit ce cache sans recalculer tout le préfixe.</p>
 <blockquote>
 <p><strong>Formule de travail:</strong> <code>MHA(X)=Concat(head₁…head_h)W_O</code></p>
 </blockquote>
 <h3>Conduite du cas guidé</h3>
-<p>Trace réduite : q=[2,1], clés k_Maya=[1,1], k_livre=[0,2]. Scores bruts : 3 et 2; avec d_head=4, division par √4=2 donne 1,5 et 1. Une multiplication intermédiaire 2 × 4 illustre le contrôle des dimensions. Softmax ≈ [0,62;0,38]. La sortie mélange 62 % de v_Maya et 38 % de v_livre. Pour une position antérieure, le masque causal supprimerait toute clé future.</p>
+<p>Trace réduite : q=[2,1], clés k_Maya=[1,1], k_livre=[0,2]. La tête réelle a d_head=4 ; nos vecteurs n’affichent que 2 coordonnées (illustration tronquée), mais la mise à l’échelle garde la vraie dimension. Scores bruts : 3 et 2; division par √4=2 donne 1,5 et 1. Softmax ≈ [0,62;0,38]. La sortie mélange 62 % de v_Maya et 38 % de v_livre. Pour une position antérieure, le masque causal supprimerait toute clé future.</p>
 <p>Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opération, sa forme et le signe attendu. Après chaque ligne, demandez : « Qu’est-ce qui a changé ? Qu’est-ce qui est resté fixe ? Quelle hypothèse avons-nous utilisée ? » Une erreur de calcul corrigée avec une chaîne causale vaut davantage qu’un résultat deviné.</p>
 <h3>Protocole du laboratoire</h3>
 <ol>
@@ -185,7 +185,7 @@
 <p>Le suivi est clos seulement lorsque la nouvelle production montre la chaîne causale, la vérification et la frontière, et non lorsque le fichier a simplement été rendu.</p>
 <h2>Sources et frontière de preuve</h2>
 <ul>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Vaswani et al., “Attention Is All You Need”, NeurIPS (2017).</li>
 <li>Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.</li>
 </ul>
 <blockquote>

@@ -122,7 +122,9 @@ Exact recovery requires weights, optimizer state, scheduler, optional scaler, da
 
 ## Sources and evidence boundary
 
-- Vaswani et al., Attention Is All You Need (2017).
+- Kingma & Ba, “Adam: A Method for Stochastic Optimization”, ICLR (2015).
+- Loshchilov & Hutter, “Decoupled Weight Decay Regularization” (AdamW), ICLR (2019).
+- Micikevicius et al., “Mixed Precision Training”, ICLR (2018).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.
