@@ -106,7 +106,7 @@ Before class, the instructor runs the worked case and lab, prints the exercise p
 
 ### Running the worked case
 
-With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.
+With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying to add a length-3 key [1,0,2] also reveals why shape checks are mandatory.
 
 Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.
 
@@ -121,9 +121,9 @@ Do not reveal the result at once. Ask learners to predict the next operation, it
 
 | # | Observable misconception | Grounded correction | Probe |
 |---|---|---|---|
-| 1 | “Matrix foundations guarantees the outcome without assumptions or measurement.” | A vector is an ordered list; a matrix organizes rows and columns. Dimensions determine valid multiplications. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 2 | “Dot product guarantees the outcome without assumptions or measurement.” | A dot product summarizes vector alignment in one number. It compares a query and a key. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 3 | “Outer product guarantees the outcome without assumptions or measurement.” | Outer product k vᵀ produces a matrix: an associative write linking key and value directions. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 1 | “Matrix foundations guarantees the outcome without assumptions or measurement.” | A vector is an ordered list of d numbers; a matrix organizes rows and columns (d_k × d_v). Dimensions dictate which multiplications are valid: here k(2) and v(2) build S(2×2), and a length-3 key [1;0;2] is rejected before any computation. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “Dot product guarantees the outcome without assumptions or measurement.” | The dot product compresses alignment into one number: q·k = Σqᵢkᵢ. Here q=[1,0] against k=[1,0] gives 1 (aligned); against k=[0,1] it gives 0 (orthogonal). That is the addressing mechanism: strong = relevant, zero = ignored. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “Outer product guarantees the outcome without assumptions or measurement.” | The outer product k vᵀ builds a matrix: the row is selected by k, the content is carried by v. For k=[1,0] and v=[2,3]: k vᵀ = [[2,3],[0,0]] — the value is filed on row 1, row 2 stays blank. Writes accumulate: S ← S + k vᵀ. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
 > **Boundary to maintain:** Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
 
@@ -166,7 +166,7 @@ Follow-up closes only when the new artifact shows the causal chain, check, and b
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 8.
-- Vaswani et al., Attention Is All You Need (2017).
+- Katharopoulos et al., “Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention”, ICML (2020).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

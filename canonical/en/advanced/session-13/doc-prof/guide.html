@@ -132,7 +132,7 @@
 <p><strong>Why it matters:</strong> We need a write rule that can correct what a key currently remembers instead of only adding forever.</p>
 <p><strong>Quick check:</strong> Why can two memories interfere? Answer: Their key directions are not perfectly separate, so their matrix writes overlap.</p>
 <h3>Running the worked case</h3>
-<p>With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.</p>
+<p>With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying to add a length-3 key [1,0,2] also reveals why shape checks are mandatory.</p>
 <p>Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.</p>
 <h3>Lab protocol</h3>
 <ol>
@@ -155,19 +155,19 @@
 <tr>
 <td>1</td>
 <td>“Matrix foundations guarantees the outcome without assumptions or measurement.”</td>
-<td>A vector is an ordered list; a matrix organizes rows and columns. Dimensions determine valid multiplications.</td>
+<td>A vector is an ordered list of d numbers; a matrix organizes rows and columns (d_k × d_v). Dimensions dictate which multiplications are valid: here k(2) and v(2) build S(2×2), and a length-3 key [1;0;2] is rejected before any computation.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>“Dot product guarantees the outcome without assumptions or measurement.”</td>
-<td>A dot product summarizes vector alignment in one number. It compares a query and a key.</td>
+<td>The dot product compresses alignment into one number: q·k = Σqᵢkᵢ. Here q=[1,0] against k=[1,0] gives 1 (aligned); against k=[0,1] it gives 0 (orthogonal). That is the addressing mechanism: strong = relevant, zero = ignored.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>“Outer product guarantees the outcome without assumptions or measurement.”</td>
-<td>Outer product k vᵀ produces a matrix: an associative write linking key and value directions.</td>
+<td>The outer product k vᵀ builds a matrix: the row is selected by k, the content is carried by v. For k=[1,0] and v=[2,3]: k vᵀ = [[2,3],[0,0]] — the value is filed on row 1, row 2 stays blank. Writes accumulate: S ← S + k vᵀ.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 </tbody>
@@ -226,7 +226,7 @@
 <h2>Sources and evidence boundary</h2>
 <ul>
 <li>Owner-supplied bilingual course packet, Chapter 8.</li>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Katharopoulos et al., “Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention”, ICML (2020).</li>
 <li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
 </ul>
 <blockquote>

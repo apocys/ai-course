@@ -26,32 +26,40 @@ const assets = {};
 
 assets['advanced-13'] = {
   diagram: {
-    fr: `ÉCRITURE (par token)              LECTURE (par requête)
-  k=[1,0]  v=[2,3]                   q=[1,0]
-      │                                  │
-      ▼                                  ▼
-  ┌─────────────┐   S ← S + k vᵀ    ┌─────────────┐
-  │  produit    │ ───────────────▶  │  y = qᵀS    │
-  │  extérieur  │                   │             │
-  └─────────────┘                   └─────────────┘
-      │                                  │
-      ▼                                  ▼
-   S = [[2,3],                        y = [2,3]
-        [0,0]]
-   TAILLE FIXE (d_k × d_v)      ← ne grandit pas avec la séquence`,
-    en: `WRITE (per token)                 READ (per query)
-  k=[1,0]  v=[2,3]                   q=[1,0]
-      │                                  │
-      ▼                                  ▼
-  ┌─────────────┐   S ← S + k vᵀ    ┌─────────────┐
-  │   outer     │ ───────────────▶  │  y = qᵀS    │
-  │   product   │                   │             │
-  └─────────────┘                   └─────────────┘
-      │                                  │
-      ▼                                  ▼
-   S = [[2,3],                        y = [2,3]
-        [0,0]]
-   FIXED SIZE (d_k × d_v)       ← does not grow with the sequence`,
+    fr: `ÉCRITURE (token t)                    LECTURE (requête)
+ k=[1,0]  v=[2,3]                        q=[1,0]
+     │                                      │
+     ▼                                      │
+┌──────────────┐                            │
+│ produit ext. │                            │
+│    k vᵀ      │                            │
+└──────┬───────┘                            │
+       │ S ← S + k vᵀ                       ▼
+       ▼                            ┌──────────────┐
+┌──────────────────────┐    qᵀS     │   lecture    │
+│  S  = [[2,3],        │ ─────────▶ │  y = qᵀS     │
+│        [0,0]]        │            │  y = [2,3]   │
+│  TAILLE FIXE d_k×d_v │            └──────────────┘
+└──────────────────────┘
+  toutes les écritures et lectures passent par S ;
+  S ne grandit pas avec la séquence`,
+    en: `WRITE (token t)                       READ (query)
+ k=[1,0]  v=[2,3]                        q=[1,0]
+     │                                      │
+     ▼                                      │
+┌──────────────┐                            │
+│    outer     │                            │
+│ product k vᵀ │                            │
+└──────┬───────┘                            │
+       │ S ← S + k vᵀ                       ▼
+       ▼                            ┌──────────────┐
+┌──────────────────────┐    qᵀS     │     read     │
+│  S  = [[2,3],        │ ─────────▶ │  y = qᵀS     │
+│        [0,0]]        │            │  y = [2,3]   │
+│  FIXED SIZE d_k×d_v  │            └──────────────┘
+└──────────────────────┘
+  every write and every read goes through S;
+  S does not grow with the sequence`,
   },
   trace: {
     fr: `S = [[0,0],      état initial (2×2), vide
@@ -76,20 +84,20 @@ CONTRÔLE DE FORME : k(2) vᵀ(2) → S(2×2). Une clé [1,0,2] (3) est refusée
     en: `S = [[0,0],      initial state (2×2), empty
      [0,0]]
 
-write 1 : k=[1,0]  v=[2,3]
+write 1: k=[1,0]  v=[2,3]
   k vᵀ = [[1*2, 1*3],   = [[2,3],
           [0*2, 0*3]]      [0,0]]
   S    = [[2,3],[0,0]]
 
-write 2 : k=[0,1]  v=[5,1]         ORTHOGONAL key
+write 2: k=[0,1]  v=[5,1]         ORTHOGONAL key
   S    = [[2,3],[5,1]]
 
-read q=[1,0] :  y = qᵀS = [2,3]    ✅ value 1 recovered exactly
-read q=[0,1] :  y = qᵀS = [5,1]    ✅ value 2 recovered exactly
+read q=[1,0]:  y = qᵀS = [2,3]    ✅ value 1 recovered exactly
+read q=[0,1]:  y = qᵀS = [5,1]    ✅ value 2 recovered exactly
 
-write 3 : k=[1,0]  v=[9,9]         REUSED key → collision
+write 3: k=[1,0]  v=[9,9]         REUSED key → collision
   S    = [[11,12],[5,1]]
-read q=[1,0] :  y = [11,12]        ❌ neither [2,3] nor [9,9]: superposition
+read q=[1,0]:  y = [11,12]        ❌ neither [2,3] nor [9,9]: superposition
 
 SHAPE CHECK: k(2) vᵀ(2) → S(2×2). A key [1,0,2] (3) is rejected.`,
   },
@@ -140,6 +148,100 @@ SHAPE CHECK: k(2) vᵀ(2) → S(2×2). A key [1,0,2] (3) is rejected.`,
     { fr: 'Relier au coût produit : faire calculer la mémoire d’un cache KV à 100 000 tokens, puis la comparer à celle de S, inchangée. Le contraste chiffré porte toute la séance et prépare la session 18. Ne pas donner le résultat : le faire produire.', en: 'Connect to product cost: have them compute KV cache memory at 100,000 tokens, then compare with S, unchanged. The numeric contrast carries the whole session and sets up session 18. Do not supply the result: have them produce it.' },
     { fr: 'Faire construire un cas d’interférence par les apprenants eux-mêmes, en choisissant leurs propres clés proches. Une collision qu’ils ont fabriquée se retient bien mieux qu’une collision montrée, et rend la notion de « clés assez séparées » concrète avant les portes de la session 16.', en: 'Have learners construct an interference case themselves by choosing their own similar keys. A collision they built is retained far better than one they were shown, and makes “keys separated enough” concrete ahead of the session 16 gates.' },
   ],
+  problemNotes: [
+    {
+      fr: 'Ouvrir par l’anecdote du broadcasting silencieux : un (3,) contre une (2,2) refuse, mais certaines formes fausses « marchent » et font n’importe quoi. Demander qui a déjà perdu une heure là-dessus — les mains levées installent le réflexe mieux qu’une règle.',
+      en: 'Open with the silent-broadcasting anecdote: a (3,) against a (2,2) refuses, but some wrong shapes “work” and do nonsense. Ask who has lost an hour to this — the raised hands install the reflex better than a rule.',
+    },
+    {
+      fr: 'Question d’accroche : « une mémoire sans adresses, à quoi ça ressemble ? ». Réponse visée : à une pile où tout se mélange. Garder cette image au tableau — l’interférence du dernier beat la recyclera telle quelle.',
+      en: 'Hook question: “what does a memory without addresses look like?”. Target answer: a pile where everything blends. Keep that image on the board — the final interference beat will reuse it verbatim.',
+    },
+    {
+      fr: 'Faire dessiner une matrice vide 2×2 et demander : « où ranger [2,3] pour que q=[1,0] la retrouve ? ». Les propositions spontanées (case (1,1) ? diagonale ?) font sentir le besoin d’une règle — k vᵀ EST cette règle.',
+      en: 'Have them draw an empty 2×2 matrix and ask: “where do you file [2,3] so q=[1,0] finds it?”. The spontaneous proposals (cell (1,1)? the diagonal?) make the need for a rule felt — k vᵀ IS that rule.',
+    },
+    {
+      fr: 'Demander d’abord : « combien d’opérations pour lire dans une liste de 100 000 entrées ? » puis « et dans une matrice ? ». Le contraste O(n)/O(1) doit précéder la formule, pas l’illustrer après coup.',
+      en: 'Ask first: “how many operations to read from a 100,000-entry list?”, then “and from a matrix?”. The O(n)/O(1) contrast must precede the formula, not illustrate it afterwards.',
+    },
+    {
+      fr: 'Faire estimer la mémoire d’un cache KV à 100 000 tokens avant d’afficher le support visuel. Les estimations s’étalent typiquement sur trois ordres de grandeur — c’est précisément le symptôme que cette session soigne.',
+      en: 'Have the room estimate KV-cache memory at 100,000 tokens before showing the visual support. Estimates typically spread across three orders of magnitude — precisely the symptom this session treats.',
+    },
+    {
+      fr: 'Rejouer la lecture [11,12] et demander : « qui a bugué ? ». Réponse visée : personne — l’addition a fait exactement son travail. Le malaise de cette réponse est le point d’entrée du beat ; ne pas le désamorcer trop vite.',
+      en: 'Replay the [11,12] read and ask: “who had the bug?”. Target answer: nobody — the addition did exactly its job. The discomfort of that answer is the beat’s entry point; do not defuse it too early.',
+    },
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse : k vᵀ (et qᵀS) échoue — k a 3 composantes contre 2 lignes de S ; on corrige d’abord d_k, la projection qui produit k. Le contrôle précède le calcul parce qu’une forme fausse peut s’exécuter par broadcasting et corrompre l’aval sans erreur. Erreur attendue : « on tronque k à deux composantes ».',
+      en: 'Answer: k vᵀ (and qᵀS) fails — k has 3 components against S’s 2 rows; you fix d_k first, the projection that produces k. The check precedes the computation because a wrong shape can execute via broadcasting and corrupt downstream without an error. Expected wrong answer: “truncate k to two components”.',
+    },
+    {
+      fr: 'Réponse : l’écriture posée sur k=[0,1] est invisible pour q=[1,0] — contribution nulle. Ce zéro est recherché : il isole les adresses. Si toutes les clés étaient identiques, chaque lecture rendrait la somme de toutes les valeurs — une mémoire à une seule case. Erreur attendue : « q·k = 0 est un bug ».',
+      en: 'Answer: the write filed on k=[0,1] is invisible to q=[1,0] — zero contribution. That zero is sought: it isolates addresses. If every key were identical, every read would return the sum of all values — a one-cell memory. Expected wrong answer: “q·k = 0 is a bug”.',
+    },
+    {
+      fr: 'Réponse : k vᵀ = [[0,0],[5,1]] ; la ligne 2 change (k₂ = 1), la ligne 1 reste intacte (k₁ = 0) — la localisation vient des zéros de k. Erreur attendue : transposer et poser [5,1] en colonne ; faire vérifier la forme 2×2 au tableau.',
+      en: 'Answer: k vᵀ = [[0,0],[5,1]]; row 2 changes (k₂ = 1), row 1 stays untouched (k₁ = 0) — the localization comes from k’s zeros. Expected wrong answer: transposing and writing [5,1] as a column; have the 2×2 shape verified on the board.',
+    },
+    {
+      fr: 'Réponse : y = [7,4] = [2,3] + [5,1] — aucune des valeurs stockées. « Lire » signifie combiner au prorata de q·k, pas retrouver. Erreur attendue : prédire [5,1], la dernière écriture — c’est exactement l’erreur que la prédiction à main levée doit faire émerger.',
+      en: 'Answer: y = [7,4] = [2,3] + [5,1] — neither stored value. “Reading” means combining in proportion to q·k, not retrieving. Expected wrong answer: predicting [5,1], the last write — exactly the error the show-of-hands prediction should surface.',
+    },
+    {
+      fr: 'Réponse : S reste à d_k × d_v ; le cache KV est multiplié par 100 (O(n)) ; c’est le cache qui apparaît sur la facture — voir le support visuel : 500 Kio → ≈ 49 Mio par tête et par couche, quand S reste à 32 Kio. Erreur attendue : « S grandit aussi, un peu ».',
+      en: 'Answer: S stays at d_k × d_v; the KV cache is multiplied by 100 (O(n)); the cache is what shows up on the bill — see the visual support: 500 KiB → ≈ 49 MiB per head per layer, while S stays at 32 KiB. Expected wrong answer: “S grows a little too”.',
+    },
+    {
+      fr: 'Réponse : la quantité perdue est la distinction entre les deux écritures — la somme est exacte, l’attribution est perdue. Mesure de production : un test de rappel contrôlé (insérer des paires clé→valeur connues, mesurer le taux de restitution exacte selon longueur et similarité des clés). Erreur attendue : proposer d’inspecter S, illisible en pratique.',
+      en: 'Answer: the lost quantity is the distinction between the two writes — the sum is exact, the attribution is gone. Production measurement: a controlled recall test (insert known key→value pairs, measure exact-recall rate versus length and key similarity). Expected wrong answer: proposing to inspect S, unreadable in practice.',
+    },
+  ],
+  conceptVisuals: {
+    1: {
+      body: {
+        fr: '        k=[0,1]\n          ▲\n          │\n          │\n          └──────────▶ k=[1,0]   (aussi la direction de q)\n\nq=[1,0]·k=[1,0] = 1   → adresse sélectionnée\nq=[1,0]·k=[0,1] = 0   → adresse ignorée\nq=[1,1]·k=[1,0] = 1   → sélection partielle : q touche les DEUX lignes',
+        en: '        k=[0,1]\n          ▲\n          │\n          │\n          └──────────▶ k=[1,0]   (also the direction of q)\n\nq=[1,0]·k=[1,0] = 1   → address selected\nq=[1,0]·k=[0,1] = 0   → address ignored\nq=[1,1]·k=[1,0] = 1   → partial selection: q touches BOTH rows',
+      },
+      note: {
+        fr: 'Faire placer q=[1,1] sur le dessin : il est à 45° des deux axes, donc il lit les deux lignes à parts égales. La géométrie annonce le résultat [7,4] du contrôle suivant avant tout calcul.',
+        en: 'Have q=[1,1] placed on the drawing: it sits at 45° from both axes, so it reads both rows equally. The geometry announces the next check’s [7,4] result before any computation.',
+      },
+    },
+    2: {
+      body: {
+        fr: '            v = [ 2   3 ]\n\nk = [1]     ┌─────────┐\n    [0]     │  2   3  │  ← ligne allumée par k₁ = 1\n            │  0   0  │  ← ligne éteinte par k₂ = 0\n            └─────────┘\n\nk vᵀ : chaque case (i,j) = kᵢ × vⱼ',
+        en: '            v = [ 2   3 ]\n\nk = [1]     ┌─────────┐\n    [0]     │  2   3  │  ← row lit by k₁ = 1\n            │  0   0  │  ← row switched off by k₂ = 0\n            └─────────┘\n\nk vᵀ: every cell (i,j) = kᵢ × vⱼ',
+      },
+      note: {
+        fr: 'Faire remplir les quatre cases une par une avec la règle kᵢ × vⱼ avant de montrer le résultat. La ligne de zéros doit venir d’eux : c’est elle qui rend l’écriture « adressée ».',
+        en: 'Have the four cells filled one by one with the kᵢ × vⱼ rule before showing the result. The row of zeros must come from them: it is what makes the write “addressed”.',
+      },
+    },
+    4: {
+      body: {
+        fr: 'une couche, une tête, d = 128, BF16\n\n              cache KV (2·d·2 o/token)      état S (d×d×2 o)\n  1 000 t     500 Kio   ██                  32 Kio  ▏\n100 000 t     ≈ 49 Mio  ████████████        32 Kio  ▏  (inchangé)\n\nle cache paie chaque token ; S ne paie qu’une fois',
+        en: 'one layer, one head, d = 128, BF16\n\n              KV cache (2·d·2 B/token)      state S (d×d×2 B)\n  1,000 t     500 KiB   ██                  32 KiB  ▏\n100,000 t     ≈ 49 MiB  ████████████        32 KiB  ▏  (unchanged)\n\nthe cache pays for every token; S pays once',
+      },
+      note: {
+        fr: 'Faire refaire les deux multiplications à la calculatrice : 2×128×2×100 000 contre 128×128×2. Puis annoncer que la session 18 refera ce calcul à l’échelle d’un vrai modèle (32 couches, 8 têtes) — mêmes formules, facteurs en plus.',
+        en: 'Have both multiplications redone on a calculator: 2×128×2×100,000 versus 128×128×2. Then announce that session 18 will redo this at real-model scale (32 layers, 8 heads) — same formulas, more factors.',
+      },
+    },
+  },
+  transfer: {
+    body: {
+      fr: 'Reprenez la trace en dimension 3 : k₁=[1;0;0], v₁=[2,3], k₂=[0;1;0], v₂=[5,1], puis une troisième écriture k₃=[0,7;0,7;0], v₃=[4,0].\n\n1. Donnez la nouvelle forme de S et justifiez-la.\n2. Prédisez quelle lecture (q=k₁ ou q=k₂) se dégrade, puis calculez les deux.\n3. Énoncez la règle générale : quand une écriture supplémentaire est-elle « gratuite » ?',
+      en: 'Rerun the trace in dimension 3: k₁=[1;0;0], v₁=[2,3], k₂=[0;1;0], v₂=[5,1], then a third write k₃=[0.7;0.7;0], v₃=[4,0].\n\n1. Give the new shape of S and justify it.\n2. Predict which read (q=k₁ or q=k₂) degrades, then compute both.\n3. State the general rule: when is an extra write “free”?',
+    },
+    notes: {
+      fr: 'Réponses : S devient 3×2 (d_k = 3, d_v = 2). Les DEUX lectures se dégradent — q=k₁ lit [4,8 ; 3] au lieu de [2,3] et q=k₂ lit [7,8 ; 1] au lieu de [5,1] : k₃ chevauche les deux adresses et y dépose 0,7 × [4,0] = [2,8 ; 0]. Règle : une écriture est gratuite si et seulement si sa clé est orthogonale à toutes les clés qu’on voudra encore relire. Idée fausse attendue : « seule la lecture la plus proche est touchée ». 10 minutes, binômes.',
+      en: 'Answers: S becomes 3×2 (d_k = 3, d_v = 2). BOTH reads degrade — q=k₁ reads [4.8, 3] instead of [2,3] and q=k₂ reads [7.8, 1] instead of [5,1]: k₃ overlaps both addresses and deposits 0.7 × [4,0] = [2.8, 0] on each. Rule: an extra write is free if and only if its key is orthogonal to every key you still intend to read. Expected misconception: “only the nearest read is affected”. Ten minutes, pairs.',
+    },
+  },
 };
 
 assets['beginner-11'] = {

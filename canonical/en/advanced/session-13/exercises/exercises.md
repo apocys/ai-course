@@ -2,7 +2,7 @@
 
 **General instruction:** every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.
 
-> **Starting data:** With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.
+> **Starting data:** With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying to add a length-3 key [1,0,2] also reveals why shape checks are mandatory.
 >
 > **Boundary to retain:** Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
 
@@ -14,11 +14,11 @@ Reproduce and annotate the chain `q·k=Σqᵢkᵢ`. For write k=[1,0], replace v
 
 <details><summary>Worked solution</summary>
 
-With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.
+With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying to add a length-3 key [1,0,2] also reveals why shape checks are mandatory.
 
 **Solved variant:** S becomes [[2.4,3],[0,0]] and qᵀS reads [2.4,3]. Only the first coordinate of the written value changes; selection through k and q is unchanged.
 
-A vector is an ordered list; a matrix organizes rows and columns. Dimensions determine valid multiplications. A dot product summarizes vector alignment in one number. It compares a query and a key. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
+A vector is an ordered list of d numbers; a matrix organizes rows and columns (d_k × d_v). Dimensions dictate which multiplications are valid: here k(2) and v(2) build S(2×2), and a length-3 key [1;0;2] is rejected before any computation. The dot product compresses alignment into one number: q·k = Σqᵢkᵢ. Here q=[1,0] against k=[1,0] gives 1 (aligned); against k=[0,1] it gives 0 (orthogonal). That is the addressing mechanism: strong = relevant, zero = ignored. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
 
 </details>
 
@@ -43,7 +43,7 @@ A colleague claims: « Outer product proves the system will be accurate, fast, a
 
 <details><summary>Reasoned solution</summary>
 
-Outer product k vᵀ produces a matrix: an associative write linking key and value directions. A query reads memory through qᵀS. Unlike KV cache, stored rows do not grow with every token. Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
+The outer product k vᵀ builds a matrix: the row is selected by k, the content is carried by v. For k=[1,0] and v=[2,3]: k vᵀ = [[2,3],[0,0]] — the value is filed on row 1, row 2 stays blank. Writes accumulate: S ← S + k vᵀ. Reading is a multiplication: y = qᵀS. Query q=[1,0] selects row 1 and reads [2,3] exactly; q=[0,1] reads [5,1]. Nothing is scanned: one operation, however long the past. Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.
 
 The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.
 
@@ -55,7 +55,7 @@ The claim mixes a local relation with a global guarantee. A defensible version s
 
 ## Exercise 3 — Architecture decision and transfer — Fixed memory
 
-You must reproduce the worked case “With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying a three-dimensional key also reveals why shape checks are mandatory.” under two conditions. Option A uses the full chain through “Fixed memory.” Option B is a transparent baseline that retains “Matrix foundations,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:
+You must reproduce the worked case “With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying to add a length-3 key [1,0,2] also reveals why shape checks are mandatory.” under two conditions. Option A uses the full chain through “Fixed memory.” Option B is a transparent baseline that retains “Matrix foundations,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:
 
 - the workload and dominant constraint;
 - each option’s mechanism, without slogans;
@@ -66,7 +66,7 @@ You must reproduce the worked case “With zero S, k=[1,0] and v=[2,3], the writ
 
 <details><summary>Elements of a strong solution</summary>
 
-S size depends on chosen dimensions, not directly on sequence length. This compression trades an exact trace for a superposed summary. Similar keys write in similar directions. Their values mix; a read may retrieve an unwanted combination. Established mechanisms; numerical simplifications are pedagogical.
+S measures d_k × d_v, full stop: 1,000 or 100,000 tokens written, the matrix keeps the same size. The cache’s O(n) growth becomes a constant — at the price of a superposed summary instead of an exact trace. Interference is arithmetic, not random: row 1 of S holds [2,3] + [9,9] = [11,12], and the read returns exactly that sum. Nearby keys write into shared directions; their values blend in proportion to alignment. Established mechanisms; numerical simplifications are pedagogical.
 
 A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.
 
@@ -165,7 +165,7 @@ Review the packet as if another group had to reproduce it without speaking to yo
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 8.
-- Vaswani et al., Attention Is All You Need (2017).
+- Katharopoulos et al., “Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention”, ICML (2020).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

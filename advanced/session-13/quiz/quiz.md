@@ -5,9 +5,9 @@
 Résolvez la variante du cas guidé : Dans l’écriture k=[1,0], remplacez v=[2,3] par v=[2,4;3]. Recalculez S puis la lecture avec q=[1,0].
 
 - A. S devient [[2,4;3],[0;0]] et qᵀS lit [2,4;3]. Seule la première coordonnée de la valeur écrite change; la structure de sélection par k et q reste identique.
-- B. Avec S nul, k=[1,0] et v=[2,3], l’écriture donne [[2,3],[0,0]]. Une requête q=[1,0] lit [2,3]. Ajouter une clé [1,0,2] impossible révèle aussi pourquoi les contrôles de forme sont obligatoires.
+- B. Avec S nul, k=[1,0] et v=[2,3], l’écriture donne [[2,3],[0,0]]. Une requête q=[1,0] lit [2,3]. Tenter d’ajouter une clé [1,0,2] de dimension 3 révèle aussi pourquoi les contrôles de forme sont obligatoires.
 - C. Mémoire fixe ne signifie ni mémoire parfaite ni contexte infini : capacité et interférence restent bornées.
-- D. Le produit scalaire résume l’alignement de deux vecteurs en un nombre. Il sert à comparer une requête et une clé.
+- D. Le produit scalaire résume l’alignement en un nombre : q·k = Σqᵢkᵢ. Ici q=[1,0] contre k=[1,0] donne 1 (aligné) ; contre k=[0,1] il donne 0 (orthogonal). C’est le mécanisme d’adressage : fort = concerné, nul = ignoré.
 
 **Réponse: A.** S devient [[2,4;3],[0;0]] et qᵀS lit [2,4;3]. Seule la première coordonnée de la valeur écrite change; la structure de sélection par k et q reste identique. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.
 

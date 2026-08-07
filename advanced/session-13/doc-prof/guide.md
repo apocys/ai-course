@@ -106,7 +106,7 @@ Imagine plusieurs réponses écrites dans la même petite case d’un tableau bl
 
 ### Conduite du cas guidé
 
-Avec S nul, k=[1,0] et v=[2,3], l’écriture donne [[2,3],[0,0]]. Une requête q=[1,0] lit [2,3]. Ajouter une clé [1,0,2] impossible révèle aussi pourquoi les contrôles de forme sont obligatoires.
+Avec S nul, k=[1,0] et v=[2,3], l’écriture donne [[2,3],[0,0]]. Une requête q=[1,0] lit [2,3]. Tenter d’ajouter une clé [1,0,2] de dimension 3 révèle aussi pourquoi les contrôles de forme sont obligatoires.
 
 Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opération, sa forme et le signe attendu. Après chaque ligne, demandez : « Qu’est-ce qui a changé ? Qu’est-ce qui est resté fixe ? Quelle hypothèse avons-nous utilisée ? » Une erreur de calcul corrigée avec une chaîne causale vaut davantage qu’un résultat deviné.
 
@@ -121,9 +121,9 @@ Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opérati
 
 | # | Idée fausse observable | Correction ancrée | Relance |
 |---|---|---|---|
-| 1 | « Fondations matricielles suffit à garantir le résultat, sans hypothèse ni mesure. » | Un vecteur est une liste ordonnée; une matrice organise lignes et colonnes. Les dimensions imposent quelles multiplications sont valides. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
-| 2 | « Produit scalaire suffit à garantir le résultat, sans hypothèse ni mesure. » | Le produit scalaire résume l’alignement de deux vecteurs en un nombre. Il sert à comparer une requête et une clé. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
-| 3 | « Produit extérieur suffit à garantir le résultat, sans hypothèse ni mesure. » | Le produit extérieur k vᵀ produit une matrice : une écriture associative reliant directions de clé et de valeur. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 1 | « Fondations matricielles suffit à garantir le résultat, sans hypothèse ni mesure. » | Un vecteur est une liste ordonnée de d nombres ; une matrice organise lignes et colonnes (d_k × d_v). Les dimensions dictent les multiplications valides : ici k(2) et v(2) fabriquent S(2×2), et une clé [1;0;2] de dimension 3 est refusée avant tout calcul. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 2 | « Produit scalaire suffit à garantir le résultat, sans hypothèse ni mesure. » | Le produit scalaire résume l’alignement en un nombre : q·k = Σqᵢkᵢ. Ici q=[1,0] contre k=[1,0] donne 1 (aligné) ; contre k=[0,1] il donne 0 (orthogonal). C’est le mécanisme d’adressage : fort = concerné, nul = ignoré. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 3 | « Produit extérieur suffit à garantir le résultat, sans hypothèse ni mesure. » | Le produit extérieur k vᵀ fabrique une matrice : la ligne est sélectionnée par k, le contenu est porté par v. Pour k=[1,0] et v=[2,3] : k vᵀ = [[2,3],[0,0]] — la valeur est rangée sur la ligne 1, la ligne 2 reste vierge. L’écriture s’accumule : S ← S + k vᵀ. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 
 > **Frontière à maintenir:** Mémoire fixe ne signifie ni mémoire parfaite ni contexte infini : capacité et interférence restent bornées.
 
@@ -166,7 +166,7 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 ## Sources et frontière de preuve
 
 - Dossier de cours bilingue fourni par le propriétaire, chapitre 8.
-- Vaswani et al., Attention Is All You Need (2017).
+- Katharopoulos et al., “Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention”, ICML (2020).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
 > **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.
