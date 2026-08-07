@@ -159,9 +159,9 @@ Do not reveal the result at once. Ask learners to predict the next operation, it
 
 | # | Observable misconception | Grounded correction | Probe |
 |---|---|---|---|
-| 1 | “Before inference guarantees the outcome without assumptions or measurement.” | Pre-training learns embeddings, projections, routers, and gates. At inference, these parameters are applied; only context, caches, and fast states evolve. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 2 | “Input and representation guarantees the outcome without assumptions or measurement.” | Text becomes tokens then embeddings. Residual stream carries one representation per position through blocks. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 3 | “Sequence mixing guarantees the outcome without assumptions or measurement.” | A layer may use Q/K/V attention with cache, fixed delta memory, or a hybrid composition. Each choice defines fidelity, memory growth, and parallelism. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 1 | “Before inference guarantees the outcome without assumptions or measurement.” | The sort: pre-training learns then FREEZES embeddings, projections, routers, and gates. At inference those parameters are applied; only the context, the MLA cache, the delta state S, and the checkpoints evolve — working state, zeroed at the next request. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “Input and representation guarantees the outcome without assumptions or measurement.” | That medium is the residual stream: text becomes tokens then embeddings, and one d_model = 4096 vector per position crosses the 48 blocks, each ADDING its contribution (session 20). The stream is the whole architecture’s data bus. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “Sequence mixing guarantees the outcome without assumptions or measurement.” | The hybrid pattern: three delta layers (fixed state, length nearly free) then one exact layer under MLA (faithful recall, reduced cache). The trace’s result: 1.5 GiB of cache and 1.1 MiB of state — ÷16 on the dominant line item. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
 > **Boundary to maintain:** There is no universally best assembly. A diagram is a hypothesis; only controlled tests, hardware profiles, and user evaluations establish value.
 
@@ -204,7 +204,9 @@ Follow-up closes only when the new artifact shows the causal chain, check, and b
 ## Sources and evidence boundary
 
 - Owner-supplied bilingual course packet, Chapter 16.
-- Vaswani et al., Attention Is All You Need (2017).
+- Vaswani et al., “Attention Is All You Need”, NeurIPS (2017).
+- DeepSeek-AI, “DeepSeek-V2” (Multi-head Latent Attention), arXiv:2405.04434 (2024).
+- Yang, Kautz & Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.

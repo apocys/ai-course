@@ -200,19 +200,19 @@
 <tr>
 <td>1</td>
 <td>« Avant l’inférence suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>La pré-formation apprend embeddings, projections, routeurs et portes. À l’inférence, ces paramètres sont appliqués; seuls contexte, caches et états rapides évoluent.</td>
+<td>Le tri : la pré-formation apprend puis FIGE embeddings, projections, routeurs et portes. À l’inférence, ces paramètres s’appliquent ; seuls évoluent le contexte, le cache MLA, l’état delta S et les checkpoints — l’état de travail, remis à zéro à la requête suivante.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>« Entrée et représentation suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>Le texte devient tokens puis embeddings. Le flux résiduel transporte une représentation par position à travers les blocs.</td>
+<td>Ce support est le flux résiduel : le texte devient tokens puis embeddings, et un vecteur de d_model = 4096 par position traverse les 48 blocs, chacun AJOUTANT sa contribution (session 20). Le flux est le bus de données de toute l’architecture.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>« Mélange séquentiel suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>Une couche peut utiliser attention Q/K/V avec cache, mémoire delta fixe, ou une composition hybride. Chaque choix définit fidélité, croissance mémoire et parallélisme.</td>
+<td>Le motif hybride : trois couches delta (état fixe, longueur quasi gratuite) puis une couche exacte sous MLA (rappel fidèle, cache réduit). Résultat de la trace : 1,5 Gio de cache et 1,1 Mio d’état — ÷16 sur le poste dominant.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 </tbody>
@@ -271,7 +271,9 @@
 <h2>Sources et frontière de preuve</h2>
 <ul>
 <li>Dossier de cours bilingue fourni par le propriétaire, chapitre 16.</li>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Vaswani et al., “Attention Is All You Need”, NeurIPS (2017).</li>
+<li>DeepSeek-AI, “DeepSeek-V2” (Multi-head Latent Attention), arXiv:2405.04434 (2024).</li>
+<li>Yang, Kautz &amp; Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025).</li>
 <li>Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.</li>
 </ul>
 <blockquote>

@@ -200,19 +200,19 @@
 <tr>
 <td>1</td>
 <td>“Before inference guarantees the outcome without assumptions or measurement.”</td>
-<td>Pre-training learns embeddings, projections, routers, and gates. At inference, these parameters are applied; only context, caches, and fast states evolve.</td>
+<td>The sort: pre-training learns then FREEZES embeddings, projections, routers, and gates. At inference those parameters are applied; only the context, the MLA cache, the delta state S, and the checkpoints evolve — working state, zeroed at the next request.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>“Input and representation guarantees the outcome without assumptions or measurement.”</td>
-<td>Text becomes tokens then embeddings. Residual stream carries one representation per position through blocks.</td>
+<td>That medium is the residual stream: text becomes tokens then embeddings, and one d_model = 4096 vector per position crosses the 48 blocks, each ADDING its contribution (session 20). The stream is the whole architecture’s data bus.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>“Sequence mixing guarantees the outcome without assumptions or measurement.”</td>
-<td>A layer may use Q/K/V attention with cache, fixed delta memory, or a hybrid composition. Each choice defines fidelity, memory growth, and parallelism.</td>
+<td>The hybrid pattern: three delta layers (fixed state, length nearly free) then one exact layer under MLA (faithful recall, reduced cache). The trace’s result: 1.5 GiB of cache and 1.1 MiB of state — ÷16 on the dominant line item.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 </tbody>
@@ -271,7 +271,9 @@
 <h2>Sources and evidence boundary</h2>
 <ul>
 <li>Owner-supplied bilingual course packet, Chapter 16.</li>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Vaswani et al., “Attention Is All You Need”, NeurIPS (2017).</li>
+<li>DeepSeek-AI, “DeepSeek-V2” (Multi-head Latent Attention), arXiv:2405.04434 (2024).</li>
+<li>Yang, Kautz &amp; Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025).</li>
 <li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
 </ul>
 <blockquote>

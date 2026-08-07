@@ -2845,7 +2845,7 @@ assets['advanced-21'] = {
         ],
         [
           "MoE top-2 + partagé",
-          "26 Md en poids, 1,2 Md actifs",
+          "26 Md en poids (≈ 52 Gio BF16), 1,2 Md actifs",
           "capacité conditionnelle ; latence all-to-all et rejets"
         ],
         [
@@ -2867,7 +2867,7 @@ assets['advanced-21'] = {
         ],
         [
           "MoE top-2 + shared",
-          "26B in weights, 1.2B active",
+          "26B in weights (≈ 52 GiB BF16), 1.2B active",
           "conditional capacity; all-to-all latency and drops"
         ],
         [
@@ -2892,8 +2892,8 @@ assets['advanced-21'] = {
       "en": "The pattern is “3 delta layers then 1 exact”, i.e. 12 exact out of 48. Recompute the cache for a “1 in 2” pattern: which line item moves from 1.5 GiB to what, and what quality gain would justify that doubling?"
     },
     {
-      "fr": "Le tableau annonce 26 Md en poids pour 1,2 Md actifs par token. Ce ratio 21× apparaît-il quelque part dans le budget mémoire ci-dessus, et si non, dans quel budget distinct faut-il l’inscrire ?",
-      "en": "The table announces 26B in weights for 1.2B active per token. Does that 21× ratio appear anywhere in the memory budget above, and if not, in which separate budget must it be entered?"
+      "fr": "Le tableau annonce 26 Md en poids pour 1,2 Md actifs par token. Ce ratio 21× apparaît-il quelque part dans le budget mémoire de la trace, et si non, dans quel budget distinct faut-il l’inscrire ?",
+      "en": "The table announces 26B in weights for 1.2B active per token. Does that 21× ratio appear anywhere in the trace’s memory budget, and if not, in which separate budget must it be entered?"
     },
     {
       "fr": "Les 4 checkpoints de profondeur coûtent 4 Gio non bornés, soit 73 % du budget, contre 256 Mio fenêtrés à 8 192 tokens. Qu’est-ce que la fenêtre rend impossible à récupérer, et pour quelle tâche ce renoncement serait-il inacceptable ?",
@@ -2951,7 +2951,101 @@ assets['advanced-21'] = {
       "fr": "Clore en exigeant un verdict borné, formulé en trois mesures nommées et un seuil chiffré. Refuser « ça dépend » comme réponse finale : le livrable de la séance est une hypothèse testable, pas une architecture.",
       "en": "Close by demanding a bounded verdict, phrased as three named measurements and one numeric threshold. Refuse “it depends” as a final answer: the session deliverable is a testable hypothesis, not an architecture."
     }
-  ]
+  ],
+  problemNotes: [
+    {
+      fr: 'Ouvrir par la question piège entendue en réunion : « donc il apprend pendant qu’on lui parle ? ». Faire répondre la salle à chaud et garder les réponses affichées — le beat les reclasse toutes, une par une.',
+      en: 'Open with the trap question heard in meetings: “so it learns while we talk to it?”. Get hot-take answers from the room and keep them posted — the beat re-files every one of them.',
+    },
+    {
+      fr: 'Demander : « quel objet traverse TOUS les blocs ? », puis faire deviner sa taille (4096 par position) et son rôle de bus. Si le mot « résiduel » ne vient pas, trente secondes de rappel de la session 20 suffisent.',
+      en: 'Ask: “which object crosses ALL the blocks?”, then have its size guessed (4096 per position) and its bus role named. If the word “residual” does not surface, thirty seconds of session-20 recall suffice.',
+    },
+    {
+      fr: 'Faire voter le motif avant tout calcul : tout exact, tout delta, ou mélange ? Chaque camp donne sa raison — les chiffres du beat arbitrent ensuite (24 Gio / 1 Mio / 1,5 Gio).',
+      en: 'Vote on the pattern before any computation: all exact, all delta, or a mix? Each camp states its reason — the beat’s numbers then arbitrate (24 GiB / 1 MiB / 1.5 GiB).',
+    },
+    {
+      fr: 'Question de rappel de la session 19 : « le ratio 21×, il gouverne quoi déjà ? ». Attendu : les FLOPs, et seulement eux. Le beat replace ensuite le MoE dans ses trois budgets.',
+      en: 'Session-19 recall question: “the 21× ratio — what does it govern again?”. Expected: FLOPs, and only FLOPs. The beat then re-files MoE into its three budgets.',
+    },
+    {
+      fr: 'Présenter d’abord les checkpoints comme la victoire de la session 20, puis faire calculer leur coût sur 131 072 tokens AVANT d’afficher les 4 Gio. La chute — 73 % du budget — doit être découverte par la salle.',
+      en: 'First present the checkpoints as session 20’s victory, then have their cost at 131,072 tokens computed BEFORE showing the 4 GiB. The punchline — 73% of the budget — must be discovered by the room.',
+    },
+    {
+      fr: 'Demander : « votre benchmark mesure le débit de génération — que rate-t-il ? ». Attendu : la latence du premier token, donc le préfill. Les deux colonnes du support visuel structurent tout le beat.',
+      en: 'Ask: “your benchmark measures generation throughput — what does it miss?”. Expected: first-token latency, hence prefill. The visual support’s two columns structure the whole beat.',
+    },
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse : appris hors ligne — routeur, W_DKV, portes ; écrit pendant la requête — cache MLA, état S, checkpoints ; et les trois derniers se remettent à zéro entre conversations. Erreur attendue : classer l’état delta en « appris » parce qu’il ressemble à des poids — rappel session 14 : poids rapides.',
+      en: 'Answer: learned offline — router, W_DKV, gates; written during the request — MLA cache, state S, checkpoints; and all three reset between conversations. Expected wrong answer: filing the delta state under “learned” because it looks like weights — session 14 callback: fast weights.',
+    },
+    {
+      fr: 'Réponse : environ 96 additions — deux par bloc, mélange puis FFN/MoE. La grandeur à craindre : la dilution de la session 20 — la part des contributions précoces s’effondre, et c’est précisément ce que les checkpoints de profondeur viendront corriger. Erreur attendue : 48, une seule addition par bloc.',
+      en: 'Answer: roughly 96 additions — two per block, mixing then FFN/MoE. The quantity to fear: session 20’s dilution — early contributions’ share collapses, which is precisely what the depth checkpoints will correct. Expected wrong answer: 48, one addition per block.',
+    },
+    {
+      fr: 'Réponse : 24 couches exactes × 1 Kio = 24 Kio/token → 3 Gio à 131 072 tokens : le poste cache double (1,5 → 3 Gio), les autres postes ne bougent pas. Justification exigible : un gain MESURÉ de rappel lointain sur la tâche réelle — pas « plus d’exact, c’est forcément mieux ». Erreur attendue : recalculer tout le budget au lieu du seul poste concerné.',
+      en: 'Answer: 24 exact layers × 1 KiB = 24 KiB/token → 3 GiB at 131,072 tokens: the cache line item doubles (1.5 → 3 GiB), the other items do not move. Required justification: a MEASURED long-range recall gain on the real task — not “more exact must be better”. Expected wrong answer: recomputing the whole budget instead of the single affected item.',
+    },
+    {
+      fr: 'Réponse : non — le 21× ne figure pas dans la mémoire de contexte : les 26 Md vivent dans le budget POIDS (≈ 52 Gio en BF16, ligne du tableau) et le 1,2 Md dans le budget CALCUL. Trois budgets, trois lignes distinctes. Erreur attendue : chercher le 21× dans la colonne cache.',
+      en: 'Answer: no — the 21× does not sit in context memory: the 26B live in the WEIGHT budget (≈ 52 GiB in BF16, the table row) and the 1.2B in the COMPUTE budget. Three budgets, three separate lines. Expected wrong answer: hunting for the 21× in the cache column.',
+    },
+    {
+      fr: 'Réponse : la fenêtre rend irrécupérable tout état de profondeur au-delà de 8 192 tokens en arrière — inacceptable pour une tâche qui cite le début d’un très long document (contrat, base de code). Pont utile : quatre checkpoints ici (x₃₆ ajouté) contre trois en session 20 — même espacement de 12, réseau plus profond. Erreur attendue : confondre fenêtre sur les tokens et sélection des couches.',
+      en: 'Answer: the window makes any depth state more than 8,192 tokens back unretrievable — unacceptable for a task that cites the start of a very long document (contract, codebase). Useful bridge: four checkpoints here (x₃₆ added) versus three in session 20 — same spacing of 12, deeper network. Expected wrong answer: confusing the token window with the layer selection.',
+    },
+    {
+      fr: 'Réponse : préfill — dominé par le calcul (attention en chunks, MoE) ; décodage — dominé par la relecture du cache MLA, donc la bande passante. Première mesure pour le verdict : le débit de décodage sous longueur croissante, là où cache et all-to-all se cumulent. Accepter toute réponse argumentée qui nomme UNE mesure par régime.',
+      en: 'Answer: prefill — compute-dominated (chunked attention, MoE); decode — dominated by re-reading the MLA cache, hence bandwidth. First measurement for the verdict: decode throughput under growing length, where cache and all-to-all compound. Accept any argued answer that names ONE measurement per regime.',
+    },
+  ],
+  conceptVisuals: {
+    2: {
+      body: {
+        fr: 'motif « 3 delta, 1 exacte » répété 12 fois sur 48 couches\n\nD D D E   D D D E   D D D E   …        E = exacte sous MLA\n                                       D = delta, état fixe\ncache : 12 E × 1 Kio/token = 12 Kio/token → 1,5 Gio à 131 072 t\nétat  : 36 D × 32 Kio      ≈ 1,1 Mio      → indépendant de n\n\ntout E (48) : 24 Gio   ‖   tout D : ≈ 1,5 Mio, rappel approché\nle ratio E/D est le curseur fidélité ↔ mémoire',
+        en: 'pattern “3 delta, 1 exact” repeated 12 times over 48 layers\n\nD D D E   D D D E   D D D E   …        E = exact under MLA\n                                       D = delta, fixed state\ncache: 12 E × 1 KiB/token = 12 KiB/token → 1.5 GiB at 131,072 t\nstate: 36 D × 32 KiB      ≈ 1.1 MiB      → independent of n\n\nall E (48): 24 GiB   ‖   all D: ≈ 1.5 MiB, approximate recall\nthe E/D ratio is the fidelity ↔ memory slider',
+      },
+      note: {
+        fr: 'Faire recalculer la ligne cache pour un motif 1 sur 2 (24 E → 3 Gio) : c’est exactement le contrôle qui suit. Souligner que « tout E » n’utilise pas MLA dans la référence de la trace — d’où 24 Gio et non 6.',
+        en: 'Have the cache row recomputed for a 1-in-2 pattern (24 E → 3 GiB): that is exactly the check that follows. Stress that “all E” does not use MLA in the trace’s baseline — hence 24 GiB, not 6.',
+      },
+    },
+    4: {
+      body: {
+        fr: 'budget mémoire à 131 072 tokens — hybride de la trace\n\ncache MLA (12 E)      ██████ 1,5 Gio\nétat delta (36 D)     ▏ ≈ 1,1 Mio\ncheckpoints bruts     ████████████████ 4 Gio   ← 73 % du total\n  → fenêtrés 8 192 t  █ 256 Mio\n\ntotal révisé ≈ 1,76 Gio    (référence tout-exact : 24 Gio, ÷13,6)\nle dernier composant ajouté dominait la facture',
+        en: 'memory budget at 131,072 tokens — the trace’s hybrid\n\nMLA cache (12 E)      ██████ 1.5 GiB\ndelta state (36 D)    ▏ ≈ 1.1 MiB\nraw checkpoints       ████████████████ 4 GiB   ← 73% of total\n  → windowed 8,192 t  █ 256 MiB\n\nrevised total ≈ 1.76 GiB   (all-exact baseline: 24 GiB, ÷13.6)\nthe last component added was dominating the bill',
+      },
+      note: {
+        fr: 'Faire vérifier le 73 % (4 / 5,5) et le ÷13,6 (24 / 1,76) à la calculatrice. Puis demander : « quel poste réexplose si le contexte passe à 1 M ? » — le cache MLA, seule ligne encore en O(n).',
+        en: 'Have the 73% (4 / 5.5) and the ÷13.6 (24 / 1.76) verified on a calculator. Then ask: “which line item re-explodes if context goes to 1 M?” — the MLA cache, the only line still O(n).',
+      },
+    },
+    5: {
+      body: {
+        fr: 'PRÉFILL (une fois par requête)     DÉCODAGE (à chaque token)\n──────────────────────────────     ─────────────────────────────\nchunks de 2048 en parallèle        1 position\nremplit cache + états              relit cache + états, écrit 1\nlimité par : FLOPs                 limité par : bande passante\nmétrique : latence 1ᵉʳ token       métrique : tokens/seconde\n\n   un verdict de conception doit citer LES DEUX colonnes',
+        en: 'PREFILL (once per request)         DECODE (at every token)\n──────────────────────────────     ─────────────────────────────\n2048-position chunks in parallel   1 position\nfills cache + states               re-reads cache + states, writes 1\nbound by: FLOPs                    bound by: memory bandwidth\nmetric: first-token latency        metric: tokens/second\n\n   a design verdict must cite BOTH columns',
+      },
+      note: {
+        fr: 'Faire classer trois optimisations dans la bonne colonne : chunking (préfill), MLA (surtout décodage), quantisation du cache (décodage). Une optimisation mal classée est un benchmark mal lu.',
+        en: 'Have three optimizations filed in the right column: chunking (prefill), MLA (mostly decode), cache quantization (decode). A misfiled optimization is a misread benchmark.',
+      },
+    },
+  },
+  transfer: {
+    body: {
+      fr: 'Votre équipe doit servir un contexte de 1 M de tokens avec le même budget mémoire (~2 Gio par requête).\n\n1. Reprenez les quatre postes du tableau : lesquels explosent à 1 M, lesquels tiennent ?\n2. Proposez UNE modification par poste qui explose, et nommez ce qu’elle sacrifie.\n3. Rendez un verdict borné : les trois mesures qui décideraient, et votre seuil de retour arrière.',
+      en: 'Your team must serve a 1 M-token context on the same memory budget (~2 GiB per request).\n\n1. Revisit the table’s four line items: which ones explode at 1 M, which ones hold?\n2. Propose ONE change per exploding item, and name what it sacrifices.\n3. Deliver a bounded verdict: the three measurements that would decide, and your rollback threshold.',
+    },
+    notes: {
+      fr: 'Attendus : (1) le cache MLA explose — 12 Kio/token × 1 048 576 ≈ 12 Gio ; les checkpoints fenêtrés tiennent (256 Mio, indépendants de n), l’état delta tient (1,1 Mio), les poids MoE ne bougent pas. (2) p. ex. motif 1 sur 8 (cache ÷2, rappel exact raréfié), c plus étroit (reconstruction plus contrainte), fenêtre d’attention exacte (perd le rappel lointain fidèle). (3) mesures : rappel long-contexte de type needle, débit de décodage à 1 M, mémoire pic ; seuil p. ex. « rappel < 95 % de la référence → retour arrière ». Idée fausse à récolter : « on garde tout et on quantise » — la quantisation divise par 2 à 4, pas par 8. 12 minutes, groupes de trois.',
+      en: 'Expected: (1) the MLA cache explodes — 12 KiB/token × 1,048,576 ≈ 12 GiB; windowed checkpoints hold (256 MiB, independent of n), the delta state holds (1.1 MiB), MoE weights do not move. (2) e.g. a 1-in-8 pattern (cache ÷2, sparser exact recall), a narrower c (tighter reconstruction), a window on exact attention (loses faithful distant recall). (3) measurements: needle-style long-context recall, decode throughput at 1 M, peak memory; threshold e.g. “recall < 95% of baseline → roll back”. Misconception to harvest: “keep everything and quantize” — quantization divides by 2 to 4, not by 8. Twelve minutes, groups of three.',
+    },
+  },
 };
 
 module.exports = { assets };
