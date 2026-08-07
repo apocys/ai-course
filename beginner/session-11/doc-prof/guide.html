@@ -65,23 +65,23 @@
 </table>
 <h2>Notes pédagogiques</h2>
 <h3>1. Un exemple et une cible</h3>
-<p>Un exemple montre une entrée et la réponse attendue. Pour « le ciel est… », la cible peut être « bleu ». La cible ne donne pas une règle magique : elle fournit un signal de comparaison.</p>
+<p>Un exemple remplace la règle par un signal : une entrée et la réponse attendue. Pour « le ciel est… », la cible « bleu » n’explique rien — elle donne un point de comparaison. Notre maquette n’en garde que les nombres : entrée x = 2, cible y = 1.</p>
 <h3>2. La prédiction</h3>
-<p>Le modèle utilise ses paramètres actuels pour proposer une réponse. Au début, sa prédiction peut être mauvaise parce que ses réglages ne capturent pas encore le motif.</p>
+<p>Le modèle applique son réglage actuel, quel qu’il soit : p = w × x. Avec w = 0,4 et x = 2, il propose p = 0,8. Ce 0,8 n’est ni bon ni mauvais en soi : c’est la matière première de la comparaison avec la cible 1.</p>
 <h3>3. Mesurer l’erreur</h3>
-<p>Une fonction de perte transforme l’écart entre prédiction et cible en un nombre. Une perte plus petite signifie ici une meilleure prédiction, pas une garantie de vérité générale.</p>
+<p>L’erreur transforme le jugement en nombre signé : e = 1 − 0,8 = +0,20, donc prédire plus haut. Une prédiction de 1,3 donnerait e = −0,30 : prédire plus bas. Le signe donne la direction, la valeur donne l’ampleur du geste.</p>
 <blockquote>
 <p><strong>Formule de travail:</strong> <code>error = target − prediction</code></p>
 </blockquote>
 <h3>4. Ajuster un paramètre</h3>
-<p>Un paramètre est un réglage numérique appris. Nous le déplaçons légèrement dans une direction qui réduit l’erreur. Le pas doit rester assez petit pour apprendre sans dépasser la bonne zone.</p>
+<p>La mise à jour dose le pas avec le taux d’apprentissage : w ← 0,4 + 0,1 × 0,20 = 0,42. La nouvelle prédiction 0,84 se rapproche de la cible 1 sans l’atteindre : chaque exemple tire un peu le réglage, aucun ne le dicte.</p>
 <blockquote>
 <p><strong>Formule de travail:</strong> <code>new weight = old weight + learning rate × error</code></p>
 </blockquote>
 <h3>5. Répéter sur beaucoup d’exemples</h3>
-<p>Un seul exemple ne suffit pas. La pré-formation répète la boucle sur d’immenses collections, avec des lots variés, afin que les paramètres capturent des régularités réutilisables.</p>
+<p>La pré-formation répète la boucle sur des millions d’exemples variés, servis par lots. Tiré tour à tour vers 0,5 et vers 0,7, w se stabilise vers un compromis (≈ 0,54) qui réduit l’erreur moyenne — aucun exemple n’est parfait, tous sont approchés.</p>
 <h3>6. Entraînement ≠ conversation</h3>
-<p>Pendant une conversation, le modèle applique les paramètres déjà appris. Le contexte du chat influence la réponse courante, mais ne réécrit normalement pas les poids du modèle.</p>
+<p>Ce sont deux régimes distincts. Pendant l’entraînement, w change : 0,4 → 0,42. Pendant une conversation, w est figé ; seul le contenu de la fenêtre de contexte varie. Votre correction vit dans le contexte, pas dans les poids.</p>
 <h3>Conduite du cas guidé</h3>
 <p>Avec poids 0,4, entrée 2 et cible 1 : prédiction 0,8, erreur 0,2. Avec un taux de 0,1, le poids augmente légèrement. Le laboratoire montre que la nouvelle prédiction se rapproche de 1.</p>
 <p>Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opération, sa forme et le signe attendu. Après chaque ligne, demandez : « Qu’est-ce qui a changé ? Qu’est-ce qui est resté fixe ? Quelle hypothèse avons-nous utilisée ? » Une erreur de calcul corrigée avec une chaîne causale vaut davantage qu’un résultat deviné.</p>
@@ -106,19 +106,19 @@
 <tr>
 <td>1</td>
 <td>« Un exemple et une cible suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>Un exemple montre une entrée et la réponse attendue. Pour « le ciel est… », la cible peut être « bleu ». La cible ne donne pas une règle magique : elle fournit un signal de comparaison.</td>
+<td>Un exemple remplace la règle par un signal : une entrée et la réponse attendue. Pour « le ciel est… », la cible « bleu » n’explique rien — elle donne un point de comparaison. Notre maquette n’en garde que les nombres : entrée x = 2, cible y = 1.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>« La prédiction suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>Le modèle utilise ses paramètres actuels pour proposer une réponse. Au début, sa prédiction peut être mauvaise parce que ses réglages ne capturent pas encore le motif.</td>
+<td>Le modèle applique son réglage actuel, quel qu’il soit : p = w × x. Avec w = 0,4 et x = 2, il propose p = 0,8. Ce 0,8 n’est ni bon ni mauvais en soi : c’est la matière première de la comparaison avec la cible 1.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>« Mesurer l’erreur suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
-<td>Une fonction de perte transforme l’écart entre prédiction et cible en un nombre. Une perte plus petite signifie ici une meilleure prédiction, pas une garantie de vérité générale.</td>
+<td>L’erreur transforme le jugement en nombre signé : e = 1 − 0,8 = +0,20, donc prédire plus haut. Une prédiction de 1,3 donnerait e = −0,30 : prédire plus bas. Le signe donne la direction, la valeur donne l’ampleur du geste.</td>
 <td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
 </tr>
 </tbody>
@@ -176,7 +176,7 @@
 <p>Le suivi est clos seulement lorsque la nouvelle production montre la chaîne causale, la vérification et la frontière, et non lorsque le fichier a simplement été rendu.</p>
 <h2>Sources et frontière de preuve</h2>
 <ul>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Rumelhart, Hinton &amp; Williams, “Learning representations by back-propagating errors”, Nature (1986).</li>
 <li>Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.</li>
 </ul>
 <blockquote>

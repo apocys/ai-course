@@ -7,7 +7,7 @@ Résolvez la variante du cas guidé : Remplacez l’entrée 2 par 2,4 en gardant
 - A. La prédiction devient 0,4×2,4=0,96 et l’erreur cible−prédiction passe de 0,20 à 0,04. L’ajustement garde la même direction, mais son amplitude doit diminuer car le modèle est déjà plus proche de la cible.
 - B. Avec poids 0,4, entrée 2 et cible 1 : prédiction 0,8, erreur 0,2. Avec un taux de 0,1, le poids augmente légèrement. Le laboratoire montre que la nouvelle prédiction se rapproche de 1.
 - C. Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.
-- D. Le modèle utilise ses paramètres actuels pour proposer une réponse. Au début, sa prédiction peut être mauvaise parce que ses réglages ne capturent pas encore le motif.
+- D. Le modèle applique son réglage actuel, quel qu’il soit : p = w × x. Avec w = 0,4 et x = 2, il propose p = 0,8. Ce 0,8 n’est ni bon ni mauvais en soi : c’est la matière première de la comparaison avec la cible 1.
 
 **Réponse: A.** La prédiction devient 0,4×2,4=0,96 et l’erreur cible−prédiction passe de 0,20 à 0,04. L’ajustement garde la même direction, mais son amplitude doit diminuer car le modèle est déjà plus proche de la cible. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.
 

@@ -36,31 +36,31 @@ Avant la séance, le formateur exécute lui-même le cas guidé et le laboratoir
 
 ### 1. Un exemple et une cible
 
-Un exemple montre une entrée et la réponse attendue. Pour « le ciel est… », la cible peut être « bleu ». La cible ne donne pas une règle magique : elle fournit un signal de comparaison.
+Un exemple remplace la règle par un signal : une entrée et la réponse attendue. Pour « le ciel est… », la cible « bleu » n’explique rien — elle donne un point de comparaison. Notre maquette n’en garde que les nombres : entrée x = 2, cible y = 1.
 
 ### 2. La prédiction
 
-Le modèle utilise ses paramètres actuels pour proposer une réponse. Au début, sa prédiction peut être mauvaise parce que ses réglages ne capturent pas encore le motif.
+Le modèle applique son réglage actuel, quel qu’il soit : p = w × x. Avec w = 0,4 et x = 2, il propose p = 0,8. Ce 0,8 n’est ni bon ni mauvais en soi : c’est la matière première de la comparaison avec la cible 1.
 
 ### 3. Mesurer l’erreur
 
-Une fonction de perte transforme l’écart entre prédiction et cible en un nombre. Une perte plus petite signifie ici une meilleure prédiction, pas une garantie de vérité générale.
+L’erreur transforme le jugement en nombre signé : e = 1 − 0,8 = +0,20, donc prédire plus haut. Une prédiction de 1,3 donnerait e = −0,30 : prédire plus bas. Le signe donne la direction, la valeur donne l’ampleur du geste.
 
 > **Formule de travail:** `error = target − prediction`
 
 ### 4. Ajuster un paramètre
 
-Un paramètre est un réglage numérique appris. Nous le déplaçons légèrement dans une direction qui réduit l’erreur. Le pas doit rester assez petit pour apprendre sans dépasser la bonne zone.
+La mise à jour dose le pas avec le taux d’apprentissage : w ← 0,4 + 0,1 × 0,20 = 0,42. La nouvelle prédiction 0,84 se rapproche de la cible 1 sans l’atteindre : chaque exemple tire un peu le réglage, aucun ne le dicte.
 
 > **Formule de travail:** `new weight = old weight + learning rate × error`
 
 ### 5. Répéter sur beaucoup d’exemples
 
-Un seul exemple ne suffit pas. La pré-formation répète la boucle sur d’immenses collections, avec des lots variés, afin que les paramètres capturent des régularités réutilisables.
+La pré-formation répète la boucle sur des millions d’exemples variés, servis par lots. Tiré tour à tour vers 0,5 et vers 0,7, w se stabilise vers un compromis (≈ 0,54) qui réduit l’erreur moyenne — aucun exemple n’est parfait, tous sont approchés.
 
 ### 6. Entraînement ≠ conversation
 
-Pendant une conversation, le modèle applique les paramètres déjà appris. Le contexte du chat influence la réponse courante, mais ne réécrit normalement pas les poids du modèle.
+Ce sont deux régimes distincts. Pendant l’entraînement, w change : 0,4 → 0,42. Pendant une conversation, w est figé ; seul le contenu de la fenêtre de contexte varie. Votre correction vit dans le contexte, pas dans les poids.
 
 ### Conduite du cas guidé
 
@@ -79,9 +79,9 @@ Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opérati
 
 | # | Idée fausse observable | Correction ancrée | Relance |
 |---|---|---|---|
-| 1 | « Un exemple et une cible suffit à garantir le résultat, sans hypothèse ni mesure. » | Un exemple montre une entrée et la réponse attendue. Pour « le ciel est… », la cible peut être « bleu ». La cible ne donne pas une règle magique : elle fournit un signal de comparaison. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
-| 2 | « La prédiction suffit à garantir le résultat, sans hypothèse ni mesure. » | Le modèle utilise ses paramètres actuels pour proposer une réponse. Au début, sa prédiction peut être mauvaise parce que ses réglages ne capturent pas encore le motif. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
-| 3 | « Mesurer l’erreur suffit à garantir le résultat, sans hypothèse ni mesure. » | Une fonction de perte transforme l’écart entre prédiction et cible en un nombre. Une perte plus petite signifie ici une meilleure prédiction, pas une garantie de vérité générale. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 1 | « Un exemple et une cible suffit à garantir le résultat, sans hypothèse ni mesure. » | Un exemple remplace la règle par un signal : une entrée et la réponse attendue. Pour « le ciel est… », la cible « bleu » n’explique rien — elle donne un point de comparaison. Notre maquette n’en garde que les nombres : entrée x = 2, cible y = 1. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 2 | « La prédiction suffit à garantir le résultat, sans hypothèse ni mesure. » | Le modèle applique son réglage actuel, quel qu’il soit : p = w × x. Avec w = 0,4 et x = 2, il propose p = 0,8. Ce 0,8 n’est ni bon ni mauvais en soi : c’est la matière première de la comparaison avec la cible 1. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 3 | « Mesurer l’erreur suffit à garantir le résultat, sans hypothèse ni mesure. » | L’erreur transforme le jugement en nombre signé : e = 1 − 0,8 = +0,20, donc prédire plus haut. Une prédiction de 1,3 donnerait e = −0,30 : prédire plus bas. Le signe donne la direction, la valeur donne l’ampleur du geste. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 
 > **Frontière à maintenir:** Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.
 
@@ -123,7 +123,7 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 
 ## Sources et frontière de preuve
 
-- Vaswani et al., Attention Is All You Need (2017).
+- Rumelhart, Hinton & Williams, “Learning representations by back-propagating errors”, Nature (1986).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
 > **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.

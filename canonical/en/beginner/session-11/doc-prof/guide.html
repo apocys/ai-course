@@ -65,23 +65,23 @@
 </table>
 <h2>Teaching notes</h2>
 <h3>1. An example and a target</h3>
-<p>An example shows an input and the expected answer. For “the sky is…”, the target may be “blue”. A target is not a magic rule; it provides a comparison signal.</p>
+<p>An example replaces the rule with a signal: an input plus the expected answer. For “the sky is…”, the target “blue” explains nothing — it gives a point of comparison. Our toy model keeps only the numbers: input x = 2, target y = 1.</p>
 <h3>2. The prediction</h3>
-<p>The model uses its current parameters to propose an answer. Early predictions may be wrong because its settings do not yet capture the pattern.</p>
+<p>The model applies whatever its current setting is: p = w × x. With w = 0.4 and x = 2 it proposes p = 0.8. That 0.8 is neither good nor bad in itself: it is the raw material for the comparison with the target 1.</p>
 <h3>3. Measure the error</h3>
-<p>A loss function turns the gap between prediction and target into a number. A smaller loss means a better prediction here, not a guarantee of general truth.</p>
+<p>The error turns the verdict into a signed number: e = 1 − 0.8 = +0.20, so predict higher. A prediction of 1.3 would give e = −0.30: predict lower. The sign gives the direction, the magnitude gives the size of the move.</p>
 <blockquote>
 <p><strong>Working formula:</strong> <code>error = target − prediction</code></p>
 </blockquote>
 <h3>4. Adjust one parameter</h3>
-<p>A parameter is a learned numerical setting. We move it slightly in a direction that reduces error. The step must remain small enough to learn without overshooting.</p>
+<p>The update sizes the step with the learning rate: w ← 0.4 + 0.1 × 0.20 = 0.42. The new prediction 0.84 moves toward the target 1 without reaching it: each example pulls the setting a little, none dictates it.</p>
 <blockquote>
 <p><strong>Working formula:</strong> <code>new weight = old weight + learning rate × error</code></p>
 </blockquote>
 <h3>5. Repeat across many examples</h3>
-<p>One example is not enough. Pre-training repeats the loop across huge collections, using varied batches so parameters capture reusable regularities.</p>
+<p>Pre-training repeats the loop over millions of varied examples, served in batches. Pulled in turn toward 0.5 and toward 0.7, w settles near a compromise (≈ 0.54) that lowers the average error — no example is perfect, all are approximated.</p>
 <h3>6. Training ≠ conversation</h3>
-<p>During a conversation, the model applies already learned parameters. Chat context affects the current answer but normally does not rewrite model weights.</p>
+<p>They are two distinct regimes. During training, w changes: 0.4 → 0.42. During a conversation, w is frozen; only the contents of the context window vary. Your correction lives in the context, not in the weights.</p>
 <h3>Running the worked case</h3>
 <p>With weight 0.4, input 2, and target 1: prediction 0.8, error 0.2. With learning rate 0.1, the weight increases slightly. The lab shows the new prediction moving closer to 1.</p>
 <p>Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.</p>
@@ -106,19 +106,19 @@
 <tr>
 <td>1</td>
 <td>“An example and a target guarantees the outcome without assumptions or measurement.”</td>
-<td>An example shows an input and the expected answer. For “the sky is…”, the target may be “blue”. A target is not a magic rule; it provides a comparison signal.</td>
+<td>An example replaces the rule with a signal: an input plus the expected answer. For “the sky is…”, the target “blue” explains nothing — it gives a point of comparison. Our toy model keeps only the numbers: input x = 2, target y = 1.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>“The prediction guarantees the outcome without assumptions or measurement.”</td>
-<td>The model uses its current parameters to propose an answer. Early predictions may be wrong because its settings do not yet capture the pattern.</td>
+<td>The model applies whatever its current setting is: p = w × x. With w = 0.4 and x = 2 it proposes p = 0.8. That 0.8 is neither good nor bad in itself: it is the raw material for the comparison with the target 1.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 <tr>
 <td>3</td>
 <td>“Measure the error guarantees the outcome without assumptions or measurement.”</td>
-<td>A loss function turns the gap between prediction and target into a number. A smaller loss means a better prediction here, not a guarantee of general truth.</td>
+<td>The error turns the verdict into a signed number: e = 1 − 0.8 = +0.20, so predict higher. A prediction of 1.3 would give e = −0.30: predict lower. The sign gives the direction, the magnitude gives the size of the move.</td>
 <td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
 </tr>
 </tbody>
@@ -176,7 +176,7 @@
 <p>Follow-up closes only when the new artifact shows the causal chain, check, and boundary—not merely when a file has been submitted.</p>
 <h2>Sources and evidence boundary</h2>
 <ul>
-<li>Vaswani et al., Attention Is All You Need (2017).</li>
+<li>Rumelhart, Hinton &amp; Williams, “Learning representations by back-propagating errors”, Nature (1986).</li>
 <li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
 </ul>
 <blockquote>

@@ -7,7 +7,7 @@ Solve the worked-case variant: Replace input 2 with 2.4 while keeping weight 0.4
 - A. Prediction becomes 0.4×2.4=0.96 and target-minus-prediction error falls from 0.20 to 0.04. The update keeps the same direction but should be smaller because the model is already closer to target.
 - B. With weight 0.4, input 2, and target 1: prediction 0.8, error 0.2. With learning rate 0.1, the weight increases slightly. The lab shows the new prediction moving closer to 1.
 - C. This one-weight loop is a teaching model. Real models have many parameters, gradients, and optimizers.
-- D. The model uses its current parameters to propose an answer. Early predictions may be wrong because its settings do not yet capture the pattern.
+- D. The model applies whatever its current setting is: p = w × x. With w = 0.4 and x = 2 it proposes p = 0.8. That 0.8 is neither good nor bad in itself: it is the raw material for the comparison with the target 1.
 
 **Answer: A.** Prediction becomes 0.4×2.4=0.96 and target-minus-prediction error falls from 0.20 to 0.04. The update keeps the same direction but should be smaller because the model is already closer to target. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 

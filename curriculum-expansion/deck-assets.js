@@ -144,12 +144,12 @@ SHAPE CHECK: k(2) vᵀ(2) → S(2×2). A key [1,0,2] (3) is rejected.`,
 
 assets['beginner-11'] = {
   "diagram": {
-    "fr": "UN EXEMPLE                        LE MODÈLE\n entrée x = 2                      poids w = 0,4\n cible  y = 1\n      │                                 │\n      └────────────────┬────────────────┘\n                       ▼\n               ┌────────────────┐\n               │  prédiction    │   p = w × x = 0,8\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  erreur        │   e = y − p = 0,2\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  mise à jour   │   w ← w + 0,1 × e = 0,42\n               └───────┬────────┘\n                       │\n      ┌────────────────┘  répéter sur des millions d’exemples\n      ▼\n ENTRAÎNEMENT : w change   │   CONVERSATION : w est figé, seul le contexte varie",
-    "en": "ONE EXAMPLE                       THE MODEL\n input  x = 2                      weight w = 0.4\n target y = 1\n      │                                 │\n      └────────────────┬────────────────┘\n                       ▼\n               ┌────────────────┐\n               │  prediction    │   p = w × x = 0.8\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  error         │   e = y − p = 0.2\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  update        │   w ← w + 0.1 × e = 0.42\n               └───────┬────────┘\n                       │\n      ┌────────────────┘  repeat over millions of examples\n      ▼\n TRAINING: w changes       │   CONVERSATION: w is frozen, only context varies"
+    "fr": "UN EXEMPLE                        LE MODÈLE\n entrée x = 2                      poids w = 0,4\n cible  y = 1\n      │                                 │\n      └────────────────┬────────────────┘\n                       ▼\n               ┌────────────────┐\n               │  prédiction    │   p = w × x = 0,8\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  erreur        │   e = y − p = 0,2\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  mise à jour   │   w ← w + 0,1 × e = 0,42\n               └───────┬────────┘\n                       │\n      ┌────────────────┘  répéter sur des millions d’exemples\n      ▼\n ENTRAÎNEMENT : w change   ‖   CONVERSATION : w est figé, seul le contexte varie",
+    "en": "ONE EXAMPLE                       THE MODEL\n input  x = 2                      weight w = 0.4\n target y = 1\n      │                                 │\n      └────────────────┬────────────────┘\n                       ▼\n               ┌────────────────┐\n               │  prediction    │   p = w × x = 0.8\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  error         │   e = y − p = 0.2\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  update        │   w ← w + 0.1 × e = 0.42\n               └───────┬────────┘\n                       │\n      ┌────────────────┘  repeat over millions of examples\n      ▼\n TRAINING: w changes       ‖   CONVERSATION: w is frozen, only context varies"
   },
   "trace": {
-    "fr": "Données : x = 2, cible y = 1. Départ : w = 0,4, taux = 0,1\n\npas 1  p = 0,4 × 2 = 0,8      e = 1 − 0,8 = 0,20\n       w = 0,4 + 0,1 × 0,20 = 0,42\npas 2  p = 0,42 × 2 = 0,84    e = 1 − 0,84 = 0,16   ✅ l’erreur a baissé\n       w = 0,42 + 0,1 × 0,16 = 0,436\npas 3  p = 0,872              e = 0,128             ✅ on converge vers w = 0,5\n\nMÊME EXEMPLE, TAUX = 3 (pas trop grand)\npas 1  w = 0,4 + 3 × 0,20 = 1,00   p = 2,00   e = 1 − 2,00 = −1,00\npas 2  w = 1,00 + 3 × (−1,00) = −2,00   p = −4,00   e = 5,00\n       ❌ l’erreur explose : le pas dépasse la bonne zone à chaque tour\n\nCONTRÔLE D’UNITÉS : e a l’unité de la cible ; le terme taux × e s’ajoute à un\npoids, donc « taux » est sans unité. Un taux de 0,1 déplace w de 2 % de x ici.",
-    "en": "Data: x = 2, target y = 1. Start: w = 0.4, learning rate = 0.1\n\nstep 1  p = 0.4 × 2 = 0.8      e = 1 − 0.8 = 0.20\n        w = 0.4 + 0.1 × 0.20 = 0.42\nstep 2  p = 0.42 × 2 = 0.84    e = 1 − 0.84 = 0.16   ✅ error went down\n        w = 0.42 + 0.1 × 0.16 = 0.436\nstep 3  p = 0.872              e = 0.128             ✅ converging toward w = 0.5\n\nSAME EXAMPLE, RATE = 3 (step too large)\nstep 1  w = 0.4 + 3 × 0.20 = 1.00   p = 2.00   e = 1 − 2.00 = −1.00\nstep 2  w = 1.00 + 3 × (−1.00) = −2.00   p = −4.00   e = 5.00\n        ❌ error explodes: the step overshoots the good zone every round\n\nUNIT CHECK: e carries the unit of the target; rate × e is added to a weight, so\n\"rate\" is unitless. A rate of 0.1 moves w by 2% of x here."
+    "fr": "Données : x = 2, cible y = 1. Départ : w = 0,4, taux = 0,1\n\npas 1  p = 0,4 × 2 = 0,8      e = 1 − 0,8 = 0,20\n       w = 0,4 + 0,1 × 0,20 = 0,42\npas 2  p = 0,42 × 2 = 0,84    e = 1 − 0,84 = 0,16   ✅ l’erreur a baissé\n       w = 0,42 + 0,1 × 0,16 = 0,436\npas 3  p = 0,872              e = 0,128             ✅ on converge vers w = 0,5\n\nMÊME EXEMPLE, TAUX = 3 (le pas est trop grand)\npas 1  w = 0,4 + 3 × 0,20 = 1,00   p = 2,00   e = 1 − 2,00 = −1,00\npas 2  w = 1,00 + 3 × (−1,00) = −2,00   p = −4,00   e = 5,00\n       ❌ l’erreur explose : le pas dépasse la bonne zone à chaque tour\n\nCONTRÔLE D’ÉCHELLE : toutes les grandeurs de cette maquette sont sans unité.\nLe pas 0,1 × 0,20 = 0,02 déplace w de 5 % de sa valeur (0,4 → 0,42),\nsoit 1 % de x, ou 2 % de la cible.",
+    "en": "Data: x = 2, target y = 1. Start: w = 0.4, learning rate = 0.1\n\nstep 1  p = 0.4 × 2 = 0.8      e = 1 − 0.8 = 0.20\n        w = 0.4 + 0.1 × 0.20 = 0.42\nstep 2  p = 0.42 × 2 = 0.84    e = 1 − 0.84 = 0.16   ✅ error went down\n        w = 0.42 + 0.1 × 0.16 = 0.436\nstep 3  p = 0.872              e = 0.128             ✅ converging toward w = 0.5\n\nSAME EXAMPLE, RATE = 3 (step too large)\nstep 1  w = 0.4 + 3 × 0.20 = 1.00   p = 2.00   e = 1 − 2.00 = −1.00\nstep 2  w = 1.00 + 3 × (−1.00) = −2.00   p = −4.00   e = 5.00\n        ❌ error explodes: the step overshoots the good zone every round\n\nSCALE CHECK: every quantity in this toy model is dimensionless.\nThe step 0.1 × 0.20 = 0.02 moves w by 5% of its own value (0.4 → 0.42),\nwhich is 1% of x, or 2% of the target."
   },
   "table": {
     "title": {
@@ -233,8 +233,8 @@ assets['beginner-11'] = {
       "en": "With a rate of 0.1, w goes from 0.4 to 0.42. Redo the computation with a rate of 3, then the new prediction. Did the model get better or worse?"
     },
     {
-      "fr": "Après la mise à jour, w = 0,42. Un deuxième exemple donne x = 1 et cible 0,5. Calculez la prédiction et l’erreur : pourquoi un poids ajusté sur le premier exemple ne suffit-il pas ?",
-      "en": "After the update, w = 0.42. A second example has x = 1 and target 0.5. Compute prediction and error: why is a weight tuned on the first example not enough?"
+      "fr": "Après convergence sur l’exemple A, w = 0,5. L’exemple B donne x = 1 et cible 0,7. Calculez prédiction et erreur avec ce poids « parfait » : que montre le résultat ?",
+      "en": "After converging on example A, w = 0.5. Example B has x = 1 and target 0.7. Compute prediction and error with that “perfect” weight: what does the result show?"
     },
     {
       "fr": "Vous corrigez le modèle dans le chat et sa réponse suivante s’améliore. Le poids 0,42 a-t-il changé ? Si non, où vit la correction, et que se passe-t-il quand vous ouvrez une nouvelle conversation ?",
@@ -245,7 +245,7 @@ assets['beginner-11'] = {
     {
       "claim": {
         "fr": "« Le modèle mémorise la bonne réponse quand on la lui donne. »",
-        "en": "“The model memorizes the right answer once you give it.”"
+        "en": "“The model memorizes the right answer once you give it the answer.”"
       },
       "repair": {
         "fr": "La cible n’est jamais stockée : elle sert uniquement à produire le nombre e = 0,20, qui déplace w de 0,4 à 0,42. Aucune trace de « bleu » n’entre dans le modèle — seul un réglage bouge.",
@@ -288,7 +288,101 @@ assets['beginner-11'] = {
       "fr": "Faire l’expérience en direct : corriger l’assistant dans un chat, puis rouvrir une conversation vierge et reposer la même question. La rechute observée règle le débat mieux qu’une explication.",
       "en": "Run it live: correct the assistant in a chat, then open a fresh conversation and ask the same question. The observed relapse settles the debate better than any explanation."
     }
-  ]
+  ],
+  problemNotes: [
+    {
+      fr: 'Lancer : « écrivez la règle qui complète n’importe quelle phrase française ». 60 secondes suffisent pour faire sentir l’impasse du catalogue ; garder une règle proposée pour la comparer au couple (x ; y) du beat suivant. Noter la prédiction initiale de la salle pour le ticket de sortie.',
+      en: 'Open with: “write the rule that completes any English sentence”. Sixty seconds is enough to make the rule-catalogue dead end felt; keep one proposed rule to compare with the (x, y) pair on the next beat. Record the room’s opening prediction for the exit ticket.',
+    },
+    {
+      fr: 'Question éclair : « que répond un modèle qui ne sait rien ? ». Réponse visée : n’importe quoi — mais un nombre. Beaucoup répondront « rien » : montrer qu’une sortie nulle est encore une sortie, et qu’on ne peut corriger que du chiffré. 2 minutes maximum.',
+      en: 'Flash question: “what does a model that knows nothing answer?”. Target answer: anything — but a number. Many will say “nothing”: show that a zero output is still an output, and that only numbers can be corrected. Two minutes at most.',
+    },
+    {
+      fr: 'Faire voter à main levée : 0,8 est-il « trop haut » ou « trop bas » ? Le vote force chacun à chercher la cible avant la formule. Garder le décompte au tableau : les erreurs de signe votées ici reviennent au beat de la mise à jour.',
+      en: 'Take a show-of-hands vote: is 0.8 “too high” or “too low”? Voting forces everyone to locate the target before the formula. Keep the tally on the board: the sign errors voted here resurface on the update beat.',
+    },
+    {
+      fr: 'Demander une proposition chiffrée : « vous bougez w de combien ? ». Recueillir trois valeurs typiques (0,1 ; 0,5 ; « directement à la valeur parfaite ») et les afficher sans commenter — la table des taux les départagera dans deux slides.',
+      en: 'Ask for a number: “how far would you move w?”. Collect three typical values (0.1, 0.5, “straight to the perfect value”) and post them without comment — the rate table two slides ahead will settle the debate.',
+    },
+    {
+      fr: 'Poser le piège avant la solution : « le modèle est parfait sur A ; que va-t-il faire sur B ? ». Laisser la salle prédire « il sera bon aussi » — c’est exactement l’idée fausse que ce beat démonte. Recueillir deux prédictions écrites.',
+      en: 'Set the trap before the answer: “the model is perfect on A; what will it do on B?”. Let the room predict “it will be good there too” — that is precisely the misconception this beat dismantles. Collect two written predictions.',
+    },
+    {
+      fr: 'Sonder l’expérience vécue : qui a déjà « corrigé » un assistant en chat ? Faire raconter la rechute dans une conversation neuve avant toute explication : l’anecdote vécue rend la distinction mémorable. Garder l’anecdote pour la démo en direct du beat suivant.',
+      en: 'Poll lived experience: who has “corrected” an assistant in chat? Have someone recount the relapse in a fresh conversation before any explanation: the lived anecdote makes the distinction stick. Keep it for the live demo on the next beat.',
+    },
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse visée : un exemple dont la cible diffère, p. ex. « le gazon est… → vert ». Comparer les deux apprend que la sortie dépend de l’entrée, pas d’un mot favori global. Erreur fréquente : changer la phrase mais garder « bleu », ce qui n’oppose rien. 2 minutes en binôme, une réponse fausse réparée au tableau.',
+      en: 'Target answer: an example whose target differs, e.g. “the grass is… → green”. Comparing the two teaches that the output depends on the input, not on one globally favorite word. Frequent miss: changing the sentence but keeping “blue”, which contrasts nothing. Two minutes in pairs, one wrong answer repaired on the board.',
+    },
+    {
+      fr: 'Réponse : w = 0,5, en résolvant 1 = w × 2. Erreur fréquente : 0,4 + 0,2 = 0,6 — ajouter l’erreur au poids sans passer par le taux ni par x. Conclure : ici on sait résoudre ; avec des millions de poids on ne sait plus, et c’est précisément pour cela que la boucle existe.',
+      en: 'Answer: w = 0.5, by solving 1 = w × 2. Frequent miss: 0.4 + 0.2 = 0.6 — adding the error to the weight without the rate or x. Close with: here we can solve directly; with millions of weights we cannot, and that is exactly why the loop exists.',
+    },
+    {
+      fr: 'Réponse : e = 1 − 1,3 = −0,30 ; w doit descendre. Erreur fréquente : annoncer +0,30 en inversant cible − prédiction, donc pousser w vers le haut. Faire vérifier le signe sur la droite du support visuel avant de corriger quiconque.',
+      en: 'Answer: e = 1 − 1.3 = −0.30; w must go down. Frequent miss: announcing +0.30 by flipping target − prediction, which would push w up. Have them verify the sign on the visual-support number line before correcting anyone.',
+    },
+    {
+      fr: 'Réponse : w = 0,4 + 3 × 0,20 = 1,00, puis p = 2,00 et e = −1,00 : le modèle s’est aggravé. Erreur attendue : « plus grand = plus rapide ». Renvoyer à la table des taux : la ligne 3,0 diverge et la ligne 1,0 oscille déjà. 3 minutes, calcul individuel puis comparaison.',
+      en: 'Answer: w = 0.4 + 3 × 0.20 = 1.00, then p = 2.00 and e = −1.00: the model got worse. Expected wrong answer: “bigger = faster”. Point back to the rate table: the 3.0 row diverges and the 1.0 row already oscillates. Three minutes, individual computation then comparison.',
+    },
+    {
+      fr: 'Réponse : p = 0,5 × 1 = 0,5 et e = 0,7 − 0,5 = +0,20 — le poids parfait sur A se trompe de 0,20 sur B ; aucun w unique n’annule les deux erreurs, d’où le compromis w ≈ 0,54. Erreur attendue : « il suffit de continuer la boucle sur A ». Rappel : ce compromis devient la perte moyenne d’un lot en session intermédiaire 11.',
+      en: 'Answer: p = 0.5 × 1 = 0.5 and e = 0.7 − 0.5 = +0.20 — the weight that is perfect on A is off by 0.20 on B; no single w cancels both errors, hence the compromise w ≈ 0.54. Expected wrong answer: “just keep looping on A”. Callback: this compromise becomes the batch-average loss in intermediate session 11.',
+    },
+    {
+      fr: 'Réponse : non, w = 0,42 n’a pas bougé ; la correction vit dans la fenêtre de contexte et disparaît avec elle. Erreur fréquente : « il a appris de moi ». Si le matériel le permet, faire la démonstration en direct — chat corrigé, puis conversation neuve — avant de donner la réponse.',
+      en: 'Answer: no, w = 0.42 did not move; the correction lives in the context window and vanishes with it. Frequent miss: “it learned from me”. If the room’s hardware allows, run the live demo — corrected chat, then fresh conversation — before giving the answer.',
+    },
+  ],
+  conceptVisuals: {
+    2: {
+      body: {
+        fr: 'axe des prédictions\n0 ─────────── 0,8 ───────────── 1 ───────────── 1,3 ─────▶\n               p              cible              p′\n\ne = 1 − 0,8 = +0,20   → w doit monter\ne = 1 − 1,3 = −0,30   → w doit descendre\n\nrègle : le signe de e pointe toujours vers la cible',
+        en: 'prediction axis\n0 ─────────── 0.8 ───────────── 1 ───────────── 1.3 ─────▶\n               p              target             p′\n\ne = 1 − 0.8 = +0.20   → w must go up\ne = 1 − 1.3 = −0.30   → w must go down\n\nrule: the sign of e always points toward the target',
+      },
+      note: {
+        fr: 'Faire placer une troisième prédiction (p. ex. 0,95) sur la droite et donner son erreur sans calcul écrit. La droite sert ensuite de juge de paix pour toutes les erreurs de signe de la séance.',
+        en: 'Have them place a third prediction (e.g. 0.95) on the line and state its error without written computation. The line then serves as the referee for every sign error in the session.',
+      },
+    },
+    4: {
+      body: {
+        fr: 'exemple A (x = 2, y = 1)    voudrait w = 0,5\nexemple B (x = 1, y = 0,7)  voudrait w = 0,7\n\n     tir de A                       tir de B\n w = 0,5 ◀─────────  w ≈ 0,54  ─────────▶ w = 0,7\n                       │\n        erreur A ≈ 0,08   erreur B ≈ 0,16\n\n aucune erreur nulle — mais les deux restent petites',
+        en: 'example A (x = 2, y = 1)    wants w = 0.5\nexample B (x = 1, y = 0.7)  wants w = 0.7\n\n     pull of A                      pull of B\n w = 0.5 ◀─────────  w ≈ 0.54  ─────────▶ w = 0.7\n                       │\n         error A ≈ 0.08   error B ≈ 0.16\n\n neither error is zero — but both stay small',
+      },
+      note: {
+        fr: 'Vérifier au tableau : avec w = 0,54, A prédit 1,08 (écart 0,08) et B prédit 0,54 (écart 0,16). Demander pourquoi le compromis est plus près de 0,5 que de 0,7 — A pèse plus car son x est plus grand.',
+        en: 'Verify on the board: with w = 0.54, A predicts 1.08 (gap 0.08) and B predicts 0.54 (gap 0.16). Ask why the compromise sits closer to 0.5 than 0.7 — A pulls harder because its x is larger.',
+      },
+    },
+    5: {
+      body: {
+        fr: 'ENTRAÎNEMENT (l’usine)            CONVERSATION (le guichet)\n┌──────────────────────┐          ┌──────────────────────┐\n│ exemples en masse    │          │ votre message        │\n│ w bouge : 0,4 → 0,42 │          │ w figé : 0,42        │\n│ coût : GPU, semaines │          │ le contexte varie    │\n└──────────────────────┘          └──────────────────────┘\n\n la correction du chat vit à droite : elle disparaît avec\n la fenêtre ; la gravure de gauche, elle, reste',
+        en: 'TRAINING (the factory)            CONVERSATION (the counter)\n┌──────────────────────┐          ┌──────────────────────┐\n│ examples in bulk     │          │ your message         │\n│ w moves: 0.4 → 0.42  │          │ w frozen: 0.42       │\n│ cost: GPUs, weeks    │          │ context varies       │\n└──────────────────────┘          └──────────────────────┘\n\n the chat correction lives on the right: it vanishes with\n the window; the engraving on the left is what persists',
+      },
+      note: {
+        fr: 'Faire classer trois événements — « le modèle répond », « le modèle est ré-entraîné », « vous corrigez dans le chat » — dans la bonne colonne. Le troisième est le piège : il va à droite, pas à gauche.',
+        en: 'Have them sort three events — “the model answers”, “the model is retrained”, “you correct it in chat” — into the right column. The third is the trap: it belongs on the right, not the left.',
+      },
+    },
+  },
+  transfer: {
+    body: {
+      fr: 'Reprenez la boucle avec l’exemple B (x = 1 ; cible 0,7) en partant de w = 0,42.\n\n1. Prédisez le signe de e avant tout calcul.\n2. Faites deux pas à taux 0,1 et notez w après chacun.\n3. Décidez : quel taux garderiez-vous pour apprendre A et B ensemble, et quelle observation vous ferait revenir en arrière ?',
+      en: 'Rerun the loop on example B (x = 1, target 0.7) starting from w = 0.42.\n\n1. Predict the sign of e before any computation.\n2. Take two steps at rate 0.1 and record w after each.\n3. Decide: which rate would you keep to learn A and B together, and which observation would make you roll back?',
+    },
+    notes: {
+      fr: 'Réponses : e = +0,28 ; w passe à 0,448 puis 0,4732. Idée fausse attendue : « le modèle va atteindre 0,5 ET 0,7 » — faire constater que chaque pas sur B dégrade A (rappel du compromis w ≈ 0,54). Seuil de retour arrière raisonnable : l’erreur sur A dépasse 0,2. 8 à 10 minutes en binôme, calculatrice autorisée.',
+      en: 'Answers: e = +0.28; w moves to 0.448 then 0.4732. Expected misconception: “the model will reach both 0.5 AND 0.7” — have them observe that every step on B degrades A (callback to the compromise w ≈ 0.54). A reasonable rollback threshold: error on A exceeding 0.2. Eight to ten minutes in pairs, calculators allowed.',
+    },
+  },
 };
 
 assets['intermediate-11'] = {

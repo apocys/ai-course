@@ -36,31 +36,31 @@ Before class, the instructor runs the worked case and lab, prints the exercise p
 
 ### 1. An example and a target
 
-An example shows an input and the expected answer. For “the sky is…”, the target may be “blue”. A target is not a magic rule; it provides a comparison signal.
+An example replaces the rule with a signal: an input plus the expected answer. For “the sky is…”, the target “blue” explains nothing — it gives a point of comparison. Our toy model keeps only the numbers: input x = 2, target y = 1.
 
 ### 2. The prediction
 
-The model uses its current parameters to propose an answer. Early predictions may be wrong because its settings do not yet capture the pattern.
+The model applies whatever its current setting is: p = w × x. With w = 0.4 and x = 2 it proposes p = 0.8. That 0.8 is neither good nor bad in itself: it is the raw material for the comparison with the target 1.
 
 ### 3. Measure the error
 
-A loss function turns the gap between prediction and target into a number. A smaller loss means a better prediction here, not a guarantee of general truth.
+The error turns the verdict into a signed number: e = 1 − 0.8 = +0.20, so predict higher. A prediction of 1.3 would give e = −0.30: predict lower. The sign gives the direction, the magnitude gives the size of the move.
 
 > **Working formula:** `error = target − prediction`
 
 ### 4. Adjust one parameter
 
-A parameter is a learned numerical setting. We move it slightly in a direction that reduces error. The step must remain small enough to learn without overshooting.
+The update sizes the step with the learning rate: w ← 0.4 + 0.1 × 0.20 = 0.42. The new prediction 0.84 moves toward the target 1 without reaching it: each example pulls the setting a little, none dictates it.
 
 > **Working formula:** `new weight = old weight + learning rate × error`
 
 ### 5. Repeat across many examples
 
-One example is not enough. Pre-training repeats the loop across huge collections, using varied batches so parameters capture reusable regularities.
+Pre-training repeats the loop over millions of varied examples, served in batches. Pulled in turn toward 0.5 and toward 0.7, w settles near a compromise (≈ 0.54) that lowers the average error — no example is perfect, all are approximated.
 
 ### 6. Training ≠ conversation
 
-During a conversation, the model applies already learned parameters. Chat context affects the current answer but normally does not rewrite model weights.
+They are two distinct regimes. During training, w changes: 0.4 → 0.42. During a conversation, w is frozen; only the contents of the context window vary. Your correction lives in the context, not in the weights.
 
 ### Running the worked case
 
@@ -79,9 +79,9 @@ Do not reveal the result at once. Ask learners to predict the next operation, it
 
 | # | Observable misconception | Grounded correction | Probe |
 |---|---|---|---|
-| 1 | “An example and a target guarantees the outcome without assumptions or measurement.” | An example shows an input and the expected answer. For “the sky is…”, the target may be “blue”. A target is not a magic rule; it provides a comparison signal. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 2 | “The prediction guarantees the outcome without assumptions or measurement.” | The model uses its current parameters to propose an answer. Early predictions may be wrong because its settings do not yet capture the pattern. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 3 | “Measure the error guarantees the outcome without assumptions or measurement.” | A loss function turns the gap between prediction and target into a number. A smaller loss means a better prediction here, not a guarantee of general truth. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 1 | “An example and a target guarantees the outcome without assumptions or measurement.” | An example replaces the rule with a signal: an input plus the expected answer. For “the sky is…”, the target “blue” explains nothing — it gives a point of comparison. Our toy model keeps only the numbers: input x = 2, target y = 1. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “The prediction guarantees the outcome without assumptions or measurement.” | The model applies whatever its current setting is: p = w × x. With w = 0.4 and x = 2 it proposes p = 0.8. That 0.8 is neither good nor bad in itself: it is the raw material for the comparison with the target 1. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “Measure the error guarantees the outcome without assumptions or measurement.” | The error turns the verdict into a signed number: e = 1 − 0.8 = +0.20, so predict higher. A prediction of 1.3 would give e = −0.30: predict lower. The sign gives the direction, the magnitude gives the size of the move. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
 > **Boundary to maintain:** This one-weight loop is a teaching model. Real models have many parameters, gradients, and optimizers.
 
@@ -123,7 +123,7 @@ Follow-up closes only when the new artifact shows the causal chain, check, and b
 
 ## Sources and evidence boundary
 
-- Vaswani et al., Attention Is All You Need (2017).
+- Rumelhart, Hinton & Williams, “Learning representations by back-propagating errors”, Nature (1986).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.
