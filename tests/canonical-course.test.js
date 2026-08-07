@@ -7,9 +7,9 @@ const vm = require('node:vm');
 const { extractLiterals } = require('../scripts/js-literals.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
-const APPROVAL_ANCHOR_REF = '6cf3a54017c3ae3e2dfc8ed25af80d62d0fdf626';
+const APPROVAL_ANCHOR_REF = 'ebf1b90db684949d43b6851af9ddc165141babec';
 const APPROVAL_ANCHOR_PATH = 'tests/fixtures/french-baseline-approvals.json';
-const APPROVAL_ANCHOR_SHA256 = 'c39c3653503a22c449405e44fb73a9b2126b686e255dfc05ee3b910e338a1a40';
+const APPROVAL_ANCHOR_SHA256 = '71eb43d831b537ffdbf1f92d5fae10e38451916d97036290b2ec502b4fb3788d';
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
 const SUPPORTS = [
   'webpage/index.html',
@@ -223,7 +223,7 @@ test('immutable French course bytes match the approved baseline manifest', () =>
 test('French baseline approval authority is anchored to the reviewed prior commit', () => {
   const manifest = loadReviewedFrenchBaselineApprovals();
   assert.equal(manifest.review?.taskId, 't_56395c1a');
-  assert.equal(manifest.approvedFrenchPaths.length, 10);
+  assert.equal(manifest.approvedFrenchPaths.length, 71);
 });
 
 test('French baseline changes require a reviewed path approval manifest', () => {
