@@ -7,7 +7,7 @@ Résolvez la variante du cas guidé : Ajoutez un sixième token à la séquence 
 - A. La phrase « Maya lit un livre » devient cinq tokens. Le lot utilise les quatre premiers comme entrées et les quatre derniers comme cibles. Si le modèle donne 0,25 à la bonne cible, la perte de cette position vaut −log(0,25) ≈ 1,386.
 - B. Cinq tokens produisent quatre paires de prochain token; six tokens en produisent cinq. Le lot gagne une position supervisée et une étape de calcul, mais la qualité dépend encore du filtrage, de la diversité et de nombreuses mises à jour.
 - C. Un pipeline pédagogique omet le stockage distribué, la sécurité, les politiques de données et de nombreux contrôles de qualité indispensables en production.
-- D. Le tokenizer transforme le texte en identifiants. La séquence « un chat dort » devient une suite de tokens dont les frontières ne correspondent pas toujours aux mots.
+- D. Le tokenizer apprend un vocabulaire de sous-mots. « Maya lit un livre » devient 5 tokens pour 4 mots : [Maya][ lit][ un][ liv][re] — « livre » est coupé en deux, les frontières ne suivent pas les mots.
 
 **Réponse: B.** Cinq tokens produisent quatre paires de prochain token; six tokens en produisent cinq. Le lot gagne une position supervisée et une étape de calcul, mais la qualité dépend encore du filtrage, de la diversité et de nombreuses mises à jour. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.
 

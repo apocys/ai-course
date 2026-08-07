@@ -18,7 +18,7 @@ Reproduce and annotate the chain `targets = tokens shifted left by one`. Append 
 
 **Solved variant:** Five tokens produce four next-token pairs; six tokens produce five. The batch gains one supervised position and one computation step, but quality still depends on filtering, diversity, and many updates.
 
-Raw data contains duplicates, secrets, spam, and uneven quality. Filtering, deduplication, licensing, and provenance are design steps, not late cleanup. The tokenizer turns text into IDs. “A cat sleeps” becomes a token sequence whose boundaries do not always match words. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
+Filtering is a design stage at the head of the pipeline: fingerprint deduplication, secret detection, licensing and provenance rules. The article repeated 3,000 times must count once — before a single gradient is spent on it. The tokenizer learns a subword vocabulary. “Maya reads a book” becomes 5 tokens for 4 words: [Maya][ reads][ a][ bo][ok] — “book” is split in two; boundaries do not follow words. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.
 
 </details>
 
@@ -43,7 +43,7 @@ A colleague claims: « Build inputs and targets proves the system will be accura
 
 <details><summary>Reasoned solution</summary>
 
-For sequence [A,B,C,D], input is [A,B,C] and target [B,C,D]. Each position learns to predict the next token without seeing the future. Several sequences are grouped into a batch. Padding, masks, and sequence length affect useful computation and memory. A teaching pipeline omits distributed storage, security, data policies, and many production quality controls.
+Shifting by one token manufactures supervision for free: for [A,B,C,D], input [A,B,C], target [B,C,D]. Each position predicts the next token without seeing the future; a sequence of L tokens yields L−1 training positions. You align on the longest: T = 9; the short one gets 5 padded positions and a mask marks the emptiness. The mean loss divides by the 13 real positions, never by the 18 cells of the rectangle. A teaching pipeline omits distributed storage, security, data policies, and many production quality controls.
 
 The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.
 
@@ -66,7 +66,7 @@ You must reproduce the worked case ““Maya reads a book” becomes five token
 
 <details><summary>Elements of a strong solution</summary>
 
-Logits score possible tokens. Softmax produces probabilities; loss penalizes low probability on the target. Gradients distribute correction across parameters. Pre-training produces a base model. Instruction tuning and alignment then change behavior. A separate evaluation set measures capability without training contamination. Established mechanisms; numerical simplifications are pedagogical.
+Softmax turns scores into probabilities, then the loss takes −log p(target): p = 0.25 → 1.386; p = 0.50 → 0.693; p = 0.01 → 4.605. Gradients then redistribute that surprise across every parameter that contributed to it. The pipeline ends in three branches: the base model; instruction tuning and alignment, which change behavior; and an evaluation set kept strictly separate from the corpus. That separation is decided at filtering time, not on test day. Established mechanisms; numerical simplifications are pedagogical.
 
 A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.
 
@@ -94,35 +94,35 @@ Review the packet as if another group had to reproduce it without speaking to yo
 
 ### 1. Collect without accepting everything
 
-Raw data contains duplicates, secrets, spam, and uneven quality. Filtering, deduplication, licensing, and provenance are design steps, not late cleanup.
+Filtering is a design stage at the head of the pipeline: fingerprint deduplication, secret detection, licensing and provenance rules. The article repeated 3,000 times must count once — before a single gradient is spent on it.
 
 ### 2. Tokenize
 
-The tokenizer turns text into IDs. “A cat sleeps” becomes a token sequence whose boundaries do not always match words.
+The tokenizer learns a subword vocabulary. “Maya reads a book” becomes 5 tokens for 4 words: [Maya][ reads][ a][ bo][ok] — “book” is split in two; boundaries do not follow words.
 
 ### 3. Build inputs and targets
 
-For sequence [A,B,C,D], input is [A,B,C] and target [B,C,D]. Each position learns to predict the next token without seeing the future.
+Shifting by one token manufactures supervision for free: for [A,B,C,D], input [A,B,C], target [B,C,D]. Each position predicts the next token without seeing the future; a sequence of L tokens yields L−1 training positions.
 
 > **Working formula:** `targets = tokens shifted left by one`
 
 ### 4. Form batches
 
-Several sequences are grouped into a batch. Padding, masks, and sequence length affect useful computation and memory.
+You align on the longest: T = 9; the short one gets 5 padded positions and a mask marks the emptiness. The mean loss divides by the 13 real positions, never by the 18 cells of the rectangle.
 
 ### 5. Loss and update
 
-Logits score possible tokens. Softmax produces probabilities; loss penalizes low probability on the target. Gradients distribute correction across parameters.
+Softmax turns scores into probabilities, then the loss takes −log p(target): p = 0.25 → 1.386; p = 0.50 → 0.693; p = 0.01 → 4.605. Gradients then redistribute that surprise across every parameter that contributed to it.
 
 > **Working formula:** `loss = −log p(target token)`
 
 ### 6. Base model and later stages
 
-Pre-training produces a base model. Instruction tuning and alignment then change behavior. A separate evaluation set measures capability without training contamination.
+The pipeline ends in three branches: the base model; instruction tuning and alignment, which change behavior; and an evaluation set kept strictly separate from the corpus. That separation is decided at filtering time, not on test day.
 
 ## Sources and evidence boundary
 
-- Vaswani et al., Attention Is All You Need (2017).
+- Raffel et al., “Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer” (T5/C4 corpus curation), JMLR (2020).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

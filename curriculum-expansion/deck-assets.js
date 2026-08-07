@@ -387,12 +387,12 @@ assets['beginner-11'] = {
 
 assets['intermediate-11'] = {
   "diagram": {
-    "fr": "TEXTE BRUT  « Maya lit un livre »\n      │\n      ▼\n┌─────────────────┐  doublons, secrets, spam, licence, provenance\n│  filtrage       │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  → [7412, 611, 145, 2380, 91]   5 tokens / 4 mots\n│  tokenisation   │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  entrée [7412,  611, 145, 2380]\n│  décalage de 1  │  cible  [ 611,  145, 2380,  91]\n└────────┬────────┘\n         ▼\n┌─────────────────┐  B = 2, T = 4, padding + masque\n│  formation lot  │\n└────────┬────────┘\n         ▼\n logits (B,T,V) → softmax → perte = −log p(cible) → gradients → mise à jour\n         │\n         ▼\n MODÈLE DE BASE ──▶ instruction tuning ──▶ alignement   │  éval. SÉPARÉE",
-    "en": "RAW TEXT  “Maya reads a book”\n      │\n      ▼\n┌─────────────────┐  duplicates, secrets, spam, licence, provenance\n│  filtering      │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  → [7412, 611, 145, 2380, 91]   5 tokens / 4 words\n│  tokenization   │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  input  [7412,  611, 145, 2380]\n│  shift by one   │  target [ 611,  145, 2380,  91]\n└────────┬────────┘\n         ▼\n┌─────────────────┐  B = 2, T = 4, padding + mask\n│  batching       │\n└────────┬────────┘\n         ▼\n logits (B,T,V) → softmax → loss = −log p(target) → gradients → update\n         │\n         ▼\n BASE MODEL ──▶ instruction tuning ──▶ alignment      │  SEPARATE eval"
+    "fr": "TEXTE BRUT  « Maya lit un livre »\n      │\n      ▼\n┌─────────────────┐  doublons, secrets, spam, licence, provenance\n│  filtrage       │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  → [7412, 611, 145, 2380, 91]   5 tokens / 4 mots\n│  tokenisation   │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  entrée [7412,  611, 145, 2380]\n│  décalage de 1  │  cible  [ 611,  145, 2380,  91]\n└────────┬────────┘\n         ▼\n┌─────────────────┐  B = 2, T = 9 (max du lot), padding + masque\n│  formation lot  │\n└────────┬────────┘\n         ▼\n logits (B,T,V) → softmax → perte = −log p(cible) → gradients → mise à jour\n         │\n         ▼\n MODÈLE DE BASE ──▶ instruction tuning ──▶ alignement   │  éval. SÉPARÉE",
+    "en": "RAW TEXT  “Maya reads a book”\n      │\n      ▼\n┌─────────────────┐  duplicates, secrets, spam, licence, provenance\n│  filtering      │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  → [7412, 611, 145, 2380, 91]   5 tokens / 4 words\n│  tokenization   │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  input  [7412,  611, 145, 2380]\n│  shift by one   │  target [ 611,  145, 2380,  91]\n└────────┬────────┘\n         ▼\n┌─────────────────┐  B = 2, T = 9 (batch max), padding + mask\n│  batching       │\n└────────┬────────┘\n         ▼\n logits (B,T,V) → softmax → loss = −log p(target) → gradients → update\n         │\n         ▼\n BASE MODEL ──▶ instruction tuning ──▶ alignment      │  SEPARATE eval"
   },
   "trace": {
-    "fr": "« Maya lit un livre » → 5 tokens : [Maya][ lit][ un][ liv][re] = [7412,611,145,2380,91]\n\nentrée  = [7412,  611,  145, 2380]     (4 positions)\ncible   = [ 611,  145, 2380,   91]     (décalage gauche de 1)\n\nposition 3 : le modèle doit prédire le token 2380 (« liv »)\n  p(2380) = 0,25  →  perte = −log(0,25) = 1,386   ✅ finie, exploitable\n  si p(2380) = 0,50  →  perte = 0,693             ✅ deux fois moins pénalisée\n  si p(2380) = 0,01  →  perte = 4,605             ❌ le modèle est très surpris\n\nLOT : séquence A = 4 tokens, séquence B = 9 tokens → T = 9, 5 positions padées\n  perte moyenne SANS masque = somme / 18 positions   ❌ dilue avec du vide\n  perte moyenne AVEC masque = somme / 13 positions   ✅ seules les cibles réelles\n\nCONTRÔLE DE FORME : entrée (B=2, T=9) → logits (2, 9, V) → cibles (2, 9).\nUn décalage de 2 laisserait la dernière position sans cible : (2, 8) ≠ (2, 9) → refus.",
-    "en": "“Maya reads a book” → 5 tokens: [Maya][ reads][ a][ bo][ok] = [7412,611,145,2380,91]\n\ninput   = [7412,  611,  145, 2380]     (4 positions)\ntarget  = [ 611,  145, 2380,   91]     (shifted left by 1)\n\nposition 3: the model must predict token 2380 (“bo”)\n  p(2380) = 0.25  →  loss = −log(0.25) = 1.386   ✅ finite, usable\n  if p(2380) = 0.50  →  loss = 0.693             ✅ half the penalty\n  if p(2380) = 0.01  →  loss = 4.605             ❌ the model is very surprised\n\nBATCH: sequence A = 4 tokens, sequence B = 9 tokens → T = 9, 5 padded positions\n  mean loss WITHOUT mask = sum / 18 positions    ❌ diluted by emptiness\n  mean loss WITH mask    = sum / 13 positions    ✅ only real targets\n\nSHAPE CHECK: input (B=2, T=9) → logits (2, 9, V) → targets (2, 9).\nA shift of 2 would leave the last position targetless: (2, 8) ≠ (2, 9) → rejected."
+    "fr": "« Maya lit un livre » → 5 tokens : [Maya][ lit][ un][ liv][re] = [7412,611,145,2380,91]\n\nentrée  = [7412,  611,  145, 2380]     (4 positions)\ncible   = [ 611,  145, 2380,   91]     (décalage gauche de 1)\n\nposition 3 : le modèle doit prédire le token 2380 (« liv »)\n  p(2380) = 0,25  →  perte = −log(0,25) = 1,386   ✅ finie, exploitable\n  si p(2380) = 0,50  →  perte = 0,693             ✅ deux fois moins pénalisée\n  si p(2380) = 0,01  →  perte = 4,605             ❌ le modèle est très surpris\n\nLOT : séquence A = 4 positions (nos 5 tokens décalés), séquence B = 9 positions\n      → T = 9, 5 positions padées\n  perte moyenne SANS masque = somme / 18 positions   ❌ dilue avec du vide\n  perte moyenne AVEC masque = somme / 13 positions   ✅ seules les cibles réelles\n\nCONTRÔLE DE FORME : entrée (B=2, T=9) → logits (2, 9, V) → cibles (2, 9).\nUn décalage de 2 laisserait la dernière position sans cible : (2, 8) ≠ (2, 9) → refus.",
+    "en": "“Maya reads a book” → 5 tokens: [Maya][ reads][ a][ bo][ok] = [7412,611,145,2380,91]\n\ninput   = [7412,  611,  145, 2380]     (4 positions)\ntarget  = [ 611,  145, 2380,   91]     (shifted left by 1)\n\nposition 3: the model must predict token 2380 (“bo”)\n  p(2380) = 0.25  →  loss = −log(0.25) = 1.386   ✅ finite, usable\n  if p(2380) = 0.50  →  loss = 0.693             ✅ half the penalty\n  if p(2380) = 0.01  →  loss = 4.605             ❌ the model is very surprised\n\nBATCH: sequence A = 4 positions (our 5 tokens, shifted), sequence B = 9 positions\n       → T = 9, 5 padded positions\n  mean loss WITHOUT mask = sum / 18 positions    ❌ diluted by emptiness\n  mean loss WITH mask    = sum / 13 positions    ✅ only real targets\n\nSHAPE CHECK: input (B=2, T=9) → logits (2, 9, V) → targets (2, 9).\nA shift of 2 would leave the last position targetless: (2, 8) ≠ (2, 9) → rejected."
   },
   "table": {
     "title": {
@@ -472,8 +472,8 @@ assets['intermediate-11'] = {
       "en": "For [A,B,C,D], write input and target using the shift-left-by-one rule. Then apply a shift of 2: which position loses its target, and why does the shape check fail?"
     },
     {
-      "fr": "Un lot contient une séquence de 4 tokens et une de 9. Donnez T, le nombre de positions padées, et dites ce que devient la perte moyenne si le masque n’exclut pas ces positions.",
-      "en": "A batch holds one 4-token and one 9-token sequence. Give T, the number of padded positions, and say what happens to the mean loss if the mask does not exclude them."
+      "fr": "Un lot contient une séquence de 4 positions et une de 9. Donnez T, le nombre de positions padées, et dites ce que devient la perte moyenne si le masque n’exclut pas ces positions.",
+      "en": "A batch holds one 4-position and one 9-position sequence. Give T, the number of padded positions, and say what happens to the mean loss if the mask does not exclude them."
     },
     {
       "fr": "p(cible) = 0,25 donne une perte de 1,386. Recalculez pour 0,50 puis pour 0,01, et dites de combien la pénalité augmente entre 0,25 et 0,01.",
@@ -531,7 +531,101 @@ assets['intermediate-11'] = {
       "fr": "Poser la question du benchmark contaminé comme un cas d’arbitrage, pas comme une définition : « votre modèle passe de 61 à 89 % — quelle vérification faites-vous en premier ? » Laisser le débat courir.",
       "en": "Pose the contaminated benchmark as a judgment call, not a definition: “your model jumps from 61 to 89% — what do you check first?” Let the debate run."
     }
-  ]
+  ],
+  problemNotes: [
+    {
+      fr: 'Projeter l’échantillon brut 60 secondes en silence avant toute consigne, puis demander : « qu’est-ce qui vous inquiète ici ? ». Attendu : spam et doublons ; la clé d’API passe souvent inaperçue — la pointer en dernier, c’est le vrai danger.',
+      en: 'Project the raw sample for sixty silent seconds before any instruction, then ask: “what worries you here?”. Expected: spam and duplicates; the API key usually goes unnoticed — point it out last, it is the real danger.',
+    },
+    {
+      fr: 'Écrire au tableau « le modèle lit des lettres ? des mots ? » et faire voter. La majorité vote « mots » — parfait : le beat suivant montre que la vraie réponse est « ni l’un ni l’autre ».',
+      en: 'Write “does the model read letters? words?” on the board and take a vote. The majority votes “words” — perfect: the next beat shows the real answer is “neither”.',
+    },
+    {
+      fr: 'Demander : « qui a étiqueté le web ? ». Laisser le silence durer, puis faire émerger que le texte s’étiquette lui-même par décalage. C’est le déclic central de la session — y consacrer trois pleines minutes.',
+      en: 'Ask: “who labeled the web?”. Let the silence stretch, then draw out that text labels itself by shifting. This is the session’s central click — give it three full minutes.',
+    },
+    {
+      fr: 'Faire estimer : « deux séquences, 4 et 9 positions — combien de cases GPU ? ». Les réponses 13 et 18 coexistent toujours ; garder les deux au tableau, le beat tranche entre elles.',
+      en: 'Ask for an estimate: “two sequences, 4 and 9 positions — how many GPU cells?”. The answers 13 and 18 always coexist; keep both on the board, the beat decides between them.',
+    },
+    {
+      fr: 'Question d’accroche : « le modèle met 1 % sur la bonne réponse — amende légère ou lourde ? ». Faire justifier la réponse avant de montrer la courbe en −log ; les intuitions linéaires vont se faire surprendre.',
+      en: 'Hook question: “the model puts 1% on the right answer — light fine or heavy fine?”. Have them justify before showing the −log curve; linear intuitions are about to be surprised.',
+    },
+    {
+      fr: 'Annoncer un faux triomphe : « notre modèle passe de 61 à 89 % ! ». Laisser la fête retomber quand quelqu’un demande d’où viennent les questions du test — si personne ne le demande, c’est le vrai diagnostic de la salle.',
+      en: 'Announce a fake triumph: “our model jumps from 61 to 89%!”. Let the celebration deflate when someone asks where the test questions came from — if nobody asks, that is the room’s real diagnostic.',
+    },
+  ],
+  checkAnswers: [
+    {
+      fr: 'Réponse : les 3 000 copies tirent les poids vers la restitution par cœur et peuvent fuiter à l’inférence ; au filtrage, le retrait coûte une comparaison d’empreintes, après l’entraînement il faudrait ré-entraîner. Erreur attendue : « le modèle fera la moyenne tout seul ». Renvoyer à l’erreur fréquente 1.',
+      en: 'Answer: the 3,000 copies pull the weights toward verbatim recall and can leak at inference; at filtering, removal costs one fingerprint comparison, after training it would cost a retraining run. Expected wrong answer: “the model will average it out by itself”. Point back to common error 1.',
+    },
+    {
+      fr: 'Réponse : « livre » → [ liv][re]. Le coût — mémoire, calcul, facturation — se compte en tokens : +25 % sur cette phrase. Erreur attendue : désigner « Maya » parce qu’un prénom « semble rare » ; faire vérifier dans la trace, Maya tient en un token.',
+      en: 'Answer: “book” → [ bo][ok]. Cost — memory, compute, billing — is counted in tokens: +25% on this sentence. Expected wrong answer: picking “Maya” because a name “seems rare”; have them check the trace, Maya fits in one token.',
+    },
+    {
+      fr: 'Réponse : entrée [A,B,C], cible [B,C,D] ; avec un décalage de 2, D n’a plus de cible et les formes (2,8) ≠ (2,9) font refuser le lot. Erreur attendue : « on remplit la cible avec du PAD » — montrer qu’un PAD-cible entrerait dans la perte et la fausserait.',
+      en: 'Answer: input [A,B,C], target [B,C,D]; with a shift of 2, D loses its target and shapes (2,8) ≠ (2,9) reject the batch. Expected wrong answer: “fill the target with PAD” — show that a PAD target would enter the loss and corrupt it.',
+    },
+    {
+      fr: 'Réponse : T = 9 et 5 positions padées ; sans masque, la moyenne se divise par 18 et baisse artificiellement — c’est l’erreur fréquente 2. Erreur attendue : T = 13, en additionnant les longueurs au lieu de prendre le maximum.',
+      en: 'Answer: T = 9 and 5 padded positions; without the mask the mean divides by 18 and drops artificially — that is common error 2. Expected wrong answer: T = 13, adding the lengths instead of taking the maximum.',
+    },
+    {
+      fr: 'Réponse : 0,693 pour p = 0,50 et 4,605 pour p = 0,01 ; de 0,25 à 0,01 la pénalité monte de 1,386 à 4,605, soit +3,22. Erreur attendue : raisonner linéairement (« ×25 de probabilité en moins = ×25 de perte ») — la courbe est logarithmique.',
+      en: 'Answer: 0.693 for p = 0.50 and 4.605 for p = 0.01; from 0.25 to 0.01 the penalty climbs from 1.386 to 4.605, i.e. +3.22. Expected wrong answer: linear reasoning (“25× less probability = 25× more loss”) — the curve is logarithmic.',
+    },
+    {
+      fr: 'Réponse : le score du benchmark mesure désormais la mémoire, pas la capacité ; le blocage appartient au filtrage — empreintes croisées corpus/évaluation — tout en haut du schéma. Erreur attendue : « on retire la question après coup » ; le reste du jeu demeure suspect.',
+      en: 'Answer: the benchmark score now measures memory, not capability; the block belongs at filtering — cross-fingerprinting corpus against evaluation — at the very top of the diagram. Expected wrong answer: “remove the question afterwards”; the rest of the set stays suspect.',
+    },
+  ],
+  conceptVisuals: {
+    0: {
+      body: {
+        fr: 'corpus brut : 100 000 documents      (proportions illustratives)\n   │  déduplication       − 24 000   (le même article ×3 000…)\n   ▼\n 76 000\n   │  secrets, licences   −  1 500\n   ▼\n 74 500\n   │  qualité, spam       − 14 500\n   ▼\ncorpus d’entraînement : 60 000 documents\n\nun document retiré ici = zéro gradient dépensé dessus',
+        en: 'raw corpus: 100,000 documents        (illustrative proportions)\n   │  deduplication       − 24,000   (the same article ×3,000…)\n   ▼\n 76,000\n   │  secrets, licensing  −  1,500\n   ▼\n 74,500\n   │  quality, spam       − 14,500\n   ▼\ntraining corpus: 60,000 documents\n\na document removed here = zero gradients ever spent on it',
+      },
+      note: {
+        fr: 'Faire estimer la part rejetée avant de dévoiler les nombres — la salle sous-estime presque toujours. Préciser que les proportions sont illustratives ; l’ordre des étages, lui, est réel : on retire le moins cher à détecter d’abord.',
+        en: 'Have the room estimate the rejected share before revealing the numbers — it is almost always underestimated. State that proportions are illustrative; the stage order is real: cheapest-to-detect is removed first.',
+      },
+    },
+    3: {
+      body: {
+        fr: 'T = 9 (longueur max du lot)\n\nséq. A   [7412][ 611][ 145][2380][ PAD][ PAD][ PAD][ PAD][ PAD]\nséq. B   [ ...][ ...][ ...][ ...][ ...][ ...][ ...][ ...][ ...]\nmasque A [   1][   1][   1][   1][   0][   0][   0][   0][   0]\n\npositions réelles = 4 + 9 = 13     cases du rectangle = 18\nperte moyenne = somme des pertes ÷ 13   (jamais ÷ 18)',
+        en: 'T = 9 (batch max length)\n\nseq. A   [7412][ 611][ 145][2380][ PAD][ PAD][ PAD][ PAD][ PAD]\nseq. B   [ ...][ ...][ ...][ ...][ ...][ ...][ ...][ ...][ ...]\nmask A   [   1][   1][   1][   1][   0][   0][   0][   0][   0]\n\nreal positions = 4 + 9 = 13        rectangle cells = 18\nmean loss = sum of losses ÷ 13     (never ÷ 18)',
+      },
+      note: {
+        fr: 'Faire surligner les cinq cases PAD et écrire « 0 » dessus à la main. Demander ensuite : « que vaut la moyenne si on divise quand même par 18 ? » — plus basse, sans aucun progrès. Le masque devient une évidence.',
+        en: 'Have them highlight the five PAD cells and hand-write “0” on each. Then ask: “what does the mean become if we still divide by 18?” — lower, with zero progress. The mask becomes self-evident.',
+      },
+    },
+    4: {
+      body: {
+        fr: 'perte = −log p(cible)\n\n4,6 ┤ ●  p = 0,01   « sûr et faux » coûte très cher\n    │\n    │\n1,4 ┤          ●  p = 0,25\n0,7 ┤               ●  p = 0,50\n0,0 ┤─────────────────────────● p = 1,00\n    └─────────────────────────────▶ p(cible)',
+        en: 'loss = −log p(target)\n\n4.6 ┤ ●  p = 0.01   “confident and wrong” is very expensive\n    │\n    │\n1.4 ┤          ●  p = 0.25\n0.7 ┤               ●  p = 0.50\n0.0 ┤─────────────────────────● p = 1.00\n    └─────────────────────────────▶ p(target)',
+      },
+      note: {
+        fr: 'Faire lire la courbe de droite à gauche : « pour diviser la perte par deux, il faut passer de 0,25 à 0,50 — mais de 0,01 à 0,25, on gagne 3,2 ». Les premiers pas d’un modèle rapportent énormément ; les derniers points de perte sont les plus chers.',
+        en: 'Read the curve right to left: “halving the loss means going from 0.25 to 0.50 — but from 0.01 to 0.25 you gain 3.2”. A model’s first steps pay off enormously; the last points of loss are the most expensive.',
+      },
+    },
+  },
+  transfer: {
+    body: {
+      fr: 'Votre équipe reçoit 10 000 documents d’un nouveau domaine : des notices médicales.\n\n1. Choisissez UNE étape du schéma à durcir en premier et justifiez par un risque concret.\n2. Le tokenizer actuel coupe « paracétamol » en 4 tokens : chiffrez l’effet sur le coût d’une notice de 200 mots.\n3. Donnez le test qui vous ferait revenir en arrière avant d’entraîner.',
+      en: 'Your team receives 10,000 documents from a new domain: medication leaflets.\n\n1. Pick ONE pipeline stage to harden first and justify it with a concrete risk.\n2. The current tokenizer splits “paracetamol” into 4 tokens: quantify the effect on the cost of a 200-word leaflet.\n3. State the test that would make you roll back before training.',
+    },
+    notes: {
+      fr: 'Attendus : (1) filtrage — données personnelles et secret médical, le retrait tardif est impossible ; (2) 200 mots dépassent largement 250 tokens si le jargon se fragmente : +25 à +100 % selon la densité — accepter tout chiffrage argumenté ; (3) un rappel mesurable : taux de duplication, fuite d’identifiants, couverture du vocabulaire sur un échantillon. Idée fausse à récolter : « on durcit l’évaluation d’abord » — sans corpus propre, l’évaluation mesure du bruit. 10 minutes, groupes de trois.',
+      en: 'Expected: (1) filtering — personal data and medical confidentiality, late removal is impossible; (2) 200 words far exceed 250 tokens once jargon fragments: +25 to +100% depending on density — accept any argued figure; (3) a measurable recall: duplication rate, identifier leakage, vocabulary coverage on a sample. Misconception to harvest: “harden evaluation first” — without a clean corpus, evaluation measures noise. Ten minutes, groups of three.',
+    },
+  },
 };
 
 assets['advanced-11'] = {

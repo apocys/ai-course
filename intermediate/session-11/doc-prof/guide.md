@@ -36,31 +36,31 @@ Avant la séance, le formateur exécute lui-même le cas guidé et le laboratoir
 
 ### 1. Collecter sans tout accepter
 
-Les données brutes contiennent doublons, secrets, spam et contenu de qualité variable. Le filtrage, la déduplication, la licence et la provenance sont des étapes de conception, pas du ménage tardif.
+Le filtrage est une étape de conception en tête de chaîne : déduplication par empreintes, détection de secrets, règles de licence et de provenance. L’article répété 3 000 fois ne doit compter qu’une fois — avant qu’un seul gradient ne soit dépensé dessus.
 
 ### 2. Tokeniser
 
-Le tokenizer transforme le texte en identifiants. La séquence « un chat dort » devient une suite de tokens dont les frontières ne correspondent pas toujours aux mots.
+Le tokenizer apprend un vocabulaire de sous-mots. « Maya lit un livre » devient 5 tokens pour 4 mots : [Maya][ lit][ un][ liv][re] — « livre » est coupé en deux, les frontières ne suivent pas les mots.
 
 ### 3. Construire entrées et cibles
 
-Pour une séquence [A,B,C,D], l’entrée est [A,B,C] et la cible [B,C,D]. Chaque position apprend à prédire le token suivant sans regarder le futur.
+Le décalage d’un token fabrique la supervision gratuitement : pour [A,B,C,D], entrée [A,B,C], cible [B,C,D]. Chaque position prédit le token suivant sans voir le futur ; une séquence de L tokens fournit L−1 positions d’entraînement.
 
 > **Formule de travail:** `targets = tokens shifted left by one`
 
 ### 4. Former des lots
 
-Plusieurs séquences sont regroupées dans un lot. Le padding, les masques et la longueur de séquence influencent le calcul utile et la mémoire consommée.
+On aligne sur la plus longue : T = 9 ; la courte reçoit 5 positions de padding et un masque marque le vide. La perte moyenne se divise par les 13 positions réelles, jamais par les 18 cases du rectangle.
 
 ### 5. Perte et mise à jour
 
-Les logits donnent un score par token possible. La softmax produit des probabilités; la perte pénalise la faible probabilité de la cible. Les gradients répartissent la correction entre les paramètres.
+La softmax transforme les scores en probabilités, puis la perte prend −log p(cible) : p = 0,25 → 1,386 ; p = 0,50 → 0,693 ; p = 0,01 → 4,605. Les gradients redistribuent ensuite cette surprise sur tous les paramètres qui y ont contribué.
 
 > **Formule de travail:** `loss = −log p(target token)`
 
 ### 6. Modèle de base et étapes suivantes
 
-La pré-formation produit un modèle de base. L’instruction tuning et l’alignement modifient ensuite son comportement. Un jeu d’évaluation séparé mesure les capacités sans contaminer l’entraînement.
+La chaîne se termine en trois branches : le modèle de base ; l’instruction tuning et l’alignement, qui modifient le comportement ; et un jeu d’évaluation strictement séparé du corpus. Cette séparation se décide au filtrage, pas le jour du test.
 
 ### Conduite du cas guidé
 
@@ -79,9 +79,9 @@ Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opérati
 
 | # | Idée fausse observable | Correction ancrée | Relance |
 |---|---|---|---|
-| 1 | « Collecter sans tout accepter suffit à garantir le résultat, sans hypothèse ni mesure. » | Les données brutes contiennent doublons, secrets, spam et contenu de qualité variable. Le filtrage, la déduplication, la licence et la provenance sont des étapes de conception, pas du ménage tardif. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
-| 2 | « Tokeniser suffit à garantir le résultat, sans hypothèse ni mesure. » | Le tokenizer transforme le texte en identifiants. La séquence « un chat dort » devient une suite de tokens dont les frontières ne correspondent pas toujours aux mots. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
-| 3 | « Construire entrées et cibles suffit à garantir le résultat, sans hypothèse ni mesure. » | Pour une séquence [A,B,C,D], l’entrée est [A,B,C] et la cible [B,C,D]. Chaque position apprend à prédire le token suivant sans regarder le futur. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 1 | « Collecter sans tout accepter suffit à garantir le résultat, sans hypothèse ni mesure. » | Le filtrage est une étape de conception en tête de chaîne : déduplication par empreintes, détection de secrets, règles de licence et de provenance. L’article répété 3 000 fois ne doit compter qu’une fois — avant qu’un seul gradient ne soit dépensé dessus. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 2 | « Tokeniser suffit à garantir le résultat, sans hypothèse ni mesure. » | Le tokenizer apprend un vocabulaire de sous-mots. « Maya lit un livre » devient 5 tokens pour 4 mots : [Maya][ lit][ un][ liv][re] — « livre » est coupé en deux, les frontières ne suivent pas les mots. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
+| 3 | « Construire entrées et cibles suffit à garantir le résultat, sans hypothèse ni mesure. » | Le décalage d’un token fabrique la supervision gratuitement : pour [A,B,C,D], entrée [A,B,C], cible [B,C,D]. Chaque position prédit le token suivant sans voir le futur ; une séquence de L tokens fournit L−1 positions d’entraînement. | Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité. |
 
 > **Frontière à maintenir:** Un pipeline pédagogique omet le stockage distribué, la sécurité, les politiques de données et de nombreux contrôles de qualité indispensables en production.
 
@@ -123,7 +123,7 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 
 ## Sources et frontière de preuve
 
-- Vaswani et al., Attention Is All You Need (2017).
+- Raffel et al., “Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer” (T5/C4 corpus curation), JMLR (2020).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
 > **Portée:** Mécanismes établis; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.

@@ -36,31 +36,31 @@ Before class, the instructor runs the worked case and lab, prints the exercise p
 
 ### 1. Collect without accepting everything
 
-Raw data contains duplicates, secrets, spam, and uneven quality. Filtering, deduplication, licensing, and provenance are design steps, not late cleanup.
+Filtering is a design stage at the head of the pipeline: fingerprint deduplication, secret detection, licensing and provenance rules. The article repeated 3,000 times must count once — before a single gradient is spent on it.
 
 ### 2. Tokenize
 
-The tokenizer turns text into IDs. “A cat sleeps” becomes a token sequence whose boundaries do not always match words.
+The tokenizer learns a subword vocabulary. “Maya reads a book” becomes 5 tokens for 4 words: [Maya][ reads][ a][ bo][ok] — “book” is split in two; boundaries do not follow words.
 
 ### 3. Build inputs and targets
 
-For sequence [A,B,C,D], input is [A,B,C] and target [B,C,D]. Each position learns to predict the next token without seeing the future.
+Shifting by one token manufactures supervision for free: for [A,B,C,D], input [A,B,C], target [B,C,D]. Each position predicts the next token without seeing the future; a sequence of L tokens yields L−1 training positions.
 
 > **Working formula:** `targets = tokens shifted left by one`
 
 ### 4. Form batches
 
-Several sequences are grouped into a batch. Padding, masks, and sequence length affect useful computation and memory.
+You align on the longest: T = 9; the short one gets 5 padded positions and a mask marks the emptiness. The mean loss divides by the 13 real positions, never by the 18 cells of the rectangle.
 
 ### 5. Loss and update
 
-Logits score possible tokens. Softmax produces probabilities; loss penalizes low probability on the target. Gradients distribute correction across parameters.
+Softmax turns scores into probabilities, then the loss takes −log p(target): p = 0.25 → 1.386; p = 0.50 → 0.693; p = 0.01 → 4.605. Gradients then redistribute that surprise across every parameter that contributed to it.
 
 > **Working formula:** `loss = −log p(target token)`
 
 ### 6. Base model and later stages
 
-Pre-training produces a base model. Instruction tuning and alignment then change behavior. A separate evaluation set measures capability without training contamination.
+The pipeline ends in three branches: the base model; instruction tuning and alignment, which change behavior; and an evaluation set kept strictly separate from the corpus. That separation is decided at filtering time, not on test day.
 
 ### Running the worked case
 
@@ -79,9 +79,9 @@ Do not reveal the result at once. Ask learners to predict the next operation, it
 
 | # | Observable misconception | Grounded correction | Probe |
 |---|---|---|---|
-| 1 | “Collect without accepting everything guarantees the outcome without assumptions or measurement.” | Raw data contains duplicates, secrets, spam, and uneven quality. Filtering, deduplication, licensing, and provenance are design steps, not late cleanup. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 2 | “Tokenize guarantees the outcome without assumptions or measurement.” | The tokenizer turns text into IDs. “A cat sleeps” becomes a token sequence whose boundaries do not always match words. | Ask for a counterexample, then restate the mechanism with its validity condition. |
-| 3 | “Build inputs and targets guarantees the outcome without assumptions or measurement.” | For sequence [A,B,C,D], input is [A,B,C] and target [B,C,D]. Each position learns to predict the next token without seeing the future. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 1 | “Collect without accepting everything guarantees the outcome without assumptions or measurement.” | Filtering is a design stage at the head of the pipeline: fingerprint deduplication, secret detection, licensing and provenance rules. The article repeated 3,000 times must count once — before a single gradient is spent on it. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 2 | “Tokenize guarantees the outcome without assumptions or measurement.” | The tokenizer learns a subword vocabulary. “Maya reads a book” becomes 5 tokens for 4 words: [Maya][ reads][ a][ bo][ok] — “book” is split in two; boundaries do not follow words. | Ask for a counterexample, then restate the mechanism with its validity condition. |
+| 3 | “Build inputs and targets guarantees the outcome without assumptions or measurement.” | Shifting by one token manufactures supervision for free: for [A,B,C,D], input [A,B,C], target [B,C,D]. Each position predicts the next token without seeing the future; a sequence of L tokens yields L−1 training positions. | Ask for a counterexample, then restate the mechanism with its validity condition. |
 
 > **Boundary to maintain:** A teaching pipeline omits distributed storage, security, data policies, and many production quality controls.
 
@@ -123,7 +123,7 @@ Follow-up closes only when the new artifact shows the causal chain, check, and b
 
 ## Sources and evidence boundary
 
-- Vaswani et al., Attention Is All You Need (2017).
+- Raffel et al., “Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer” (T5/C4 corpus curation), JMLR (2020).
 - Course source packet supplied by the owner; named-product details remain source-reported until primary verification.
 
 > **Scope:** Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.

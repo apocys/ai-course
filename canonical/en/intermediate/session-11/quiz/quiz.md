@@ -7,7 +7,7 @@ Solve the worked-case variant: Append a sixth token to the five-token sequence. 
 - A. “Maya reads a book” becomes five tokens. The batch uses the first four as inputs and the last four as targets. If the model assigns 0.25 to the correct target, positional loss is −log(0.25) ≈ 1.386.
 - B. Five tokens produce four next-token pairs; six tokens produce five. The batch gains one supervised position and one computation step, but quality still depends on filtering, diversity, and many updates.
 - C. A teaching pipeline omits distributed storage, security, data policies, and many production quality controls.
-- D. The tokenizer turns text into IDs. “A cat sleeps” becomes a token sequence whose boundaries do not always match words.
+- D. The tokenizer learns a subword vocabulary. “Maya reads a book” becomes 5 tokens for 4 words: [Maya][ reads][ a][ bo][ok] — “book” is split in two; boundaries do not follow words.
 
 **Answer: B.** Five tokens produce four next-token pairs; six tokens produce five. The batch gains one supervised position and one computation step, but quality still depends on filtering, diversity, and many updates. The correct answer executes the requested change and gives a checkable result; the other texts do not close this calculation or trace.
 
