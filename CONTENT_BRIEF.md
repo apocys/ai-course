@@ -39,15 +39,21 @@ expert preparing to teach live, not like a content generator.
 - Source material:  [BLANK 6 — paste chapter/notes, or write "none — use your own knowledge,
                      and mark every quantitative claim as verifiable or bounded"]
 
-## DELIVERABLES — 4 markdown files, in this order, in one reply
+## DELIVERABLES — 5 files, in this order, in one reply
 1. `slides.md`      (Marp deck)
 2. `guide.md`       (instructor guide)
 3. `exercises.md`   (exercise packet)
 4. `quiz.md`        (8-question quiz)
+5. `index.html`     (learner course page — self-contained HTML, no external scripts,
+                     ends with a `Sources et frontière de preuve` section)
 
 Wrap each file in its own fenced block, headed by the filename.
 
-## HARD RULES — all four files
+## MINIMUM DEPTH (measured in words, French / English)
+- course page ≥ 700 / 620 · guide ≥ 1400 / 1250 · exercises ≥ 900 / 800 · slides ≥ 900 / 800.
+Hit these with substance, never with padding — the substance audit runs after the word count.
+
+## HARD RULES — all five files
 - Language: French, unless I said English. Natural, professional register — not translated-feeling.
 - Expand every acronym on first use: `SDK (Software Development Kit — kit de développement logiciel)`.
 - Every quantitative claim is either (a) computed in front of the reader with the arithmetic
@@ -92,7 +98,7 @@ Must contain these exact headings (they are asserted literally):
 - `Différenciation`: what to cut if the room is behind, what to add if it's ahead.
 
 ## 3. exercises.md — exercise packet
-- **≥ 3 exercises**, each with: business context, cahier des charges, explicit constraints,
+- **≥ 3 exercises**, headed exactly `## Exercice N — Titre`, each with: business context, cahier des charges, explicit constraints,
   a `### Barème — /10` scoring table, and a `<details><summary>` worked solution.
 - A `> **Données de départ:**` block with REAL, concrete starting data (numbers, records,
   identifiers) that the exercises actually operate on.
@@ -108,11 +114,17 @@ Must contain these exact headings (they are asserted literally):
 - **Exactly 8 questions**, answer format `**Réponse : C.**` followed by a 2–3 sentence
   justification that explains why each distractor is tempting.
 - Answer key must use **≥ 3 distinct letters** and must not form a pattern.
-- The 8 questions must cover 8 DIFFERENT assessment modes, one each:
-  solve a variant of the worked case · causal order · diagnostic method · validity boundary ·
-  which evidence would settle it · the simpler baseline · which remediation · which deliverable.
-- Banned: pure definition-matching, "Quelle explication décrit correctement…", and distractors
-  that are obviously absurd. Every wrong answer must be something a competent person could believe.
+- The 8 questions must cover 8 DIFFERENT assessment modes, one each, and each question's stem
+  must contain its mode's exact French marker phrase (they are asserted literally):
+  `Résolvez la variante` · `ordre causal` · `méthode de diagnostic` · `frontière de validité` ·
+  `Quelle preuve` · `référence plus simple` · `Quelle reprise` · `Quel livrable`.
+  (English mirror: `Solve the worked-case variant` · `causal order` · `diagnostic method` ·
+  `validity boundary` · `Which evidence` · `simpler baseline` · `Which remediation` ·
+  `Which submission`.)
+- Banned phrases (regex-rejected): "Quelle explication décrit correctement…", "garantit à lui
+  seul", "Il suffit de mémoriser", "guarantees global behavior", "Memorizing the name".
+- Banned patterns: pure definition-matching, and distractors that are obviously absurd. Every
+  wrong answer must be something a competent person could believe.
 
 ## SELF-CHECK BEFORE YOU ANSWER
 Re-read your draft and answer these in one line each, at the very end of your reply:
@@ -132,11 +144,12 @@ If any answer is unsatisfactory, fix it and re-check. Do not hand me a draft you
 ```bash
 cd ~/Projects/ai-course
 L=advanced; S=session-14           # match BLANK 1 / BLANK 2
-# paste the four blocks into:
+# paste the five blocks into:
 #   $L/$S/slides/slides.md
 #   $L/$S/doc-prof/guide.md
 #   $L/$S/exercises/exercises.md
 #   $L/$S/quiz/quiz.md
+#   $L/$S/webpage/index.html
 npm run build          # renders HTML + Marp deck
 npm run audit          # structural + product-quality + substance
 npm run verify         # everything, including tests
@@ -144,6 +157,12 @@ npm run verify         # everything, including tests
 
 If `audit:substance` complains, paste its exact output back to the model with:
 "Fix only these, keep everything else byte-identical." It converges in one pass.
+
+**⚠ Generated-session trap:** `npm run build` starts with `generate-curriculum-expansion.js`,
+which REGENERATES the 13 expansion sessions (beginner/intermediate session-11, advanced 13–21)
+from `curriculum-expansion/content.js`. If your target is one of those, hand-pasted files will
+be silently overwritten — the content must go into `content.js` instead. For all other sessions,
+paste files directly as above.
 
 ---
 
