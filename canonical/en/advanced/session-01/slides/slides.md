@@ -213,7 +213,7 @@ FIN    ███████████   excellent
 - Critical instructions + question → at the end
 - Key instruction in the middle of 80k log tokens → ❌
 
-<!-- Notes: Question to the group: “RAG with 40 chunks — where does the user question go?” » Answer: after the docs, possibly repeated. -->
+<!-- Notes: Question to the group: “RAG with 40 chunks — where does the user question go?” Answer: after the docs, possibly repeated. -->
 
 ---
 

@@ -210,8 +210,8 @@ A deployment → thousands of clients.
 # The three primitives
 ## The heart of certification
 
-**The right question is not “what does she do?” »
-but “WHO decides to invoke it?” »**
+**The right question is not “what does she do?”
+but “WHO decides to invoke it?”**
 
 ---
 

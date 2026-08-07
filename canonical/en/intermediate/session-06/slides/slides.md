@@ -12,7 +12,7 @@
 ### From the chatbot that responds… to the agent that acts
 Applied AI — Intermediate Level · Session 6 · Yann Isola
 
-<!-- Notes: Home. Announce the promise of the session: "By the end, you will know exactly what an agent is, how it works, how to make it safe — and most importantly when NOT to use one." » -->
+<!-- Notes: Home. Announce the promise of the session: "By the end, you will know exactly what an agent is, how it works, how to make it safe — and most importantly when NOT to use one." -->
 
 ---
 
@@ -23,7 +23,7 @@ Applied AI — Intermediate Level · Session 6 · Yann Isola
 - The `tool_use` loop: query → block `tool_use` → execution → `tool_result` → the model continues
 - The principle of least privilege
 
-<!-- Notes: 2 minutes max. Check question: "Who actually executes the tool call?" » If the room hesitates, repeat the reminder. Session 5 is the hard prerequisite of this session. -->
+<!-- Notes: 2 minutes max. Check question: "Who actually executes the tool call?" If the room hesitates, repeat the reminder. Session 5 is the hard prerequisite of this session. -->
 
 ---
 
@@ -47,7 +47,7 @@ A classic chatbot responds:
 
 **He explains. He doesn't.**
 
-<!-- Notes: Hook of Sequence A. Ask the room: “Why doesn't he do it? » Let the answers come: no access to the systems (→ tools, Session 5), and above all… it stops after ONE answer. -->
+<!-- Notes: Hook of Sequence A. Ask the room: “Why doesn't he do it?” Let the answers come: no access to the systems (→ tools, Session 5), and above all… it stops after ONE answer. -->
 
 ---
 
@@ -77,7 +77,7 @@ A classic chatbot responds:
 - **Chatbot = consultant on the phone**: it tells you what to do, then hangs up.
 - **Agent = personal assistant**: you entrust him with the mission; he makes calls, compares, reserves — and comes back to you when it's done (or to ask for your agreement).
 
-<!-- Notes: The analogy holds throughout the session: the assistant has “hands” (tools), a plan, a notepad, and limits that you set for him (guardrails).Transition: “Let’s look at the engine of this wizard. » -->
+<!-- Notes: The analogy holds throughout the session: the assistant has “hands” (tools), a plan, a notepad, and limits that you set for him (guardrails).Transition: “Let’s look at the engine of this wizard.” -->
 
 ---
 
@@ -98,7 +98,7 @@ A classic chatbot responds:
 ### Read the state of the world
 - The user's mission
 - History: what has already been done, found, failed
-- **TripDesk, iteration 1:** “Mission received. I don't know the flights or the schedule. »
+- **TripDesk, iteration 1:** “Mission received. I don't know the flights or the schedule.”
 
 <!-- Notes: Perceive = reread the entire context. In iteration 1, it's the mission alone; then it includes all accumulated tool results. Memory teaser (slide 16). -->
 
@@ -109,7 +109,7 @@ A classic chatbot responds:
 ### Decide on the next action
 - Where am I in relation to the objective?
 - What am I missing? Which tool gets me closer?
-- **TripDesk:** “I need the flight list first → I'll call `chercher_vols`. »
+- **TripDesk:** “I need the flight list first → I'll call `chercher_vols`.”
 
 <!-- Notes: This is where the model's reasoning lives. Mention the term *reasoning* and, in one sentence, the “ReAct” motif (Reasoning + Acting) that some participants will come across in the literature — same cycle, different name. -->
 
@@ -136,9 +136,9 @@ A classic chatbot responds:
 ### Read the result — and loop back
 - Success? Data ? Error ?
 - The result joins the context → new **perceive**
-- **TripDesk:** “3 flights found. Now: check the calendar. » → the loop starts again
+- **TripDesk:** “3 flights found. Now: check the calendar.” → the loop starts again
 
-<!-- Notes: Emphasize: observation only has value if it is *exploited* in the next turn. An agent that receives errors but does not take them into account is a dead loop (exercise 2 later). Transition: “Let’s see the loop turn in real life. » -->
+<!-- Notes: Emphasize: observation only has value if it is *exploited* in the next turn. An agent that receives errors but does not take them into account is a dead loop (exercise 2 later). Transition: “Let’s see the loop turn in real life.” -->
 
 ---
 
@@ -184,7 +184,7 @@ Plan : 1. Chercher les vols   2. Consulter l'agenda
 - Reread in full at each iteration
 - Limited by the **context window**
 
-<!-- Notes: Question to the room before displaying: “Between iteration 1 and 4, where are the 3 flights stored? » Analogy: an investigator's notepad during a case. Practical consequence: an agent that loops 50 times with voluminous results saturates its window → summary/truncation techniques. -->
+<!-- Notes: Question to the room before displaying: “Between iteration 1 and 4, where are the 3 flights stored?” Analogy: an investigator's notepad during a case. Practical consequence: an agent that loops 50 times with voluminous results saturates its window → summary/truncation techniques. -->
 
 ---
 
@@ -200,7 +200,7 @@ Plan : 1. Chercher les vols   2. Consulter l'agenda
 
 ## Slide 18 — The other side of autonomy
 
-### “The agent decides when he is finished. » What if it never ends?
+### “The agent decides when he is finished.” What if it never ends?
 An agent without limits can:
 - 🔁 loop infinitely (and burn budget each turn)
 - 💸 undertake irreversible actions wrongly
@@ -257,7 +257,7 @@ An agent without limits can:
 
 ### Each iteration = one call to the model = cost + latency + risk
 > “Summarize this document” → a prompt is enough.
-> “What is the weather in Lisbon? » → one tool call is enough.
+> “What is the weather in Lisbon?” → one tool call is enough.
 > **If a prompt is enough, an agent is a design fault.**
 
 <!-- Notes: Have the room vote by show of hands on 3–4 examples (summary, translation, weather, multi-constraint reservation). The contrast should be obvious. Agents are in fashion: your value as a professional is knowing how to say “no agent here”. -->
@@ -271,7 +271,7 @@ An agent without limits can:
 3. Fixed stages, known in advance? → Yes: **workflow**
 4. The order depends on **intermediate results**? → **Agent** (+ safeguards!)
 
-<!-- Notes: The tree is interactive on the webpage — show it briefly, participants will explore it at home. Formula to note: “Prompt < unique tool < fixed workflow < agent: always the simplest weapon that accomplishes the mission. » -->
+<!-- Notes: The tree is interactive on the webpage — show it briefly, participants will explore it at home. Formula to note: “Prompt < unique tool < fixed workflow < agent: always the simplest weapon that accomplishes the mission.” -->
 
 ---
 
@@ -290,7 +290,7 @@ Prompt? Unique tool? Workflow? Agent ?
 SupportBot Agent: customer complaint → verify → refund (if justified) → prevent.
 **Table: perceive / reflect / act / observe, iteration by iteration.**
 
-<!-- Notes: 10 min. Circulate between pairs. Error to watch out for: refund BEFORE checking the order. Trick question to ask quick pairs: “Where do you place human validation, and why not elsewhere? » -->
+<!-- Notes: 10 min. Circulate between pairs. Error to watch out for: refund BEFORE checking the order. Trick question to ask quick pairs: “Where do you place human validation, and why not elsewhere?” -->
 
 ---
 

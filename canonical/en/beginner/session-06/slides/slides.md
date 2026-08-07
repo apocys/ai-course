@@ -38,7 +38,7 @@ th { background: #0F7A6C; color: #E9F6F3; }
 
 **Yann Isola**
 
-*“AI is a mirror: it reflects our data, our choices… and our faults. »*
+*“AI is a mirror: it reflects our data, our choices… and our faults.”*
 
 ---
 
@@ -75,7 +75,7 @@ th { background: #0F7A6C; color: #E9F6F3; }
 - She even learned to penalize words like *“women’s team…”*
 
 > 💡 **The phrase to remember from the whole session:**
-> **“An AI is never more accurate than the data that fed it. »**
+> **“An AI is never more accurate than the data that fed it.”**
 
 ---
 
@@ -131,7 +131,7 @@ The AIs learned thanks to… **us**:
 | ✍️ Our **texts** (posts, opinions, comments) | 👆 Our **clicks** and viewing times |
 | 📍 Our **position** GPS | 🎤 Sometimes our **voice** |
 
-> 💡 *“If it's free, your data is often the payment. »*
+> 💡 *“If it's free, your data is often the payment.”*
 > (Not always true — but always worth wondering!)
 
 ---
@@ -146,7 +146,7 @@ The AIs learned thanks to… **us**:
 
 **The right question to always ask yourself:**
 
-> “Does this app really NEED this data to work? »
+> “Does this app really NEED this data to work?”
 > 🗺️ A maps app that wants your position: logical.
 > 🧩 A puzzle game that wants your contacts and your microphone: 🤨
 
@@ -197,7 +197,7 @@ It often works very well... but **explaining each decision** is very difficult.
 |---|---|
 | 🏥 **Health** | “No treatment for you. " - For what ? A doctor must be able to check! |
 | ⚖️ **Justice** | Evaluate a “risk of recidivism” without explanation? And the freedom of the person? |
-| 🏦 **Bank** | “Credit refused. » For no reason → impossible to challenge or improve |
+| 🏦 **Bank** | “Credit refused.” For no reason → impossible to challenge or improve |
 
 > 📏 **The principle:** the more a decision impacts a human life,
 > the more we must demand **explanation + human control**.
@@ -263,7 +263,7 @@ It often works very well... but **explaining each decision** is very difficult.
 
 - 📜 History repeats itself: the computer has eliminated jobs... and created **much more**. But AI will **faster** → train continuously!
 
-> 💡 **“AI probably won't take your job. But someone who knows how to use it could transform it. »**
+> 💡 **“AI probably won't take your job. But someone who knows how to use it could transform it.”**
 > AI: a **tool**, not a replacement.
 
 ---
@@ -311,7 +311,7 @@ Where do you place these AIs in the pyramid?
 
 ## The case to be judged:
 
-**“Jules-Verne college wants to use AI to grade papers and predict student success. »**
+**“Jules-Verne college wants to use AI to grade papers and predict student success.”**
 
 🟢 Defense · 🔴 Prosecution · 👥 Jury · ⚖️ Judges
 
@@ -340,7 +340,7 @@ Where do you place these AIs in the pyramid?
 
 Result:
 - 📉 Underrated **disadvantaged** high school students
-- 😡 Demonstrations in the street: *“F*** the algorithm!” »*
+- 😡 Demonstrations in the street: *“F*** the algorithm!”*
 - 🗑️ System **abandoned** in a few days
 
 **Does this change your verdict?**

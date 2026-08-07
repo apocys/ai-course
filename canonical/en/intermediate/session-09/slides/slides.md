@@ -11,7 +11,7 @@
 ### From model to product: think about the user, measure, decide
 **Applied AI — Session 9 · Yann Isola**
 
-<!-- Notes: Home. Announce the common thread: “today, we are not talking about how AI works, but about how we make it a product that people use, that they trust, and that brings in more than it costs. » -->
+<!-- Notes: Home. Announce the common thread: “today, we are not talking about how AI works, but about how we make it a product that people use, that they trust, and that brings in more than it costs.” -->
 
 ---
 
@@ -29,7 +29,7 @@
 
 ## Slide 3 — The hook
 
-### “Who has ever used a frustrating AI product? »
+### “Who has ever used a frustrating AI product?”
 
 *(harvest on the board — we’ll come back to that)*
 
@@ -41,8 +41,8 @@
 
 | Technical thinking | Product thinking |
 |---|---|
-| “Which model should I use? » | “What problem am I solving?” » |
-| “Grok 4.5 or Claude? RAG or fine tuning? » | “For who?” What pain? What frequency? » |
+| “Which model should I use?” | “What problem am I solving?” |
+| “Grok 4.5 or Claude? RAG or fine tuning?” | “For who?” What pain? What frequency?” |
 | Part of the solution | Part of the problem |
 | Success = it works technically | Success = user returns |
 
@@ -58,13 +58,13 @@
 - User interviews after launch: *“In fact, we just wanted a quick search with filters”*
 - 💸 Solution in search of problem
 
-<!-- Notes: Composite but representative case. The cost is not only financial: 6 months behind the real need. Question to the group: “What should have been done on day 1?” » (Answer: talk to users before coding.) -->
+<!-- Notes: Composite but representative case. The cost is not only financial: 6 months behind the real need. Question to the group: “What should have been done on day 1?” (Answer: talk to users before coding.) -->
 
 ---
 
 ## Slide 6 — Invisible AI
 
-### The best AI products don't scream "AI!" »
+### The best AI products don't scream "AI!"
 
 - 📧 Anti-spam sorting: no one thinks about it, everyone uses it
 - ✍️ Answer suggestions, auto-correction
@@ -72,7 +72,7 @@
 
 **AI is a means, not an argument.**
 
-<!-- Notes: Contrast with “AI-powered” products as a worthless marketing argument. Transition: “if AI is a means, we still need to manage its major flaw: it makes mistakes. » -->
+<!-- Notes: Contrast with “AI-powered” products as a worthless marketing argument. Transition: “if AI is a means, we still need to manage its major flaw: it makes mistakes.” -->
 
 ---
 
@@ -106,7 +106,7 @@ The product must be designed **knowing** that:
 | DeepL | Proposes translation **alternatives** — assumes non-uniqueness |
 | GitHub Copilot | **Suggests** without imposing — the human accepts or ignores |
 | Invoice OCR | Highlight **low confidence** fields in orange → targeted proofreading |
-| Support Assistant | “I’m not sure — do you want to talk to a counselor?” » |
+| Support Assistant | “I’m not sure — do you want to talk to a counselor?” |
 
 <!-- Notes: OCR = Optical Character Recognition. Common point: uncertainty is **visible and actionable**, never hidden. Question 2 of the quiz focuses on this. -->
 
@@ -267,7 +267,7 @@ l'imperfection  rétroaction claire
 
 **→ Interactive page, “ROI Calculator” tab**
 
-<!-- Notes: ROI = Return On Investment. Live demo: enter values, show monthly economy and breakeven. Then play: “What happens if the accuracy drops to 60%?” » → show that precision weighs more than API cost. This is the heart of exercise 2. -->
+<!-- Notes: ROI = Return On Investment. Live demo: enter values, show monthly economy and breakeven. Then play: “What happens if the accuracy drops to 60%?” → show that precision weighs more than API cost. This is the heart of exercise 2. -->
 
 ---
 
@@ -321,7 +321,7 @@ Besoin identifié
 ### An SME wants a quote writing assistant.
 ### Build, buy or fine-tune? Justify in one sentence.
 
-<!-- Notes: SME = Small and Medium Enterprise. Expected response: **buy** — an API + a structured prompt with quote templates is enough; fine-tuning would only be justified with a high volume and specificity proven after testing. If someone defends fine-tune, ask: "with what data?" at what cost? to win what? » -->
+<!-- Notes: SME = Small and Medium Enterprise. Expected response: **buy** — an API + a structured prompt with quote templates is enough; fine-tuning would only be justified with a high volume and specificity proven after testing. If someone defends fine-tune, ask: "with what data?" at what cost? to win what?” -->
 
 ---
 
@@ -344,7 +344,7 @@ Besoin identifié
 
 **Design for the day the AI gets it wrong. That day will come.**
 
-<!-- Notes: Link to the frustrations in slide 3. Transition to responsible AI: “user trust is one thing. Responsibility to those affected is another. » -->
+<!-- Notes: Link to the frustrations in slide 3. Transition to responsible AI: “user trust is one thing. Responsibility to those affected is another.” -->
 
 ---
 

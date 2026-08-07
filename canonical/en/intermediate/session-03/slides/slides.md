@@ -12,7 +12,7 @@ Format: each slide = title + projected content + **speaker notes**.
 Applied AI · Intermediate level · Session 3
 Yann Isola
 
-<!-- Notes: Home. Announce the common thread: “Today, we are moving from “running a demo” to “running a system in production”. Three weapons: the diagram, the correct temperature setting, and above all the evaluations. » -->
+<!-- Notes: Home. Announce the common thread: “Today, we are moving from “running a demo” to “running a system in production”. Three weapons: the diagram, the correct temperature setting, and above all the evaluations.” -->
 
 ---
 
@@ -41,7 +41,7 @@ Voici le JSON demandé :
 
 Verbous preamble + missing comma = parser crashed.
 
-<!-- Notes: Question to the room: “Who has ever seen an LLM add text before JSON despite the instruction “ONLY JSON”? » Let the hands rise. It’s universal — and that’s the starting point. -->
+<!-- Notes: Question to the room: “Who has ever seen an LLM add text before JSON despite the instruction “ONLY JSON”?” Let the hands rise. It’s universal — and that’s the starting point. -->
 
 ---
 
@@ -51,7 +51,7 @@ Verbous preamble + missing comma = parser crashed.
 - … at 10,000 documents/day → **~100 crashes per day** ⚠ (illustrative)
 - In production, an error class is not *reduced*, it is **eliminated**
 
-<!-- Notes: Do the calculation on the board. Ask: “What patches have you tried already?” » Note the answers (regex, retry, supplicate the model) — we dismantle them on the next slide. -->
+<!-- Notes: Do the calculation on the board. Ask: “What patches have you tried already?” Note the answers (regex, retry, supplicate the model) — we dismantle them on the next slide. -->
 
 ---
 
@@ -125,7 +125,7 @@ Model output:
 
 This is a **semantic error** — invisible to the validator.
 
-<!-- Notes: DEMO: open the interactive page, “Schema Validator” tab, paste this JSON → the validator displays ✅. Guaranteed effect. Transition: “How do we catch what the diagram doesn’t see?” » -->
+<!-- Notes: DEMO: open the interactive page, “Schema Validator” tab, paste this JSON → the validator displays ✅. Guaranteed effect. Transition: “How do we catch what the diagram doesn’t see?” -->
 
 ---
 
@@ -168,7 +168,7 @@ Free, deterministic, instantaneous:
 
 They catch a huge share of semantic errors — **before** any costly calls.
 
-<!-- Notes: Mini quick oral exercise: “Give me 3 business rules for expense reports. » 2 minutes, answers on the board. Transition to the break then (depending on timing) or directly the temperature. -->
+<!-- Notes: Mini quick oral exercise: “Give me 3 business rules for expense reports.” 2 minutes, answers on the board. Transition to the break then (depending on timing) or directly the temperature. -->
 
 ---
 
@@ -214,7 +214,7 @@ A repeatable lie is not a truth.
 - Same prompt, T = 0: three **identical** outputs — including the error
 - Same prompt, T = 1: three **different** outputs
 
-<!-- Notes: Launch the demo. Question to the room: “What do you notice about the error at T = 0? » Expected response: she is there all 3 times. This is the myth destroyed visually. -->
+<!-- Notes: Launch the demo. Question to the room: “What do you notice about the error at T = 0?” Expected response: she is there all 3 times. This is the myth destroyed visually. -->
 
 ---
 
@@ -228,7 +228,7 @@ A repeatable lie is not a truth.
 
 Low T bonus in production: simpler debugging and evaluations (reproducibility).
 
-<!-- Notes: Benchmarks, not dogmas — hence the ⚠. Transition: “You now know how to produce valid JSON, catch background errors, adjust variability. The question remains: how do YOU ​​KNOW your system is working? » -->
+<!-- Notes: Benchmarks, not dogmas — hence the ⚠. Transition: “You now know how to produce valid JSON, catch background errors, adjust variability. The question remains: how do YOU ​​KNOW your system is working?” -->
 
 ---
 
@@ -249,7 +249,7 @@ A demo = 5 cases chosen by the person who **wanted** it to work.
 - → the **only** operational definition of “it works” = the evaluation cases which pass
 - Behavior not covered by an evaluation = behavior **unknown**
 
-<!-- Notes: Most important slide of the session. Rephrase: “When you modify a prompt, what tells you that you haven't broken anything? If the answer is "I'm looking at two-three releases", you don't have a spec. » -->
+<!-- Notes: Most important slide of the session. Rephrase: “When you modify a prompt, what tells you that you haven't broken anything? If the answer is "I'm looking at two-three releases", you don't have a spec.” -->
 
 ---
 
@@ -278,7 +278,7 @@ A demo = 5 cases chosen by the person who **wanted** it to work.
 - each production bug becomes a case of non-regression
 - **versioned as code**
 
-<!-- Notes: Common objection: “500 examples, too much work. » Answer: start at 20, enrich with each bug. A living golden set beats a perfect golden set never built. -->
+<!-- Notes: Common objection: “500 examples, too much work.” Answer: start at 20, enrich with each bug. A living golden set beats a perfect golden set never built. -->
 
 ---
 

@@ -12,7 +12,7 @@
 ### The agent in your terminal — then in your pipeline, at night, without you
 **Applied AI — Advanced Level — Session 6 — Yann Isola**
 
-<!-- Speaker notes: Welcome. Teasing: “Today we are hiring a colleague. He works in your terminal, he never sleeps, and at the end of the session he will be an employee of your CI/CD pipeline. The real question of the day: how to write your employment contract. » Announce the certification weight of this chapter. -->
+<!-- Speaker notes: Welcome. Teasing: “Today we are hiring a colleague. He works in your terminal, he never sleeps, and at the end of the session he will be an employee of your CI/CD pipeline. The real question of the day: how to write your employment contract.” Announce the certification weight of this chapter. -->
 
 ---
 
@@ -22,7 +22,7 @@
 - An MCP server = a **security** dependency to audit
 - The agentic loop: plan → act → observe → correct
 
-<!-- Speaker notes: 90 seconds. Question to the room: “Who actually executes a tool call?” » Expected response (Session 5 of the intermediate level, reworked): never the model, always your code. Today, this principle is embodied in a product: Claude Code. -->
+<!-- Speaker notes: 90 seconds. Question to the room: “Who actually executes a tool call?” Expected response (Session 5 of the intermediate level, reworked): never the model, always your code. Today, this principle is embodied in a product: Claude Code. -->
 
 ---
 
@@ -97,7 +97,7 @@ At the end of these 2.5 hours, you will know:
 2. “List the test files and tell me what is not covered”
 3. Observe: requests permission for every sensitive action
 
-<!-- Speaker notes: 8 minutes max. The permission requests that appear are your Part C teaser: “note that I have to approve — who decides what gets rubber stamp?” Us, in 30 minutes. » If no network: Backup screenshots prepared. -->
+<!-- Speaker notes: 8 minutes max. The permission requests that appear are your Part C teaser: “note that I have to approve — who decides what gets rubber stamp?” Us, in 30 minutes.” If no network: Backup screenshots prepared. -->
 
 ---
 
@@ -144,7 +144,7 @@ API REST de facturation — Python 3.12 / FastAPI / PostgreSQL.
 - ❌ **The outdated file** — broken commands = time lost in each session
 - ✅ Treat it **like code**: review, update, designated owner
 
-<!-- Speaker notes: Test of the generic file: “if this CLAUDE.md could describe any project, it does not describe yours. » You will reuse this test by correcting Exercise 1. -->
+<!-- Speaker notes: Test of the generic file: “if this CLAUDE.md could describe any project, it does not describe yours.” You will reuse this test by correcting Exercise 1. -->
 
 ---
 
@@ -156,7 +156,7 @@ API REST de facturation — Python 3.12 / FastAPI / PostgreSQL.
 
 The most specific **complete** the most general.
 
-<!-- Speaker notes: Monorepo use case: different conventions between the front and the back. Transition exercise: “to you — 20 minutes to write the billing-api CLAUDE.md. The web builder can scaffold, but the final densification is manual. » -->
+<!-- Speaker notes: Monorepo use case: different conventions between the front and the back. Transition exercise: “to you — 20 minutes to write the billing-api CLAUDE.md. The web builder can scaffold, but the final densification is manual.” -->
 
 ---
 
@@ -165,7 +165,7 @@ The most specific **complete** the most general.
 **Part C — Permissions & built-in tools**
 
 > “The question is not: can we trust the model?
-> The question is: what scope have we given it? »
+> The question is: what scope have we given it?”
 
 <!-- Speaker Notes: Slide pivot after exercise and break. Announce: the most important part of the session AND the trickiest in the exam. Slow down the pace. -->
 
@@ -303,7 +303,7 @@ claude -p "Révise ce diff et liste les problèmes de sécurité"
 - `-p` / `--print`: **no interface**, executes, prints, terminates
 - Exit code usable by the pipeline
 
-<!-- Speaker Notes: Transition after the hooks exercise. The same binary, a flag: the agent becomes a pipeline component. Ask the killer question: “Who clicks “allow” at 3 a.m. in a CI runner? » → person. Next slide. -->
+<!-- Speaker Notes: Transition after the hooks exercise. The same binary, a flag: the agent becomes a pipeline component. Ask the killer question: “Who clicks “allow” at 3 a.m. in a CI runner?” → person. Next slide. -->
 
 ---
 
@@ -385,7 +385,7 @@ In CI: **timeout** + limit the size of diffs + reasoned triggers
 | 📹Hooks | What happens when he acts | **Deterministic** (control) |
 | 🏭 Headless | Work without humans | Pre-calibrated, least privilege |
 
-<!-- Speaker notes: Return to slide 5, “nature” column in addition. Have a participant rephrase: “What goes where?” » Security → never in the probabilistic. This is the sentence to take for the exam. -->
+<!-- Speaker notes: Return to slide 5, “nature” column in addition. Have a participant rephrase: “What goes where?” Security → never in the probabilistic. This is the sentence to take for the exam. -->
 
 ---
 

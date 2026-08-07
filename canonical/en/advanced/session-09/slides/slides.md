@@ -72,7 +72,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 # Slide 6 — Anatomy of an exam question
 
 1. **Situation** — system in production, symptom **quantified** (“in 12% of cases…”)
-2. **Question** — “which change is **most effective**?” » / “what is the **first** step?” »
+2. **Question** — “which change is **most effective**?” / “what is the **first** step?”
 3. **4 options** — 1 correct, 3 distractors **built according to recipes**
 
 The words “most”, “first”, “at least effort” ⇒ several technically valid options — we decide based on **cost/impact ratio**.

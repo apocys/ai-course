@@ -12,7 +12,7 @@
 ### From notebook to 10,000 users
 **Applied AI — Session 8 — Yann Isola**
 
-<!-- Speaker notes: Welcome. Opening question: “Who has ever seen a great AI prototype… that never came out of the notebook?” » Hands are raised. “Today, we are learning to cross this divide. » Zero code to write: we think like an architect. -->
+<!-- Speaker notes: Welcome. Opening question: “Who has ever seen a great AI prototype… that never came out of the notebook?” Hands are raised. “Today, we are learning to cross this divide.” Zero code to write: we think like an architect. -->
 
 ---
 
@@ -22,7 +22,7 @@
 - You know how to evaluate the quality of their answers
 - One thing is missing: making them **run for real**, for real users
 
-<!-- Speaker notes: 90 seconds max. Transition: “A brilliant system that no one can use is worth zero. » -->
+<!-- Speaker notes: 90 seconds max. Transition: “A brilliant system that no one can use is worth zero.” -->
 
 ---
 
@@ -37,7 +37,7 @@ At the end of these 2 hours, you will know:
 5. Set up **observability** and alerts; treat **prompts as code**
 6. Choose a deployment pattern and secure production
 
-<!-- Speaker notes: Clear contract. Specify the common thread: “We will follow a single application, SupportBot, from notebook to production. Each concept solves a problem she encountered growing up. » -->
+<!-- Speaker notes: Clear contract. Specify the common thread: “We will follow a single application, SupportBot, from notebook to production. Each concept solves a problem she encountered growing up.” -->
 
 ---
 
@@ -74,7 +74,7 @@ At the end of these 2 hours, you will know:
 3. 💸 **Costs** — tokens, caching, routing
 4. 🔭 **Observability** — logs, percentiles, alerts
 5. 🛡️ **Security** — secrets, entrances, exits
-6. 📈 **Scaling** — scaling, queues> **Speaker Notes:** This is the session outline. Question to the room: “Which is most often forgotten? » Answer: observability — invisible as long as everything goes well, essential from the first incident. Central message to hammer home: “a prototype that works = 20% of the work”.
+6. 📈 **Scaling** — scaling, queues> **Speaker Notes:** This is the session outline. Question to the room: “Which is most often forgotten?” Answer: observability — invisible as long as everything goes well, essential from the first incident. Central message to hammer home: “a prototype that works = 20% of the work”.
 
 ---
 
@@ -99,7 +99,7 @@ At the end of these 2 hours, you will know:
 - ✅ environment variables or secrets manager
 - ✅ rotation: revocable without breaking everything
 
-<!-- Speaker Notes: Mental demonstration: “Open F12 in your browser, Network tab. Everything the browser sends, YOU see. A key in the front-end is de facto public — it will be stolen and used at your expense. » This is the #1 safety rule of the session, it will come back on slide 25. -->
+<!-- Speaker Notes: Mental demonstration: “Open F12 in your browser, Network tab. Everything the browser sends, YOU see. A key in the front-end is de facto public — it will be stolen and used at your expense.” This is the #1 safety rule of the session, it will come back on slide 25. -->
 
 ---
 
@@ -157,7 +157,7 @@ Starting from the **user**, not from the technique:
 | 3–10 sec | frustrating | **streaming** required |
 | > 10 sec | unacceptable live | switch to **asynchronous** |
 
-<!-- Speaker Notes: “How long can the user wait? » is a product question, not a technical question. Set the budget BEFORE choosing model and architecture. A chat user doesn't wait like a nightly batch service. -->
+<!-- Speaker Notes: “How long can the user wait?” is a product question, not a technical question. Set the budget BEFORE choosing model and architecture. A chat user doesn't wait like a nightly batch service. -->
 
 ---
 
@@ -185,7 +185,7 @@ Latence totale =
 - **Perceived** latency: collapsed — first word < 1 s
 - This is why all AI chat interfaces stream
 
-<!-- Speaker notes: Rhetorical question: “Do you prefer 8 seconds of frozen screen, or a first word at 0.8 s and the rest scrolling? » Mention the hidden cost: error management during the flow and more delicate output filtering (what do we filter, if the response arrives in pieces?). Demo: Monitoring tab of the web page, TTFT line. -->
+<!-- Speaker notes: Rhetorical question: “Do you prefer 8 seconds of frozen screen, or a first word at 0.8 s and the rest scrolling?” Mention the hidden cost: error management during the flow and more delicate output filtering (what do we filter, if the response arrives in pieces?). Demo: Monitoring tab of the web page, TTFT line. -->
 
 ---
 
@@ -199,7 +199,7 @@ Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
 - The **exit costs 3 to 5 times more expensive** than the entry ⚠
 - Orders of magnitude ⚠ (July 2026): ~0.1–1 $/M tokens d'entrée (petits modèles) à ~2–15 $/M (large) — **check today's grid**
 
-<!-- Speaker notes: Do not teach prices (they change every quarter), teach METHOD and the reflex “I check the price list before projecting a budget”. Transition: “Let’s look at the three levers to reduce this bill. » Exercise 1 just brought it to life — rely on their figures. -->
+<!-- Speaker notes: Do not teach prices (they change every quarter), teach METHOD and the reflex “I check the price list before projecting a budget”. Transition: “Let’s look at the three levers to reduce this bill.” Exercise 1 just brought it to life — rely on their figures. -->
 
 ---
 
@@ -217,7 +217,7 @@ Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
 ## Slide 17 — Lever 2: model routing
 
 - Not all requests are equal:
-- “What are the support hours? » → **small model**
+- “What are the support hours?” → **small model**
 - “Analyze this 40-page contract” → **large model**
 - A router (simple rules or small classifier) directs each request to **the cheapest model capable of processing it**
 - In practice: 70–90% ⚠ of a support assistant's traffic falls under the small model
@@ -232,7 +232,7 @@ Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
 - Alerts at **50% / 80% / 100%** of the budget
 - At 100%: cutoff or **graceful degradation** (switches to the small model)
 
-> “A surprise bill of €20,000 kills more AI projects than a bug. »
+> “A surprise bill of €20,000 kills more AI projects than a bug.”
 
 <!-- Speaker Notes: Generic true story: the agent loop running all night, or the test script running on the wrong loop. Without a ceiling, we discover it on the invoice. With ceiling + alert, we discover it at 50%. Graceful degradation is better than dead cut: the service continues, in economical mode. -->
 
@@ -301,7 +301,7 @@ Example: average 1.2 s… and p99 at 9 s 😱
 
 **SLA** (Service Level Agreement) are written in percentiles: “p95 < 3 s” — never “average < 2 s”
 
-<!-- Speaker notes: Web demo: the dashboard displays p50/p95/p99 live — show the p95 dropping while the average remains reasonable. Shocking sentence: “Your users do not live average lives; everyone lives HIS request. » -->
+<!-- Speaker notes: Web demo: the dashboard displays p50/p95/p99 live — show the p95 dropping while the average remains reasonable. Shocking sentence: “Your users do not live average lives; everyone lives HIS request.” -->
 
 ---
 
@@ -329,7 +329,7 @@ The 3 basic alerts:
 - **tested**: the evaluation suite runs **at each PR** → prompt regression tests
 - This is **CI/CD** (Continuous Integration / Continuous Deployment) applied to AI
 
-<!-- Speaker Notes: Bridge to previous sessions: “You learned how to construct evals. Here, we plug them into the tap: they turn automatically with each change. » AI specificity: non-deterministic outputs → test criteria (format, presence of key information, judge's score), not strict equality. Without that, regressions are discovered in production, via users. -->
+<!-- Speaker Notes: Bridge to previous sessions: “You learned how to construct evals. Here, we plug them into the tap: they turn automatically with each change.” AI specificity: non-deterministic outputs → test criteria (format, presence of key information, judge's score), not strict equality. Without that, regressions are discovered in production, via users. -->
 
 ---
 
@@ -399,7 +399,7 @@ Employé → Passerelle API → Backend (serverless)
 
 **10,000 req/day · p95 < 3 sec · ~$1,100/month ⚠ · zero keys exposed**
 
-<!-- Speaker notes: Summary slide — the loop is closed: each component responds to a problem seen in the session. Have the room name each brick: “What is the gateway for? The router? Why is the newspaper plugged in everywhere? » 2–3 minutes of active recapitulation. -->
+<!-- Speaker notes: Summary slide — the loop is closed: each component responds to a problem seen in the session. Have the room name each brick: “What is the gateway for? The router? Why is the newspaper plugged in everywhere?” 2–3 minutes of active recapitulation. -->
 
 ---
 
@@ -435,4 +435,4 @@ Employé → Passerelle API → Backend (serverless)
 **Session 9: advanced evaluation & continuous improvement**
 — production evaluations, user feedback, improvement loops
 
-<!-- Speaker notes: Teaser in 30 seconds. Remember the trick question from Exercise 3 (the dashboard does not see the quality): “This is exactly the hole that Session 9 will fill. » Thank you, remain available for individual questions. -->
+<!-- Speaker notes: Teaser in 30 seconds. Remember the trick question from Exercise 3 (the dashboard does not see the quality): “This is exactly the hole that Session 9 will fill.” Thank you, remain available for individual questions. -->

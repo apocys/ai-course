@@ -191,14 +191,14 @@ Too many contradictory constraints = confusing result!
 
 # Let's test together 🎮
 
-**Prompt poor man:** “Draw a cat. »
+**Prompt poor man:** “Draw a cat.”
 → ingredients present: subject. That's all. 😬
 
 **Complete prompt:**
 *“A pirate cat on a cheese raft (subject + details),
 comic style (style),
 peaceful sunset ambiance (ambience),
-without text in the image (constraint). »*
+without text in the image (constraint).”*
 
 > Over to you: **Exercise 1** — write your prompt in 5 ingredients! ✍️
 
@@ -236,7 +236,7 @@ the more his creative contribution counts
 
 # The mini-debate 🎤
 
-**“An AI-generated image: who owns it? »**
+**“An AI-generated image: who owns it?”**
 
 **Camp A — “The human is the author”**
 the idea, the direction, the iteration, the final choice: everything is human
@@ -384,7 +384,7 @@ subject · style · atmosphere · details · constraints
 
 Back to the opening riddle:
 
-**“Who made the image of the flying whale? »**
+**“Who made the image of the flying whale?”**
 
 A) AI · B) Human · C) Both · D) Nobody
 

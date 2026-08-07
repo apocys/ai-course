@@ -17,7 +17,7 @@ palette: ["#1A2230", "#0F7A6C", "#B4612A", "#E9F6F3", "#F4F7F6"]
 
 # Slide 2 — The shocking question
 
-## When you write “Hello!” » to an AI…
+## When you write “Hello!” to an AI…
 
 # …is she *reading* your message? 🤔
 
@@ -245,7 +245,7 @@ The direction “masculine → feminine” is an **arrow** on the map!
 - “I don’t know” is rarely the most likely outcome…
 - Like a student who has not revised but writes with confidence 😅
 
-> ### “AI is a machine for producing **plausible**, not **real**. Often the two coincide. **Not always.** »
+> ### “AI is a machine for producing **plausible**, not **real**. Often the two coincide. **Not always.**”
 
 ---
 
@@ -283,7 +283,7 @@ The direction “masculine → feminine” is an **arrow** on the map!
 | Emails, writing | 🌤️ Average |
 | Brainstorming, poetry, crazy ideas | 🔥 High |
 
-⚠ *Consumer chatbots often don't allow you to adjust the temperature... but you can imitate it: "answer in a very classic way" vs. "be bold!" »*
+⚠ *Consumer chatbots often don't allow you to adjust the temperature... but you can imitate it: "answer in a very classic way" vs. "be bold!"*
 
 ---
 

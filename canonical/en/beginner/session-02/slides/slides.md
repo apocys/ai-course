@@ -31,7 +31,7 @@ level: "🟢 Beginner — from 12 years old, no prerequisites"
 
 - A volunteer becomes the “AI”
 - We show him objects **with the correct category**: “Ball → A. Book → B…”
-- Then a **new** object, without the answer: “Plate →? »
+- Then a **new** object, without the answer: “Plate →?”
 
 > If he finds: he has **generalized**. Nobody gave him the rule!
 
@@ -77,7 +77,7 @@ level: "🟢 Beginner — from 12 years old, no prerequisites"
 
 **We give: examples… and that’s it. Zero response.**
 
-- You are given a bag of sweets: “Sort. »
+- You are given a bag of sweets: “Sort.”
 - You group by color, shape, size… **you invent the categories**
 - AI does the same: it discovers hidden **groups** and **similarities**
 

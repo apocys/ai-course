@@ -176,11 +176,11 @@ The model generates: `conforme</verdict> et je précise…`
 
 # Slide 14 — The deciding questions
 
-- “Your orchestrator drops at 3 a.m. — what does the user see? »
-- “Why an agent and not a workflow?” What is *unpredictable*? »
-- “Show me the exact point where a human approves. Why there? »
-- “How do you detect a drop in quality *before* complaints? »
-- “What can a malicious user do to your system?” »
+- “Your orchestrator drops at 3 a.m. — what does the user see?”
+- “Why an agent and not a workflow?” What is *unpredictable*?”
+- “Show me the exact point where a human approves. Why there?”
+- “How do you detect a drop in quality *before* complaints?”
+- “What can a malicious user do to your system?”
 
 <!-- Notes: Trainer's bank — pose at least one per defense if the group remains tender. -->
 
