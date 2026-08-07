@@ -162,7 +162,7 @@ Une branche décide de l’ouverture de la porte ; l’autre transporte l’info
 
 ## Sources et frontière de preuve
 
-- Dossier de cours bilingue fourni par le propriétaire, Chapter 14.
+- Dossier de cours bilingue fourni par le propriétaire, chapitre 14.
 - Vaswani et al., Attention Is All You Need (2017).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 

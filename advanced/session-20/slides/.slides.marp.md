@@ -261,7 +261,7 @@ Mixte : mécanismes établis + choix Kimi K3-style rapportés par la source.
 
 # Sources à vérifier
 
-- Dossier de cours bilingue fourni par le propriétaire, Chapter 15.
+- Dossier de cours bilingue fourni par le propriétaire, chapitre 15.
 - Vaswani et al., Attention Is All You Need (2017).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 

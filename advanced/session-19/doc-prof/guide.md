@@ -163,7 +163,7 @@ Le suivi est clos seulement lorsque la nouvelle production montre la chaîne cau
 
 ## Sources et frontière de preuve
 
-- Dossier de cours bilingue fourni par le propriétaire, Chapter 14.
+- Dossier de cours bilingue fourni par le propriétaire, chapitre 14.
 - Vaswani et al., Attention Is All You Need (2017).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 

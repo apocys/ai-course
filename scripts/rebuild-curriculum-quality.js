@@ -111,7 +111,7 @@ function diagnosticQuestions(session, locale) {
 }
 function localizedSource(source, locale) {
   if (locale === 'en') return source;
-  if (/^Owner-supplied bilingual course packet/.test(source)) return source.replace('Owner-supplied bilingual course packet', 'Dossier de cours bilingue fourni par le propriétaire');
+  if (/^Owner-supplied bilingual course packet/.test(source)) return source.replace('Owner-supplied bilingual course packet', 'Dossier de cours bilingue fourni par le propriétaire').replace(/Chapter (\d+)/, 'chapitre $1');
   if (/^Course source packet supplied by the owner/.test(source)) return 'Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.';
   return source;
 }
@@ -182,7 +182,7 @@ function courseHtml(session, locale) {
   const fr = locale === 'fr';
   const labels = ui[locale];
   const other = locale === 'fr' ? 'en' : 'fr';
-  const concepts = session.concepts.map(concept => `<article class="card"><h3>${esc(loc(concept.title, locale))}</h3><p>${esc(loc(concept.body, locale))}</p>${concept.formula ? `<p class="formula">${esc(concept.formula)}</p>` : ''}<details><summary>${fr ? 'Vérification de compréhension' : 'Understanding check'}</summary><p>${fr ? 'Nommez l’entrée, l’état transformé, la sortie et une hypothèse nécessaire. Comparez ensuite votre chaîne à l’explication ci-dessus.' : 'Name the input, transformed state, output, and one required assumption. Then compare your chain with the explanation above.'}</p></details></article>`).join('');
+  const concepts = session.concepts.map(concept => `<article class="card"><h3>${esc(loc(concept.title, locale))}</h3>${concept.problem ? `<p><strong>${fr ? 'Le problème :' : 'The problem:'}</strong> ${esc(loc(concept.problem, locale))}</p><p><strong>${fr ? 'L’idée :' : 'The idea:'}</strong> ${esc(loc(concept.body, locale))}</p>` : `<p>${esc(loc(concept.body, locale))}</p>`}${concept.formula ? `<p class="formula">${esc(concept.formula)}</p>` : ''}${concept.price ? `<p><strong>${fr ? 'Pourquoi / à quel prix :' : 'Why / at what price:'}</strong> ${esc(loc(concept.price, locale))}</p>` : ''}<details><summary>${fr ? 'Vérification de compréhension' : 'Understanding check'}</summary><p>${fr ? 'Nommez l’entrée, l’état transformé, la sortie et une hypothèse nécessaire. Comparez ensuite votre chaîne à l’explication ci-dessus.' : 'Name the input, transformed state, output, and one required assumption. Then compare your chain with the explanation above.'}</p></details></article>`).join('');
   const source = session.chapter ? `<section data-source-chapter="${session.chapter}"><h2>${fr ? 'Développement depuis la source de cours' : 'Development from the course source'}</h2>${sourceDevelopmentHtml(session, locale)}</section>` : '';
   const quick = session.concepts.slice(0, 4).map((concept, index) => `<div data-question="${index + 1}"><details class="answer"><summary>${index + 1}. ${fr ? 'Que fait réellement' : 'What does'} ${esc(loc(concept.title, locale).replace(/^\d+\.\s*/, ''))}?</summary><p>${esc(loc(concept.body, locale))}</p></details></div>`).join('');
   const sources = sourceHtml(session, locale);
@@ -318,36 +318,63 @@ function slideMarkdown(session, locale) {
   };
   const fence = body => `\`\`\`text\n${body}\n\`\`\``;
 
+  // Beat mode: every concept carries the 4-beat arc (problem / idea / why-price
+  // / optional visual). Legacy mode keeps the older concept+check layout for the
+  // two sessions whose content predates the arc.
+  const beatMode = session.concepts.every(concept => concept.problem && concept.price);
+  const checkNote = index => {
+    const authored = asset.checkAnswers?.[index];
+    if (authored) return loc(authored, locale);
+    return fr ? 'Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement.'
+              : 'Allow thirty seconds of individual writing before any oral answer. Take one wrong answer and repair it publicly.';
+  };
+
   add(loc(session.title, locale), `${loc(session.summary, locale)}\n\n**Applied AI · ${session.level} · Session ${session.number}**`,
     fr ? 'Poser le problème avant de nommer le mécanisme. Recueillir une prédiction initiale et la conserver pour le ticket de sortie.'
        : 'Frame the problem before naming the mechanism. Collect an initial prediction and retain it for the exit ticket.');
 
-  add(fr ? 'Contrat de la séance' : 'Session contract', session.objectives.map(objective => `- ${loc(objective, locale)}`).join('\n'),
-    fr ? 'Ces objectifs sont observables : trace, calcul, comparaison. Une définition récitée ne clôt aucun objectif.'
-       : 'These outcomes are observable: trace, calculation, comparison. A recited definition closes none of them.');
+  if (!beatMode) {
+    add(fr ? 'Contrat de la séance' : 'Session contract', session.objectives.map(objective => `- ${loc(objective, locale)}`).join('\n'),
+      fr ? 'Ces objectifs sont observables : trace, calcul, comparaison. Une définition récitée ne clôt aucun objectif.'
+         : 'These outcomes are observable: trace, calculation, comparison. A recited definition closes none of them.');
+  }
 
   add(fr ? 'Carte du mécanisme' : 'Mechanism map', fence(loc(asset.diagram, locale)),
     fr ? 'Faire relier chaque étape à la suivante par un verbe causal. Signaler toute flèche purement décorative.'
        : 'Connect every step to the next with a causal verb. Flag any merely decorative arrow.');
 
-  // One concept slide + one concept-specific prompt slide, so the check can only
-  // be answered by someone who followed THIS session.
-  session.concepts.forEach((concept, index) => {
-    const title = loc(concept.title, locale);
-    add(title, `${loc(concept.body, locale)}${concept.formula ? `\n\n\`${concept.formula}\`` : ''}`, loc(asset.notes[index], locale));
-    const prompt = asset.prompts[index];
-    if (prompt) {
-      add(`${fr ? 'Contrôle' : 'Check'} — ${title.replace(/^\d+\.\s*/, '')}`, `> ${loc(prompt, locale)}`,
-        fr ? 'Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement.'
-           : 'Allow thirty seconds of individual writing before any oral answer. Take one wrong answer and repair it publicly.');
-    }
-  });
+  if (beatMode) {
+    // Four-beat arc, one beat per slide: the check question closes the why/price
+    // beat and its note carries the expected right and wrong answers.
+    session.concepts.forEach((concept, index) => {
+      const short = loc(concept.title, locale).replace(/^\d+\.\s*/, '');
+      add(`${fr ? 'Le problème' : 'The problem'} — ${short}`, loc(concept.problem, locale), loc(asset.problemNotes[index], locale));
+      add(`${fr ? 'L’idée' : 'The idea'} — ${short}`, `${loc(concept.body, locale)}${concept.formula ? `\n\n\`${concept.formula}\`` : ''}`, loc(asset.notes[index], locale));
+      const prompt = asset.prompts[index];
+      add(`${fr ? 'Pourquoi / à quel prix' : 'Why / at what price'} — ${short}`,
+        `${loc(concept.price, locale)}${prompt ? `\n\n> ${fr ? 'Contrôle :' : 'Check:'} ${loc(prompt, locale)}` : ''}`, checkNote(index));
+      const visual = asset.conceptVisuals?.[index];
+      if (visual) add(`${fr ? 'Support visuel' : 'Visual support'} — ${short}`, fence(loc(visual.body, locale)), loc(visual.note, locale));
+    });
+  } else {
+    // One concept slide + one concept-specific prompt slide, so the check can only
+    // be answered by someone who followed THIS session.
+    session.concepts.forEach((concept, index) => {
+      const title = loc(concept.title, locale);
+      add(title, `${loc(concept.body, locale)}${concept.formula ? `\n\n\`${concept.formula}\`` : ''}`, loc(asset.notes[index], locale));
+      const prompt = asset.prompts[index];
+      if (prompt) add(`${fr ? 'Contrôle' : 'Check'} — ${title.replace(/^\d+\.\s*/, '')}`, `> ${loc(prompt, locale)}`, checkNote(index));
+    });
+  }
 
-  add(fr ? 'Cas guidé — données' : 'Worked case — data', loc(session.worked, locale),
-    fr ? 'Masquer le résultat final. Faire annoncer le signe, la forme et l’ordre de grandeur avant chaque opération.'
-       : 'Hide the final result. Elicit sign, shape, and order of magnitude before every operation.');
+  if (!beatMode) {
+    add(fr ? 'Cas guidé — données' : 'Worked case — data', loc(session.worked, locale),
+      fr ? 'Masquer le résultat final. Faire annoncer le signe, la forme et l’ordre de grandeur avant chaque opération.'
+         : 'Hide the final result. Elicit sign, shape, and order of magnitude before every operation.');
+  }
 
-  add(fr ? 'Cas guidé — trace complète' : 'Worked case — full trace', fence(loc(asset.trace, locale)),
+  add(fr ? 'Cas guidé — trace complète' : 'Worked case — full trace',
+    beatMode ? `${loc(session.worked, locale)}\n\n${fence(loc(asset.trace, locale))}` : fence(loc(asset.trace, locale)),
     fr ? 'Dérouler ligne par ligne. Une incohérence se localise à la première étape fautive, pas seulement sur la dernière ligne.'
        : 'Walk line by line. Locate an inconsistency at the first faulty step, not only on the final line.');
 
@@ -356,45 +383,71 @@ function slideMarkdown(session, locale) {
   const rows = loc(table.rows, locale);
   add(loc(table.title, locale),
     `| ${headers.join(' | ')} |\n|${headers.map(() => '---').join('|')}|\n${rows.map(row => `| ${row.join(' | ')} |`).join('\n')}`,
-    fr ? 'Faire remplir la dernière ligne par les apprenants avant de la révéler : c’est le compromis qui décide en production.'
-       : 'Have learners fill the final row before revealing it: that trade-off is what decides in production.');
+    table.note ? loc(table.note, locale)
+      : fr ? 'Faire remplir la dernière ligne par les apprenants avant de la révéler : c’est le compromis qui décide en production.'
+           : 'Have learners fill the final row before revealing it: that trade-off is what decides in production.');
 
   add(fr ? 'Laboratoire causal' : 'Causal lab',
     `**${fr ? 'Prédire → modifier une variable → exécuter → expliquer l’écart' : 'Predict → change one variable → run → explain the delta'}**\n\n/interactives/curriculum/${session.lab}.html?lang=${locale}`,
     fr ? 'Conserver les valeurs initiales et finales. Interdire les changements simultanés qui rendent l’écart impossible à attribuer.'
        : 'Retain initial and final values. Do not allow simultaneous changes that make the delta impossible to attribute.');
 
-  asset.misconceptions.forEach((item, index) => {
-    add(`${fr ? 'Erreur fréquente' : 'Common error'} ${index + 1}`, `> ${loc(item.claim, locale)}\n\n${loc(item.repair, locale)}`,
-      fr ? 'Faire produire le contre-exemple minimal par le groupe avant de donner la correction.'
-         : 'Have the group produce the smallest counterexample before giving the correction.');
-  });
+  if (beatMode) {
+    add(fr ? 'Erreurs fréquentes' : 'Common errors',
+      asset.misconceptions.map(item => `> ${loc(item.claim, locale)}\n\n${loc(item.repair, locale)}`).join('\n\n'),
+      fr ? 'Pour chaque affirmation, faire produire le contre-exemple minimal par le groupe avant de donner la correction.'
+         : 'For each claim, have the group produce the smallest counterexample before giving the correction.');
+  } else {
+    asset.misconceptions.forEach((item, index) => {
+      add(`${fr ? 'Erreur fréquente' : 'Common error'} ${index + 1}`, `> ${loc(item.claim, locale)}\n\n${loc(item.repair, locale)}`,
+        fr ? 'Faire produire le contre-exemple minimal par le groupe avant de donner la correction.'
+           : 'Have the group produce the smallest counterexample before giving the correction.');
+    });
+  }
 
-  add(fr ? 'Frontière de validité' : 'Validity boundary', loc(session.limitation, locale),
-    fr ? 'La limite n’est pas une note de bas de page : elle définit les cas où le mécanisme ne suffit plus.'
-       : 'The boundary is not a footnote: it defines the cases where the mechanism no longer suffices.');
+  if (beatMode) {
+    add(fr ? 'Frontière, preuve et sources' : 'Boundary, evidence, and sources',
+      `${loc(session.limitation, locale)}\n\n**${fr ? 'Statut de preuve :' : 'Evidence status:'}** ${loc(session.evidence, locale)}\n\n${session.sources.map(source => `- ${localizedSource(source, locale)}`).join('\n')}`,
+      fr ? 'Séparer mécanisme vérifiable, choix d’implémentation rapporté et résultat expérimental. La précision de la preuve doit suivre celle de l’affirmation.'
+         : 'Separate verifiable mechanism, reported implementation choice, and experimental result. Evidence precision must match claim precision.');
+  } else {
+    add(fr ? 'Frontière de validité' : 'Validity boundary', loc(session.limitation, locale),
+      fr ? 'La limite n’est pas une note de bas de page : elle définit les cas où le mécanisme ne suffit plus.'
+         : 'The boundary is not a footnote: it defines the cases where the mechanism no longer suffices.');
 
-  add(fr ? 'Statut de preuve' : 'Evidence status', loc(session.evidence, locale),
-    fr ? 'Séparer mécanisme vérifiable, choix d’implémentation rapporté et résultat expérimental. La précision de la preuve doit suivre celle de l’affirmation.'
-       : 'Separate verifiable mechanism, reported implementation choice, and experimental result. Evidence precision must match claim precision.');
+    add(fr ? 'Statut de preuve' : 'Evidence status', loc(session.evidence, locale),
+      fr ? 'Séparer mécanisme vérifiable, choix d’implémentation rapporté et résultat expérimental. La précision de la preuve doit suivre celle de l’affirmation.'
+         : 'Separate verifiable mechanism, reported implementation choice, and experimental result. Evidence precision must match claim precision.');
 
-  add(fr ? 'Sources à vérifier' : 'Sources to inspect', session.sources.map(source => `- ${localizedSource(source, locale)}`).join('\n'),
-    fr ? 'Attribuer chaque choix de produit au dossier fourni et conserver le statut rapporté tant qu’aucune source primaire indépendante ne le confirme.'
-       : 'Attribute each product choice to the supplied packet and retain reported status until an independent primary source confirms it.');
+    add(fr ? 'Sources à vérifier' : 'Sources to inspect', session.sources.map(source => `- ${localizedSource(source, locale)}`).join('\n'),
+      fr ? 'Attribuer chaque choix de produit au dossier fourni et conserver le statut rapporté tant qu’aucune source primaire indépendante ne le confirme.'
+         : 'Attribute each product choice to the supplied packet and retain reported status until an independent primary source confirms it.');
+  }
 
-  add(fr ? 'Défi de transfert' : 'Transfer challenge',
-    fr ? 'Changer une hypothèse. Comparer une référence. Définir une métrique et un seuil de retour arrière.'
-       : 'Change one assumption. Compare a baseline. Define a metric and rollback threshold.',
-    `${loc(session.concepts[4].body, locale)} ${loc(session.concepts[5].body, locale)}`);
+  if (asset.transfer) {
+    add(fr ? 'Défi de transfert' : 'Transfer challenge', loc(asset.transfer.body, locale), loc(asset.transfer.notes, locale));
+  } else {
+    add(fr ? 'Défi de transfert' : 'Transfer challenge',
+      fr ? 'Changer une hypothèse. Comparer une référence. Définir une métrique et un seuil de retour arrière.'
+         : 'Change one assumption. Compare a baseline. Define a metric and rollback threshold.',
+      `${loc(session.concepts[4].body, locale)} ${loc(session.concepts[5].body, locale)}`);
+  }
 
-  add(fr ? 'Synthèse' : 'Synthesis', session.concepts.map(concept => `- ${loc(concept.title, locale).replace(/^\d+\.\s*/, '')}`).join('\n'),
-    fr ? 'Faire reconstruire la chaîne sans regarder les slides. Réouvrir uniquement le premier point de rupture.'
-       : 'Rebuild the chain without looking at the slides. Reopen only the first break.');
+  if (beatMode) {
+    add(fr ? 'Synthèse et ticket de sortie' : 'Synthesis and exit ticket',
+      `${session.concepts.map(concept => `- ${loc(concept.title, locale).replace(/^\d+\.\s*/, '')}`).join('\n')}\n\n**${fr ? 'Ticket : mécanisme · trace · observation · frontière · preuve · prochaine expérience' : 'Ticket: mechanism · trace · observation · boundary · evidence · next experiment'}**`,
+      fr ? 'Faire reconstruire la chaîne sans regarder les slides, puis remplir le ticket en six lignes maximum. Comparer à la prédiction initiale du premier slide et nommer ce qui a réellement changé.'
+         : 'Rebuild the chain without looking at the slides, then fill the ticket in at most six lines. Compare with the opening prediction and name what actually changed.');
+  } else {
+    add(fr ? 'Synthèse' : 'Synthesis', session.concepts.map(concept => `- ${loc(concept.title, locale).replace(/^\d+\.\s*/, '')}`).join('\n'),
+      fr ? 'Faire reconstruire la chaîne sans regarder les slides. Réouvrir uniquement le premier point de rupture.'
+         : 'Rebuild the chain without looking at the slides. Reopen only the first break.');
 
-  add(fr ? 'Ticket de sortie' : 'Exit ticket',
-    fr ? '**Mécanisme · trace · observation · frontière · preuve · prochaine expérience**' : '**Mechanism · trace · observation · boundary · evidence · next experiment**',
-    fr ? 'Six lignes maximum. Comparer à la prédiction initiale et nommer ce qui a réellement changé. Citer une trace conservée qui permet à un pair de vérifier la conclusion.'
-       : 'Six lines maximum. Compare with the initial prediction and name what actually changed. Cite one retained trace that lets a peer verify the conclusion.');
+    add(fr ? 'Ticket de sortie' : 'Exit ticket',
+      fr ? '**Mécanisme · trace · observation · frontière · preuve · prochaine expérience**' : '**Mechanism · trace · observation · boundary · evidence · next experiment**',
+      fr ? 'Six lignes maximum. Comparer à la prédiction initiale et nommer ce qui a réellement changé. Citer une trace conservée qui permet à un pair de vérifier la conclusion.'
+         : 'Six lines maximum. Compare with the initial prediction and name what actually changed. Cite one retained trace that lets a peer verify the conclusion.');
+  }
 
   return `---\nmarp: true\ntheme: spawnkit\npaginate: true\nauthor: "Yann Isola"\nlang: ${locale}\n---\n\n${slides.join('\n\n---\n\n')}\n`;
 }

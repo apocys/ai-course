@@ -265,7 +265,7 @@ Mécanismes établis; les simplifications numériques sont pédagogiques.
 
 # Sources à vérifier
 
-- Dossier de cours bilingue fourni par le propriétaire, Chapter 9.
+- Dossier de cours bilingue fourni par le propriétaire, chapitre 9.
 - Vaswani et al., Attention Is All You Need (2017).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
