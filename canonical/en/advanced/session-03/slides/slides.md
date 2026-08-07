@@ -65,7 +65,9 @@ Calling the API (Application Programming Interface) “by hand” requires rewri
 
 ---
 
-## Slide 5 — The class `Agent````python
+## Slide 5 — The class `Agent`
+
+```python
 from claude_agent_sdk import Agent
 
 agent_support = Agent(
@@ -77,16 +79,22 @@ agent_support = Agent(
     ),
     tools=[chercher_kb, creer_ticket],
 )
-````instructions` = **the behavioral contract**. Anything not there is left to interpretation of the model.
+```
+
+`instructions` = **the behavioral contract**. Anything not there is left to interpretation of the model.
 
 ---
 
-## Slide 6 — The `Runner`: the agentic loop```python
+## Slide 6 — The `Runner`: the agentic loop
+
+```python
 from claude_agent_sdk import Runner
 
 res = Runner.run(agent_support, "Facturé deux fois ce mois-ci.")
 print(res.final_output)
-```What `Runner.run()` does:
+```
+
+What `Runner.run()` does:
 
 1. Send message + instructions + tool diagrams
 2. The model responds: final text **or** tool calls
@@ -95,7 +103,9 @@ print(res.final_output)
 
 ---
 
-## Slide 7 — The complete flow```
+## Slide 7 — The complete flow
+
+```
 Utilisateur → [Guardrail entrée] → Agent (modèle)
                                      │
                    ┌── appel outil ──┤── handoff ──→ Autre agent
@@ -105,7 +115,9 @@ Utilisateur → [Guardrail entrée] → Agent (modèle)
                    └── résultat ──→ (boucle)
                                      │
                              [Guardrail sortie] → Utilisateur
-```The **hooks** observe each arrow. The **typed context** circulates everywhere — never in the prompt.
+```
+
+The **hooks** observe each arrow. The **typed context** circulates everywhere — never in the prompt.
 
 ---
 
@@ -118,7 +130,9 @@ Utilisateur → [Guardrail entrée] → Agent (modèle)
 
 ---
 
-## Slide 9 — Tools: the decorator `@tool````python
+## Slide 9 — Tools: the decorator `@tool`
+
+```python
 @tool
 def chercher_kb(requete: str, max_resultats: int = 5) -> str:
     """Recherche dans la base de connaissances interne.
@@ -130,7 +144,9 @@ def chercher_kb(requete: str, max_resultats: int = 5) -> str:
         max_resultats: nombre maximal de documents.
     """
     ...
-```- **Docstring → description sent to model**
+```
+
+- **Docstring → description sent to model**
 - **Type hints → JSON schema** (JavaScript Object Notation)
 - Default value → optional parameter
 
@@ -179,7 +195,9 @@ A **handoff** = transfer of control: agent A passes **the conversation** to agen
 
 ---
 
-## Slide 14 — Handoffs: implementation```python
+## Slide 14 — Handoffs: implementation
+
+```python
 from claude_agent_sdk import Agent, handoff
 
 agent_triage = Agent(
@@ -190,7 +208,9 @@ agent_triage = Agent(
     handoffs=[handoff(agent_facturation),
               handoff(agent_conformite)],
 )
-```The model sees each handoff as a pseudo-tool `transfer_to_X` — **it is he who decides to route**.
+```
+
+The model sees each handoff as a pseudo-tool `transfer_to_X` — **it is he who decides to route**.
 
 ---
 
@@ -204,9 +224,15 @@ agent_triage = Agent(
 
 ## Slide 16 — Anti-pattern: the amnesic subagent
 
-❌ **Bad**```python
+❌ **Bad**
+
+```python
 Runner.run(agent_redacteur, "Rédige la section 2.")
-```✅ **Good**```python
+```
+
+✅ **Good**
+
+```python
 Runner.run(agent_redacteur, f"""
 Mission : rédiger la section 2 du rapport « {titre} ».
 Plan global : {plan}
@@ -214,11 +240,15 @@ Sections déjà rédigées (résumé) : {resume}
 Ton : formel. Public : direction financière. 400–600 mots.
 Livrable : Markdown, sans préambule.
 """)
-```> **A subagent does not share your working memory.** #1 cause of multi-agent failure in production.
+```
+
+> **A subagent does not share your working memory.** #1 cause of multi-agent failure in production.
 
 ---
 
-## Slide 17 — Guardrails: hard validation```python
+## Slide 17 — Guardrails: hard validation
+
+```python
 @input_guardrail
 def bloquer_pan(ctx, agent, message: str):
     """Refuse tout numéro de carte bancaire."""
@@ -226,7 +256,9 @@ def bloquer_pan(ctx, agent, message: str):
         return GuardrailTripwire(triggered=True,
             message="Utilisez le portail sécurisé.")
     return GuardrailTripwire(triggered=False)
-```- **Input guardrail**: before the model · **Output guardrail**: after
+```
+
+- **Input guardrail**: before the model · **Output guardrail**: after
 - Tripwire triggered → run interrupted + **dedicated exception** to catch
 
 ---
@@ -255,7 +287,9 @@ Regulatory compliance requires the deterministic layer.
 
 ---
 
-## Slide 20 — Hooks: lifecycle observability```python
+## Slide 20 — Hooks: lifecycle observability
+
+```python
 class HooksAudit(RunHooks):
     async def on_tool_start(self, ctx, agent, tool):
         logger.info("agent=%s outil=%s", agent.name, tool.name)
@@ -263,13 +297,17 @@ class HooksAudit(RunHooks):
         logger.info("handoff %s → %s", source.name, cible.name)
 
 Runner.run(agent, msg, hooks=HooksAudit())
-```Uses: regulatory audit, latency/cost metrics, kill-switch.
+```
+
+Uses: regulatory audit, latency/cost metrics, kill-switch.
 
 > **Examination distinction:** hook = observe · guardrail = block. The main safety goes into the guardrails.
 
 ---
 
-## Slide 21 — Context variables: shared typed state```python
+## Slide 21 — Context variables: shared typed state
+
+```python
 @dataclass
 class ContexteClient:
     client_id: str
@@ -296,31 +334,43 @@ The context is **never serialized in the prompt** — only what the tools *retur
 
 ## Slide 23 — Pattern 1: coordinator + sub-agents
 
-The coordinator breaks down, delegates, aggregates.```python
+The coordinator breaks down, delegates, aggregates.
+
+```python
 options_coordinateur = {
     "allowedTools": ["Read", "Grep", "Task"],  # ⬅ "Task" = droit de déléguer
     "maxTurns": 40,
 }
-```> **Examination pitfall:** without `"Task"` in `allowedTools`, no subagents — the coordinator tries everything **himself, silently**. Symptom: “My multi-agent only uses one agent”.
+```
+
+> **Examination pitfall:** without `"Task"` in `allowedTools`, no subagents — the coordinator tries everything **himself, silently**. Symptom: “My multi-agent only uses one agent”.
 
 ---
 
-## Slide 24 — Pattern 2: pipeline```python
+## Slide 24 — Pattern 2: pipeline
+
+```python
 brut    = Runner.run(agent_extracteur, document).final_output
 analyse = Runner.run(agent_analyste,  f"Données :\n{brut}").final_output
 rapport = Runner.run(agent_redacteur, f"Analyse :\n{analyse}").final_output
-```✅ Steps testable in isolation, model sized per step
+```
+
+✅ Steps testable in isolation, model sized per step
 ❌ Cumulative latency, upstream error propagated
 → **exit guardrail between stages**
 
 ---
 
-## Slide 25 — Pattern 3: parallel```python
+## Slide 25 — Pattern 3: parallel
+
+```python
 taches = [Runner.run_async(agent_analyste, c) for c in chunks]
 resultats = await asyncio.gather(*taches, return_exceptions=True)
 ok     = [r.final_output for r in resultats if not isinstance(r, Exception)]
 echecs = [r for r in resultats if isinstance(r, Exception)]
-```- **`return_exceptions=True`**: a failure does not cancel the N−1 successes
+```
+
+- **`return_exceptions=True`**: a failure does not cancel the N−1 successes
 - Latency ÷ N, but simultaneous tokens × N → be careful of **rate limits** ⚠
 
 ---
@@ -340,7 +390,9 @@ echecs = [r for r in resultats if isinstance(r, Exception)]
 
 1. **Tool error** → try/except in tool, actionable text returned to model
 2. **Agent failure** → `max_turns` (loops), output guardrail + controlled restart, then **fallback**
-3. **Timeout** → `asyncio.wait_for(..., timeout=120)` + **idempotence** of edge effect tools```python
+3. **Timeout** → `asyncio.wait_for(..., timeout=120)` + **idempotence** of edge effect tools
+
+```python
 try:
     res = await asyncio.wait_for(Runner.run_async(agent, msg), timeout=120)
 except asyncio.TimeoutError:

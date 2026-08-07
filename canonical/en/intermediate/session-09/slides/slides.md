@@ -121,11 +121,15 @@ The product must be designed **knowing** that:
 
 ---
 
-## Slide 11 — The “human in the loop” spectrum```
+## Slide 11 — The “human in the loop” spectrum
+
+```
 Entièrement      Approbation      Contrôle humain      Entièrement
 automatisé  →     humaine     →     (override)     →     manuel
    🤖              🤖✋👤             🤖👁️👤              👤(🤖 assiste)
-```**Human in the loop = human in the loop.**
+```
+
+**Human in the loop = human in the loop.**
 
 <!-- Notes: Draw on the board. Clear definitions: *automated* = the AI ​​acts alone; *approval* = nothing is executed without prior validation; *override* = the AI ​​acts, the human monitors and can override; *manual* = human does, AI assists. -->
 
@@ -160,7 +164,9 @@ automatisé  →     humaine     →     (override)     →     manuel
 
 ## Slide 14 — When AI adds value
 
-### The value triangle```
+### The value triangle
+
+```
         Volume élevé
            ▲
           ╱ ╲
@@ -169,7 +175,9 @@ automatisé  →     humaine     →     (override)     →     manuel
        ╱───────╲
 Tolérance à     Boucle de
 l'imperfection  rétroaction claire
-```**All three conditions together — not two out of three.**
+```
+
+**All three conditions together — not two out of three.**
 
 <!-- Notes: Each condition: *volume* (the task comes up often enough to absorb the effort), *tolerance* (an error is corrected without disaster), *feedback* (we know how to measure whether the AI is doing well, and the signal fuels the improvement). -->
 
@@ -274,7 +282,9 @@ l'imperfection  rétroaction claire
 
 ---
 
-## Slide 23 — The decision tree: build / buy / fine-tune```
+## Slide 23 — The decision tree: build / buy / fine-tune
+
+```
 Besoin identifié
    │
    ├─ Une API sur étagère + bon prompt suffit ? ──── OUI → 🛒 BUY (≈80 % des cas)
@@ -284,7 +294,9 @@ Besoin identifié
    │                │ NON
    └─ Souveraineté totale exigée / le modèle EST
       le produit / budget conséquent ? ────────────── OUI → 🏗️ BUILD (rare)
-```> **Notes:** Fine-tuning = refining an existing model on its own data. Build from scratch = build from scratch. Important reading order: we go down the tree, we don't jump floors. “Buy” is the default; the other two are justified by proof.
+```
+
+> **Notes:** Fine-tuning = refining an existing model on its own data. Build from scratch = build from scratch. Important reading order: we go down the tree, we don't jump floors. “Buy” is the default; the other two are justified by proof.
 
 ---
 

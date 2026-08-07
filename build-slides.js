@@ -18,15 +18,21 @@ const THEME = path.join(ROOT, 'themes', 'spawnkit.css');
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
 const WANT_PDF = process.argv.includes('--pdf');
 
-const FRONTMATTER = [
+const FRONTMATTER_LINES = [
   '---',
   'marp: true',
   'theme: spawnkit',
   'paginate: true',
   'author: "Yann Isola"',
-  '---',
-  '',
-].join('\n');
+];
+
+// NOTE: do NOT put `lang:` in the Marp frontmatter. Marp promotes it to a
+// per-slide directive and stamps data-lang="…" + --lang:…; on every <section>,
+// which rewrites all 86 decks byte-for-byte and trips the immutable-bytes
+// gates. The document language is set by post-render replacement instead.
+function frontmatter() {
+  return [...FRONTMATTER_LINES, '---', ''].join('\n');
+}
 
 function hasMarpFrontmatter(src) {
   return /^---\s*\n[\s\S]*?\bmarp:\s*true\b[\s\S]*?\n---/.test(src);
@@ -40,13 +46,28 @@ function stripFrontmatter(src) {
 
 function normalize(src) {
   const body = hasMarpFrontmatter(src) ? stripFrontmatter(src) : src;
-  return FRONTMATTER + body;
+  return frontmatter() + body;
+}
+
+// Each entry: [directory containing session-* dirs, marp lang, isEnglish]
+const DECK_ROOTS = [
+  ...LEVELS.map(l => [path.join(ROOT, l), 'fr-FR', false, l]),
+  ...LEVELS.map(l => [path.join(ROOT, 'canonical', 'en', l), 'en', true, l]),
+];
+
+// canonical/en decks carry a fixed reciprocal-locale pill back to the French
+// deck. tests/course-quality.test.js asserts both `lang="en"` and
+// `hreflang="fr"` on every English support, so re-inject it after marp render.
+function localeSwitch(level, sess) {
+  return `<a class="locale-switch" hreflang="fr" href="/fr/${level}/${sess}/slides/slides.html"`
+    + ` style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;`
+    + `background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">Français</a>`;
 }
 
 let built = 0, normalizedNew = 0, kept = 0, errors = [];
 
-for (const level of LEVELS) {
-  const levelDir = path.join(ROOT, level);
+for (const [levelDir, htmlLang, isEnglish, levelName] of DECK_ROOTS) {
+  const level = path.relative(ROOT, levelDir);
   if (!fs.existsSync(levelDir)) continue;
   const sessions = fs.readdirSync(levelDir).filter(d => d.startsWith('session-')).sort();
 
@@ -69,11 +90,16 @@ for (const level of LEVELS) {
         '--allow-local-files',
         '-o', htmlPath,
       ], { cwd: ROOT, stdio: 'pipe' });
-      // marp-cli defaults to en-US in this environment. The course decks are
-      // French; fix the document metadata without injecting a per-slide lang
-      // directive that creates noisy data-lang/style churn in every SVG.
+      // marp-cli derives the document language from the SYSTEM locale (here
+      // fr_FR), not from a fixed en-US, so we must rewrite the <html> tag by
+      // pattern rather than string-matching a hardcoded 'en-US'. Only the
+      // <html> tag is touched: per-<section> lang attributes are left as marp
+      // emitted them, which keeps the rendered bytes stable for the immutable
+      // French baseline manifest.
       const rendered = fs.readFileSync(htmlPath, 'utf8');
-      fs.writeFileSync(htmlPath, rendered.replaceAll('lang="en-US"', 'lang="fr-FR"'), 'utf8');
+      let out = rendered.replace(/(<html\b[^>]*?)\blang="[^"]*"/i, `$1lang="${htmlLang}"`);
+      if (isEnglish) out = out.replace('<body>', `<body>${localeSwitch(levelName, sess)}`);
+      fs.writeFileSync(htmlPath, out, 'utf8');
       built++;
 
       if (WANT_PDF) {

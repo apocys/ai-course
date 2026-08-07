@@ -117,11 +117,15 @@ A classic chatbot responds:
 
 ## Slide 11 — Time 3: ACT
 
-### The tools are the hands of the agent```json
+### The tools are the hands of the agent
+
+```json
 { "outil": "chercher_vols",
   "arguments": { "origine": "CDG", "destination": "LIS",
                   "semaine": "2026-07-14" } }
-```**You already know this step: it's the tool calling from Session 5.**
+```
+
+**You already know this step: it's the tool calling from Session 5.**
 
 <!-- Notes: Explicit link with Session 5: the tool call IS the “act”. Safety reminder: the model requests, your code executes. Without tools, the loop “thinks in a vacuum” — it can only speak. -->
 
@@ -150,12 +154,16 @@ with an agenda conflict, human validation and a breakdown along the way.
 
 ## Slide 14 — Planning
 
-### Break it down before you act```
+### Break it down before you act
+
+```
 Objectif : vol Paris–Lisbonne compatible agenda
 Plan : 1. Chercher les vols   2. Consulter l'agenda
        3. Choisir le meilleur  4. Validation utilisateur
        5. Réserver             6. Confirmer
-```> **Notes:** Resume after the break. The plan is produced by the model itself (often triggered by the system prompt: “make a plan before you act”). It's text in context — nothing magical, not a hidden feature of the Application Programming Interface (API).
+```
+
+> **Notes:** Resume after the break. The plan is produced by the model itself (often triggered by the system prompt: “make a plan before you act”). It's text in context — nothing magical, not a hidden feature of the Application Programming Interface (API).
 
 ---
 

@@ -91,9 +91,13 @@ Each specialized agent has:| | |
 
 ---
 
-## Slide 8 — Pattern 1: the pipeline (the chain)```
+## Slide 8 — Pattern 1: the pipeline (the chain)
+
+```
 🔍 Chercheur → ✍️ Rédacteur → 🕵️ Vérificateur → 📣 Publieur
-```- Each agent transforms the output of the previous one
+```
+
+- Each agent transforms the output of the previous one
 - **linear flow, set in advance by the developer**
 - ✅ Simple, predictable, debuggable (inspectable intermediate deliverables)
 - ❌ Rigid: what if the Verifier rejects?
@@ -102,14 +106,18 @@ Each specialized agent has:| | |
 
 ---
 
-## Slide 9 — Pattern 2: orchestrator / performers```
+## Slide 9 — Pattern 2: orchestrator / performers
+
+```
             ┌────────────────┐
             │ ORCHESTRATEUR  │  décompose · délègue · assemble
             └──┬─────┬────┬──┘
                ▼     ▼    ▼
            🔍       ✍️      🕵️
         (les exécutants ne se parlent pas entre eux)
-```- The decomposition is **decided at execution**, by an agent
+```
+
+- The decomposition is **decided at execution**, by an agent
 - ✅ Flexible, parallelizable
 - ❌ Bottleneck + single point of failure
 
@@ -117,11 +125,15 @@ Each specialized agent has:| | |
 
 ---
 
-## Slide 10 — Pattern 3: debate / consensus```
+## Slide 10 — Pattern 3: debate / consensus
+
+```
 ✍️ Rédacteur A ──┐
                  ├──▶ ⚖️ JUGE ──▶ meilleure version / synthèse
 ✍️ Rédacteur B ──┘
-```- **Independent** answers → a judge decides (or a vote)
+```
+
+- **Independent** answers → a judge decides (or a vote)
 - ✅ Cross-check reliability: two agents rarely hallucinate *the same*
 - ✅ **Divergences** = information (→ going back to humans)
 - ❌ Cost × number of debaters
@@ -130,7 +142,9 @@ Each specialized agent has:| | |
 
 ---
 
-## Slide 11 — Boss 4: the supervisor```
+## Slide 11 — Boss 4: the supervisor
+
+```
         ┌──────────────┐
         │ SUPERVISEUR  │  observe · valide · interrompt · réassigne
         └──────┬───────┘
@@ -138,7 +152,9 @@ Each specialized agent has:| | |
    ┌───────────┼───────────┐
    ▼           ▼           ▼
  Agent 1     Agent 2     Agent 3
-```**Orchestrator** = distributes work · **Supervisor** = quality & safety control
+```
+
+**Orchestrator** = distributes work · **Supervisor** = quality & safety control
 
 <!-- Speaker notes: The orchestrator/supervisor confusion is THE pitfall of the quiz. Formula to repeat: “the project manager vs quality control + compliance manager”. The two are often combined — especially in finance, health, legal. The supervisor detects: infinite loops, off-topic, rule violations. -->
 
@@ -216,7 +232,9 @@ And there, historically: **chaos.**
 
 ---
 
-## Slide 18 — The N × M problem```
+## Slide 18 — The N × M problem
+
+```
   3 applications          4 outils
   ┌──────────┐           ┌──────────────┐
   │ Claude   │──┬──┬──┬──│ Base de       │
@@ -226,7 +244,9 @@ And there, historically: **chaos.**
                          │ Slack         │
                          └──────────────┘
       3 × 4 = 12 intégrations sur mesure 😱
-```+1 application → +4 integrations · +1 tool → +3 integrations
+```
+
++1 application → +4 integrations · +1 tool → +3 integrations
 
 <!-- Speaker Notes: Draw the 12 arrows on the board if possible — the visual effect of the spaghetti dish is worth a thousand words. Each arrow = code, authentication, maintenance, bugs, redone each time. Question to the room: “Does this remind you of a problem that has already been solved in IT? » → next slide. -->
 
@@ -247,7 +267,9 @@ And there, historically: **chaos.**
 
 ---
 
-## Slide 20 — MCP architecture: the Host · Client · Server trio```
+## Slide 20 — MCP architecture: the Host · Client · Server trio
+
+```
 ┌───────────────────────────────┐        ┌────────────────────────┐
 │  HÔTE  = votre application    │        │  SERVEUR MCP           │
 │  (Claude Desktop, IDE,        │        │  = expose des capacités│
@@ -257,7 +279,9 @@ And there, historically: **chaos.**
 │   │  1 client ↔ 1 serveur     │        │  (ex. serveur GitHub)  │
 │   └───────────────────┘       │        └────────────────────────┘
 └───────────────────────────────┘
-```**Host** = the computer · **Client** = the USB port · **Server** = the device
+```
+
+**Host** = the computer · **Client** = the USB port · **Server** = the device
 
 <!-- Speaker notes: THE slide to know by heart — this is question 8 of the quiz. Expand: the host hosts the model and decides which servers to connect; the client manages ONE connection (3 servers = 3 clients in the host); the server exposes the capabilities. Open tab 2 of the parallel page: the diagram is clickable there. -->
 
@@ -328,7 +352,9 @@ MCP servers available off the shelf (list growing every week ⚠):
 
 ---
 
-## Slide 26 — Build YOUR MCP server (pseudo-code)```
+## Slide 26 — Build YOUR MCP server (pseudo-code)
+
+```
 serveur = nouveau ServeurMCP("crm-interne")
 
 serveur.tool("chercher_client",
@@ -341,18 +367,24 @@ serveur.resource("crm://clients/actifs",
   lecture: () => crm.listeActifs())
 
 serveur.démarrer(transport: stdio)
-```> **Speaker Notes:** Three messages: (1) each `tool` = exactly the S5 tool definition — name, description, diagram: “you already know how to do it”; (2) written ONCE → all your hosts benefit (the N+M gain); (3) security does not change — least privilege, human validation for the irreversible. No one should copy the code: it is conceptual pseudo-code.
+```
+
+> **Speaker Notes:** Three messages: (1) each `tool` = exactly the S5 tool definition — name, description, diagram: “you already know how to do it”; (2) written ONCE → all your hosts benefit (the N+M gain); (3) security does not change — least privilege, human validation for the irreversible. No one should copy the code: it is conceptual pseudo-code.
 
 ---
 
-## Slide 27 — NewsRoom, final version 🏗️```
+## Slide 27 — NewsRoom, final version 🏗️
+
+```
               ┌─ SUPERVISEUR (conformité) ─┐
               ▼             ▼              ▼
  🔍 Chercheur → ✍️ Rédacteur → 🕵️ Vérificateur → 📣 Publieur
      │                             │                │
   [MCP: recherche web]      [MCP: recherche]   [MCP: Slack]
                                                 + validation humaine ✋
-```**4 specialized agents · supervised pipeline · tools connected in MCP · human safeguard before publication**
+```
+
+**4 specialized agents · supervised pipeline · tools connected in MCP · human safeguard before publication**
 
 <!-- Speaker Notes: The final photo that brings the ENTIRE session (and sessions 5–6) together. Have a participant comment on it: boss? communication ? MCP primitives used? guardrails? If he can explain everything, the session is won. “You now have all the pieces of a professional multi-agent system. » -->
 

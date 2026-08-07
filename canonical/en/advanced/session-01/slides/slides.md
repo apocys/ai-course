@@ -31,7 +31,9 @@ Yann Isola · Preparation *Claude Certified Architect*
 
 # Slide 3 — The minimum contract
 
-Three **required** fields: `model`, `max_tokens`, `messages````bash
+Three **required** fields: `model`, `max_tokens`, `messages`
+
+```bash
 curl https://api.anthropic.com/v1/messages \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2023-06-01" \
@@ -41,7 +43,9 @@ curl https://api.anthropic.com/v1/messages \
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "Bonjour"}]
   }'
-```⚠ Volatile model names — always check docs.anthropic.com
+```
+
+⚠ Volatile model names — always check docs.anthropic.com
 
 <!-- Notes: `anthropic-version` pins API contract. Without him → error. `max_tokens` has NO defect (pitfall Q1 of the quiz). -->
 
@@ -51,15 +55,21 @@ curl https://api.anthropic.com/v1/messages \
 
 - The model can stop **before** the ceiling
 - If it reaches it → response **truncated** with HTTP **200** ✅😱
-- Billing = input tokens + output tokens (different rates, output ≈ 5× ⚠)```json
+- Billing = input tokens + output tokens (different rates, output ≈ 5× ⚠)
+
+```json
 "usage": {"input_tokens": 58, "output_tokens": 1024}
-````output_tokens == max_tokens` → suspicion of truncation
+```
+
+`output_tokens == max_tokens` → suspicion of truncation
 
 <!-- Notes: Field anecdote: systems in production delivering truncated JSON for weeks due to failure to test stop_reason. Transition to slide 8. -->
 
 ---
 
-# Slide 5 — Calling via Python SDK```python
+# Slide 5 — Calling via Python SDK
+
+```python
 import anthropic
 client = anthropic.Anthropic()  # lit ANTHROPIC_API_KEY
 
@@ -73,7 +83,9 @@ response = client.messages.create(
 )
 print(response.content[0].text)
 print(response.usage, response.stop_reason)
-```> Notes: SDK = Software Development Kit. Insist: log `usage` systematically (cost observability). `content` is an ARRAY of blocks.
+```
+
+> Notes: SDK = Software Development Kit. Insist: log `usage` systematically (cost observability). `content` is an ARRAY of blocks.
 
 ---
 
@@ -106,12 +118,16 @@ Two consecutive identical roles → **400**
 
 ---
 
-# Slide 8 — Prefilling: putting words in the model’s mouth```python
+# Slide 8 — Prefilling: putting words in the model’s mouth
+
+```python
 messages=[
     {"role": "user", "content": "Liste 3 risques en JSON."},
     {"role": "assistant", "content": "{"}   # ← prefill
 ]
-```- Model **continues** from `{`
+```
+
+- Model **continues** from `{`
 - Remove preambles (“Of course! Here…”)
 - ⚠ The prefill is **not** in the response → re-prefix on client side
 
@@ -132,7 +148,9 @@ messages=[
 
 ---
 
-# Slide 10 — The canonical safeguard```python
+# Slide 10 — The canonical safeguard
+
+```python
 match response.stop_reason:
     case "end_turn":
         return extract_text(response)
@@ -144,7 +162,9 @@ match response.stop_reason:
         return handle_tool_loop(response)
     case _:
         raise UnexpectedStopReason(...)
-```> Notes: The `case _` protects against future API values. To be written in exercise 1.
+```
+
+> Notes: The `case _` protects against future API values. To be written in exercise 1.
 
 ---
 
@@ -162,11 +182,15 @@ match response.stop_reason:
 
 # Slide 12 — Cost: the conversation that becomes quadratic
 
-API **stateless** → full history is re-invoiced every round```python
+API **stateless** → full history is re-invoiced every round
+
+```python
 # 20 tours, 30k tokens d'historique moyen, 500 tokens de sortie
 total = sum(cout(30_000, 500) for _ in range(20))
 # ≈ 1,95 $ pour UNE conversation ⚠
-```× 10,000 users/day → **technical direction topic**
+```
+
+× 10,000 users/day → **technical direction topic**
 
 Parades: summary · sliding truncation · **prompt caching**
 
@@ -176,11 +200,15 @@ Parades: summary · sliding truncation · **prompt caching**
 
 # Slide 13 — “Lost in the middle”
 
-Recall of information according to its position in the context:```
+Recall of information according to its position in the context:
+
+```
 DÉBUT  ████████████  excellent
 MILIEU ██████        dégradé   ← ne rien enterrer ici
 FIN    ███████████   excellent
-```**Strategic placement:**
+```
+
+**Strategic placement:**
 - Large documents → at the top
 - Critical instructions + question → at the end
 - Key instruction in the middle of 80k log tokens → ❌
@@ -204,7 +232,9 @@ Profitable from **2 requests**: 1.25 + 0.10 = 1.35 < 2.00
 
 ---
 
-# Slide 15 — cache_control: syntax```python
+# Slide 15 — cache_control: syntax
+
+```python
 system=[{
     "type": "text",
     "text": GROS_CONTEXTE,          # 50k tokens stables
@@ -217,7 +247,9 @@ u = response.usage
 u.cache_creation_input_tokens   # écrits (×1,25 ⚠)
 u.cache_read_input_tokens       # lus (×0,10 ⚠)
 u.input_tokens                  # non cachés, plein tarif
-```> Notes: Three separate counters in usage — showing them is what allows you to verify that the cache is really working in prod.
+```
+
+> Notes: Three separate counters in usage — showing them is what allows you to verify that the cache is really working in prod.
 
 ---
 
@@ -234,9 +266,13 @@ u.input_tokens                  # non cachés, plein tarif
 
 ---
 
-# Slide 17 — Anti-pattern: the cache that costs more```python
+# Slide 17 — Anti-pattern: the cache that costs more
+
+```python
 system = f"[{datetime.now()}] Tu es un assistant..."  # ❌
-```- Leading timestamp → never identical prefix
+```
+
+- Leading timestamp → never identical prefix
 - 0% hits + 25% write overhead **on each call**
 - Result: we pay **more** than without cache
 
@@ -244,14 +280,18 @@ system = f"[{datetime.now()}] Tu es un assistant..."  # ❌
 
 ---
 
-# Slide 18 — Count before paying: count_tokens```python
+# Slide 18 — Count before paying: count_tokens
+
+```python
 count = client.messages.count_tokens(
     model="claude-sonnet-4-5",   # ⚠ tokenizer par modèle
     system="...",
     messages=[{"role": "user", "content": doc}],
 )
 print(count.input_tokens)   # sans génération
-```- Each **model family has its tokenizer**
+```
+
+- Each **model family has its tokenizer**
 - ❌ Never reuse a tiktoken count (OpenAI) for Claude
 - Orders of magnitude: ~3.5–4 car./token (English), a little denser in French
 
@@ -263,21 +303,29 @@ print(count.input_tokens)   # sans génération
 
 - **UX**: first token in ~1 s instead of waiting 30 s
 - Long generations: essential (HTTP timeouts)
-- SSE = **Server-Sent Events**: unidirectional HTTP flow `text/event-stream````
+- SSE = **Server-Sent Events**: unidirectional HTTP flow `text/event-stream`
+
+```
 event: content_block_delta
 data: {"delta":{"type":"text_delta","text":"Le"}}
-```> Notes: UX = User eXperience. SSE ≠ WebSocket: unidirectional, simple HTTP, proxy compatible (except buffering — see exercise 2C).
+```
+
+> Notes: UX = User eXperience. SSE ≠ WebSocket: unidirectional, simple HTTP, proxy compatible (except buffering — see exercise 2C).
 
 ---
 
-# Slide 20 — The HSE event cycle```
+# Slide 20 — The HSE event cycle
+
+```
 message_start          ← id, model, usage d'ENTRÉE
 content_block_start    ← ouverture bloc 0
 content_block_delta ×n ← les morceaux de texte
 content_block_stop     ← fermeture bloc 0
 message_delta          ← stop_reason + output_tokens ★
 message_stop           ← fin du flux
-```(+ `ping` keep-alive, + `error` possible during flow)
+```
+
+(+ `ping` keep-alive, + `error` possible during flow)
 
 ★ **Certificate trap: final metadata is in `message_delta`**
 
@@ -285,7 +333,9 @@ message_stop           ← fin du flux
 
 ---
 
-# Slide 21 — Streaming: implementation```python
+# Slide 21 — Streaming: implementation
+
+```python
 with client.messages.stream(
     model="claude-sonnet-4-5", max_tokens=1024,   # ⚠
     messages=[...],
@@ -294,7 +344,9 @@ with client.messages.stream(
         print(text, end="", flush=True)
     final = stream.get_final_message()
     print(final.stop_reason)             # toujours vérifier !
-```Low level version: `stream=True` + loop on `event.type`
+```
+
+Low level version: `stream=True` + loop on `event.type`
 → required for certification (exercise 2)
 
 <!-- Notes: Even in streaming, max_tokens truncation exists. A front that nicely displays truncated text remains a bug. -->
@@ -317,7 +369,9 @@ with client.messages.stream(
 
 ---
 
-# Slide 23 — Batch: code```python
+# Slide 23 — Batch: code
+
+```python
 batch = client.messages.batches.create(requests=[
     {"custom_id": f"doc-{i}",            # clé de corrélation
      "params": {"model": "claude-haiku-4-5",   # ⚠ petit modèle
@@ -329,7 +383,9 @@ batch = client.messages.batches.create(requests=[
 for r in client.messages.batches.results(batch.id):
     if r.result.type == "succeeded": traiter(r.custom_id, ...)
     else: rejouer(r.custom_id, r.result)  # errored/expired/canceled
-```> Notes: Final states: succeeded / errored / expired / canceled — a replay policy for everyone. Bonus: batch + caching CUMULATES (hits not guaranteed).
+```
+
+> Notes: Final states: succeeded / errored / expired / canceled — a replay policy for everyone. Bonus: batch + caching CUMULATES (hits not guaranteed).
 
 ---
 
@@ -349,7 +405,9 @@ RPM = Requests Per Minute · ITPM/OTPM = Input/Output Tokens Per Minute
 
 ---
 
-# Slide 25 — Exponential backoff with jitter```python
+# Slide 25 — Exponential backoff with jitter
+
+```python
 except anthropic.RateLimitError as e:
     retry_after = e.response.headers.get("retry-after")
     if retry_after:
@@ -357,7 +415,9 @@ except anthropic.RateLimitError as e:
     else:
         delai = min(60, 2**tentative) * random.uniform(0.5, 1.5)
     time.sleep(delai)
-```1. `retry-after` **bonus** on your formula
+```
+
+1. `retry-after` **bonus** on your formula
 2. Mandatory **Jitter** (“thundering herd” effect)
 3. The retry SDK already 2× by default → watch out for multiplicative layers
 
@@ -365,14 +425,18 @@ except anthropic.RateLimitError as e:
 
 ---
 
-# Slide 26 — Architect’s decision tree```
+# Slide 26 — Architect’s decision tree
+
+```
 Besoin temps réel ?
 ├── OUI → réponse longue ? → streaming SSE
 │         réponse courte ? → synchrone
 └── NON → volume massif ? → Batches API (−50 % ⚠)
                             + petit modèle
                             + prompt caching si préfixe commun
-```Always: guard `stop_reason` + backoff 429 + log of `usage`
+```
+
+Always: guard `stop_reason` + backoff 429 + log of `usage`
 
 <!-- Notes: Operational summary. The bottom three reflexes apply to all THREE modes. -->
 

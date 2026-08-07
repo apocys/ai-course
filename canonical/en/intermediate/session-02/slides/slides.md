@@ -72,7 +72,9 @@
 **Content:**
 - **Knowledge cutoff date**: nothing seen after this date ⚠
 - Rare facts: obscure case law, confidential APIs, little-known people → fuzzy memory
-- Character counting → inheritance of tokenization**Visual:** timeline: teal zone “seen in training” up to a vertical copper line “cut”, then hatched gray “invisible” zone. A question mark in the gray area.
+- Character counting → inheritance of tokenization
+
+**Visual:** timeline: teal zone “seen in training” up to a vertical copper line “cut”, then hatched gray “invisible” zone. A question mark in the gray area.
 
 **Speaker Notes:** “The rarer a fact is in the training data, the fuzzier the memory. » Question of share price yesterday = gray area, except search tool.
 

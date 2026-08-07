@@ -84,10 +84,14 @@ th { background: #0F7A6C; color: #E9F6F3; }
 **The apprentice cook analogy 👨‍🍳**
 
 An apprentice who learns by watching ONE chef…
-If the boss salts too much → the apprentice salts too much. Without asking any questions.```
+If the boss salts too much → the apprentice salts too much. Without asking any questions.
+
+```
 Monde imparfait → données imparfaites → IA qui apprend ces défauts
               → décisions injustes… à GRANDE échelle et TRÈS vite
-```⚠️ Bias is not a failure: the AI ​​reproduces **faithfully** what it has been shown. That's the trap.
+```
+
+⚠️ Bias is not a failure: the AI ​​reproduces **faithfully** what it has been shown. That's the trap.
 
 ---
 

@@ -278,11 +278,15 @@ Exploring an unknown database: **Grep entry points → Read to trace → increme
 
 ---
 
-# Slide 22 — Scenario 5: Claude Code in CI/CD```bash
+# Slide 22 — Scenario 5: Claude Code in CI/CD
+
+```bash
 # Bloqué en CI ? Il manque -p :
 claude -p "Analyse cette PR pour la sécurité" \
   --output-format json --json-schema review.json
-```- `-p` / `--print` = headless documented ⚠
+```
+
+- `-p` / `--print` = headless documented ⚠
 - 👻 Invented: `CLAUDE_HEADLESS=true`, `--batch`
 - CLAUDE.md = project context for CI (standards, fixtures, criteria)
 

@@ -106,11 +106,15 @@ At the end of these 2 hours, you will know:
 
 ## Slide 10 — What’s Really Circulating
 
-The model produces **structured text**, nothing else:```json
+The model produces **structured text**, nothing else:
+
+```json
 { "type": "tool_use", "id": "toolu_abc123",
   "name": "obtenir_meteo",
   "input": { "ville": "Lyon" } }
-```This is an **expressed wish**, not an executed action.
+```
+
+This is an **expressed wish**, not an executed action.
 
 <!-- Speaker Notes: Show the raw JSON. Crucial point: “It’s text. NOTHING happens until your code takes action. » Verification question: “If the model asks for a tool that does not exist? » → nothing executes, your code rejects. -->
 
@@ -140,7 +144,9 @@ Three elements, always:
 
 ---
 
-## Slide 13 — Complete example: get_weather```json
+## Slide 13 — Complete example: get_weather
+
+```json
 {
   "name": "obtenir_meteo",
   "description": "Obtient la météo actuelle pour une ville donnée.
@@ -157,7 +163,9 @@ Three elements, always:
     "required": ["ville"]
   }
 }
-```> **Speaker notes:** Dissect field by field, 3 minutes. Underline: `enum` for closed lists, `required` for mandatory, and a description PER parameter — “prompts everywhere”.
+```
+
+> **Speaker notes:** Dissect field by field, 3 minutes. Underline: `enum` for closed lists, `required` for mandatory, and a description PER parameter — “prompts everywhere”.
 
 ---
 
@@ -186,7 +194,9 @@ A good description says:
 
 ---
 
-## Slide 16 — The counterexample that hurts```json
+## Slide 16 — The counterexample that hurts
+
+```json
 {
   "name": "outil_donnees",
   "description": "Accède aux données.",
@@ -195,19 +205,25 @@ A good description says:
     "properties": { "q": { "type": "string" } }
   }
 }
-```**What's wrong?** (everything.)
+```
+
+**What's wrong?** (everything.)
 
 <!-- Speaker notes: Have the room searched for 60 seconds before correcting: vague name, useless description, mysterious `q` parameter, no `required`, zero borderline cases. Shock word: “A vague description, it’s an intern who is told “take care of things”. » Transition to Exercise 1. -->
 
 ---
 
-## Slide 17 — The tool_use loop: overview```
+## Slide 17 — The tool_use loop: overview
+
+```
 Vous ──(requête + outils)──▶ Modèle
 Vous ◀──(bloc tool_use)───── Modèle
 Votre code exécute 🔧 (validation, appel réel, logs)
 Vous ──(tool_result)───────▶ Modèle
 Vous ◀──(réponse finale)──── Modèle
-```Five steps. Always in this order.
+```
+
+Five steps. Always in this order.
 
 <!-- Speaker notes: Open the web simulator in parallel (“Simulator” tab). Announce: “We are going to carry out each step using the weather example. » Theater option: 3 volunteers play user/model/code — the model is only allowed post-its. -->
 
@@ -217,10 +233,14 @@ Vous ◀──(réponse finale)──── Modèle
 
 **① You → Model:** “What is the weather like in Lyon? » + the 3 tool definitions
 
-**② Model → You:** `stop_reason: "tool_use"` +```json
+**② Model → You:** `stop_reason: "tool_use"` +
+
+```json
 { "type": "tool_use", "id": "toolu_abc123",
   "name": "obtenir_meteo", "input": { "ville": "Lyon" } }
-```> **Speaker Notes:** The model read the 3 descriptions, chose `obtenir_meteo` (routing by reading!) and filled in the parameters according to the diagram. The `id` `toolu_abc123`: hold it, it returns to step 4.
+```
+
+> **Speaker Notes:** The model read the 3 descriptions, chose `obtenir_meteo` (routing by reading!) and filled in the parameters according to the diagram. The `id` `toolu_abc123`: hold it, it returns to step 4.
 
 ---
 
@@ -240,10 +260,14 @@ The model sees **none** of this.
 
 ## Slide 20 — Steps 4 & 5: result and final answer
 
-**④ You → Model:**```json
+**④ You → Model:**
+
+```json
 { "type": "tool_result", "tool_use_id": "toolu_abc123",
   "content": "18°C, ciel dégagé, vent 12 km/h" }
-```**⑤ Model → You:** *“It is currently 18°C ​​in Lyon, with a clear sky and a light wind. »*
+```
+
+**⑤ Model → You:** *“It is currently 18°C ​​in Lyon, with a clear sky and a light wind. »*
 
 <!-- Speaker notes: THE killer detail: `tool_use_id` must be EXACTLY the `id` from step 2. This is the breadcrumb trail that pairs request and response — essential when the model requires several tools in parallel. Beginner mistake #1. -->
 
@@ -279,12 +303,16 @@ The model sees **none** of this.
 
 ## Slide 23 — When it breaks: is_error
 
-Weather API is down? **Don't lie to the model.**```json
+Weather API is down? **Don't lie to the model.**
+
+```json
 { "type": "tool_result", "tool_use_id": "toolu_abc123",
   "is_error": true,
   "content": "Erreur : ville 'Lyom' introuvable.
               Vouliez-vous dire 'Lyon' ?" }
-```The model can then: **correct itself** (try again with “Lyon”) or **honestly inform** the user.
+```
+
+The model can then: **correct itself** (try again with “Lyon”) or **honestly inform** the user.
 
 <!-- Speaker Notes: Error message = prompt, again: a rich message gives the model a chance to catch up; a dry “Error 500”, none. Question to the room: “What happens if we send back “OK” when the database is down? » → next slide answer. -->
 

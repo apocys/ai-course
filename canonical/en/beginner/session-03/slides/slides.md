@@ -30,9 +30,13 @@ palette: ["#1A2230", "#0F7A6C", "#B4612A", "#E9F6F3", "#F4F7F6"]
 # NO. ❌
 
 ## She never sees your words.
-## She sees… **numbers**.```
+## She sees… **numbers**.
+
+```
 « Bonjour ! »  →  [ 14085 , 0 ]   →  🧮 calculs  →  [ 3992, 618, … ]  →  « Salut ! … »
-```⚠ *Illustrative numbers — each model has its own*
+```
+
+⚠ *Illustrative numbers — each model has its own*
 
 ---
 
@@ -135,7 +139,9 @@ but not in **wheelbarrow** 🛞?
 > Like Paris and Lyon on a map of France…
 > but the map represents **MEANING**, not geography.
 
-**Words close in meaning = neighboring points on the map**```
+**Words close in meaning = neighboring points on the map**
+
+```
      roi •         • reine
    homme •         • femme
 

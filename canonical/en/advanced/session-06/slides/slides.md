@@ -112,7 +112,9 @@ At the end of these 2.5 hours, you will know:
 
 ---
 
-## Slide 10 — The canonical structure```markdown
+## Slide 10 — The canonical structure
+
+```markdown
 # facturation-api
 
 ## Vue d'ensemble
@@ -129,7 +131,9 @@ API REST de facturation — Python 3.12 / FastAPI / PostgreSQL.
 ## Pièges connus
 - tests/integration/ exige : docker compose up -d db
 - NE JAMAIS éditer app/migrations/ à la main (Alembic)
-```> **Speaker notes:** The 4 sections: overview, conventions, commands, gotchas. Emphasize *exact and copyable* commands: `poetry run pytest`, not “run tests”. Certification question: which section reduces execution errors the most? → the exact commands.
+```
+
+> **Speaker notes:** The 4 sections: overview, conventions, commands, gotchas. Emphasize *exact and copyable* commands: `poetry run pytest`, not “run tests”. Certification question: which section reduces execution errors the most? → the exact commands.
 
 ---
 
@@ -192,7 +196,9 @@ The most specific **complete** the most general.
 
 ---
 
-## Slide 16 — settings.json: allow / deny```json
+## Slide 16 — settings.json: allow / deny
+
+```json
 {
   "permissions": {
     "allow": [
@@ -206,7 +212,9 @@ The most specific **complete** the most general.
     ]
   }
 }
-```⚠ Exact syntax: see official doc of the day — the **logic** is stable
+```
+
+⚠ Exact syntax: see official doc of the day — the **logic** is stable
 
 <!-- Speaker Notes: Three rules: (1) patterns by command prefix — `Bash(git diff:*)` covers variants; (2) `deny` ALWAYS wins over `allow`; (3) the unlisted → interactive confirmation… or headless refusal. This third rule sets up Part E—set the scene now. -->
 
@@ -286,9 +294,13 @@ A booby-trapped code comment or web page may contain instructions
 
 ## Slide 23 — [Exercise 3] then… the pipeline employee 🏭
 
-**Part E — Headless & CI/CD mode**```bash
+**Part E — Headless & CI/CD mode**
+
+```bash
 claude -p "Révise ce diff et liste les problèmes de sécurité"
-```- `-p` / `--print`: **no interface**, executes, prints, terminates
+```
+
+- `-p` / `--print`: **no interface**, executes, prints, terminates
 - Exit code usable by the pipeline
 
 <!-- Speaker Notes: Transition after the hooks exercise. The same binary, a flag: the agent becomes a pipeline component. Ask the killer question: “Who clicks “allow” at 3 a.m. in a CI runner? » → person. Next slide. -->
@@ -309,10 +321,14 @@ claude -p "Révise ce diff et liste les problèmes de sécurité"
 
 ---
 
-## Slide 25 — Pattern 1: automatic PR review```
+## Slide 25 — Pattern 1: automatic PR review
+
+```
 PR ouverte → checkout → claude -p "revue du diff :
 bugs, sécurité, conventions CLAUDE.md" → commentaire sur la PR
-```- Permissions: **read only** + `Bash(git diff:*)`
+```
+
+- Permissions: **read only** + `Bash(git diff:*)`
 - **Non-blocking** at launch — complements the human, does not replace it
 - Timeout on the job = cost ceiling
 

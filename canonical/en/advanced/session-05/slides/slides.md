@@ -71,7 +71,9 @@ Preparation *Claude Certified Architect*
 
 ---
 
-# Architecture: the three components```
+# Architecture: the three components
+
+```
 ┌──────────────── HÔTE (IDE, app de chat) ────────────────┐
 │   ┌──────────┐     ┌──────────┐     ┌──────────┐        │
 │   │ Client 1 │     │ Client 2 │     │ Client 3 │        │
@@ -81,7 +83,9 @@ Preparation *Claude Certified Architect*
     ┌────▼─────┐     ┌────▼─────┐     ┌────▼─────┐
     │filesystem│     │  GitHub  │     │PostgreSQL│
     └──────────┘     └──────────┘     └──────────┘
-```**Golden rule: 1 client ↔ 1 server.** 3 servers ⇒ 3 clients.
+```
+
+**Golden rule: 1 client ↔ 1 server.** 3 servers ⇒ 3 clients.
 
 ---
 
@@ -105,7 +109,9 @@ Preparation *Claude Certified Architect*
 |---|---|---|
 | Query | ✅ | ✅ |
 | Answer | ✅ (the same) | — |
-| Notification | ❌ | ❌ |```json
+| Notification | ❌ | ❌ |
+
+```json
 { "jsonrpc": "2.0", "id": 42, "method": "tools/call",
   "params": { "name": "rechercher_commande",
               "arguments": { "numero": "CMD-2026-0193" } } }
@@ -142,18 +148,24 @@ The server = **subprocess** of the host. JSON-RPC to stdin/stdout.
 - ⚡ Minimum latency, zero network
 - 🔒 No open ports · permissions inherited from the OS
 - 🔁 Host-related life cycle
-- 📓 **Logs on stderr — never stdout!**```json
+- 📓 **Logs on stderr — never stdout!**
+
+```json
 { "mcpServers": { "commandes": {
     "command": "python",
     "args": ["/opt/mcp/serveur_commandes.py"] } } }
 ```---
 
-# The stdio trap (exercise demo)```python
+# The stdio trap (exercise demo)
+
+```python
 @mcp.tool()
 def rechercher(numero: str) -> dict:
     print("debug: étape 2 OK")   # ← 💥 BOUM
     ...
-```- `print()` written to **stdout** → corrupts JSON-RPC stream
+```
+
+- `print()` written to **stdout** → corrupts JSON-RPC stream
 - Client fails to parse messages → broken session
 
 ✅ Solution: `logging` configured to **stderr**, or file.
@@ -215,7 +227,9 @@ but “WHO decides to invoke it?” »**
 
 - Input: **JSON Schema** — the model knows which arguments to provide
 - Output: structured content blocks (`text`, `image`, embedded resource)
-- **Side effects allowed** ⇒ user consent required```json
+- **Side effects allowed** ⇒ user consent required
+
+```json
 { "name": "rembourser_commande",
   "description": "Rembourse une commande. Refusé > 500 $.",
   "inputSchema": { "type": "object",
@@ -239,12 +253,16 @@ but “WHO decides to invoke it?” »**
 
 - **Configured** prompt templates: name, description, arguments
 - Presented by the host: slash command, drop-down menu
-- Use cases: repeatable and structured flows```json
+- Use cases: repeatable and structured flows
+
+```json
 { "name": "rapport_incident",
   "arguments": [
     { "name": "severite", "required": true },
     { "name": "systeme",  "required": true } ] }
-```Examples: PR analysis · contract review · incident report
+```
+
+Examples: PR analysis · contract review · incident report
 
 ---
 
@@ -270,7 +288,9 @@ but “WHO decides to invoke it?” »**
 
 ---
 
-# MCP server in Python — skeleton```python
+# MCP server in Python — skeleton
+
+```python
 from mcp.server.fastmcp import FastMCP
 mcp = FastMCP("commandes")
 
@@ -286,11 +306,15 @@ def fiche(numero: str) -> str: ...
 def analyse_litige(numero: str, motif: str) -> str: ...
 
 mcp.run()   # stdio par défaut
-```⚠ *SDK API evolving — check version.*
+```
+
+⚠ *SDK API evolving — check version.*
 
 ---
 
-# Server-side safeguard: the $500```python
+# Server-side safeguard: the $500
+
+```python
 MAX_REMBOURSEMENT = 500.0
 
 @mcp.tool()
@@ -299,7 +323,9 @@ def rembourser_commande(numero: str, montant: float) -> dict:
         return { "statut": "refuse", "escalade": True,
                  "raison": "Validation humaine requise" }
     return { "statut": "effectue", ... }
-```> 🛡️ In the **prompt**: a *suggestion*, bypassable by injection.
+```
+
+> 🛡️ In the **prompt**: a *suggestion*, bypassable by injection.
 > In the **server**: a *law*, which holds even if the model is manipulated.
 > **Defense in Depth** — exam question.
 
@@ -308,19 +334,25 @@ def rembourser_commande(numero: str, montant: float) -> dict:
 # Standardization at the border
 
 Two MCP servers, two date formats:
-`15/03/2026` (internal) · `27 Mar 2026` (carrier)```python
+`15/03/2026` (internal) · `27 Mar 2026` (carrier)
+
+```python
 def normaliser_date(valeur: str) -> str:
     for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d %b %Y"):
         try:
             return datetime.strptime(valeur, fmt).date().isoformat()
         except ValueError: continue
     raise ValueError(f"Format inconnu : {valeur!r}")
-```> ✅ ISO 8601 everywhere, in **code**, at the border.
+```
+
+> ✅ ISO 8601 everywhere, in **code**, at the border.
 > ❌ Never “the model will guess” — ambiguity 03/04 = April 3 or March 4?
 
 ---
 
-# MCP client in Python```python
+# MCP client in Python
+
+```python
 async with stdio_client(params) as (lecture, ecriture):
     async with ClientSession(lecture, ecriture) as session:
         init = await session.initialize()        # négociation
@@ -328,7 +360,9 @@ async with stdio_client(params) as (lecture, ecriture):
         resultat = await session.call_tool(      # invocation
             "rembourser_commande",
             {"numero": "CMD-1", "montant": 750.0})
-```- `ClientSession` manages handshake, `id`, request/response correlation
+```
+
+- `ClientSession` manages handshake, `id`, request/response correlation
 - Multiple servers ⇒ multiple sessions + **namespacing** tools
 (`nordcommerce.rechercher` / `transporteur.statut`)
 

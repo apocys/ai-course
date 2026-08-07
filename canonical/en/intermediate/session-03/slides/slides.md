@@ -32,10 +32,14 @@ Yann Isola
 
 **2:04 a.m. The pipeline is dead.**
 
-The model returned, on the 3,412th invoice:```
+The model returned, on the 3,412th invoice:
+
+```
 Voici le JSON demandé :
 {"montant": 1250, "devise": "EUR"
-```Verbous preamble + missing comma = parser crashed.
+```
+
+Verbous preamble + missing comma = parser crashed.
 
 <!-- Notes: Question to the room: “Who has ever seen an LLM add text before JSON despite the instruction “ONLY JSON”? » Let the hands rise. It’s universal — and that’s the starting point. -->
 
@@ -75,7 +79,9 @@ Names according to suppliers: *tool use* (Anthropic), *function calling / struct
 
 ---
 
-## Slide 7 — The diagram in practice```json
+## Slide 7 — The diagram in practice
+
+```json
 {
   "name": "extraire_note_de_frais",
   "input_schema": {
@@ -90,7 +96,9 @@ Names according to suppliers: *tool use* (Anthropic), *function calling / struct
     "required": ["montant","devise","date","categorie"]
   }
 }
-```> **Notes:** Dissect: `enum` → the model cannot invent “displacement”; `required` → guaranteed fields present. Golden rule to announce: everything that can be constrained in the diagram must be.
+```
+
+> **Notes:** Dissect: `enum` → the model cannot invent “displacement”; `required` → guaranteed fields present. Golden rule to announce: everything that can be constrained in the diagram must be.
 
 ---
 
@@ -107,9 +115,13 @@ Names according to suppliers: *tool use* (Anthropic), *function calling / struct
 
 Received: “Customer dinner, **forty-two euros**”
 
-Model output:```json
+Model output:
+
+```json
 {"montant": 402, "devise": "EUR", "categorie": "repas", ...}
-```✅ Diagram: **valid** · ❌ Reality: **false** (402 ≠ 42)
+```
+
+✅ Diagram: **valid** · ❌ Reality: **false** (402 ≠ 42)
 
 This is a **semantic error** — invisible to the validator.
 
@@ -129,7 +141,9 @@ This is a **semantic error** — invisible to the validator.
 
 ---
 
-## Slide 11 — The pattern: validate → retry with feedback```
+## Slide 11 — The pattern: validate → retry with feedback
+
+```
 resultat = appel_llm(document, schema)
 erreurs  = valider_metier(resultat)   # montant > 0, date ≤ aujourd'hui…
 si erreurs :
@@ -137,7 +151,9 @@ si erreurs :
         feedback = "Erreur : " + erreurs + ". Corrige et renvoie.")
 si échec après N tentatives :
     escalader_vers_humain(document)
-```> **Notes:** Three non-negotiable rules: (1) SPECIFIC feedback — “amount 402 is not shown anywhere in the document”, not “this is wrong, try again”; (2) attempt ceiling (2–3); (3) human climbing route. Infinite loop = infinite bill.
+```
+
+> **Notes:** Three non-negotiable rules: (1) SPECIFIC feedback — “amount 402 is not shown anywhere in the document”, not “this is wrong, try again”; (2) attempt ceiling (2–3); (3) human climbing route. Infinite loop = infinite bill.
 
 ---
 
@@ -237,14 +253,18 @@ A demo = 5 cases chosen by the person who **wanted** it to work.
 
 ---
 
-## Slide 20 — The evaluation stack: 4 floors```
+## Slide 20 — The evaluation stack: 4 floors
+
+```
    ↑ coût, lenteur, fiabilité "vérité terrain"
 4. Évaluation humaine       — échantillonnage, cas escaladés
 3. Juge LLM                 — grille de notation, À CALIBRER
 2. Golden set               — 50–500 exemples ⚠ validés
 1. Assertions (code)        — parse ? champs requis ? montant > 0 ?
    ↓ gratuit, instantané, à chaque commit
-```> **Notes:** Principle of the pyramid: each level filters for the next. Assertions rotate with each change; humans, on sample. Detail each floor in the following 3 slides.
+```
+
+> **Notes:** Principle of the pyramid: each level filters for the next. Assertions rotate with each change; humans, on sample. Detail each floor in the following 3 slides.
 
 ---
 

@@ -127,7 +127,9 @@ At the end of these 2 hours, you will know:
 
 ---
 
-## Slide 11 — Retry & exponential backoff```
+## Slide 11 — Retry & exponential backoff
+
+```
 Tentative 1 → échec (429/5xx)
    attendre 1 s (+ jitter)
 Tentative 2 → échec
@@ -135,7 +137,9 @@ Tentative 2 → échec
 Tentative 3 → échec
    attendre 4 s (+ jitter)
 Tentative 4 → échec → abandon PROPRE (message clair à l'utilisateur)
-```- **Jitter** = random variation → prevents 1,000 clients from trying again at the same time
+```
+
+- **Jitter** = random variation → prevents 1,000 clients from trying again at the same time
 - ❌ Never retry **400/401/403**: an invalid request remains invalid
 
 <!-- Speaker notes: Diagram to reproduce on the board if necessary. Explain the “thundering herd” effect: without jitter, all clients try again at the same second and recreate the peak. With backoff + jitter, the Monday 9 a.m. experience goes from “30% errors” to “2–3 s wait for the less lucky”. -->
@@ -157,13 +161,17 @@ Starting from the **user**, not from the technique:
 
 ---
 
-## Slide 13 — Where does time go?```
+## Slide 13 — Where does time go?
+
+```
 Latence totale =
    réseau aller (~50–100 ms)
  + TTFT (Time To First Token, délai avant le 1er token : ~0,2–1 s ⚠)
  + génération (proportionnelle aux tokens de SORTIE)
  + réseau retour
-```- The dominant position: **the generation of output tokens**
+```
+
+- The dominant position: **the generation of output tokens**
 - Consequence: a response 2× shorter ≈ 2× faster
 
 <!-- Speaker notes: Counter-intuitive insight: controlling the length of responses (concision guideline, `max_tokens`) is an optimization of LATENCY as well as cost. Participants often believe that latency comes from the network — no, it comes from generation. -->
@@ -181,9 +189,13 @@ Latence totale =
 
 ---
 
-## Slide 15 — Project 3: the invoice is counted in tokens```
+## Slide 15 — Project 3: the invoice is counted in tokens
+
+```
 Coût = tokens_entrée × prix_entrée + tokens_sortie × prix_sortie
-```- 1 token ≈ ¾ word in English; in French ≈ 1.3–2 tokens/word ⚠
+```
+
+- 1 token ≈ ¾ word in English; in French ≈ 1.3–2 tokens/word ⚠
 - The **exit costs 3 to 5 times more expensive** than the entry ⚠
 - Orders of magnitude ⚠ (July 2026): ~0.1–1 $/M tokens d'entrée (petits modèles) à ~2–15 $/M (large) — **check today's grid**
 
@@ -251,10 +263,14 @@ One model = billions of **weights** (numbers). How many bits per weight?
 
 ---
 
-## Slide 18c — In practice: GGUF + Ollama, and WHEN to use it```bash
+## Slide 18c — In practice: GGUF + Ollama, and WHEN to use it
+
+```bash
 ollama run llama3:8b-instruct-q4_K_M "Bonjour !"
 # 70B : ollama pull <modele>:70b-q4_K_M  # ~40 Go, GGUF
-```- **Supplier API** (default) → quantization **does not concern you**
+```
+
+- **Supplier API** (default) → quantization **does not concern you**
 - **Self-hosting** (sovereignty, sensitive data, large volume) → **Q4 by default**, upgrade if necessary
 
 <!-- Speaker notes: `q4_K_M` = 4 bits, “K” blocks, medium size. Emphasize: quantization does not make a small model as good as a large one — it makes a **large model executable** locally. A 70B-Q4 > an 8B-FP16 with a comparable footprint. Transition to observability. -->
@@ -357,15 +373,21 @@ Three final questions:
 ## Slide 26 — Ramp up: horizontal + queue
 
 - **Horizontal**: several identical instances behind a **load balancer** — rather than a giant machine
-- For **massive asynchronous**: architecture with **queue** (queue)```
+- For **massive asynchronous**: architecture with **queue** (queue)
+
+```
 Producteurs → [ File d'attente ] → Workers (au rythme du rate limit) → Résultats
-```Example: 50,000 documents/night, rate limit 500 req/min ⚠ → the queue absorbs, the workers smooth, everything is ready in the morning
+```
+
+Example: 50,000 documents/night, rate limit 500 req/min ⚠ → the queue absorbs, the workers smooth, everything is ready in the morning
 
 <!-- Speaker notes: The queue reconciles two incompatible rhythms: the massive arrival of tasks and the throughput authorized by the supplier. Bonus: free resilience — if the supplier falls for 10 minutes, the line grows then empties, nothing is lost. This was scenario B of Exercise 2. -->
 
 ---
 
-## Slide 27 — SupportBot architecture in production```
+## Slide 27 — SupportBot architecture in production
+
+```
 Employé → Passerelle API → Backend (serverless)
               │                 │  ├── cache de prompt (fournisseur)
               │                 │  ├── routeur petit/grand modèle
@@ -373,7 +395,9 @@ Employé → Passerelle API → Backend (serverless)
               │                 ▼
               │          Fournisseur LLM (streaming SSE)
               └── Journalisation → Dashboard + alertes
-```**10,000 req/day · p95 < 3 sec · ~$1,100/month ⚠ · zero keys exposed**
+```
+
+**10,000 req/day · p95 < 3 sec · ~$1,100/month ⚠ · zero keys exposed**
 
 <!-- Speaker notes: Summary slide — the loop is closed: each component responds to a problem seen in the session. Have the room name each brick: “What is the gateway for? The router? Why is the newspaper plugged in everywhere? » 2–3 minutes of active recapitulation. -->
 

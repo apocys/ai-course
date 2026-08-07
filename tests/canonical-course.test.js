@@ -117,10 +117,20 @@ test('canonical English mirrors 30 French sessions with five supports and transl
       `${relativePath} retains a French UI/body marker`,
     );
     assert.doesNotMatch(html, /\b(?:isartificial|wrongwith)\b/i, `${relativePath} contains a known lost-whitespace defect`);
-    assert.doesNotMatch(
-      html,
-      /[A-Za-z](?:<\/(?:strong|em|code|b|i)>|<(?:strong|em|code|b|i)>)[A-Za-z]/,
-      `${relativePath} loses whitespace at an inline prose tag`,
+    // Lost-whitespace defect: prose glued to an inline tag, e.g.
+    // "…of events<strong>Sound familiar?</strong>". Single-letter emphasis is
+    // excluded because acronym expansion (<strong>R</strong>ed,
+    // <strong>G</strong>enerative) is correct typography, not a defect.
+    const inlineTagGlue = /[A-Za-z](?:<\/(?:strong|em|code|b|i)>|<(?:strong|em|code|b|i)>)[A-Za-z]/g;
+    const acronymInitial = /<(strong|em|b|i)>[A-Za-z]<\/\1>[a-z]/;
+    const glueDefects = [...html.matchAll(inlineTagGlue)].filter(match => {
+      const window = html.slice(Math.max(0, match.index - 20), match.index + match[0].length + 20);
+      return !acronymInitial.test(window);
+    });
+    assert.equal(
+      glueDefects.length,
+      0,
+      `${relativePath} loses whitespace at an inline prose tag: ${glueDefects.map(d => d[0]).join(', ')}`,
     );
     const scripts = extractScripts(html);
     for (const script of scripts) {
