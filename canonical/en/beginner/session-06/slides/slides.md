@@ -121,7 +121,7 @@ Well-paid job offers shown more often to men; expensive loans targeting certain 
 
 ---
 
-#Privacy: where does the data come from? 🔍
+# Privacy: where does the data come from? 🔍
 
 The AIs learned thanks to… **us**:
 
@@ -181,7 +181,7 @@ We observe → we understand → we adjust.
 
 ---
 
-#The black box 📦❓
+# The black box 📦❓
 
 > Imagine a strange distributor: you insert your file…
 > 💡 *beep beep* … he takes out a paper: **“REFUSED”**.
@@ -361,7 +361,7 @@ Result:
 
 <!-- _class: lead -->
 
-#Thank you! 🎭
+# Thank you! 🎭
 
 ## At home:
 📱 Exercise 2: **the privacy audit of your phone**

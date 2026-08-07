@@ -260,7 +260,7 @@ Less water, less pesticides, more yield. 🌍
 
 ---
 
-#The golden rule 🥇
+# The golden rule 🥇
 
 > # “AI does not replace humans —
 > # she **assists** him.”

@@ -12,6 +12,8 @@
  *   no-heading      slide with body text but no heading
  *   empty           slide with (almost) no content
  *   fr-residue      French strings left inside an English deck
+ *   fr-in-code      French text inside a code block / diagram in an English deck
+ *   guillemet       orphan « or » left by the translation pass
  *   broken-img      image reference whose asset file does not exist
  */
 const fs = require('node:fs');
@@ -44,11 +46,14 @@ function decks() {
 }
 
 function splitSlides(src) {
+  // Drop YAML frontmatter, then split on '---' separators that sit outside
+  // fenced code. Marp treats the frontmatter terminator as the first slide
+  // boundary, so stripping it first keeps slide numbers aligned with Marp's.
   const body = src.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, '');
   const slides = [];
   let cur = [], inFence = false;
   for (const line of body.split('\n')) {
-    if (/^```/.test(line.trim())) inFence = !inFence;
+    if (/^\s*```/.test(line)) inFence = !inFence;
     if (!inFence && /^---\s*$/.test(line)) { slides.push(cur.join('\n')); cur = []; continue; }
     cur.push(line);
   }
@@ -104,6 +109,26 @@ for (const deck of decks()) {
       const hits = [...new Set((vis.match(FR_MARKERS) || []).map(w => w.toLowerCase()))]
         .filter(w => !FR_ALLOW.has(w));
       if (hits.length >= 3) add(deck, no, 'fr-residue', hits.slice(0, 6).join(' '));
+
+      // French inside code blocks / ASCII diagrams (invisible to the check above,
+      // which strips fences — but learners still read it on the projected slide).
+      for (const fence of slide.match(/```[\s\S]*?```/g) || []) {
+        for (const line of fence.split('\n')) {
+          if (/^```/.test(line.trim())) continue;
+          const fr = [...new Set((line.match(FR_MARKERS) || []).map(w => w.toLowerCase()))]
+            .filter(w => !FR_ALLOW.has(w));
+          const accents = /[àâçéèêëîïôûùÿœ]/i.test(line);
+          if (fr.length >= 2 || (accents && fr.length >= 1)) {
+            add(deck, no, 'fr-in-code', line.trim().slice(0, 70));
+          }
+        }
+      }
+
+      // orphan guillemets left by the translation pass
+      for (const line of slide.split('\n')) {
+        const o = (line.match(/«/g) || []).length, c = (line.match(/»/g) || []).length;
+        if (o !== c) add(deck, no, 'guillemet', line.trim().slice(0, 70));
+      }
     }
 
     // broken image references

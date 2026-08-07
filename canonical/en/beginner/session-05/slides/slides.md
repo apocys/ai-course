@@ -375,7 +375,7 @@ Themes to choose from: 🚀 postcard from the year 3000 · 🐉 fantastic animal
 
 <!-- _class: lead -->
 
-#Thank you! 🎨🎙👁
+# Thank you! 🎨🎙👁
 
 ## To check at home:
 

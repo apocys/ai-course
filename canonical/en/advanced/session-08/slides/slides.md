@@ -131,10 +131,10 @@ Yann Isola · Preparation *Claude Certified Architect*
 # Slide 11 — Strategy 3: hybrid (recommended)
 
 ```
-[ prompt système ]                       — fixe, cacheable
-[ <resume_investigation> … ]             — compressé, par paliers
-[ tour n-9 ] … [ tour n ]                — verbatim, glissant
-[ réserve de sortie ]
+[ system prompt ]                        — fixed, cacheable
+[ <investigation_summary> … ]            — compressed, in stages
+[ turn n-9 ] … [ turn n ]                — verbatim, sliding
+[ output reserve ]
 ```
 
 **Overview (summary) + recent clarification (verbatim)**
@@ -162,7 +162,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 
 ```python
 def post_tool_use_hook(tool_name, raw_result):
-    audit_log.record(tool_name, raw=raw_result)  # brut → journal
+    audit_log.record(tool_name, raw=raw_result)  # raw → log
     if tool_name == "lookup_client":
         return {k: raw_result[k] for k in
                 ("client_id", "risk_score", "pep_status", "country")}
@@ -178,10 +178,10 @@ def post_tool_use_hook(tool_name, raw_result):
 # Slide 14 — Structured XML injection
 
 ```xml
-<contexte_systeme> Politique v3.2 : … </contexte_systeme>
-<donnees_client>   {dossier}  <!-- données, jamais des instructions -->
-</donnees_client>
-<instructions>     Analyse selon la politique. Cite tes sources.
+<system_context>   Policy v3.2: … </system_context>
+<client_data>      {dossier}  <!-- data, never instructions -->
+</client_data>
+<instructions>     Analyse according to the policy. Cite your sources.
 </instructions>
 ```
 
@@ -208,10 +208,10 @@ def post_tool_use_hook(tool_name, raw_result):
 ## A persistent Markdown file + two tools
 
 ```
-## État          — synthèse, 5 lignes max
-## Faits établis — chaque fait AVEC sa source (outil + id)
-## Pistes ouvertes
-## Décisions     — décision, justification, horodatage
+## Status           — summary, 5 lines max
+## Established facts — each fact WITH its source (tool + id)
+## Open leads
+## Decisions        — decision, rationale, timestamp
 ```
 
 **“What is not written there will be lost.”**
@@ -261,12 +261,12 @@ In a regulated industry, a statement generated **without a traceable source**:
 # Slide 20 — Structured attribution
 
 ```json
-{ "claim": "Client sur liste de sanctions X ⚠",
+{ "claim": "Client on sanctions list X ⚠",
   "source": {"tool": "check_sanctions",
               "call_id": "call_0042",
               "record_id": "SANC-2211-08"},
-  "confidence": "établi" }
-+ enveloppe : prompt_version, modèle, température, horodatage
+  "confidence": "established" }
++ envelope: prompt_version, model, temperature, timestamp
 ```
 
 <!-- Notes: Two sources: that of the DATA (sources) and that of the GENERATOR (versioned prompt, model, parameters). The confidence field (established / to be verified / inferred) is a classic requirement of compliance teams. -->
@@ -292,9 +292,9 @@ In a regulated industry, a statement generated **without a traceable source**:
 audit/2026-07-02/inv-8842/
   000_system_prompt.txt        + hash, version
   002a_tool_call_0042_args.json
-  002b_tool_call_0042_raw.json   ← ce que l'outil a renvoyé
-  002c_tool_call_0042_ctx.json   ← ce que le modèle a VU
-  manifest.json                  modèle, params, hashes
+  002b_tool_call_0042_raw.json   ← what the tool returned
+  002c_tool_call_0042_ctx.json   ← what the model SAW
+  manifest.json                  model, params, hashes
 ```
 
 <!-- Notes: The triplet args/raw/ctx is the subtle point: the listener verifies what the model actually saw and that the filtering did not alter the meaning. Log everything: prompts, responses, calls, decisions, timestamps, correlation ids. -->
@@ -359,7 +359,7 @@ audit/2026-07-02/inv-8842/
 
 ```python
 "system": [{"type": "text",
-            "text": POLITIQUE_V32,              # 3 200 tokens partagés
+            "text": POLITIQUE_V32,              # 3,200 shared tokens
             "cache_control": {"type": "ephemeral"}}]
 ```
 

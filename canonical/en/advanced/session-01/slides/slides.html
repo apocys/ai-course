@@ -41,7 +41,7 @@ Yann Isola · Preparation <em>Claude Certified Architect</em></p>
   -d <span class="hljs-string">&#x27;{
     &quot;model&quot;: &quot;claude-sonnet-4-5&quot;,
     &quot;max_tokens&quot;: 1024,
-    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Bonjour&quot;}]
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}]
   }&#x27;</span>
 </code></pre>
 <p><img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> Volatile model names — always check docs.anthropic.com</p>
@@ -60,14 +60,14 @@ Yann Isola · Preparation <em>Claude Certified Architect</em></p>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="6" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h1 id="slide-5--calling-via-python-sdk">Slide 5 — Calling via Python SDK</h1>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">import</span> anthropic
-client = anthropic.Anthropic()  <span class="hljs-comment"># lit ANTHROPIC_API_KEY</span>
+client = anthropic.Anthropic()  <span class="hljs-comment"># reads ANTHROPIC_API_KEY</span>
 
 response = client.messages.create(
     model=<span class="hljs-string">&quot;claude-sonnet-4-5&quot;</span>,        <span class="hljs-comment"># <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></span>
     max_tokens=<span class="hljs-number">1024</span>,
-    temperature=<span class="hljs-number">0.2</span>,                   <span class="hljs-comment"># tâche technique</span>
-    stop_sequences=[<span class="hljs-string">&quot;FIN_RAPPORT&quot;</span>],
-    system=<span class="hljs-string">&quot;Analyste financier. Français, concis.&quot;</span>,
+    temperature=<span class="hljs-number">0.2</span>,                   <span class="hljs-comment"># technical task</span>
+    stop_sequences=[<span class="hljs-string">&quot;END_REPORT&quot;</span>],
+    system=<span class="hljs-string">&quot;Financial analyst. English, concise.&quot;</span>,
     messages=[{<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;...&quot;</span>}],
 )
 <span class="hljs-built_in">print</span>(response.content[<span class="hljs-number">0</span>].text)
@@ -123,7 +123,7 @@ Two consecutive identical roles → <strong>400</strong></p>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="9" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h1 id="slide-8--prefilling-putting-words-in-the-models-mouth">Slide 8 — Prefilling: putting words in the model’s mouth</h1>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">messages=[
-    {<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;Liste 3 risques en JSON.&quot;</span>},
+    {<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;List 3 risks in JSON.&quot;</span>},
     {<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;assistant&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: <span class="hljs-string">&quot;{&quot;</span>}   <span class="hljs-comment"># ← prefill</span>
 ]
 </code></pre>
@@ -194,9 +194,9 @@ Two consecutive identical roles → <strong>400</strong></p>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="13" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h1 id="slide-12--cost-the-conversation-that-becomes-quadratic">Slide 12 — Cost: the conversation that becomes quadratic</h1>
 <p>API <strong>stateless</strong> → full history is re-invoiced every round</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># 20 tours, 30k tokens d&#x27;historique moyen, 500 tokens de sortie</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-comment"># 20 turns, 30k avg history tokens, 500 output tokens</span>
 total = <span class="hljs-built_in">sum</span>(cout(<span class="hljs-number">30_000</span>, <span class="hljs-number">500</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">20</span>))
-<span class="hljs-comment"># ≈ 1,95 $ pour UNE conversation <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></span>
+<span class="hljs-comment"># ≈ $1.95 for ONE conversation <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></span>
 </code></pre>
 <p>× 10,000 users/day → <strong>technical direction topic</strong></p>
 <p>Parades: summary · sliding truncation · <strong>prompt caching</strong></p>
@@ -204,9 +204,9 @@ total = <span class="hljs-built_in">sum</span>(cout(<span class="hljs-number">30
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="14" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="14" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h1 id="slide-13--lost-in-the-middle">Slide 13 — “Lost in the middle”</h1>
 <p>Recall of information according to its position in the context:</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>DÉBUT  ████████████  excellent
-MILIEU ██████        dégradé   ← ne rien enterrer ici
-FIN    ███████████   excellent
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>START  ████████████  excellent
+MIDDLE ██████        degraded  ← bury nothing here
+END    ███████████   excellent
 </code></pre>
 <p><strong>Strategic placement:</strong></p>
 <ul>
@@ -230,14 +230,14 @@ FIN    ███████████   excellent
 <h1 id="slide-15--cache_control-syntax">Slide 15 — cache_control: syntax</h1>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">system=[{
     <span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;text&quot;</span>,
-    <span class="hljs-string">&quot;text&quot;</span>: GROS_CONTEXTE,          <span class="hljs-comment"># 50k tokens stables</span>
+    <span class="hljs-string">&quot;text&quot;</span>: GROS_CONTEXTE,          <span class="hljs-comment"># 50k stable tokens</span>
     <span class="hljs-string">&quot;cache_control&quot;</span>: {<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;ephemeral&quot;</span>}   <span class="hljs-comment"># ← breakpoint</span>
 }]
 </code></pre>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">u = response.usage
-u.cache_creation_input_tokens   <span class="hljs-comment"># écrits (×1,25 <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>)</span>
-u.cache_read_input_tokens       <span class="hljs-comment"># lus (×0,10 <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>)</span>
-u.input_tokens                  <span class="hljs-comment"># non cachés, plein tarif</span>
+u.cache_creation_input_tokens   <span class="hljs-comment"># written (×1.25 <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>)</span>
+u.cache_read_input_tokens       <span class="hljs-comment"># read (×0.10 <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>)</span>
+u.input_tokens                  <span class="hljs-comment"># uncached, full price</span>
 </code></pre>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="17" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
@@ -252,7 +252,7 @@ u.input_tokens                  <span class="hljs-comment"># non cachés, plein 
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="18" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="18" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h1 id="slide-17--anti-pattern-the-cache-that-costs-more">Slide 17 — Anti-pattern: the cache that costs more</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">system = <span class="hljs-string">f&quot;[<span class="hljs-subst">{datetime.now()}</span>] Tu es un assistant...&quot;</span>  <span class="hljs-comment"># <img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/></span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">system = <span class="hljs-string">f&quot;[<span class="hljs-subst">{datetime.now()}</span>] You are an assistant...&quot;</span>  <span class="hljs-comment"># <img class="emoji" draggable="false" alt="❌" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/274c.svg" data-marp-twemoji=""/></span>
 </code></pre>
 <ul>
 <li>Leading timestamp → never identical prefix</li>
@@ -263,11 +263,11 @@ u.input_tokens                  <span class="hljs-comment"># non cachés, plein 
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="19" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="19" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h1 id="slide-18--count-before-paying-count_tokens">Slide 18 — Count before paying: count_tokens</h1>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">count = client.messages.count_tokens(
-    model=<span class="hljs-string">&quot;claude-sonnet-4-5&quot;</span>,   <span class="hljs-comment"># <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> tokenizer par modèle</span>
+    model=<span class="hljs-string">&quot;claude-sonnet-4-5&quot;</span>,   <span class="hljs-comment"># <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> tokenizer per model</span>
     system=<span class="hljs-string">&quot;...&quot;</span>,
     messages=[{<span class="hljs-string">&quot;role&quot;</span>: <span class="hljs-string">&quot;user&quot;</span>, <span class="hljs-string">&quot;content&quot;</span>: doc}],
 )
-<span class="hljs-built_in">print</span>(count.input_tokens)   <span class="hljs-comment"># sans génération</span>
+<span class="hljs-built_in">print</span>(count.input_tokens)   <span class="hljs-comment"># without generation</span>
 </code></pre>
 <ul>
 <li>Each <strong>model family has its tokenizer</strong></li>
@@ -283,17 +283,17 @@ u.input_tokens                  <span class="hljs-comment"># non cachés, plein 
 <li>SSE = <strong>Server-Sent Events</strong>: unidirectional HTTP flow <code>text/event-stream</code></li>
 </ul>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code>event: content_block_delta
-data: {&quot;delta&quot;:{&quot;type&quot;:&quot;text_delta&quot;,&quot;text&quot;:&quot;Le&quot;}}
+data: {&quot;delta&quot;:{&quot;type&quot;:&quot;text_delta&quot;,&quot;text&quot;:&quot;The&quot;}}
 </code></pre>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="21" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h1 id="slide-20--the-hse-event-cycle">Slide 20 — The HSE event cycle</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>message_start          ← id, model, usage d'ENTRÉE
-content_block_start    ← ouverture bloc 0
-content_block_delta ×n ← les morceaux de texte
-content_block_stop     ← fermeture bloc 0
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>message_start          ← id, model, INPUT usage
+content_block_start    ← opening of block 0
+content_block_delta ×n ← the text chunks
+content_block_stop     ← closing of block 0
 message_delta          ← stop_reason + output_tokens ★
-message_stop           ← fin du flux
+message_stop           ← end of stream
 </code></pre>
 <p>(+ <code>ping</code> keep-alive, + <code>error</code> possible during flow)</p>
 <p>★ <strong>Certificate trap: final metadata is in <code>message_delta</code></strong></p>
@@ -304,10 +304,10 @@ message_stop           ← fin du flux
     model=<span class="hljs-string">&quot;claude-sonnet-4-5&quot;</span>, max_tokens=<span class="hljs-number">1024</span>,   <span class="hljs-comment"># <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/></span>
     messages=[...],
 ) <span class="hljs-keyword">as</span> stream:
-    <span class="hljs-keyword">for</span> text <span class="hljs-keyword">in</span> stream.text_stream:      <span class="hljs-comment"># helper haut niveau</span>
+    <span class="hljs-keyword">for</span> text <span class="hljs-keyword">in</span> stream.text_stream:      <span class="hljs-comment"># high-level helper</span>
         <span class="hljs-built_in">print</span>(text, end=<span class="hljs-string">&quot;&quot;</span>, flush=<span class="hljs-literal">True</span>)
     final = stream.get_final_message()
-    <span class="hljs-built_in">print</span>(final.stop_reason)             <span class="hljs-comment"># toujours vérifier !</span>
+    <span class="hljs-built_in">print</span>(final.stop_reason)             <span class="hljs-comment"># always check!</span>
 </code></pre>
 <p>Low level version: <code>stream=True</code> + loop on <code>event.type</code><br />
 → required for certification (exercise 2)</p>
@@ -353,8 +353,8 @@ message_stop           ← fin du flux
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="24" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h1 id="slide-23--batch-code">Slide 23 — Batch: code</h1>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python">batch = client.messages.batches.create(requests=[
-    {<span class="hljs-string">&quot;custom_id&quot;</span>: <span class="hljs-string">f&quot;doc-<span class="hljs-subst">{i}</span>&quot;</span>,            <span class="hljs-comment"># clé de corrélation</span>
-     <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;model&quot;</span>: <span class="hljs-string">&quot;claude-haiku-4-5&quot;</span>,   <span class="hljs-comment"># <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> petit modèle</span>
+    {<span class="hljs-string">&quot;custom_id&quot;</span>: <span class="hljs-string">f&quot;doc-<span class="hljs-subst">{i}</span>&quot;</span>,            <span class="hljs-comment"># correlation key</span>
+     <span class="hljs-string">&quot;params&quot;</span>: {<span class="hljs-string">&quot;model&quot;</span>: <span class="hljs-string">&quot;claude-haiku-4-5&quot;</span>,   <span class="hljs-comment"># <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> small model</span>
                 <span class="hljs-string">&quot;max_tokens&quot;</span>: <span class="hljs-number">512</span>,
                 <span class="hljs-string">&quot;messages&quot;</span>: [...]}}
     <span class="hljs-keyword">for</span> i, doc <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(documents)
@@ -410,7 +410,7 @@ message_stop           ← fin du flux
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">except</span> anthropic.RateLimitError <span class="hljs-keyword">as</span> e:
     retry_after = e.response.headers.get(<span class="hljs-string">&quot;retry-after&quot;</span>)
     <span class="hljs-keyword">if</span> retry_after:
-        delai = <span class="hljs-built_in">float</span>(retry_after)        <span class="hljs-comment"># le serveur PRIME</span>
+        delai = <span class="hljs-built_in">float</span>(retry_after)        <span class="hljs-comment"># the server WINS</span>
     <span class="hljs-keyword">else</span>:
         delai = <span class="hljs-built_in">min</span>(<span class="hljs-number">60</span>, <span class="hljs-number">2</span>**tentative) * random.uniform(<span class="hljs-number">0.5</span>, <span class="hljs-number">1.5</span>)
     time.sleep(delai)
@@ -423,12 +423,12 @@ message_stop           ← fin du flux
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="27" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="27" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="29">
 <h1 id="slide-26--architects-decision-tree">Slide 26 — Architect’s decision tree</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Besoin temps réel ?
-├── OUI → réponse longue ? → streaming SSE
-│         réponse courte ? → synchrone
-└── NON → volume massif ? → Batches API (−50 % <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>)
-                            + petit modèle
-                            + prompt caching si préfixe commun
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Real-time need ?
+├── YES → long response ?  → streaming SSE
+│         short response ? → synchronous
+└── NO  → massive volume? → Batches API (−50 % <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>)
+                            + small model
+                            + prompt caching if common prefix
 </code></pre>
 <p>Always: guard <code>stop_reason</code> + backoff 429 + log of <code>usage</code></p>
 </section>

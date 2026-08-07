@@ -253,7 +253,9 @@ l'imperfection  rétroaction claire
 | API calls (per request) ⚠ | Time saved × hourly cost |
 | Infrastructure & accommodation | Additional income |
 | Maintenance & evolution of prompts | Quality gains (fewer errors, fewer reworks) |
-| **Human supervision & escalations** | Customer satisfaction/retention |> **Notes:** API = Application Programming Interface. ⚠ API pricing is changing quickly — give orders of magnitude “as I speak” and show official pricing pages. The most underestimated cost: **human supervision** — a product with 82% precision retains 18% manual processing.
+| **Human supervision & escalations** | Customer satisfaction/retention |
+
+<!-- Notes: API = Application Programming Interface. ⚠ API pricing is changing quickly — give orders of magnitude “as I speak” and show official pricing pages. The most underestimated cost: **human supervision** — a product with 82% precision retains 18% manual processing. -->
 
 ---
 

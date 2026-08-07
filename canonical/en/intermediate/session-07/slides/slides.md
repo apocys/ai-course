@@ -405,7 +405,7 @@ serveur.démarrer(transport: stdio)
 
 ## Slide 29 — Next week
 
-#Session 8
+# Session 8
 ### You know how to build. Do we know if it *really* works?
 Evaluation · observability · production
 

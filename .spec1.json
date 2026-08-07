@@ -1,0 +1,24 @@
+{
+  "path": "canonical/en/advanced/session-01/slides/slides.md",
+  "pairs": [
+    {"old": "\"content\": \"Bonjour\"}]", "new": "\"content\": \"Hello\"}]"},
+    {"old": "anthropic.Anthropic()  # lit ANTHROPIC_API_KEY", "new": "anthropic.Anthropic()  # reads ANTHROPIC_API_KEY"},
+    {"old": "    temperature=0.2,                   # tâche technique\n    stop_sequences=[\"FIN_RAPPORT\"],\n    system=\"Analyste financier. Français, concis.\",", "new": "    temperature=0.2,                   # technical task\n    stop_sequences=[\"END_REPORT\"],\n    system=\"Financial analyst. English, concise.\","},
+    {"old": "\"content\": \"Liste 3 risques en JSON.\"}", "new": "\"content\": \"List 3 risks in JSON.\"}"},
+    {"old": "# 20 tours, 30k tokens d'historique moyen, 500 tokens de sortie", "new": "# 20 turns, 30k avg history tokens, 500 output tokens"},
+    {"old": "# ≈ 1,95 $ pour UNE conversation ⚠", "new": "# ≈ $1.95 for ONE conversation ⚠"},
+    {"old": "DÉBUT  ████████████  excellent\nMILIEU ██████        dégradé   ← ne rien enterrer ici\nFIN    ███████████   excellent", "new": "START  ████████████  excellent\nMIDDLE ██████        degraded  ← bury nothing here\nEND    ███████████   excellent"},
+    {"old": "    \"text\": GROS_CONTEXTE,          # 50k tokens stables", "new": "    \"text\": GROS_CONTEXTE,          # 50k stable tokens"},
+    {"old": "u.cache_creation_input_tokens   # écrits (×1,25 ⚠)\nu.cache_read_input_tokens       # lus (×0,10 ⚠)\nu.input_tokens                  # non cachés, plein tarif", "new": "u.cache_creation_input_tokens   # written (×1.25 ⚠)\nu.cache_read_input_tokens       # read (×0.10 ⚠)\nu.input_tokens                  # uncached, full price"},
+    {"old": "] Tu es un assistant...\"", "new": "] You are an assistant...\""},
+    {"old": "    model=\"claude-sonnet-4-5\",   # ⚠ tokenizer par modèle", "new": "    model=\"claude-sonnet-4-5\",   # ⚠ tokenizer per model"},
+    {"old": "print(count.input_tokens)   # sans génération", "new": "print(count.input_tokens)   # without generation"},
+    {"old": "\"text\":\"Le\"}}", "new": "\"text\":\"The\"}}"},
+    {"old": "message_start          ← id, model, usage d'ENTRÉE\ncontent_block_start    ← ouverture bloc 0\ncontent_block_delta ×n ← les morceaux de texte\ncontent_block_stop     ← fermeture bloc 0\nmessage_delta          ← stop_reason + output_tokens ★\nmessage_stop           ← fin du flux", "new": "message_start          ← id, model, INPUT usage\ncontent_block_start    ← opening of block 0\ncontent_block_delta ×n ← the text chunks\ncontent_block_stop     ← closing of block 0\nmessage_delta          ← stop_reason + output_tokens ★\nmessage_stop           ← end of stream"},
+    {"old": "    for text in stream.text_stream:      # helper haut niveau", "new": "    for text in stream.text_stream:      # high-level helper"},
+    {"old": "    print(final.stop_reason)             # toujours vérifier !", "new": "    print(final.stop_reason)             # always check!"},
+    {"old": "    {\"custom_id\": f\"doc-{i}\",            # clé de corrélation\n     \"params\": {\"model\": \"claude-haiku-4-5\",   # ⚠ petit modèle", "new": "    {\"custom_id\": f\"doc-{i}\",            # correlation key\n     \"params\": {\"model\": \"claude-haiku-4-5\",   # ⚠ small model"},
+    {"old": "        delai = float(retry_after)        # le serveur PRIME", "new": "        delai = float(retry_after)        # the server WINS"},
+    {"old": "Besoin temps réel ?\n├── OUI → réponse longue ? → streaming SSE\n│         réponse courte ? → synchrone\n└── NON → volume massif ? → Batches API (−50 % ⚠)\n                            + petit modèle\n                            + prompt caching si préfixe commun", "new": "Real-time need ?\n├── YES → long response ?  → streaming SSE\n│         short response ? → synchronous\n└── NO  → massive volume? → Batches API (−50 % ⚠)\n                            + small model\n                            + prompt caching if common prefix"}
+  ]
+}

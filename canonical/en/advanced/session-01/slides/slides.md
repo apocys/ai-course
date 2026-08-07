@@ -41,7 +41,7 @@ curl https://api.anthropic.com/v1/messages \
   -d '{
     "model": "claude-sonnet-4-5",
     "max_tokens": 1024,
-    "messages": [{"role": "user", "content": "Bonjour"}]
+    "messages": [{"role": "user", "content": "Hello"}]
   }'
 ```
 
@@ -71,14 +71,14 @@ curl https://api.anthropic.com/v1/messages \
 
 ```python
 import anthropic
-client = anthropic.Anthropic()  # lit ANTHROPIC_API_KEY
+client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
 
 response = client.messages.create(
     model="claude-sonnet-4-5",        # ⚠
     max_tokens=1024,
-    temperature=0.2,                   # tâche technique
-    stop_sequences=["FIN_RAPPORT"],
-    system="Analyste financier. Français, concis.",
+    temperature=0.2,                   # technical task
+    stop_sequences=["END_REPORT"],
+    system="Financial analyst. English, concise.",
     messages=[{"role": "user", "content": "..."}],
 )
 print(response.content[0].text)
@@ -122,7 +122,7 @@ Two consecutive identical roles → **400**
 
 ```python
 messages=[
-    {"role": "user", "content": "Liste 3 risques en JSON."},
+    {"role": "user", "content": "List 3 risks in JSON."},
     {"role": "assistant", "content": "{"}   # ← prefill
 ]
 ```
@@ -185,9 +185,9 @@ match response.stop_reason:
 API **stateless** → full history is re-invoiced every round
 
 ```python
-# 20 tours, 30k tokens d'historique moyen, 500 tokens de sortie
+# 20 turns, 30k avg history tokens, 500 output tokens
 total = sum(cout(30_000, 500) for _ in range(20))
-# ≈ 1,95 $ pour UNE conversation ⚠
+# ≈ $1.95 for ONE conversation ⚠
 ```
 
 × 10,000 users/day → **technical direction topic**
@@ -203,9 +203,9 @@ Parades: summary · sliding truncation · **prompt caching**
 Recall of information according to its position in the context:
 
 ```
-DÉBUT  ████████████  excellent
-MILIEU ██████        dégradé   ← ne rien enterrer ici
-FIN    ███████████   excellent
+START  ████████████  excellent
+MIDDLE ██████        degraded  ← bury nothing here
+END    ███████████   excellent
 ```
 
 **Strategic placement:**
@@ -237,16 +237,16 @@ Profitable from **2 requests**: 1.25 + 0.10 = 1.35 < 2.00
 ```python
 system=[{
     "type": "text",
-    "text": GROS_CONTEXTE,          # 50k tokens stables
+    "text": GROS_CONTEXTE,          # 50k stable tokens
     "cache_control": {"type": "ephemeral"}   # ← breakpoint
 }]
 ```
 
 ```python
 u = response.usage
-u.cache_creation_input_tokens   # écrits (×1,25 ⚠)
-u.cache_read_input_tokens       # lus (×0,10 ⚠)
-u.input_tokens                  # non cachés, plein tarif
+u.cache_creation_input_tokens   # written (×1.25 ⚠)
+u.cache_read_input_tokens       # read (×0.10 ⚠)
+u.input_tokens                  # uncached, full price
 ```
 
 <!-- Notes: Three separate counters in usage — showing them is what allows you to verify that the cache is really working in prod. -->
@@ -269,7 +269,7 @@ u.input_tokens                  # non cachés, plein tarif
 # Slide 17 — Anti-pattern: the cache that costs more
 
 ```python
-system = f"[{datetime.now()}] Tu es un assistant..."  # ❌
+system = f"[{datetime.now()}] You are an assistant..."  # ❌
 ```
 
 - Leading timestamp → never identical prefix
@@ -284,11 +284,11 @@ system = f"[{datetime.now()}] Tu es un assistant..."  # ❌
 
 ```python
 count = client.messages.count_tokens(
-    model="claude-sonnet-4-5",   # ⚠ tokenizer par modèle
+    model="claude-sonnet-4-5",   # ⚠ tokenizer per model
     system="...",
     messages=[{"role": "user", "content": doc}],
 )
-print(count.input_tokens)   # sans génération
+print(count.input_tokens)   # without generation
 ```
 
 - Each **model family has its tokenizer**
@@ -307,7 +307,7 @@ print(count.input_tokens)   # sans génération
 
 ```
 event: content_block_delta
-data: {"delta":{"type":"text_delta","text":"Le"}}
+data: {"delta":{"type":"text_delta","text":"The"}}
 ```
 
 <!-- Notes: UX = User eXperience. SSE ≠ WebSocket: unidirectional, simple HTTP, proxy compatible (except buffering — see exercise 2C). -->
@@ -317,12 +317,12 @@ data: {"delta":{"type":"text_delta","text":"Le"}}
 # Slide 20 — The HSE event cycle
 
 ```
-message_start          ← id, model, usage d'ENTRÉE
-content_block_start    ← ouverture bloc 0
-content_block_delta ×n ← les morceaux de texte
-content_block_stop     ← fermeture bloc 0
+message_start          ← id, model, INPUT usage
+content_block_start    ← opening of block 0
+content_block_delta ×n ← the text chunks
+content_block_stop     ← closing of block 0
 message_delta          ← stop_reason + output_tokens ★
-message_stop           ← fin du flux
+message_stop           ← end of stream
 ```
 
 (+ `ping` keep-alive, + `error` possible during flow)
@@ -340,10 +340,10 @@ with client.messages.stream(
     model="claude-sonnet-4-5", max_tokens=1024,   # ⚠
     messages=[...],
 ) as stream:
-    for text in stream.text_stream:      # helper haut niveau
+    for text in stream.text_stream:      # high-level helper
         print(text, end="", flush=True)
     final = stream.get_final_message()
-    print(final.stop_reason)             # toujours vérifier !
+    print(final.stop_reason)             # always check!
 ```
 
 Low level version: `stream=True` + loop on `event.type`
@@ -373,8 +373,8 @@ Low level version: `stream=True` + loop on `event.type`
 
 ```python
 batch = client.messages.batches.create(requests=[
-    {"custom_id": f"doc-{i}",            # clé de corrélation
-     "params": {"model": "claude-haiku-4-5",   # ⚠ petit modèle
+    {"custom_id": f"doc-{i}",            # correlation key
+     "params": {"model": "claude-haiku-4-5",   # ⚠ small model
                 "max_tokens": 512,
                 "messages": [...]}}
     for i, doc in enumerate(documents)
@@ -411,7 +411,7 @@ RPM = Requests Per Minute · ITPM/OTPM = Input/Output Tokens Per Minute
 except anthropic.RateLimitError as e:
     retry_after = e.response.headers.get("retry-after")
     if retry_after:
-        delai = float(retry_after)        # le serveur PRIME
+        delai = float(retry_after)        # the server WINS
     else:
         delai = min(60, 2**tentative) * random.uniform(0.5, 1.5)
     time.sleep(delai)
@@ -428,12 +428,12 @@ except anthropic.RateLimitError as e:
 # Slide 26 — Architect’s decision tree
 
 ```
-Besoin temps réel ?
-├── OUI → réponse longue ? → streaming SSE
-│         réponse courte ? → synchrone
-└── NON → volume massif ? → Batches API (−50 % ⚠)
-                            + petit modèle
-                            + prompt caching si préfixe commun
+Real-time need ?
+├── YES → long response ?  → streaming SSE
+│         short response ? → synchronous
+└── NO  → massive volume? → Batches API (−50 % ⚠)
+                            + small model
+                            + prompt caching if common prefix
 ```
 
 Always: guard `stop_reason` + backoff 429 + log of `usage`

@@ -15,7 +15,7 @@ table { font-size: 0.85em; }
 
 <!-- _class: lead -->
 
-#Claude Agent SDK
+# Claude Agent SDK
 ## Building agentic systems in production
 
 **Applied AI — Advanced level · Session 3**
@@ -71,11 +71,11 @@ Calling the API (Application Programming Interface) “by hand” requires rewri
 from claude_agent_sdk import Agent
 
 agent_support = Agent(
-    name="support-client",           # routage, logs, handoffs
-    model="claude-sonnet-4-5",       # ⚠ identifiant volatile
+    name="support-client",           # routing, logs, handoffs
+    model="claude-sonnet-4-5",       # ⚠ volatile identifier
     instructions=(
-        "Tu es l'agent support d'Acme. Réponds en français. "
-        "Cite toujours la source interne utilisée."
+        "You are Acme's support agent. Reply in English. "
+        "Always cite the internal source you used."
     ),
     tools=[chercher_kb, creer_ticket],
 )
@@ -90,7 +90,7 @@ agent_support = Agent(
 ```python
 from claude_agent_sdk import Runner
 
-res = Runner.run(agent_support, "Facturé deux fois ce mois-ci.")
+res = Runner.run(agent_support, "Billed twice this month.")
 print(res.final_output)
 ```
 
@@ -106,15 +106,15 @@ What `Runner.run()` does:
 ## Slide 7 — The complete flow
 
 ```
-Utilisateur → [Guardrail entrée] → Agent (modèle)
+        User → [Guardrail input] → Agent (model)
                                      │
-                   ┌── appel outil ──┤── handoff ──→ Autre agent
+                   ┌── tool call ────┤── handoff ──→ Other agent
                    ▼                 │
-              Exécution outil        ▼
-                   │           Réponse finale
-                   └── résultat ──→ (boucle)
+              Tool execution         ▼
+                   │           Final response
+                   └── result ──→ (loop)
                                      │
-                             [Guardrail sortie] → Utilisateur
+                             [Guardrail output] → User
 ```
 
 The **hooks** observe each arrow. The **typed context** circulates everywhere — never in the prompt.
@@ -135,13 +135,13 @@ The **hooks** observe each arrow. The **typed context** circulates everywhere �
 ```python
 @tool
 def chercher_kb(requete: str, max_resultats: int = 5) -> str:
-    """Recherche dans la base de connaissances interne.
+    """Search the internal knowledge base.
 
-    À utiliser pour toute question produit ou procédure.
+    Use for any product or procedure question.
 
     Args:
-        requete: termes de recherche en langage naturel.
-        max_resultats: nombre maximal de documents.
+        requete: natural-language search terms.
+        max_resultats: maximum number of documents.
     """
     ...
 ```
@@ -154,7 +154,7 @@ def chercher_kb(requete: str, max_resultats: int = 5) -> str:
 
 ## Slide 10 — The docstring is prompt engineering
 
-❌ `"""Cherche des trucs."""`
+❌ `"""Searches for stuff."""`
 
 ✅ Tells **when** to use the tool, describes **each parameter**, specifies the **limits**
 
@@ -202,9 +202,9 @@ from claude_agent_sdk import Agent, handoff
 
 agent_triage = Agent(
     name="triage",
-    model="claude-haiku-4-5",   # ⚠ router = tâche simple → modèle léger
-    instructions="Route vers le bon spécialiste. "
-                 "Ne résous JAMAIS toi-même.",
+    model="claude-haiku-4-5",   # ⚠ router = simple task → light model
+    instructions="Route to the right specialist. "
+                 "NEVER solve it yourself.",
     handoffs=[handoff(agent_facturation),
               handoff(agent_conformite)],
 )
@@ -227,18 +227,18 @@ The model sees each handoff as a pseudo-tool `transfer_to_X` — **it is he who 
 ❌ **Bad**
 
 ```python
-Runner.run(agent_redacteur, "Rédige la section 2.")
+Runner.run(agent_redacteur, "Write section 2.")
 ```
 
 ✅ **Good**
 
 ```python
 Runner.run(agent_redacteur, f"""
-Mission : rédiger la section 2 du rapport « {titre} ».
-Plan global : {plan}
-Sections déjà rédigées (résumé) : {resume}
-Ton : formel. Public : direction financière. 400–600 mots.
-Livrable : Markdown, sans préambule.
+Mission: write section 2 of the report "{titre}".
+Overall outline: {plan}
+Sections already written (summary): {resume}
+Tone: formal. Audience: finance leadership. 400-600 words.
+Deliverable: Markdown, no preamble.
 """)
 ```
 
@@ -251,10 +251,10 @@ Livrable : Markdown, sans préambule.
 ```python
 @input_guardrail
 def bloquer_pan(ctx, agent, message: str):
-    """Refuse tout numéro de carte bancaire."""
+    """Reject any bank card number."""
     if PAN_RE.search(message):
         return GuardrailTripwire(triggered=True,
-            message="Utilisez le portail sécurisé.")
+            message="Please use the secure portal.")
     return GuardrailTripwire(triggered=False)
 ```
 
@@ -292,7 +292,7 @@ Regulatory compliance requires the deterministic layer.
 ```python
 class HooksAudit(RunHooks):
     async def on_tool_start(self, ctx, agent, tool):
-        logger.info("agent=%s outil=%s", agent.name, tool.name)
+        logger.info("agent=%s tool=%s", agent.name, tool.name)
     async def on_handoff(self, ctx, source, cible):
         logger.info("handoff %s → %s", source.name, cible.name)
 
@@ -315,8 +315,8 @@ class ContexteClient:
 
 @tool
 def consulter_factures(ctx: RunContextWrapper[ContexteClient]) -> str:
-    """Liste les factures du client authentifié."""
-    return api.factures(ctx.context.client_id)  # jamais demandé au modèle
+    """List the invoices of the authenticated client."""
+    return api.factures(ctx.context.client_id)  # never asked of the model
 
 agent = Agent[ContexteClient](name="support", ...)
 Runner.run(agent, msg, context=ContexteClient("C-4812", "premium"))
@@ -340,7 +340,7 @@ The coordinator breaks down, delegates, aggregates.
 
 ```python
 options_coordinateur = {
-    "allowedTools": ["Read", "Grep", "Task"],  # ⬅ "Task" = droit de déléguer
+    "allowedTools": ["Read", "Grep", "Task"],  # ⬅ "Task" = right to delegate
     "maxTurns": 40,
 }
 ```
@@ -353,8 +353,8 @@ options_coordinateur = {
 
 ```python
 brut    = Runner.run(agent_extracteur, document).final_output
-analyse = Runner.run(agent_analyste,  f"Données :\n{brut}").final_output
-rapport = Runner.run(agent_redacteur, f"Analyse :\n{analyse}").final_output
+analyse = Runner.run(agent_analyste,  f"Data:\n{brut}").final_output
+rapport = Runner.run(agent_redacteur, f"Analysis:\n{analyse}").final_output
 ```
 
 ✅ Steps testable in isolation, model sized per step

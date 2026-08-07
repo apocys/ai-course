@@ -97,7 +97,9 @@ level: "🟢 Beginner — from 12 years old, no prerequisites"
 
 ---
 
-## Slide 9 — Recap: the 3 modes in one table| Fashion | We give him… | She learns… | Analogy |
+## Slide 9 — Recap: the 3 modes in one table
+
+| Fashion | We give him… | She learns… | Analogy |
 |---|---|---|---|
 | 👩‍🏫 Supervised | Examples + answers | To predict | The teacher who corrects |
 | 🍬 Unsupervised | Examples only | To group | Sort candy |

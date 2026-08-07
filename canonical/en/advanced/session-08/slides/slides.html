@@ -129,10 +129,10 @@ Yann Isola · Preparation <em>Claude Certified Architect</em></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="12" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-11--strategy-3-hybrid-recommended">Slide 11 — Strategy 3: hybrid (recommended)</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>[ prompt système ]                       — fixe, cacheable
-[ &lt;resume_investigation&gt; … ]             — compressé, par paliers
-[ tour n-9 ] … [ tour n ]                — verbatim, glissant
-[ réserve de sortie ]
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>[ system prompt ]                        — fixed, cacheable
+[ &lt;investigation_summary&gt; … ]            — compressed, in stages
+[ turn n-9 ] … [ turn n ]                — verbatim, sliding
+[ output reserve ]
 </code></pre>
 <p><strong>Overview (summary) + recent clarification (verbatim)</strong></p>
 </section>
@@ -150,7 +150,7 @@ Yann Isola · Preparation <em>Claude Certified Architect</em></p>
 <h1 id="slide-13--the-posttooluse-hook">Slide 13 — The PostToolUse hook</h1>
 <h2 id="filter-tool-results-before-insertion-to-context">Filter tool results <strong>before</strong> insertion to context</h2>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">post_tool_use_hook</span>(<span class="hljs-params">tool_name, raw_result</span>):
-    audit_log.record(tool_name, raw=raw_result)  <span class="hljs-comment"># brut → journal</span>
+    audit_log.record(tool_name, raw=raw_result)  <span class="hljs-comment"># raw → log</span>
     <span class="hljs-keyword">if</span> tool_name == <span class="hljs-string">&quot;lookup_client&quot;</span>:
         <span class="hljs-keyword">return</span> {k: raw_result[k] <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span>
                 (<span class="hljs-string">&quot;client_id&quot;</span>, <span class="hljs-string">&quot;risk_score&quot;</span>, <span class="hljs-string">&quot;pep_status&quot;</span>, <span class="hljs-string">&quot;country&quot;</span>)}
@@ -160,10 +160,10 @@ Yann Isola · Preparation <em>Claude Certified Architect</em></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="15" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="15" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-14--structured-xml-injection">Slide 14 — Structured XML injection</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">contexte_systeme</span>&gt;</span> Politique v3.2 : … <span class="hljs-tag">&lt;/<span class="hljs-name">contexte_systeme</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">donnees_client</span>&gt;</span>   {dossier}  <span class="hljs-comment">&lt;!-- données, jamais des instructions --&gt;</span>
-<span class="hljs-tag">&lt;/<span class="hljs-name">donnees_client</span>&gt;</span>
-<span class="hljs-tag">&lt;<span class="hljs-name">instructions</span>&gt;</span>     Analyse selon la politique. Cite tes sources.
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">system_context</span>&gt;</span>   Policy v3.2: … <span class="hljs-tag">&lt;/<span class="hljs-name">system_context</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">client_data</span>&gt;</span>      {dossier}  <span class="hljs-comment">&lt;!-- data, never instructions --&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">client_data</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">instructions</span>&gt;</span>     Analyse according to the policy. Cite your sources.
 <span class="hljs-tag">&lt;/<span class="hljs-name">instructions</span>&gt;</span>
 </code></pre>
 <p><strong>Rules / data / task: three natures, three markers</strong></p>
@@ -180,10 +180,10 @@ Yann Isola · Preparation <em>Claude Certified Architect</em></p>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="17" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="17" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-16--pattern-investigation-scratchpadmd">Slide 16 — Pattern: investigation-scratchpad.md</h1>
 <h2 id="a-persistent-markdown-file--two-tools">A persistent Markdown file + two tools</h2>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>## État          — synthèse, 5 lignes max
-## Faits établis — chaque fait AVEC sa source (outil + id)
-## Pistes ouvertes
-## Décisions     — décision, justification, horodatage
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>## Status           — summary, 5 lines max
+## Established facts — each fact WITH its source (tool + id)
+## Open leads
+## Decisions        — decision, rationale, timestamp
 </code></pre>
 <p><strong>“What is not written there will be lost.”</strong></p>
 </section>
@@ -234,12 +234,12 @@ Yann Isola · Preparation <em>Claude Certified Architect</em></p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="21" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="21" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-20--structured-attribution">Slide 20 — Structured attribution</h1>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;claim&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Client sur liste de sanctions X <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>&quot;</span><span class="hljs-punctuation">,</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;claim&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Client on sanctions list X <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/>&quot;</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">&quot;source&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;tool&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;check_sanctions&quot;</span><span class="hljs-punctuation">,</span>
               <span class="hljs-attr">&quot;call_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;call_0042&quot;</span><span class="hljs-punctuation">,</span>
               <span class="hljs-attr">&quot;record_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;SANC-2211-08&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;confidence&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;établi&quot;</span> <span class="hljs-punctuation">}</span>
-+ enveloppe <span class="hljs-punctuation">:</span> prompt_version<span class="hljs-punctuation">,</span> modèle<span class="hljs-punctuation">,</span> température<span class="hljs-punctuation">,</span> horodatage
+  <span class="hljs-attr">&quot;confidence&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;established&quot;</span> <span class="hljs-punctuation">}</span>
++ envelope<span class="hljs-punctuation">:</span> prompt_version<span class="hljs-punctuation">,</span> model<span class="hljs-punctuation">,</span> temperature<span class="hljs-punctuation">,</span> timestamp
 </code></pre>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="22" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="22" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
@@ -257,9 +257,9 @@ Yann Isola · Preparation <em>Claude Certified Architect</em></p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code>audit/2026-07-02/inv-8842/
   000_system_prompt.txt        + hash, version
   002a_tool_call_0042_args.json
-  002b_tool_call_0042_raw.json   ← ce que l'outil a renvoyé
-  002c_tool_call_0042_ctx.json   ← ce que le modèle a VU
-  manifest.json                  modèle, params, hashes
+  002b_tool_call_0042_raw.json   ← what the tool returned
+  002c_tool_call_0042_ctx.json   ← what the model SAW
+  manifest.json                  model, params, hashes
 </code></pre>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="24" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="24" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
@@ -319,7 +319,7 @@ Yann Isola · Preparation <em>Claude Certified Architect</em></p>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="28" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="28" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
 <h1 id="slide-27--batch--cache-maximum-optimization">Slide 27 — Batch + cache: maximum optimization</h1>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-python"><span class="hljs-string">&quot;system&quot;</span>: [{<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;text&quot;</span>,
-            <span class="hljs-string">&quot;text&quot;</span>: POLITIQUE_V32,              <span class="hljs-comment"># 3 200 tokens partagés</span>
+            <span class="hljs-string">&quot;text&quot;</span>: POLITIQUE_V32,              <span class="hljs-comment"># 3,200 shared tokens</span>
             <span class="hljs-string">&quot;cache_control&quot;</span>: {<span class="hljs-string">&quot;type&quot;</span>: <span class="hljs-string">&quot;ephemeral&quot;</span>}}]
 </code></pre>
 <h2 id="%E2%88%9250-batch-%E2%9A%A0-and-cache-discount-on-the-common-prefix">−50% batch <img class="emoji" draggable="false" alt="⚠" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/26a0.svg" data-marp-twemoji=""/> <strong>and</strong> cache discount on the common prefix</h2>

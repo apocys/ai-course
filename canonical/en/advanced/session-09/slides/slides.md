@@ -81,7 +81,9 @@ The words “most”, “first”, “at least effort” ⇒ several technically
 
 ---
 
-# Slide 7 — The 4 families of distractors| Family | Signature |
+# Slide 7 — The 4 families of distractors
+
+| Family | Signature |
 |---|---|
 | 🪄 **Magic prompt** | Solve by prompt which requires a deterministic guarantee |
 | 🏗️ **Over-engineered** | ML classifier/routing layer for simple problem |
@@ -158,7 +160,9 @@ Expected decisions:
 
 ---
 
-# Slide 13 — Taxonomy of tool errors| Category | Example | Retryable? |
+# Slide 13 — Taxonomy of tool errors
+
+| Category | Example | Retryable? |
 |---|---|---|
 | Transient | timeout | ✅ |
 | Validation | wrong input format | ✅ after correction |
@@ -238,7 +242,9 @@ No server-side session — history is **your** application responsibility.
 
 ---
 
-# Slide 19 — Scenario 2: configuration Claude Code| Mechanism | Location | Shared (VCS)? |
+# Slide 19 — Scenario 2: configuration Claude Code
+
+| Mechanism | Location | Shared (VCS)? |
 |---|---|---|
 | CLAUDE.md user | `~/.claude/CLAUDE.md` | ❌ |
 | CLAUDE.md project | root /`.claude/` | ✅ |

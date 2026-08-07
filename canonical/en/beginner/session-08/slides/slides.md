@@ -108,7 +108,7 @@ The AI ​​**executed**. Humans have **imagined, chosen, directed**.
 
 ---
 
-#The director analogy 🎥
+# The director analogy 🎥
 
 A film director does not act, does not film,
 don't compose the music...
