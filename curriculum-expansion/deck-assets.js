@@ -1,0 +1,1933 @@
+'use strict';
+/**
+ * deck-assets.js — authored slide substance for the expansion sessions.
+ *
+ * WHY THIS FILE EXISTS
+ * The expansion decks were rendered from a generic template: four learner
+ * prompts rotating across every slide, speaker notes that restated the slide
+ * body, and no code, tables, or diagrams at all. Structural gates passed;
+ * learners rated the decks far below sessions 1-10. The fix is content, so
+ * the per-session substance lives here as data and the renderer stays dumb.
+ *
+ * CONTRACT — every session key must supply:
+ *   diagram   {fr,en}  ASCII mechanism diagram (rendered in a fenced block)
+ *   trace     {fr,en}  worked numeric/step trace (rendered in a fenced block)
+ *   table     {title:{fr,en}, headers:{fr:[],en:[]}, rows:{fr:[[..]],en:[[..]]}}
+ *   prompts   [{fr,en}] one per concept, each specific to THAT concept
+ *   misconceptions [{claim:{fr,en}, repair:{fr,en}}]  exactly 2, session-specific
+ *   notes     [{fr,en}] one per concept — teaching moves, never a body restatement
+ *
+ * Prompts must be answerable only by someone who followed this session; a
+ * prompt that would fit any deck is a template tell and the substance audit
+ * (scripts/audit-slide-substance.js) is what keeps that honest.
+ */
+
+const assets = {};
+
+assets['advanced-13'] = {
+  diagram: {
+    fr: `ÉCRITURE (par token)              LECTURE (par requête)
+  k=[1,0]  v=[2,3]                   q=[1,0]
+      │                                  │
+      ▼                                  ▼
+  ┌─────────────┐   S ← S + k vᵀ    ┌─────────────┐
+  │  produit    │ ───────────────▶  │  y = qᵀS    │
+  │  extérieur  │                   │             │
+  └─────────────┘                   └─────────────┘
+      │                                  │
+      ▼                                  ▼
+   S = [[2,3],                        y = [2,3]
+        [0,0]]
+   TAILLE FIXE (d_k × d_v)      ← ne grandit pas avec la séquence`,
+    en: `WRITE (per token)                 READ (per query)
+  k=[1,0]  v=[2,3]                   q=[1,0]
+      │                                  │
+      ▼                                  ▼
+  ┌─────────────┐   S ← S + k vᵀ    ┌─────────────┐
+  │   outer     │ ───────────────▶  │  y = qᵀS    │
+  │   product   │                   │             │
+  └─────────────┘                   └─────────────┘
+      │                                  │
+      ▼                                  ▼
+   S = [[2,3],                        y = [2,3]
+        [0,0]]
+   FIXED SIZE (d_k × d_v)       ← does not grow with the sequence`,
+  },
+  trace: {
+    fr: `S = [[0,0],      état initial (2×2), vide
+     [0,0]]
+
+écriture 1 : k=[1,0]  v=[2,3]
+  k vᵀ = [[1*2, 1*3],   = [[2,3],
+          [0*2, 0*3]]      [0,0]]
+  S    = [[2,3],[0,0]]
+
+écriture 2 : k=[0,1]  v=[5,1]      clé ORTHOGONALE
+  S    = [[2,3],[5,1]]
+
+lecture q=[1,0] :  y = qᵀS = [2,3]   ✅ valeur 1 récupérée exactement
+lecture q=[0,1] :  y = qᵀS = [5,1]   ✅ valeur 2 récupérée exactement
+
+écriture 3 : k=[1,0]  v=[9,9]      clé RÉUTILISÉE → collision
+  S    = [[11,12],[5,1]]
+lecture q=[1,0] :  y = [11,12]       ❌ ni [2,3] ni [9,9] : superposition
+
+CONTRÔLE DE FORME : k(2) vᵀ(2) → S(2×2). Une clé [1,0,2] (3) est refusée.`,
+    en: `S = [[0,0],      initial state (2×2), empty
+     [0,0]]
+
+write 1 : k=[1,0]  v=[2,3]
+  k vᵀ = [[1*2, 1*3],   = [[2,3],
+          [0*2, 0*3]]      [0,0]]
+  S    = [[2,3],[0,0]]
+
+write 2 : k=[0,1]  v=[5,1]         ORTHOGONAL key
+  S    = [[2,3],[5,1]]
+
+read q=[1,0] :  y = qᵀS = [2,3]    ✅ value 1 recovered exactly
+read q=[0,1] :  y = qᵀS = [5,1]    ✅ value 2 recovered exactly
+
+write 3 : k=[1,0]  v=[9,9]         REUSED key → collision
+  S    = [[11,12],[5,1]]
+read q=[1,0] :  y = [11,12]        ❌ neither [2,3] nor [9,9]: superposition
+
+SHAPE CHECK: k(2) vᵀ(2) → S(2×2). A key [1,0,2] (3) is rejected.`,
+  },
+  table: {
+    title: { fr: 'Cache KV exact contre état matriciel fixe', en: 'Exact KV cache versus fixed matrix state' },
+    headers: {
+      fr: ['Critère', 'Cache KV', 'État S (attention linéaire)'],
+      en: ['Criterion', 'KV cache', 'State S (linear attention)'],
+    },
+    rows: {
+      fr: [
+        ['Mémoire pour n tokens', 'croît en O(n)', 'constante, d_k × d_v'],
+        ['Rappel d’un token isolé', 'exact', 'approché, sujet à interférence'],
+        ['Coût par nouveau token', 'O(n) (relit tout)', 'O(1) (une mise à jour)'],
+        ['Point de rupture', 'mémoire saturée en long contexte', 'clés proches → valeurs mélangées'],
+      ],
+      en: [
+        ['Memory for n tokens', 'grows as O(n)', 'constant, d_k × d_v'],
+        ['Recall of one token', 'exact', 'approximate, interference-prone'],
+        ['Cost per new token', 'O(n) (re-reads all)', 'O(1) (single update)'],
+        ['Breaking point', 'memory saturates on long context', 'similar keys → blended values'],
+      ],
+    },
+  },
+  prompts: [
+    { fr: 'S mesure 2×2 et l’on vous donne k=[1,0,2]. Quelle multiplication échoue exactement, quelle dimension devez-vous corriger en premier, et pourquoi ce contrôle doit-il précéder tout calcul plutôt que le suivre ?', en: 'S is 2×2 and you are handed k=[1,0,2]. Which multiplication fails exactly, which dimension must you fix first, and why must this check precede the calculation rather than follow it?' },
+    { fr: 'Pour k=[0,1] et q=[1,0], le produit scalaire q·k vaut 0. Que lira la requête à cette adresse, pourquoi ce zéro est-il recherché plutôt que subi, et que se passerait-il si toutes les clés étaient identiques ?', en: 'For k=[0,1] and q=[1,0] the dot product q·k is 0. What will the query read at that address, why is this zero sought rather than suffered, and what would happen if every key were identical?' },
+    { fr: 'Écrivez k vᵀ pour k=[0,1] et v=[5,1], puis donnez S complet. Quelle ligne de S change, laquelle reste intacte, et quelle propriété de k explique cette localisation de l’écriture ?', en: 'Write k vᵀ for k=[0,1] and v=[5,1], then give the full S. Which row of S changes, which stays untouched, and which property of k explains that localized write?' },
+    { fr: 'Après les deux écritures orthogonales, prédisez y pour q=[1,1] AVANT de calculer, puis vérifiez. Le résultat correspond-il à une valeur réellement stockée, et qu’est-ce que cela vous apprend sur ce que « lire » veut dire ici ?', en: 'After both orthogonal writes, predict y for q=[1,1] BEFORE computing, then check. Does the result match any actually stored value, and what does that teach you about what “reading” means here?' },
+    { fr: 'La séquence passe de 1 000 à 100 000 tokens. Qu’arrive-t-il à la taille de S, qu’arrive-t-il à celle d’un cache KV, et laquelle des deux quantités apparaît dans la facture mémoire d’un service en production ?', en: 'The sequence grows from 1,000 to 100,000 tokens. What happens to the size of S, what happens to a KV cache, and which of the two shows up on a production service’s memory bill?' },
+    { fr: 'La troisième écriture réutilise k=[1,0] et la lecture rend [11,12] au lieu de [2,3] ou [9,9]. Nommez précisément la quantité perdue, puis proposez une mesure qui détecterait cette interférence en production sans inspecter S.', en: 'The third write reuses k=[1,0] and the read returns [11,12] instead of [2,3] or [9,9]. Name precisely the quantity that was lost, then propose a measurement that would detect this interference in production without inspecting S.' },
+  ],
+  misconceptions: [
+    {
+      claim: { fr: '« Mémoire de taille fixe = contexte infini. »', en: '“Fixed-size memory = infinite context.”' },
+      repair: { fr: 'La taille de S est constante, donc sa capacité informationnelle l’est aussi : au-delà, les écritures se superposent au lieu de s’ajouter proprement. La trace le montre dès la troisième écriture, où [2,3] et [9,9] fusionnent en [11,12]. Un contexte long n’est pas un contexte conservé : S accepte toujours d’écrire, même quand il ne peut plus distinguer.', en: 'S has a constant size, therefore constant information capacity: past that point writes superpose instead of accumulating cleanly. The trace shows it at write three, where [2,3] and [9,9] merge into [11,12]. A long context is not a preserved context: S always accepts a write, even when it can no longer discriminate.' },
+    },
+    {
+      claim: { fr: '« La lecture qᵀS rend la valeur qui a été écrite. »', en: '“Reading qᵀS returns the value that was written.”' },
+      repair: { fr: 'Seulement si les clés sont orthogonales — c’est le cas des deux premières écritures, et c’est pour cela qu’elles se relisent exactement. Avec des clés proches ou réutilisées, la lecture rend une combinaison pondérée : c’est la définition même de l’interférence, pas un bug d’implémentation. La question utile n’est donc jamais « la valeur est-elle là ? » mais « les clés sont-elles assez séparées ? ».', en: 'Only when keys are orthogonal — which is the case for the first two writes, and precisely why they read back exactly. With similar or reused keys the read returns a weighted blend: that is the definition of interference, not an implementation bug. The useful question is therefore never “is the value there?” but “are the keys separated enough?”' },
+    },
+  ],
+  notes: [
+    { fr: 'Faire écrire les dimensions au tableau avant toute opération. Refuser explicitement une multiplication incompatible devant le groupe : c’est le réflexe qui sauve les séances 14 à 18, où les formes deviennent plus difficiles à suivre de tête. Demander systématiquement « quelle forme entre, quelle forme sort ? ».', en: 'Have dimensions written on the board before any operation. Explicitly reject one incompatible multiplication in front of the group: that reflex carries sessions 14 to 18, where shapes get harder to track mentally. Ask “what shape goes in, what shape comes out?” every time.' },
+    { fr: 'Demander le signe du produit scalaire avant tout calcul. Deux vecteurs orthogonaux donnent zéro, et c’est ce zéro qui rend l’adressage possible : sans lui, chaque requête lirait toutes les écritures. Faire formuler cette conséquence par un apprenant plutôt que l’annoncer.', en: 'Ask for the sign of the dot product before computing. Two orthogonal vectors give zero, and that zero is what makes addressing possible: without it every query would read every write. Have a learner state that consequence rather than announcing it.' },
+    { fr: 'Beaucoup confondent produit scalaire et produit extérieur. Faire nommer la forme de sortie de chacun — un scalaire contre une matrice — avant de continuer, et écrire les deux côte à côte au tableau. La confusion non traitée ici réapparaît systématiquement en session 14 sur la règle delta.', en: 'Many confuse dot and outer products. Have learners name each output shape — a scalar versus a matrix — before moving on, and write both side by side. Left untreated here, this confusion reliably resurfaces in session 14 on the delta rule.' },
+    { fr: 'Masquer le résultat et faire prédire y à main levée. L’erreur classique consiste à attendre la dernière valeur écrite plutôt que la somme que la requête reconstruit. Recueillir une prédiction fausse et la réparer publiquement vaut mieux que dérouler le calcul juste.', en: 'Hide the result and take a show-of-hands prediction for y. The classic error is expecting the last written value instead of the sum the query reconstructs. Collecting one wrong prediction and repairing it publicly beats walking through the correct calculation.' },
+    { fr: 'Relier au coût produit : faire calculer la mémoire d’un cache KV à 100 000 tokens, puis la comparer à celle de S, inchangée. Le contraste chiffré porte toute la séance et prépare la session 18. Ne pas donner le résultat : le faire produire.', en: 'Connect to product cost: have them compute KV cache memory at 100,000 tokens, then compare with S, unchanged. The numeric contrast carries the whole session and sets up session 18. Do not supply the result: have them produce it.' },
+    { fr: 'Faire construire un cas d’interférence par les apprenants eux-mêmes, en choisissant leurs propres clés proches. Une collision qu’ils ont fabriquée se retient bien mieux qu’une collision montrée, et rend la notion de « clés assez séparées » concrète avant les portes de la session 16.', en: 'Have learners construct an interference case themselves by choosing their own similar keys. A collision they built is retained far better than one they were shown, and makes “keys separated enough” concrete ahead of the session 16 gates.' },
+  ],
+};
+
+assets['beginner-11'] = {
+  "diagram": {
+    "fr": "UN EXEMPLE                        LE MODÈLE\n entrée x = 2                      poids w = 0,4\n cible  y = 1\n      │                                 │\n      └────────────────┬────────────────┘\n                       ▼\n               ┌────────────────┐\n               │  prédiction    │   p = w × x = 0,8\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  erreur        │   e = y − p = 0,2\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  mise à jour   │   w ← w + 0,1 × e = 0,42\n               └───────┬────────┘\n                       │\n      ┌────────────────┘  répéter sur des millions d’exemples\n      ▼\n ENTRAÎNEMENT : w change   │   CONVERSATION : w est figé, seul le contexte varie",
+    "en": "ONE EXAMPLE                       THE MODEL\n input  x = 2                      weight w = 0.4\n target y = 1\n      │                                 │\n      └────────────────┬────────────────┘\n                       ▼\n               ┌────────────────┐\n               │  prediction    │   p = w × x = 0.8\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  error         │   e = y − p = 0.2\n               └───────┬────────┘\n                       ▼\n               ┌────────────────┐\n               │  update        │   w ← w + 0.1 × e = 0.42\n               └───────┬────────┘\n                       │\n      ┌────────────────┘  repeat over millions of examples\n      ▼\n TRAINING: w changes       │   CONVERSATION: w is frozen, only context varies"
+  },
+  "trace": {
+    "fr": "Données : x = 2, cible y = 1. Départ : w = 0,4, taux = 0,1\n\npas 1  p = 0,4 × 2 = 0,8      e = 1 − 0,8 = 0,20\n       w = 0,4 + 0,1 × 0,20 = 0,42\npas 2  p = 0,42 × 2 = 0,84    e = 1 − 0,84 = 0,16   ✅ l’erreur a baissé\n       w = 0,42 + 0,1 × 0,16 = 0,436\npas 3  p = 0,872              e = 0,128             ✅ on converge vers w = 0,5\n\nMÊME EXEMPLE, TAUX = 3 (pas trop grand)\npas 1  w = 0,4 + 3 × 0,20 = 1,00   p = 2,00   e = 1 − 2,00 = −1,00\npas 2  w = 1,00 + 3 × (−1,00) = −2,00   p = −4,00   e = 5,00\n       ❌ l’erreur explose : le pas dépasse la bonne zone à chaque tour\n\nCONTRÔLE D’UNITÉS : e a l’unité de la cible ; le terme taux × e s’ajoute à un\npoids, donc « taux » est sans unité. Un taux de 0,1 déplace w de 2 % de x ici.",
+    "en": "Data: x = 2, target y = 1. Start: w = 0.4, learning rate = 0.1\n\nstep 1  p = 0.4 × 2 = 0.8      e = 1 − 0.8 = 0.20\n        w = 0.4 + 0.1 × 0.20 = 0.42\nstep 2  p = 0.42 × 2 = 0.84    e = 1 − 0.84 = 0.16   ✅ error went down\n        w = 0.42 + 0.1 × 0.16 = 0.436\nstep 3  p = 0.872              e = 0.128             ✅ converging toward w = 0.5\n\nSAME EXAMPLE, RATE = 3 (step too large)\nstep 1  w = 0.4 + 3 × 0.20 = 1.00   p = 2.00   e = 1 − 2.00 = −1.00\nstep 2  w = 1.00 + 3 × (−1.00) = −2.00   p = −4.00   e = 5.00\n        ❌ error explodes: the step overshoots the good zone every round\n\nUNIT CHECK: e carries the unit of the target; rate × e is added to a weight, so\n\"rate\" is unitless. A rate of 0.1 moves w by 2% of x here."
+  },
+  "table": {
+    "title": {
+      "fr": "Choisir le taux d’apprentissage sur cet exemple",
+      "en": "Choosing the learning rate on this example"
+    },
+    "headers": {
+      "fr": [
+        "Taux",
+        "w après un pas (départ 0,4)",
+        "Ce que l’on observe"
+      ],
+      "en": [
+        "Rate",
+        "w after one step (from 0.4)",
+        "What you observe"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "0,001",
+          "0,4002",
+          "Progrès presque invisible : des milliers de pas nécessaires"
+        ],
+        [
+          "0,1",
+          "0,42",
+          "Baisse régulière de l’erreur : régime sain"
+        ],
+        [
+          "1,0",
+          "0,60",
+          "Saute au-delà de 0,5 puis revient : oscillation"
+        ],
+        [
+          "3,0",
+          "1,00",
+          "Divergence : l’erreur grandit à chaque pas"
+        ]
+      ],
+      "en": [
+        [
+          "0.001",
+          "0.4002",
+          "Progress nearly invisible: thousands of steps needed"
+        ],
+        [
+          "0.1",
+          "0.42",
+          "Steady error decrease: healthy regime"
+        ],
+        [
+          "1.0",
+          "0.60",
+          "Jumps past 0.5 then back: oscillation"
+        ],
+        [
+          "3.0",
+          "1.00",
+          "Divergence: error grows at every step"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "La cible de « le ciel est… » est « bleu ». Proposez un deuxième exemple dont la cible serait différente, et dites ce que la comparaison des deux apprend au modèle qu’un seul exemple n’apprend pas.",
+      "en": "The target for “the sky is…” is “blue”. Propose a second example with a different target, and say what comparing the two teaches the model that one example alone cannot."
+    },
+    {
+      "fr": "Avec w = 0,4 et x = 2, la prédiction vaut 0,8. Quelle valeur de w donnerait exactement la cible 1, et comment la trouvez-vous sans faire tourner la boucle ?",
+      "en": "With w = 0.4 and x = 2, the prediction is 0.8. Which value of w would give exactly the target 1, and how do you find it without running the loop?"
+    },
+    {
+      "fr": "Ici e = 1 − 0,8 = 0,20. Que vaudrait e si la prédiction était 1,3 ? Donnez le signe et dites dans quel sens le poids doit alors bouger.",
+      "en": "Here e = 1 − 0.8 = 0.20. What would e be if the prediction were 1.3? Give the sign and say which way the weight must then move."
+    },
+    {
+      "fr": "Avec un taux de 0,1, w passe de 0,4 à 0,42. Refaites le calcul avec un taux de 3, puis la nouvelle prédiction. Le modèle s’est-il amélioré ou aggravé ?",
+      "en": "With a rate of 0.1, w goes from 0.4 to 0.42. Redo the computation with a rate of 3, then the new prediction. Did the model get better or worse?"
+    },
+    {
+      "fr": "Après la mise à jour, w = 0,42. Un deuxième exemple donne x = 1 et cible 0,5. Calculez la prédiction et l’erreur : pourquoi un poids ajusté sur le premier exemple ne suffit-il pas ?",
+      "en": "After the update, w = 0.42. A second example has x = 1 and target 0.5. Compute prediction and error: why is a weight tuned on the first example not enough?"
+    },
+    {
+      "fr": "Vous corrigez le modèle dans le chat et sa réponse suivante s’améliore. Le poids 0,42 a-t-il changé ? Si non, où vit la correction, et que se passe-t-il quand vous ouvrez une nouvelle conversation ?",
+      "en": "You correct the model in chat and its next answer improves. Did the weight 0.42 change? If not, where does the correction live, and what happens when you open a new conversation?"
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« Le modèle mémorise la bonne réponse quand on la lui donne. »",
+        "en": "“The model memorizes the right answer once you give it.”"
+      },
+      "repair": {
+        "fr": "La cible n’est jamais stockée : elle sert uniquement à produire le nombre e = 0,20, qui déplace w de 0,4 à 0,42. Aucune trace de « bleu » n’entre dans le modèle — seul un réglage bouge.",
+        "en": "The target is never stored: it only produces the number e = 0.20, which moves w from 0.4 to 0.42. No trace of “blue” enters the model — only a setting moves."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« Un pas plus grand fait apprendre plus vite. »",
+        "en": "“A bigger step means faster learning.”"
+      },
+      "repair": {
+        "fr": "La trace le contredit : avec un taux de 3, w saute à 1,00 puis à −2,00 et l’erreur passe de 0,20 à 5,00. La vitesse utile s’arrête là où le pas dépasse la cible.",
+        "en": "The trace contradicts it: at rate 3, w jumps to 1.00 then −2.00 and the error goes from 0.20 to 5.00. Useful speed stops where the step overshoots the target."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Faire écrire au tableau, côte à côte, « ce que je donne » et « ce que j’attends » pour trois exemples proposés par la salle. Ne pas commenter la qualité : l’objectif est qu’ils voient que la cible est une donnée, pas une instruction.",
+      "en": "Have the room write “what I give” and “what I expect” side by side for three of their own examples. Do not judge quality: the point is that they see the target as data, not an instruction."
+    },
+    {
+      "fr": "Faire calculer 0,4 × 2 avant d’annoncer le résultat, puis demander à main levée si 0,8 est « faux ». Récolter les hésitations : elles montrent qu’une prédiction imparfaite n’est pas une panne.",
+      "en": "Have them compute 0.4 × 2 before revealing the result, then ask by show of hands whether 0.8 is “wrong”. Harvest the hesitation: it shows an imperfect prediction is not a failure."
+    },
+    {
+      "fr": "Demander le signe de l’erreur avant sa valeur. Faire tester une prédiction supérieure à la cible (1,3) pour que le signe négatif apparaisse en salle plutôt que dans la diapositive.",
+      "en": "Ask for the sign of the error before its value. Have them test a prediction above the target (1.3) so the negative sign emerges in the room rather than on the slide."
+    },
+    {
+      "fr": "Faire jouer la mise à jour trois fois à la main avec un taux de 0,1, puis relancer avec 3. Le contraste 0,42 / 1,00 doit être vécu au tableau ; ne pas donner la conclusion à l’avance.",
+      "en": "Have them run the update by hand three times at rate 0.1, then rerun at 3. The 0.42 / 1.00 contrast must be lived on the board; do not hand them the conclusion."
+    },
+    {
+      "fr": "Demander combien de pas il faudrait pour atteindre w = 0,5 avec un taux de 0,001. Laisser l’ordre de grandeur les surprendre : c’est la meilleure introduction à l’échelle des corpus de pré-formation.",
+      "en": "Ask how many steps it would take to reach w = 0.5 at rate 0.001. Let the order of magnitude surprise them: it is the best entry point to pre-training corpus scale."
+    },
+    {
+      "fr": "Faire l’expérience en direct : corriger l’assistant dans un chat, puis rouvrir une conversation vierge et reposer la même question. La rechute observée règle le débat mieux qu’une explication.",
+      "en": "Run it live: correct the assistant in a chat, then open a fresh conversation and ask the same question. The observed relapse settles the debate better than any explanation."
+    }
+  ]
+};
+
+assets['intermediate-11'] = {
+  "diagram": {
+    "fr": "TEXTE BRUT  « Maya lit un livre »\n      │\n      ▼\n┌─────────────────┐  doublons, secrets, spam, licence, provenance\n│  filtrage       │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  → [7412, 611, 145, 2380, 91]   5 tokens / 4 mots\n│  tokenisation   │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  entrée [7412,  611, 145, 2380]\n│  décalage de 1  │  cible  [ 611,  145, 2380,  91]\n└────────┬────────┘\n         ▼\n┌─────────────────┐  B = 2, T = 4, padding + masque\n│  formation lot  │\n└────────┬────────┘\n         ▼\n logits (B,T,V) → softmax → perte = −log p(cible) → gradients → mise à jour\n         │\n         ▼\n MODÈLE DE BASE ──▶ instruction tuning ──▶ alignement   │  éval. SÉPARÉE",
+    "en": "RAW TEXT  “Maya reads a book”\n      │\n      ▼\n┌─────────────────┐  duplicates, secrets, spam, licence, provenance\n│  filtering      │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  → [7412, 611, 145, 2380, 91]   5 tokens / 4 words\n│  tokenization   │\n└────────┬────────┘\n         ▼\n┌─────────────────┐  input  [7412,  611, 145, 2380]\n│  shift by one   │  target [ 611,  145, 2380,  91]\n└────────┬────────┘\n         ▼\n┌─────────────────┐  B = 2, T = 4, padding + mask\n│  batching       │\n└────────┬────────┘\n         ▼\n logits (B,T,V) → softmax → loss = −log p(target) → gradients → update\n         │\n         ▼\n BASE MODEL ──▶ instruction tuning ──▶ alignment      │  SEPARATE eval"
+  },
+  "trace": {
+    "fr": "« Maya lit un livre » → 5 tokens : [Maya][ lit][ un][ liv][re] = [7412,611,145,2380,91]\n\nentrée  = [7412,  611,  145, 2380]     (4 positions)\ncible   = [ 611,  145, 2380,   91]     (décalage gauche de 1)\n\nposition 3 : le modèle doit prédire le token 2380 (« liv »)\n  p(2380) = 0,25  →  perte = −log(0,25) = 1,386   ✅ finie, exploitable\n  si p(2380) = 0,50  →  perte = 0,693             ✅ deux fois moins pénalisée\n  si p(2380) = 0,01  →  perte = 4,605             ❌ le modèle est très surpris\n\nLOT : séquence A = 4 tokens, séquence B = 9 tokens → T = 9, 5 positions padées\n  perte moyenne SANS masque = somme / 18 positions   ❌ dilue avec du vide\n  perte moyenne AVEC masque = somme / 13 positions   ✅ seules les cibles réelles\n\nCONTRÔLE DE FORME : entrée (B=2, T=9) → logits (2, 9, V) → cibles (2, 9).\nUn décalage de 2 laisserait la dernière position sans cible : (2, 8) ≠ (2, 9) → refus.",
+    "en": "“Maya reads a book” → 5 tokens: [Maya][ reads][ a][ bo][ok] = [7412,611,145,2380,91]\n\ninput   = [7412,  611,  145, 2380]     (4 positions)\ntarget  = [ 611,  145, 2380,   91]     (shifted left by 1)\n\nposition 3: the model must predict token 2380 (“bo”)\n  p(2380) = 0.25  →  loss = −log(0.25) = 1.386   ✅ finite, usable\n  if p(2380) = 0.50  →  loss = 0.693             ✅ half the penalty\n  if p(2380) = 0.01  →  loss = 4.605             ❌ the model is very surprised\n\nBATCH: sequence A = 4 tokens, sequence B = 9 tokens → T = 9, 5 padded positions\n  mean loss WITHOUT mask = sum / 18 positions    ❌ diluted by emptiness\n  mean loss WITH mask    = sum / 13 positions    ✅ only real targets\n\nSHAPE CHECK: input (B=2, T=9) → logits (2, 9, V) → targets (2, 9).\nA shift of 2 would leave the last position targetless: (2, 8) ≠ (2, 9) → rejected."
+  },
+  "table": {
+    "title": {
+      "fr": "Où une décision de pipeline se paie plus tard",
+      "en": "Where a pipeline decision gets paid for later"
+    },
+    "headers": {
+      "fr": [
+        "Étape",
+        "Décision de conception",
+        "Ce qui casse si on la rate"
+      ],
+      "en": [
+        "Stage",
+        "Design decision",
+        "What breaks if you miss it"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "Filtrage",
+          "Déduplication + provenance",
+          "Un document répété 3 000 fois est appris par cœur et fuit"
+        ],
+        [
+          "Tokenisation",
+          "Vocabulaire et frontières",
+          "« livre » coupé en 2 tokens : coût et perte recalés sans prévenir"
+        ],
+        [
+          "Lots",
+          "Longueur T, padding, masque",
+          "Le padding entre dans la perte moyenne et fausse la courbe"
+        ],
+        [
+          "Évaluation",
+          "Jeu strictement séparé",
+          "Contamination : le score mesure la mémoire, pas la capacité"
+        ]
+      ],
+      "en": [
+        [
+          "Filtering",
+          "Deduplication + provenance",
+          "A document repeated 3,000 times is memorized and leaks"
+        ],
+        [
+          "Tokenization",
+          "Vocabulary and boundaries",
+          "“book” split into 2 tokens: cost and loss shift silently"
+        ],
+        [
+          "Batching",
+          "Length T, padding, mask",
+          "Padding enters the mean loss and distorts the curve"
+        ],
+        [
+          "Evaluation",
+          "Strictly separate set",
+          "Contamination: the score measures memory, not capability"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "Le même article apparaît 3 000 fois dans le corpus brut. Décrivez l’effet sur les paramètres, puis dites pourquoi le retirer au filtrage coûte moins cher que le corriger après l’entraînement.",
+      "en": "The same article appears 3,000 times in the raw corpus. Describe the effect on parameters, then say why removing it at filtering costs less than fixing it after training."
+    },
+    {
+      "fr": "« Maya lit un livre » donne 5 tokens pour 4 mots. Identifiez le mot qui a été coupé et expliquez pourquoi un compte de tokens supérieur au compte de mots change directement le coût du lot.",
+      "en": "“Maya reads a book” yields 5 tokens for 4 words. Identify the word that got split and explain why a token count above the word count directly changes batch cost."
+    },
+    {
+      "fr": "Pour [A,B,C,D], écrivez entrée et cible avec la règle « décalage gauche de 1 ». Puis appliquez un décalage de 2 : quelle position perd sa cible, et pourquoi la vérification de forme échoue-t-elle ?",
+      "en": "For [A,B,C,D], write input and target using the shift-left-by-one rule. Then apply a shift of 2: which position loses its target, and why does the shape check fail?"
+    },
+    {
+      "fr": "Un lot contient une séquence de 4 tokens et une de 9. Donnez T, le nombre de positions padées, et dites ce que devient la perte moyenne si le masque n’exclut pas ces positions.",
+      "en": "A batch holds one 4-token and one 9-token sequence. Give T, the number of padded positions, and say what happens to the mean loss if the mask does not exclude them."
+    },
+    {
+      "fr": "p(cible) = 0,25 donne une perte de 1,386. Recalculez pour 0,50 puis pour 0,01, et dites de combien la pénalité augmente entre 0,25 et 0,01.",
+      "en": "p(target) = 0.25 gives loss 1.386. Recompute for 0.50 and 0.01, and state how much the penalty grows between 0.25 and 0.01."
+    },
+    {
+      "fr": "Une question de votre jeu d’évaluation figure aussi dans le corpus de pré-formation. Quel score devient ininterprétable, et à quelle étape du schéma la contamination aurait-elle dû être bloquée ?",
+      "en": "A question from your evaluation set also appears in the pre-training corpus. Which score becomes uninterpretable, and at which stage of the diagram should the contamination have been blocked?"
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« Plus de données, c’est toujours mieux : on filtrera à la fin. »",
+        "en": "“More data is always better; we will filter at the end.”"
+      },
+      "repair": {
+        "fr": "Le filtrage est en tête du schéma pour une raison : une fois les 3 000 copies apprises, elles sont réparties dans tous les paramètres. Aucune étape ultérieure ne les retire — le post-entraînement ne fait que masquer le comportement.",
+        "en": "Filtering sits at the head of the diagram for a reason: once the 3,000 copies are learned they are spread across every parameter. No later stage removes them — post-training only masks the behavior."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« Une perte moyenne qui baisse prouve que le modèle progresse. »",
+        "en": "“A falling mean loss proves the model is improving.”"
+      },
+      "repair": {
+        "fr": "Pas si le padding est compté : diviser par 18 au lieu de 13 fait baisser la moyenne sans qu’aucune prédiction ne s’améliore. Toujours vérifier le dénominateur avant de lire la courbe.",
+        "en": "Not if padding is counted: dividing by 18 instead of 13 lowers the mean without a single prediction improving. Always check the denominator before reading the curve."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Ouvrir avec un échantillon réel non filtré projeté à l’écran (spam, doublon, clé d’API visible). Laisser la salle proposer les règles de rejet avant de nommer « déduplication » et « provenance ».",
+      "en": "Open with a real unfiltered sample on screen (spam, duplicate, a visible API key). Let the room propose rejection rules before you name “deduplication” and “provenance”."
+    },
+    {
+      "fr": "Faire tokeniser la phrase en direct dans un tokenizer en ligne et faire compter les tokens à voix haute. Le désaccord 5 tokens / 4 mots doit venir de leur écran, pas de la diapositive.",
+      "en": "Tokenize the sentence live in an online tokenizer and have them count aloud. The 5-tokens/4-words mismatch must come from their screen, not the slide."
+    },
+    {
+      "fr": "Distribuer quatre cartons [A][B][C][D] et faire physiquement glisser la rangée cible d’un cran. Demander ensuite ce qui tombe du bord : c’est ce qui explique la position perdue.",
+      "en": "Hand out four cards [A][B][C][D] and physically slide the target row by one. Then ask what falls off the edge: that is what explains the lost position."
+    },
+    {
+      "fr": "Faire dessiner le lot 4+9 sur papier quadrillé, cases padées hachurées. Compter ensemble 18 puis 13 cases : le masque devient une évidence visuelle et non une règle à retenir.",
+      "en": "Have them draw the 4+9 batch on grid paper with padded cells hatched. Count 18 then 13 cells together: the mask becomes visually obvious rather than a rule to memorize."
+    },
+    {
+      "fr": "Faire tracer −log(p) à la main pour p = 0,5 / 0,25 / 0,01. La pente qui s’envole près de zéro explique à elle seule pourquoi les erreurs confiantes coûtent si cher.",
+      "en": "Have them sketch −log(p) by hand for p = 0.5 / 0.25 / 0.01. The slope blowing up near zero alone explains why confident errors are so costly."
+    },
+    {
+      "fr": "Poser la question du benchmark contaminé comme un cas d’arbitrage, pas comme une définition : « votre modèle passe de 61 à 89 % — quelle vérification faites-vous en premier ? » Laisser le débat courir.",
+      "en": "Pose the contaminated benchmark as a judgment call, not a definition: “your model jumps from 61 to 89% — what do you check first?” Let the debate run."
+    }
+  ]
+};
+
+assets['advanced-11'] = {
+  "diagram": {
+    "fr": "lot (B,T) ──▶ ┌──────────────┐ logits z (B,T,V)\n                │  passe avant │────────────────┐\n                └──────┬───────┘                ▼\n                       │ activations     ┌────────────────────┐\n                       │ sauvegardées    │ CE = −z_y + logΣe^z│  L = 0,408\n                       │ (mémoire)       └─────────┬──────────┘\n                       ▼                           │\n                ┌──────────────┐  règle de chaîne  │\n                │ rétropropag. │◀──────────────────┘\n                └──────┬───────┘  g = ∂L/∂θ\n                       ▼\n                ┌──────────────┐  m, v par paramètre\n                │    AdamW     │  θ ← θ − lr·m̂/(√v̂+ε) − lr·λ·θ\n                └──────┬───────┘  calcul BF16 │ maître FP32\n                       ▼\n CHECKPOINT = θ + (m,v) + scheduler + scaler + position données + états RNG\n              └─ poids seuls = reprise APPROXIMATIVE, pas exacte ─┘",
+    "en": "batch (B,T) ─▶ ┌──────────────┐ logits z (B,T,V)\n                │ forward pass │────────────────┐\n                └──────┬───────┘                ▼\n                       │ saved           ┌────────────────────┐\n                       │ activations     │ CE = −z_y + logΣe^z│  L = 0.408\n                       │ (memory)        └─────────┬──────────┘\n                       ▼                           │\n                ┌──────────────┐   chain rule      │\n                │ backward     │◀──────────────────┘\n                └──────┬───────┘  g = ∂L/∂θ\n                       ▼\n                ┌──────────────┐  m, v per parameter\n                │    AdamW     │  θ ← θ − lr·m̂/(√v̂+ε) − lr·λ·θ\n                └──────┬───────┘  BF16 compute │ FP32 master\n                       ▼\n CHECKPOINT = θ + (m,v) + scheduler + scaler + data position + RNG states\n              └─ weights only = APPROXIMATE resume, not exact ─┘"
+  },
+  "trace": {
+    "fr": "logits z = [2, 1, 0], cible y = 0\n\nexp : e² = 7,389   e¹ = 2,718   e⁰ = 1,000   Σ = 11,107\nsoftmax        ≈ [0,665 ; 0,245 ; 0,090]     (somme = 1,000 ✅)\nCE = −z_y + log Σ e^z = −2 + log(11,107) = −2 + 2,408 = 0,408   ✅\n\nINVARIANCE PAR DÉCALAGE : z + 10 = [12, 11, 10]\n  −12 + log(e¹² + e¹¹ + e¹⁰) = −12 + 12,408 = 0,408   ✅ perte identique\n\nSOFTMAX NAÏVE, z = [1000, 999, 998]\n  exp(1000) → inf ;  inf/inf → NaN                     ❌ perte détruite\n  version stable : soustraire max(z) → [0,−1,−2] → 0,408 ✅\n\nREPRISE DEPUIS POIDS SEULS (étape 12 000)\n  m = 0, v = 0 → le premier pas AdamW est mal calibré\n  lr relancé au début du scheduler → pic de perte 1,9 puis retour  ❌\n\nCONTRÔLE DE FORME : z (B,T,V) et y (B,T). La moyenne divise par le nombre de\npositions NON masquées, pas par B×T.",
+    "en": "logits z = [2, 1, 0], target y = 0\n\nexp: e² = 7.389   e¹ = 2.718   e⁰ = 1.000   Σ = 11.107\nsoftmax       ≈ [0.665, 0.245, 0.090]       (sum = 1.000 ✅)\nCE = −z_y + log Σ e^z = −2 + log(11.107) = −2 + 2.408 = 0.408   ✅\n\nSHIFT INVARIANCE: z + 10 = [12, 11, 10]\n  −12 + log(e¹² + e¹¹ + e¹⁰) = −12 + 12.408 = 0.408   ✅ identical loss\n\nNAIVE SOFTMAX, z = [1000, 999, 998]\n  exp(1000) → inf;  inf/inf → NaN                      ❌ loss destroyed\n  stable version: subtract max(z) → [0,−1,−2] → 0.408  ✅\n\nRESUME FROM WEIGHTS ONLY (step 12,000)\n  m = 0, v = 0 → the first AdamW step is badly calibrated\n  lr restarted at the top of the scheduler → loss spike 1.9 then recovery  ❌\n\nSHAPE CHECK: z is (B,T,V) and y is (B,T). The mean divides by the number of\nUNMASKED positions, not by B×T."
+  },
+  "table": {
+    "title": {
+      "fr": "Leviers mémoire/débit en pré-formation : ce que chacun coûte",
+      "en": "Memory/throughput levers in pre-training: what each one costs"
+    },
+    "headers": {
+      "fr": [
+        "Levier",
+        "Ce qu’il gagne",
+        "Ce qu’il coûte réellement"
+      ],
+      "en": [
+        "Lever",
+        "What it buys",
+        "What it actually costs"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "BF16 (calcul)",
+          "Tenseurs deux fois plus légers, matmuls plus rapides",
+          "Copie maître FP32 conservée ; accumulations sensibles"
+        ],
+        [
+          "Checkpointing d’activations",
+          "Mémoire d’activations fortement réduite",
+          "Recalcul de la passe avant : ~30 % de temps en plus"
+        ],
+        [
+          "Parallélisme de données",
+          "Débit quasi linéaire en nombre de GPU",
+          "Poids et états d’optimiseur répliqués sur chaque rang"
+        ],
+        [
+          "Clipping de gradient",
+          "Borne les pics de norme, évite les NaN",
+          "Ne corrige ni une donnée sale ni une architecture instable"
+        ]
+      ],
+      "en": [
+        [
+          "BF16 (compute)",
+          "Half-size tensors, faster matmuls",
+          "FP32 master copy kept; accumulations stay sensitive"
+        ],
+        [
+          "Activation checkpointing",
+          "Activation memory sharply reduced",
+          "Forward recomputation: roughly 30% more time"
+        ],
+        [
+          "Data parallelism",
+          "Near-linear throughput in GPU count",
+          "Weights and optimizer state replicated on every rank"
+        ],
+        [
+          "Gradient clipping",
+          "Bounds norm spikes, avoids NaNs",
+          "Fixes neither dirty data nor an unstable architecture"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "L = −Σ log p(x_t | x_<t) sur un lot B = 2, T = 4 dont 3 positions sont padées. Sur combien de termes divisez-vous, et que devient la courbe si vous divisez par 8 ?",
+      "en": "L = −Σ log p(x_t | x_<t) on a batch B = 2, T = 4 with 3 padded positions. How many terms do you divide by, and what happens to the curve if you divide by 8?"
+    },
+    {
+      "fr": "CE(z,y) = −z_y + log Σ exp(z_j). Ajoutez +10 à chacun des logits [2,1,0] et recalculez : que vaut la perte, et quelle propriété de la log-softmax venez-vous de démontrer ?",
+      "en": "CE(z,y) = −z_y + log Σ exp(z_j). Add +10 to each of the logits [2,1,0] and recompute: what is the loss, and which log-softmax property have you just demonstrated?"
+    },
+    {
+      "fr": "Le checkpointing d’activations libère la mémoire des activations sauvegardées entre la passe avant et la rétropropagation. Que payez-vous en échange, et sur quel axe mesurez-vous le gain net ?",
+      "en": "Activation checkpointing frees the memory of activations saved between forward and backward. What do you pay in exchange, and on which axis do you measure the net gain?"
+    },
+    {
+      "fr": "AdamW conserve m et v par paramètre. Pour 7 milliards de paramètres en FP32, chiffrez la mémoire des seuls états d’optimiseur, et dites pourquoi compter les poids seuls sous-estime le besoin d’un facteur important.",
+      "en": "AdamW keeps m and v per parameter. For 7 billion parameters in FP32, quantify optimizer-state memory alone, and say why counting weights only underestimates the requirement by a large factor."
+    },
+    {
+      "fr": "En BF16 le calcul est en 16 bits mais une copie maître reste en FP32. Pourquoi ne pas tout passer en BF16 ? Nommez ce qui se dégrade en premier : la passe avant ou l’accumulation des mises à jour.",
+      "en": "In BF16 compute is 16-bit but a master copy stays FP32. Why not move everything to BF16? Name what degrades first: the forward pass or the accumulation of updates."
+    },
+    {
+      "fr": "Vous reprenez l’entraînement à l’étape 12 000 depuis un fichier de poids seul. Citez trois champs manquants du checkpoint et l’effet observable de chacun sur la courbe de perte des 200 pas suivants.",
+      "en": "You resume training at step 12,000 from a weights-only file. Name three missing checkpoint fields and the observable effect of each on the loss curve over the next 200 steps."
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« Des logits plus grands signifient une perte plus faible. »",
+        "en": "“Larger logits mean lower loss.”"
+      },
+      "repair": {
+        "fr": "La trace le réfute en une ligne : [2,1,0] et [12,11,10] donnent exactement 0,408. Seuls les écarts entre logits comptent ; l’échelle absolue disparaît dans le log-sum-exp.",
+        "en": "The trace refutes it in one line: [2,1,0] and [12,11,10] both give exactly 0.408. Only logit differences matter; absolute scale cancels in the log-sum-exp."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« Le fichier .safetensors est mon checkpoint d’entraînement. »",
+        "en": "“The .safetensors file is my training checkpoint.”"
+      },
+      "repair": {
+        "fr": "C’est un checkpoint d’inférence. Sans m, v, scheduler, scaler, position dans les données et états RNG, la reprise à l’étape 12 000 repart avec m = v = 0 et produit un pic de perte, plus une répétition ou un saut d’échantillons.",
+        "en": "That is an inference checkpoint. Without m, v, scheduler, scaler, data position, and RNG states, resuming at step 12,000 restarts with m = v = 0, producing a loss spike plus repeated or skipped samples."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Commencer par faire écrire les formes (B,T,V) et (B,T) au tableau, puis demander le dénominateur de la moyenne. Ceux qui répondent B×T tiennent le bug de comptage le plus fréquent en production — le laisser vivre une minute.",
+      "en": "Start by writing shapes (B,T,V) and (B,T) on the board, then ask for the mean’s denominator. Those answering B×T are holding the most common production counting bug — let it live for a minute."
+    },
+    {
+      "fr": "Faire calculer 0,408 à la main puis relancer avec z + 10 sans annoncer le résultat attendu. La surprise de l’égalité vaut mieux qu’une démonstration algébrique donnée d’avance.",
+      "en": "Have them compute 0.408 by hand, then rerun with z + 10 without announcing the expected result. The surprise of equality beats an algebraic proof handed out in advance."
+    },
+    {
+      "fr": "Faire dessiner la mémoire d’activations comme une pile qui grandit pendant la passe avant. Demander où couper la pile : le checkpointing devient un choix qu’ils font, pas une option de bibliothèque.",
+      "en": "Have them draw activation memory as a stack growing through the forward pass. Ask where to cut the stack: checkpointing becomes a choice they make, not a library flag."
+    },
+    {
+      "fr": "Faire chiffrer en salle le budget mémoire complet de 7 B en AdamW avant de montrer le tableau. L’écart entre leur estimation et le total réel est le vrai contenu de cette diapositive.",
+      "en": "Have the room quantify the full AdamW memory budget for 7B before showing the table. The gap between their estimate and the real total is the actual content of this slide."
+    },
+    {
+      "fr": "Poser le parallélisme comme un arbitrage de communication : demander ce qui traverse le réseau à chaque pas dans chacun des trois schémas. Refuser toute réponse en « c’est plus rapide ».",
+      "en": "Frame parallelism as a communication trade-off: ask what crosses the network each step in each of the three schemes. Reject any answer of the form “it is faster”."
+    },
+    {
+      "fr": "Distribuer une liste de champs de checkpoint dont trois manquent et faire diagnostiquer le symptôme attendu pour chacun. C’est l’exercice qui transfère le mieux vers un incident réel.",
+      "en": "Hand out a checkpoint field list with three fields missing and have them diagnose the expected symptom of each. This is the exercise that transfers best to a real incident."
+    }
+  ]
+};
+
+assets['advanced-12'] = {
+  "diagram": {
+    "fr": "            x = représentation de « Elle »\n                        │\n        ┌───────────────┼───────────────┐\n        ▼               ▼               ▼\n     x·W_Q           x·W_K           x·W_V\n        │               │               │\n      q=[2,1]     k_Maya=[1,1]      v_Maya=[1,0]\n        │         k_livre=[0,2]     v_livre=[0,1]\n        └───────┬───────┘\n                ▼   q·k  →  scores bruts : 3  et  2\n        ┌───────────────┐\n        │ ÷ √d_head     │  √4 = 2   →  1,5  et  1,0\n        └───────┬───────┘\n                ▼\n        ┌───────────────┐  positions futures ← −∞\n        │ masque causal │\n        └───────┬───────┘\n                ▼\n          softmax → A = [0,62 ; 0,38]\n                ▼\n          O = A·V ──▶ Concat(tête₁…tête_h) ──▶ W_O\n                       (en décodage : K/V lus depuis le cache)",
+    "en": "             x = representation of “She”\n                        │\n        ┌───────────────┼───────────────┐\n        ▼               ▼               ▼\n     x·W_Q           x·W_K           x·W_V\n        │               │               │\n      q=[2,1]     k_Maya=[1,1]      v_Maya=[1,0]\n        │         k_book=[0,2]      v_book=[0,1]\n        └───────┬───────┘\n                ▼   q·k  →  raw scores: 3  and  2\n        ┌───────────────┐\n        │ ÷ √d_head     │  √4 = 2   →  1.5  and  1.0\n        └───────┬───────┘\n                ▼\n        ┌───────────────┐  future positions ← −∞\n        │  causal mask  │\n        └───────┬───────┘\n                ▼\n          softmax → A = [0.62, 0.38]\n                ▼\n          O = A·V ──▶ Concat(head₁…head_h) ──▶ W_O\n                       (during decode: K/V read from the cache)"
+  },
+  "trace": {
+    "fr": "q = [2,1]   k_Maya = [1,1]   k_livre = [0,2]   v_Maya = [1,0]   v_livre = [0,1]\n\nproduits scalaires : q·k_Maya = 2·1 + 1·1 = 3      q·k_livre = 2·0 + 1·2 = 2\nmise à l’échelle   : d_head = 4, √4 = 2  →  S = [1,5 ; 1,0]\n\nsoftmax : e^1,5 = 4,482   e^1,0 = 2,718   Σ = 7,200\n  A = [0,622 ; 0,378]      (somme = 1,000 ✅)\nO = A·V = 0,622·[1,0] + 0,378·[0,1] = [0,622 ; 0,378]   ✅\n\nSANS la division par √d_head : softmax(3 ; 2) = [0,731 ; 0,269]\n  ❌ distribution nettement plus dure pour la même géométrie de vecteurs\n\nMASQUE CAUSAL, position de « Maya » (première du contexte)\n  scores autorisés = [3] ; k_livre ← −∞ → A = [1,000]  ✅ O = v_Maya = [1,0]\n  masque oublié → A = [0,622 ; 0,378] : la position lit un token FUTUR   ❌\n\nCONTRÔLE DE FORME : q(1×2) · Kᵀ(2×2) → S(1×2) ; A(1×2) · V(2×2) → O(1×2).\nMulti-têtes : h têtes × d_head = 4 → Concat(1×4h) puis W_O(4h × d_model).",
+    "en": "q = [2,1]   k_Maya = [1,1]   k_book = [0,2]   v_Maya = [1,0]   v_book = [0,1]\n\ndot products : q·k_Maya = 2·1 + 1·1 = 3      q·k_book = 2·0 + 1·2 = 2\nscaling      : d_head = 4, √4 = 2  →  S = [1.5, 1.0]\n\nsoftmax: e^1.5 = 4.482   e^1.0 = 2.718   Σ = 7.200\n  A = [0.622, 0.378]       (sum = 1.000 ✅)\nO = A·V = 0.622·[1,0] + 0.378·[0,1] = [0.622, 0.378]   ✅\n\nWITHOUT dividing by √d_head: softmax(3, 2) = [0.731, 0.269]\n  ❌ a markedly harder distribution for the very same vector geometry\n\nCAUSAL MASK, position of “Maya” (first in the context)\n  allowed scores = [3]; k_book ← −∞ → A = [1.000]  ✅ O = v_Maya = [1,0]\n  mask forgotten → A = [0.622, 0.378]: the position reads a FUTURE token  ❌\n\nSHAPE CHECK: q(1×2) · Kᵀ(2×2) → S(1×2); A(1×2) · V(2×2) → O(1×2).\nMulti-head: h heads × d_head = 4 → Concat(1×4h) then W_O(4h × d_model)."
+  },
+  "table": {
+    "title": {
+      "fr": "Préfill contre décodage avec cache KV",
+      "en": "Prefill versus decode with a KV cache"
+    },
+    "headers": {
+      "fr": [
+        "Critère",
+        "Préfill (n tokens d’un coup)",
+        "Décodage (1 token, cache KV)"
+      ],
+      "en": [
+        "Criterion",
+        "Prefill (n tokens at once)",
+        "Decode (1 token, KV cache)"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "Q, K, V calculés",
+          "n requêtes, n clés, n valeurs",
+          "1 requête, 1 clé, 1 valeur ajoutées"
+        ],
+        [
+          "Matrice de scores",
+          "n × n, triangulaire par le masque",
+          "1 × (n+1), une seule ligne"
+        ],
+        [
+          "Facteur limitant",
+          "Calcul (matmuls denses)",
+          "Bande passante mémoire (relecture du cache)"
+        ],
+        [
+          "Rôle du masque causal",
+          "Indispensable : annule tout le triangle futur",
+          "Implicite : le cache ne contient que le passé"
+        ]
+      ],
+      "en": [
+        [
+          "Q, K, V computed",
+          "n queries, n keys, n values",
+          "1 query, 1 key, 1 value appended"
+        ],
+        [
+          "Score matrix",
+          "n × n, triangular under the mask",
+          "1 × (n+1), a single row"
+        ],
+        [
+          "Limiting factor",
+          "Compute (dense matmuls)",
+          "Memory bandwidth (re-reading the cache)"
+        ],
+        [
+          "Role of the causal mask",
+          "Essential: zeroes the whole future triangle",
+          "Implicit: the cache holds only the past"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "q, k et v sortent tous du même x via W_Q, W_K et W_V. Si l’on impose W_Q = W_K, que devient le score d’une position avec elle-même, et pourquoi cela appauvrit-il la tête ?",
+      "en": "q, k and v all come from the same x via W_Q, W_K, W_V. If you force W_Q = W_K, what happens to a position’s score with itself, and why does that impoverish the head?"
+    },
+    {
+      "fr": "Avec q = [2,1], on obtient q·k_Maya = 3 et q·k_livre = 2. Construisez une clé qui ferait ignorer complètement « Maya » par « Elle », et justifiez géométriquement.",
+      "en": "With q = [2,1] we get q·k_Maya = 3 and q·k_book = 2. Construct a key that would make “She” ignore “Maya” entirely, and justify it geometrically."
+    },
+    {
+      "fr": "Ici d_head = 4, donc on divise par 2 : les scores 3 et 2 deviennent 1,5 et 1,0. Recalculez la softmax SANS division et chiffrez de combien le poids du premier token augmente.",
+      "en": "Here d_head = 4, so we divide by 2: scores 3 and 2 become 1.5 and 1.0. Recompute the softmax WITHOUT the division and quantify how much the first token’s weight rises."
+    },
+    {
+      "fr": "À la position de « Maya », première du contexte, quelles clés le masque autorise-t-il ? Donnez la ligne de softmax obtenue et expliquez pourquoi elle ne dépend d’aucun poids appris.",
+      "en": "At the position of “Maya”, first in the context, which keys does the mask allow? Give the resulting softmax row and explain why it depends on no learned weight."
+    },
+    {
+      "fr": "Avec A = [0,62 ; 0,38], v_Maya = [1,0] et v_livre = [0,1], calculez O. Pourquoi O n’est-il égal à aucune des deux valeurs stockées, et que cela dit-il sur « récupérer » un token ?",
+      "en": "With A = [0.62, 0.38], v_Maya = [1,0] and v_book = [0,1], compute O. Why is O equal to neither stored value, and what does that say about “retrieving” a token?"
+    },
+    {
+      "fr": "En décodage, le nouveau token ajoute 1 clé et 1 valeur par tête. Pour 32 têtes et 2 000 tokens déjà en cache, dites précisément ce qui est recalculé, ce qui est seulement relu, et où passe le temps.",
+      "en": "During decode the new token appends 1 key and 1 value per head. For 32 heads and 2,000 tokens already cached, state precisely what is recomputed, what is merely re-read, and where the time goes."
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« Le score d’attention le plus élevé désigne le mot que le modèle a récupéré. »",
+        "en": "“The highest attention score names the word the model retrieved.”"
+      },
+      "repair": {
+        "fr": "Le score 3 désigne une adresse, pas un contenu. La sortie est O = A·V = [0,622 ; 0,378], qui n’est ni v_Maya = [1,0] ni v_livre = [0,1] : le modèle lit un mélange, jamais un token.",
+        "en": "A score of 3 names an address, not content. The output is O = A·V = [0.622, 0.378], which is neither v_Maya = [1,0] nor v_book = [0,1]: the model reads a blend, never a token."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« Diviser par √d_head est une astuce numérique cosmétique. »",
+        "en": "“Dividing by √d_head is a cosmetic numerical trick.”"
+      },
+      "repair": {
+        "fr": "Elle change la distribution effective : les mêmes vecteurs donnent [0,62 ; 0,38] avec la division et [0,73 ; 0,27] sans. À d_head grand, la softmax sature, les gradients s’annulent et la tête cesse d’apprendre.",
+        "en": "It changes the effective distribution: the same vectors give [0.62, 0.38] with the division and [0.73, 0.27] without. At large d_head, softmax saturates, gradients vanish, and the head stops learning."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Faire jouer les trois rôles physiquement : trois apprenants tiennent q, k et v de la même position et annoncent à quoi sert leur vecteur. Les rôles ne s’oublient plus une fois incarnés.",
+      "en": "Act the three roles out physically: three learners hold q, k and v of the same position and announce what their vector is for. Once embodied, the roles stop being confused."
+    },
+    {
+      "fr": "Faire calculer q·k_Maya et q·k_livre avant d’afficher 3 et 2, puis demander de prédire quel token sera dominant. Le vote préalable rend la softmax lisible.",
+      "en": "Have them compute q·k_Maya and q·k_book before revealing 3 and 2, then ask which token will dominate. The prior vote makes the softmax legible."
+    },
+    {
+      "fr": "Afficher côte à côte [0,62 ; 0,38] et [0,73 ; 0,27] sans dire lequel est lequel, et faire deviner. La question « quelle version a divisé ? » ancre le rôle de √d_head mieux qu’une justification statistique.",
+      "en": "Show [0.62, 0.38] and [0.73, 0.27] side by side without labels and have them guess. Asking “which one divided?” anchors √d_head better than a statistical justification."
+    },
+    {
+      "fr": "Dessiner la matrice n × n et faire hachurer le triangle supérieur par la salle. Puis demander quelle valeur y mettre : « 0 » est la réponse fréquente et fausse — c’est −∞ AVANT softmax.",
+      "en": "Draw the n × n matrix and have the room hatch the upper triangle. Then ask what value goes there: “0” is the frequent wrong answer — it is −∞ BEFORE softmax."
+    },
+    {
+      "fr": "Faire calculer O au tableau, puis demander à voix haute : « quel mot le modèle a-t-il récupéré ? » Laisser quelqu’un répondre « Maya », puis confronter au vecteur [0,622 ; 0,378]. Ce moment porte la séance.",
+      "en": "Compute O on the board, then ask aloud: “which word did the model retrieve?” Let someone answer “Maya”, then confront it with the vector [0.622, 0.378]. That moment carries the session."
+    },
+    {
+      "fr": "Faire estimer la taille du cache KV pour 32 têtes, d_head = 128 et 2 000 tokens avant de parler d’optimisation. Le chiffre obtenu justifie à lui seul MQA, GQA et la quantisation du cache.",
+      "en": "Have them estimate KV cache size for 32 heads, d_head = 128 and 2,000 tokens before any talk of optimization. The resulting number alone justifies MQA, GQA and cache quantization."
+    }
+  ]
+};
+
+assets['advanced-14'] = {
+  "diagram": {
+    "fr": "TOKEN t :  k=[1,0]   v=[9,9]        état hérité S = [[2,3],\n                                                       [5,1]]\n      │\n      ▼\n┌──────────────┐   ① LIRE      v̂ = Sᵀk = [2,3]\n│   lecture    │───────────────────────────────┐\n└──────────────┘                               ▼\n                                 ┌───────────────────────┐\n                                 │ ② COMPARER            │\n                                 │   e = v − v̂ = [7,6]   │\n                                 └───────────────────────┘\n                                               │\n      ┌────────────────────────────────────────┘\n      ▼\n┌──────────────────────────────────────────────┐\n│ ③ CORRIGER    S ← S + β k eᵀ     (β = 1)     │\n└──────────────────────────────────────────────┘\n      │\n      ▼\n   S = [[9,9],      lecture q=[1,0] → [9,9]  ✅ remplacé\n        [5,1]]      ligne 2 jamais touchée   ✅ préservée",
+    "en": "TOKEN t :  k=[1,0]   v=[9,9]        inherited state S = [[2,3],\n                                                          [5,1]]\n      │\n      ▼\n┌──────────────┐   ① READ      v̂ = Sᵀk = [2,3]\n│   read       │───────────────────────────────┐\n└──────────────┘                               ▼\n                                 ┌───────────────────────┐\n                                 │ ② COMPARE             │\n                                 │   e = v − v̂ = [7,6]   │\n                                 └───────────────────────┘\n                                               │\n      ┌────────────────────────────────────────┘\n      ▼\n┌──────────────────────────────────────────────┐\n│ ③ CORRECT     S ← S + β k eᵀ     (β = 1)     │\n└──────────────────────────────────────────────┘\n      │\n      ▼\n   S = [[9,9],      read q=[1,0] → [9,9]   ✅ replaced\n        [5,1]]      row 2 never touched    ✅ preserved"
+  },
+  "trace": {
+    "fr": "État hérité de la séance 13 (deux écritures orthogonales) :\n  S = [[2,3],      ligne 1 ↔ clé [1,0]\n       [5,1]]      ligne 2 ↔ clé [0,1]\n\n── Cas A : réécrire la clé [1,0] avec v=[9,9], β=1 ──────────────\n  v̂ = Sᵀk = 1·[2,3] + 0·[5,1] = [2,3]\n  e  = v − v̂ = [9−2, 9−3] = [7,6]\n  k eᵀ = [[7,6],[0,0]]\n  S  = [[2+7, 3+6],[5,1]] = [[9,9],[5,1]]\n  lecture q=[1,0] → [9,9]   ✅ ancienne valeur écrasée, pas empilée\n  lecture q=[0,1] → [5,1]   ✅ l’autre association est intacte\n  (rappel séance 13, addition brute : S = [[11,12],[5,1]] → ❌ [11,12])\n\n── Cas B : token redondant, v = [9,9] déjà en mémoire ────────────\n  v̂ = [9,9] → e = [0,0] → k eᵀ = 0 → S inchangée   ✅ pas de réécriture\n\n── Cas C : β partiel, β=0,5 sur l’état de départ ─────────────────\n  S = [[2+0,5·7, 3+0,5·6],[5,1]] = [[5,5 , 6],[5,1]]\n  lecture q=[1,0] → [5,5 , 6]   ❌ ni [2,3] ni [9,9] : à mi-chemin\n\n── Cas D : clé non normalisée k=[1,1], cible v=[1,0], β=1 ────────\n  v̂ = Sᵀk = [2,3]+[5,1] = [7,4]   ;  e = [−6,−4]\n  S = [[2−6, 3−4],[5−6, 1−4]] = [[−4,−1],[−1,−3]]\n  lecture q=[1,1] → [−5,−4]   ❌ dépassement : ‖k‖² = 2, pas 1\n  correction : le β qui annule l’erreur vaut 1/‖k‖² = 0,5\n\nCONTRÔLE DE FORME : k(2×1) eᵀ(1×2) → correction 2×2 = forme de S.\nβ est un SCALAIRE ; si β sortait en vecteur (2), le produit βk est\ndéjà autre chose qu’un facteur d’intensité — l’implémentation ment.",
+    "en": "State inherited from session 13 (two orthogonal writes):\n  S = [[2,3],      row 1 ↔ key [1,0]\n       [5,1]]      row 2 ↔ key [0,1]\n\n── Case A: rewrite key [1,0] with v=[9,9], β=1 ──────────────────\n  v̂ = Sᵀk = 1·[2,3] + 0·[5,1] = [2,3]\n  e  = v − v̂ = [9−2, 9−3] = [7,6]\n  k eᵀ = [[7,6],[0,0]]\n  S  = [[2+7, 3+6],[5,1]] = [[9,9],[5,1]]\n  read q=[1,0] → [9,9]    ✅ old value overwritten, not stacked\n  read q=[0,1] → [5,1]    ✅ the other association is untouched\n  (session 13 raw addition, for contrast: S = [[11,12],[5,1]] → ❌ [11,12])\n\n── Case B: redundant token, v = [9,9] already stored ─────────────\n  v̂ = [9,9] → e = [0,0] → k eᵀ = 0 → S unchanged   ✅ no rewrite\n\n── Case C: partial β, β=0.5 from the starting state ──────────────\n  S = [[2+0.5·7, 3+0.5·6],[5,1]] = [[5.5, 6],[5,1]]\n  read q=[1,0] → [5.5, 6]   ❌ neither [2,3] nor [9,9]: halfway\n\n── Case D: unnormalized key k=[1,1], target v=[1,0], β=1 ─────────\n  v̂ = Sᵀk = [2,3]+[5,1] = [7,4]   ;  e = [−6,−4]\n  S = [[2−6, 3−4],[5−6, 1−4]] = [[−4,−1],[−1,−3]]\n  read q=[1,1] → [−5,−4]   ❌ overshoot: ‖k‖² = 2, not 1\n  fix: the β that cancels the error is 1/‖k‖² = 0.5\n\nSHAPE CHECK: k(2×1) eᵀ(1×2) → 2×2 correction = shape of S.\nβ is a SCALAR; if it came out as a vector (2), βk is no longer an\nintensity factor at all — the implementation is lying about shapes."
+  },
+  "table": {
+    "title": {
+      "fr": "Écriture additive contre règle delta, sur le même flux de tokens",
+      "en": "Additive writing versus the delta rule, on the same token stream"
+    },
+    "headers": {
+      "fr": [
+        "Situation",
+        "Addition S ← S + k vᵀ",
+        "Delta S ← S + βk(v−Sᵀk)ᵀ"
+      ],
+      "en": [
+        "Situation",
+        "Addition S ← S + k vᵀ",
+        "Delta S ← S + βk(v−Sᵀk)ᵀ"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "Clé [1,0] réécrite avec [9,9]",
+          "S ligne 1 = [11,12] (superposition)",
+          "S ligne 1 = [9,9] (remplacement)"
+        ],
+        [
+          "Token redondant (v déjà stocké)",
+          "écrit quand même, double la trace",
+          "e=[0,0] : aucune écriture"
+        ],
+        [
+          "Ce que consulte l’écriture",
+          "rien : k et v seulement",
+          "l’état courant S, via v̂=Sᵀk"
+        ],
+        [
+          "Point de rupture",
+          "saturation par accumulation",
+          "clé non normalisée ou β mal calibré"
+        ]
+      ],
+      "en": [
+        [
+          "Key [1,0] rewritten with [9,9]",
+          "S row 1 = [11,12] (superposition)",
+          "S row 1 = [9,9] (replacement)"
+        ],
+        [
+          "Redundant token (v already stored)",
+          "writes anyway, doubles the trace",
+          "e=[0,0]: no write at all"
+        ],
+        [
+          "What the write consults",
+          "nothing: only k and v",
+          "current state S, via v̂=Sᵀk"
+        ],
+        [
+          "Breaking point",
+          "saturation by accumulation",
+          "unnormalized key or miscalibrated β"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "La séance 13 finissait sur S ligne 1 = [11,12] après avoir réécrit k=[1,0] avec v=[9,9]. Quelle information exacte a été perdue là, et pourquoi la simple addition ne peut jamais la récupérer ?",
+      "en": "Session 13 ended with S row 1 = [11,12] after rewriting k=[1,0] with v=[9,9]. What exact information was lost there, and why can plain addition never recover it?"
+    },
+    {
+      "fr": "Sur S = [[2,3],[5,1]], calculez v̂ = Sᵀk pour k=[0,1] puis pour k=[0,5;0,5]. Dans quel cas la lecture ne correspond à aucune valeur écrite, et qu’est-ce que cela dit du choix des clés ?",
+      "en": "On S = [[2,3],[5,1]], compute v̂ = Sᵀk for k=[0,1] then for k=[0.5,0.5]. In which case does the read match no written value, and what does that say about key choice?"
+    },
+    {
+      "fr": "Un token arrive avec v = [9,9] alors que la mémoire prédit déjà v̂ = [9,9]. Écrivez e, écrivez k eᵀ, et dites précisément ce que la mémoire fait à ce pas.",
+      "en": "A token arrives with v = [9,9] while memory already predicts v̂ = [9,9]. Write e, write k eᵀ, and state precisely what memory does at that step."
+    },
+    {
+      "fr": "Avec e = [7,6] et k = [1,0], donnez S après β=1 puis après β=0,5. Formulez ensuite la règle générale : quelle fraction de l’erreur reste après une mise à jour de force β ?",
+      "en": "With e = [7,6] and k = [1,0], give S after β=1 then after β=0.5. Then state the general rule: what fraction of the error remains after an update of strength β?"
+    },
+    {
+      "fr": "Pendant l’inférence, S passe de [[2,3],[5,1]] à [[9,9],[5,1]] entre deux tokens. Les matrices qui produisent k, v et β ont-elles bougé ? Classez chaque objet en « rapide » ou « lent » et justifiez.",
+      "en": "During inference S goes from [[2,3],[5,1]] to [[9,9],[5,1]] between two tokens. Did the matrices producing k, v and β move? Sort each object into “fast” or “slow” and justify."
+    },
+    {
+      "fr": "Une bibliothèque écrit S ← S + βe kᵀ au lieu de S ← S + βk eᵀ, et lit y = Sq. Le mécanisme est-il différent, ou est-ce la même chose transposée ? Quelle forme déclarer pour trancher ?",
+      "en": "A library writes S ← S + βe kᵀ instead of S ← S + βk eᵀ, and reads y = Sq. Is the mechanism different, or the same thing transposed? Which shape must be declared to settle it?"
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« La règle delta efface l’ancienne valeur et écrit la nouvelle. »",
+        "en": "“The delta rule erases the old value and writes the new one.”"
+      },
+      "repair": {
+        "fr": "Elle n’efface rien : elle ajoute βk eᵀ. Le remplacement exact du cas A n’arrive que parce que β=1 et ‖k‖²=1. Le cas D, avec k=[1,1], dépasse la cible et lit [−5,−4] — la même formule, sans normalisation.",
+        "en": "It erases nothing: it adds βk eᵀ. The exact replacement in case A only happens because β=1 and ‖k‖²=1. Case D, with k=[1,1], overshoots and reads [−5,−4] — the same formula, without normalization."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« β est un taux d’apprentissage, donc un hyperparamètre qu’on règle une fois. »",
+        "en": "“β is a learning rate, so a hyperparameter you tune once.”"
+      },
+      "repair": {
+        "fr": "β est produit par le réseau à chaque token, comme k et v : c’est un poids rapide, pas un réglage. Il peut valoir 1 sur un token qui corrige et ~0 sur le token redondant du cas B, dans la même séquence.",
+        "en": "β is produced by the network at every token, like k and v: it is fast state, not a setting. It can be 1 on a correcting token and ~0 on the redundant token of case B, inside the same sequence."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Ouvrir en réaffichant le S = [[11,12],[5,1]] de la séance précédente et demander « qu’est-ce qui aurait dû se passer ? » avant d’introduire la moindre formule. La règle delta doit arriver comme une réponse à un problème déjà ressenti.",
+      "en": "Open by re-displaying S = [[11,12],[5,1]] from the previous session and ask “what should have happened?” before introducing any formula. The delta rule must land as an answer to a pain they already felt."
+    },
+    {
+      "fr": "Faire calculer v̂ = Sᵀk à la main pour deux clés, dont une non alignée. Ne pas commenter le second résultat : laisser le groupe constater que la lecture ne correspond à rien de stocké.",
+      "en": "Have them compute v̂ = Sᵀk by hand for two keys, one of them misaligned. Do not comment on the second result: let the group discover that the read matches nothing stored."
+    },
+    {
+      "fr": "Insister sur le cas e=[0,0] par un vote à main levée : « la mémoire écrit-elle quelque chose ? » La moitié dira oui. C’est le moment où la différence avec l’addition devient viscérale.",
+      "en": "Force the e=[0,0] case with a show of hands: “does memory write anything?” Half will say yes. That is the moment the difference from addition becomes visceral."
+    },
+    {
+      "fr": "Faire prédire S pour β=0,5 avant de le calculer, puis demander la valeur de β qui annulerait l’erreur en un pas. Enchaîner immédiatement sur le cas D : la réponse « 1 » est fausse dès que ‖k‖≠1.",
+      "en": "Elicit a prediction for S at β=0.5 before computing, then ask which β would cancel the error in one step. Move straight to case D: the answer “1” is wrong the moment ‖k‖≠1."
+    },
+    {
+      "fr": "Tracer deux colonnes au tableau, « change à chaque token » et « change à chaque pas de gradient », et faire ranger S, W_k, W_v, β, k. La confusion poids rapides / paramètres est ce qui bloque les séances 16 et 17.",
+      "en": "Draw two columns on the board, “changes every token” and “changes every gradient step”, and have them sort S, W_k, W_v, β, k. Fast-weight versus parameter confusion is what blocks sessions 16 and 17."
+    },
+    {
+      "fr": "Écrire volontairement la formule transposée au tableau et demander qui proteste. Conclure par une règle de séance : aucune formule n’est discutée sans que les formes soient écrites à côté.",
+      "en": "Deliberately write the transposed formula on the board and see who objects. Close with a house rule: no formula is discussed unless its shapes are written next to it."
+    }
+  ]
+};
+
+assets['advanced-15'] = {
+  "diagram": {
+    "fr": "PROMPT : 8 tokens, chunks de 4          PRÉFILL (parallèle)\n┌──────── CHUNK 1 : t1..t4 ────────┐   ┌──────── CHUNK 2 : t5..t8 ────────┐\n│  M = tril(Q Kᵀ)   4×4            │   │  M = tril(Q Kᵀ)   4×4            │\n│    ┌1 . . .┐   « . » = masqué    │   │    ┌1 . . .┐                     │\n│    │. 1 . .│     (futur)         │   │    │. 1 . .│                     │\n│    │1 . 1 .│                     │   │    │1 . 1 .│                     │\n│    └. 1 . 1┘                     │   │    └. 1 . 1┘                     │\n│  O = M·V + K·S₀                  │   │  O = M·V + K·S₄                  │\n└───────────────┬──────────────────┘   └───────────────┬──────────────────┘\n   S₀ = 0 ──────┤                            S₄ ───────┤\n                ▼  S₄ = S₀ + K₁ᵀV₁                     ▼  S₈ = S₄ + K₂ᵀV₂\n          S₄ = [[3,4],          ───SÉQUENTIEL───▶ S₈ = [[4,5],\n                [5,5]]           (1 seule passe)        [7,7]]\n\nDÉCODAGE : 1 token → M est 1×1, il ne reste que O = q ᵀS  (aucun triangle)",
+    "en": "PROMPT: 8 tokens, chunks of 4            PREFILL (parallel)\n┌──────── CHUNK 1 : t1..t4 ────────┐   ┌──────── CHUNK 2 : t5..t8 ────────┐\n│  M = tril(Q Kᵀ)   4×4            │   │  M = tril(Q Kᵀ)   4×4            │\n│    ┌1 . . .┐   “ . ” = masked    │   │    ┌1 . . .┐                     │\n│    │. 1 . .│     (future)        │   │    │. 1 . .│                     │\n│    │1 . 1 .│                     │   │    │1 . 1 .│                     │\n│    └. 1 . 1┘                     │   │    └. 1 . 1┘                     │\n│  O = M·V + K·S₀                  │   │  O = M·V + K·S₄                  │\n└───────────────┬──────────────────┘   └───────────────┬──────────────────┘\n   S₀ = 0 ──────┤                            S₄ ───────┤\n                ▼  S₄ = S₀ + K₁ᵀV₁                     ▼  S₈ = S₄ + K₂ᵀV₂\n          S₄ = [[3,4],          ──SEQUENTIAL──▶  S₈ = [[4,5],\n                [5,5]]           (one hop only)        [7,7]]\n\nDECODE: 1 token → M is 1×1, all that remains is O = qᵀS  (no triangle)"
+  },
+  "trace": {
+    "fr": "8 tokens, d=2, chunk C=4, q_t = k_t, S₀ = [[0,0],[0,0]]\n  chunk 1 : k=[1,0],[0,1],[1,0],[0,1]   v=[2,3],[5,1],[1,1],[0,4]\n  chunk 2 : k=[1,0],[0,1],[1,0],[0,1]   v=[0,1],[2,2],[1,0],[0,0]\n\n── CHUNK 1 ───────────────────────────────────────────────────────\n  Q Kᵀ masqué en triangle inférieur (i lit j ≤ i) :\n      ┌1 0 0 0┐\n      │0 1 0 0│      les zéros au-dessus de la diagonale\n      │1 0 1 0│      sont la causalité, pas une valeur nulle\n      └0 1 0 1┘\n  O = M·V + K·S₀ ,  S₀=0 :\n    o₁=[2,3]  o₂=[5,1]  o₃=v₁+v₃=[3,4]  o₄=v₂+v₄=[5,5]\n  état sortant  S₄ = K₁ᵀV₁ = [[3,4],[5,5]]\n\n── CHUNK 2 (reçoit S₄, ne voit jamais v₁..v₄ individuellement) ────\n  terme inter-chunk : q₅ᵀS₄ = [3,4]   ;  q₆ᵀS₄ = [5,5]\n    o₅ = [3,4] + v₅        = [3,4]+[0,1] = [3,5]\n    o₆ = [5,5] + v₆        = [5,5]+[2,2] = [7,7]\n    o₇ = [3,4] + v₅+v₇     = [3,4]+[1,1] = [4,5]\n    o₈ = [5,5] + v₆+v₈     = [5,5]+[2,2] = [7,7]\n  S₈ = S₄ + K₂ᵀV₂ = [[3+1,4+1],[5+2,5+2]] = [[4,5],[7,7]]\n  ✅ o₅..o₈ sont EXACTEMENT ceux de la récurrence token par token\n\n── ❌ ERREUR 1 : oublier le terme d’état entrant ──────────────────\n  o₅ = v₅ = [0,1]  au lieu de [3,5] : le chunk 2 a perdu tout le prompt\n\n── ❌ ERREUR 2 : masque plein au lieu du triangle ─────────────────\n  o₅ inclurait v₇ : [3,4]+[0,1]+[1,0] = [4,5] ≠ [3,5]\n  le token 5 lit le token 7 → fuite du futur, invisible en préfill,\n  impossible à reproduire en décodage : la perplexité chute « trop bien »\n\nCONTRÔLE DE FORME : K(4×2)·Kᵀ(2×4) → M(4×4) ; M(4×4)·V(4×2) → O(4×2) ;\nK(4×2)·S(2×2) → (4×2). Mémoire temporaire du triangle = C² = 16, pas 4.",
+    "en": "8 tokens, d=2, chunk C=4, q_t = k_t, S₀ = [[0,0],[0,0]]\n  chunk 1: k=[1,0],[0,1],[1,0],[0,1]   v=[2,3],[5,1],[1,1],[0,4]\n  chunk 2: k=[1,0],[0,1],[1,0],[0,1]   v=[0,1],[2,2],[1,0],[0,0]\n\n── CHUNK 1 ───────────────────────────────────────────────────────\n  Q Kᵀ masked to the lower triangle (i reads j ≤ i):\n      ┌1 0 0 0┐\n      │0 1 0 0│      the zeros above the diagonal are\n      │1 0 1 0│      causality, not a numerically null value\n      └0 1 0 1┘\n  O = M·V + K·S₀ , with S₀=0:\n    o₁=[2,3]  o₂=[5,1]  o₃=v₁+v₃=[3,4]  o₄=v₂+v₄=[5,5]\n  outgoing state  S₄ = K₁ᵀV₁ = [[3,4],[5,5]]\n\n── CHUNK 2 (receives S₄, never sees v₁..v₄ individually) ──────────\n  inter-chunk term: q₅ᵀS₄ = [3,4]   ;  q₆ᵀS₄ = [5,5]\n    o₅ = [3,4] + v₅        = [3,4]+[0,1] = [3,5]\n    o₆ = [5,5] + v₆        = [5,5]+[2,2] = [7,7]\n    o₇ = [3,4] + v₅+v₇     = [3,4]+[1,1] = [4,5]\n    o₈ = [5,5] + v₆+v₈     = [5,5]+[2,2] = [7,7]\n  S₈ = S₄ + K₂ᵀV₂ = [[3+1,4+1],[5+2,5+2]] = [[4,5],[7,7]]\n  ✅ o₅..o₈ are EXACTLY those of the token-by-token recurrence\n\n── ❌ BUG 1: dropping the incoming-state term ─────────────────────\n  o₅ = v₅ = [0,1] instead of [3,5]: chunk 2 lost the whole prompt\n\n── ❌ BUG 2: full mask instead of the triangle ────────────────────\n  o₅ would include v₇: [3,4]+[0,1]+[1,0] = [4,5] ≠ [3,5]\n  token 5 reads token 7 → future leakage, invisible during prefill,\n  unreproducible at decode: perplexity drops “suspiciously well”\n\nSHAPE CHECK: K(4×2)·Kᵀ(2×4) → M(4×4); M(4×4)·V(4×2) → O(4×2);\nK(4×2)·S(2×2) → (4×2). Triangle scratch memory = C² = 16, not 4."
+  },
+  "table": {
+    "title": {
+      "fr": "Choisir C : le même calcul, deux régimes matériels",
+      "en": "Choosing C: the same computation, two hardware regimes"
+    },
+    "headers": {
+      "fr": [
+        "Critère (8 tokens)",
+        "Petit chunk, C=1",
+        "Grand chunk, C=8"
+      ],
+      "en": [
+        "Criterion (8 tokens)",
+        "Small chunk, C=1",
+        "Large chunk, C=8"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "Transitions d’état séquentielles",
+          "8 (aucun parallélisme)",
+          "1 (un seul passage d’état)"
+        ],
+        [
+          "Triangle temporaire en mémoire",
+          "C² = 1 par chunk",
+          "C² = 64 par chunk"
+        ],
+        [
+          "Forme des matmuls envoyées au GPU",
+          "vecteur × matrice, unités inactives",
+          "matrice × matrice, unités saturées"
+        ],
+        [
+          "Régime où c’est le bon choix",
+          "décodage : 1 token à la fois",
+          "préfill : prompt entier disponible"
+        ]
+      ],
+      "en": [
+        [
+          "Sequential state transitions",
+          "8 (no parallelism)",
+          "1 (a single state hand-off)"
+        ],
+        [
+          "Triangle scratch memory",
+          "C² = 1 per chunk",
+          "C² = 64 per chunk"
+        ],
+        [
+          "Shape of matmuls sent to the GPU",
+          "vector × matrix, units idle",
+          "matrix × matrix, units saturated"
+        ],
+        [
+          "Regime where it is the right pick",
+          "decode: one token at a time",
+          "prefill: full prompt available"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "Le préfill des 8 tokens construit un triangle 4×4 par chunk. Au décodage du token 9, quelle est la taille de ce triangle, et quelle partie du calcul disparaît complètement ?",
+      "en": "Prefill over the 8 tokens builds a 4×4 triangle per chunk. When decoding token 9, what is the size of that triangle, and which part of the computation disappears entirely?"
+    },
+    {
+      "fr": "La récurrence exige S₈ après S₄. Pourquoi ne peut-on pas lancer les 8 mises à jour en parallèle, et pourquoi le GPU est-il malgré tout sous-utilisé si on les fait strictement une par une ?",
+      "en": "The recurrence requires S₈ after S₄. Why can the 8 updates not run in parallel, and why is the GPU nonetheless underused if you do them strictly one at a time?"
+    },
+    {
+      "fr": "Passer de C=4 à C=2 sur ces 8 tokens : combien d’états intermédiaires faut-il transmettre, et les sorties o₅..o₈ changent-elles de valeur ? Justifiez avec les chiffres de la trace.",
+      "en": "Move from C=4 to C=2 on these 8 tokens: how many intermediate states must be handed off, and do outputs o₅..o₈ change value? Justify with the numbers from the trace."
+    },
+    {
+      "fr": "Dans le masque du chunk 1, l’entrée (ligne 3, colonne 4) vaut 0 alors que k₃·k₄ = 0 aussi. Ces deux zéros ont-ils la même cause ? Que se passerait-il si k₃·k₄ valait 1 ?",
+      "en": "In the chunk-1 mask, entry (row 3, column 4) is 0 while k₃·k₄ = 0 as well. Do these two zeros have the same cause? What would happen if k₃·k₄ were 1?"
+    },
+    {
+      "fr": "Le chunk 2 reçoit S₄ = [[3,4],[5,5]] et rien d’autre du passé. Reconstituez o₅ = [3,5] en séparant le terme entrant du terme local, puis dites ce que le chunk 2 ne peut plus savoir sur v₁ et v₃.",
+      "en": "Chunk 2 receives S₄ = [[3,4],[5,5]] and nothing else from the past. Rebuild o₅ = [3,5] separating the incoming term from the local term, then say what chunk 2 can no longer know about v₁ and v₃."
+    },
+    {
+      "fr": "Vous doublez C de 64 à 128 sur un GPU dont la SRAM est déjà pleine. Le triangle temporaire est en C² : par quel facteur augmente-t-il, et pourquoi le débit peut-il baisser alors qu’il y a moins de transitions ?",
+      "en": "You double C from 64 to 128 on a GPU whose SRAM is already full. The scratch triangle scales as C²: by what factor does it grow, and why can throughput fall even though there are fewer transitions?"
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« Le chunking est une approximation : on gagne de la vitesse en perdant un peu de précision. »",
+        "en": "“Chunking is an approximation: you trade a little accuracy for speed.”"
+      },
+      "repair": {
+        "fr": "La trace le contredit chiffre pour chiffre : o₅..o₈ valent [3,5],[7,7],[4,5],[7,7] avec chunks comme sans. C’est une réorganisation algébrique exacte. Ce qui change est le coût mémoire (C²) et le nombre de transitions, jamais le résultat.",
+        "en": "The trace contradicts it digit for digit: o₅..o₈ are [3,5],[7,7],[4,5],[7,7] with or without chunks. It is an exact algebraic reordering. What changes is memory cost (C²) and transition count — never the result."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« Un chunk plus grand est toujours plus rapide, puisqu’il y a moins d’étapes séquentielles. »",
+        "en": "“A bigger chunk is always faster, since there are fewer sequential steps.”"
+      },
+      "repair": {
+        "fr": "Le triangle temporaire croît en C² : de C=64 à C=128, il est multiplié par 4. Dès qu’il déborde de la SRAM, le débit s’effondre malgré la réduction du nombre de transitions. L’optimum est matériel, pas mathématique.",
+        "en": "The scratch triangle grows as C²: from C=64 to C=128 it is multiplied by 4. Once it spills out of SRAM, throughput collapses despite fewer transitions. The optimum is a hardware fact, not a mathematical one."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Faire chronométrer mentalement les deux phases : « combien de tokens en parallèle au préfill ? combien au décodage ? ». Tant que cette asymétrie n’est pas dite par un apprenant, le reste de la séance sonne comme une optimisation gratuite.",
+      "en": "Have them mentally time both phases: “how many tokens in parallel at prefill? how many at decode?”. Until a learner states that asymmetry out loud, the rest of the session sounds like a gratuitous optimization."
+    },
+    {
+      "fr": "Demander à quelqu’un d’exécuter les 8 mises à jour à voix haute, une par une. La lenteur ressentie fait le travail pédagogique mieux qu’un graphique de débit.",
+      "en": "Ask someone to perform all 8 updates out loud, one at a time. The felt tedium does the teaching better than any throughput chart."
+    },
+    {
+      "fr": "Découper le tableau physiquement en deux zones et interdire à la moitié droite de regarder la gauche autrement que par un post-it « S₄ ». Cette contrainte spatiale est ce que le code fait vraiment.",
+      "en": "Physically split the board into two zones and forbid the right half from looking left except through a sticky note labeled “S₄”. That spatial constraint is exactly what the code does."
+    },
+    {
+      "fr": "Effacer un zéro du triangle et faire chercher le bug par le groupe. La bonne réponse attendue n’est pas « le nombre est faux » mais « le token 5 a lu le futur, et l’entraînement s’en félicitera ».",
+      "en": "Erase one zero from the triangle and have the group hunt the bug. The expected answer is not “the number is wrong” but “token 5 read the future, and training will happily reward it”."
+    },
+    {
+      "fr": "Faire écrire S₄ sur un papier, retourner le tableau du chunk 1, puis demander de calculer o₅. Ce qu’ils réclameront spontanément est exactement l’information que l’état doit transporter.",
+      "en": "Have them write S₄ on a slip, flip the chunk-1 board over, then ask for o₅. What they spontaneously demand is exactly the information the state must carry."
+    },
+    {
+      "fr": "Faire calculer C² pour C = 16, 64, 128 et comparer à un budget SRAM annoncé. Terminer sur « il n’y a pas de bon C, il y a un bon C pour ce GPU » — c’est la seule conclusion honnête.",
+      "en": "Have them compute C² for C = 16, 64, 128 and compare against a stated SRAM budget. Close on “there is no good C, there is a good C for this GPU” — the only honest conclusion."
+    }
+  ]
+};
+
+assets['advanced-16'] = {
+  "diagram": {
+    "fr": "état hérité   S_{t−1} = [[2,3],\n                            [5,1]]\n      │\n      ▼\n┌──────────────────────────┐   α_t = 0,8   ① DÉCROISSANCE\n│  S′ = α_t · S_{t−1}      │   (porte, dépend du token)\n└──────────────────────────┘\n      │   S′ = [[1,6 ; 2,4],\n      ▼         [4,0 ; 0,8]]\n┌──────────────────────────┐   v̂ = S′ᵀk = [1,6 ; 2,4]\n│  ② LIRE / COMPARER       │   e  = v − v̂ = [7,4 ; 6,6]\n└──────────────────────────┘   (k=[1,0], v=[9,9])\n      │\n      ▼\n┌──────────────────────────┐   β_t = 0,5   ③ PORTE D’ÉCRITURE\n│  S_t = S′ + β_t k eᵀ     │   0 → ignorer, 1 → corriger à fond\n└──────────────────────────┘\n      │\n      ▼   S_t = [[5,3 ; 5,7],\n              [4,0 ; 0,8]]     demi-vie à α=0,8 ≈ 3,1 tokens\nDEUX PORTES INDÉPENDANTES : α = ce que je garde, β = ce que j’inscris",
+    "en": "inherited state   S_{t−1} = [[2,3],\n                                [5,1]]\n      │\n      ▼\n┌──────────────────────────┐   α_t = 0.8   ① DECAY\n│  S′ = α_t · S_{t−1}      │   (gate, token-dependent)\n└──────────────────────────┘\n      │   S′ = [[1.6, 2.4],\n      ▼         [4.0, 0.8]]\n┌──────────────────────────┐   v̂ = S′ᵀk = [1.6, 2.4]\n│  ② READ / COMPARE        │   e  = v − v̂ = [7.4, 6.6]\n└──────────────────────────┘   (k=[1,0], v=[9,9])\n      │\n      ▼\n┌──────────────────────────┐   β_t = 0.5   ③ WRITE GATE\n│  S_t = S′ + β_t k eᵀ     │   0 → ignore, 1 → correct fully\n└──────────────────────────┘\n      │\n      ▼   S_t = [[5.3, 5.7],\n              [4.0, 0.8]]      half-life at α=0.8 ≈ 3.1 tokens\nTWO INDEPENDENT GATES: α = what I keep, β = what I write"
+  },
+  "trace": {
+    "fr": "S₀ = [[2,3],[5,1]]   (état hérité des séances 13-14)\n\n── A. Décroissance seule, α = 0,8, aucune écriture ────────────────\n  t+1 : S = 0,8·S₀        = [[1,60 ; 2,40],[4,00 ; 0,80]]\n  t+2 : S = 0,8·S        = [[1,28 ; 1,92],[3,20 ; 0,64]]\n  la trace de valeur 1 suit 1 → 0,80 → 0,64 → 0,512 …\n  demi-vie : ln(0,5)/ln(0,8) = 3,106 → ≈ 3,1 tokens   ✅ borne mesurable\n\n── B. Décroissance PUIS correction, α=0,8 β=0,5, k=[1,0] v=[9,9] ──\n  S′  = [[1,60 ; 2,40],[4,00 ; 0,80]]\n  v̂   = S′ᵀk = [1,60 ; 2,40]\n  e   = [9−1,60 ; 9−2,40] = [7,40 ; 6,60]\n  β k eᵀ = [[3,70 ; 3,30],[0 ; 0]]\n  S₁  = [[5,30 ; 5,70],[4,00 ; 0,80]]\n  lecture q=[1,0] → [5,30 ; 5,70]   ❌ pas [9,9]\n  erreur résiduelle = [3,70 ; 3,30] = exactement (1−β)·e   ✅ prévisible\n  ligne 2 : jamais écrite, mais décrue de 0,8 → l’oubli, lui, est GLOBAL\n\n── C. ❌ Porte non bornée, α = 1,05 ────────────────────────────────\n  1,05⁴⁰ ≈ 7,0   ;   1,05¹⁰⁰ ≈ 131,5\n  sans écriture, l’état diverge : le bornage de α dans [0,1] n’est pas\n  cosmétique, c’est ce qui rend la récurrence stable sur 100 000 tokens\n\n── D. ❌ Ordre inversé : corriger PUIS décroître ───────────────────\n  S = 0,8·([[2,3],[5,1]] + 0,5·k(v−S₀ᵀk)ᵀ) = 0,8·[[5,5 ; 6,0],[5,1]]\n    = [[4,40 ; 4,80],[4,00 ; 0,80]]  ≠  [[5,30 ; 5,70],[4,00 ; 0,80]]\n  la correction fraîche subit un oubli qu’elle n’a pas vécu : même\n  formule, autre modèle. L’ordre est une décision d’architecture.\n\nCONTRÔLE D’UNITÉS : α et β sont des scalaires SANS unité ; e est dans\nl’unité de v ; α·S et βk eᵀ sont donc homogènes à S. Un α négatif ferait\nosciller le signe de la mémoire — d’où la borne, pas seulement |α|≤1.",
+    "en": "S₀ = [[2,3],[5,1]]   (state inherited from sessions 13-14)\n\n── A. Decay only, α = 0.8, no write ───────────────────────────────\n  t+1 : S = 0.8·S₀        = [[1.60, 2.40],[4.00, 0.80]]\n  t+2 : S = 0.8·S         = [[1.28, 1.92],[3.20, 0.64]]\n  a trace of value 1 follows 1 → 0.80 → 0.64 → 0.512 …\n  half-life: ln(0.5)/ln(0.8) = 3.106 → ≈ 3.1 tokens   ✅ measurable bound\n\n── B. Decay THEN correction, α=0.8 β=0.5, k=[1,0] v=[9,9] ─────────\n  S′  = [[1.60, 2.40],[4.00, 0.80]]\n  v̂   = S′ᵀk = [1.60, 2.40]\n  e   = [9−1.60, 9−2.40] = [7.40, 6.60]\n  β k eᵀ = [[3.70, 3.30],[0, 0]]\n  S₁  = [[5.30, 5.70],[4.00, 0.80]]\n  read q=[1,0] → [5.30, 5.70]   ❌ not [9,9]\n  residual error = [3.70, 3.30] = exactly (1−β)·e   ✅ predictable\n  row 2: never written, yet decayed by 0.8 → forgetting is GLOBAL\n\n── C. ❌ Unbounded gate, α = 1.05 ──────────────────────────────────\n  1.05⁴⁰ ≈ 7.0   ;   1.05¹⁰⁰ ≈ 131.5\n  with no write at all the state diverges: bounding α to [0,1] is not\n  cosmetic, it is what keeps the recurrence stable over 100,000 tokens\n\n── D. ❌ Reversed order: correct THEN decay ────────────────────────\n  S = 0.8·([[2,3],[5,1]] + 0.5·k(v−S₀ᵀk)ᵀ) = 0.8·[[5.5, 6.0],[5,1]]\n    = [[4.40, 4.80],[4.00, 0.80]]  ≠  [[5.30, 5.70],[4.00, 0.80]]\n  the fresh correction suffers a decay it never lived through: same\n  formula, different model. Ordering is an architectural decision.\n\nUNIT CHECK: α and β are UNITLESS scalars; e carries the units of v;\nso α·S and βk eᵀ are both homogeneous with S. A negative α would flip\nthe sign of memory each step — hence the bound, not merely |α|≤1."
+  },
+  "table": {
+    "title": {
+      "fr": "Régimes de la porte de décroissance et durée utile de la mémoire",
+      "en": "Decay-gate regimes and the useful lifetime of memory"
+    },
+    "headers": {
+      "fr": [
+        "α_t",
+        "Demi-vie (tokens)",
+        "Comportement et risque"
+      ],
+      "en": [
+        "α_t",
+        "Half-life (tokens)",
+        "Behaviour and risk"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "0,99",
+          "≈ 69",
+          "quasi-rétention : interférence accumulée, saturation"
+        ],
+        [
+          "0,80",
+          "≈ 3,1",
+          "oubli rapide : bon pour un contexte local, perd le début"
+        ],
+        [
+          "0,50",
+          "1,0",
+          "mémoire de travail : ne retient guère plus que le token précédent"
+        ],
+        [
+          "1,05",
+          "aucune (divergence)",
+          "×7 en 40 tokens, ×131 en 100 : NaN quasi assuré"
+        ]
+      ],
+      "en": [
+        [
+          "0.99",
+          "≈ 69",
+          "near-retention: accumulated interference, saturation"
+        ],
+        [
+          "0.80",
+          "≈ 3.1",
+          "fast forgetting: good for local context, drops the opening"
+        ],
+        [
+          "0.50",
+          "1.0",
+          "working memory: barely holds more than the previous token"
+        ],
+        [
+          "1.05",
+          "none (divergence)",
+          "×7 over 40 tokens, ×131 over 100: NaN nearly certain"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "Un document change de sujet au token 500 mais la mémoire garde les associations des 500 premiers. Décrivez une erreur de génération concrète que cela produit, puis dites quel mécanisme de la séance la corrige.",
+      "en": "A document changes topic at token 500 but memory keeps the associations of the first 500. Describe one concrete generation error this produces, then name the mechanism from this session that fixes it."
+    },
+    {
+      "fr": "Avec α = 0,8, une trace vaut 0,64 après deux pas. Combien de tokens pour qu’elle passe sous 0,1, et comment retrouvez-vous la demi-vie 3,1 à partir de α seul ?",
+      "en": "With α = 0.8, a trace is 0.64 after two steps. How many tokens until it falls below 0.1, and how do you recover the 3.1 half-life from α alone?"
+    },
+    {
+      "fr": "Sur l’état décru S′ = [[1,6 ; 2,4],[4 ; 0,8]] avec e = [7,4 ; 6,6], donnez S pour β=0 puis β=1. Quel token du texte justifierait chacun de ces deux réglages ?",
+      "en": "On the decayed state S′ = [[1.6, 2.4],[4, 0.8]] with e = [7.4, 6.6], give S for β=0 then β=1. Which kind of token in the text would justify each of those two settings?"
+    },
+    {
+      "fr": "Comparez les cas B et D de la trace : [[5,30 ; 5,70]] contre [[4,40 ; 4,80]]. Un seul détail change — lequel ? Pourquoi un rapport qui écrit « S = αS + βk eᵀ » sans préciser l’ordre est-il irreproductible ?",
+      "en": "Compare cases B and D of the trace: [[5.30, 5.70]] versus [[4.40, 4.80]]. Only one detail changed — which? Why is a report writing “S = αS + βk eᵀ” without stating the order irreproducible?"
+    },
+    {
+      "fr": "La taille de S reste 2×2 dans toute la trace. Qu’est-ce qui a changé entre α=0,99 et α=0,80 si ce n’est pas la capacité physique ? Reformulez « contexte de 1 M de tokens » en une phrase avec une demi-vie.",
+      "en": "The size of S stays 2×2 throughout the trace. What changed between α=0.99 and α=0.80 if not physical capacity? Restate “1 M token context” as one sentence containing a half-life."
+    },
+    {
+      "fr": "Mamba et Gated DeltaNet ont tous deux un état récurrent et des contrôles dépendants de l’entrée. Nommez une chose que fait le pas B (v̂ = S′ᵀk, e = v − v̂) et que « état récurrent + porte » ne suffit pas à décrire.",
+      "en": "Mamba and Gated DeltaNet both keep recurrent state with input-dependent controls. Name one thing step B does (v̂ = S′ᵀk, e = v − v̂) that “recurrent state + gate” alone does not describe."
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« Oublier fait perdre de l’information, donc il faut garder α le plus près possible de 1. »",
+        "en": "“Forgetting loses information, so α should be kept as close to 1 as possible.”"
+      },
+      "repair": {
+        "fr": "À α=0,99 la demi-vie est ≈ 69 tokens : les vieilles associations restent et se superposent aux nouvelles — c’est exactement l’interférence de la séance 13. La décroissance libère de la capacité ; elle ne détruit pas une mémoire par ailleurs infinie.",
+        "en": "At α=0.99 the half-life is ≈ 69 tokens: old associations stay and superpose on new ones — precisely the session-13 interference. Decay frees capacity; it does not destroy an otherwise infinite memory."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« Gated DeltaNet, c’est Mamba avec un autre nom. »",
+        "en": "“Gated DeltaNet is just Mamba under another name.”"
+      },
+      "repair": {
+        "fr": "Le parallèle est conceptuel : état récurrent + contrôles dépendants de l’entrée. Mais l’étape v̂ = S′ᵀk puis e = v − v̂ suppose une lecture associative de l’état, ce que « modèle d’état » ne dit pas. Même famille de motivations, équations distinctes.",
+        "en": "The parallel is conceptual: recurrent state plus input-dependent controls. But the v̂ = S′ᵀk then e = v − v̂ step assumes an associative read of the state, which “state-space model” does not entail. Same family of motivations, distinct equations."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Ne pas présenter l’oubli comme une contrainte technique. Demander d’abord un exemple vécu où se souvenir de tout serait nuisible (un changement d’adresse, une correction dans un mail). Le mécanisme se justifie ensuite tout seul.",
+      "en": "Do not present forgetting as a technical constraint. First ask for a lived example where remembering everything would hurt (a change of address, a correction in an email thread). The mechanism then justifies itself."
+    },
+    {
+      "fr": "Faire calculer 0,8ⁿ à la calculatrice jusqu’à passer sous 0,1, puis introduire la demi-vie comme raccourci. L’ordre inverse — formule d’abord — ne laisse aucune trace mémorielle.",
+      "en": "Have them punch 0.8ⁿ into a calculator until it drops below 0.1, then introduce half-life as the shortcut. The reverse order — formula first — leaves no memory trace."
+    },
+    {
+      "fr": "Poser β=0 et β=1 sur un même exemple et faire chercher un token réel du corpus pour chacun. Tant que β reste un nombre abstrait, la « porte » n’est qu’un mot.",
+      "en": "Set β=0 and β=1 on the same example and have them find a real corpus token for each. As long as β stays an abstract number, “gate” is just a word."
+    },
+    {
+      "fr": "Écrire les deux ordres d’opérations au tableau sans dire lequel est le bon, faire calculer les deux, puis révéler l’écart 5,30 contre 4,40. C’est le moment où « détail d’implémentation » cesse d’être une excuse.",
+      "en": "Write both operation orders on the board without saying which is right, have both computed, then reveal the 5.30 versus 4.40 gap. That is when “implementation detail” stops being an excuse."
+    },
+    {
+      "fr": "Faire traduire un argument marketing de contexte long en demi-vie estimée. Exercice court, effet durable : ils ne reliront plus jamais une annonce de « contexte » de la même façon.",
+      "en": "Have them translate a long-context marketing claim into an estimated half-life. Short exercise, lasting effect: they will never read a “context length” announcement the same way."
+    },
+    {
+      "fr": "Sur Mamba, résister à la tentation d’unifier. Demander explicitement « qu’est-ce que l’un fait que l’autre ne fait pas ? » et accepter un « je ne sais pas » collectif plutôt qu’une analogie fausse qu’ils répéteront.",
+      "en": "On Mamba, resist the urge to unify. Ask explicitly “what does one do that the other does not?” and accept a collective “we don’t know” rather than a false analogy they will go on repeating."
+    }
+  ]
+};
+
+assets['advanced-17'] = {
+  "diagram": {
+    "fr": "MÉCANISME (vérifiable)                │  STATUT DE PREUVE\n                                       │\nS_{t−1} = [[2,3],                      │\n           [5,1]]                      │\n      │                                │\n      ▼                                │\n┌───────────────────────────┐          │  ✅ algèbre vérifiable\n│ ① DÉCROISSANCE PAR CANAL  │          │     par le lecteur\n│   a = [0,9 ; 0,2]         │          │\n│   S′ = diag(a)·S_{t−1}    │          │\n└───────────────────────────┘          │\n      │  S′ = [[1,80 ; 2,70],          │\n      ▼        [1,00 ; 0,20]]          │\n┌───────────────────────────┐          │  ✅ même règle qu’en 14\n│ ② LIRE, COMPARER, CORRIGER│          │\n│   S = S′ + β k (v − S′ᵀk)ᵀ│          │\n└───────────────────────────┘          │\n      │                                │\n      ▼                                │\n┌───────────────────────────┐          │  ❌ rapporté par la source\n│ ③ EXÉCUTION CHUNKWISE     │          │     (comptes de couches,\n│   assemblage « K3-style » │          │      ratios, performances)\n└───────────────────────────┘          │\n                                       │  ⚠ une affirmation plus\ndemi-vie canal 1 ≈ 6,6 tokens          │    précise exige une preuve\ndemi-vie canal 2 ≈ 0,43 token          │    plus précise",
+    "en": "MECHANISM (verifiable)                │  EVIDENCE STATUS\n                                      │\nS_{t−1} = [[2,3],                     │\n           [5,1]]                     │\n      │                               │\n      ▼                               │\n┌──────────────────────────┐          │  ✅ algebra the reader\n│ ① PER-CHANNEL DECAY      │          │     can check\n│   a = [0.9, 0.2]         │          │\n│   S′ = diag(a)·S_{t−1}   │          │\n└──────────────────────────┘          │\n      │  S′ = [[1.80, 2.70],          │\n      ▼        [1.00, 0.20]]          │\n┌──────────────────────────┐          │  ✅ same rule as session 14\n│ ② READ, COMPARE, CORRECT │          │\n│   S = S′ + β k (v − S′ᵀk)ᵀ│         │\n└──────────────────────────┘          │\n      │                               │\n      ▼                               │\n┌──────────────────────────┐          │  ❌ source-reported\n│ ③ CHUNKWISE EXECUTION    │          │     (layer counts, ratios,\n│   “K3-style” assembly    │          │      performance figures)\n└──────────────────────────┘          │\n                                      │  ⚠ a more precise claim\nchannel-1 half-life ≈ 6.6 tokens      │    demands more precise\nchannel-2 half-life ≈ 0.43 token      │    evidence"
+  },
+  "trace": {
+    "fr": "S₀ = [[2,3],[5,1]]   ligne i = canal de clé i\nporte VECTORIELLE a = [0,9 ; 0,2]  →  S ← diag(a)·S  (ligne i × a_i)\n\n── A. Décroissance par canal, trois pas sans écriture ─────────────\n  t+1 : [[1,800 ; 2,700],[1,000 ; 0,200]]\n  t+2 : [[1,620 ; 2,430],[0,200 ; 0,040]]\n  t+3 : [[1,458 ; 2,187],[0,040 ; 0,008]]\n  demi-vie canal 1 : ln(0,5)/ln(0,9) = 6,58 tokens\n  demi-vie canal 2 : ln(0,5)/ln(0,2) = 0,43 token\n  → rapport ≈ 15× entre deux canaux du MÊME état   ✅ c’est tout l’intérêt\n\n── B. Même correction delta, effets temporels différents ──────────\n  à t+2, écriture sur le canal 2 : k=[0,1], v=[4,4], β=1\n    v̂ = S′ᵀk = [0,200 ; 0,040]   ;  e = [3,800 ; 3,960]\n    S  = [[1,620 ; 2,430],[4,000 ; 4,000]]   ✅ correction exacte\n  deux pas plus tard, sans nouvelle écriture :\n    canal 2 → 4 × 0,2² = 0,160   ❌ presque tout est déjà parti\n    (la même écriture sur le canal 1 vaudrait 4 × 0,9² = 3,240)\n  « corrigé » et « conservé » sont donc deux propriétés distinctes.\n\n── C. Contrôle de forme ───────────────────────────────────────────\n  a a d_k = 2 composantes, une par LIGNE de S. Une porte de longueur\n  d_v mettrait diag(a) à droite et éteindrait des dimensions de valeur,\n  pas des adresses : autre mécanisme, mêmes symboles.\n  Coût : d_k portes par token au lieu de 1 scalaire.\n\n── D. ÉTIQUETAGE DES AFFIRMATIONS (l’exercice de la séance) ────────\n  « S ← diag(a)S + βk(v−S′ᵀk)ᵀ »          ✅ VÉRIFIABLE — refaites A et B\n  « une porte vectorielle coûte d_k valeurs/token, pas 1 » ✅ VÉRIFIABLE\n    — comptage direct\n  « l’architecture K3-style empile N couches KDA pour 1 couche\n    d’attention complète »                ❌ RAPPORTÉ PAR LA SOURCE\n    — aucune publication primaire attachée à ce cours\n  « KDA améliore la qualité en contexte long »  ❌ RÉSULTAT EXPÉRIMENTAL\n    — exige protocole, jeux de test, ablations, intervalles\n\nRÈGLE : ce qui est calculé ici est enseigné comme établi. Ce qui vient\ndu document fourni est enseigné comme « rapporté », avec l’étiquette.",
+    "en": "S₀ = [[2,3],[5,1]]   row i = key channel i\nVECTOR gate a = [0.9, 0.2]  →  S ← diag(a)·S  (row i × a_i)\n\n── A. Per-channel decay, three steps with no write ────────────────\n  t+1 : [[1.800, 2.700],[1.000, 0.200]]\n  t+2 : [[1.620, 2.430],[0.200, 0.040]]\n  t+3 : [[1.458, 2.187],[0.040, 0.008]]\n  channel-1 half-life: ln(0.5)/ln(0.9) = 6.58 tokens\n  channel-2 half-life: ln(0.5)/ln(0.2) = 0.43 token\n  → ≈ 15× ratio between two channels of the SAME state   ✅ the whole point\n\n── B. Same delta correction, different temporal effect ────────────\n  at t+2, write on channel 2: k=[0,1], v=[4,4], β=1\n    v̂ = S′ᵀk = [0.200, 0.040]   ;  e = [3.800, 3.960]\n    S  = [[1.620, 2.430],[4.000, 4.000]]   ✅ exact correction\n  two steps later, with no further write:\n    channel 2 → 4 × 0.2² = 0.160   ❌ almost all of it is already gone\n    (the same write on channel 1 would be 4 × 0.9² = 3.240)\n  “corrected” and “retained” are therefore two distinct properties.\n\n── C. Shape check ─────────────────────────────────────────────────\n  a has d_k = 2 components, one per ROW of S. A gate of length d_v\n  would put diag(a) on the right and switch off value dimensions,\n  not addresses: different mechanism, identical symbols.\n  Cost: d_k gates per token instead of 1 scalar.\n\n── D. LABELLING THE CLAIMS (the exercise of this session) ─────────\n  “S ← diag(a)S + βk(v−S′ᵀk)ᵀ”             ✅ VERIFIABLE — redo A and B\n  “a vector gate costs d_k values/token, not 1”  ✅ VERIFIABLE\n    — direct counting\n  “the K3-style architecture stacks N KDA layers per full-attention\n    layer”                                 ❌ SOURCE-REPORTED\n    — no primary publication is attached to this course\n  “KDA improves long-context quality”      ❌ EXPERIMENTAL RESULT\n    — needs protocol, test sets, ablations, confidence intervals\n\nRULE: what is computed here is taught as established. What comes from\nthe supplied document is taught as “reported”, label attached."
+  },
+  "table": {
+    "title": {
+      "fr": "Classer chaque affirmation de la séance par force de preuve",
+      "en": "Sorting every claim in this session by evidence strength"
+    },
+    "headers": {
+      "fr": [
+        "Affirmation",
+        "Statut",
+        "Ce qu’il faudrait pour la valider"
+      ],
+      "en": [
+        "Claim",
+        "Status",
+        "What it would take to validate it"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "S ← diag(a)·S puis correction delta",
+          "Établi (algèbre)",
+          "refaire le calcul : 2 → 1,80 → 1,62"
+        ],
+        [
+          "Une porte par canal coûte d_k valeurs par token",
+          "Établi (comptage)",
+          "compter les sorties du réseau de portes"
+        ],
+        [
+          "K3-style mêle couches KDA et attention complète dans un ratio donné",
+          "Rapporté par la source",
+          "une publication primaire identifiable, citée"
+        ],
+        [
+          "KDA améliore la qualité en contexte long",
+          "Non évalué ici",
+          "protocole, jeux de test, ablations, variance"
+        ]
+      ],
+      "en": [
+        [
+          "S ← diag(a)·S then delta correction",
+          "Established (algebra)",
+          "redo the arithmetic: 2 → 1.80 → 1.62"
+        ],
+        [
+          "A per-channel gate costs d_k values per token",
+          "Established (counting)",
+          "count the outputs of the gating network"
+        ],
+        [
+          "K3-style mixes KDA and full-attention layers at a given ratio",
+          "Source-reported",
+          "an identifiable, cited primary publication"
+        ],
+        [
+          "KDA improves long-context quality",
+          "Not evaluated here",
+          "protocol, test sets, ablations, variance"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "Reprenez la règle delta de la séance 14 et la porte de la séance 16 sans jamais prononcer « Kimi ». Que reste-t-il d’enseignable, et pourquoi cette partie ne dépend-elle d’aucune source produit ?",
+      "en": "Take the delta rule from session 14 and the gate from session 16 without ever saying “Kimi”. What remains teachable, and why does that part depend on no product source?"
+    },
+    {
+      "fr": "Avec a = [0,9 ; 0,2], donnez les demi-vies des deux canaux (6,58 et 0,43) et le coût par token d’une porte vectorielle contre un α scalaire, pour d_k = 128. Le gain de finesse est-il gratuit ?",
+      "en": "With a = [0.9, 0.2], give both channel half-lives (6.58 and 0.43) and the per-token cost of a vector gate versus a scalar α, for d_k = 128. Is the extra control free?"
+    },
+    {
+      "fr": "À t+2, la correction β=1 sur k=[0,1] porte le canal 2 à exactement [4,4]. Deux pas plus tard il vaut 0,160. La correction a-t-elle échoué ? Distinguez « corriger » et « conserver » avec ces deux nombres.",
+      "en": "At t+2 the β=1 correction on k=[0,1] brings channel 2 to exactly [4,4]. Two steps later it is 0.160. Did the correction fail? Separate “correct” from “retain” using those two numbers."
+    },
+    {
+      "fr": "Le calcul chunkwise a été démontré exact à la séance 15 (o₅ = [3,5] avec ou sans chunks). Qu’est-ce que cette exactitude prouve — et ne prouve pas — sur la qualité d’un modèle qui l’utilise ?",
+      "en": "Chunkwise computation was shown exact in session 15 (o₅ = [3,5] with or without chunks). What does that exactness prove — and not prove — about the quality of a model using it?"
+    },
+    {
+      "fr": "Le document fourni annonce un ratio de couches KDA/attention complète pour une architecture K3-style. Rédigez la phrase que vous emploieriez en réunion : elle doit transmettre l’information sans lui donner le statut de fait vérifié.",
+      "en": "The supplied document states a KDA/full-attention layer ratio for a K3-style architecture. Write the sentence you would use in a meeting: it must convey the information without granting it verified-fact status."
+    },
+    {
+      "fr": "Classez ces trois énoncés : (a) diag(a)·S décroît la ligne i par a_i ; (b) tel produit utilise ce mécanisme ; (c) il bat la référence de X %. Pour chacun, quelle preuve exigeriez-vous avant de le répéter ?",
+      "en": "Sort these three statements: (a) diag(a)·S decays row i by a_i; (b) product P uses this mechanism; (c) it beats the baseline by X %. For each, what evidence would you require before repeating it?"
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« Le cours décrit l’architecture de Kimi K3, donc c’est documenté. »",
+        "en": "“The course describes the Kimi K3 architecture, so it is documented.”"
+      },
+      "repair": {
+        "fr": "Le cours rapporte ce qu’un document fourni attribue à une architecture K3-style. Aucune publication primaire n’est attachée ici. Les demi-vies 6,58 et 0,43 sont vérifiables au crayon ; les comptes de couches et les ratios ne le sont pas. « Rapporté par la source » n’est pas une formule de prudence, c’est le statut réel.",
+        "en": "The course reports what a supplied document attributes to a K3-style architecture. No primary publication is attached here. The 6.58 and 0.43 half-lives are checkable with a pencil; layer counts and ratios are not. “Source-reported” is not hedging, it is the actual status."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« Une porte par canal est strictement meilleure qu’un α scalaire, sinon personne ne la mettrait dans un produit. »",
+        "en": "“A per-channel gate is strictly better than a scalar α, otherwise nobody would ship it.”"
+      },
+      "repair": {
+        "fr": "Deux problèmes. Le coût est réel : d_k portes par token contre 1, plus des contraintes de bornage sur chaque canal. Et « c’est dans un produit » n’est pas une preuve comparative — il faudrait une ablation à budget égal, absente ici. Le mécanisme est enseignable ; sa supériorité ne l’est pas.",
+        "en": "Two problems. The cost is real: d_k gates per token versus 1, plus bounding constraints on every channel. And “it ships in a product” is not comparative evidence — you would need a compute-matched ablation, which is absent here. The mechanism is teachable; its superiority is not."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Commencer la séance en écrivant le mécanisme au tableau SANS le nom du produit, et ne l’introduire qu’après le calcul. Si le nom vient d’abord, tout ce qui suit hérite de son prestige — c’est précisément le biais que la séance combat.",
+      "en": "Open by writing the mechanism on the board WITHOUT the product name, and introduce the name only after the arithmetic. If the name comes first, everything after inherits its prestige — exactly the bias this session fights."
+    },
+    {
+      "fr": "Faire calculer les deux demi-vies (6,58 et 0,43) puis demander à quoi ressemblerait un vecteur de 128 portes. Le passage du jouet 2-canaux à l’échelle réelle doit être fait par eux, pas annoncé.",
+      "en": "Have them compute both half-lives (6.58 and 0.43), then ask what a 128-gate vector would look like. The jump from the 2-channel toy to real scale must be made by them, not announced."
+    },
+    {
+      "fr": "Faire réciter la chaîne lire-comparer-corriger de mémoire avant d’ajouter l’oubli. Si la séance 14 n’est pas solide, l’empilement KDA devient un mot magique plutôt qu’une composition.",
+      "en": "Have them recite the read-compare-correct chain from memory before adding forgetting. If session 14 is shaky, the KDA stack becomes a magic word instead of a composition."
+    },
+    {
+      "fr": "Rappeler explicitement le résultat de la séance 15 : le chunking est exact, donc il n’ajoute aucune qualité. Faire dire par le groupe pourquoi « calcul chunkwise » dans une annonce n’est pas un argument de performance.",
+      "en": "Explicitly recall the session-15 result: chunking is exact, therefore it adds no quality. Have the group articulate why “chunkwise computation” in an announcement is not a performance argument."
+    },
+    {
+      "fr": "Faire l’exercice à haute voix : chacun formule une phrase sur K3-style, le groupe vote « établi / rapporté / non évalué ». Corriger les formulations, pas les personnes. C’est un entraînement de langage, pas un test de connaissances.",
+      "en": "Run it aloud: each person phrases a sentence about K3-style, the group votes “established / reported / not evaluated”. Correct the phrasing, not the person. This is language training, not a knowledge test."
+    },
+    {
+      "fr": "Clore en appliquant l’étiquetage au cours lui-même : demander quelle affirmation de VOS diapositives est la plus faible en preuve. Un formateur qui accepte cette question enseigne mieux la discipline de preuve que dix diapositives sur le sujet.",
+      "en": "Close by applying the labelling to the course itself: ask which claim on YOUR slides is weakest in evidence. An instructor who welcomes that question teaches evidence discipline better than ten slides about it."
+    }
+  ]
+};
+
+assets['advanced-18'] = {
+  "diagram": {
+    "fr": "TOKEN t : h_t (d_model = 4096)\n      │\n      ▼\n┌──────────────────┐\n│  W_DKV : d → c   │  compression latente (c = 512)\n└────────┬─────────┘\n         ▼\n      c_t  (512 valeurs)   ◀── SEULE CHOSE MISE EN CACHE\n         │\n   ┌─────┴─────┐\n   ▼           ▼\n┌───────┐  ┌───────┐\n│ W_UK  │  │ W_UV  │  reconstruction c → têtes\n└───┬───┘  └───┬───┘\n    ▼          ▼\n   K_t        V_t  ──▶ attention exacte sur t tokens\n───────────────────────────────────────────────────────\nCACHE  = t × couches × c × 2 o     ← TOUJOURS LINÉAIRE EN t\nÉTAT S = couches × d_k × d_v × 2 o ← constant, ne voit pas t",
+    "en": "TOKEN t: h_t (d_model = 4096)\n      │\n      ▼\n┌──────────────────┐\n│  W_DKV : d → c   │  latent compression (c = 512)\n└────────┬─────────┘\n         ▼\n      c_t  (512 values)   ◀── THE ONLY THING CACHED\n         │\n   ┌─────┴─────┐\n   ▼           ▼\n┌───────┐  ┌───────┐\n│ W_UK  │  │ W_UV  │  reconstruct c → heads\n└───┬───┘  └───┬───┘\n    ▼          ▼\n   K_t        V_t  ──▶ exact attention over t tokens\n───────────────────────────────────────────────────────\nCACHE   = t × layers × c × 2 B     ← STILL LINEAR IN t\nSTATE S = layers × d_k × d_v × 2 B ← constant, never sees t"
+  },
+  "trace": {
+    "fr": "CONFIG : couches=32, têtes_KV=8, d_head=128, BF16 (2 o/valeur)\n\nbytes ≈ tokens × couches × 2 × têtes × d_head × 2\n\npar token = 32 × 2 × 8 × 128 × 2 = 131 072 o = 128 Kio/token\n\nt = 4 096    → 4 096 × 131 072 = 536 870 912 o = 512 Mio  ✅\nt = 131 072  → 131 072 × 131 072 = 17 179 869 184 o = 16 Gio ✅\n               (×32 tokens ⇒ ×32 mémoire : strictement linéaire)\n\nMLA, largeur latente ÷ 4 → 32 Kio/token\nt = 131 072  → 4 Gio        ✅ 4× moins… mais toujours linéaire\nt = 524 288  → 16 Gio       ❌ le gain constant est ravalé par ×4 tokens\n\nÉTAT FIXE (d_k=d_v=128) : 32 × 128 × 128 × 2 = 1 Mio\nt = 4 096 → 1 Mio ; t = 524 288 → 1 Mio   ← indépendant de t\n\nBAS RANG : W (4096×4096) = 16 777 216 param.\n  r = 512  → 2 × 4096 × 512  =  4 194 304   ✅ ÷4\n  r = 2048 → 2 × 4096 × 2048 = 16 777 216   ❌ zéro gain (seuil r = d·m/(d+m))\n\nCONTRÔLE D’UNITÉS : 512 Mio ≠ 512 Mo. 1 Gio = 1 024 Mio = 2³⁰ o.",
+    "en": "CONFIG: layers=32, KV heads=8, d_head=128, BF16 (2 B/value)\n\nbytes ≈ tokens × layers × 2 × heads × d_head × 2\n\nper token = 32 × 2 × 8 × 128 × 2 = 131,072 B = 128 KiB/token\n\nt = 4,096    → 4,096 × 131,072 = 536,870,912 B = 512 MiB  ✅\nt = 131,072  → 131,072 × 131,072 = 17,179,869,184 B = 16 GiB ✅\n               (×32 tokens ⇒ ×32 memory: strictly linear)\n\nMLA, latent width ÷ 4 → 32 KiB/token\nt = 131,072  → 4 GiB        ✅ 4× less… but still linear\nt = 524,288  → 16 GiB       ❌ the constant gain is eaten by ×4 tokens\n\nFIXED STATE (d_k=d_v=128): 32 × 128 × 128 × 2 = 1 MiB\nt = 4,096 → 1 MiB ; t = 524,288 → 1 MiB   ← independent of t\n\nLOW RANK: W (4096×4096) = 16,777,216 params.\n  r = 512  → 2 × 4096 × 512  =  4,194,304   ✅ ÷4\n  r = 2048 → 2 × 4096 × 2048 = 16,777,216   ❌ zero gain (threshold r = d·m/(d+m))\n\nUNIT CHECK: 512 MiB ≠ 512 MB. 1 GiB = 1,024 MiB = 2³⁰ B."
+  },
+  "table": {
+    "title": {
+      "fr": "Trois budgets mémoire à 131 072 tokens (32 couches, BF16)",
+      "en": "Three memory budgets at 131,072 tokens (32 layers, BF16)"
+    },
+    "headers": {
+      "fr": [
+        "Mécanisme",
+        "Mémoire à 131 072 tokens",
+        "Ce que l’on paie"
+      ],
+      "en": [
+        "Mechanism",
+        "Memory at 131,072 tokens",
+        "What you pay"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "Cache KV standard",
+          "16 Gio, croissance O(n)",
+          "rien en fidélité : rappel exact"
+        ],
+        [
+          "MLA (c ÷ 4)",
+          "4 Gio, croissance O(n)",
+          "reconstruction K/V à chaque lecture"
+        ],
+        [
+          "État récurrent fixe",
+          "1 Mio, constant",
+          "compression et interférence entre tokens"
+        ],
+        [
+          "Bas rang r=512 sur W",
+          "n’affecte pas le cache",
+          "capacité de la projection plafonnée à r"
+        ]
+      ],
+      "en": [
+        [
+          "Standard KV cache",
+          "16 GiB, O(n) growth",
+          "nothing in fidelity: exact recall"
+        ],
+        [
+          "MLA (c ÷ 4)",
+          "4 GiB, O(n) growth",
+          "K/V reconstruction on every read"
+        ],
+        [
+          "Fixed recurrent state",
+          "1 MiB, constant",
+          "compression and inter-token interference"
+        ],
+        [
+          "Low rank r=512 on W",
+          "does not affect the cache",
+          "projection capacity capped at r"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "Avec couches=32, têtes_KV=8, d_head=128 et BF16, le cache vaut 128 Kio par token. Recalculez ce 131 072 facteur par facteur, puis dites lequel disparaît si l’on passe en INT8.",
+      "en": "With layers=32, KV heads=8, d_head=128 and BF16, the cache is 128 KiB per token. Recompute that 131,072 factor by factor, then say which factor changes under INT8."
+    },
+    {
+      "fr": "L’état fixe de 1 Mio ne bouge pas entre 4 096 et 524 288 tokens. Quelle quantité, elle, se dégrade sur cet intervalle, et à quel moment le remarqueriez-vous dans une sortie ?",
+      "en": "The 1 MiB fixed state does not move between 4,096 and 524,288 tokens. Which quantity does degrade over that range, and when would you notice it in an output?"
+    },
+    {
+      "fr": "MLA met en cache c_t (512 valeurs) et reconstruit K_t et V_t via W_UK et W_UV. Quel coût déplace-t-on de la mémoire vers le calcul, et à quel pas — préfill ou décodage ?",
+      "en": "MLA caches c_t (512 values) and reconstructs K_t and V_t via W_UK and W_UV. Which cost moves from memory to compute, and at which step — prefill or decode?"
+    },
+    {
+      "fr": "Pour W ∈ R^{4096×4096}, r=512 divise les paramètres par 4 mais r=2048 n’économise rien. Retrouvez le seuil r = d·m/(d+m) et expliquez pourquoi il vaut exactement 2048 ici.",
+      "en": "For W ∈ R^{4096×4096}, r=512 divides parameters by 4 but r=2048 saves nothing. Derive the threshold r = d·m/(d+m) and explain why it equals exactly 2048 here."
+    },
+    {
+      "fr": "Passer de 131 072 à 524 288 tokens ramène MLA à 16 Gio, soit le budget du cache standard de départ. Quel type de gain la compression par token offre-t-elle donc — constant ou asymptotique ?",
+      "en": "Going from 131,072 to 524,288 tokens brings MLA back to 16 GiB, the original standard-cache budget. What kind of gain does per-token compression provide — constant or asymptotic?"
+    },
+    {
+      "fr": "W_DKV et W_UK sont dans le chemin avant du modèle et entraînés avec lui ; une adaptation LoRA ajoute A et B à côté de poids gelés. Sur les deux, laquelle peut être retirée après coup sans casser le modèle ?",
+      "en": "W_DKV and W_UK sit in the model’s forward path and are trained with it; a LoRA adapter adds A and B beside frozen weights. Of the two, which can be removed afterwards without breaking the model?"
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« MLA transforme le cache en mémoire de taille fixe. »",
+        "en": "“MLA turns the cache into fixed-size memory.”"
+      },
+      "repair": {
+        "fr": "MLA compresse chaque entrée du cache, il ne fusionne pas les tokens. Le cache reste une entrée par token : 4 Gio à 131 072 tokens, 16 Gio à 524 288. Seul un état récurrent (1 Mio ici) est réellement indépendant de la longueur.",
+        "en": "MLA compresses each cache entry; it does not merge tokens. The cache stays one entry per token: 4 GiB at 131,072 tokens, 16 GiB at 524,288. Only a recurrent state (1 MiB here) is genuinely length-independent."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« La factorisation bas rang du modèle, c’est du LoRA intégré. »",
+        "en": "“The model’s low-rank factorization is just built-in LoRA.”"
+      },
+      "repair": {
+        "fr": "Même algèbre (W ≈ AB), rôles opposés. Ici A et B sont le chemin normal du modèle, entraînés depuis zéro et jamais retirables. LoRA ajoute un delta bas rang entraînable à côté de poids gelés, pour adapter après coup et se fusionner ou se désactiver à volonté.",
+        "en": "Same algebra (W ≈ AB), opposite roles. Here A and B are the model’s normal path, trained from scratch and never removable. LoRA adds a trainable low-rank delta beside frozen weights, to adapt after the fact and be merged or switched off at will."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Faire poser le calcul au tableau facteur par facteur, sans calculatrice, jusqu’à 128 Kio/token. Puis demander de doubler d_head à voix haute : le réflexe « quel facteur bouge » est l’objectif de la diapositive.",
+      "en": "Have the computation written on the board factor by factor, no calculator, down to 128 KiB/token. Then have them double d_head aloud: the reflex “which factor moves” is the point of this slide."
+    },
+    {
+      "fr": "Demander avant tout commentaire : « à 524 288 tokens, combien pèse l’état ? » La réponse « toujours 1 Mio » doit venir de la salle, pas de l’instructeur — c’est ce qui rend le compromis crédible ensuite.",
+      "en": "Ask before commenting: “at 524,288 tokens, how big is the state?” The answer “still 1 MiB” must come from the room, not the instructor — that is what makes the trade-off credible afterwards."
+    },
+    {
+      "fr": "Faire tracer la flèche du schéma au feutre : qu’est-ce qui est stocké, qu’est-ce qui est recalculé ? Tant que la salle n’a pas désigné c_t seul, ne pas avancer.",
+      "en": "Have someone trace the diagram arrow with a marker: what is stored, what is recomputed? Do not move on until the room has pointed at c_t alone."
+    },
+    {
+      "fr": "Donner r = 2048 sans le commenter et laisser le groupe découvrir le zéro gain. L’échec calculé vaut mieux que la règle énoncée ; ensuite seulement, faire dériver le seuil.",
+      "en": "Hand out r = 2048 without comment and let the group discover the zero saving. A computed failure beats a stated rule; only then derive the threshold."
+    },
+    {
+      "fr": "Provoquer explicitement l’erreur : demander un vote à main levée sur « MLA est-il à mémoire fixe ? » avant de montrer les 4 Gio → 16 Gio. Le vote rend la correction mémorable.",
+      "en": "Provoke the error on purpose: take a show of hands on “is MLA fixed-memory?” before revealing 4 GiB → 16 GiB. The vote makes the correction stick."
+    },
+    {
+      "fr": "Écrire W ≈ AB une seule fois au tableau et faire annoter deux colonnes : « entraîné depuis zéro / greffé sur gelé », « inamovible / fusionnable ». La même algèbre, deux colonnes : c’est tout le message.",
+      "en": "Write W ≈ AB once on the board and have two columns annotated: “trained from scratch / grafted onto frozen”, “immovable / mergeable”. Same algebra, two columns: that is the whole message."
+    }
+  ]
+};
+
+assets['advanced-19'] = {
+  "diagram": {
+    "fr": "           h_t (représentation du token t)\n                      │\n                      ▼\n              ┌───────────────┐\n              │    ROUTEUR    │  logits [2,1 ; 1,8 ; 0,2 ; …]\n              └───────┬───────┘\n                      ▼  softmax → [0,529 ; 0,392 ; 0,079]\n              ┌───────────────┐\n              │  TOP-k (k=2)  │  garde E1, E2\n              └───────┬───────┘\n        ┌─────────────┼─────────────┬──────────────┐\n        ▼             ▼             ▼              ▼\n   ┌────────┐   ┌────────┐    ┌────────┐    ┌──────────┐\n   │ E1 C=5 │   │ E2 C=5 │    │ E3 C=5 │    │ PARTAGÉ  │\n   │ 6 dem. │   │ 4 dem. │    │ 3 dem. │    │ toujours │\n   │ ❌ 1   │   │   ok   │    │   ok   │    │  actif   │\n   │ rejeté │   │        │    │        │    │          │\n   └───┬────┘   └───┬────┘    └───┬────┘    └────┬─────┘\n       └────────────┴─────────────┴──────────────┘\n                      ▼  somme pondérée + résiduel\n                   h_t′  (all-to-all retour si multi-GPU)",
+    "en": "           h_t (representation of token t)\n                      │\n                      ▼\n              ┌───────────────┐\n              │    ROUTER     │  logits [2.1, 1.8, 0.2, …]\n              └───────┬───────┘\n                      ▼  softmax → [0.529, 0.392, 0.079]\n              ┌───────────────┐\n              │  TOP-k (k=2)  │  keeps E1, E2\n              └───────┬───────┘\n        ┌─────────────┼─────────────┬──────────────┐\n        ▼             ▼             ▼              ▼\n   ┌────────┐   ┌────────┐    ┌────────┐    ┌──────────┐\n   │ E1 C=5 │   │ E2 C=5 │    │ E3 C=5 │    │  SHARED  │\n   │ 6 req. │   │ 4 req. │    │ 3 req. │    │  always  │\n   │ ❌ 1   │   │   ok   │    │   ok   │    │   on     │\n   │dropped │   │        │    │        │    │          │\n   └───┬────┘   └───┬────┘    └───┬────┘    └────┬─────┘\n       └────────────┴─────────────┴──────────────┘\n                      ▼  weighted sum + residual\n                   h_t′  (all-to-all return if multi-GPU)"
+  },
+  "trace": {
+    "fr": "LOT : T = 8 tokens, E = 4 experts, k = 2, facteur de capacité f = 1,25\nCAPACITÉ C = ceil(T×k/E × f) = ceil(8×2/4 × 1,25) = ceil(5) = 5\n\nROUTEUR sur t1 : logits [2,1 ; 1,8 ; 0,2]\n  exp = [8,166 ; 6,050 ; 1,221]   somme = 15,437\n  softmax = [0,529 ; 0,392 ; 0,079]\n  top-2 → E1, E2 ; poids renormalisés 0,529/0,921 = 0,574 et 0,426\n\nAFFECTATIONS (ordre d’arrivée dans le lot) :\n  t1 → E1,E2   t2 → E1,E3   t3 → E1,E2   t4 → E1,E4\n  t5 → E1,E3   t6 → E1,E2   t7 → E2,E4   t8 → E3,E4\n\nCOMPTAGE      E1 = 6   E2 = 4   E3 = 3   E4 = 3   (total 16 = 8×2 ✅)\n\nE2, E3, E4 ≤ 5 → acceptés                              ✅\nE1 = 6 > C = 5 → le 6ᵉ arrivé (t6) est rejeté          ❌\n  t6 ne reçoit que E2 : sa sortie ne porte que 0,426\n  du mélange prévu ; 57,4 % du signal expert est perdu,\n  seul le résiduel + l’expert partagé sauvent le token.\n\nUTILISATION : E1 5/5=100 %  E2 4/5=80 %  E3 3/5=60 %  E4 3/5=60 %\n  slots réservés 4×5 = 20, utilisés 15 → 25 % de padding payé au all-to-all\n\nCONTRÔLE DE FORME : logits [T=8, E=4] → dispatch [E=4, C=5, d_model].\nUn buffer [4, 4, d] refuserait E1 dès le 5ᵉ token : la capacité est une\ndimension de tenseur, pas une politique optionnelle.\n\nPARAMÈTRES : 64 experts routés × 0,4 Md + 1 partagé × 0,4 Md = 26 Md total\n  actifs par token = (2 + 1) × 0,4 Md = 1,2 Md → ratio ≈ 21×",
+    "en": "BATCH: T = 8 tokens, E = 4 experts, k = 2, capacity factor f = 1.25\nCAPACITY C = ceil(T×k/E × f) = ceil(8×2/4 × 1.25) = ceil(5) = 5\n\nROUTER on t1: logits [2.1, 1.8, 0.2]\n  exp = [8.166, 6.050, 1.221]   sum = 15.437\n  softmax = [0.529, 0.392, 0.079]\n  top-2 → E1, E2; renormalized weights 0.529/0.921 = 0.574 and 0.426\n\nASSIGNMENTS (arrival order within the batch):\n  t1 → E1,E2   t2 → E1,E3   t3 → E1,E2   t4 → E1,E4\n  t5 → E1,E3   t6 → E1,E2   t7 → E2,E4   t8 → E3,E4\n\nCOUNTS        E1 = 6   E2 = 4   E3 = 3   E4 = 3   (total 16 = 8×2 ✅)\n\nE2, E3, E4 ≤ 5 → accepted                              ✅\nE1 = 6 > C = 5 → the 6th arrival (t6) is dropped       ❌\n  t6 only gets E2: its output carries just 0.426 of the\n  intended mixture; 57.4% of the expert signal is lost,\n  and only the residual + shared expert rescue the token.\n\nUTILIZATION: E1 5/5=100%  E2 4/5=80%  E3 3/5=60%  E4 3/5=60%\n  slots reserved 4×5 = 20, used 15 → 25% padding paid over all-to-all\n\nSHAPE CHECK: logits [T=8, E=4] → dispatch [E=4, C=5, d_model].\nA [4, 4, d] buffer would refuse E1 at its 5th token: capacity is a\ntensor dimension, not an optional policy.\n\nPARAMETERS: 64 routed experts × 0.4B + 1 shared × 0.4B = 26B total\n  active per token = (2 + 1) × 0.4B = 1.2B → ratio ≈ 21×"
+  },
+  "table": {
+    "title": {
+      "fr": "Politiques de débordement quand E1 reçoit 6 tokens pour C = 5",
+      "en": "Overflow policies when E1 receives 6 tokens for C = 5"
+    },
+    "headers": {
+      "fr": [
+        "Politique",
+        "Ce qui arrive à t6",
+        "Coût réel"
+      ],
+      "en": [
+        "Policy",
+        "What happens to t6",
+        "Real cost"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "Abandon (drop)",
+          "perd E1, garde 0,426 de mélange",
+          "qualité dégradée, latence stable"
+        ],
+        [
+          "Report sur E2/E3",
+          "traité par le 3ᵉ meilleur score",
+          "décision du routeur contournée"
+        ],
+        [
+          "Capacité f = 2,0 (C = 8)",
+          "accepté, aucun rejet",
+          "32 slots pour 16 tokens : 50 % de padding"
+        ],
+        [
+          "File d’attente",
+          "traité au micro-lot suivant",
+          "all-to-all supplémentaire, latence en dents de scie"
+        ]
+      ],
+      "en": [
+        [
+          "Drop",
+          "loses E1, keeps 0.426 of the mixture",
+          "degraded quality, stable latency"
+        ],
+        [
+          "Reroute to E2/E3",
+          "handled by the 3rd-best score",
+          "router decision overridden"
+        ],
+        [
+          "Capacity f = 2.0 (C = 8)",
+          "accepted, nothing dropped",
+          "32 slots for 16 tokens: 50% padding"
+        ],
+        [
+          "Queue to next batch",
+          "processed in the next micro-batch",
+          "extra all-to-all, sawtooth latency"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "Ici 26 Md de paramètres au total mais 1,2 Md actifs par token. Quelle grandeur détermine la mémoire du GPU au chargement, et laquelle détermine les FLOPs par token ?",
+      "en": "Here 26B total parameters but 1.2B active per token. Which quantity determines GPU memory at load time, and which determines FLOPs per token?"
+    },
+    {
+      "fr": "Le routeur donne [0,529 ; 0,392 ; 0,079] pour t1. Que se passerait-il si le troisième logit passait de 0,2 à 1,9 — quelle décision top-2 change, et le routeur a-t-il pour autant « compris » le token ?",
+      "en": "The router gives [0.529, 0.392, 0.079] for t1. What if the third logit went from 0.2 to 1.9 — which top-2 decision changes, and has the router thereby “understood” the token?"
+    },
+    {
+      "fr": "Les poids renormalisés de t1 sont 0,574 et 0,426. Recalculez-les à partir de 0,529 et 0,392, puis dites ce que l’expert partagé ajoute à cette somme et pourquoi il n’entre pas dans le top-2.",
+      "en": "The renormalized weights for t1 are 0.574 and 0.426. Recompute them from 0.529 and 0.392, then say what the shared expert adds to that sum and why it is not part of the top-2."
+    },
+    {
+      "fr": "C = ceil(8×2/4 × 1,25) = 5 et E1 en demande 6. Recalculez C pour f = 1,0 puis f = 2,0 : combien de tokens sont rejetés dans chaque cas, et combien de slots restent vides ?",
+      "en": "C = ceil(8×2/4 × 1.25) = 5 and E1 requests 6. Recompute C for f = 1.0 then f = 2.0: how many tokens are dropped in each case, and how many slots stay empty?"
+    },
+    {
+      "fr": "La répartition observée est 6/4/3/3 au lieu de 4/4/4/4. Une perte auxiliaire très forte la ramènerait à l’uniforme : qu’est-ce qui serait perdu si E1 était le seul expert utile pour ces tokens ?",
+      "en": "The observed split is 6/4/3/3 instead of 4/4/4/4. A very strong auxiliary loss would force it uniform: what would be lost if E1 were the only useful expert for those tokens?"
+    },
+    {
+      "fr": "15 slots utilisés sur 20 réservés partent quand même sur le réseau. Si les 4 experts vivent sur 4 GPU, combien d’allers-retours all-to-all un seul token top-2 déclenche-t-il, et pourquoi 1,2 Md actifs ne garantissent pas la vitesse ?",
+      "en": "15 used slots out of 20 reserved still travel over the network. If the 4 experts live on 4 GPUs, how many all-to-all hops does a single top-2 token trigger, and why do 1.2B active parameters not guarantee speed?"
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« Chaque expert se spécialise dans un domaine : maths, code, français. »",
+        "en": "“Each expert specializes in a domain: math, code, French.”"
+      },
+      "repair": {
+        "fr": "Le routeur produit des logits appris ([2,1 ; 1,8 ; 0,2]), pas des étiquettes. Dans la trace, t1 et t3 partent tous deux vers E1+E2 sans partager de thème, et t6 finit chez E2 uniquement parce que E1 était plein. La spécialisation observée est statistique, souvent illisible, et modifiable par la seule perte d’équilibrage.",
+        "en": "The router emits learned logits ([2.1, 1.8, 0.2]), not labels. In the trace t1 and t3 both go to E1+E2 without sharing a topic, and t6 ends on E2 only because E1 was full. Observed specialization is statistical, often unreadable, and reshaped by the balancing loss alone."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« 1,2 Md actifs sur 26 Md, donc c’est 21× plus rapide qu’un dense équivalent. »",
+        "en": "“1.2B active out of 26B, so it is 21× faster than an equivalent dense model.”"
+      },
+      "repair": {
+        "fr": "Le ratio 21× ne concerne que les FLOPs. Les 26 Md doivent résider en mémoire, les 20 slots réservés (dont 25 % de padding) traversent le all-to-all dans les deux sens, et le pas est cadencé par l’expert le plus chargé — E1 à 100 % d’occupation. En pratique la latence est souvent dominée par la communication, pas par le calcul actif.",
+        "en": "The 21× ratio concerns FLOPs only. All 26B must sit in memory, the 20 reserved slots (25% of them padding) cross the all-to-all in both directions, and the step is paced by the busiest expert — E1 at 100% occupancy. In practice latency is often dominated by communication, not active compute."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Ouvrir par un vote : « 26 Md ou 1,2 Md — quel chiffre commandez-vous au fournisseur de GPU ? » Les deux chiffres ont un usage, et c’est la confusion entre les deux qui coûte des budgets réels.",
+      "en": "Open with a vote: “26B or 1.2B — which number do you quote your GPU vendor?” Both numbers have a use, and confusing them is what wrecks real budgets."
+    },
+    {
+      "fr": "Faire calculer le softmax à la main une seule fois, puis effacer les scores et demander de deviner le domaine du token. L’impossibilité de répondre est l’enseignement, pas un échec de l’exercice.",
+      "en": "Have the softmax computed by hand exactly once, then erase the scores and ask them to guess the token’s domain. The impossibility of answering is the lesson, not a failed exercise."
+    },
+    {
+      "fr": "Distribuer les 8 tokens à 4 apprenants « experts » physiquement dans la salle, avec 5 jetons chacun. Le débordement se vit mieux qu’il ne s’explique.",
+      "en": "Physically hand the 8 tokens to 4 learner-“experts” in the room, 5 chips each. Overflow is better lived than explained."
+    },
+    {
+      "fr": "Ne pas annoncer C = 5 : faire dériver la formule, puis laisser la salle découvrir que E1 en veut 6. Le rejet doit être une surprise calculée par eux.",
+      "en": "Do not announce C = 5: derive the formula, then let the room discover that E1 wants 6. The drop must be a surprise they computed themselves."
+    },
+    {
+      "fr": "Poser le dilemme comme un curseur, pas comme un réglage : « poussez l’équilibrage jusqu’à 4/4/4/4 — qu’avez-vous cassé ? » Faire nommer la perte avant de donner le terme « spécialisation ».",
+      "en": "Frame the dilemma as a slider, not a setting: “push balancing to 4/4/4/4 — what did you break?” Have them name the loss before you supply the word “specialization”."
+    },
+    {
+      "fr": "Faire dessiner les 4 GPU au tableau et tracer le trajet de t7 (E2 puis E4) aller-retour. Compter les flèches à voix haute recadre le débat « MoE = gratuit » en trente secondes.",
+      "en": "Have the 4 GPUs drawn on the board and trace t7’s path (E2 then E4) there and back. Counting arrows aloud reframes the “MoE is free” debate in thirty seconds."
+    }
+  ]
+};
+
+assets['advanced-20'] = {
+  "diagram": {
+    "fr": "  x₀ ──┬───────────────────────────────────────────┐\n        │                                           │ checkpoint\n   ┌────▼────┐                                       │\n   │  F₀(x)  │──▶ ⊕ ──▶ x₁ = x₀ + F₀(x₀)             │\n   └─────────┘                                       │\n             … 12 couches d’additions …              │\n  x₁₂ ─┬──────────────────────────────────────────┐  │ checkpoint\n   ┌───▼─────┐                                    │  │\n   │ F₁₂(x)  │──▶ ⊕ ──▶ …                          │  │\n   └─────────┘                                    │  │\n             … 12 couches d’additions …           │  │\n  x₂₄ ─┬───────────────────────────────────────┐  │  │ checkpoint\n       │                                       │  │  │\n   ┌───▼─────────┐   q₂₄                       ▼  ▼  ▼\n   │ COUCHE 24   │──────▶ scores [0 ; 1 ; 2] sur {x₂₄,x₁₂,x₀}\n   │  requête    │        softmax [0,67 ; 0,24 ; 0,09]\n   └─────────────┘              │\n                                ▼\n                     y = 0,67·x₂₄ + 0,24·x₁₂ + 0,09·x₀\n                                │\n                                ▼  ⊕ résiduel → couche 25",
+    "en": "  x₀ ──┬───────────────────────────────────────────┐\n        │                                           │ checkpoint\n   ┌────▼────┐                                       │\n   │  F₀(x)  │──▶ ⊕ ──▶ x₁ = x₀ + F₀(x₀)             │\n   └─────────┘                                       │\n              … 12 layers of additions …             │\n  x₁₂ ─┬──────────────────────────────────────────┐  │ checkpoint\n   ┌───▼─────┐                                    │  │\n   │ F₁₂(x)  │──▶ ⊕ ──▶ …                          │  │\n   └─────────┘                                    │  │\n              … 12 layers of additions …          │  │\n  x₂₄ ─┬───────────────────────────────────────┐  │  │ checkpoint\n       │                                       │  │  │\n   ┌───▼─────────┐   q₂₄                       ▼  ▼  ▼\n   │  LAYER 24   │──────▶ scores [0, 1, 2] over {x₂₄,x₁₂,x₀}\n   │   query     │        softmax [0.67, 0.24, 0.09]\n   └─────────────┘              │\n                                ▼\n                     y = 0.67·x₂₄ + 0.24·x₁₂ + 0.09·x₀\n                                │\n                                ▼  ⊕ residual → layer 25"
+  },
+  "trace": {
+    "fr": "RÈGLE : x_{l+1} = x_l + F_l(x_l)\n\nDILUTION (contributions approximativement orthogonales, ‖F_l‖ = 0,5)\n  ‖x_l‖² ≈ ‖x₀‖² + l × 0,25   avec ‖x₀‖ = 1\n  l = 0   → ‖x‖² = 1     part de x₀ = 100 %\n  l = 12  → ‖x‖² = 4     part de x₀ = 25 %\n  l = 24  → ‖x‖² = 7     part de x₀ ≈ 14,3 %\n  l = 48  → ‖x‖² = 13    part de x₀ ≈ 7,7 %   ← présent, mais noyé\n\nMÉLANGE SUR LA PROFONDEUR, checkpoints {x₂₄, x₁₂, x₀}, scores [2 ; 1 ; 0]\n  exp = [7,389 ; 2,718 ; 1,000]   somme = 11,107\n  softmax = [0,665 ; 0,245 ; 0,090]                 ✅ somme = 1,000\n  y = 0,665·x₂₄ + 0,245·x₁₂ + 0,090·x₀\n  x₀ pèse 9 % après le mélange contre 14,3 % de part d’énergie\n  résiduelle : la récupération se choisit, elle ne se subit plus.\n\nCAS DÉGÉNÉRÉ : scores [1,0 ; 1,0 ; 1,0]\n  softmax = [0,333 ; 0,333 ; 0,333]                 ❌\n  y = moyenne des trois checkpoints. Le module ne récupère rien :\n  il refait, en plus cher, ce que le résiduel faisait déjà gratuitement.\n\nCOÛT DE STOCKAGE (d_model = 4096, 4 096 tokens, BF16)\n  1 checkpoint = 4096 × 4096 × 2 = 33 554 432 o = 32 Mio\n  48 couches toutes stockées → 48 × 32 Mio = 1 536 Mio = 1,5 Gio  ❌\n  blocs de 12 → 4 checkpoints  → 128 Mio                          ✅ ÷12\n\nCONTRÔLE DE FORME : q ∈ R^{4096}, états empilés [J=3, 4096]\n  → scores [3] → poids [3] → y ∈ R^{4096}. Passer à J=4 change [3]→[4],\n  jamais la dimension de y.",
+    "en": "RULE: x_{l+1} = x_l + F_l(x_l)\n\nDILUTION (roughly orthogonal contributions, ‖F_l‖ = 0.5)\n  ‖x_l‖² ≈ ‖x₀‖² + l × 0.25   with ‖x₀‖ = 1\n  l = 0   → ‖x‖² = 1     share of x₀ = 100%\n  l = 12  → ‖x‖² = 4     share of x₀ = 25%\n  l = 24  → ‖x‖² = 7     share of x₀ ≈ 14.3%\n  l = 48  → ‖x‖² = 13    share of x₀ ≈ 7.7%   ← present, but drowned\n\nDEPTH MIXTURE, checkpoints {x₂₄, x₁₂, x₀}, scores [2, 1, 0]\n  exp = [7.389, 2.718, 1.000]   sum = 11.107\n  softmax = [0.665, 0.245, 0.090]                   ✅ sums to 1.000\n  y = 0.665·x₂₄ + 0.245·x₁₂ + 0.090·x₀\n  x₀ weighs 9% after mixing versus a 14.3% share of residual energy:\n  retrieval is now chosen rather than merely endured.\n\nDEGENERATE CASE: scores [1.0, 1.0, 1.0]\n  softmax = [0.333, 0.333, 0.333]                   ❌\n  y = mean of the three checkpoints. The module retrieves nothing:\n  it redoes, more expensively, what the residual already did for free.\n\nSTORAGE COST (d_model = 4096, 4,096 tokens, BF16)\n  1 checkpoint = 4096 × 4096 × 2 = 33,554,432 B = 32 MiB\n  all 48 layers stored → 48 × 32 MiB = 1,536 MiB = 1.5 GiB   ❌\n  blocks of 12 → 4 checkpoints → 128 MiB                     ✅ ÷12\n\nSHAPE CHECK: q ∈ R^{4096}, stacked states [J=3, 4096]\n  → scores [3] → weights [3] → y ∈ R^{4096}. Moving to J=4 changes\n  [3]→[4], never the dimension of y."
+  },
+  "table": {
+    "title": {
+      "fr": "Granularité des checkpoints de profondeur (48 couches, 32 Mio l’unité)",
+      "en": "Depth-checkpoint granularity (48 layers, 32 MiB each)"
+    },
+    "headers": {
+      "fr": [
+        "Espacement",
+        "Stockage",
+        "Qualité de récupération"
+      ],
+      "en": [
+        "Spacing",
+        "Storage",
+        "Retrieval quality"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "Toutes les couches (48)",
+          "1,5 Gio",
+          "la plus fine, scores quasi redondants entre voisines"
+        ],
+        [
+          "Tous les 4 (12 états)",
+          "384 Mio",
+          "fine, distingue encore début et fin de bloc"
+        ],
+        [
+          "Tous les 12 (4 états)",
+          "128 Mio",
+          "grossière : un seul point par phase de traitement"
+        ],
+        [
+          "x₀ seul (1 état)",
+          "32 Mio",
+          "aucun choix : le mélange dégénère en résiduel long"
+        ]
+      ],
+      "en": [
+        [
+          "Every layer (48)",
+          "1.5 GiB",
+          "finest, scores nearly redundant between neighbours"
+        ],
+        [
+          "Every 4 (12 states)",
+          "384 MiB",
+          "fine, still separates block start from block end"
+        ],
+        [
+          "Every 12 (4 states)",
+          "128 MiB",
+          "coarse: one point per processing phase"
+        ],
+        [
+          "x₀ only (1 state)",
+          "32 MiB",
+          "no choice left: the mixture degenerates to a long residual"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "Dans x_{l+1} = x_l + F_l(x_l), supposez F_l ≡ 0 sur douze couches. Que vaut x₁₂, et qu’est-ce que cela dit du gradient qui remonte par ce chemin ?",
+      "en": "In x_{l+1} = x_l + F_l(x_l), suppose F_l ≡ 0 for twelve layers. What is x₁₂, and what does that say about the gradient flowing back along that path?"
+    },
+    {
+      "fr": "La part d’énergie de x₀ tombe de 100 % à 7,7 % entre la couche 0 et la couche 48. Vérifiez ce 7,7 % avec ‖x_l‖² ≈ 1 + 0,25·l, puis dites si l’information de x₀ a été effacée ou seulement diluée.",
+      "en": "The energy share of x₀ falls from 100% to 7.7% between layer 0 and layer 48. Verify that 7.7% using ‖x_l‖² ≈ 1 + 0.25·l, then say whether x₀’s information was erased or merely diluted."
+    },
+    {
+      "fr": "On conserve {x₀, x₁₂, x₂₄} et pas les 45 autres états. Sur quel critère choisiriez-vous ces trois indices plutôt que {x₀, x₁, x₂}, et que perdez-vous exactement en ne gardant pas x₂₃ ?",
+      "en": "We keep {x₀, x₁₂, x₂₄} and not the other 45 states. On what criterion would you choose those three indices rather than {x₀, x₁, x₂}, and what exactly is lost by not keeping x₂₃?"
+    },
+    {
+      "fr": "Les scores [2 ; 1 ; 0] donnent [0,665 ; 0,245 ; 0,090]. Recalculez le softmax pour [4 ; 1 ; 0] : de combien x₀ recule-t-il, et le module a-t-il pour autant supprimé x₀ du flux ?",
+      "en": "Scores [2, 1, 0] give [0.665, 0.245, 0.090]. Recompute the softmax for [4, 1, 0]: how far does x₀ drop, and has the module thereby removed x₀ from the stream?"
+    },
+    {
+      "fr": "Passer de 48 checkpoints (1,5 Gio) à 4 (128 Mio) divise le stockage par 12. Quelle question la couche 24 ne peut plus poser une fois qu’elle ne dispose plus que de x₀, x₁₂ et x₂₄ ?",
+      "en": "Going from 48 checkpoints (1.5 GiB) to 4 (128 MiB) divides storage by 12. Which question can layer 24 no longer ask once only x₀, x₁₂ and x₂₄ remain available?"
+    },
+    {
+      "fr": "Le poids 0,665 sur x₂₄ est mesuré, pas interprété. Proposez une observation qui contredirait la lecture « la couche 24 porte le raisonnement », en utilisant le cas dégénéré [0,333 ; 0,333 ; 0,333].",
+      "en": "The 0.665 weight on x₂₄ is measured, not interpreted. Propose an observation that would contradict the reading “layer 24 carries the reasoning”, using the degenerate case [0.333, 0.333, 0.333]."
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« Après 48 couches, l’information de x₀ a été écrasée. »",
+        "en": "“After 48 layers, the information in x₀ has been overwritten.”"
+      },
+      "repair": {
+        "fr": "Rien n’est écrasé : l’addition est conservatrice, x₄₈ contient toujours x₀ intégralement. Ce qui change est le rapport signal/bruit — 7,7 % de l’énergie contre 100 % au départ. C’est précisément pourquoi un mélange sur la profondeur peut le remonter à 9 % de poids explicite : il ne restaure pas une information perdue, il la resélectionne.",
+        "en": "Nothing is overwritten: addition is conservative and x₄₈ still contains x₀ in full. What changes is the signal-to-noise ratio — 7.7% of energy versus 100% at the start. That is exactly why a depth mixture can lift it back to 9% explicit weight: it does not restore lost information, it re-selects it."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« Un poids de 0,665 sur x₂₄ prouve que la couche 24 fait le travail. »",
+        "en": "“A 0.665 weight on x₂₄ proves layer 24 does the work.”"
+      },
+      "repair": {
+        "fr": "Ce poids décrit l’influence de x₂₄ dans ce module de récupération précis, à cette couche, sur ce token. Il ne dit rien de ce que la couche 24 calcule, ni du chemin résiduel qui transporte x₂₄ de toute façon. Le cas [0,333 ; 0,333 ; 0,333] le montre : des poids parfaitement lisibles peuvent correspondre à un module qui n’explique strictement rien.",
+        "en": "That weight describes x₂₄’s influence inside this particular retrieval module, at this layer, for this token. It says nothing about what layer 24 computes, nor about the residual path that carries x₂₄ regardless. The [0.333, 0.333, 0.333] case makes it plain: perfectly readable weights can belong to a module that explains nothing at all."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Faire écrire la formule puis poser F_l ≡ 0 au tableau. Voir x₁₂ = x₀ apparaître fait comprendre le chemin identité plus vite que n’importe quel discours sur les gradients qui s’évanouissent.",
+      "en": "Have the formula written, then set F_l ≡ 0 on the board. Watching x₁₂ = x₀ emerge conveys the identity path faster than any talk about vanishing gradients."
+    },
+    {
+      "fr": "Faire deviner la part de x₀ à la couche 48 avant de la calculer. La salle annonce presque toujours « zéro » ; le 7,7 % obtenu ensuite installe la distinction dilution / effacement pour le reste de la séance.",
+      "en": "Have them guess x₀’s share at layer 48 before computing it. The room almost always says “zero”; the 7.7% that follows plants the dilution-versus-erasure distinction for the rest of the session."
+    },
+    {
+      "fr": "Demander à chacun de choisir trois indices de checkpoint parmi 48 et de justifier. Les désaccords dans la salle sont l’argument : il n’existe pas de placement canonique, seulement un compromis.",
+      "en": "Have each person pick three checkpoint indices out of 48 and justify them. The disagreements in the room are the argument: there is no canonical placement, only a trade-off."
+    },
+    {
+      "fr": "Faire calculer le softmax de [2 ; 1 ; 0] à la main, puis remplacer par [1 ; 1 ; 1] sans prévenir. La bascule vers 0,333 doit être vécue comme une panne, pas lue comme un contre-exemple.",
+      "en": "Have the softmax of [2, 1, 0] computed by hand, then swap in [1, 1, 1] without warning. The flip to 0.333 should be experienced as a failure, not read as a counterexample."
+    },
+    {
+      "fr": "Poser la question en ingénieur, budget en main : « 1,5 Gio de checkpoints, ou 128 Mio ? » Faire justifier le choix par la tâche visée, pas par une préférence esthétique pour la finesse.",
+      "en": "Pose it as an engineer with a budget: “1.5 GiB of checkpoints, or 128 MiB?” Make them justify the choice by the target task, not by an aesthetic preference for granularity."
+    },
+    {
+      "fr": "Terminer en demandant explicitement : « quelle expérience réfuterait votre interprétation du 0,665 ? » Refuser toute réponse qui ne propose pas une mesure ; c’est le seul garde-fou contre l’interprétabilité décorative.",
+      "en": "Close by asking outright: “what experiment would refute your reading of the 0.665?” Reject any answer that does not propose a measurement; it is the only guard against decorative interpretability."
+    }
+  ]
+};
+
+assets['advanced-21'] = {
+  "diagram": {
+    "fr": "AVANT : pré-formation fige embeddings, W_Q/K/V, routeurs, portes\n════════════════════════════════════════════════════════════════\n texte ─▶ tokens ─▶ embeddings ─▶ FLUX RÉSIDUEL x₀\n                                        │\n ┌──────────────────────────────────────▼──────────────────────┐\n │ BLOC ×48   (motif : 3 couches delta, puis 1 exacte)          │\n │  ┌───────────────┐         ┌───────────────┐                 │\n │  │ MÉLANGE SÉQ.  │  ou     │ ATTENTION MLA │ ← cache c_t     │\n │  │ état delta S  │         │ exacte, Q/K/V │   (1 Kio/token) │\n │  │ (32 Kio fixe) │         └───────────────┘                 │\n │  └───────┬───────┘                 │                          │\n │          └────────────┬────────────┘                          │\n │                       ▼  ⊕ résiduel                           │\n │              ┌────────────────┐                               │\n │              │ ROUTEUR top-2  │──▶ E_i, E_j (+ partagé)       │\n │              └────────┬───────┘    capacité C, all-to-all     │\n │                       ▼  ⊕ résiduel                           │\n └───────────────────────┬───────────────────────────────────────┘\n        checkpoints x₀,x₁₂,x₂₄,x₃₆ ──▶ mélange profondeur (softmax)\n                         ▼\n              norme ─▶ W_vocab ─▶ softmax ─▶ token suivant\n PRÉFILL : chunks parallèles remplissent caches + états\n DÉCODAGE : 1 token, lit le passé, met à jour S et le cache, boucle",
+    "en": "BEFORE: pre-training freezes embeddings, W_Q/K/V, routers, gates\n════════════════════════════════════════════════════════════════\n text ─▶ tokens ─▶ embeddings ─▶ RESIDUAL STREAM x₀\n                                        │\n ┌──────────────────────────────────────▼──────────────────────┐\n │ BLOCK ×48   (pattern: 3 delta layers, then 1 exact)          │\n │  ┌───────────────┐         ┌───────────────┐                 │\n │  │ SEQUENCE MIX  │  or     │ MLA ATTENTION │ ← c_t cache     │\n │  │ delta state S │         │ exact, Q/K/V  │   (1 KiB/token) │\n │  │ (32 KiB fixed)│         └───────────────┘                 │\n │  └───────┬───────┘                 │                          │\n │          └────────────┬────────────┘                          │\n │                       ▼  ⊕ residual                           │\n │              ┌────────────────┐                               │\n │              │ top-2 ROUTER   │──▶ E_i, E_j (+ shared)        │\n │              └────────┬───────┘    capacity C, all-to-all     │\n │                       ▼  ⊕ residual                           │\n └───────────────────────┬───────────────────────────────────────┘\n        checkpoints x₀,x₁₂,x₂₄,x₃₆ ──▶ depth mixture (softmax)\n                         ▼\n               norm ─▶ W_vocab ─▶ softmax ─▶ next token\n PREFILL: parallel chunks fill caches + states\n DECODE: 1 token, reads the past, updates S and the cache, loops"
+  },
+  "trace": {
+    "fr": "CONCEPTION BORNÉE : 48 couches, 1 exacte sur 4 (12 exactes, 36 delta),\nMLA (c divise le terme par token par 4), MoE top-2 + 1 partagé,\ncheckpoints de profondeur tous les 12. Contexte n = 131 072 tokens.\n\nBASE DE RÉFÉRENCE — 48 couches d’attention pleine, 8 têtes KV, d_head=128, BF16\n  par token/couche = 2 × 8 × 128 × 2 = 4 096 o = 4 Kio\n  48 couches → 192 Kio/token\n  × 131 072 tokens = 24 Gio                                   ❌ intenable\n\nHYBRIDE — poste par poste\n  12 couches exactes en MLA : 1 Kio/token/couche → 12 Kio/token\n    × 131 072 = 1 572 864 Kio = 1 536 Mio = 1,5 Gio           ✅ ÷16\n  36 couches delta, état fixe 128×128×2 = 32 Kio/couche\n    36 × 32 Kio = 1 152 Kio ≈ 1,1 Mio, indépendant de n       ✅\n  4 checkpoints, d_model = 4096, BF16, sur tout le contexte\n    4 × 4096 × 2 o × 131 072 = 4 294 967 296 o = 4 Gio        ❌\n  TOTAL = 1,5 + 0,001 + 4 = 5,5 Gio\n  → le poste « profondeur », ajouté en dernier, pèse 73 % du budget\n    et réintroduit exactement la croissance O(n) que MLA venait de\n    diviser. Correctif borné : checkpoints sur la fenêtre récente\n    (8 192 tokens) → 4 × 4096 × 2 × 8 192 = 256 Mio             ✅\n  TOTAL RÉVISÉ = 1,5 Gio + 1,1 Mio + 256 Mio ≈ 1,76 Gio  (÷13,6 vs base)\n\nCALCUL PAR PAS DE DÉCODAGE\n  FFN : 64 experts × 0,4 Md, actifs (2 + 1) × 0,4 = 1,2 Md sur 26 Md\n  mais la latence est cadencée par l’expert saturé et le all-to-all,\n  pas par le ratio 21×.                                        ❌ piège\n\nCONTRÔLE D’UNITÉS ET DE FORME\n  1 Gio = 1 024 Mio ; 4 Kio ÷ 4 = 1 Kio (MLA), pas 4 Mio.\n  Préfill : [chunk=2048, d_model] en parallèle → écrit 2048 entrées de cache.\n  Décodage : [1, d_model] → écrit 1 entrée. Même code, batch 2048 contre 1 :\n  le décodage est limité par la bande passante mémoire, pas par les FLOPs.",
+    "en": "BOUNDED DESIGN: 48 layers, 1 exact in 4 (12 exact, 36 delta),\nMLA (c divides the per-token term by 4), MoE top-2 + 1 shared,\ndepth checkpoints every 12. Context n = 131,072 tokens.\n\nBASELINE — 48 full-attention layers, 8 KV heads, d_head=128, BF16\n  per token/layer = 2 × 8 × 128 × 2 = 4,096 B = 4 KiB\n  48 layers → 192 KiB/token\n  × 131,072 tokens = 24 GiB                                   ❌ untenable\n\nHYBRID — line by line\n  12 exact layers under MLA: 1 KiB/token/layer → 12 KiB/token\n    × 131,072 = 1,572,864 KiB = 1,536 MiB = 1.5 GiB           ✅ ÷16\n  36 delta layers, fixed state 128×128×2 = 32 KiB/layer\n    36 × 32 KiB = 1,152 KiB ≈ 1.1 MiB, independent of n       ✅\n  4 checkpoints, d_model = 4096, BF16, over the whole context\n    4 × 4096 × 2 B × 131,072 = 4,294,967,296 B = 4 GiB        ❌\n  TOTAL = 1.5 + 0.001 + 4 = 5.5 GiB\n  → the \"depth\" line item, added last, is 73% of the budget and\n    reintroduces exactly the O(n) growth MLA had just divided away.\n    Bounded fix: checkpoints over the recent window (8,192 tokens)\n    → 4 × 4096 × 2 × 8,192 = 256 MiB                           ✅\n  REVISED TOTAL = 1.5 GiB + 1.1 MiB + 256 MiB ≈ 1.76 GiB (÷13.6 vs baseline)\n\nCOMPUTE PER DECODE STEP\n  FFN: 64 experts × 0.4B, active (2 + 1) × 0.4 = 1.2B out of 26B\n  but latency is paced by the saturated expert and the all-to-all,\n  not by the 21× ratio.                                        ❌ trap\n\nUNIT AND SHAPE CHECK\n  1 GiB = 1,024 MiB; 4 KiB ÷ 4 = 1 KiB (MLA), not 4 MiB.\n  Prefill: [chunk=2048, d_model] in parallel → writes 2048 cache entries.\n  Decode: [1, d_model] → writes 1 entry. Same code, batch 2048 versus 1:\n  decode is memory-bandwidth bound, not FLOP bound."
+  },
+  "table": {
+    "title": {
+      "fr": "Budget mémoire par poste à 131 072 tokens, et ce qu’il achète",
+      "en": "Memory budget by line item at 131,072 tokens, and what it buys"
+    },
+    "headers": {
+      "fr": [
+        "Poste",
+        "Coût à n = 131 072",
+        "Ce qu’il achète / son risque"
+      ],
+      "en": [
+        "Line item",
+        "Cost at n = 131,072",
+        "What it buys / its risk"
+      ]
+    },
+    "rows": {
+      "fr": [
+        [
+          "12 couches exactes + MLA",
+          "1,5 Gio, O(n)",
+          "rappel fidèle des tokens lointains ; reste linéaire"
+        ],
+        [
+          "36 couches delta",
+          "≈ 1,1 Mio, constant",
+          "longueur quasi gratuite ; interférence entre écritures"
+        ],
+        [
+          "MoE top-2 + partagé",
+          "26 Md en poids, 1,2 Md actifs",
+          "capacité conditionnelle ; latence all-to-all et rejets"
+        ],
+        [
+          "4 checkpoints profondeur",
+          "4 Gio → 256 Mio si fenêtrés",
+          "récupération choisie ; réintroduit du O(n) si non borné"
+        ]
+      ],
+      "en": [
+        [
+          "12 exact layers + MLA",
+          "1.5 GiB, O(n)",
+          "faithful recall of distant tokens; still linear"
+        ],
+        [
+          "36 delta layers",
+          "≈ 1.1 MiB, constant",
+          "length nearly free; interference between writes"
+        ],
+        [
+          "MoE top-2 + shared",
+          "26B in weights, 1.2B active",
+          "conditional capacity; all-to-all latency and drops"
+        ],
+        [
+          "4 depth checkpoints",
+          "4 GiB → 256 MiB if windowed",
+          "chosen retrieval; reintroduces O(n) if unbounded"
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "fr": "Le routeur, W_DKV et les portes sont figés à l’inférence ; seuls le cache MLA, l’état delta S et les checkpoints évoluent. Classez ces six objets en « appris hors ligne » et « écrit pendant la requête », puis dites lequel se remet à zéro entre deux conversations.",
+      "en": "The router, W_DKV and the gates are frozen at inference; only the MLA cache, the delta state S and the checkpoints evolve. Sort those six objects into “learned offline” and “written during the request”, then say which one resets between two conversations."
+    },
+    {
+      "fr": "Le flux résiduel transporte un vecteur de 4096 par position à travers 48 blocs. Combien d’additions ce vecteur subit-il avant W_vocab dans cette conception, et quelle grandeur de la séance 20 cela vous fait-il craindre ?",
+      "en": "The residual stream carries one 4096-vector per position through 48 blocks. How many additions does that vector undergo before W_vocab in this design, and which quantity from session 20 should that make you worry about?"
+    },
+    {
+      "fr": "Le motif est « 3 couches delta puis 1 exacte », soit 12 exactes sur 48. Recalculez le cache pour un motif « 1 sur 2 » : quel poste passe de 1,5 Gio à quoi, et quel bénéfice de qualité justifierait ce doublement ?",
+      "en": "The pattern is “3 delta layers then 1 exact”, i.e. 12 exact out of 48. Recompute the cache for a “1 in 2” pattern: which line item moves from 1.5 GiB to what, and what quality gain would justify that doubling?"
+    },
+    {
+      "fr": "Le tableau annonce 26 Md en poids pour 1,2 Md actifs par token. Ce ratio 21× apparaît-il quelque part dans le budget mémoire ci-dessus, et si non, dans quel budget distinct faut-il l’inscrire ?",
+      "en": "The table announces 26B in weights for 1.2B active per token. Does that 21× ratio appear anywhere in the memory budget above, and if not, in which separate budget must it be entered?"
+    },
+    {
+      "fr": "Les 4 checkpoints de profondeur coûtent 4 Gio non bornés, soit 73 % du budget, contre 256 Mio fenêtrés à 8 192 tokens. Qu’est-ce que la fenêtre rend impossible à récupérer, et pour quelle tâche ce renoncement serait-il inacceptable ?",
+      "en": "The 4 depth checkpoints cost an unbounded 4 GiB, i.e. 73% of the budget, versus 256 MiB windowed to 8,192 tokens. What does the window make unretrievable, and for which task would that concession be unacceptable?"
+    },
+    {
+      "fr": "Le préfill traite des chunks de 2048 positions, le décodage une seule. Le même code passe de FLOP-bound à bande-passante-bound : lequel des quatre postes du tableau domine chaque régime, et lequel mesureriez-vous en premier pour rendre le verdict de conception ?",
+      "en": "Prefill handles 2048-position chunks, decode a single one. The same code goes from FLOP-bound to bandwidth-bound: which of the table’s four line items dominates each regime, and which would you measure first to deliver the design verdict?"
+    }
+  ],
+  "misconceptions": [
+    {
+      "claim": {
+        "fr": "« Cette architecture hybride est la bonne : elle combine le meilleur de chaque mécanisme. »",
+        "en": "“This hybrid architecture is the right one: it combines the best of every mechanism.”"
+      },
+      "repair": {
+        "fr": "La trace montre le contraire d’un cumul d’avantages : MLA divise le cache par 16, puis les checkpoints de profondeur ajoutent 4 Gio et réintroduisent le O(n) tout juste éliminé — 73 % du budget pour le dernier composant ajouté. Un schéma est une hypothèse ; seuls des tests contrôlés qualité/latence/mémoire sur la tâche réelle décident. Aucun assemblage n’est universellement meilleur.",
+        "en": "The trace shows the opposite of stacked benefits: MLA divides the cache by 16, then the depth checkpoints add 4 GiB and reintroduce the very O(n) just eliminated — 73% of the budget for the last component added. A diagram is a hypothesis; only controlled quality/latency/memory tests on the real task decide. No assembly is universally best."
+      }
+    },
+    {
+      "claim": {
+        "fr": "« Le modèle apprend pendant la conversation : le cache et l’état delta, c’est de la mémoire. »",
+        "en": "“The model learns during the conversation: the cache and the delta state are memory.”"
+      },
+      "repair": {
+        "fr": "Deux choses distinctes portent le même mot. Les poids appris hors ligne — embeddings, W_Q/K/V, W_DKV, routeur, experts — ne bougent pas d’un octet pendant l’inférence. Ce qui change est l’état de travail : cache MLA, état S, checkpoints, tous remis à zéro à la requête suivante. Le préfill remplit cet état, le décodage le lit et le met à jour ; rien de tout cela n’est un apprentissage.",
+        "en": "Two different things share one word. Weights learned offline — embeddings, W_Q/K/V, W_DKV, router, experts — do not move by a single byte during inference. What changes is working state: MLA cache, state S, checkpoints, all zeroed at the next request. Prefill fills that state, decode reads and updates it; none of it is learning."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "fr": "Ouvrir la synthèse par un tri au tableau en deux colonnes, « figé » et « écrit maintenant », et faire placer les six objets par la salle. Toute confusion résiduelle sur ce point rend le reste de la séance inaudible.",
+      "en": "Open the synthesis with a two-column sort on the board, “frozen” and “written now”, and have the room place the six objects. Any leftover confusion here makes the rest of the session unintelligible."
+    },
+    {
+      "fr": "Faire suivre un seul token au feutre, du texte jusqu’à la sortie softmax, une personne par bloc du schéma. Le relais oblige chacun à nommer ce qui entre et ce qui sort de son étage.",
+      "en": "Have one token traced with a marker from text to the softmax output, one person per block of the diagram. The relay forces each learner to name what enters and what leaves their stage."
+    },
+    {
+      "fr": "Faire voter le motif exacte/delta avant de montrer le chiffre : « 1 sur 4, 1 sur 2, ou tout exact ? » Puis dévoiler 1,5 Gio contre 24 Gio. Le vote transforme un paramètre en décision assumée.",
+      "en": "Vote on the exact/delta pattern before revealing the number: “1 in 4, 1 in 2, or all exact?” Then unveil 1.5 GiB versus 24 GiB. The vote turns a hyperparameter into an owned decision."
+    },
+    {
+      "fr": "Rappeler la séance 19 par une seule question : « où est le MoE dans ce budget mémoire ? » L’absence du ratio 21× dans le tableau est le point ; laisser le silence faire le travail.",
+      "en": "Recall session 19 with a single question: “where is the MoE in this memory budget?” The absence of the 21× ratio from the table is the point; let the silence do the work."
+    },
+    {
+      "fr": "Présenter les 4 Gio de checkpoints comme une victoire avant de faire calculer leur part du total. Découvrir soi-même les 73 % vaut tous les avertissements sur les optimisations qui s’annulent.",
+      "en": "Present the 4 GiB of checkpoints as a win before having them compute its share of the total. Discovering the 73% yourself beats any warning about optimizations that cancel each other out."
+    },
+    {
+      "fr": "Clore en exigeant un verdict borné, formulé en trois mesures nommées et un seuil chiffré. Refuser « ça dépend » comme réponse finale : le livrable de la séance est une hypothèse testable, pas une architecture.",
+      "en": "Close by demanding a bounded verdict, phrased as three named measurements and one numeric threshold. Refuse “it depends” as a final answer: the session deliverable is a testable hypothesis, not an architecture."
+    }
+  ]
+};
+
+module.exports = { assets };

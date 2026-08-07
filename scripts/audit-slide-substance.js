@@ -46,12 +46,31 @@ function normalize(s) {
   return s.replace(/\s+/g, ' ').trim().toLowerCase();
 }
 
-/** Learner prompts look like: **Label — Slide title :** body text */
+/**
+ * Learner prompts appear in two shapes across the corpus:
+ *   1. inline:      **Label — Slide title :** body text
+ *   2. check slide: a "# Contrôle — X" / "# Check — X" heading whose body is a
+ *                   blockquote holding the question.
+ * Both must be counted. If only shape 1 were extracted, a deck that moved its
+ * prompts into check slides would score a vacuous 1.0 prompt-variety and the
+ * template defect could return unnoticed.
+ */
 function extractPrompts(src) {
   const out = [];
   const re = /\*\*([^*]{2,60}?)\s*[—-]\s*[^*:]{2,90}?\s*:\*\*([^\n]+)/g;
   let m;
   while ((m = re.exec(src))) out.push({ label: m[1].trim(), body: normalize(m[2]) });
+
+  for (const block of slideBlocks(src)) {
+    if (!/^#\s+(Contrôle|Check)\s*[—-]/m.test(block)) continue;
+    const quoted = block
+      .split('\n')
+      .filter(line => /^>\s*\S/.test(line))
+      .map(line => normalize(line.replace(/^>\s*/, '')))
+      .join(' ')
+      .trim();
+    if (quoted) out.push({ label: 'check', body: quoted });
+  }
   return out;
 }
 

@@ -6,6 +6,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const MarkdownIt = require('markdown-it');
 const { sessions } = require('../curriculum-expansion/content');
+const { assets: deckAssets } = require('../curriculum-expansion/deck-assets');
 
 const ROOT = path.resolve(__dirname, '..');
 const SOURCE = path.join(ROOT, 'curriculum-expansion/sources/architecture-chapters-08-16.md');
@@ -306,56 +307,95 @@ function markdownDocument(session, locale, kind, markdown) {
 
 function slideMarkdown(session, locale) {
   const fr = locale === 'fr';
+  const key = `${session.level}-${session.number}`;
+  const asset = deckAssets[key];
+  if (!asset) throw new Error(`Missing deck assets for ${key} — author them in curriculum-expansion/deck-assets.js`);
   const slides = [];
-  const learnerChecks = fr
-    ? [
-      title => `**Question apprenant — ${title} :** nommez l’entrée, la transformation, l’état conservé et la sortie. Quelle flèche doit être vérifiée en premier ?`,
-      title => `**Prédiction — ${title} :** avant de modifier une variable, annoncez le sens du changement attendu, la mesure à relever et une condition qui invaliderait votre explication.`,
-      title => `**Comparaison — ${title} :** choisissez une référence plus simple, gardez la même entrée et définissez la métrique ainsi que le seuil qui décideront entre les deux options.`,
-      title => `**Frontière — ${title} :** écrivez une affirmation défendable, son niveau de preuve actuel et la prochaine observation susceptible de changer votre verdict.`,
-    ]
-    : [
-      title => `**Learner check — ${title}:** name the input, transformation, retained state, and output. Which arrow must be verified first, and what concrete trace would confirm it?`,
-      title => `**Prediction — ${title}:** before changing one variable, state the expected direction, measurement to retain, and one condition that would invalidate your explanation. Record the reason before observing the result.`,
-      title => `**Comparison — ${title}:** choose a simpler baseline, keep the same input, and define the metric and threshold that will decide between both options. State which option loses under the reversed constraint.`,
-      title => `**Boundary — ${title}:** write one defensible claim, its current evidence level, and the next observation that could change your verdict. Separate what is measured from what remains a hypothesis.`,
-    ];
+  // Notes are teaching moves, never a restatement of the slide body: echoing the
+  // body is exactly what made these decks read as machine filler.
   const add = (title, visual, notes) => {
-    const learnerCheck = learnerChecks[slides.length % learnerChecks.length](title);
-    slides.push(`# ${title}\n\n${visual}\n\n${learnerCheck}\n\n<!-- ${fr ? 'Notes formateur' : 'Instructor notes'}: ${notes.replaceAll('-->', '—>')} -->`);
+    slides.push(`# ${title}\n\n${visual}\n\n<!-- ${fr ? 'Notes formateur' : 'Instructor notes'}: ${String(notes).replaceAll('-->', '—>')} -->`);
   };
-  add(loc(session.title, locale), `${loc(session.summary, locale)}\n\n**Applied AI · ${session.level} · Session ${session.number}**`, fr ? 'Poser le problème avant de nommer le mécanisme. Demander une prédiction initiale et la conserver pour le ticket de sortie.' : 'Frame the problem before naming the mechanism. Collect an initial prediction and retain it for the exit ticket.');
-  add(fr ? 'Contrat de la séance' : 'Session contract', session.objectives.map(objective => `- ${loc(objective, locale)}`).join('\n'), fr ? 'Ces objectifs sont observables : trace, calcul, comparaison. Une définition récitée ne clôt aucun objectif.' : 'These outcomes are observable: trace, calculation, comparison. A recited definition closes none of them.');
-  add(fr ? 'Carte du mécanisme' : 'Mechanism map', session.concepts.map(concept => `- ${loc(concept.title, locale)}`).join('\n'), fr ? 'Faire relier chaque étape à la suivante par un verbe causal. Signaler toute flèche purement décorative.' : 'Connect every step to the next with a causal verb. Flag any merely decorative arrow.');
-  const conceptPrompts = fr
-    ? [
-      'Faire dessiner les formes avant toute opération, puis refuser une multiplication incompatible.',
-      'Faire prédire le signe ou l’ordre de grandeur, calculer, puis expliquer l’écart.',
-      'Comparer ce mécanisme au précédent avec une seule entrée identique et deux sorties observables.',
-      'Masquer la formule et demander une chaîne entrée → transformation → état → sortie.',
-      'Tester une valeur limite; faire nommer ce qui reste fixe et ce qui cesse d’être vrai.',
-      'Demander un contre-exemple et une mesure qui distinguerait ce mécanisme d’une alternative.',
-    ]
-    : [
-      'Have learners draw shapes before any operation, then reject one incompatible multiplication.',
-      'Elicit sign or order of magnitude, calculate, then explain the delta.',
-      'Compare this mechanism with the previous one using one shared input and two observable outputs.',
-      'Hide the formula and rebuild an input → transformation → state → output chain.',
-      'Test a boundary value; name what stays fixed and what stops being true.',
-      'Ask for a counterexample and one measurement that distinguishes this mechanism from an alternative.',
-    ];
-  session.concepts.forEach((concept, index) => add(loc(concept.title, locale), `${loc(concept.body, locale)}${concept.formula ? `\n\n\`${concept.formula}\`` : ''}`, `${loc(concept.body, locale)} ${conceptPrompts[index]}`));
-  add(fr ? 'Cas guidé — données' : 'Worked case — data', loc(session.worked, locale), fr ? 'Masquer le résultat final. Faire annoncer le signe, la forme et l’ordre de grandeur avant chaque opération.' : 'Hide the final result. Elicit sign, shape, and order of magnitude before every operation.');
-  add(fr ? 'Cas guidé — contrôle' : 'Worked case — check', `${fr ? 'Contrôler' : 'Check'}: **${fr ? 'formes · signe · ordre de grandeur · interprétation' : 'shapes · sign · order of magnitude · interpretation'}**`, `${loc(session.worked, locale)} ${fr ? 'Une incohérence doit être localisée à la première étape fautive, pas corrigée seulement sur la dernière ligne.' : 'Locate an inconsistency at the first faulty step rather than repairing only the final line.'}`);
-  add(fr ? 'Laboratoire causal' : 'Causal lab', `**${fr ? 'Prédire → modifier une variable → exécuter → expliquer l’écart' : 'Predict → change one variable → run → explain the delta'}**\n\n/interactives/curriculum/${session.lab}.html?lang=${locale}`, fr ? 'Conserver les valeurs initiales et finales. Interdire les changements simultanés qui rendent l’écart impossible à attribuer.' : 'Retain initial and final values. Do not allow simultaneous changes that make the delta impossible to attribute.');
-  add(fr ? 'Erreur fréquente 1' : 'Common error 1', fr ? 'Confondre une relation locale avec une garantie globale.' : 'Confusing a local relation with a global guarantee.', `${loc(session.concepts[0].body, locale)} ${fr ? 'Demander le contre-exemple minimal.' : 'Ask for the smallest counterexample.'}`);
-  add(fr ? 'Erreur fréquente 2' : 'Common error 2', fr ? 'Réciter une formule sans vérifier les formes ni les hypothèses.' : 'Reciting a formula without checking shapes or assumptions.', `${loc(session.concepts.find(item => item.formula)?.body || session.concepts[1].body, locale)} ${fr ? 'Faire annoter chaque symbole avant le calcul.' : 'Annotate every symbol before calculation.'}`);
-  add(fr ? 'Frontière de validité' : 'Validity boundary', loc(session.limitation, locale), fr ? 'La limite n’est pas une note de bas de page : elle définit les cas où le mécanisme ne suffit plus.' : 'The boundary is not a footnote: it defines the cases where the mechanism no longer suffices.');
-  add(fr ? 'Statut de preuve' : 'Evidence status', loc(session.evidence, locale), fr ? 'Séparer mécanisme vérifiable, choix d’implémentation rapporté et résultat expérimental. La précision de la preuve doit suivre celle de l’affirmation.' : 'Separate verifiable mechanism, reported implementation choice, and experimental result. Evidence precision must match claim precision.');
-  add(fr ? 'Sources à vérifier' : 'Sources to inspect', session.sources.map(source => `- ${localizedSource(source, locale)}`).join('\n'), fr ? 'Attribuer chaque choix de produit au dossier fourni et conserver le statut rapporté tant qu’aucune source primaire indépendante ne le confirme.' : 'Attribute each product choice to the supplied packet and retain reported status until an independent primary source confirms it.');
-  add(fr ? 'Défi de transfert' : 'Transfer challenge', fr ? 'Changer une hypothèse. Comparer une référence. Définir une métrique et un seuil de retour arrière.' : 'Change one assumption. Compare a baseline. Define a metric and rollback threshold.', `${loc(session.concepts[4].body, locale)} ${loc(session.concepts[5].body, locale)}`);
-  add(fr ? 'Synthèse' : 'Synthesis', session.concepts.map(concept => `- ${loc(concept.title, locale).replace(/^\d+\.\s*/, '')}`).join('\n'), fr ? 'Faire reconstruire la chaîne sans regarder les slides. Réouvrir uniquement le premier point de rupture.' : 'Rebuild the chain without looking at the slides. Reopen only the first break.');
-  add(fr ? 'Ticket de sortie' : 'Exit ticket', fr ? '**Mécanisme · trace · observation · frontière · preuve · prochaine expérience**' : '**Mechanism · trace · observation · boundary · evidence · next experiment**', fr ? 'Six lignes maximum. Comparer à la prédiction initiale et nommer ce qui a réellement changé. Citer une trace conservée qui permet à un pair de vérifier la conclusion.' : 'Six lines maximum. Compare with the initial prediction and name what actually changed. Cite one retained trace that lets a peer verify the conclusion.');
+  const fence = body => `\`\`\`text\n${body}\n\`\`\``;
+
+  add(loc(session.title, locale), `${loc(session.summary, locale)}\n\n**Applied AI · ${session.level} · Session ${session.number}**`,
+    fr ? 'Poser le problème avant de nommer le mécanisme. Recueillir une prédiction initiale et la conserver pour le ticket de sortie.'
+       : 'Frame the problem before naming the mechanism. Collect an initial prediction and retain it for the exit ticket.');
+
+  add(fr ? 'Contrat de la séance' : 'Session contract', session.objectives.map(objective => `- ${loc(objective, locale)}`).join('\n'),
+    fr ? 'Ces objectifs sont observables : trace, calcul, comparaison. Une définition récitée ne clôt aucun objectif.'
+       : 'These outcomes are observable: trace, calculation, comparison. A recited definition closes none of them.');
+
+  add(fr ? 'Carte du mécanisme' : 'Mechanism map', fence(loc(asset.diagram, locale)),
+    fr ? 'Faire relier chaque étape à la suivante par un verbe causal. Signaler toute flèche purement décorative.'
+       : 'Connect every step to the next with a causal verb. Flag any merely decorative arrow.');
+
+  // One concept slide + one concept-specific prompt slide, so the check can only
+  // be answered by someone who followed THIS session.
+  session.concepts.forEach((concept, index) => {
+    const title = loc(concept.title, locale);
+    add(title, `${loc(concept.body, locale)}${concept.formula ? `\n\n\`${concept.formula}\`` : ''}`, loc(asset.notes[index], locale));
+    const prompt = asset.prompts[index];
+    if (prompt) {
+      add(`${fr ? 'Contrôle' : 'Check'} — ${title.replace(/^\d+\.\s*/, '')}`, `> ${loc(prompt, locale)}`,
+        fr ? 'Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement.'
+           : 'Allow thirty seconds of individual writing before any oral answer. Take one wrong answer and repair it publicly.');
+    }
+  });
+
+  add(fr ? 'Cas guidé — données' : 'Worked case — data', loc(session.worked, locale),
+    fr ? 'Masquer le résultat final. Faire annoncer le signe, la forme et l’ordre de grandeur avant chaque opération.'
+       : 'Hide the final result. Elicit sign, shape, and order of magnitude before every operation.');
+
+  add(fr ? 'Cas guidé — trace complète' : 'Worked case — full trace', fence(loc(asset.trace, locale)),
+    fr ? 'Dérouler ligne par ligne. Une incohérence se localise à la première étape fautive, pas seulement sur la dernière ligne.'
+       : 'Walk line by line. Locate an inconsistency at the first faulty step, not only on the final line.');
+
+  const table = asset.table;
+  const headers = loc(table.headers, locale);
+  const rows = loc(table.rows, locale);
+  add(loc(table.title, locale),
+    `| ${headers.join(' | ')} |\n|${headers.map(() => '---').join('|')}|\n${rows.map(row => `| ${row.join(' | ')} |`).join('\n')}`,
+    fr ? 'Faire remplir la dernière ligne par les apprenants avant de la révéler : c’est le compromis qui décide en production.'
+       : 'Have learners fill the final row before revealing it: that trade-off is what decides in production.');
+
+  add(fr ? 'Laboratoire causal' : 'Causal lab',
+    `**${fr ? 'Prédire → modifier une variable → exécuter → expliquer l’écart' : 'Predict → change one variable → run → explain the delta'}**\n\n/interactives/curriculum/${session.lab}.html?lang=${locale}`,
+    fr ? 'Conserver les valeurs initiales et finales. Interdire les changements simultanés qui rendent l’écart impossible à attribuer.'
+       : 'Retain initial and final values. Do not allow simultaneous changes that make the delta impossible to attribute.');
+
+  asset.misconceptions.forEach((item, index) => {
+    add(`${fr ? 'Erreur fréquente' : 'Common error'} ${index + 1}`, `> ${loc(item.claim, locale)}\n\n${loc(item.repair, locale)}`,
+      fr ? 'Faire produire le contre-exemple minimal par le groupe avant de donner la correction.'
+         : 'Have the group produce the smallest counterexample before giving the correction.');
+  });
+
+  add(fr ? 'Frontière de validité' : 'Validity boundary', loc(session.limitation, locale),
+    fr ? 'La limite n’est pas une note de bas de page : elle définit les cas où le mécanisme ne suffit plus.'
+       : 'The boundary is not a footnote: it defines the cases where the mechanism no longer suffices.');
+
+  add(fr ? 'Statut de preuve' : 'Evidence status', loc(session.evidence, locale),
+    fr ? 'Séparer mécanisme vérifiable, choix d’implémentation rapporté et résultat expérimental. La précision de la preuve doit suivre celle de l’affirmation.'
+       : 'Separate verifiable mechanism, reported implementation choice, and experimental result. Evidence precision must match claim precision.');
+
+  add(fr ? 'Sources à vérifier' : 'Sources to inspect', session.sources.map(source => `- ${localizedSource(source, locale)}`).join('\n'),
+    fr ? 'Attribuer chaque choix de produit au dossier fourni et conserver le statut rapporté tant qu’aucune source primaire indépendante ne le confirme.'
+       : 'Attribute each product choice to the supplied packet and retain reported status until an independent primary source confirms it.');
+
+  add(fr ? 'Défi de transfert' : 'Transfer challenge',
+    fr ? 'Changer une hypothèse. Comparer une référence. Définir une métrique et un seuil de retour arrière.'
+       : 'Change one assumption. Compare a baseline. Define a metric and rollback threshold.',
+    `${loc(session.concepts[4].body, locale)} ${loc(session.concepts[5].body, locale)}`);
+
+  add(fr ? 'Synthèse' : 'Synthesis', session.concepts.map(concept => `- ${loc(concept.title, locale).replace(/^\d+\.\s*/, '')}`).join('\n'),
+    fr ? 'Faire reconstruire la chaîne sans regarder les slides. Réouvrir uniquement le premier point de rupture.'
+       : 'Rebuild the chain without looking at the slides. Reopen only the first break.');
+
+  add(fr ? 'Ticket de sortie' : 'Exit ticket',
+    fr ? '**Mécanisme · trace · observation · frontière · preuve · prochaine expérience**' : '**Mechanism · trace · observation · boundary · evidence · next experiment**',
+    fr ? 'Six lignes maximum. Comparer à la prédiction initiale et nommer ce qui a réellement changé. Citer une trace conservée qui permet à un pair de vérifier la conclusion.'
+       : 'Six lines maximum. Compare with the initial prediction and name what actually changed. Cite one retained trace that lets a peer verify the conclusion.');
+
   return `---\nmarp: true\ntheme: spawnkit\npaginate: true\nauthor: "Yann Isola"\nlang: ${locale}\n---\n\n${slides.join('\n\n---\n\n')}\n`;
 }
 function renderMarp(markdownPath, htmlPath, locale, session) {

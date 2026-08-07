@@ -12,9 +12,7 @@ Passer d’un carnet de tokens croissant à une matrice d’état fixe, puis mes
 
 **Applied AI · advanced · Session 13**
 
-**Question apprenant — Attention linéaire et mémoire matricielle fixe :** nommez l’entrée, la transformation, l’état conservé et la sortie. Quelle flèche doit être vérifiée en premier ?
-
-<!-- Notes formateur: Poser le problème avant de nommer le mécanisme. Demander une prédiction initiale et la conserver pour le ticket de sortie. -->
+<!-- Notes formateur: Poser le problème avant de nommer le mécanisme. Recueillir une prédiction initiale et la conserver pour le ticket de sortie. -->
 
 ---
 
@@ -24,22 +22,27 @@ Passer d’un carnet de tokens croissant à une matrice d’état fixe, puis mes
 - Écrire et lire une matrice d’état.
 - Diagnostiquer l’interférence.
 
-**Prédiction — Contrat de la séance :** avant de modifier une variable, annoncez le sens du changement attendu, la mesure à relever et une condition qui invaliderait votre explication.
-
 <!-- Notes formateur: Ces objectifs sont observables : trace, calcul, comparaison. Une définition récitée ne clôt aucun objectif. -->
 
 ---
 
 # Carte du mécanisme
 
-- 1. Fondations matricielles
-- 2. Produit scalaire
-- 3. Produit extérieur
-- 4. Lecture de l’état
-- 5. Mémoire fixe
-- 6. Interférence
-
-**Comparaison — Carte du mécanisme :** choisissez une référence plus simple, gardez la même entrée et définissez la métrique ainsi que le seuil qui décideront entre les deux options.
+```text
+ÉCRITURE (par token)              LECTURE (par requête)
+  k=[1,0]  v=[2,3]                   q=[1,0]
+      │                                  │
+      ▼                                  ▼
+  ┌─────────────┐   S ← S + k vᵀ    ┌─────────────┐
+  │  produit    │ ───────────────▶  │  y = qᵀS    │
+  │  extérieur  │                   │             │
+  └─────────────┘                   └─────────────┘
+      │                                  │
+      ▼                                  ▼
+   S = [[2,3],                        y = [2,3]
+        [0,0]]
+   TAILLE FIXE (d_k × d_v)      ← ne grandit pas avec la séquence
+```
 
 <!-- Notes formateur: Faire relier chaque étape à la suivante par un verbe causal. Signaler toute flèche purement décorative. -->
 
@@ -49,9 +52,15 @@ Passer d’un carnet de tokens croissant à une matrice d’état fixe, puis mes
 
 Un vecteur est une liste ordonnée; une matrice organise lignes et colonnes. Les dimensions imposent quelles multiplications sont valides.
 
-**Frontière — 1. Fondations matricielles :** écrivez une affirmation défendable, son niveau de preuve actuel et la prochaine observation susceptible de changer votre verdict.
+<!-- Notes formateur: Faire écrire les dimensions au tableau avant toute opération. Refuser explicitement une multiplication incompatible devant le groupe : c’est le réflexe qui sauve les séances 14 à 18, où les formes deviennent plus difficiles à suivre de tête. Demander systématiquement « quelle forme entre, quelle forme sort ? ». -->
 
-<!-- Notes formateur: Un vecteur est une liste ordonnée; une matrice organise lignes et colonnes. Les dimensions imposent quelles multiplications sont valides. Faire dessiner les formes avant toute opération, puis refuser une multiplication incompatible. -->
+---
+
+# Contrôle — Fondations matricielles
+
+> S mesure 2×2 et l’on vous donne k=[1,0,2]. Quelle multiplication échoue exactement, quelle dimension devez-vous corriger en premier, et pourquoi ce contrôle doit-il précéder tout calcul plutôt que le suivre ?
+
+<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
 
 ---
 
@@ -61,9 +70,15 @@ Le produit scalaire résume l’alignement de deux vecteurs en un nombre. Il ser
 
 `q·k=Σqᵢkᵢ`
 
-**Question apprenant — 2. Produit scalaire :** nommez l’entrée, la transformation, l’état conservé et la sortie. Quelle flèche doit être vérifiée en premier ?
+<!-- Notes formateur: Demander le signe du produit scalaire avant tout calcul. Deux vecteurs orthogonaux donnent zéro, et c’est ce zéro qui rend l’adressage possible : sans lui, chaque requête lirait toutes les écritures. Faire formuler cette conséquence par un apprenant plutôt que l’annoncer. -->
 
-<!-- Notes formateur: Le produit scalaire résume l’alignement de deux vecteurs en un nombre. Il sert à comparer une requête et une clé. Faire prédire le signe ou l’ordre de grandeur, calculer, puis expliquer l’écart. -->
+---
+
+# Contrôle — Produit scalaire
+
+> Pour k=[0,1] et q=[1,0], le produit scalaire q·k vaut 0. Que lira la requête à cette adresse, pourquoi ce zéro est-il recherché plutôt que subi, et que se passerait-il si toutes les clés étaient identiques ?
+
+<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
 
 ---
 
@@ -73,9 +88,15 @@ Le produit extérieur k vᵀ produit une matrice : une écriture associative rel
 
 `S←S+k vᵀ`
 
-**Prédiction — 3. Produit extérieur :** avant de modifier une variable, annoncez le sens du changement attendu, la mesure à relever et une condition qui invaliderait votre explication.
+<!-- Notes formateur: Beaucoup confondent produit scalaire et produit extérieur. Faire nommer la forme de sortie de chacun — un scalaire contre une matrice — avant de continuer, et écrire les deux côte à côte au tableau. La confusion non traitée ici réapparaît systématiquement en session 14 sur la règle delta. -->
 
-<!-- Notes formateur: Le produit extérieur k vᵀ produit une matrice : une écriture associative reliant directions de clé et de valeur. Comparer ce mécanisme au précédent avec une seule entrée identique et deux sorties observables. -->
+---
+
+# Contrôle — Produit extérieur
+
+> Écrivez k vᵀ pour k=[0,1] et v=[5,1], puis donnez S complet. Quelle ligne de S change, laquelle reste intacte, et quelle propriété de k explique cette localisation de l’écriture ?
+
+<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
 
 ---
 
@@ -85,9 +106,15 @@ Une requête lit la mémoire par qᵀS. Contrairement au cache KV, le nombre de 
 
 `y=qᵀS`
 
-**Comparaison — 4. Lecture de l’état :** choisissez une référence plus simple, gardez la même entrée et définissez la métrique ainsi que le seuil qui décideront entre les deux options.
+<!-- Notes formateur: Masquer le résultat et faire prédire y à main levée. L’erreur classique consiste à attendre la dernière valeur écrite plutôt que la somme que la requête reconstruit. Recueillir une prédiction fausse et la réparer publiquement vaut mieux que dérouler le calcul juste. -->
 
-<!-- Notes formateur: Une requête lit la mémoire par qᵀS. Contrairement au cache KV, le nombre de lignes stockées ne croît pas avec chaque token. Masquer la formule et demander une chaîne entrée → transformation → état → sortie. -->
+---
+
+# Contrôle — Lecture de l’état
+
+> Après les deux écritures orthogonales, prédisez y pour q=[1,1] AVANT de calculer, puis vérifiez. Le résultat correspond-il à une valeur réellement stockée, et qu’est-ce que cela vous apprend sur ce que « lire » veut dire ici ?
+
+<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
 
 ---
 
@@ -95,9 +122,15 @@ Une requête lit la mémoire par qᵀS. Contrairement au cache KV, le nombre de 
 
 La taille de S dépend des dimensions choisies, pas directement de la longueur de séquence. Cette compression échange une trace exacte contre un résumé superposé.
 
-**Frontière — 5. Mémoire fixe :** écrivez une affirmation défendable, son niveau de preuve actuel et la prochaine observation susceptible de changer votre verdict.
+<!-- Notes formateur: Relier au coût produit : faire calculer la mémoire d’un cache KV à 100 000 tokens, puis la comparer à celle de S, inchangée. Le contraste chiffré porte toute la séance et prépare la session 18. Ne pas donner le résultat : le faire produire. -->
 
-<!-- Notes formateur: La taille de S dépend des dimensions choisies, pas directement de la longueur de séquence. Cette compression échange une trace exacte contre un résumé superposé. Tester une valeur limite; faire nommer ce qui reste fixe et ce qui cesse d’être vrai. -->
+---
+
+# Contrôle — Mémoire fixe
+
+> La séquence passe de 1 000 à 100 000 tokens. Qu’arrive-t-il à la taille de S, qu’arrive-t-il à celle d’un cache KV, et laquelle des deux quantités apparaît dans la facture mémoire d’un service en production ?
+
+<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
 
 ---
 
@@ -105,9 +138,15 @@ La taille de S dépend des dimensions choisies, pas directement de la longueur d
 
 Des clés proches écrivent dans des directions similaires. Leurs valeurs se mélangent; une lecture peut récupérer une combinaison indésirable.
 
-**Question apprenant — 6. Interférence :** nommez l’entrée, la transformation, l’état conservé et la sortie. Quelle flèche doit être vérifiée en premier ?
+<!-- Notes formateur: Faire construire un cas d’interférence par les apprenants eux-mêmes, en choisissant leurs propres clés proches. Une collision qu’ils ont fabriquée se retient bien mieux qu’une collision montrée, et rend la notion de « clés assez séparées » concrète avant les portes de la session 16. -->
 
-<!-- Notes formateur: Des clés proches écrivent dans des directions similaires. Leurs valeurs se mélangent; une lecture peut récupérer une combinaison indésirable. Demander un contre-exemple et une mesure qui distinguerait ce mécanisme d’une alternative. -->
+---
+
+# Contrôle — Interférence
+
+> La troisième écriture réutilise k=[1,0] et la lecture rend [11,12] au lieu de [2,3] ou [9,9]. Nommez précisément la quantité perdue, puis proposez une mesure qui détecterait cette interférence en production sans inspecter S.
+
+<!-- Notes formateur: Laisser trente secondes d’écriture individuelle avant toute réponse orale. Recueillir une réponse fausse et la réparer publiquement. -->
 
 ---
 
@@ -115,19 +154,48 @@ Des clés proches écrivent dans des directions similaires. Leurs valeurs se mé
 
 Avec S nul, k=[1,0] et v=[2,3], l’écriture donne [[2,3],[0,0]]. Une requête q=[1,0] lit [2,3]. Ajouter une clé [1,0,2] impossible révèle aussi pourquoi les contrôles de forme sont obligatoires.
 
-**Prédiction — Cas guidé — données :** avant de modifier une variable, annoncez le sens du changement attendu, la mesure à relever et une condition qui invaliderait votre explication.
-
 <!-- Notes formateur: Masquer le résultat final. Faire annoncer le signe, la forme et l’ordre de grandeur avant chaque opération. -->
 
 ---
 
-# Cas guidé — contrôle
+# Cas guidé — trace complète
 
-Contrôler: **formes · signe · ordre de grandeur · interprétation**
+```text
+S = [[0,0],      état initial (2×2), vide
+     [0,0]]
 
-**Comparaison — Cas guidé — contrôle :** choisissez une référence plus simple, gardez la même entrée et définissez la métrique ainsi que le seuil qui décideront entre les deux options.
+écriture 1 : k=[1,0]  v=[2,3]
+  k vᵀ = [[1*2, 1*3],   = [[2,3],
+          [0*2, 0*3]]      [0,0]]
+  S    = [[2,3],[0,0]]
 
-<!-- Notes formateur: Avec S nul, k=[1,0] et v=[2,3], l’écriture donne [[2,3],[0,0]]. Une requête q=[1,0] lit [2,3]. Ajouter une clé [1,0,2] impossible révèle aussi pourquoi les contrôles de forme sont obligatoires. Une incohérence doit être localisée à la première étape fautive, pas corrigée seulement sur la dernière ligne. -->
+écriture 2 : k=[0,1]  v=[5,1]      clé ORTHOGONALE
+  S    = [[2,3],[5,1]]
+
+lecture q=[1,0] :  y = qᵀS = [2,3]   ✅ valeur 1 récupérée exactement
+lecture q=[0,1] :  y = qᵀS = [5,1]   ✅ valeur 2 récupérée exactement
+
+écriture 3 : k=[1,0]  v=[9,9]      clé RÉUTILISÉE → collision
+  S    = [[11,12],[5,1]]
+lecture q=[1,0] :  y = [11,12]       ❌ ni [2,3] ni [9,9] : superposition
+
+CONTRÔLE DE FORME : k(2) vᵀ(2) → S(2×2). Une clé [1,0,2] (3) est refusée.
+```
+
+<!-- Notes formateur: Dérouler ligne par ligne. Une incohérence se localise à la première étape fautive, pas seulement sur la dernière ligne. -->
+
+---
+
+# Cache KV exact contre état matriciel fixe
+
+| Critère | Cache KV | État S (attention linéaire) |
+|---|---|---|
+| Mémoire pour n tokens | croît en O(n) | constante, d_k × d_v |
+| Rappel d’un token isolé | exact | approché, sujet à interférence |
+| Coût par nouveau token | O(n) (relit tout) | O(1) (une mise à jour) |
+| Point de rupture | mémoire saturée en long contexte | clés proches → valeurs mélangées |
+
+<!-- Notes formateur: Faire remplir la dernière ligne par les apprenants avant de la révéler : c’est le compromis qui décide en production. -->
 
 ---
 
@@ -137,37 +205,33 @@ Contrôler: **formes · signe · ordre de grandeur · interprétation**
 
 /interactives/curriculum/linear-delta-memory.html?lang=fr
 
-**Frontière — Laboratoire causal :** écrivez une affirmation défendable, son niveau de preuve actuel et la prochaine observation susceptible de changer votre verdict.
-
 <!-- Notes formateur: Conserver les valeurs initiales et finales. Interdire les changements simultanés qui rendent l’écart impossible à attribuer. -->
 
 ---
 
 # Erreur fréquente 1
 
-Confondre une relation locale avec une garantie globale.
+> « Mémoire de taille fixe = contexte infini. »
 
-**Question apprenant — Erreur fréquente 1 :** nommez l’entrée, la transformation, l’état conservé et la sortie. Quelle flèche doit être vérifiée en premier ?
+La taille de S est constante, donc sa capacité informationnelle l’est aussi : au-delà, les écritures se superposent au lieu de s’ajouter proprement. La trace le montre dès la troisième écriture, où [2,3] et [9,9] fusionnent en [11,12]. Un contexte long n’est pas un contexte conservé : S accepte toujours d’écrire, même quand il ne peut plus distinguer.
 
-<!-- Notes formateur: Un vecteur est une liste ordonnée; une matrice organise lignes et colonnes. Les dimensions imposent quelles multiplications sont valides. Demander le contre-exemple minimal. -->
+<!-- Notes formateur: Faire produire le contre-exemple minimal par le groupe avant de donner la correction. -->
 
 ---
 
 # Erreur fréquente 2
 
-Réciter une formule sans vérifier les formes ni les hypothèses.
+> « La lecture qᵀS rend la valeur qui a été écrite. »
 
-**Prédiction — Erreur fréquente 2 :** avant de modifier une variable, annoncez le sens du changement attendu, la mesure à relever et une condition qui invaliderait votre explication.
+Seulement si les clés sont orthogonales — c’est le cas des deux premières écritures, et c’est pour cela qu’elles se relisent exactement. Avec des clés proches ou réutilisées, la lecture rend une combinaison pondérée : c’est la définition même de l’interférence, pas un bug d’implémentation. La question utile n’est donc jamais « la valeur est-elle là ? » mais « les clés sont-elles assez séparées ? ».
 
-<!-- Notes formateur: Le produit scalaire résume l’alignement de deux vecteurs en un nombre. Il sert à comparer une requête et une clé. Faire annoter chaque symbole avant le calcul. -->
+<!-- Notes formateur: Faire produire le contre-exemple minimal par le groupe avant de donner la correction. -->
 
 ---
 
 # Frontière de validité
 
 Mémoire fixe ne signifie ni mémoire parfaite ni contexte infini : capacité et interférence restent bornées.
-
-**Comparaison — Frontière de validité :** choisissez une référence plus simple, gardez la même entrée et définissez la métrique ainsi que le seuil qui décideront entre les deux options.
 
 <!-- Notes formateur: La limite n’est pas une note de bas de page : elle définit les cas où le mécanisme ne suffit plus. -->
 
@@ -176,8 +240,6 @@ Mémoire fixe ne signifie ni mémoire parfaite ni contexte infini : capacité et
 # Statut de preuve
 
 Mécanismes établis; les simplifications numériques sont pédagogiques.
-
-**Frontière — Statut de preuve :** écrivez une affirmation défendable, son niveau de preuve actuel et la prochaine observation susceptible de changer votre verdict.
 
 <!-- Notes formateur: Séparer mécanisme vérifiable, choix d’implémentation rapporté et résultat expérimental. La précision de la preuve doit suivre celle de l’affirmation. -->
 
@@ -189,8 +251,6 @@ Mécanismes établis; les simplifications numériques sont pédagogiques.
 - Vaswani et al., Attention Is All You Need (2017).
 - Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.
 
-**Question apprenant — Sources à vérifier :** nommez l’entrée, la transformation, l’état conservé et la sortie. Quelle flèche doit être vérifiée en premier ?
-
 <!-- Notes formateur: Attribuer chaque choix de produit au dossier fourni et conserver le statut rapporté tant qu’aucune source primaire indépendante ne le confirme. -->
 
 ---
@@ -198,8 +258,6 @@ Mécanismes établis; les simplifications numériques sont pédagogiques.
 # Défi de transfert
 
 Changer une hypothèse. Comparer une référence. Définir une métrique et un seuil de retour arrière.
-
-**Prédiction — Défi de transfert :** avant de modifier une variable, annoncez le sens du changement attendu, la mesure à relever et une condition qui invaliderait votre explication.
 
 <!-- Notes formateur: La taille de S dépend des dimensions choisies, pas directement de la longueur de séquence. Cette compression échange une trace exacte contre un résumé superposé. Des clés proches écrivent dans des directions similaires. Leurs valeurs se mélangent; une lecture peut récupérer une combinaison indésirable. -->
 
@@ -214,8 +272,6 @@ Changer une hypothèse. Comparer une référence. Définir une métrique et un s
 - Mémoire fixe
 - Interférence
 
-**Comparaison — Synthèse :** choisissez une référence plus simple, gardez la même entrée et définissez la métrique ainsi que le seuil qui décideront entre les deux options.
-
 <!-- Notes formateur: Faire reconstruire la chaîne sans regarder les slides. Réouvrir uniquement le premier point de rupture. -->
 
 ---
@@ -223,7 +279,5 @@ Changer une hypothèse. Comparer une référence. Définir une métrique et un s
 # Ticket de sortie
 
 **Mécanisme · trace · observation · frontière · preuve · prochaine expérience**
-
-**Frontière — Ticket de sortie :** écrivez une affirmation défendable, son niveau de preuve actuel et la prochaine observation susceptible de changer votre verdict.
 
 <!-- Notes formateur: Six lignes maximum. Comparer à la prédiction initiale et nommer ce qui a réellement changé. Citer une trace conservée qui permet à un pair de vérifier la conclusion. -->
