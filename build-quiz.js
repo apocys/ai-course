@@ -31,6 +31,7 @@ const md = new MarkdownIt({ html: true, linkify: true, typographer: true, breaks
  *
  * Recognises:
  *   **Réponse : B.**       (inline, after question block)
+ *   **Answer: B.**         (English course edition)
  *   **✅ Réponse : B.**    (inline variant)
  *   | 1 | **B** | ...      (corrigé table row)
  *   | 1 | B | ...          (corrigé table row, no bold)
@@ -47,19 +48,22 @@ function extractAnswerKey(src) {
   }
 
   // --- Strategy 2: inline answer lines ---
-  // Match lines like  **Réponse : B.**  or  **✅ Réponse : B.**
+  // Match lines like  **Réponse : B.**  or  **✅ Réponse : B.**  or  **Answer: B.**
   // We associate each with the most recent ### Question N / ### QN / **QN.** heading.
   const lines = src.split('\n');
   let currentQ = null;
   for (const line of lines) {
     // Detect question heading: ### Question 3  or  ### Q3.  or  ### Q3 —
-    const qMatch = line.match(/^###\s+(?:Question\s+)?Q?(\d+)/i);
+    // h2 (##) is accepted too; some quizzes use it and were parsed as zero
+    // questions, silently yielding no answers at all.
+    const qMatch = line.match(/^###?\s+(?:Question\s+)?Q?(\d+)/i);
     if (qMatch) { currentQ = parseInt(qMatch[1], 10); continue; }
     // Detect bold-number question heading: **Q1.** or **1. question**
     const boldQMatch = line.match(/^\*\*Q?(\d+)\.\*{0,2}\s+/);
     if (boldQMatch) { currentQ = parseInt(boldQMatch[1], 10); continue; }
-    // Detect answer line (singular or plural "Réponse(s)")
-    const aMatch = line.match(/\*{0,2}(?:✅\s*)?[Rr]éponses?\s*:\s*\*{0,2}\s*([A-E])/);
+    // Detect answer line. The English course edition writes "Answer: B." — a
+    // French-only pattern silently yielded ZERO answers for every EN quiz.
+    const aMatch = line.match(/\*{0,2}(?:✅\s*)?(?:[Rr]éponses?|[Aa]nswers?)\s*:\s*\*{0,2}\s*([A-E])\b/);
     if (aMatch && currentQ != null) {
       answers.set(currentQ, aMatch[1].toUpperCase());
     }
@@ -68,30 +72,49 @@ function extractAnswerKey(src) {
   // --- Strategy 3: quick-correction grid table ---
   // | Q1 | Q2 | Q3 | ... |
   // | B  | C  | B  | ... |
-  const gridHeaderRe = /^\|[\s]*Q1[\s]*\|/m;
+  // Answers are mapped to the question numbers named in the HEADER row, not to
+  // cell position. Position-indexing (idx + 1) broke two real cases: a grid
+  // starting at Q5 produced nothing, and a leading label cell ("Réponse | A |
+  // B") shifted every answer onto the wrong question.
+  const gridHeaderRe = /^\|[^|]*\bQ\d+\b/m;
   if (gridHeaderRe.test(src)) {
     const gridLines = src.split('\n');
     for (let i = 0; i < gridLines.length - 1; i++) {
-      if (/^\|[\s]*Q1[\s]*\|/.test(gridLines[i])) {
-        // skip separator line (|---|---|...)
-        let dataLine = gridLines[i + 1];
-        if (/^\|[\s]*-/.test(dataLine)) dataLine = gridLines[i + 2];
-        if (dataLine) {
-          const cells = dataLine.split('|').map(c => c.trim()).filter(Boolean);
-          cells.forEach((c, idx) => {
-            const letter = c.replace(/\*/g, '').trim().toUpperCase();
-            if (/^[A-E]$/.test(letter)) {
-              answers.set(idx + 1, letter);
-            }
-          });
-        }
+      const headerCells = gridLines[i].split('|').map((c) => c.trim());
+      const qNums = headerCells.map((c) => {
+        const hit = c.match(/^\**\s*Q(\d+)\s*\**$/i);
+        return hit ? parseInt(hit[1], 10) : null;
+      });
+      if (!qNums.some((n) => n !== null)) continue;
+
+      let dataLine = gridLines[i + 1];
+      if (dataLine && /^\|[\s]*-/.test(dataLine)) dataLine = gridLines[i + 2];
+      if (!dataLine) continue;
+
+      const dataCells = dataLine.split('|').map((c) => c.trim());
+      for (let c = 0; c < Math.min(qNums.length, dataCells.length); c++) {
+        const qn = qNums[c];
+        if (qn === null) continue;
+        const letter = dataCells[c].replace(/\*/g, '').trim().toUpperCase();
+        if (/^[A-E]$/.test(letter)) answers.set(qn, letter);
       }
     }
   }
 
   // --- Strategy 4: corrigé lines like **1 — B.** or **1. B** or **Q1 → B.** ---
   // Matches: **1 — B.**  **1. B**  **Q1 → B.**  **Q1 — B.**
-  const corrigeLineRe = /^\*\*Q?(\d+)[\s.—→-]+([A-E])\.?\*{0,2}/gm;
+  // Also handles multi-answer keys (**7 — A, B and C.**), recording the first
+  // letter, and keys glued directly to the end of the previous paragraph with
+  // no separating whitespace ("...zero benefit.**10 — B.**"), which occurs in
+  // the real course files. The preceding character must not be a word char or
+  // '*', so bold runs inside prose are not mistaken for answer keys.
+  // The letter must be a STANDALONE answer token, i.e. the bold run ends right
+  // after it (**1. B**) or it is followed by punctuation/dash before prose.
+  // Without that anchor this also matched ordinary question headings whose text
+  // happens to start with a capital A–E word — "**9. An AI obtains 99.9%...**"
+  // was read as "Q9 = A", silently overwriting the real answer.
+  const corrigeLineRe =
+    /(?<![\w*])\*\*Q?(\d+)[\s.—→-]+([A-E])(?:\s*,\s*[A-E])*(?:\s+(?:and|et)\s+[A-E])?(?:\.\s*)?\*\*/gm;
   while ((m = corrigeLineRe.exec(src)) !== null) {
     const num = parseInt(m[1], 10);
     if (!answers.has(num)) answers.set(num, m[2].toUpperCase());
@@ -115,6 +138,19 @@ function extractAnswerKey(src) {
         }
       }
     }
+  }
+
+  // --- Strategy 6: answer carried on the heading line itself ---
+  // Real formats in the EN course edition:
+  //   ### Question 10 → **B**
+  //   ### Q1 — Answer: C
+  //   ### Question 3 - Réponse : B
+  // These sit in a "Corrected with explanations" section and were invisible to
+  // every other strategy, leaving whole sessions with no answers at all.
+  const headingAnswerRe =
+    /^###\s+(?:Question\s+)?Q?(\d+)\s*[—–\-→:]+\s*(?:(?:[Rr]éponses?|[Aa]nswers?)\s*:\s*)?\*{0,2}([A-E])\*{0,2}\s*$/gm;
+  while ((m = headingAnswerRe.exec(src)) !== null) {
+    answers.set(parseInt(m[1], 10), m[2].toUpperCase());
   }
 
   return answers;
@@ -194,9 +230,13 @@ function buildQuizHtml(src, answers) {
 
     // Detect question heading:
     //   ### Question 3  or  ### Q3. — ...
+    //   ## Question 3   (h2 is accepted too: an h2-only quiz previously
+    //                    produced zero question blocks and fell back to plain
+    //                    markdown, which renders the answer key VISIBLE to the
+    //                    learner before they answer)
     //   **1. Question text**  (bold-number style used in some beginner quizzes)
     //   **Q10.** Question text
-    let qMatch = line.match(/^###\s+((?:Question\s+)?Q?(\d+).*)/i);
+    let qMatch = line.match(/^###?\s+((?:Question\s+)?Q?(\d+).*)/i);
     if (!qMatch) {
       // Bold-number heading: **1. Question text**  or  **Q10.** Question text
       const boldQ = line.match(/^\*\*Q?(\d+)\.\*{0,2}\s+(.+?)\s*$/);
