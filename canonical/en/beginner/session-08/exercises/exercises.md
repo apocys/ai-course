@@ -57,7 +57,8 @@ To understand the **Idea → Prompt → Criticism → Iteration** loop, we play 
 - The first result is rarely the right one: **iteration is part of the job**.
 - Useful criticism is specific (“the sky should be stormy”) and not vague (“it’s ugly”).
 
----## Exercise 3 — The studio project: the client’s order 🎬
+---
+## Exercise 3 — The studio project: the client’s order 🎬
 **Duration: 25 min · In teams of 3-4 · Feedback: 1 min per team**
 
 ### The idea

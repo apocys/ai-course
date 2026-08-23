@@ -112,7 +112,8 @@ Which statement about token counting is correct?
 
 **Answer: C.** Tokenizers differ between families and publishers — reusing a tiktoken count (OpenAI) for Claude is a classic mistake. The metering endpoint is separate from generation and allows you to validate the context window and estimate the cost **before** paying for a call. D describes *a posteriori* counting, which exists but is not the only one.
 
----### Q9 — Streaming SSE
+---
+### Q9 — Streaming SSE
 
 In an SSE flow (SSE = Server-Sent Events), in which event does the client find the final `stop_reason` and the final count of output tokens?
 

@@ -61,7 +61,8 @@
 
 **Answer: B.** This is THE discriminating criterion: *model-controlled* / *application-controlled* / *user-controlled*. D is the attractive trap: read/write is a frequent correlation, not the criterion — a search triggered by the model is a Tool even though it is reading.
 
----**Q6.** The agent must be able to search for a customer by name in the CRM when the conversation requires it, on their own initiative. What primitive?
+---
+**Q6.** The agent must be able to search for a customer by name in the CRM when the conversation requires it, on their own initiative. What primitive?
 
 - A. Resource, because it is a read-only operation
 - B. Prompt, because the search starts from a user request
