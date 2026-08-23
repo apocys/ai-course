@@ -54,9 +54,11 @@ function extractAnswerKey(src) {
   let currentQ = null;
   for (const line of lines) {
     // Detect question heading: ### Question 3  or  ### Q3.  or  ### Q3 —
-    // h2 (##) is accepted too; some quizzes use it and were parsed as zero
-    // questions, silently yielding no answers at all.
-    const qMatch = line.match(/^###?\s+(?:Question\s+)?Q?(\d+)/i);
+    // h2 is accepted only when it names a question explicitly ("## Question 3",
+    // "## Q3"); a bare "## Domain 2 — ..." section header must not be read as
+    // question 2.
+    const qMatch = line.match(/^###\s+(?:Question\s+)?Q?(\d+)/i)
+      || line.match(/^##\s+(?:Question\s+|Q)(\d+)\b/i);
     if (qMatch) { currentQ = parseInt(qMatch[1], 10); continue; }
     // Detect bold-number question heading: **Q1.** or **1. question**
     const boldQMatch = line.match(/^\*\*Q?(\d+)\.\*{0,2}\s+/);
@@ -175,8 +177,18 @@ function buildQuizHtml(src, answers) {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
 
-    // Detect corrigé / grille section — stop collecting questions
-    if (/^#{1,3}\s.*(?:Corrigé|Grille|Score|🏆|Correction)/i.test(line)) {
+    // Detect corrigé / grille section — stop collecting questions.
+    // The trigger words must appear in a SECTION heading, not inside a question
+    // heading, and only near the start of the heading text. A real question
+    // ("### Q9 — The #1 tool selection lever ... most effective correction
+    // lever") contains the word "correction" in its body and silently ended the
+    // quiz at Q8, dropping 22 of 30 questions from the rendered output.
+    const corrigeHeading = line.match(/^#{1,3}\s+(.*)$/);
+    const isQuestionHeading = corrigeHeading
+      && /^(?:Question\s+|Q)\d+\b/i.test(corrigeHeading[1].trim());
+    if (corrigeHeading && !isQuestionHeading
+        && /^[^A-Za-z0-9]{0,4}(?:Corrigé|Grille|Score|🏆|Correction|Quick correction)/i
+          .test(corrigeHeading[1].trim())) {
       inCorrige = true;
       if (current) { questionBlocks.push(current); current = null; }
       continue;
@@ -236,7 +248,11 @@ function buildQuizHtml(src, answers) {
     //                    learner before they answer)
     //   **1. Question text**  (bold-number style used in some beginner quizzes)
     //   **Q10.** Question text
-    let qMatch = line.match(/^###?\s+((?:Question\s+)?Q?(\d+).*)/i);
+    // h2 must say "Question N"/"QN" explicitly. A bare "## Domain 2 — ..."
+    // section header must NOT be read as question 2: doing so truncated a real
+    // 30-question quiz at Q8, dropping 22 questions from the output.
+    let qMatch = line.match(/^###\s+((?:Question\s+)?Q?(\d+).*)/i)
+      || line.match(/^##\s+((?:Question\s+|Q)(\d+)\b.*)/i);
     if (!qMatch) {
       // Bold-number heading: **1. Question text**  or  **Q10.** Question text
       const boldQ = line.match(/^\*\*Q?(\d+)\.\*{0,2}\s+(.+?)\s*$/);
