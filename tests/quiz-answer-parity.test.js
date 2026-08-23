@@ -332,3 +332,36 @@ test('raw </div> in an explanation cannot expose the answer early', () => {
   const depth = (seg.match(/<div\b/g) || []).length - (seg.match(/<\/div>/g) || []).length;
   assert.ok(depth > 0, 'answer text escaped the hidden container and is visible early');
 });
+
+test('canonical/en quiz HTML answers match their markdown answer keys', () => {
+  // canonical/en/**/quiz.html has no builder — build-quiz.js only walks the
+  // top-level French levels. These artifacts are committed by hand, so a wrong
+  // answer there is frozen and reaches learners until someone notices.
+  // beginner/session-02 Q1 and Q8 shipped "D" while both the English and the
+  // French answer keys say "B".
+  const { extractAnswerKey: extract } = loadBuildQuizHtml();
+  const files = execSync(
+    `find ${path.join(ROOT, 'canonical/en')} -name "quiz.md"`,
+  ).toString().trim().split('\n').filter(Boolean);
+
+  const mismatches = [];
+  for (const file of files) {
+    const htmlPath = file.replace(/\.md$/, '.html');
+    if (!fs.existsSync(htmlPath)) continue;
+    const truth = extract(fs.readFileSync(file, 'utf8'));
+    const html = fs.readFileSync(htmlPath, 'utf8');
+    const shipped = new Map(
+      [...html.matchAll(/data-q="(\d+)"[^>]*data-answer="([A-E]?)"/g)]
+        .map((m) => [parseInt(m[1], 10), m[2]]),
+    );
+    for (const [q, letter] of truth) {
+      const actual = shipped.get(q);
+      if (actual === undefined) continue;
+      if (actual !== letter) {
+        mismatches.push(`${path.relative(ROOT, htmlPath)} Q${q}: shipped ${actual || 'EMPTY'}, key says ${letter}`);
+      }
+    }
+  }
+
+  assert.deepEqual(mismatches, [], `stale answers in canonical/en:\n  ${mismatches.join('\n  ')}`);
+});

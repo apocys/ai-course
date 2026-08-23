@@ -138,7 +138,8 @@ Non-interactive nightly reprocessing of 80,000 files sharing a system prompt of 
 
 **Answer: C.** The two levers are cumulative: −50% batch on the whole, plus the cache discount on the common prefix — this is the “batch + cache” pattern of maximum optimization for the non-interactive mass. A is false (the cache can be used in batches ⚠ — check the current doc for the details). B leaves money on the table: out of 80,000 requests, the shared prefix weighs heavily. D reverses reality: the batch is cheaper precisely because it gives up real time.
 
----## Quick correction grid
+---
+## Quick correction grid
 
 | Q | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|----|
