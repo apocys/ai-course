@@ -41,10 +41,27 @@ function extractAnswerKey(src) {
 
   // --- Strategy 1: corrigé table ---
   // Match rows like  | 1 | **B** |  or  | Q1 | **B** |  or  | Question 1 | B | ... |
-  const tableRowRe = /^\|\s*(?:Q(?:uestion)?\s*)?(\d+)\s*\|\s*\*{0,2}([A-E])\*{0,2}\s*\|/gm;
+  // Only inside a table whose header actually announces an answer key. Any
+  // two-column content table starting "| 1 | A |" (a ranking, a glossary, a
+  // worked example) was otherwise read as the answer key, and because later
+  // strategies refuse to overwrite an existing entry, that false answer then
+  // blocked the real corrigé — the learner is marked wrong for the right choice.
+  const srcLines = src.split('\n');
   let m;
-  while ((m = tableRowRe.exec(src)) !== null) {
-    answers.set(parseInt(m[1], 10), m[2].toUpperCase());
+  const answerTableHeader =
+    /répons|answer|corrig|solution|bonne\s*r|correct/i;
+  let inAnswerTable = false;
+  for (let i = 0; i < srcLines.length; i++) {
+    const line = srcLines[i];
+    if (!line.trim().startsWith('|')) { inAnswerTable = false; continue; }
+    // Separator row (|---|-----|) keeps the current table state.
+    if (/^\|[\s:|-]+\|?\s*$/.test(line)) continue;
+    const row = line.match(/^\|\s*(?:Q(?:uestion)?\s*)?(\d+)\s*\|\s*\*{0,2}([A-E])\*{0,2}\s*\|/);
+    // A header row announces an answer key. Test this BEFORE treating the line
+    // as data, but a numbered data row is never a header.
+    if (!row && answerTableHeader.test(line)) { inAnswerTable = true; continue; }
+    if (!inAnswerTable) continue;
+    if (row) answers.set(parseInt(row[1], 10), row[2].toUpperCase());
   }
 
   // --- Strategy 2: inline answer lines ---
@@ -98,7 +115,10 @@ function extractAnswerKey(src) {
         const qn = qNums[c];
         if (qn === null) continue;
         const letter = dataCells[c].replace(/\*/g, '').trim().toUpperCase();
-        if (/^[A-E]$/.test(letter)) answers.set(qn, letter);
+        // Do not clobber an answer already found next to its own question.
+        // The grid is a summary; an inline "**Réponse : B.**" is authoritative,
+        // and a stale or mis-aligned grid row used to silently overwrite it.
+        if (/^[A-E]$/.test(letter) && !answers.has(qn)) answers.set(qn, letter);
       }
     }
   }
@@ -130,8 +150,11 @@ function extractAnswerKey(src) {
       const qh = lines[i].match(/^###\s+(?:Question\s+)?Q?(\d+)/i);
       if (qh) { qNum = parseInt(qh[1], 10); continue; }
       if (qNum && /<details>/.test(lines[i])) {
-        // Look in the next few lines for **X.**
-        for (let j = i + 1; j < Math.min(i + 5, lines.length); j++) {
+        // Scan to the END of the <details> block, not a fixed 4-line window.
+        // A short preamble before the bold letter pushed the answer out of the
+        // old window and the question silently ended up with no answer at all.
+        for (let j = i + 1; j < lines.length; j++) {
+          if (/<\/details>/.test(lines[j])) break;
           const dm = lines[j].match(/^\*\*([A-E])\.?\*\*/);
           if (dm) {
             if (!answers.has(qNum)) answers.set(qNum, dm[1].toUpperCase());
@@ -326,8 +349,18 @@ function buildQuizHtml(src, answers) {
   for (const q of questionBlocks) {
     const correctLetter = answers.get(q.num);
     const bodyRendered = md.render(q.bodyLines.join('\n'));
+    // The explanation lives inside a display:none container that JS reveals
+    // only after the learner answers. MarkdownIt runs with html:true, so a raw
+    // </div> in the source closed .quiz-explanation and pushed the answer text
+    // OUTSIDE the hidden container, exposing it before the learner responded.
+    // Neutralise structural closers here; inline markup and <details> blocks,
+    // which the course legitimately uses, still render.
+    const explanationSafe = q.explanationLines
+      .join('\n')
+      .replace(/<\/\s*(div|section|main|article|aside|body|html|form)\s*>/gi,
+        (t) => escHtml(t));
     const explanationRendered = q.explanationLines.length
-      ? md.render(q.explanationLines.join('\n'))
+      ? md.render(explanationSafe)
       : (correctLetter ? `<p><strong>Réponse : ${correctLetter}</strong></p>` : '');
     // Question titles are Markdown in the source. Render emphasis/code instead of
     // leaking raw ** or backticks into the learner-facing heading. Some legacy

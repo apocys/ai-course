@@ -233,3 +233,102 @@ test('every question in every shipped quiz renders into the HTML', () => {
 
   assert.deepEqual(dropped, [], `questions missing from rendered HTML:\n  ${dropped.join('\n  ')}`);
 });
+
+/* --- Regression: latent defects closed after the second review pass --- */
+
+test('an ordinary content table is not mistaken for the answer key', () => {
+  // "| 1 | A | Exemple |" under a non-answer header was read as "Q1 = A",
+  // and later strategies refuse to overwrite, so the real corrigé (B) was
+  // blocked and the learner was marked wrong for choosing B.
+  const md = [
+    '### Question 1',
+    'Which group is correct?',
+    '',
+    '| Rang | Groupe | Note |',
+    '| --- | --- | --- |',
+    '| 1 | A | Exemple de donnée |',
+    '',
+    '- A) Group A',
+    '- B) Group B',
+    '',
+    '## Corrigé',
+    '**1 — B.** Group B is correct.',
+  ].join('\n');
+
+  assert.equal(extractAnswerKey(md).get(1), 'B');
+});
+
+test('a real answer-key table is still parsed', () => {
+  const md = [
+    '| Q | Réponse | Explication |',
+    '|---|---------|-------------|',
+    '| 1 | **C** | because |',
+    '| 2 | **B** | because |',
+  ].join('\n');
+  const answers = extractAnswerKey(md);
+
+  assert.equal(answers.get(1), 'C');
+  assert.equal(answers.get(2), 'B');
+});
+
+test('a summary grid does not overwrite an inline answer', () => {
+  // The inline answer sits with its question and is authoritative; a stale or
+  // mis-aligned summary grid used to silently replace it.
+  const md = [
+    '### Question 1',
+    '- A) x',
+    '- B) y',
+    '',
+    '**Réponse : B.**',
+    '',
+    '| Q1 |',
+    '|----|',
+    '| A  |',
+  ].join('\n');
+
+  assert.equal(extractAnswerKey(md).get(1), 'B');
+});
+
+test('a <details> answer beyond the old 4-line window is found', () => {
+  const md = [
+    '### Question 1',
+    '- A) x',
+    '- B) y',
+    '',
+    '<details>',
+    '<summary>Réponse</summary>',
+    '',
+    'Some preamble line one.',
+    'Some preamble line two.',
+    '',
+    '**B.** because reasons.',
+    '</details>',
+  ].join('\n');
+
+  assert.equal(extractAnswerKey(md).get(1), 'B');
+});
+
+test('raw </div> in an explanation cannot expose the answer early', () => {
+  const { buildQuizHtml, extractAnswerKey: extract } = loadBuildQuizHtml();
+  const md = [
+    '### Question 1 — Pick one',
+    '- A) Wrong',
+    '- B) Right',
+    '',
+    '**Réponse : B.**',
+    '</div>',
+    '<p id="LEAKED">Réponse correcte : B</p>',
+  ].join('\n');
+
+  const html = buildQuizHtml(md, extract(md));
+  const leakIdx = html.indexOf('LEAKED');
+  assert.notEqual(leakIdx, -1, 'test input should still render');
+
+  // The leaked paragraph must remain INSIDE the hidden explanation container.
+  const before = html.slice(0, leakIdx);
+  const lastOpen = before.lastIndexOf('<div class="quiz-explanation"');
+  assert.notEqual(lastOpen, -1, 'explanation container should exist');
+  const seg = before.slice(lastOpen);
+  const depth = (seg.match(/<div\b/g) || []).length - (seg.match(/<\/div>/g) || []).length;
+  assert.ok(depth > 0, 'answer text escaped the hidden container and is visible early');
+});
