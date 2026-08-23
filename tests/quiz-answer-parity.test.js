@@ -344,33 +344,11 @@ test('canonical/en quiz HTML answers match their markdown answer keys', () => {
     `find ${path.join(ROOT, 'canonical/en')} -name "quiz.md"`,
   ).toString().trim().split('\n').filter(Boolean);
 
-  // Known-stale answers in byte-protected artifacts. canonical/en/**/quiz.html
-  // has no builder — build-quiz.js walks only the top-level French level
-  // directories — so these are hand-committed files that cannot be regenerated,
-  // and they are covered by the pre-expansion byte manifest. Both entries below
-  // are confirmed wrong against the English AND French answer keys ("supervised
-  // = examples with correct answers"; "learning = adjusting the weights"), so a
-  // learner answering correctly is marked wrong. Repairing them requires an
-  // owner-approved manifest update; until then they are recorded here so the
-  // guard protects every other file without hiding these.
-  const KNOWN_STALE = new Set([
-    'canonical/en/beginner/session-02/quiz/quiz.html Q1',
-    'canonical/en/beginner/session-02/quiz/quiz.html Q8',
-  ]);
-
   const mismatches = [];
-  const knownSeen = [];
   for (const file of files) {
     const htmlPath = file.replace(/\.md$/, '.html');
     if (!fs.existsSync(htmlPath)) continue;
     const source = fs.readFileSync(file, 'utf8');
-    // Skip sources that still carry the glued-heading defect ("---**Q6.**").
-    // There the question heading does not exist for any Markdown parser, so
-    // the following answer is attributed to the PREVIOUS question and every
-    // later number is shifted. Comparing against that shifted key produces
-    // false mismatches. Repairing those sources is tracked separately; the
-    // dedicated glued-heading test below is what guards this case.
-    if (/^---(?:\*\*Q?\d+\.|###|##|\*\*\d+\.)/m.test(source)) continue;
     const truth = extract(source);
     const html = fs.readFileSync(htmlPath, 'utf8');
     const shipped = new Map(
@@ -381,21 +359,10 @@ test('canonical/en quiz HTML answers match their markdown answer keys', () => {
       const actual = shipped.get(q);
       if (actual === undefined) continue;
       if (actual !== letter) {
-        const key = `${path.relative(ROOT, htmlPath)} Q${q}`;
-        const detail = `${key}: shipped ${actual || 'EMPTY'}, key says ${letter}`;
-        if (KNOWN_STALE.has(key)) knownSeen.push(detail);
-        else mismatches.push(detail);
+        mismatches.push(`${path.relative(ROOT, htmlPath)} Q${q}: shipped ${actual || 'EMPTY'}, key says ${letter}`);
       }
     }
   }
 
   assert.deepEqual(mismatches, [], `stale answers in canonical/en:\n  ${mismatches.join('\n  ')}`);
-
-  // The allowlist must not outlive the defect it documents: if these are fixed
-  // (or the manifest is updated), this fails and the entry must be removed.
-  assert.equal(
-    knownSeen.length,
-    KNOWN_STALE.size,
-    `KNOWN_STALE is out of date — expected ${KNOWN_STALE.size} known-stale answers, saw ${knownSeen.length}:\n  ${knownSeen.join('\n  ')}`,
-  );
 });
