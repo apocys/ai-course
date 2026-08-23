@@ -2,11 +2,12 @@
 
 ## Verified inventory
 
-- Canonical course: **30 sessions × 5 supports = 150 supports per locale**
-- English translated Markdown: **150 sources**
+- Canonical course: **43 sessions × 5 supports = 215 supports per locale**
+- English translated Markdown: **215 sources**
 - Systems path: **exactly 3 sessions × 5 supports = 15 supports per locale**
-- Interactives: **4 dependency-free HTML tools**
-- Immutable French baseline: **300 files checked by SHA-256**
+- Interactives: **12 dependency-free HTML tools**
+- Protected pre-expansion baseline: **634 files checked by SHA-256 in the expansion test**
+- Reviewed French baseline: **300 files checked by SHA-256**
 
 ## Gate
 
@@ -18,6 +19,7 @@
 ## Honest boundary
 
 - The English corpus is a checked-in machine translation and is not release-approved copy.
+- The 13-session expansion has structural and browser gates only; human editorial and technical sign-off remain required before production activation.
 - Structural, locale, route, disclosure, dependency, and immutable-byte gates are automated. Technical statements have not received a full independent fact-check.
 - Interactive outputs are transparent approximations, not tokenizer, benchmark, capacity, cost, latency, or quality guarantees.
 

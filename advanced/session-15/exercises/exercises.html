@@ -1,0 +1,160 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercices corrigés — Chunking, causalité et préfill parallèle</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 15</span><div class="kind">Exercices corrigés — Chunking, causalité et préfill parallèle</div></div><div class="toolbar"><a class="back" href="/fr/">← Retour au programme</a><a class="back" href="/en/advanced/session-15/exercises/exercises.html" hreflang="en">English</a><a class="src" href="/fr/advanced/session-15/exercises/exercises.md">Source .md</a></div><main class="content"><h1>Exercices corrigés — Chunking, causalité et préfill parallèle</h1>
+<p><strong>Consigne générale:</strong> chaque réponse doit montrer les données, la transformation, le résultat, une vérification et une limite. Un nombre seul ou une définition recopiée ne suffit pas.</p>
+<blockquote>
+<p><strong>Données de départ:</strong> Pour 8 tokens en chunks de 4, le premier calcule un triangle 4×4 puis transmet S₄. Le second reçoit S₄, calcule son triangle local et produit S₈. Aucun token du premier bloc ne peut lire le second.</p>
+<p><strong>Frontière à conserver:</strong> Le chunking améliore l’exécution ; il ne change pas automatiquement la capacité informationnelle de l’état.</p>
+</blockquote>
+<h2>Exercice 1 — Trace calculée — Préfill et décodage</h2>
+<p>Reproduisez puis commentez la chaîne <code>input → state → output</code>. Passez de 8 à 10 tokens avec des chunks de taille 4. Dessinez les chunks, les masques causaux locaux et les états transmis entre chunks.</p>
+<p><strong>Livrable:</strong> un tableau données → opération → résultat → interprétation, plus deux phrases sur la valeur modifiée.</p>
+<details><summary>Solution guidée</summary>
+<p>Pour 8 tokens en chunks de 4, le premier calcule un triangle 4×4 puis transmet S₄. Le second reçoit S₄, calcule son triangle local et produit S₈. Aucun token du premier bloc ne peut lire le second.</p>
+<p><strong>Variante résolue:</strong> Les chunks ont les tailles [4,4,2]. Les deux premiers utilisent des triangles 4×4; le dernier un triangle 2×2. L’état de fin S₄ puis S₈ traverse les frontières; aucune position ne peut lire un token futur.</p>
+<p>Deux phases, deux régimes : le préfill voit tous les tokens du prompt en même temps (travail massivement parallélisable) ; le décodage n’ajoute qu’un token par pas (travail intrinsèquement séquentiel). Même mécanisme, profils d’exécution opposés. Le diagnostic précis : la DÉPENDANCE est séquentielle (chaque S_t dépend de S_{t−1}), mais la majorité du CALCUL par token — produits q·k locaux, écritures k vᵀ — ne l’est pas. La récurrence naïve sérialise tout parce qu’elle ne sépare pas les deux. La vérification minimale consiste à contrôler les dimensions, le signe et l’ordre de grandeur. Si la variation obtenue contredit la prédiction, localiser la première opération qui change de sens au lieu de corriger seulement la dernière ligne.</p>
+</details>
+<h3>Barème Exercice 1 — /10</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Données et formes explicites</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Calcul traçable</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Prédiction avant variation</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Interprétation et vérification</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Limite nommée</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<h2>Exercice 2 — Diagnostic d’une explication séduisante — Découper en chunks</h2>
+<p>Un collègue affirme: « Découper en chunks prouve que le système sera exact, rapide et stable dans tous les contextes. »</p>
+<ol>
+<li>Séparez mécanisme, hypothèse, observation et conclusion.</li>
+<li>Citez deux éléments corrects de la leçon et deux extrapolations non justifiées.</li>
+<li>Proposez une expérience bornée avec variable contrôlée, métrique et seuil d’arrêt.</li>
+<li>Réécrivez l’affirmation en une phrase défendable.</li>
+</ol>
+<details><summary>Solution argumentée</summary>
+<p>Un chunk de C tokens calcule d’un coup ses interactions internes autorisées (matrice C×C triangulaire) et lit le passé antérieur via l’état entrant : O = M·V + K·S_entrant. Sur la trace, le chunk 1 produit S₄, le chunk 2 le consomme — et o₅…o₈ sont exactement ceux de la récurrence. Une matrice triangulaire inférieure matérialise la règle « i ne lit que j ≤ i » : les cases au-dessus de la diagonale sont interdites par construction. Piège de lecture : un 0 sous la diagonale est un produit scalaire nul (autorisé) ; un « . » au-dessus est la causalité. Le chunking améliore l’exécution ; il ne change pas automatiquement la capacité informationnelle de l’état.</p>
+<p>L’affirmation mélange une relation locale et une garantie globale. Une version défendable décrit seulement le mécanisme observé, les conditions du test et la métrique relevée. Le test doit s’arrêter si les formes deviennent invalides, si la métrique se dégrade au-delà du seuil annoncé ou si une autre variable a changé.</p>
+</details>
+<h3>Barème Exercice 2 — /10</h3>
+<p>2 points par élément : séparation, ancrage dans la leçon, extrapolations, protocole, reformulation.</p>
+<h2>Exercice 3 — Décision d’architecture et transfert — État entrant et sortant</h2>
+<p>Vous devez reproduire le cas guidé « Pour 8 tokens en chunks de 4, le premier calcule un triangle 4×4 puis transmet S₄. Le second reçoit S₄, calcule son triangle local et produit S₈. Aucun token du premier bloc ne peut lire le second. » dans deux conditions. Option A utilise la chaîne complète jusqu’à « État entrant et sortant ». Option B est une référence transparente qui conserve « Préfill et décodage », calcule directement la sortie attendue et n’utilise pas le mécanisme de compression ou d’ajustement étudié. Construisez une fiche de décision comportant:</p>
+<ul>
+<li>la charge et la contrainte dominante;</li>
+<li>le mécanisme de chaque option, sans slogan;</li>
+<li>une prédiction qualité, mémoire ou latence;</li>
+<li>un cas où votre procédure préférée perd;</li>
+<li>un protocole A/B, métriques et seuil de retour arrière;</li>
+<li>un verdict borné : choisir, différer ou refuser.</li>
+</ul>
+<details><summary>Éléments d’une bonne solution</summary>
+<p>Par l’état : le chunk 1 émet S₄ = K₁ᵀV₁, un résumé de taille fixe ; le chunk 2 le lit par q_tᵀS₄ et ajoute ses termes locaux. Sur la trace : o₅ = [3,4] (hérité) + [0,1] (local) = [3,5]. Les frontières transportent l’ordre et la causalité, pas les tokens. C arbitre deux coûts opposés : transitions séquentielles en n/C contre mémoire temporaire en C². Doubler C divise les transitions par 2 et multiplie le triangle par 4 — l’optimum se trouve là où le triangle sature juste la mémoire rapide (SRAM). Mécanismes établis ; les simplifications numériques sont pédagogiques.</p>
+<p>Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.</p>
+</details>
+<h3>Barème Exercice 3 — /15</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cadrage et référence</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Chaînes causales comparées</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Protocole et métriques</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Seuil de retour arrière</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Verdict borné</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+<h2>Prolongement</h2>
+<p>Refaites l’exercice 3 en inversant la contrainte dominante. Si vous aviez optimisé la mémoire, imposez maintenant une qualité minimale stricte; si vous aviez optimisé la fidélité, imposez une enveloppe mémoire divisée par deux. Identifiez le premier point du verdict qui change et la preuve nécessaire.</p>
+<h2>Relecture avant remise</h2>
+<p>Relisez votre paquet comme si un autre groupe devait reproduire votre travail sans vous parler. Toutes les valeurs ou hypothèses de départ sont-elles présentes ? Les formes ou rôles sont-ils écrits avant les opérations ? La prédiction précède-t-elle réellement l’observation ? Le résultat est-il traduit en comportement plutôt que laissé comme nombre isolé ? Avez-vous testé une valeur limite et identifié une condition d’arrêt ? Le choix de procédure ou d’architecture conserve-t-il une référence mesurable et un seuil de retour arrière fixé avant le test ? Enfin, surlignez une phrase qui décrit ce qui est établi, une phrase qui reste une hypothèse et une mesure susceptible de changer votre verdict. Si l’un de ces éléments manque, le travail n’est pas reproductible.</p>
+<h2>Annexe de référence pour la correction</h2>
+<h2>Chapitre 10 — Découpage en blocs et préremplissage parallèle</h2>
+<h3>10.1 Pourquoi utiliser des blocs</h3>
+<p>But : combiner une règle de mémoire récurrente avec le calcul rapide d’un GPU. Traiter les jetons un par un est simple à décrire, mais utilise mal les nombreuses unités de calcul parallèles pendant la lecture du prompt, appelée préremplissage.</p>
+<p>Au lieu de transporter les courses article par article, place plusieurs articles dans une caisse et déplace la caisse.</p>
+<p><strong>Étape par étape</strong></p>
+<ul>
+<li>
+<p>Découper N jetons en blocs, par exemple 64 ou 128 dans une implémentation.</p>
+</li>
+<li>
+<p>À l’intérieur d’un bloc, organiser de nombreuses lectures et mises à jour sous forme de grandes opérations matricielles.</p>
+</li>
+<li>
+<p>Transmettre l’état final S d’un bloc au suivant.</p>
+</li>
+<li>
+<p>Préserver l’ordre causal : le jeton t ne doit pas utiliser les jetons futurs.</p>
+</li>
+</ul>
+<p><strong>Exemple détaillé :</strong> 12 jetons divisés en blocs de 4 donnent les blocs 1–4, 5–8 et 9–12. Le deuxième bloc reçoit l’état résumant les jetons 1–4. Ses quatre jetons peuvent effectuer une grande partie de leurs calculs ensemble, puis produire un état pour le troisième bloc.</p>
+<p><strong>Pourquoi c’est important :</strong> Le découpage ne change pas l’objectif d’apprentissage. Il réorganise des opérations équivalentes, ou soigneusement dérivées, afin que le matériel les exécute efficacement.</p>
+<p><strong>Vérification rapide :</strong> pourquoi ne pas choisir automatiquement un bloc gigantesque ? Réponse : les grands blocs augmentent le travail et le stockage temporaires ; la meilleure taille dépend du matériel et des noyaux de calcul.</p>
+<h3>10.2 Structure triangulaire causale</h3>
+<p>But : comprendre le masque triangulaire inférieur utilisé dans un bloc. Une matrice triangulaire inférieure contient des zéros au-dessus de sa diagonale principale.</p>
+<p>C’est une règle scolaire : chaque élève peut lire seulement les lignes précédentes, jamais les réponses écrites plus tard.</p>
+<p><strong>Étape par étape</strong></p>
+<ul>
+<li>
+<p>Pour quatre positions, les liens autorisés forment [[1,0,0,0],[1,1,0,0],[1,1,1,0],[1,1,1,1]].</p>
+</li>
+<li>
+<p>La ligne 3 peut utiliser les positions 1, 2 et 3.</p>
+</li>
+<li>
+<p>La ligne 1 peut utiliser uniquement la position 1.</p>
+</li>
+</ul>
+<p><strong>Exemple détaillé :</strong> Le triangle empêche la prédiction du prochain jeton de tricher pendant l’entraînement et le préremplissage.</p>
+<p><strong>Pourquoi c’est important :</strong> La causalité est une condition de correction, pas seulement un détail d’optimisation.</p>
+<p><strong>Vérification rapide :</strong> dans un bloc causal, le jeton 2 peut-il utiliser le jeton 4 ? Réponse : non.</p>
+<h2>Sources et frontière de preuve</h2>
+<ul>
+<li>Dossier de cours bilingue fourni par le propriétaire, chapitre 10.</li>
+<li>Katharopoulos et al., “Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention”, ICML (2020).</li>
+<li>Yang et al., “Gated Linear Attention Transformers with Hardware-Efficient Training” (chunkwise parallel form), ICML (2024).</li>
+<li>Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.</li>
+</ul>
+<blockquote>
+<p><strong>Portée:</strong> Mécanismes établis ; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.</p>
+</blockquote>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

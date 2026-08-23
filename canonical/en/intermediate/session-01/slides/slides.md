@@ -17,7 +17,7 @@
 
 **Visual:** ink background `#1A2230`, white title, teal subtitle. Discreet pattern of colored “tokens” (small rounded teal/copper rectangles) floating in the background — announces Demo 1.
 
-**Speaker Notes:** Welcome. A framing sentence: “In 2 hours, you will be able to explain to a colleague how a language model really works — without magic. »
+**Speaker Notes:** Welcome. A framing sentence: “In 2 hours, you will be able to explain to a colleague how a language model really works — without magic.”
 
 ---
 
@@ -31,7 +31,7 @@
 
 **Visual:** horizontal frieze of the 7 acquired, each block in light teal, numbered. Copper freehand pictogram next to the golden ruler.
 
-**Speaker Notes:** Show of Hands Poll: “Who uses an AI assistant every week? » — calibrates the examples. Announce the mid-term break.
+**Speaker Notes:** Show of Hands Poll: “Who uses an AI assistant every week?” — calibrates the examples. Announce the mid-term break.
 
 ---
 
@@ -43,7 +43,7 @@
 - Example: spam filter — “if the email contains FREE → spam”
 - Failure: “GR4TUIT” passes. Manual rules don't scale.
 
-**Visual:** if/then organization chart drawn in a “whiteboard” style, with an email “GR4TUIT!!! » which passes through the filter — copper cross on the filter.
+**Visual:** if/then organization chart drawn in a “whiteboard” style, with an email “GR4TUIT!!!” which passes through the filter — copper cross on the filter.
 
 **Speaker notes:** Insist: failure is not the intelligence of engineers, it is the combinatorics of reality. Each added rule creates exceptions.
 
@@ -76,7 +76,7 @@
 
 **Visual:** chain of wagons (words) read one by one; the first wagons fade into gray (oblivion).A copper stopwatch symbolizes slowness.
 
-**Speaker Notes:** Take 20 seconds on the wagon metaphor: when the RNN gets to word 50, word 3 is diluted. Ask the room: “How would you not forget anything?” » → natural transition.
+**Speaker Notes:** Take 20 seconds on the wagon metaphor: when the RNN gets to word 50, word 3 is diluted. Ask the room: “How would you not forget anything?” → natural transition.
 
 ---
 
@@ -119,7 +119,7 @@
 - Frequent words = 1 token · rare words = several fragments
 - Typical vocabulary: ~100,000 fragments ⚠
 
-**Visual:** the sentence “Artificial intelligence is transforming our jobs. » cut into rounded colored blocks (alternating teal/copper/ink on light backgrounds) — reproduce the rendering of Demo 1.
+**Visual:** the sentence “Artificial intelligence is transforming our jobs.” cut into rounded colored blocks (alternating teal/copper/ink on light backgrounds) — reproduce the rendering of Demo 1.
 
 **Speaker notes:** Immediately switch to the interactive page (Tokenizer tab) and type the sentence live. Live is better than slide.
 
@@ -141,7 +141,7 @@
 
 ## Slide 10 — The “strawberry” mystery 🍓
 **Duration: 4 mins****Content:**
-- Trick question: “How many “r”s in strawberry? » → frequent model errors
+- Trick question: “How many “r”s in strawberry?” → frequent model errors
 - The model sees: `[str][aw][berry]` — three **opaque** blocks, never the 10 letters
 - Same cause: reversing a word, spelling backwards, manipulating “REF-88472-XL-2024”
 
@@ -234,7 +234,7 @@
 
 **Visual:** diagram: question → point teal; documents → point cloud; copper proximity circle around the documents found. At the bottom, the word “lawyer” torn between 🥑 and ⚖️.
 
-**Speaker Notes:** The “advocate” point is the scripted transition to attention. Question to the room: “how to decide?” » → answer after the break. Announce: ☕ break 5 min.
+**Speaker Notes:** The “advocate” point is the scripted transition to attention. Question to the room: “how to decide?” → answer after the break. Announce: ☕ break 5 min.
 
 ---
 
@@ -271,8 +271,8 @@
 **Duration: 3 mins**
 
 **Content:**
-- “The trophy does not fit in the suitcase because **it** is too **big**. » → he = trophy
-- Change the ending: “…because **she** is too **small**.» → she = suitcase
+- “The trophy does not fit in the suitcase because **it** is too **big**.” → he = trophy
+- Change the ending: “…because **she** is too **small**.” → she = suitcase
 - Solve “he/she” = weigh ALL context — exactly what attention calculates
 - This is what pre-2017 architectures missed on long sentences
 
@@ -332,7 +332,7 @@
 
 **Content:**
 - **RLHF** = Reinforcement Learning from Human Feedback
-- Annotators compare pairs of answers: “which is the most useful/honest/safe?” »
+- Annotators compare pairs of answers: “which is the most useful/honest/safe?”
 - The model is adjusted towards the preferred answers
 - Transforms a **completion engine** into a **assistant**: tone, format, refusal of dangerous requests
 
@@ -356,7 +356,7 @@
 
 **Visual:** the table in full width, alternating light teal / white lines, “Analogy” column with pictograms (🎓 / 🎩 / 💼).
 
-**Speaker notes:** This table is THE reference for future sessions — invite you to photograph it. Question to anticipate: “can we fine-tuner from scratch?” » → economic nonsense for 99.9% of companies (see Exercise 3, scenario 1).
+**Speaker notes:** This table is THE reference for future sessions — invite you to photograph it. Question to anticipate: “can we fine-tuner from scratch?” → economic nonsense for 99.9% of companies (see Exercise 3, scenario 1).
 
 ---
 
@@ -371,7 +371,7 @@
 
 **Visual:** the starred chef (calculation) waiting for the shuttle coming from the warehouse (memory) — illustration in 2 comic strip style panels, copper shuttle, teal chef. “Go per token” counter with ⚠.
 
-**Speaker Notes:** Common question to address here: "Is the model learning from my conversations?" » → No during inference (fixed parameters); the conversation lives in the context window; collection for FUTURE workouts depends on provider and settings ⚠ — governance topic, dedicated session.
+**Speaker Notes:** Common question to address here: "Is the model learning from my conversations?" → No during inference (fixed parameters); the conversation lives in the context window; collection for FUTURE workouts depends on provider and settings ⚠ — governance topic, dedicated session.
 
 ---
 
@@ -484,7 +484,7 @@
 **Duration: 2 mins**
 
 **Content:**
-- **Session 2: the art and science of prompting** — “You know HOW the machine works. Next time: how to TALK to him to get the most out of it. »
+- **Session 2: the art and science of prompting** — “You know HOW the machine works. Next time: how to TALK to him to get the most out of it.”
 - To do until then: Exercise 3 (consultant triage) if not done in session · play again with the interactive page · complete independent quiz
 - Instructor contact + access to supports
 

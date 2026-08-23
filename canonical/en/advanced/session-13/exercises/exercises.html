@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercises with solutions — Linear attention and fixed-size matrix memory</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 13</span><div class="kind">Exercises with solutions — Linear attention and fixed-size matrix memory</div></div><div class="toolbar"><a class="back" href="/en/">← Back to course</a><a class="back" href="/fr/advanced/session-13/exercises/exercises.html" hreflang="fr">Français</a><a class="src" href="/en/advanced/session-13/exercises/exercises.md">Markdown source</a></div><main class="content"><h1>Exercises with solutions — Linear attention and fixed-size matrix memory</h1>
+<p><strong>General instruction:</strong> every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.</p>
+<blockquote>
+<p><strong>Starting data:</strong> With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying to add a length-3 key [1,0,2] also reveals why shape checks are mandatory.</p>
+<p><strong>Boundary to retain:</strong> Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.</p>
+</blockquote>
+<h2>Exercise 1 — Calculated trace — Matrix foundations</h2>
+<p>Reproduce and annotate the chain <code>q·k=Σqᵢkᵢ</code>. For write k=[1,0], replace v=[2,3] with v=[2.4,3]. Recompute S and then read with q=[1,0].</p>
+<p><strong>Deliverable:</strong> a data → operation → result → interpretation table, plus two sentences about the changed value.</p>
+<details><summary>Worked solution</summary>
+<p>With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying to add a length-3 key [1,0,2] also reveals why shape checks are mandatory.</p>
+<p><strong>Solved variant:</strong> S becomes [[2.4,3],[0,0]] and qᵀS reads [2.4,3]. Only the first coordinate of the written value changes; selection through k and q is unchanged.</p>
+<p>A vector is an ordered list of d numbers; a matrix organizes rows and columns (d_k × d_v). Dimensions dictate which multiplications are valid: here k(2) and v(2) build S(2×2), and a length-3 key [1;0;2] is rejected before any computation. The dot product compresses alignment into one number: q·k = Σqᵢkᵢ. Here q=[1,0] against k=[1,0] gives 1 (aligned); against k=[0,1] it gives 0 (orthogonal). That is the addressing mechanism: strong = relevant, zero = ignored. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.</p>
+</details>
+<h3>Rubric Exercise 1 — /10</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit data and shapes</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Traceable calculation</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Prediction before variation</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Interpretation and check</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Named limitation</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<h2>Exercise 2 — Diagnose a seductive explanation — Outer product</h2>
+<p>A colleague claims: « Outer product proves the system will be accurate, fast, and stable in every context. »</p>
+<ol>
+<li>Separate mechanism, assumption, observation, and conclusion.</li>
+<li>Name two correct lesson elements and two unsupported extrapolations.</li>
+<li>Propose a bounded experiment with controlled variable, metric, and stop threshold.</li>
+<li>Rewrite the claim as one defensible sentence.</li>
+</ol>
+<details><summary>Reasoned solution</summary>
+<p>The outer product k vᵀ builds a matrix: the row is selected by k, the content is carried by v. For k=[1,0] and v=[2,3]: k vᵀ = [[2,3],[0,0]] — the value is filed on row 1, row 2 stays blank. Writes accumulate: S ← S + k vᵀ. Reading is a multiplication: y = qᵀS. Query q=[1,0] selects row 1 and reads [2,3] exactly; q=[0,1] reads [5,1]. Nothing is scanned: one operation, however long the past. Fixed memory means neither perfect memory nor infinite context: capacity and interference remain bounded.</p>
+<p>The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.</p>
+</details>
+<h3>Rubric Exercise 2 — /10</h3>
+<p>2 points per element: separation, lesson grounding, extrapolations, protocol, and rewrite.</p>
+<h2>Exercise 3 — Architecture decision and transfer — Fixed memory</h2>
+<p>You must reproduce the worked case “With zero S, k=[1,0] and v=[2,3], the write gives [[2,3],[0,0]]. Query q=[1,0] reads [2,3]. Trying to add a length-3 key [1,0,2] also reveals why shape checks are mandatory.” under two conditions. Option A uses the full chain through “Fixed memory.” Option B is a transparent baseline that retains “Matrix foundations,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:</p>
+<ul>
+<li>the workload and dominant constraint;</li>
+<li>each option’s mechanism, without slogans;</li>
+<li>one quality, memory, or latency prediction;</li>
+<li>one case where your preferred procedure loses;</li>
+<li>an A/B protocol, metrics, and rollback threshold;</li>
+<li>a bounded verdict: choose, defer, or reject.</li>
+</ul>
+<details><summary>Elements of a strong solution</summary>
+<p>S measures d_k × d_v, full stop: 1,000 or 100,000 tokens written, the matrix keeps the same size. The cache’s O(n) growth becomes a constant — at the price of a superposed summary instead of an exact trace. Interference is arithmetic, not random: row 1 of S holds [2,3] + [9,9] = [11,12], and the read returns exactly that sum. Nearby keys write into shared directions; their values blend in proportion to alignment. Established mechanisms; numerical simplifications are pedagogical.</p>
+<p>A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.</p>
+</details>
+<h3>Rubric Exercise 3 — /15</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framing and baseline</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Compared causal chains</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Protocol and metrics</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Rollback threshold</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Bounded verdict</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+<h2>Extension</h2>
+<p>Repeat Exercise 3 after reversing the dominant constraint. If you optimized memory, impose a strict quality floor; if you optimized fidelity, halve the memory budget. Identify the first part of the verdict that changes and the evidence required.</p>
+<h2>Review before submission</h2>
+<p>Review the packet as if another group had to reproduce it without speaking to you. Are all starting values or assumptions present? Are shapes or roles stated before operations? Does the prediction truly precede the observation? Is the result translated into behavior rather than left as an isolated number? Did you test a boundary value and identify a stop condition? Does the procedure or architecture choice retain a measurable baseline and a rollback threshold set before the test? Finally, highlight one sentence that states what is established, one that remains a hypothesis, and one measurement that could change your verdict. If any element is missing, the work is not reproducible.</p>
+<h2>Reference appendix for correction</h2>
+<h1>Chapter 8 — Linear attention and fixed-size matrix memory</h1>
+<h3>8.0 Matrix foundations from zero</h3>
+<p><strong>Goal:</strong> understand the small pieces of mathematics used from this chapter onward. A scalar is one number, such as 3. A vector is an ordered list, such as [2, 5]. A matrix is a rectangular grid of numbers. Its shape is written rows × columns.</p>
+<p><strong>Intuition:</strong> Think of a vector as one student’s report card and a matrix as the whole class register. Rows can represent students; columns can represent subjects.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>A = [[1, 2, 3], [4, 5, 6]] has 2 rows and 3 columns, so its shape is 2 × 3.</p>
+</li>
+<li>
+<p>The transpose swaps rows and columns: transpose([2, 5]) turns a row into a column.</p>
+</li>
+<li>
+<p>A dot product multiplies matching entries and adds them: [2, 3] · [4, 5] = 2×4 + 3×5 = 23.</p>
+</li>
+<li>
+<p>An outer product makes a grid: column [2, 3] × row [4, 5] = [[8, 10], [12, 15]].</p>
+</li>
+<li>
+<p>Matrix multiplication is repeated dot products. Shapes must connect: (2 × 3)(3 × 4) gives (2 × 4).</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> x = [2, 1] and W = [[3, 0], [4, 5]]. Then xW = [2×3 + 1×4, 2×0 + 1×5] = [10, 5]. The matrix mixed the two input coordinates into two new coordinates.</p>
+<p><strong>Why it matters:</strong> These operations are the grammar of neural networks. We will always state what a matrix stores and check its shape.</p>
+<p><strong>Quick check:</strong> What is the shape of a grid with 4 rows and 7 columns? Answer: 4 × 7.</p>
+<h3>8.1 From a growing notebook to a fixed-size summary</h3>
+<p><strong>Goal:</strong> see why ordinary attention becomes expensive. Exact causal attention keeps a key and value for every earlier token. During generation, the key-value cache therefore grows with the conversation.</p>
+<p><strong>Intuition:</strong> Exact attention is like keeping every receipt. Linear attention tries to maintain one running accounting table instead.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Transform each key k with a feature map φ(k). A feature map simply changes coordinates before comparison.</p>
+</li>
+<li>
+<p>Write the key-value association into a state matrix S using an outer product: S ← S + φ(k) vᵀ.</p>
+</li>
+<li>
+<p>Read with a query q: output ≈ φ(q)ᵀS. A normalization term may also be used.</p>
+</li>
+<li>
+<p>The dimensions of S depend on representation width, not on the number of tokens.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> start with S = [[0,0],[0,0]]. Let k = [1,0] and v = [3,4]. The outer product is [[3,4],[0,0]], so the new S is [[3,4],[0,0]]. Query q = [1,0] reads qᵀS = [3,4]. Query [0,1] reads [0,0].</p>
+<p><strong>Why it matters:</strong> The memory remains the same size even after many tokens. This can reduce memory growth and make recurrent decoding efficient.</p>
+<p><strong>Quick check:</strong> Does fixed-size memory mean unlimited perfect memory? Answer: No. Many associations must share the same limited grid.</p>
+<h3>8.2 Interference</h3>
+<p><strong>Goal:</strong> understand the main weakness of simple additive memory. If two keys point in similar directions, their writes overlap inside S. A later query may retrieve a mixture.</p>
+<p><strong>Intuition:</strong> Imagine writing several answers in the same small square of a whiteboard. The ink overlaps.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Write k₁ = [1,0], v₁ = [1,0].</p>
+</li>
+<li>
+<p>Write k₂ = [1,1], v₂ = [0,1].</p>
+</li>
+<li>
+<p>The state becomes [[1,1],[0,1]].</p>
+</li>
+<li>
+<p>Reading with q = [1,0] returns [1,1], not the original [1,0]. The second write leaked into the first read.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> This toy example shows cross-talk. Real models use learned projections, gates, normalization and correction rules, but finite memory still creates trade-offs.</p>
+<p><strong>Why it matters:</strong> We need a write rule that can correct what a key currently remembers instead of only adding forever.</p>
+<p><strong>Quick check:</strong> Why can two memories interfere? Answer: Their key directions are not perfectly separate, so their matrix writes overlap.</p>
+<h2>Sources and evidence boundary</h2>
+<ul>
+<li>Owner-supplied bilingual course packet, Chapter 8.</li>
+<li>Katharopoulos et al., “Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention”, ICML (2020).</li>
+<li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
+</ul>
+<blockquote>
+<p><strong>Scope:</strong> Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.</p>
+</blockquote>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

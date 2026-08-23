@@ -1,0 +1,236 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher guide — Mixture-of-Experts: routing and capacity</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 19</span><div class="kind">Teacher guide — Mixture-of-Experts: routing and capacity</div></div><div class="toolbar"><a class="back" href="/en/">← Back to course</a><a class="back" href="/fr/advanced/session-19/doc-prof/guide.html" hreflang="fr">Français</a><a class="src" href="/en/advanced/session-19/doc-prof/guide.md">Markdown source</a></div><main class="content"><h1>Teacher guide — Mixture-of-Experts: routing and capacity</h1>
+<p><strong>Duration:</strong> 120 minutes<br>
+<strong>Positioning:</strong> Trace router scores, top-k, shared/routed experts, capacity, and communication.<br>
+<strong>Expected evidence:</strong> Mixed: established mechanisms + source-reported Kimi K3-style choices.</p>
+<h2>Observable outcomes and preparation</h2>
+<ul>
+<li>Run top-k routing.</li>
+<li>Diagnose overload.</li>
+<li>Separate total and active parameters.</li>
+</ul>
+<p>Before class, the instructor runs the worked case and lab, prints the exercise packet, prepares a four-column board—assumption, prediction, observation, delta—and checks that every mathematical notation is paired with dimensions. The demonstration must not become slide reading.</p>
+<h2>Diagnostic</h2>
+<ol>
+<li>Explain in one sentence: <strong>Why experts</strong>. What observation would falsify your explanation?</li>
+<li>Explain in one sentence: <strong>Router</strong>. What observation would falsify your explanation?</li>
+<li>Explain in one sentence: <strong>Top-k and mixture</strong>. What observation would falsify your explanation?</li>
+</ol>
+<p><strong>Teaching decision:</strong> if two of three answers remain nominal or lack a validity condition, rebuild the vocabulary with a numerical example before any formula. A fluent but unfalsifiable answer does not count as mastery.</p>
+<h2>Timed plan</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Observable evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10 min</td>
+<td>Individual diagnostic, then pair comparison</td>
+<td>Three answers and one named uncertainty</td>
+</tr>
+<tr>
+<td>10–25 min</td>
+<td>Situation and vocabulary</td>
+<td>Annotated input → state → output diagram</td>
+</tr>
+<tr>
+<td>25–55 min</td>
+<td>Develop the mechanism on the board</td>
+<td>Shapes, assumptions, and intermediate calculation visible</td>
+</tr>
+<tr>
+<td>55–75 min</td>
+<td>Worked case with deliberate errors</td>
+<td>Reasoned correction, not only the right number</td>
+</tr>
+<tr>
+<td>75–95 min</td>
+<td>Causal lab: predict, change one variable, run</td>
+<td>Prediction / observation / delta table</td>
+</tr>
+<tr>
+<td>95–112 min</td>
+<td>Exercises 1 and 2 with peer correction</td>
+<td>Retained artifact and applied rubric</td>
+</tr>
+<tr>
+<td>112–120 min</td>
+<td>Exit ticket and transfer</td>
+<td>Mechanism, boundary, next experiment</td>
+</tr>
+</tbody>
+</table>
+<h2>Teaching notes</h2>
+<h1>Chapter 14 — Mixture-of-Experts</h1>
+<h3>14.1 Router and experts</h3>
+<p><strong>Goal:</strong> give the model many possible feed-forward specialists without running every specialist for every token. Mixture-of-Experts is abbreviated MoE.</p>
+<p><strong>Intuition:</strong> A hospital has many specialists, but reception sends each patient only to the few most relevant doctors.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Compute routing scores r = xW_router.</p>
+</li>
+<li>
+<p>Select the top-k experts, for example the best 2.</p>
+</li>
+<li>
+<p>Run only those experts on token representation x.</p>
+</li>
+<li>
+<p>Combine their outputs using routing weights.</p>
+</li>
+<li>
+<p>A shared expert, if used, processes every token and can learn common skills.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> scores for four experts are [0.1, 2.0, 1.5, −0.2]. Top-2 routing chooses experts 2 and 3. After a softmax over those two scores, their outputs are blended; experts 1 and 4 do no token-specific work for this token.</p>
+<p><strong>Why it matters:</strong> MoE can increase total parameter capacity while keeping active computation per token much smaller than running all experts.</p>
+<p><strong>Quick check:</strong> If there are 64 experts and top-2 routing, how many routed experts run for one token? Answer: 2, plus any always-on shared experts.</p>
+<h3>14.2 Load balance and communication</h3>
+<p><strong>Goal:</strong> understand why routing is not free. If most tokens choose one expert, that expert becomes overloaded while others wait.</p>
+<p><strong>Intuition:</strong> A supermarket with ten cashiers is still slow if everyone queues at one register.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Training may add balancing objectives.</p>
+</li>
+<li>
+<p>Implementations may limit expert capacity.</p>
+</li>
+<li>
+<p>On multiple devices, tokens must be sent to the devices holding their chosen experts.</p>
+</li>
+<li>
+<p>Communication time can become a major cost.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> An architecture with impressive arithmetic savings may still be slow if routing causes heavy network traffic.</p>
+<p><strong>Why it matters:</strong> Real performance depends on hardware placement, batch size, kernels and communication, not parameter counts alone.</p>
+<p><strong>Quick check:</strong> What is load imbalance? Answer: work is distributed unevenly, leaving some experts overloaded and others underused.</p>
+<h3>14.3 SiLU, gated units and SiTU caveat</h3>
+<p><strong>Goal:</strong> understand the baseline before a source-specific activation. The Sigmoid Linear Unit, SiLU, is SiLU(a)=a×sigmoid(a). A common gated unit multiplies SiLU(a) by another branch b coordinate by coordinate.</p>
+<p><strong>Intuition:</strong> One branch decides how open the gate is; the other branch carries the information.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>If a=0, sigmoid(a)=0.5 and SiLU(a)=0.</p>
+</li>
+<li>
+<p>If a is strongly positive, SiLU(a) is close to a.</p>
+</li>
+<li>
+<p>The element-wise product lets each coordinate control information flow.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> The supplied source names a SiTU activation. Unless an official equation or released implementation is available, treat its exact formula and claimed benefit as source-dependent rather than established fact.</p>
+<p><strong>Why it matters:</strong> Learning the baseline makes it possible to evaluate any proposed modification.</p>
+<p><strong>Quick check:</strong> In a gated unit, what does element-wise multiplication mean? Answer: multiply matching coordinates, not every coordinate with every other coordinate.</p>
+<h3>Running the worked case</h3>
+<p>Routing example reduced to three experts for the calculation: scores [2.1,1.8,0.2] give softmax about [0.529,0.392,0.079]. With top-2, experts 1 and 2 are active. If expert 1 has reached capacity, routing must apply the overflow policy.</p>
+<p>Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.</p>
+<h3>Lab protocol</h3>
+<ol>
+<li>Write a qualitative and, where possible, numerical prediction before touching a control.</li>
+<li>Change one variable only; retain a capture or record initial and final values.</li>
+<li>Explain the delta through the mechanism, not “the tool did that.”</li>
+<li>Test one boundary value and state where the model stops representing a real system.</li>
+</ol>
+<h2>Misconceptions</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Observable misconception</th>
+<th>Grounded correction</th>
+<th>Probe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>“Why experts guarantees the outcome without assumptions or measurement.”</td>
+<td>MoE decouples the two: E subnetworks (experts) exist, only k activate per token. In the trace: 64 routed experts + 1 shared = 26B parameters, but (2+1) × 0.4 = 1.2B active per token — a ratio of ≈ 21×.</td>
+<td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>“Router guarantees the outcome without assumptions or measurement.”</td>
+<td>The router is a small projection: h_t → one logit per expert. Worked example over 3 experts: [2.1, 1.8, 0.2] → softmax [0.529, 0.392, 0.079]. These scores are decisions learned through the global loss — not human categories.</td>
+<td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>“Top-k and mixture guarantees the outcome without assumptions or measurement.”</td>
+<td>Top-k decides: k = 2 experts per token, weights renormalized — 0.529 and 0.392 become 0.574 and 0.426 (dividing by 0.921). An always-on shared expert completes it: output = Σ weight × expert + shared + residual.</td>
+<td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Boundary to maintain:</strong> Activation names and exact expert counts attributed to a named model remain source-reported until primary evidence is attached.</p>
+</blockquote>
+<h2>Probing questions</h2>
+<ol>
+<li>If we remove or reverse <strong>Why experts</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Router</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Top-k and mixture</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Capacity</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Load balancing</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Communication</strong>, which output changes first, and what observation would show it?</li>
+</ol>
+<h2>Assessment</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Repeats terms without connecting input, transformation, and output.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Describes the chain but checks neither shape nor assumption.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Executes the case, explains the result, and names one limitation.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Transfers to a new case, compares an alternative, and proposes a measurement that could invalidate the choice.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit threshold:</strong> level 2 on the worked case and at least one exercise; a memorized formula without interpretation remains level 1.</p>
+<h2>Observation and remediation protocol</h2>
+<p>During discussion, the instructor records evidence rather than impressions. Evidence of understanding contains a named object, a justified transformation, and a checkable consequence. If a learner gives the right result without a chain, ask for the preceding line. If the chain is coherent but the result is wrong, preserve the chain and isolate the arithmetic error. If vocabulary from another concept is used, compare both mechanisms in an input, state, output, cost, and boundary table. Remediation targets the first break only: vocabulary, shapes, operation, interpretation, or claim scope. After correction, use a neighboring case with a changed value; success on the same example does not prove transfer. For pair work, assign operator and verifier roles, then swap. The verifier does not supply the answer: they request an assumption, check the shape, and ask what observation could contradict the reasoning. The instructor retains the exit ticket and classifies the dominant break. The next session opens with a three-minute problem aimed at that break instead of repeating the whole lesson.</p>
+<h2>Differentiation</h2>
+<ul>
+<li><strong>Support:</strong> provide shapes and the first transformation; let the learner complete interpretation and boundary.</li>
+<li><strong>Core path:</strong> worked case without result, lab with one assigned variable, diagnostic exercise.</li>
+<li><strong>Extension:</strong> change one assumption, compare two mechanisms, and define the metric that would decide between them.</li>
+</ul>
+<h2>Post-session follow-up</h2>
+<p>Within twenty-four hours, return each annotated exit ticket with one priority, the exact resource to reopen, and a mini-case different from the worked case. Revision requires three items: a written prediction, a retained trace, and one sentence explaining the delta. At the next session, sample two submissions: one that repaired the break and one that remains ambiguous. Discuss them anonymously, then state the criterion that separates them. Do not use completion rate as evidence of mastery. Evidence of remediation is a correct chain on a new case with a stated boundary. If the same break appears in more than one third of the group, repair the support or demonstration before blaming learners.</p>
+<p>Follow-up closes only when the new artifact shows the causal chain, check, and boundary—not merely when a file has been submitted.</p>
+<h2>Sources and evidence boundary</h2>
+<ul>
+<li>Owner-supplied bilingual course packet, Chapter 14.</li>
+<li>Shazeer et al., “Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer”, ICLR (2017).</li>
+<li>Fedus, Zoph &amp; Shazeer, “Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity”, JMLR (2022).</li>
+<li>Dai et al., “DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models”, ACL (2024).</li>
+<li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
+</ul>
+<blockquote>
+<p><strong>Scope:</strong> Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.</p>
+</blockquote>
+<h2>Exit ticket</h2>
+<p>In no more than six lines: mechanism; calculation or trace; observation; boundary; evidence level; next experiment. The instructor marks one priority causal break for revision.</p>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

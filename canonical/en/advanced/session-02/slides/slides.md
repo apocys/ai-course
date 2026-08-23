@@ -63,71 +63,87 @@ Architect consequences:
 
 ---
 
-## The life cycle in 5 stages```
-┌─────────────┐  1. requête + tools[]          ┌──────────┐
+## The life cycle in 5 stages
+
+```
+┌─────────────┐  1. request + tools[]          ┌──────────┐
 │             │ ─────────────────────────────► │          │
-│  VOTRE CODE │  2. stop_reason:"tool_use"     │  MODÈLE  │
+│  YOUR CODE  │  2. stop_reason:"tool_use"     │  MODEL   │
 │  (client)   │ ◄───────────────────────────── │ (Claude) │
 │             │                                │          │
-│ 3. exécuter │  4. tool_result (role:user)    │          │
-│   l'outil   │ ─────────────────────────────► │          │
-│             │  5. réponse finale (end_turn)  │          │
+│ 3. execute  │  4. tool_result (role:user)    │          │
+│   the tool  │ ─────────────────────────────► │          │
+│             │  5. final response (end_turn)  │          │
 └─────────────┘ ◄───────────────────────────── └──────────┘
-```Cycle 2→4 can **loop**: it is the heart of any agent.
+```
+
+Cycle 2→4 can **loop**: it is the heart of any agent.
 
 ---
 
-## Step 1 — The query with `tools````json
+## Step 1 — The query with `tools`
+
+```json
 POST /v1/messages
 {
   "model": "claude-sonnet-4-5",
   "max_tokens": 1024,
   "tools": [{
     "name": "get_weather",
-    "description": "Récupère la météo actuelle d'une ville...",
+    "description": "Gets the current weather for a city...",
     "input_schema": {
       "type": "object",
       "properties": {
         "city": {"type": "string",
-                 "description": "Ville, ex. \"Paris\"."}
+                 "description": "City, e.g. \"Paris\"."}
       },
       "required": ["city"]
     }
   }],
-  "messages": [{"role": "user", "content": "Il fait combien à Lyon ?"}]
+  "messages": [{"role": "user", "content": "What's the temperature in Lyon?"}]
 }
-```⚠ Model name volatile — check documentation.
+```
+
+⚠ Model name volatile — check documentation.
 
 ---
 
-## Step 2 — The response `tool_use````json
+## Step 2 — The response `tool_use`
+
+```json
 {
   "role": "assistant",
   "stop_reason": "tool_use",
   "content": [
-    {"type": "text", "text": "Je vérifie la météo à Lyon."},
+    {"type": "text", "text": "Let me check the weather in Lyon."},
     {"type": "tool_use",
      "id": "toolu_01XyZ...",
      "name": "get_weather",
      "input": {"city": "Lyon"}}
   ]
 }
-```- `stop_reason: "tool_use"` → the signal to detect
+```
+
+- `stop_reason: "tool_use"` → the signal to detect
 - **text may precede** the block → never read `content[0]` blindly
 - `id` (`toolu_...`): essential for correlation
 
 ---
 
-## Steps 3-4 — Run and Resend```json
+## Steps 3-4 — Run and Resend
+
+```json
 {
   "role": "user",
   "content": [{
     "type": "tool_result",
     "tool_use_id": "toolu_01XyZ...",
-    "content": "18°C, nuageux avec éclaircies"
+    "content": "18°C, cloudy with sunny spells"
   }]
 }
-```**Certification Pitfalls:**
+```
+
+**Certification Pitfalls:**
 
 - `role: "user"` — no role `tool` at Anthropic (≠ OpenAI)
 - The wizard message with `tool_use` must remain **intact in history**
@@ -135,13 +151,15 @@ POST /v1/messages
 
 ---
 
-## The agentic loop (Python SDK)```python
+## The agentic loop (Python SDK)
+
+```python
 messages = [{"role": "user", "content": question}]
 while True:
     resp = client.messages.create(model=MODEL, max_tokens=1024,
                                   tools=tools, messages=messages)
     if resp.stop_reason != "tool_use":
-        break                                   # réponse finale
+        break                                   # final response
     messages.append({"role": "assistant",
                      "content": resp.content})  # historique intact
     results = []
@@ -152,15 +170,21 @@ while True:
                             "tool_use_id": block.id,
                             "content": out})
     messages.append({"role": "user", "content": results})
-```---
+```
 
-## Anatomy of a tool definition```json
+---
+
+## Anatomy of a tool definition
+
+```json
 {
   "name": "search_client_contracts",
-  "description": "…c'est un PROMPT, pas de la doc…",
+  "description": "…this is a PROMPT, not documentation…",
   "input_schema": { "type": "object", "properties": {…} }
 }
-```| Field | Rule |
+```
+
+| Field | Rule |
 |---|---|
 | `name` | `snake_case`, verb + object, self-descriptive |
 | `description` | 3-4 sentences: what / when / when NOT / back |
@@ -181,41 +205,49 @@ Template in 4 sentences:
 
 ---
 
-## Counterexample```json
+## Counterexample
+
+```json
 {
   "name": "search",
-  "description": "Recherche",
+  "description": "Search",
   "input_schema": {
     "type": "object",
     "properties": {"q": {"type": "string"}},
     "required": ["q"]
   }
 }
-```Looking for **what**? `q` in what syntax? What does it return?
+```
+
+Looking for **what**? `q` in what syntax? What does it return?
 The model guesses → it guesses **wrong**.
 
 ---
 
-## Corrected version```json
+## Corrected version
+
+```json
 {
   "name": "search_client_contracts",
-  "description": "Recherche en texte intégral dans les contrats
-    clients signés. À utiliser quand l'utilisateur mentionne un
-    contrat, une clause ou une échéance. Ne couvre PAS les devis
+  "description": "Full-text search across signed client
+    contracts. Use when the user mentions a contract, a
+    clause or a deadline. Does NOT cover quotes or
     (utiliser search_invoices). Retourne max 10 contrats
-    {id, titre, client, extrait} ; liste vide si aucun résultat.",
+    {id, title, client, excerpt} ; empty list if no result.",
   "input_schema": {
     "type": "object",
     "properties": {
       "query": {"type": "string",
-        "description": "Langage naturel, pas d'opérateurs booléens."},
+        "description": "Natural language, no boolean operators."},
       "max_results": {"type": "integer", "minimum": 1, "maximum": 10,
-        "description": "Défaut : 5."}
+        "description": "Default: 5."}
     },
     "required": ["query"]
   }
 }
-```---
+```
+
+---
 
 ## Design principles (certification)
 
@@ -252,7 +284,9 @@ Also: `{"type": "none"}` — definitions visible, calls prohibited.
 
 **Problem:** “reply in JSON” in the prompt = no guarantee.
 
-**Solution:** a tool **never executed**, which only serves to mold the output:```python
+**Solution:** a tool **never executed**, which only serves to mold the output:
+
+```python
 resp = client.messages.create(
     model=MODEL, max_tokens=1024,
     tools=[extraction_tool],
@@ -260,12 +294,16 @@ resp = client.messages.create(
     messages=[{"role": "user", "content": f"Analyse :\n{ticket}"}],
 )
 data = next(b for b in resp.content
-            if b.type == "tool_use").input   # dict déjà parsé !
-```No `tool_result` to return: one-way call.
+            if b.type == "tool_use").input   # dict already parsed!
+```
+
+No `tool_result` to return: one-way call.
 
 ---
 
-## The diagram as a mold```json
+## The diagram as a mold
+
+```json
 {
   "sentiment": {"type": "string",
                 "enum": ["positif", "neutre", "negatif"]},
@@ -273,7 +311,9 @@ data = next(b for b in resp.content
   "resume":    {"type": "string",
                 "description": "Une phrase, max 25 mots."}
 }
-```- **Syntactic** guarantee: types, enums, required fields ✔
+```
+
+- **Syntactic** guarantee: types, enums, required fields ✔
 - **Semantic** guarantee: ✘ — the model can choose the wrong enum value
 
 → Hence the following question: **how to classify errors?**
@@ -293,29 +333,42 @@ data = next(b for b in resp.content
 
 ---
 
-## The `max_tokens` case in full tool_use```json
-{"stop_reason": "max_tokens",
- "content": [ ..., {"type": "tool_use", "input": {"city": "Ly```The JSON of `input` may be **truncated in mid-flight**.
+## The `max_tokens` case in full tool_use
 
-Architect's reflex:```python
+```json
+{"stop_reason": "max_tokens",
+ "content": [ ..., {"type": "tool_use", "input": {"city": "Ly
+```
+
+The JSON of `input` may be **truncated in mid-flight**.
+
+Architect's reflex:
+
+```python
 if resp.stop_reason == "max_tokens":
-    # NE PAS parser : relancer avec un budget plus grand
+    # DO NOT parse: retry with a larger budget
     ...
-```**Always check `stop_reason` before parsing.**
+```
+
+**Always check `stop_reason` before parsing.**
 
 ---
 
 ## Runtime error: `is_error: true`
 
-Does your tool fail (404, timeout, exception)? **Do not break the loop.**```json
+Does your tool fail (404, timeout, exception)? **Do not break the loop.**
+
+```json
 {
   "type": "tool_result",
   "tool_use_id": "toolu_01XyZ...",
-  "content": "Erreur : ville \"Lyno\" introuvable.
-              Villes proches : Lyon, Lens.",
+  "content": "Error: city \"Lyno\" not found.
+              Nearby cities: Lyon, Lens.",
   "is_error": true
 }
-```The model knows how to catch up: correct the parameter, change the tool, or explain the failure to the user.
+```
+
+The model knows how to catch up: correct the parameter, change the tool, or explain the failure to the user.
 
 ---
 
@@ -332,12 +385,16 @@ Production pattern: validate `input` with **Pydantic** before executing, return 
 
 ## Multiple tools in one lathe
 
-The model can emit **several `tool_use` blocks in a single response**:```json
+The model can emit **several `tool_use` blocks in a single response**:
+
+```json
 "content": [
   {"type": "tool_use", "id": "toolu_A", "name": "convert_currency", ...},
   {"type": "tool_use", "id": "toolu_B", "name": "get_team_budget", ...}
 ]
-```Rules:
+```
+
+Rules:
 
 - Iterate over **all** blocks
 - **All** `tool_result` in **one** following user message
@@ -345,10 +402,14 @@ The model can emit **several `tool_use` blocks in a single response**:```json
 
 ---
 
-## Pattern 1 — Tool chaining```
+## Pattern 1 — Tool chaining
+
+```
 search_client ──► get_client_contracts ──► summarize_contract
    (client_id)          (contract_id)
-```The model orchestrates over several turns of the loop.
+```
+
+The model orchestrates over several turns of the loop.
 
 **Design key:** A's output contains **exactly** the identifiers that B expects as input. Otherwise the model tinkers — and hallucinates.
 
@@ -356,22 +417,30 @@ search_client ──► get_client_contracts ──► summarize_contract
 
 ## Pattern 2 — Conditional selection
 
-The `tools` array is sent **on each request** → vary it:```python
+The `tools` array is sent **on each request** → vary it:
+
+```python
 tools = PUBLIC_TOOLS
 if session.user.is_authenticated:
     tools += ACCOUNT_TOOLS
 if session.user.role == "admin":
     tools += ADMIN_TOOLS
-```> Remove tool from table = **structural** access control.
+```
+
+> Remove tool from table = **structural** access control.
 > “Don't use it” in prompt = **decorative** access control.
 
 ---
 
-## Pattern 3 — Results cache```python
+## Pattern 3 — Results cache
+
+```python
 key = (tool_name, json.dumps(args, sort_keys=True))
 if key in cache:
-    return cache[key]          # hit : 0 latence, 0 coût externe
-```- Short TTL (Time To Live) for volatile data
+    return cache[key]          # hit: 0 latency, 0 external cost
+```
+
+- Short TTL (Time To Live) for volatile data
 - **Never** cache on a `is_error: true` result
 - ≠ *prompt caching* API (context prefix cache, including tool definitions, Anthropic side)
 

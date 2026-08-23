@@ -1,0 +1,211 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guide du professeur — DeltaNet : corriger la mémoire</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 14</span><div class="kind">Guide du professeur — DeltaNet : corriger la mémoire</div></div><div class="toolbar"><a class="back" href="/fr/">← Retour au programme</a><a class="back" href="/en/advanced/session-14/doc-prof/guide.html" hreflang="en">English</a><a class="src" href="/fr/advanced/session-14/doc-prof/guide.md">Source .md</a></div><main class="content"><h1>Guide du professeur — DeltaNet : corriger la mémoire</h1>
+<p><strong>Durée:</strong> 120 minutes<br>
+<strong>Positionnement:</strong> Remplacer l’écriture additive aveugle par lire, comparer, corriger.<br>
+<strong>Preuve attendue:</strong> Mécanismes établis ; les simplifications numériques sont pédagogiques.</p>
+<h2>Résultats observables et préparation</h2>
+<ul>
+<li>Calculer une erreur de mémoire.</li>
+<li>Appliquer une règle delta.</li>
+<li>Séparer poids rapides et paramètres entraînés.</li>
+</ul>
+<p>Avant la séance, le formateur exécute lui-même le cas guidé et le laboratoire, imprime le paquet d’exercices, prépare un tableau à quatre colonnes — hypothèse, prédiction, observation, écart — et vérifie que chaque notation mathématique est accompagnée de ses dimensions. La démonstration ne doit pas devenir une lecture de slides.</p>
+<h2>Diagnostic</h2>
+<ol>
+<li>Expliquez en une phrase: <strong>Limite de l’addition</strong>. Quelle observation rendrait votre explication fausse ?</li>
+<li>Expliquez en une phrase: <strong>Lire avant d’écrire</strong>. Quelle observation rendrait votre explication fausse ?</li>
+<li>Expliquez en une phrase: <strong>Erreur locale</strong>. Quelle observation rendrait votre explication fausse ?</li>
+</ol>
+<p><strong>Décision pédagogique:</strong> si deux réponses sur trois restent nominales ou sans condition de validité, reprendre le vocabulaire avec un exemple numérique avant toute formule. Une réponse fluide mais non falsifiable n’est pas considérée comme acquise.</p>
+<h2>Plan minuté</h2>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Activité</th>
+<th>Preuve observable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10 min</td>
+<td>Diagnostic individuel, puis comparaison en binôme</td>
+<td>Trois réponses et une incertitude nommée</td>
+</tr>
+<tr>
+<td>10–25 min</td>
+<td>Mise en situation et vocabulaire</td>
+<td>Schéma entrée → état → sortie annoté</td>
+</tr>
+<tr>
+<td>25–55 min</td>
+<td>Développement du mécanisme au tableau</td>
+<td>Formes, hypothèses et calcul intermédiaire visibles</td>
+</tr>
+<tr>
+<td>55–75 min</td>
+<td>Cas guidé, erreurs volontairement introduites</td>
+<td>Correction argumentée, pas seulement le bon nombre</td>
+</tr>
+<tr>
+<td>75–95 min</td>
+<td>Laboratoire causal : prédire, modifier une variable, exécuter</td>
+<td>Tableau prédiction / observation / écart</td>
+</tr>
+<tr>
+<td>95–112 min</td>
+<td>Exercices 1 et 2, correction croisée</td>
+<td>Production conservée et barème appliqué</td>
+</tr>
+<tr>
+<td>112–120 min</td>
+<td>Ticket de sortie et transfert</td>
+<td>Mécanisme, frontière, prochaine expérience</td>
+</tr>
+</tbody>
+</table>
+<h2>Notes pédagogiques</h2>
+<h2>Chapitre 9 — DeltaNet : corriger la mémoire</h2>
+<h3>9.1 La règle delta</h3>
+<p>But : remplacer l’addition aveugle par une correction d’erreur. Avant d’écrire la valeur souhaitée v, le modèle demande ce que la mémoire actuelle renvoie pour la clé k. Il n’écrit que la différence.</p>
+<p>Un professeur ne réécrit pas toute une réponse lorsqu’une seule ligne est fausse ; il indique la différence à corriger.</p>
+<p><strong>Étape par étape</strong></p>
+<ul>
+<li>
+<p>Lire l’ancienne valeur : v_old = kᵀS.</p>
+</li>
+<li>
+<p>Calculer l’erreur : e = v − v_old.</p>
+</li>
+<li>
+<p>Choisir une force d’écriture β entre 0 et 1.</p>
+</li>
+<li>
+<p>Mettre à jour : S ← S + β k eᵀ.</p>
+</li>
+</ul>
+<p><strong>Exemple détaillé :</strong> S est nulle, k=[1,0], valeur souhaitée v=[2,3], β=1. L’ancienne valeur=[0,0], l’erreur=[2,3], donc S devient [[2,3],[0,0]]. Changeons ensuite la valeur souhaitée en [5,1]. L’ancienne valeur=[2,3], l’erreur=[3,−2], et la mise à jour transforme la première ligne en [5,1] au lieu d’ajouter toute la nouvelle valeur.</p>
+<p><strong>Pourquoi c’est important :</strong> DeltaNet traite S comme des poids rapides : des nombres temporaires qui changent pendant la lecture de la séquence actuelle. Ils diffèrent des paramètres ordinaires du modèle, appris pendant l’entraînement puis réutilisés.</p>
+<p><strong>Vérification rapide :</strong> si la mémoire renvoie déjà la valeur souhaitée, quelle est l’erreur ? Réponse : zéro ; aucune correction n’est nécessaire.</p>
+<h3>9.2 Orientation et formes</h3>
+<p>But : éviter la confusion sur les transposées. Dans ce cours, S est une matrice clé-par-valeur. Une clé colonne k a la forme dₖ × 1, une valeur ligne a la forme 1 × dᵥ, et k vᵀ a la forme dₖ × dᵥ.</p>
+<p>Les formes ressemblent à des tailles de connecteurs. Si les connecteurs ne s’emboîtent pas, la multiplication n’est pas définie.</p>
+<p><strong>Étape par étape</strong></p>
+<ul>
+<li>
+<p>Écriture : (dₖ×1)(1×dᵥ) → dₖ×dᵥ.</p>
+</li>
+<li>
+<p>Lecture : (1×dₖ)(dₖ×dᵥ) → 1×dᵥ.</p>
+</li>
+<li>
+<p>Certains articles transposent tous les objets et utilisent une convention valeur-par-clé. Le mécanisme peut rester équivalent.</p>
+</li>
+</ul>
+<p><strong>Exemple détaillé :</strong> Exemple de formes : dₖ=2 et dᵥ=3. Alors S a la forme 2×3. Une requête 1×2 multipliée par S produit une valeur 1×3.</p>
+<p><strong>Pourquoi c’est important :</strong> La vérification des formes permet de lire des équations inconnues sans mémoriser chaque symbole.</p>
+<p><strong>Vérification rapide :</strong> quelle forme résulte de (1×4)(4×6) ? Réponse : 1×6.</p>
+<h3>Conduite du cas guidé</h3>
+<p>Si S lit [0,6;0,2] pour une cible [1;0], l’erreur [0,4;−0,2] pilote seulement la correction manquante, contrairement à une addition complète de la cible.</p>
+<p>Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opération, sa forme et le signe attendu. Après chaque ligne, demandez : « Qu’est-ce qui a changé ? Qu’est-ce qui est resté fixe ? Quelle hypothèse avons-nous utilisée ? » Une erreur de calcul corrigée avec une chaîne causale vaut davantage qu’un résultat deviné.</p>
+<h3>Protocole du laboratoire</h3>
+<ol>
+<li>Écrire une prédiction qualitative et, si possible, numérique avant de toucher le contrôle.</li>
+<li>Modifier une seule variable; garder une capture ou relever les valeurs initiales et finales.</li>
+<li>Expliquer l’écart avec le mécanisme, pas avec « l’outil a fait cela ».</li>
+<li>Tester une valeur limite et dire où la maquette cesse de représenter un système réel.</li>
+</ol>
+<h2>Idées fausses</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Idée fausse observable</th>
+<th>Correction ancrée</th>
+<th>Relance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>« Limite de l’addition suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
+<td>Le diagnostic est structurel : S ← S + k vᵀ ne consulte jamais S. L’écriture est décidée sans savoir ce que la mémoire contient déjà — répéter une information l’amplifie, la corriger l’entremêle.</td>
+<td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>« Lire avant d’écrire suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
+<td>La mémoire prédit d’abord : v̂ = Sᵀk. Sur S = [[2,3],[5,1]] avec k=[1,0], v̂ = [2,3] — exactement ce qu’une requête alignée lirait. L’écriture devient conditionnelle à l’état, plus seulement à l’entrée.</td>
+<td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>« Erreur locale suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
+<td>Seulement la différence : e = v − v̂ = [7,6]. Elle contient à la fois ce qui manque (composantes positives) et ce qui doit s’effacer (négatives). Et si v̂ = v, alors e = [0,0] : le token redondant n’écrit rien.</td>
+<td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Frontière à maintenir:</strong> La règle delta réduit certaines interférences ; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.</p>
+</blockquote>
+<h2>Questions de relance</h2>
+<ol>
+<li>Si nous supprimons ou inversons <strong>Limite de l’addition</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+<li>Si nous supprimons ou inversons <strong>Lire avant d’écrire</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+<li>Si nous supprimons ou inversons <strong>Erreur locale</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+<li>Si nous supprimons ou inversons <strong>Mise à jour delta</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+<li>Si nous supprimons ou inversons <strong>Poids rapides</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+<li>Si nous supprimons ou inversons <strong>Orientations</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+</ol>
+<h2>Évaluation</h2>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Critère</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Répète des termes sans relier entrée, transformation et sortie.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Décrit la chaîne mais ne vérifie ni forme ni hypothèse.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Exécute le cas, explique le résultat et nomme une limite.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Transfère sur un cas inédit, compare une alternative et propose une mesure qui pourrait invalider son choix.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Seuil de sortie :</strong> niveau 2 sur le cas guidé et au moins un exercice; une formule mémorisée sans interprétation reste niveau 1.</p>
+<h2>Protocole d’observation et de reprise</h2>
+<p>Pendant les échanges, le formateur relève des preuves et non des impressions. Une preuve de compréhension contient un objet nommé, une transformation justifiée et une conséquence vérifiable. Si un apprenant donne le bon résultat sans chaîne, demander de reconstruire la ligne précédente. S’il donne une chaîne cohérente avec un résultat faux, conserver la chaîne et isoler l’erreur de calcul. S’il emploie le vocabulaire d’un autre concept, faire comparer les deux mécanismes dans un tableau entrée, état, sortie, coût et limite. La reprise se fait sur la première rupture seulement : vocabulaire, formes, opération, interprétation ou portée de l’affirmation. Après correction, proposer un cas voisin avec une valeur différente; la réussite sur le même exemple ne prouve pas le transfert. Pour le travail en binôme, attribuer les rôles « opérateur » et « vérificateur », puis les inverser. Le vérificateur ne donne pas la réponse : il exige une hypothèse, contrôle la forme et demande quelle observation pourrait contredire le raisonnement. Le formateur conserve le ticket de sortie et classe la rupture dominante. La séance suivante commence par un problème de trois minutes ciblant cette rupture, plutôt que par une répétition générale du cours.</p>
+<h2>Différenciation</h2>
+<ul>
+<li><strong>Soutien:</strong> fournir les formes et la première transformation; laisser l’apprenant compléter l’interprétation et la limite.</li>
+<li><strong>Parcours nominal:</strong> cas guidé sans résultat, laboratoire avec une variable imposée, exercice de diagnostic.</li>
+<li><strong>Prolongement:</strong> changer une hypothèse, comparer deux mécanismes et définir la métrique qui déciderait entre eux.</li>
+</ul>
+<h2>Suivi après la séance</h2>
+<p>Dans les vingt-quatre heures, renvoyer à chaque apprenant son ticket annoté avec une seule priorité, la ressource précise à rouvrir et un mini-cas différent du cas guidé. La reprise demande trois éléments : une prédiction écrite, une trace conservée et une phrase expliquant l’écart. Au cours suivant, échantillonner deux productions : une qui a réparé la rupture et une qui reste ambiguë. Les discuter sans nommer les auteurs, puis faire expliciter le critère qui distingue les deux. Ne pas utiliser le taux de complétion comme preuve de maîtrise. La preuve de reprise est une chaîne correcte sur un cas nouveau, accompagnée d’une limite. Si la même rupture apparaît chez plus d’un tiers du groupe, corriger le support ou la démonstration avant d’attribuer le problème aux apprenants.</p>
+<p>Le suivi est clos seulement lorsque la nouvelle production montre la chaîne causale, la vérification et la frontière, et non lorsque le fichier a simplement été rendu.</p>
+<h2>Sources et frontière de preuve</h2>
+<ul>
+<li>Dossier de cours bilingue fourni par le propriétaire, chapitre 9.</li>
+<li>Schlag, Irie &amp; Schmidhuber, “Linear Transformers Are Secretly Fast Weight Programmers”, ICML (2021).</li>
+<li>Yang et al., “Parallelizing Linear Transformers with the Delta Rule over Sequence Length” (DeltaNet), NeurIPS (2024).</li>
+<li>Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.</li>
+</ul>
+<blockquote>
+<p><strong>Portée:</strong> Mécanismes établis ; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.</p>
+</blockquote>
+<h2>Ticket de sortie</h2>
+<p>En six lignes maximum : mécanisme; calcul ou trace; observation; frontière; niveau de preuve; prochaine expérience. Le formateur annote une seule rupture causale prioritaire pour la reprise.</p>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

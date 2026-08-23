@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher guide — How a model learns from examples</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · beginner · Session 11</span><div class="kind">Teacher guide — How a model learns from examples</div></div><div class="toolbar"><a class="back" href="/en/">← Back to course</a><a class="back" href="/fr/beginner/session-11/doc-prof/guide.html" hreflang="fr">Français</a><a class="src" href="/en/beginner/session-11/doc-prof/guide.md">Markdown source</a></div><main class="content"><h1>Teacher guide — How a model learns from examples</h1>
+<p><strong>Duration:</strong> 120 minutes<br>
+<strong>Positioning:</strong> Follow a complete learning loop without advanced math: example, prediction, error, small adjustment, repetition.<br>
+<strong>Expected evidence:</strong> Established mechanisms; numerical simplifications are pedagogical.</p>
+<h2>Observable outcomes and preparation</h2>
+<ul>
+<li>Distinguish model training from model use.</li>
+<li>Explain the role of examples, error, and parameters.</li>
+<li>Run one simple numerical update.</li>
+</ul>
+<p>Before class, the instructor runs the worked case and lab, prints the exercise packet, prepares a four-column board—assumption, prediction, observation, delta—and checks that every mathematical notation is paired with dimensions. The demonstration must not become slide reading.</p>
+<h2>Diagnostic</h2>
+<ol>
+<li>Explain in one sentence: <strong>An example and a target</strong>. What observation would falsify your explanation?</li>
+<li>Explain in one sentence: <strong>The prediction</strong>. What observation would falsify your explanation?</li>
+<li>Explain in one sentence: <strong>Measure the error</strong>. What observation would falsify your explanation?</li>
+</ol>
+<p><strong>Teaching decision:</strong> if two of three answers remain nominal or lack a validity condition, rebuild the vocabulary with a numerical example before any formula. A fluent but unfalsifiable answer does not count as mastery.</p>
+<h2>Timed plan</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Observable evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10 min</td>
+<td>Individual diagnostic, then pair comparison</td>
+<td>Three answers and one named uncertainty</td>
+</tr>
+<tr>
+<td>10–25 min</td>
+<td>Situation and vocabulary</td>
+<td>Annotated input → state → output diagram</td>
+</tr>
+<tr>
+<td>25–55 min</td>
+<td>Develop the mechanism on the board</td>
+<td>Shapes, assumptions, and intermediate calculation visible</td>
+</tr>
+<tr>
+<td>55–75 min</td>
+<td>Worked case with deliberate errors</td>
+<td>Reasoned correction, not only the right number</td>
+</tr>
+<tr>
+<td>75–95 min</td>
+<td>Causal lab: predict, change one variable, run</td>
+<td>Prediction / observation / delta table</td>
+</tr>
+<tr>
+<td>95–112 min</td>
+<td>Exercises 1 and 2 with peer correction</td>
+<td>Retained artifact and applied rubric</td>
+</tr>
+<tr>
+<td>112–120 min</td>
+<td>Exit ticket and transfer</td>
+<td>Mechanism, boundary, next experiment</td>
+</tr>
+</tbody>
+</table>
+<h2>Teaching notes</h2>
+<h3>1. An example and a target</h3>
+<p>An example replaces the rule with a signal: an input plus the expected answer. For “the sky is…”, the target “blue” explains nothing — it gives a point of comparison. Our toy model keeps only the numbers: input x = 2, target y = 1.</p>
+<h3>2. The prediction</h3>
+<p>The model applies whatever its current setting is: p = w × x. With w = 0.4 and x = 2 it proposes p = 0.8. That 0.8 is neither good nor bad in itself: it is the raw material for the comparison with the target 1.</p>
+<h3>3. Measure the error</h3>
+<p>The error turns the verdict into a signed number: e = 1 − 0.8 = +0.20, so predict higher. A prediction of 1.3 would give e = −0.30: predict lower. The sign gives the direction, the magnitude gives the size of the move.</p>
+<blockquote>
+<p><strong>Working formula:</strong> <code>error = target − prediction</code></p>
+</blockquote>
+<h3>4. Adjust one parameter</h3>
+<p>The update sizes the step with the learning rate: w ← 0.4 + 0.1 × 0.20 = 0.42. The new prediction 0.84 moves toward the target 1 without reaching it: each example pulls the setting a little, none dictates it.</p>
+<blockquote>
+<p><strong>Working formula:</strong> <code>new weight = old weight + learning rate × error</code></p>
+</blockquote>
+<h3>5. Repeat across many examples</h3>
+<p>Pre-training repeats the loop over millions of varied examples, served in batches. Pulled in turn toward 0.5 and toward 0.7, w settles near a compromise (≈ 0.54) that lowers the average error — no example is perfect, all are approximated.</p>
+<h3>6. Training ≠ conversation</h3>
+<p>They are two distinct regimes. During training, w changes: 0.4 → 0.42. During a conversation, w is frozen; only the contents of the context window vary. Your correction lives in the context, not in the weights.</p>
+<h3>Running the worked case</h3>
+<p>With weight 0.4, input 2, and target 1: prediction 0.8, error 0.2. With learning rate 0.1, the weight increases slightly. The lab shows the new prediction moving closer to 1.</p>
+<p>Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.</p>
+<h3>Lab protocol</h3>
+<ol>
+<li>Write a qualitative and, where possible, numerical prediction before touching a control.</li>
+<li>Change one variable only; retain a capture or record initial and final values.</li>
+<li>Explain the delta through the mechanism, not “the tool did that.”</li>
+<li>Test one boundary value and state where the model stops representing a real system.</li>
+</ol>
+<h2>Misconceptions</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Observable misconception</th>
+<th>Grounded correction</th>
+<th>Probe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>“An example and a target guarantees the outcome without assumptions or measurement.”</td>
+<td>An example replaces the rule with a signal: an input plus the expected answer. For “the sky is…”, the target “blue” explains nothing — it gives a point of comparison. Our toy model keeps only the numbers: input x = 2, target y = 1.</td>
+<td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>“The prediction guarantees the outcome without assumptions or measurement.”</td>
+<td>The model applies whatever its current setting is: p = w × x. With w = 0.4 and x = 2 it proposes p = 0.8. That 0.8 is neither good nor bad in itself: it is the raw material for the comparison with the target 1.</td>
+<td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>“Measure the error guarantees the outcome without assumptions or measurement.”</td>
+<td>The error turns the verdict into a signed number: e = 1 − 0.8 = +0.20, so predict higher. A prediction of 1.3 would give e = −0.30: predict lower. The sign gives the direction, the magnitude gives the size of the move.</td>
+<td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Boundary to maintain:</strong> This one-weight loop is a teaching model. Real models have many parameters, gradients, and optimizers.</p>
+</blockquote>
+<h2>Probing questions</h2>
+<ol>
+<li>If we remove or reverse <strong>An example and a target</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>The prediction</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Measure the error</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Adjust one parameter</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Repeat across many examples</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Training ≠ conversation</strong>, which output changes first, and what observation would show it?</li>
+</ol>
+<h2>Assessment</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Repeats terms without connecting input, transformation, and output.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Describes the chain but checks neither shape nor assumption.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Executes the case, explains the result, and names one limitation.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Transfers to a new case, compares an alternative, and proposes a measurement that could invalidate the choice.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit threshold:</strong> level 2 on the worked case and at least one exercise; a memorized formula without interpretation remains level 1.</p>
+<h2>Observation and remediation protocol</h2>
+<p>During discussion, the instructor records evidence rather than impressions. Evidence of understanding contains a named object, a justified transformation, and a checkable consequence. If a learner gives the right result without a chain, ask for the preceding line. If the chain is coherent but the result is wrong, preserve the chain and isolate the arithmetic error. If vocabulary from another concept is used, compare both mechanisms in an input, state, output, cost, and boundary table. Remediation targets the first break only: vocabulary, shapes, operation, interpretation, or claim scope. After correction, use a neighboring case with a changed value; success on the same example does not prove transfer. For pair work, assign operator and verifier roles, then swap. The verifier does not supply the answer: they request an assumption, check the shape, and ask what observation could contradict the reasoning. The instructor retains the exit ticket and classifies the dominant break. The next session opens with a three-minute problem aimed at that break instead of repeating the whole lesson.</p>
+<h2>Differentiation</h2>
+<ul>
+<li><strong>Support:</strong> provide shapes and the first transformation; let the learner complete interpretation and boundary.</li>
+<li><strong>Core path:</strong> worked case without result, lab with one assigned variable, diagnostic exercise.</li>
+<li><strong>Extension:</strong> change one assumption, compare two mechanisms, and define the metric that would decide between them.</li>
+</ul>
+<h2>Post-session follow-up</h2>
+<p>Within twenty-four hours, return each annotated exit ticket with one priority, the exact resource to reopen, and a mini-case different from the worked case. Revision requires three items: a written prediction, a retained trace, and one sentence explaining the delta. At the next session, sample two submissions: one that repaired the break and one that remains ambiguous. Discuss them anonymously, then state the criterion that separates them. Do not use completion rate as evidence of mastery. Evidence of remediation is a correct chain on a new case with a stated boundary. If the same break appears in more than one third of the group, repair the support or demonstration before blaming learners.</p>
+<p>Follow-up closes only when the new artifact shows the causal chain, check, and boundary—not merely when a file has been submitted.</p>
+<h2>Sources and evidence boundary</h2>
+<ul>
+<li>Rumelhart, Hinton &amp; Williams, “Learning representations by back-propagating errors”, Nature (1986).</li>
+<li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
+</ul>
+<blockquote>
+<p><strong>Scope:</strong> Established mechanisms; numerical simplifications are pedagogical. These references support the session frame; they do not turn a reported product choice into an independently verified result.</p>
+</blockquote>
+<h2>Exit ticket</h2>
+<p>In no more than six lines: mechanism; calculation or trace; observation; boundary; evidence level; next experiment. The instructor marks one priority causal break for revision.</p>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

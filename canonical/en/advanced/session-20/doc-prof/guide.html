@@ -1,0 +1,229 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher guide — Residual streams and attention over depth</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 20</span><div class="kind">Teacher guide — Residual streams and attention over depth</div></div><div class="toolbar"><a class="back" href="/en/">← Back to course</a><a class="back" href="/fr/advanced/session-20/doc-prof/guide.html" hreflang="fr">Français</a><a class="src" href="/en/advanced/session-20/doc-prof/guide.md">Markdown source</a></div><main class="content"><h1>Teacher guide — Residual streams and attention over depth</h1>
+<p><strong>Duration:</strong> 120 minutes<br>
+<strong>Positioning:</strong> Understand residual dilution, retrieval of earlier states, and depth-checkpoint trade-offs.<br>
+<strong>Expected evidence:</strong> Mixed: established mechanisms + source-reported Kimi K3-style choices.</p>
+<h2>Observable outcomes and preparation</h2>
+<ul>
+<li>Trace a residual stream.</li>
+<li>Compute a depth mixture.</li>
+<li>Evaluate storage cost.</li>
+</ul>
+<p>Before class, the instructor runs the worked case and lab, prints the exercise packet, prepares a four-column board—assumption, prediction, observation, delta—and checks that every mathematical notation is paired with dimensions. The demonstration must not become slide reading.</p>
+<h2>Diagnostic</h2>
+<ol>
+<li>Explain in one sentence: <strong>Residual connection</strong>. What observation would falsify your explanation?</li>
+<li>Explain in one sentence: <strong>Dilution</strong>. What observation would falsify your explanation?</li>
+<li>Explain in one sentence: <strong>Depth states</strong>. What observation would falsify your explanation?</li>
+</ol>
+<p><strong>Teaching decision:</strong> if two of three answers remain nominal or lack a validity condition, rebuild the vocabulary with a numerical example before any formula. A fluent but unfalsifiable answer does not count as mastery.</p>
+<h2>Timed plan</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+<th>Observable evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10 min</td>
+<td>Individual diagnostic, then pair comparison</td>
+<td>Three answers and one named uncertainty</td>
+</tr>
+<tr>
+<td>10–25 min</td>
+<td>Situation and vocabulary</td>
+<td>Annotated input → state → output diagram</td>
+</tr>
+<tr>
+<td>25–55 min</td>
+<td>Develop the mechanism on the board</td>
+<td>Shapes, assumptions, and intermediate calculation visible</td>
+</tr>
+<tr>
+<td>55–75 min</td>
+<td>Worked case with deliberate errors</td>
+<td>Reasoned correction, not only the right number</td>
+</tr>
+<tr>
+<td>75–95 min</td>
+<td>Causal lab: predict, change one variable, run</td>
+<td>Prediction / observation / delta table</td>
+</tr>
+<tr>
+<td>95–112 min</td>
+<td>Exercises 1 and 2 with peer correction</td>
+<td>Retained artifact and applied rubric</td>
+</tr>
+<tr>
+<td>112–120 min</td>
+<td>Exit ticket and transfer</td>
+<td>Mechanism, boundary, next experiment</td>
+</tr>
+</tbody>
+</table>
+<h2>Teaching notes</h2>
+<h1>Chapter 15 — Residual dilution and Attention Residuals</h1>
+<h3>15.1 Residual streams</h3>
+<p><strong>Goal:</strong> understand how deep Transformers preserve and update information. A residual connection adds a layer’s change to the current representation: x_next = x + F(x).</p>
+<p><strong>Intuition:</strong> Each editor keeps the current draft and adds a revision instead of rewriting from a blank page.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Start x₀=[1,2].</p>
+</li>
+<li>
+<p>Layer change F(x₀)=[0.5,−0.2].</p>
+</li>
+<li>
+<p>Residual result x₁=[1.5,1.8].</p>
+</li>
+<li>
+<p>A later layer receives both the old path and the new change.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> In a very deep network, repeatedly mixing everything into one stream may make some earlier signals difficult to recover. This is called residual dilution in the supplied narrative.</p>
+<p><strong>Why it matters:</strong> Residual connections help optimization, but they do not guarantee every useful earlier feature stays equally accessible.</p>
+<p><strong>Quick check:</strong> If x=[3,1] and F(x)=[−1,2], what is x+F(x)? Answer: [2,3].</p>
+<h3>15.2 Attention over depth</h3>
+<p><strong>Goal:</strong> let a layer choose among earlier representations, not only accept the latest accumulated stream. Attention Residuals, abbreviated AttnRes, use attention-like weighting over depth.</p>
+<p><strong>Intuition:</strong> A researcher compares several saved drafts and chooses the most relevant passages for the next revision.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Keep selected earlier layer outputs or block summaries.</p>
+</li>
+<li>
+<p>Compute relevance scores for the current layer.</p>
+</li>
+<li>
+<p>Normalize the scores into weights.</p>
+</li>
+<li>
+<p>Form a weighted mixture and use it in the new computation.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> three depth states are h₁=[1,0], h₂=[0,2], h₃=[3,1]. Weights [0.2,0.3,0.5] give 0.2h₁+0.3h₂+0.5h₃ = [1.7,1.1].</p>
+<p><strong>Why it matters:</strong> Attention over depth costs storage and computation. Blockwise AttnRes reduces this cost by keeping or attending to coarser checkpoints rather than every layer output.</p>
+<p><strong>Quick check:</strong> What do AttnRes weights sum to after softmax? Answer: 1.</p>
+<h3>15.3 Evidence boundary</h3>
+<p><strong>Goal:</strong> avoid treating an architectural sketch as a released specification. Exact checkpoint spacing, equations and layer placement must be verified from the authoritative Kimi K3 source.</p>
+<p><strong>Intuition:</strong> A building concept drawing explains the idea but is not the final engineering blueprint.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Mechanism-level lesson: learned access to earlier depth states may fight dilution.</p>
+</li>
+<li>
+<p>Product-level details: exact block sizes and reported gains require primary evidence.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> This distinction keeps the course useful even if future releases revise names or numbers.</p>
+<p><strong>Why it matters:</strong> Scientific reading means tracking what is derived, what is measured and what is merely reported.</p>
+<p><strong>Quick check:</strong> Which source should settle an exact implementation dispute? Answer: official code or an authoritative technical report for the exact model version.</p>
+<h3>Running the worked case</h3>
+<p>Depth scores [2,1,0] over {x₂₄,x₁₂,x₀} give softmax ≈ [0.67,0.24,0.09]. The mixture favors x₂₄, the most recent checkpoint, while the other two together retain 33%.</p>
+<p>Do not reveal the result at once. Ask learners to predict the next operation, its shape, and the expected sign. After each line ask: “What changed? What stayed fixed? Which assumption did we use?” A calculation error repaired with a causal chain is worth more than a guessed result.</p>
+<h3>Lab protocol</h3>
+<ol>
+<li>Write a qualitative and, where possible, numerical prediction before touching a control.</li>
+<li>Change one variable only; retain a capture or record initial and final values.</li>
+<li>Explain the delta through the mechanism, not “the tool did that.”</li>
+<li>Test one boundary value and state where the model stops representing a real system.</li>
+</ol>
+<h2>Misconceptions</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Observable misconception</th>
+<th>Grounded correction</th>
+<th>Probe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>“Residual connection guarantees the outcome without assumptions or measurement.”</td>
+<td>Addition changes everything: x_{l+1} = x_l + F_l(x_l). Each layer ADDS its transformation to the stream instead of replacing it; if F ≡ 0, x passes through unchanged — the identity path guarantees a direct gradient to every layer.</td>
+<td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>“Dilution guarantees the outcome without assumptions or measurement.”</td>
+<td>Under the assumption of roughly orthogonal contributions (‖F_l‖ = 0.5), the energy follows ‖x_l‖² ≈ 1 + 0.25·l: x₀’s share goes from 100% to 25% (l = 12), 14.3% (l = 24), 7.7% (l = 48). Diluted, never erased — addition is conservative.</td>
+<td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>“Depth states guarantees the outcome without assumptions or measurement.”</td>
+<td>The solution: photograph along the way. Keep a few chosen x_j — {x₀, x₁₂, x₂₄} — as retrieval points along depth, the informational analogue of training checkpoints.</td>
+<td>Ask for a counterexample, then restate the mechanism with its validity condition.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Boundary to maintain:</strong> AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.</p>
+</blockquote>
+<h2>Probing questions</h2>
+<ol>
+<li>If we remove or reverse <strong>Residual connection</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Dilution</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Depth states</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Depth scores</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>Blocking</strong>, which output changes first, and what observation would show it?</li>
+<li>If we remove or reverse <strong>What this does not prove</strong>, which output changes first, and what observation would show it?</li>
+</ol>
+<h2>Assessment</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Repeats terms without connecting input, transformation, and output.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Describes the chain but checks neither shape nor assumption.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Executes the case, explains the result, and names one limitation.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Transfers to a new case, compares an alternative, and proposes a measurement that could invalidate the choice.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit threshold:</strong> level 2 on the worked case and at least one exercise; a memorized formula without interpretation remains level 1.</p>
+<h2>Observation and remediation protocol</h2>
+<p>During discussion, the instructor records evidence rather than impressions. Evidence of understanding contains a named object, a justified transformation, and a checkable consequence. If a learner gives the right result without a chain, ask for the preceding line. If the chain is coherent but the result is wrong, preserve the chain and isolate the arithmetic error. If vocabulary from another concept is used, compare both mechanisms in an input, state, output, cost, and boundary table. Remediation targets the first break only: vocabulary, shapes, operation, interpretation, or claim scope. After correction, use a neighboring case with a changed value; success on the same example does not prove transfer. For pair work, assign operator and verifier roles, then swap. The verifier does not supply the answer: they request an assumption, check the shape, and ask what observation could contradict the reasoning. The instructor retains the exit ticket and classifies the dominant break. The next session opens with a three-minute problem aimed at that break instead of repeating the whole lesson.</p>
+<h2>Differentiation</h2>
+<ul>
+<li><strong>Support:</strong> provide shapes and the first transformation; let the learner complete interpretation and boundary.</li>
+<li><strong>Core path:</strong> worked case without result, lab with one assigned variable, diagnostic exercise.</li>
+<li><strong>Extension:</strong> change one assumption, compare two mechanisms, and define the metric that would decide between them.</li>
+</ul>
+<h2>Post-session follow-up</h2>
+<p>Within twenty-four hours, return each annotated exit ticket with one priority, the exact resource to reopen, and a mini-case different from the worked case. Revision requires three items: a written prediction, a retained trace, and one sentence explaining the delta. At the next session, sample two submissions: one that repaired the break and one that remains ambiguous. Discuss them anonymously, then state the criterion that separates them. Do not use completion rate as evidence of mastery. Evidence of remediation is a correct chain on a new case with a stated boundary. If the same break appears in more than one third of the group, repair the support or demonstration before blaming learners.</p>
+<p>Follow-up closes only when the new artifact shows the causal chain, check, and boundary—not merely when a file has been submitted.</p>
+<h2>Sources and evidence boundary</h2>
+<ul>
+<li>Owner-supplied bilingual course packet, Chapter 15.</li>
+<li>He et al., “Deep Residual Learning for Image Recognition”, CVPR (2016).</li>
+<li>Elhage et al., “A Mathematical Framework for Transformer Circuits” (residual-stream view), Anthropic (2021).</li>
+<li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
+</ul>
+<blockquote>
+<p><strong>Scope:</strong> Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.</p>
+</blockquote>
+<h2>Exit ticket</h2>
+<p>In no more than six lines: mechanism; calculation or trace; observation; boundary; evidence level; next experiment. The instructor marks one priority causal break for revision.</p>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

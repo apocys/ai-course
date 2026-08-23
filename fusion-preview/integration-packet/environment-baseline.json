@@ -1,0 +1,85 @@
+{
+  "schema": "fusion-integration-environment-baseline/v1",
+  "capturedAt": "2026-08-01T23:23:23Z",
+  "secretsIncluded": false,
+  "repository": {
+    "path": "/home/apocyz_runner/ai-course",
+    "branch": "jarvis/course-fusion-6-waves",
+    "head": "cf859ea8344d25d4c8c0aa7ba719819da4212e22",
+    "remotes": [
+      "origin\tgit@github.com:apocys/ai-course.git (fetch)",
+      "origin\tgit@github.com:apocys/ai-course.git (push)"
+    ],
+    "trackedFileCount": 720,
+    "workingTreeStatus": "?? fusion-preview/\n?? scripts/audit-fusion-wave1.js\n?? scripts/audit-fusion-wave2.js\n?? scripts/audit-fusion-wave3.js\n?? scripts/audit-fusion-wave4.js\n?? scripts/audit-fusion-wave5.js\n?? scripts/audit-fusion-wave6.js\n?? tests/fusion-wave1-preview.test.js\n?? tests/fusion-wave2-preview.test.js\n?? tests/fusion-wave3-preview.test.js\n?? tests/fusion-wave4-preview.test.js\n?? tests/fusion-wave5-preview.test.js\n?? tests/fusion-wave6-preview.test.js"
+  },
+  "manifests": {
+    "canonicalTrackedFiles": 720,
+    "previewCorpusFiles": 360
+  },
+  "production": {
+    "localHealth": {
+      "url": "http://127.0.0.1:3480/health",
+      "httpStatus": 200,
+      "body": {
+        "status": "ok",
+        "service": "ai-course",
+        "revision": "cf859ea8344d25d4c8c0aa7ba719819da4212e22",
+        "locales": [
+          "fr",
+          "en"
+        ]
+      }
+    },
+    "publicHealth": {
+      "url": "https://cours.spawnkit.ai/health",
+      "httpStatus": 200,
+      "body": {
+        "status": "ok",
+        "service": "ai-course",
+        "revision": "cf859ea8344d25d4c8c0aa7ba719819da4212e22",
+        "locales": [
+          "fr",
+          "en"
+        ]
+      }
+    },
+    "pm2Apps": [
+      {
+        "name": "ai-course",
+        "pm_id": 9,
+        "pid": 3115853,
+        "status": "online",
+        "cwd": "/home/apocyz_runner/clawd",
+        "script": "/home/apocyz_runner/ai-course/site/server.js",
+        "interpreter": "node",
+        "exec_mode": "fork_mode",
+        "nodeVersion": "22.22.3",
+        "appVersion": "1.0.0",
+        "restartTime": 0,
+        "createdAt": 1785094305648,
+        "uptimeSince": 1785307519086,
+        "appRevision": "cf859ea8344d25d4c8c0aa7ba719819da4212e22"
+      }
+    ]
+  },
+  "safety": {
+    "mutationsPerformed": [
+      "created files only under fusion-preview/integration-packet/"
+    ],
+    "notPerformed": [
+      "canonical content edits",
+      "routing edits",
+      "server edits",
+      "package metadata edits",
+      "PM2 mutation",
+      "Caddy mutation",
+      "production mutation",
+      "git stage",
+      "commit",
+      "push",
+      "PR",
+      "deploy"
+    ]
+  }
+}

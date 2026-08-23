@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercises with solutions — Residual streams and attention over depth</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 20</span><div class="kind">Exercises with solutions — Residual streams and attention over depth</div></div><div class="toolbar"><a class="back" href="/en/">← Back to course</a><a class="back" href="/fr/advanced/session-20/exercises/exercises.html" hreflang="fr">Français</a><a class="src" href="/en/advanced/session-20/exercises/exercises.md">Markdown source</a></div><main class="content"><h1>Exercises with solutions — Residual streams and attention over depth</h1>
+<p><strong>General instruction:</strong> every answer must show data, transformation, result, one check, and one limitation. A bare number or copied definition is insufficient.</p>
+<blockquote>
+<p><strong>Starting data:</strong> Depth scores [2,1,0] over {x₂₄,x₁₂,x₀} give softmax ≈ [0.67,0.24,0.09]. The mixture favors x₂₄, the most recent checkpoint, while the other two together retain 33%.</p>
+<p><strong>Boundary to retain:</strong> AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.</p>
+</blockquote>
+<h2>Exercise 1 — Calculated trace — Residual connection</h2>
+<p>Reproduce and annotate the chain <code>x_{l+1}=x_l+F_l(x_l)</code>. Increase the third checkpoint score from 2 to 2.4 in [0,1,2]. Recompute depth-softmax weights.</p>
+<p><strong>Deliverable:</strong> a data → operation → result → interpretation table, plus two sentences about the changed value.</p>
+<details><summary>Worked solution</summary>
+<p>Depth scores [2,1,0] over {x₂₄,x₁₂,x₀} give softmax ≈ [0.67,0.24,0.09]. The mixture favors x₂₄, the most recent checkpoint, while the other two together retain 33%.</p>
+<p><strong>Solved variant:</strong> Weights move from about [0.090,0.245,0.665] to [0.068,0.184,0.748]. Retrieval concentrates more on the third checkpoint while retaining nonzero contributions from the other two.</p>
+<p>Addition changes everything: x_{l+1} = x_l + F_l(x_l). Each layer ADDS its transformation to the stream instead of replacing it; if F ≡ 0, x passes through unchanged — the identity path guarantees a direct gradient to every layer. Under the assumption of roughly orthogonal contributions (‖F_l‖ = 0.5), the energy follows ‖x_l‖² ≈ 1 + 0.25·l: x₀’s share goes from 100% to 25% (l = 12), 14.3% (l = 24), 7.7% (l = 48). Diluted, never erased — addition is conservative. The minimum check covers dimensions, sign, and order of magnitude. If the observed change contradicts the prediction, locate the first operation whose direction changes instead of fixing only the final line.</p>
+</details>
+<h3>Rubric Exercise 1 — /10</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit data and shapes</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Traceable calculation</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Prediction before variation</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Interpretation and check</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Named limitation</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<h2>Exercise 2 — Diagnose a seductive explanation — Depth states</h2>
+<p>A colleague claims: « Depth states proves the system will be accurate, fast, and stable in every context. »</p>
+<ol>
+<li>Separate mechanism, assumption, observation, and conclusion.</li>
+<li>Name two correct lesson elements and two unsupported extrapolations.</li>
+<li>Propose a bounded experiment with controlled variable, metric, and stop threshold.</li>
+<li>Rewrite the claim as one defensible sentence.</li>
+</ol>
+<details><summary>Reasoned solution</summary>
+<p>The solution: photograph along the way. Keep a few chosen x_j — {x₀, x₁₂, x₂₄} — as retrieval points along depth, the informational analogue of training checkpoints. Session 12’s mechanism, rotated 90°: a query from the current layer scores the retained states — scores [2, 1, 0] over {x₂₄, x₁₂, x₀} → softmax [0.665, 0.245, 0.090] — then mixes the values. Retrieval is chosen, no longer endured. AttnRes is presented as a course mechanism and source-reported case study; exact Kimi K3 details require a primary source.</p>
+<p>The claim mixes a local relation with a global guarantee. A defensible version states only the observed mechanism, test conditions, and measured metric. Stop the test if shapes become invalid, the metric crosses the declared degradation threshold, or another variable changes.</p>
+</details>
+<h3>Rubric Exercise 2 — /10</h3>
+<p>2 points per element: separation, lesson grounding, extrapolations, protocol, and rewrite.</p>
+<h2>Exercise 3 — Architecture decision and transfer — Blocking</h2>
+<p>You must reproduce the worked case “Depth scores [2,1,0] over {x₂₄,x₁₂,x₀} give softmax ≈ [0.67,0.24,0.09]. The mixture favors x₂₄, the most recent checkpoint, while the other two together retain 33%.” under two conditions. Option A uses the full chain through “Blocking.” Option B is a transparent baseline that retains “Residual connection,” calculates the expected output directly, and does not use the compression or adjustment mechanism studied. Build a decision record containing:</p>
+<ul>
+<li>the workload and dominant constraint;</li>
+<li>each option’s mechanism, without slogans;</li>
+<li>one quality, memory, or latency prediction;</li>
+<li>one case where your preferred procedure loses;</li>
+<li>an A/B protocol, metrics, and rollback threshold;</li>
+<li>a bounded verdict: choose, defer, or reject.</li>
+</ul>
+<details><summary>Elements of a strong solution</summary>
+<p>Group: one checkpoint per block of 12 layers → 4 states, 128 MiB (÷12). Granularity becomes a slider — 48, 12, 4, or 1 states: from “nearly redundant” to “no choice left”. The bounded reading: 0.665 measures x₂₄’s influence in THIS module, at THIS layer, for THIS token. The residual path carries x₂₄ regardless, and perfectly readable weights can accompany a module that explains nothing — the [0.333…] case proves it. Mixed: established mechanisms + source-reported Kimi K3-style choices.</p>
+<p>A strong answer does not make the newer mechanism the default winner. It retains a measurable baseline, sets thresholds before testing, and separates component cost from whole-system behavior. The verdict names what remains uncertain and the next evidence that could change it.</p>
+</details>
+<h3>Rubric Exercise 3 — /15</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framing and baseline</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Compared causal chains</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Protocol and metrics</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Rollback threshold</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Bounded verdict</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+<h2>Extension</h2>
+<p>Repeat Exercise 3 after reversing the dominant constraint. If you optimized memory, impose a strict quality floor; if you optimized fidelity, halve the memory budget. Identify the first part of the verdict that changes and the evidence required.</p>
+<h2>Review before submission</h2>
+<p>Review the packet as if another group had to reproduce it without speaking to you. Are all starting values or assumptions present? Are shapes or roles stated before operations? Does the prediction truly precede the observation? Is the result translated into behavior rather than left as an isolated number? Did you test a boundary value and identify a stop condition? Does the procedure or architecture choice retain a measurable baseline and a rollback threshold set before the test? Finally, highlight one sentence that states what is established, one that remains a hypothesis, and one measurement that could change your verdict. If any element is missing, the work is not reproducible.</p>
+<h2>Reference appendix for correction</h2>
+<h1>Chapter 15 — Residual dilution and Attention Residuals</h1>
+<h3>15.1 Residual streams</h3>
+<p><strong>Goal:</strong> understand how deep Transformers preserve and update information. A residual connection adds a layer’s change to the current representation: x_next = x + F(x).</p>
+<p><strong>Intuition:</strong> Each editor keeps the current draft and adds a revision instead of rewriting from a blank page.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Start x₀=[1,2].</p>
+</li>
+<li>
+<p>Layer change F(x₀)=[0.5,−0.2].</p>
+</li>
+<li>
+<p>Residual result x₁=[1.5,1.8].</p>
+</li>
+<li>
+<p>A later layer receives both the old path and the new change.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> In a very deep network, repeatedly mixing everything into one stream may make some earlier signals difficult to recover. This is called residual dilution in the supplied narrative.</p>
+<p><strong>Why it matters:</strong> Residual connections help optimization, but they do not guarantee every useful earlier feature stays equally accessible.</p>
+<p><strong>Quick check:</strong> If x=[3,1] and F(x)=[−1,2], what is x+F(x)? Answer: [2,3].</p>
+<h3>15.2 Attention over depth</h3>
+<p><strong>Goal:</strong> let a layer choose among earlier representations, not only accept the latest accumulated stream. Attention Residuals, abbreviated AttnRes, use attention-like weighting over depth.</p>
+<p><strong>Intuition:</strong> A researcher compares several saved drafts and chooses the most relevant passages for the next revision.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Keep selected earlier layer outputs or block summaries.</p>
+</li>
+<li>
+<p>Compute relevance scores for the current layer.</p>
+</li>
+<li>
+<p>Normalize the scores into weights.</p>
+</li>
+<li>
+<p>Form a weighted mixture and use it in the new computation.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> three depth states are h₁=[1,0], h₂=[0,2], h₃=[3,1]. Weights [0.2,0.3,0.5] give 0.2h₁+0.3h₂+0.5h₃ = [1.7,1.1].</p>
+<p><strong>Why it matters:</strong> Attention over depth costs storage and computation. Blockwise AttnRes reduces this cost by keeping or attending to coarser checkpoints rather than every layer output.</p>
+<p><strong>Quick check:</strong> What do AttnRes weights sum to after softmax? Answer: 1.</p>
+<h3>15.3 Evidence boundary</h3>
+<p><strong>Goal:</strong> avoid treating an architectural sketch as a released specification. Exact checkpoint spacing, equations and layer placement must be verified from the authoritative Kimi K3 source.</p>
+<p><strong>Intuition:</strong> A building concept drawing explains the idea but is not the final engineering blueprint.</p>
+<p><strong>Step by step</strong></p>
+<ul>
+<li>
+<p>Mechanism-level lesson: learned access to earlier depth states may fight dilution.</p>
+</li>
+<li>
+<p>Product-level details: exact block sizes and reported gains require primary evidence.</p>
+</li>
+</ul>
+<p><strong>Worked example:</strong> This distinction keeps the course useful even if future releases revise names or numbers.</p>
+<p><strong>Why it matters:</strong> Scientific reading means tracking what is derived, what is measured and what is merely reported.</p>
+<p><strong>Quick check:</strong> Which source should settle an exact implementation dispute? Answer: official code or an authoritative technical report for the exact model version.</p>
+<h2>Sources and evidence boundary</h2>
+<ul>
+<li>Owner-supplied bilingual course packet, Chapter 15.</li>
+<li>He et al., “Deep Residual Learning for Image Recognition”, CVPR (2016).</li>
+<li>Elhage et al., “A Mathematical Framework for Transformer Circuits” (residual-stream view), Anthropic (2021).</li>
+<li>Course source packet supplied by the owner; named-product details remain source-reported until primary verification.</li>
+</ul>
+<blockquote>
+<p><strong>Scope:</strong> Mixed: established mechanisms + source-reported Kimi K3-style choices. These references support the session frame; they do not turn a reported product choice into an independently verified result.</p>
+</blockquote>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

@@ -337,7 +337,9 @@ Pas de `tool_result` à renvoyer : appel à sens unique.
 
 ```json
 {"stop_reason": "max_tokens",
- "content": [ ..., {"type": "tool_use", "input": {"city": "Ly```
+ "content": [ ..., {"type": "tool_use", "input": {"city": "Ly
+```
+
 
 Le JSON d'`input` peut être **tronqué en plein vol**.
 

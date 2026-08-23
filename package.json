@@ -4,10 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "node build-course-index.js && node build-learning-systems.js",
+    "build": "node scripts/generate-curriculum-expansion.js && node scripts/rebuild-curriculum-quality.js && node build-course-index.js && node build-learning-systems.js",
     "test": "node --test tests/*.test.js",
     "verify": "npm test && npm run build && npm run audit",
-    "audit": "node scripts/audit-course.js"
+    "audit": "node scripts/audit-course.js && node tests/curriculum-product-quality.test.js && npm run audit:substance",
+    "audit:substance": "node scripts/audit-slide-substance.js --strict"
   },
   "repository": {
     "type": "git",

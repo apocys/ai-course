@@ -1,5 +1,17 @@
 # Rebuild progress
 
+## Additive 13-session curriculum candidate — 2026-08-02
+
+- **State:** built and verified on `watchtower/add-13-curriculum-sessions`; not deployed.
+- **Base:** restored pre-fusion commit `546228a8a78b55528c47a661f141be9051b85a58`.
+- **Scope:** Beginner 11, Intermediate 11, Advanced 11–21 in French and English; five rendered supports + five editable sources per session; eight causal labs.
+- **Preservation:** 634/634 prior learner artifacts match the pre-expansion SHA-256 fixture.
+- **Execution:** `npm run verify` 105/105; audit 0 critical/0 warnings; route sweep 474/474; Playwright 272/272; browser errors 0.
+- **Evidence:** `reports/curriculum-expansion-proof.md` and `reports/curriculum-expansion-browser-qa.json`.
+- **Boundary:** named-human editorial/technical approval and production promotion remain open.
+
+## Historical rebuild tracker
+
 **Status:** 🔴 editorially rejected; human review gate open
 **Branch:** `fix/canonical-bilingual-systems`
 **Production baseline:** `45c7fd384e4f66d3203c0eb32cab54a11885d38b`

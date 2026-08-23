@@ -67,7 +67,7 @@ style: |
 ### Applied AI · Niveau Débutant 🟢 · Session 10 — LA FINALE
 **Yann Isola**
 
-**[Image : fusée stylisée décollant d'un livre ouvert, traînée de lumière sarcelle et cuivre sur fond nuit #1A2230, petites étoiles. Style flat design chaleureux.]**
+![bg right:40%](../../../assets/beginner/session-10/-fus-e-stylis-e-d-collant-d-un.png)
 
 <!-- Notes : accueillir chaleureusement. Annoncer la promesse : « Aujourd'hui, pas de nouveau chapitre. Aujourd'hui, VOUS êtes le chapitre. Vous allez inventer et présenter votre propre application IA. » -->
 
@@ -100,7 +100,7 @@ style: |
 | **S4** L'art du prompt | **S5** L'IA qui voit, entend, crée | **S6** L'éthique |
 | **S7** L'IA dans la vraie vie | **S8** L'IA et la créativité | **S9** L'esprit critique |
 
-**[Image : route sinueuse avec 9 bornes kilométriques colorées, un personnage au départ (petit, hésitant) et le même à l'arrivée (grand, souriant, cape de super-héros sarcelle).]**
+![bg right:40%](../../../assets/beginner/session-10/slide-3-le-grand-voyage-route-sinueuse-avec-9-bornes-k.png)
 
 <!-- Notes : reconstruire la frise AVEC eux : « Qui se souvient de la session 3 ? Un mot ! » Rythme rapide, ambiance jeu de mémoire. 10 min max. -->
 
@@ -133,7 +133,7 @@ style: |
 - Répondez **A, B, C ou D** à l'ardoise
 - 1 point par bonne réponse · correction immédiate
 
-**[Image : quatre ardoises levées affichant A, B, C, D, mains enthousiastes, confettis discrets aux couleurs de la palette.]**
+![bg right:40%](../../../assets/beginner/session-10/slide-5-quiz-de-r-vision-quatre-ardoises-lev-es-afficha.png)
 
 <!-- Notes : utiliser quiz/quiz.md ou la section quiz de la page web. Corriger en une phrase par question. Les équipes formées ici restent pour le projet — c'est voulu. -->
 
@@ -144,7 +144,7 @@ style: |
 # 🛠️ LE PROJET FINAL
 ### « Invente ton application IA »
 
-**[Image : plan d'architecte déroulé avec une ampoule lumineuse au centre, crayons, équerre, petites icônes d'app autour. Tons cuivre et sarcelle sur fond sombre.]**
+![bg right:40%](../../../assets/beginner/session-10/slide-5-quiz-de-r-vision-plan-d-architecte-d-roul-avec.png)
 
 <!-- Notes : marquer le tournant de la session. À partir de maintenant, ILS travaillent, vous coachez. -->
 
@@ -213,7 +213,7 @@ style: |
 6. **Un risque + votre parade** 🛡️
 7. **Le moment « waouh »** — quand l'utilisateur dit merci 🙏
 
-**[Image : fiche canevas stylisée avec cases à remplir, main tenant un crayon cuivre.]**
+![bg right:40%](../../../assets/beginner/session-10/slide-10-le-canevas-projet-fiche-canevas-stylis-e-avec-ca.png)
 
 <!-- Notes : 5 min de tempête d'idées (on note tout, on ne juge pas), 5 min de choix, 15 min de canevas. Circuler entre les équipes, questions de relance dans le guide. -->
 
@@ -250,7 +250,7 @@ style: |
 - **Comment l'IA aide**
 - **Un risque + votre solution** 🛡️
 
-**[Image : affiche A3 exemple, dessinée à la main, feutres colorés, style joyeux et imparfait — pour montrer qu'on ne cherche pas de la perfection.]**
+![bg right:40%](../../../assets/beginner/session-10/slide-12-l-affiche-affiche-a3-exemple-dessin-e-la.png)
 
 <!-- Notes : phase 2, après la pause. 15 min chrono. L'affiche imparfaite mais claire bat l'affiche jolie mais vide. -->
 
@@ -276,7 +276,7 @@ style: |
 # 🎤 Place aux pitchs !
 ### 2 minutes · applaudissements obligatoires · votez avec vos gommettes 🗳️
 
-**[Image : petite scène avec projecteur, silhouettes d'enfants et d'adultes présentant une affiche, public enthousiaste. Ambiance chaleureuse cuivre/sarcelle.]**
+![bg right:40%](../../../assets/beginner/session-10/slide-13-le-gabarit-de-pitch-petite-sc-ne-avec-projecteur-s.png)
 
 <!-- Notes : ordre de passage au tableau. Signal à 1 min 30, stop ferme (et souriant) à 2 min. Une question du public ou du prof par équipe, 30 s max. -->
 
@@ -356,7 +356,7 @@ style: |
 - 🔍 **Rester critique** — croiser les sources, se méfier des titres sensationnels
 - 🚀 **Continuer avec Applied AI** — le niveau intermédiaire vous attend !
 
-**[Image : boussole stylisée dont l'aiguille pointe vers une étoile, chemins multiples qui partent dans plusieurs directions, tous éclairés.]**
+![bg right:40%](../../../assets/beginner/session-10/slide-19-comment-continuer-apprendre-boussole-stylis-e-dont-l-aigui.png)
 
 <!-- Notes : insister sur « 10 min/semaine avec un objectif réel » : la régularité bat l'intensité. Mentionner les ateliers en médiathèque pour les publics sans matériel. -->
 
@@ -371,7 +371,7 @@ style: |
 - Lecture volontaire de quelques engagements 🙋
 - Le post-it part avec vous : c'est votre contrat avec vous-même
 
-**[Image : main collant un post-it sarcelle sur un mur couvert d'autres post-its colorés, chaleur et fierté dans la composition.]**
+![bg right:40%](../../../assets/beginner/session-10/slide-20-votre-engagement-main-collant-un-post-it-sarcel.png)
 
 <!-- Notes : moment calme et personnel. Exemples si besoin : « …je vérifie avant de partager », « …j'utilise l'IA pour réviser », « …j'explique à mes grands-parents ce qu'est un deepfake ». -->
 
@@ -385,7 +385,7 @@ style: |
 2. **Votre esprit critique vaut plus que n'importe quel algorithme.** 🔍
 3. **Le futur de l'IA n'est pas écrit** — il sera ce que VOUS en ferez. ✊
 
-**[Image : trois pierres précieuses stylisées (sarcelle, cuivre, menthe) posées sur un livre ouvert, rayonnement doux.]**
+![bg right:40%](../../../assets/beginner/session-10/slide-21-les-3-choses-retenir-pour-toujours-trois-pierres-pr-cieuses-styli.png)
 
 <!-- Notes : ralentir le débit. Ces trois phrases sont l'héritage du cours. Les faire éventuellement répéter à voix haute — oui, ça marche, même avec des ados. -->
 
@@ -400,6 +400,6 @@ style: |
 
 **Yann Isola · Applied AI · Niveau Débutant 🟢**
 
-**[Image : la même scène que la slide 1 — l'enfant et le petit robot sur le banc — mais cette fois ils se lèvent et marchent ensemble vers un lever de soleil cuivre. Boucle bouclée.]**
+![bg right:40%](../../../assets/beginner/session-10/slide-21-les-3-choses-retenir-pour-toujours-la-m-me-sc-ne-que-la-slide-1-l.png)
 
 <!-- Notes : remise des diplômes 🎓 si imprimés, photo de groupe avec les affiches (⚠ autorisations d'image, surtout pour les mineurs !), applaudissements finaux. Rester disponible après la séance pour les questions « et maintenant ? ». -->

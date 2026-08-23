@@ -15,7 +15,7 @@ table { font-size: 0.85em; }
 
 <!-- _class: lead -->
 
-#Claude Agent SDK
+# Claude Agent SDK
 ## Building agentic systems in production
 
 **Applied AI — Advanced level · Session 3**
@@ -65,28 +65,36 @@ Calling the API (Application Programming Interface) “by hand” requires rewri
 
 ---
 
-## Slide 5 — The class `Agent````python
+## Slide 5 — The class `Agent`
+
+```python
 from claude_agent_sdk import Agent
 
 agent_support = Agent(
-    name="support-client",           # routage, logs, handoffs
-    model="claude-sonnet-4-5",       # ⚠ identifiant volatile
+    name="support-client",           # routing, logs, handoffs
+    model="claude-sonnet-4-5",       # ⚠ volatile identifier
     instructions=(
-        "Tu es l'agent support d'Acme. Réponds en français. "
-        "Cite toujours la source interne utilisée."
+        "You are Acme's support agent. Reply in English. "
+        "Always cite the internal source you used."
     ),
-    tools=[chercher_kb, creer_ticket],
+    tools=[search_kb, creer_ticket],
 )
-````instructions` = **the behavioral contract**. Anything not there is left to interpretation of the model.
+```
+
+`instructions` = **the behavioral contract**. Anything not there is left to interpretation of the model.
 
 ---
 
-## Slide 6 — The `Runner`: the agentic loop```python
+## Slide 6 — The `Runner`: the agentic loop
+
+```python
 from claude_agent_sdk import Runner
 
-res = Runner.run(agent_support, "Facturé deux fois ce mois-ci.")
+res = Runner.run(agent_support, "Billed twice this month.")
 print(res.final_output)
-```What `Runner.run()` does:
+```
+
+What `Runner.run()` does:
 
 1. Send message + instructions + tool diagrams
 2. The model responds: final text **or** tool calls
@@ -95,17 +103,21 @@ print(res.final_output)
 
 ---
 
-## Slide 7 — The complete flow```
-Utilisateur → [Guardrail entrée] → Agent (modèle)
+## Slide 7 — The complete flow
+
+```
+        User → [Guardrail input] → Agent (model)
                                      │
-                   ┌── appel outil ──┤── handoff ──→ Autre agent
+                   ┌── tool call ────┤── handoff ──→ Other agent
                    ▼                 │
-              Exécution outil        ▼
-                   │           Réponse finale
-                   └── résultat ──→ (boucle)
+              Tool execution         ▼
+                   │           Final response
+                   └── result ──→ (loop)
                                      │
-                             [Guardrail sortie] → Utilisateur
-```The **hooks** observe each arrow. The **typed context** circulates everywhere — never in the prompt.
+                             [Guardrail output] → User
+```
+
+The **hooks** observe each arrow. The **typed context** circulates everywhere — never in the prompt.
 
 ---
 
@@ -114,23 +126,27 @@ Utilisateur → [Guardrail entrée] → Agent (modèle)
 - `Runner.run()` — **synchronous**, simple scripts
 - `Runner.run_async()` — **asyncio**, mandatory for parallel
 
-> Typical question: “Five independent analyzes to be launched simultaneously — which method?” » → `run_async` + `asyncio.gather`
+> Typical question: “Five independent analyzes to be launched simultaneously — which method?” → `run_async` + `asyncio.gather`
 
 ---
 
-## Slide 9 — Tools: the decorator `@tool````python
-@tool
-def chercher_kb(requete: str, max_resultats: int = 5) -> str:
-    """Recherche dans la base de connaissances interne.
+## Slide 9 — Tools: the decorator `@tool`
 
-    À utiliser pour toute question produit ou procédure.
+```python
+@tool
+def search_kb(query: str, max_results: int = 5) -> str:
+    """Search the internal knowledge base.
+
+    Use for any product or procedure question.
 
     Args:
-        requete: termes de recherche en langage naturel.
-        max_resultats: nombre maximal de documents.
+        query: natural-language search terms.
+        max_results: maximum number of documents.
     """
     ...
-```- **Docstring → description sent to model**
+```
+
+- **Docstring → description sent to model**
 - **Type hints → JSON schema** (JavaScript Object Notation)
 - Default value → optional parameter
 
@@ -138,7 +154,7 @@ def chercher_kb(requete: str, max_resultats: int = 5) -> str:
 
 ## Slide 10 — The docstring is prompt engineering
 
-❌ `"""Cherche des trucs."""`
+❌ `"""Searches for stuff."""`
 
 ✅ Tells **when** to use the tool, describes **each parameter**, specifies the **limits**
 
@@ -150,7 +166,7 @@ def chercher_kb(requete: str, max_resultats: int = 5) -> str:
 
 | Error Type | Treatment | Example |
 |---|---|---|
-| **Profession** | Return **actionable text** | “No results for X. Check SETL-XXX format. » |
+| **Profession** | Return **actionable text** | “No results for X. Check SETL-XXX format.” |
 | **Technical** | Raise an **exception** | Database unreachable |
 
 Actionable text allows the model to **self-correct** (rephrase, reask).
@@ -159,9 +175,9 @@ Actionable text allows the model to **self-correct** (rephrase, reask).
 
 ## Slide 12 — Good tool practices
 
-- One tool = **one responsibility** (no `faire_tout(action)`)
-- Naming from a model perspective (`requete`, not `q`)
-- **Always limited**: `max_resultats`, timeouts, pagination
+- One tool = **one responsibility** (no `do_everything(action)`)
+- Naming from a model perspective (`query`, not `q`)
+- **Always limited**: `max_results`, timeouts, pagination
 - Concise and structured feedback — not a 50 KB JSON dump
 
 ---
@@ -179,18 +195,22 @@ A **handoff** = transfer of control: agent A passes **the conversation** to agen
 
 ---
 
-## Slide 14 — Handoffs: implementation```python
+## Slide 14 — Handoffs: implementation
+
+```python
 from claude_agent_sdk import Agent, handoff
 
 agent_triage = Agent(
     name="triage",
-    model="claude-haiku-4-5",   # ⚠ router = tâche simple → modèle léger
-    instructions="Route vers le bon spécialiste. "
-                 "Ne résous JAMAIS toi-même.",
+    model="claude-haiku-4-5",   # ⚠ router = simple task → light model
+    instructions="Route to the right specialist. "
+                 "NEVER solve it yourself.",
     handoffs=[handoff(agent_facturation),
               handoff(agent_conformite)],
 )
-```The model sees each handoff as a pseudo-tool `transfer_to_X` — **it is he who decides to route**.
+```
+
+The model sees each handoff as a pseudo-tool `transfer_to_X` — **it is he who decides to route**.
 
 ---
 
@@ -204,29 +224,41 @@ agent_triage = Agent(
 
 ## Slide 16 — Anti-pattern: the amnesic subagent
 
-❌ **Bad**```python
-Runner.run(agent_redacteur, "Rédige la section 2.")
-```✅ **Good**```python
+❌ **Bad**
+
+```python
+Runner.run(agent_redacteur, "Write section 2.")
+```
+
+✅ **Good**
+
+```python
 Runner.run(agent_redacteur, f"""
-Mission : rédiger la section 2 du rapport « {titre} ».
-Plan global : {plan}
-Sections déjà rédigées (résumé) : {resume}
-Ton : formel. Public : direction financière. 400–600 mots.
-Livrable : Markdown, sans préambule.
+Mission: write section 2 of the report "{titre}".
+Overall outline: {plan}
+Sections already written (summary): {resume}
+Tone: formal. Audience: finance leadership. 400-600 words.
+Deliverable: Markdown, no preamble.
 """)
-```> **A subagent does not share your working memory.** #1 cause of multi-agent failure in production.
+```
+
+> **A subagent does not share your working memory.** #1 cause of multi-agent failure in production.
 
 ---
 
-## Slide 17 — Guardrails: hard validation```python
+## Slide 17 — Guardrails: hard validation
+
+```python
 @input_guardrail
 def bloquer_pan(ctx, agent, message: str):
-    """Refuse tout numéro de carte bancaire."""
+    """Reject any bank card number."""
     if PAN_RE.search(message):
         return GuardrailTripwire(triggered=True,
-            message="Utilisez le portail sécurisé.")
+            message="Please use the secure portal.")
     return GuardrailTripwire(triggered=False)
-```- **Input guardrail**: before the model · **Output guardrail**: after
+```
+
+- **Input guardrail**: before the model · **Output guardrail**: after
 - Tripwire triggered → run interrupted + **dedicated exception** to catch
 
 ---
@@ -245,7 +277,7 @@ def bloquer_pan(ctx, agent, message: str):
 
 ## Slide 19 — Instructions vs guardrails
 
-> “Where to put: *never disclose personal data*? »
+> “Where to put: *never disclose personal data*?”
 
 **Both:**
 - `instructions` → orients the model (**probabilistic**)
@@ -255,21 +287,27 @@ Regulatory compliance requires the deterministic layer.
 
 ---
 
-## Slide 20 — Hooks: lifecycle observability```python
+## Slide 20 — Hooks: lifecycle observability
+
+```python
 class HooksAudit(RunHooks):
     async def on_tool_start(self, ctx, agent, tool):
-        logger.info("agent=%s outil=%s", agent.name, tool.name)
+        logger.info("agent=%s tool=%s", agent.name, tool.name)
     async def on_handoff(self, ctx, source, cible):
         logger.info("handoff %s → %s", source.name, cible.name)
 
 Runner.run(agent, msg, hooks=HooksAudit())
-```Uses: regulatory audit, latency/cost metrics, kill-switch.
+```
+
+Uses: regulatory audit, latency/cost metrics, kill-switch.
 
 > **Examination distinction:** hook = observe · guardrail = block. The main safety goes into the guardrails.
 
 ---
 
-## Slide 21 — Context variables: shared typed state```python
+## Slide 21 — Context variables: shared typed state
+
+```python
 @dataclass
 class ContexteClient:
     client_id: str
@@ -277,12 +315,14 @@ class ContexteClient:
 
 @tool
 def consulter_factures(ctx: RunContextWrapper[ContexteClient]) -> str:
-    """Liste les factures du client authentifié."""
-    return api.factures(ctx.context.client_id)  # jamais demandé au modèle
+    """List the invoices of the authenticated client."""
+    return api.factures(ctx.context.client_id)  # never asked of the model
 
 agent = Agent[ContexteClient](name="support", ...)
 Runner.run(agent, msg, context=ContexteClient("C-4812", "premium"))
-```---
+```
+
+---
 
 ## Slide 22 — ⚠ Safety rule (exam classic)
 
@@ -296,31 +336,43 @@ The context is **never serialized in the prompt** — only what the tools *retur
 
 ## Slide 23 — Pattern 1: coordinator + sub-agents
 
-The coordinator breaks down, delegates, aggregates.```python
+The coordinator breaks down, delegates, aggregates.
+
+```python
 options_coordinateur = {
-    "allowedTools": ["Read", "Grep", "Task"],  # ⬅ "Task" = droit de déléguer
+    "allowedTools": ["Read", "Grep", "Task"],  # ⬅ "Task" = right to delegate
     "maxTurns": 40,
 }
-```> **Examination pitfall:** without `"Task"` in `allowedTools`, no subagents — the coordinator tries everything **himself, silently**. Symptom: “My multi-agent only uses one agent”.
+```
+
+> **Examination pitfall:** without `"Task"` in `allowedTools`, no subagents — the coordinator tries everything **himself, silently**. Symptom: “My multi-agent only uses one agent”.
 
 ---
 
-## Slide 24 — Pattern 2: pipeline```python
+## Slide 24 — Pattern 2: pipeline
+
+```python
 brut    = Runner.run(agent_extracteur, document).final_output
-analyse = Runner.run(agent_analyste,  f"Données :\n{brut}").final_output
-rapport = Runner.run(agent_redacteur, f"Analyse :\n{analyse}").final_output
-```✅ Steps testable in isolation, model sized per step
+analyse = Runner.run(agent_analyste,  f"Data:\n{brut}").final_output
+rapport = Runner.run(agent_redacteur, f"Analysis:\n{analyse}").final_output
+```
+
+✅ Steps testable in isolation, model sized per step
 ❌ Cumulative latency, upstream error propagated
 → **exit guardrail between stages**
 
 ---
 
-## Slide 25 — Pattern 3: parallel```python
+## Slide 25 — Pattern 3: parallel
+
+```python
 taches = [Runner.run_async(agent_analyste, c) for c in chunks]
 resultats = await asyncio.gather(*taches, return_exceptions=True)
 ok     = [r.final_output for r in resultats if not isinstance(r, Exception)]
 echecs = [r for r in resultats if isinstance(r, Exception)]
-```- **`return_exceptions=True`**: a failure does not cancel the N−1 successes
+```
+
+- **`return_exceptions=True`**: a failure does not cancel the N−1 successes
 - Latency ÷ N, but simultaneous tokens × N → be careful of **rate limits** ⚠
 
 ---
@@ -340,14 +392,18 @@ echecs = [r for r in resultats if isinstance(r, Exception)]
 
 1. **Tool error** → try/except in tool, actionable text returned to model
 2. **Agent failure** → `max_turns` (loops), output guardrail + controlled restart, then **fallback**
-3. **Timeout** → `asyncio.wait_for(..., timeout=120)` + **idempotence** of edge effect tools```python
+3. **Timeout** → `asyncio.wait_for(..., timeout=120)` + **idempotence** of edge effect tools
+
+```python
 try:
     res = await asyncio.wait_for(Runner.run_async(agent, msg), timeout=120)
 except asyncio.TimeoutError:
     res = reponse_degradee(...)
 except OutputGuardrailTripwireTriggered:
     res = escalade_humaine(msg)
-```---
+```
+
+---
 
 ## Slide 28 — Idempotence: the case of reimbursement
 

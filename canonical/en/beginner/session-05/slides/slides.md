@@ -106,11 +106,15 @@ She transforms everything into **numbers** and looks for patterns in them. No co
 A digital image = a **grid of small colored squares**: the **pixels**
 (*picture elements*: “image elements”)
 
-Each pixel = 3 numbers: **R**red, **G**ert, **B**leu (**RGB** code), from 0 to 255```
-🟥 Rouge vif  = R:255  V:0    B:0
-🟦 Bleu ciel  = R:135  V:206  B:235
-⬜ Blanc      = R:255  V:255  B:255
-```> For the computer, a photo of a cat = **a huge table of numbers.** Nothing else.
+Each pixel = 3 numbers: **R**ed, **G**reen, **B**lue (**RGB** code), from 0 to 255
+
+```
+🟥 Bright red = R:255  G:0    B:0
+🟦 Sky blue   = R:135  G:206  B:235
+⬜ White      = R:255  G:255  B:255
+```
+
+> For the computer, a photo of a cat = **a huge table of numbers.** Nothing else.
 
 🖥 *Demo: Pixel Explorer — let's zoom in to squares!*
 
@@ -161,7 +165,7 @@ After viewing **millions of labeled images**
 The AI recognizes **patterns** — it does not “understand” the scene.
 
 - 🛑 A simple sticker on a STOP sign can disrupt it
-- 🐕 A dog in an unusual position → “60% cat? »
+- 🐕 A dog in an unusual position → “60% cat?”
 - 🌫 Fog, backlight, weird angle → confidence plummets
 
 **Lesson:** impressive, but not foolproof.
@@ -179,7 +183,7 @@ You write a **description** (a *prompt*) → the AI creates the image.
 - **Stable Diffusion** — open source (open code)
 
 > ✍ *“A cat astronaut who plants a flag on the Moon,
-> cartoon style, bright colors »* → 🖼 ✨
+> cartoon style, bright colors”* → 🖼 ✨
 
 ---
 
@@ -244,7 +248,7 @@ Still imperfect: weird physics, objects that appear/disappear…
 
 # Models of the world 🌍 — the next frontier ⚠
 
-Riddle: *“I’m going to wash my car, the station is 1 km away. How many km on **foot**? »*
+Riddle: *“I’m going to wash my car, the station is 1 km away. How many km on **foot**?”*
 
 → Answer: **zero**! We're going there **by car** 🚗
 
@@ -290,7 +294,7 @@ A text model manipulates **words**; he has never **inhabited** a world.
 - 🌪 **The worst:** the erosion of trust…
 
 > When everything can be false, we can also **deny what is true**:
-> “This proof? Well, it’s a deepfake! »
+> “This proof? Well, it’s a deepfake!”
 
 ---
 
@@ -371,7 +375,7 @@ Themes to choose from: 🚀 postcard from the year 3000 · 🐉 fantastic animal
 
 <!-- _class: lead -->
 
-#Thank you! 🎨🎙👁
+# Thank you! 🎨🎙👁
 
 ## To check at home:
 

@@ -11,7 +11,7 @@ theme: "ink #1A2230 / teal #0F7A6C / copper #B4612A / light-teal #E9F6F3 / bg #F
 **Applied AI — Advanced Level · Session 9**
 Yann Isola · Preparation *Claude Certified Architect*
 
-> Notes: Nothing new today — putting everything together from the exact angle of the exam. Think like the author of the questions.
+<!-- Notes: Nothing new today — putting everything together from the exact angle of the exam. Think like the author of the questions. -->
 
 ---
 
@@ -24,7 +24,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 - Self-assess and **prioritize review** by domain weight
 - Train in **timed conditions**
 
-> Notes: Summary and training session. Emphasize: the exam evaluates architectural judgment, not recitation.
+<!-- Notes: Summary and training session. Emphasize: the exam evaluates architectural judgment, not recitation. -->
 
 ---
 
@@ -39,7 +39,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 | Penalty for error | **None** |
 | Scenarios | **4 drawn from 8** |
 
-> Notes: ⚠ = volatile figures, check the official Anthropic page before booking. Three consequences on the next slide.
+<!-- Notes: ⚠ = volatile figures, check the official Anthropic page before booking. Three consequences on the next slide. -->
 
 ---
 
@@ -51,7 +51,7 @@ Yann Isola · Preparation *Claude Certified Architect*
 
 **67% of the exam = Domains 1 + 3 + 4.** Solid on this = comfortable margin.
 
-> Notes: De-dramatize the threshold, dramatize the impasse. The random selection of scenarios is the strong argument against selective revision.
+<!-- Notes: De-dramatize the threshold, dramatize the impasse. The random selection of scenarios is the strong argument against selective revision. -->
 
 ---
 
@@ -65,30 +65,32 @@ Yann Isola · Preparation *Claude Certified Architect*
 | 4. Prompt engineering & structured output | **20%** | ~12 |
 | 5. Context management & reliability | **15%** | ~9 |
 
-> Notes: D1 weighs almost twice as much as D5 — one hour of D1 revision “earns” more. But the areas intersect in the scenarios.
+<!-- Notes: D1 weighs almost twice as much as D5 — one hour of D1 revision “earns” more. But the areas intersect in the scenarios. -->
 
 ---
 
 # Slide 6 — Anatomy of an exam question
 
 1. **Situation** — system in production, symptom **quantified** (“in 12% of cases…”)
-2. **Question** — “which change is **most effective**?” » / “what is the **first** step?” »
+2. **Question** — “which change is **most effective**?” / “what is the **first** step?”
 3. **4 options** — 1 correct, 3 distractors **built according to recipes**
 
 The words “most”, “first”, “at least effort” ⇒ several technically valid options — we decide based on **cost/impact ratio**.
 
-> Notes: Read the question BEFORE the situation to know what to look for. The numbers in the situation point to the root cause.
+<!-- Notes: Read the question BEFORE the situation to know what to look for. The numbers in the situation point to the root cause. -->
 
 ---
 
-# Slide 7 — The 4 families of distractors| Family | Signature |
+# Slide 7 — The 4 families of distractors
+
+| Family | Signature |
 |---|---|
 | 🪄 **Magic prompt** | Solve by prompt which requires a deterministic guarantee |
 | 🏗️ **Over-engineered** | ML classifier/routing layer for simple problem |
 | 👻 **Invented feature** | `CLAUDE_HEADLESS=true`, `--batch`, `.claude/config.json` |
 | 🎭 **Symptom, not the cause** | Plausible fix… to another problem |
 
-> Notes: Have the room fill out the table with examples from previous sessions. Everyone has a dominant bias — the end quiz will reveal it.
+<!-- Notes: Have the room fill out the table with examples from previous sessions. Everyone has a dominant bias — the end quiz will reveal it. -->
 
 ---
 
@@ -99,7 +101,7 @@ The words “most”, “first”, “at least effort” ⇒ several technically
 → deterministic: hooks / preconditions · probabilistic: prompt / few-shot
 3. **Among the options that address the cause: best effort/impact ratio?**
 
-> Notes: Take a demo on the canonical question of repayment preconditions. The response comes out in 30 seconds with the grid.
+<!-- Notes: Take a demo on the canonical question of repayment preconditions. The response comes out in 30 seconds with the grid. -->
 
 ---
 
@@ -116,7 +118,7 @@ The words “most”, “first”, “at least effort” ⇒ several technically
 | S7 Conversational AI | **D5** · D1 |
 | S8 Agentic Tools | D2 · D1 |
 
-> Notes: D1 and D3 are everywhere. D2 plays on S1/S4/S8, D4 on S5/S6, D5 culminates on S7.
+<!-- Notes: D1 and D3 are everywhere. D2 plays on S1/S4/S8, D4 on S5/S6, D5 culminates on S7. -->
 
 ---
 
@@ -130,7 +132,7 @@ Expected decisions:
 - Bad tool routing → **enrich descriptions** first
 - Poorly calibrated escalation → **explicit criteria + few-shot**
 
-> Notes: MCP = Model Context Protocol. SDK = Software Development Kit. Three breakdowns, three reflexes — each is a typical question.
+<!-- Notes: MCP = Model Context Protocol. SDK = Software Development Kit. Three breakdowns, three reflexes — each is a typical question. -->
 
 ---
 
@@ -142,7 +144,7 @@ Expected decisions:
 - 🙋 **Explicit human request** → **immediate** escalation, without investigation
 - 📋 Handoff = **structured summary** (ID, reason, attempted, recommended), not the raw conversation
 
-> Notes: Sentiment analysis is almost systematically a distraction in this scenario.
+<!-- Notes: Sentiment analysis is almost systematically a distraction in this scenario. -->
 
 ---
 
@@ -154,11 +156,13 @@ Expected decisions:
 - Overlapping descriptions → rewrite/rename (`analyze_content` → `extract_web_results`)
 - `tool_choice`: `"auto"` (text possible) · `"any"` (mandatory tool) · forced (`{"type":"tool","name":…}`)
 
-> Notes: Less documented scenario ⚠ but fully covered by D1/D2. “any” = structured output guaranteed when multiple schemas exist.
+<!-- Notes: Less documented scenario ⚠ but fully covered by D1/D2. “any” = structured output guaranteed when multiple schemas exist. -->
 
 ---
 
-# Slide 13 — Taxonomy of tool errors| Category | Example | Retryable? |
+# Slide 13 — Taxonomy of tool errors
+
+| Category | Example | Retryable? |
 |---|---|---|
 | Transient | timeout | ✅ |
 | Validation | wrong input format | ✅ after correction |
@@ -167,7 +171,7 @@ Expected decisions:
 
 **Golden trap:** access failure ≠ **valid empty result**. Masking a failure as a success = certain anti-pattern.
 
-> Notes: `errorCategory` + `isRetryable` + readable message. Generic “Operation failed” prevents intelligent recovery.
+<!-- Notes: `errorCategory` + `isRetryable` + readable message. Generic “Operation failed” prevents intelligent recovery. -->
 
 ---
 
@@ -180,7 +184,7 @@ Expected decisions:
 3. Parallelism = several `Task` in **one** turn of the coordinator
 4. Prompts from the coordinator in **objectives + criteria**, step by step
 
-> Notes: Invariant No. 2 is the most tested of all Domain 1. “Relying on phase 1” transmits NOTHING to the sub-agent.
+<!-- Notes: Invariant No. 2 is the most tested of all Domain 1. “Relying on phase 1” transmits NOTHING to the sub-agent. -->
 
 ---
 
@@ -192,7 +196,7 @@ Expected decisions:
 | Timeout → entire workflow fails | Poorly designed error propagation → **structured error + partial results** |
 | Latency +40% round trips | → tool `verify_fact` **limited** to synthesis (graduated least privilege) |
 
-> Notes: Failure 1: correct subagents + partial coverage = suspect the principal. Failure 3: 85% simple checks → local tool; 15% complex → via coordinator.
+<!-- Notes: Failure 1: correct subagents + partial coverage = suspect the principal. Failure 3: 85% simple checks → local tool; 15% complex → via coordinator. -->
 
 ---
 
@@ -205,7 +209,7 @@ Two credible sources: **40%** (government report) vs **12%** (sector study)
 
 Provenance: require subagents to provide **“claim → source”** matches (URL, document, citation, date) — otherwise attribution dies at the abstract.
 
-> Notes: Often the “contradiction” is a temporal difference (2023 vs 2025). Consensus by vote applies to judgments, not sourced facts.
+<!-- Notes: Often the “contradiction” is a temporal difference (2023 vs 2025). Consensus by vote applies to judgments, not sourced facts. -->
 
 ---
 
@@ -221,7 +225,7 @@ No server-side session — history is **your** application responsibility.
 | Progressive summary | **dilution of figures, dates, amounts** |
 | Hybrid + “case facts” | ✅ complexity assumed |
 
-> Notes: Stateful Sessions = SDK/Claude Code (`--resume`, `fork_session`), not Base Messages API.
+<!-- Notes: Stateful Sessions = SDK/Claude Code (`--resume`, `fork_session`), not Base Messages API. -->
 
 ---
 
@@ -234,11 +238,13 @@ No server-side session — history is **your** application responsibility.
 - “Lost in the middle” effect: reinject critical constraints **near the end** of the context
 - Structure in XML (XML = eXtensible Markup Language): system / data / instructions
 
-> Notes: Standard question: “in the 60th round the assistant is wrong about the franchise announced in the 5th round” → case facts, not “summarize less strongly”.
+<!-- Notes: Standard question: “in the 60th round the assistant is wrong about the franchise announced in the 5th round” → case facts, not “summarize less strongly”. -->
 
 ---
 
-# Slide 19 — Scenario 2: configuration Claude Code| Mechanism | Location | Shared (VCS)? |
+# Slide 19 — Scenario 2: configuration Claude Code
+
+| Mechanism | Location | Shared (VCS)? |
 |---|---|---|
 | CLAUDE.md user | `~/.claude/CLAUDE.md` | ❌ |
 | CLAUDE.md project | root /`.claude/` | ✅ |
@@ -247,7 +253,7 @@ No server-side session — history is **your** application responsibility.
 
 Typical diagnosis: “the new one doesn't have the conventions” → user level **** instead of **project**.
 
-> Notes: VCS = Version Control System. Modularization: `@path` syntax to include files, thematic rules vs monolithic CLAUDE.md.
+<!-- Notes: VCS = Version Control System. Modularization: `@path` syntax to include files, thematic rules vs monolithic CLAUDE.md. -->
 
 ---
 
@@ -259,7 +265,7 @@ Typical diagnosis: “the new one doesn't have the conventions” → user level
 - **Direct execution**: simple fix, clear stack trace, one file
 - ❌ Distractor: “start straight away, plan when things get stuck” (reactive = recovery already paid)
 
-> Notes: The Explore subagent isolates discovery verbose output — context protection during multi-phase tasks.
+<!-- Notes: The Explore subagent isolates discovery verbose output — context protection during multi-phase tasks. -->
 
 ---
 
@@ -274,19 +280,23 @@ Typical diagnosis: “the new one doesn't have the conventions” → user level
 
 Exploring an unknown database: **Grep entry points → Read to trace → incremental**
 
-> Notes: Grep vs Glob = almost guaranteed question. MCP: `.mcp.json` project + `${TOKEN}` in env variable, never versioned secret.
+<!-- Notes: Grep vs Glob = almost guaranteed question. MCP: `.mcp.json` project + `${TOKEN}` in env variable, never versioned secret. -->
 
 ---
 
-# Slide 22 — Scenario 5: Claude Code in CI/CD```bash
-# Bloqué en CI ? Il manque -p :
-claude -p "Analyse cette PR pour la sécurité" \
+# Slide 22 — Scenario 5: Claude Code in CI/CD
+
+```bash
+# Stuck in CI? The -p flag is missing:
+claude -p "Analyse this PR for security" \
   --output-format json --json-schema review.json
-```- `-p` / `--print` = headless documented ⚠
+```
+
+- `-p` / `--print` = headless documented ⚠
 - 👻 Invented: `CLAUDE_HEADLESS=true`, `--batch`
 - CLAUDE.md = project context for CI (standards, fixtures, criteria)
 
-> Notes: CI/CD = Continuous Integration/Continuous Deployment. PR = Pull Request. The schematized JSON output feeds PR's inline comments.
+<!-- Notes: CI/CD = Continuous Integration/Continuous Deployment. PR = Pull Request. The schematized JSON output feeds PR's inline comments. -->
 
 ---
 
@@ -298,7 +308,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 4. Big PR: **passes per file + integration pass** — larger window doesn't fix attention
 5. Re-run after commits: include previous review → only report **new**
 
-> Notes: Point 4: recurring distractor “take a model with a larger window” — it is the dilution of attention, not the capacity, that is to blame.
+<!-- Notes: Point 4: recurring distractor “take a model with a larger window” — it is the dilution of attention, not the capacity, that is to blame. -->
 
 ---
 
@@ -313,7 +323,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 - Partial failure → resubmit **only** failures
 - No multi-turn tool calls in a batch query ⚠
 
-> Notes: SLA = Service Level Agreement. Typical question: a manager wants to batch everything to save 50% → separate blocking/non-blocking.
+<!-- Notes: SLA = Service Level Agreement. Typical question: a manager wants to batch everything to save 50% → separate blocking/non-blocking. -->
 
 ---
 
@@ -326,7 +336,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 5. Self-verification: `calculated_total` vs `stated_total`
 6. Retry with feedback of specific errors — **useless if the info is missing from the source**
 
-> Notes: JSON = JavaScript Object Notation. Items 2, 3 and 6 are each an exam question in their own right.
+<!-- Notes: JSON = JavaScript Object Notation. Items 2, 3 and 6 are each an exam question in their own right. -->
 
 ---
 
@@ -339,7 +349,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 - Human review routing: low trust, semantic failure, ambiguous source
 - **Continuous stratified random sampling** after automation
 
-> Notes: IBAN = International Bank Account Number. Expected sequence: sample → iteration → stratified validation → calibrated thresholds → segmented automation + monitoring.
+<!-- Notes: IBAN = International Bank Account Number. Expected sequence: sample → iteration → stratified validation → calibrated thresholds → segmented automation + monitoring. -->
 
 ---
 
@@ -351,7 +361,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 4. Scenario questions: read the **question before the situation**
 5. After each mistake in training: “**Which distractor family got me?**”
 
-> Notes: 90 s/question on average, but the distribution is uneven: configuration questions are resolved in 30 s, multi-agent scenarios in 2-3 min.
+<!-- Notes: 90 s/question on average, but the distribution is uneven: configuration questions are resolved in 30 s, multi-agent scenarios in 2-3 min. -->
 
 ---
 
@@ -361,7 +371,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 - Individual score + collective correction of the 3 most missed questions
 - Objective: identify your **dominant distractor bias**
 
-> Notes: Record scores freehand for collective correction. The method matters more than the score of the day.
+<!-- Notes: Record scores freehand for collective correction. The method matters more than the score of the day. -->
 
 ---
 
@@ -374,7 +384,7 @@ Prioritization rule:
 2. Then the 🟡
 3. A 🔴 in D1 ≈ 4 questions lost · in D5 ≈ 1.5
 
-> Notes: Each participant leaves with their plan. Check the exam logistics on the official page ⚠ (registration, monitoring, retake).
+<!-- Notes: Each participant leaves with their plan. Check the exam logistics on the official page ⚠ (registration, monitoring, retake). -->
 
 ---
 
@@ -391,4 +401,4 @@ Prioritization rule:
 
 **Exercises: S1 architecture · S3 comparison · S6 evaluation grid. Session 10: complete mock exam.**
 
-> Notes: Closing. Exit ticket: weakest scenario + scheduled review window. All figures ⚠ to be re-checked before the actual exam.
+<!-- Notes: Closing. Exit ticket: weakest scenario + scheduled review window. All figures ⚠ to be re-checked before the actual exam. -->

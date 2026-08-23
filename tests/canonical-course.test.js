@@ -7,9 +7,9 @@ const vm = require('node:vm');
 const { extractLiterals } = require('../scripts/js-literals.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
-const APPROVAL_ANCHOR_REF = '6cf3a54017c3ae3e2dfc8ed25af80d62d0fdf626';
+const APPROVAL_ANCHOR_REF = 'ebf1b90db684949d43b6851af9ddc165141babec';
 const APPROVAL_ANCHOR_PATH = 'tests/fixtures/french-baseline-approvals.json';
-const APPROVAL_ANCHOR_SHA256 = 'c39c3653503a22c449405e44fb73a9b2126b686e255dfc05ee3b910e338a1a40';
+const APPROVAL_ANCHOR_SHA256 = '71eb43d831b537ffdbf1f92d5fae10e38451916d97036290b2ec502b4fb3788d';
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
 const SUPPORTS = [
   'webpage/index.html',
@@ -117,10 +117,20 @@ test('canonical English mirrors 30 French sessions with five supports and transl
       `${relativePath} retains a French UI/body marker`,
     );
     assert.doesNotMatch(html, /\b(?:isartificial|wrongwith)\b/i, `${relativePath} contains a known lost-whitespace defect`);
-    assert.doesNotMatch(
-      html,
-      /[A-Za-z](?:<\/(?:strong|em|code|b|i)>|<(?:strong|em|code|b|i)>)[A-Za-z]/,
-      `${relativePath} loses whitespace at an inline prose tag`,
+    // Lost-whitespace defect: prose glued to an inline tag, e.g.
+    // "…of events<strong>Sound familiar?</strong>". Single-letter emphasis is
+    // excluded because acronym expansion (<strong>R</strong>ed,
+    // <strong>G</strong>enerative) is correct typography, not a defect.
+    const inlineTagGlue = /[A-Za-z](?:<\/(?:strong|em|code|b|i)>|<(?:strong|em|code|b|i)>)[A-Za-z]/g;
+    const acronymInitial = /<(strong|em|b|i)>[A-Za-z]<\/\1>[a-z]/;
+    const glueDefects = [...html.matchAll(inlineTagGlue)].filter(match => {
+      const window = html.slice(Math.max(0, match.index - 20), match.index + match[0].length + 20);
+      return !acronymInitial.test(window);
+    });
+    assert.equal(
+      glueDefects.length,
+      0,
+      `${relativePath} loses whitespace at an inline prose tag: ${glueDefects.map(d => d[0]).join(', ')}`,
     );
     const scripts = extractScripts(html);
     for (const script of scripts) {
@@ -145,13 +155,13 @@ test('canonical English mirrors 30 French sessions with five supports and transl
   }
 });
 
-test('canonical locale indexes expose identical 3 × 10 × 5 course structure and reciprocal links', () => {
+test('canonical locale indexes expose identical additive 43 × 5 course structure and reciprocal links', () => {
   for (const locale of ['fr', 'en']) {
     const html = read(`canonical/${locale}/index.html`);
     assert.match(html, new RegExp(`<html\\b[^>]*\\blang=["']${locale}["']`, 'i'));
     assert.match(html, new RegExp(`hreflang=["']${locale === 'fr' ? 'en' : 'fr'}["']`, 'i'));
-    assert.equal((html.match(/class="session"/g) || []).length, 30, `${locale} session count`);
-    assert.equal((html.match(/class="support-link/g) || []).length, 150, `${locale} support count`);
+    assert.equal((html.match(/class="session"/g) || []).length, 43, `${locale} session count`);
+    assert.equal((html.match(/class="support-link/g) || []).length, 215, `${locale} support count`);
   }
 });
 
@@ -213,7 +223,7 @@ test('immutable French course bytes match the approved baseline manifest', () =>
 test('French baseline approval authority is anchored to the reviewed prior commit', () => {
   const manifest = loadReviewedFrenchBaselineApprovals();
   assert.equal(manifest.review?.taskId, 't_56395c1a');
-  assert.equal(manifest.approvedFrenchPaths.length, 10);
+  assert.equal(manifest.approvedFrenchPaths.length, 71);
 });
 
 test('French baseline changes require a reviewed path approval manifest', () => {

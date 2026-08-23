@@ -1,0 +1,160 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercices corrigés — DeltaNet : corriger la mémoire</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 14</span><div class="kind">Exercices corrigés — DeltaNet : corriger la mémoire</div></div><div class="toolbar"><a class="back" href="/fr/">← Retour au programme</a><a class="back" href="/en/advanced/session-14/exercises/exercises.html" hreflang="en">English</a><a class="src" href="/fr/advanced/session-14/exercises/exercises.md">Source .md</a></div><main class="content"><h1>Exercices corrigés — DeltaNet : corriger la mémoire</h1>
+<p><strong>Consigne générale:</strong> chaque réponse doit montrer les données, la transformation, le résultat, une vérification et une limite. Un nombre seul ou une définition recopiée ne suffit pas.</p>
+<blockquote>
+<p><strong>Données de départ:</strong> Si S lit [0,6;0,2] pour une cible [1;0], l’erreur [0,4;−0,2] pilote seulement la correction manquante, contrairement à une addition complète de la cible.</p>
+<p><strong>Frontière à conserver:</strong> La règle delta réduit certaines interférences ; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.</p>
+</blockquote>
+<h2>Exercice 1 — Trace calculée — Limite de l’addition</h2>
+<p>Reproduisez puis commentez la chaîne <code>v̂=Sᵀk</code>. Remplacez la première coordonnée de la cible [1;0] par 1,2, en gardant la lecture [0,6;0,2]. Recalculez l’erreur de correction.</p>
+<p><strong>Livrable:</strong> un tableau données → opération → résultat → interprétation, plus deux phrases sur la valeur modifiée.</p>
+<details><summary>Solution guidée</summary>
+<p>Si S lit [0,6;0,2] pour une cible [1;0], l’erreur [0,4;−0,2] pilote seulement la correction manquante, contrairement à une addition complète de la cible.</p>
+<p><strong>Variante résolue:</strong> L’erreur cible−lecture passe de [0,4;−0,2] à [0,6;−0,2]. La première correction augmente de 50 %, tandis que la seconde ne change pas; la règle corrige l’écart observé, pas toute la mémoire indistinctement.</p>
+<p>Le diagnostic est structurel : S ← S + k vᵀ ne consulte jamais S. L’écriture est décidée sans savoir ce que la mémoire contient déjà — répéter une information l’amplifie, la corriger l’entremêle. La mémoire prédit d’abord : v̂ = Sᵀk. Sur S = [[2,3],[5,1]] avec k=[1,0], v̂ = [2,3] — exactement ce qu’une requête alignée lirait. L’écriture devient conditionnelle à l’état, plus seulement à l’entrée. La vérification minimale consiste à contrôler les dimensions, le signe et l’ordre de grandeur. Si la variation obtenue contredit la prédiction, localiser la première opération qui change de sens au lieu de corriger seulement la dernière ligne.</p>
+</details>
+<h3>Barème Exercice 1 — /10</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Données et formes explicites</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Calcul traçable</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Prédiction avant variation</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Interprétation et vérification</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Limite nommée</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<h2>Exercice 2 — Diagnostic d’une explication séduisante — Erreur locale</h2>
+<p>Un collègue affirme: « Erreur locale prouve que le système sera exact, rapide et stable dans tous les contextes. »</p>
+<ol>
+<li>Séparez mécanisme, hypothèse, observation et conclusion.</li>
+<li>Citez deux éléments corrects de la leçon et deux extrapolations non justifiées.</li>
+<li>Proposez une expérience bornée avec variable contrôlée, métrique et seuil d’arrêt.</li>
+<li>Réécrivez l’affirmation en une phrase défendable.</li>
+</ol>
+<details><summary>Solution argumentée</summary>
+<p>Seulement la différence : e = v − v̂ = [7,6]. Elle contient à la fois ce qui manque (composantes positives) et ce qui doit s’effacer (négatives). Et si v̂ = v, alors e = [0,0] : le token redondant n’écrit rien. S ← S + β k eᵀ : k localise (ligne 1 seulement), e porte le contenu, β dose. Avec β=1 et ‖k‖=1 : remplacement exact, [2,3] → [9,9], ligne 2 intacte. Avec β=0,5 : à mi-chemin, [5,5 ; 6]. La règle delta réduit certaines interférences ; elle ne crée pas une capacité illimitée et sa stabilité dépend des clés, portes et normalisations.</p>
+<p>L’affirmation mélange une relation locale et une garantie globale. Une version défendable décrit seulement le mécanisme observé, les conditions du test et la métrique relevée. Le test doit s’arrêter si les formes deviennent invalides, si la métrique se dégrade au-delà du seuil annoncé ou si une autre variable a changé.</p>
+</details>
+<h3>Barème Exercice 2 — /10</h3>
+<p>2 points par élément : séparation, ancrage dans la leçon, extrapolations, protocole, reformulation.</p>
+<h2>Exercice 3 — Décision d’architecture et transfert — Poids rapides</h2>
+<p>Vous devez reproduire le cas guidé « Si S lit [0,6;0,2] pour une cible [1;0], l’erreur [0,4;−0,2] pilote seulement la correction manquante, contrairement à une addition complète de la cible. » dans deux conditions. Option A utilise la chaîne complète jusqu’à « Poids rapides ». Option B est une référence transparente qui conserve « Limite de l’addition », calcule directement la sortie attendue et n’utilise pas le mécanisme de compression ou d’ajustement étudié. Construisez une fiche de décision comportant:</p>
+<ul>
+<li>la charge et la contrainte dominante;</li>
+<li>le mécanisme de chaque option, sans slogan;</li>
+<li>une prédiction qualité, mémoire ou latence;</li>
+<li>un cas où votre procédure préférée perd;</li>
+<li>un protocole A/B, métriques et seuil de retour arrière;</li>
+<li>un verdict borné : choisir, différer ou refuser.</li>
+</ul>
+<details><summary>Éléments d’une bonne solution</summary>
+<p>Deux vitesses coexistent : S est un poids RAPIDE, réécrit token par token et jeté en fin de séquence ; les matrices qui produisent k, v, β sont des paramètres LENTS, figés à l’inférence. L’entraînement apprend à piloter la mémoire, pas son contenu. Ni l’une ni l’autre : toute la présentation se transpose (lignes ↔ colonnes) sans changer le mécanisme. Ce qui est immuable : lire, comparer, corriger — et les FORMES déclarées : k(d_k), e(d_v), S(d_k×d_v) dans une convention, transposées dans l’autre. Mécanismes établis ; les simplifications numériques sont pédagogiques.</p>
+<p>Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.</p>
+</details>
+<h3>Barème Exercice 3 — /15</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cadrage et référence</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Chaînes causales comparées</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Protocole et métriques</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Seuil de retour arrière</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Verdict borné</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+<h2>Prolongement</h2>
+<p>Refaites l’exercice 3 en inversant la contrainte dominante. Si vous aviez optimisé la mémoire, imposez maintenant une qualité minimale stricte; si vous aviez optimisé la fidélité, imposez une enveloppe mémoire divisée par deux. Identifiez le premier point du verdict qui change et la preuve nécessaire.</p>
+<h2>Relecture avant remise</h2>
+<p>Relisez votre paquet comme si un autre groupe devait reproduire votre travail sans vous parler. Toutes les valeurs ou hypothèses de départ sont-elles présentes ? Les formes ou rôles sont-ils écrits avant les opérations ? La prédiction précède-t-elle réellement l’observation ? Le résultat est-il traduit en comportement plutôt que laissé comme nombre isolé ? Avez-vous testé une valeur limite et identifié une condition d’arrêt ? Le choix de procédure ou d’architecture conserve-t-il une référence mesurable et un seuil de retour arrière fixé avant le test ? Enfin, surlignez une phrase qui décrit ce qui est établi, une phrase qui reste une hypothèse et une mesure susceptible de changer votre verdict. Si l’un de ces éléments manque, le travail n’est pas reproductible.</p>
+<h2>Annexe de référence pour la correction</h2>
+<h2>Chapitre 9 — DeltaNet : corriger la mémoire</h2>
+<h3>9.1 La règle delta</h3>
+<p>But : remplacer l’addition aveugle par une correction d’erreur. Avant d’écrire la valeur souhaitée v, le modèle demande ce que la mémoire actuelle renvoie pour la clé k. Il n’écrit que la différence.</p>
+<p>Un professeur ne réécrit pas toute une réponse lorsqu’une seule ligne est fausse ; il indique la différence à corriger.</p>
+<p><strong>Étape par étape</strong></p>
+<ul>
+<li>
+<p>Lire l’ancienne valeur : v_old = kᵀS.</p>
+</li>
+<li>
+<p>Calculer l’erreur : e = v − v_old.</p>
+</li>
+<li>
+<p>Choisir une force d’écriture β entre 0 et 1.</p>
+</li>
+<li>
+<p>Mettre à jour : S ← S + β k eᵀ.</p>
+</li>
+</ul>
+<p><strong>Exemple détaillé :</strong> S est nulle, k=[1,0], valeur souhaitée v=[2,3], β=1. L’ancienne valeur=[0,0], l’erreur=[2,3], donc S devient [[2,3],[0,0]]. Changeons ensuite la valeur souhaitée en [5,1]. L’ancienne valeur=[2,3], l’erreur=[3,−2], et la mise à jour transforme la première ligne en [5,1] au lieu d’ajouter toute la nouvelle valeur.</p>
+<p><strong>Pourquoi c’est important :</strong> DeltaNet traite S comme des poids rapides : des nombres temporaires qui changent pendant la lecture de la séquence actuelle. Ils diffèrent des paramètres ordinaires du modèle, appris pendant l’entraînement puis réutilisés.</p>
+<p><strong>Vérification rapide :</strong> si la mémoire renvoie déjà la valeur souhaitée, quelle est l’erreur ? Réponse : zéro ; aucune correction n’est nécessaire.</p>
+<h3>9.2 Orientation et formes</h3>
+<p>But : éviter la confusion sur les transposées. Dans ce cours, S est une matrice clé-par-valeur. Une clé colonne k a la forme dₖ × 1, une valeur ligne a la forme 1 × dᵥ, et k vᵀ a la forme dₖ × dᵥ.</p>
+<p>Les formes ressemblent à des tailles de connecteurs. Si les connecteurs ne s’emboîtent pas, la multiplication n’est pas définie.</p>
+<p><strong>Étape par étape</strong></p>
+<ul>
+<li>
+<p>Écriture : (dₖ×1)(1×dᵥ) → dₖ×dᵥ.</p>
+</li>
+<li>
+<p>Lecture : (1×dₖ)(dₖ×dᵥ) → 1×dᵥ.</p>
+</li>
+<li>
+<p>Certains articles transposent tous les objets et utilisent une convention valeur-par-clé. Le mécanisme peut rester équivalent.</p>
+</li>
+</ul>
+<p><strong>Exemple détaillé :</strong> Exemple de formes : dₖ=2 et dᵥ=3. Alors S a la forme 2×3. Une requête 1×2 multipliée par S produit une valeur 1×3.</p>
+<p><strong>Pourquoi c’est important :</strong> La vérification des formes permet de lire des équations inconnues sans mémoriser chaque symbole.</p>
+<p><strong>Vérification rapide :</strong> quelle forme résulte de (1×4)(4×6) ? Réponse : 1×6.</p>
+<h2>Sources et frontière de preuve</h2>
+<ul>
+<li>Dossier de cours bilingue fourni par le propriétaire, chapitre 9.</li>
+<li>Schlag, Irie &amp; Schmidhuber, “Linear Transformers Are Secretly Fast Weight Programmers”, ICML (2021).</li>
+<li>Yang et al., “Parallelizing Linear Transformers with the Delta Rule over Sequence Length” (DeltaNet), NeurIPS (2024).</li>
+<li>Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.</li>
+</ul>
+<blockquote>
+<p><strong>Portée:</strong> Mécanismes établis ; les simplifications numériques sont pédagogiques. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.</p>
+</blockquote>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

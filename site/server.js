@@ -51,6 +51,11 @@ function generateFrenchIndex() {
 
 function safeFile(root, relativePath) {
   if (path.isAbsolute(relativePath)) return null;
+  // Reject any traversal segment before resolution. `relativePath` arrives
+  // already percent-decoded, so `%2e%2e%2f` has become `../` by this point and
+  // must be rejected explicitly — resolving it against a broad root (the repo
+  // itself) would otherwise expose non-published files such as .git/config.
+  if (relativePath.split(/[\\/]/).some(segment => segment === '..')) return null;
   const resolvedRoot = path.resolve(root);
   const candidate = path.resolve(resolvedRoot, `.${path.sep}${relativePath}`);
   if (candidate !== resolvedRoot && !candidate.startsWith(`${resolvedRoot}${path.sep}`)) return null;
@@ -75,6 +80,9 @@ function sendFile(res, root, relativePath, htmlTransform) {
 function sendFrenchMaterial(res, relativePath) {
   const englishPath = `/en/${relativePath}`;
   sendFile(res, COURSE_ROOT, relativePath, html => {
+    // New bilingual artifacts already carry a reciprocal locale control. Avoid
+    // injecting a second fixed switcher that can cover Quiz on narrow screens.
+    if (/hreflang=["']en["']/i.test(html)) return html;
     const switcher = `<a class="locale-switch" hreflang="en" href="${escapeHtml(englishPath)}" style="position:fixed;z-index:9999;right:1rem;top:1rem;padding:.55rem .85rem;border-radius:999px;background:#fff;color:#0f7a6c;border:2px solid #0f7a6c;font:700 14px system-ui;text-decoration:none">English</a>`;
     return /<body\b[^>]*>/i.test(html) ? html.replace(/<body\b[^>]*>/i, match => `${match}${switcher}`) : html;
   });
@@ -103,6 +111,7 @@ function createServer() {
     if (pathname.startsWith('/systems/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (pathname.startsWith('/interactives/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (pathname.startsWith('/core/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
+    if (pathname.startsWith('/assets/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (/^\/(beginner|intermediate|advanced)\//.test(pathname)) { sendFrenchMaterial(res, pathname.slice(1)); return; }
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Not found');
   });

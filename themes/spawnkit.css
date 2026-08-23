@@ -89,3 +89,15 @@ section::after {
 
 header { color: var(--sk-copper); font-weight: 700; }
 footer { color: #6b7684; }
+
+/* Slide illustrations
+   Generated illustrations sit in a rounded card so they read as deliberate
+   artwork rather than a raw pasted bitmap. `bg right:40%` splits the slide:
+   text on the left, illustration on the right. */
+section img {
+  border-radius: 14px;
+}
+
+section[data-marpit-advanced-background="background"] figure {
+  border-radius: 0;
+}

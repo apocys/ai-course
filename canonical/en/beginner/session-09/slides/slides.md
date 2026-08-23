@@ -81,9 +81,9 @@ This is normal — and this is the starting point of the session.
 > Today, even the **experts** are hesitant.
 
 The right question is no longer:
-~~“Can I SEE the difference? »~~
+~~“Can I SEE the difference?”~~
 
-But: **“How do I CHECK? »**
+But: **“How do I CHECK?”**
 
 ---
 
@@ -138,7 +138,7 @@ Then… **let’s check his answers.** 🔎
 
 ---
 
-#3 reasons to stay vigilant ⚠
+# 3 reasons to stay vigilant ⚠
 
 1. **She predicts, she doesn't know**
 → plausible ≠ true
@@ -147,7 +147,9 @@ Then… **let’s check his answers.** 🔎
 → his knowledge stops somewhere
 
 3. **She wants to please you**
-→ trained to answer, rarely to say “I don’t know”> ⚠ AI does not “lie”: lying requires **intention**.
+→ trained to answer, rarely to say “I don’t know”
+
+> ⚠ AI does not “lie”: lying requires **intention**.
 > She **is wrong with confidence** — important nuance!
 
 ---
@@ -208,7 +210,7 @@ The problem: the screenshot circulating **without** the name of the site.
 
 ---
 
-#S.T.O.P. — your 4 reflexes 🛑
+# S.T.O.P. — your 4 reflexes 🛑
 
 ## **S** — Source
 Who publishes? Is the site/account identifiable, old, reliable?
@@ -224,7 +226,7 @@ Strong emotion? This is the signal: **wait before sharing.**
 
 ---
 
-#S for Source 🔍
+# S for Source 🔍
 
 Questions to ask yourself:
 
@@ -283,10 +285,10 @@ Disinformation is **designed** to trigger:
 
 ---
 
-#Let's train together 🏋️
+# Let's train together 🏋️
 
 > “URGENT 😱 College X replaces all its teachers
-> by AI from September! Share quickly!!! »
+> by AI from September! Share quickly!!!”
 
 - **S**: unknown site, no “About” page 🚩
 - **T**: no media is talking about it — for such a scoop?! 🚩
@@ -357,7 +359,7 @@ to check a suspicious emergency call.
 
 # What about AI detectors? 🤖🔍
 
-“There are tools that detect AI content, right? »
+“There are tools that detect AI content, right?”
 
 - Yes… but they **are often wrong**, in both directions ⚠
 - A real text can be accused of being “AI”

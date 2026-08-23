@@ -11,7 +11,7 @@
 ### From model to product: think about the user, measure, decide
 **Applied AI — Session 9 · Yann Isola**
 
-> **Notes:** Home. Announce the common thread: “today, we are not talking about how AI works, but about how we make it a product that people use, that they trust, and that brings in more than it costs. »
+<!-- Notes: Home. Announce the common thread: “today, we are not talking about how AI works, but about how we make it a product that people use, that they trust, and that brings in more than it costs.” -->
 
 ---
 
@@ -23,17 +23,17 @@
 4. 💰 Cost-benefit & the build/buy/fine-tune tree
 5. 🤝 Trust, responsible AI, case studies
 
-> **Notes:** 5 blocks, 2 live demos on the interactive page (ROI calculator and decision tree). Warning: 5 exit tickets punctuate the session.
+<!-- Notes: 5 blocks, 2 live demos on the interactive page (ROI calculator and decision tree). Warning: 5 exit tickets punctuate the session. -->
 
 ---
 
 ## Slide 3 — The hook
 
-### “Who has ever used a frustrating AI product? »
+### “Who has ever used a frustrating AI product?”
 
 *(harvest on the board — we’ll come back to that)*
 
-> **Notes:** 3–4 answers max. Typically: chatbot going around in circles, false answers asserted with aplomb, no way to speak to a human. Keep these examples visible: they illustrate blocks 2 and 5.
+<!-- Notes: 3–4 answers max. Typically: chatbot going around in circles, false answers asserted with aplomb, no way to speak to a human. Keep these examples visible: they illustrate blocks 2 and 5. -->
 
 ---
 
@@ -41,12 +41,12 @@
 
 | Technical thinking | Product thinking |
 |---|---|
-| “Which model should I use? » | “What problem am I solving?” » |
-| “Grok 4.5 or Claude? RAG or fine tuning? » | “For who?” What pain? What frequency? » |
+| “Which model should I use?” | “What problem am I solving?” |
+| “Grok 4.5 or Claude? RAG or fine tuning?” | “For who?” What pain? What frequency?” |
 | Part of the solution | Part of the problem |
 | Success = it works technically | Success = user returns |
 
-> **Notes:** RAG = Retrieval-Augmented Generation. Hammer: the technical question is legitimate, but it comes **second**. The most impressive technology is not the most useful.
+<!-- Notes: RAG = Retrieval-Augmented Generation. Hammer: the technical question is legitimate, but it comes **second**. The most impressive technology is not the most useful. -->
 
 ---
 
@@ -58,13 +58,13 @@
 - User interviews after launch: *“In fact, we just wanted a quick search with filters”*
 - 💸 Solution in search of problem
 
-> **Notes:** Composite but representative case. The cost is not only financial: 6 months behind the real need. Question to the group: “What should have been done on day 1?” » (Answer: talk to users before coding.)
+<!-- Notes: Composite but representative case. The cost is not only financial: 6 months behind the real need. Question to the group: “What should have been done on day 1?” (Answer: talk to users before coding.) -->
 
 ---
 
 ## Slide 6 — Invisible AI
 
-### The best AI products don't scream "AI!" »
+### The best AI products don't scream "AI!"
 
 - 📧 Anti-spam sorting: no one thinks about it, everyone uses it
 - ✍️ Answer suggestions, auto-correction
@@ -72,7 +72,7 @@
 
 **AI is a means, not an argument.**
 
-> **Notes:** Contrast with “AI-powered” products as a worthless marketing argument. Transition: “if AI is a means, we still need to manage its major flaw: it makes mistakes. »
+<!-- Notes: Contrast with “AI-powered” products as a worthless marketing argument. Transition: “if AI is a means, we still need to manage its major flaw: it makes mistakes.” -->
 
 ---
 
@@ -85,16 +85,17 @@ The product must be designed **knowing** that:
 - the user will not know which ones,
 - …unless the product helps him know it.
 
-> **Notes:** This is THE difference with classic (deterministic) software. A “save” button works or crashes. An AI response may be *plausibly wrong*. The whole UX flows from that.
+<!-- Notes: This is THE difference with classic (deterministic) software. A “save” button works or crashes. An AI response may be *plausibly wrong*. The whole UX flows from that. -->
 
 ---
+
 ## Slide 8 — Three pillars of AI UX
 
 1. **Manage uncertainty** — anticipate the error in the journey
 2. **Trust Indicators** — show when AI is safe… and when it is not
 3. **Graceful degradation** — when AI fails, the product remains usable
 
-> **Notes:** UX = User Experience. Examples next slide. “Graceful degradation”: if the AI ​​service goes down, the user should be able to continue manually — never a dead screen.
+<!-- Notes: UX = User Experience. Examples next slide. “Graceful degradation”: if the AI ​​service goes down, the user should be able to continue manually — never a dead screen. -->
 
 ---
 
@@ -105,9 +106,9 @@ The product must be designed **knowing** that:
 | DeepL | Proposes translation **alternatives** — assumes non-uniqueness |
 | GitHub Copilot | **Suggests** without imposing — the human accepts or ignores |
 | Invoice OCR | Highlight **low confidence** fields in orange → targeted proofreading |
-| Support Assistant | “I’m not sure — do you want to talk to a counselor?” » |
+| Support Assistant | “I’m not sure — do you want to talk to a counselor?” |
 
-> **Notes:** OCR = Optical Character Recognition. Common point: uncertainty is **visible and actionable**, never hidden. Question 2 of the quiz focuses on this.
+<!-- Notes: OCR = Optical Character Recognition. Common point: uncertainty is **visible and actionable**, never hidden. Question 2 of the quiz focuses on this. -->
 
 ---
 
@@ -118,17 +119,21 @@ The product must be designed **knowing** that:
 - ❌ Block the entire flow as soon as an element is uncertain
 - ❌ Drowning the user with incomprehensible technical scores
 
-> **Notes:** The last point is subtle: displaying “confidence: 0.87” doesn't speak to anyone. Prefer simple codes: green / orange / “to check”. Take the frustrations collected slide 3 — most fit into these boxes.
+<!-- Notes: The last point is subtle: displaying “confidence: 0.87” doesn't speak to anyone. Prefer simple codes: green / orange / “to check”. Take the frustrations collected slide 3 — most fit into these boxes. -->
 
 ---
 
-## Slide 11 — The “human in the loop” spectrum```
-Entièrement      Approbation      Contrôle humain      Entièrement
-automatisé  →     humaine     →     (override)     →     manuel
-   🤖              🤖✋👤             🤖👁️👤              👤(🤖 assiste)
-```**Human in the loop = human in the loop.**
+## Slide 11 — The “human in the loop” spectrum
 
-> **Notes:** Draw on the board. Clear definitions: *automated* = the AI ​​acts alone; *approval* = nothing is executed without prior validation; *override* = the AI ​​acts, the human monitors and can override; *manual* = human does, AI assists.
+```
+Fully            Human            Human oversight      Fully
+automated   →   approval    →      (override)     →    manual
+   🤖              🤖✋👤             🤖👁️👤              👤(🤖 assists)
+```
+
+**Human in the loop = human in the loop.**
+
+<!-- Notes: Draw on the board. Clear definitions: *automated* = the AI ​​acts alone; *approval* = nothing is executed without prior validation; *override* = the AI ​​acts, the human monitors and can override; *manual* = human does, AI assists. -->
 
 ---
 
@@ -143,7 +148,7 @@ automatisé  →     humaine     →     (override)     →     manuel
 | Help with medical diagnosis | Approval | Major cost of error |
 | Contract drafting | Assisted manual | Legal liability |
 
-> **Notes:** Participatory exercise: propose other cases (suspicious transfer, sorting of CVs, customer response) and have the group vote on the position. Exit ticket n°1 just after: fraudulent transfer → human approval.
+<!-- Notes: Participatory exercise: propose other cases (suspicious transfer, sorting of CVs, customer response) and have the group vote on the position. Exit ticket n°1 just after: fraudulent transfer → human approval. -->
 
 ---
 
@@ -155,24 +160,28 @@ automatisé  →     humaine     →     (override)     →     manuel
 
 **We automate on proof, not on promise.**
 
-> **Notes:** Point often forgotten: the position is not fixed. The escalation rate (next block) is precisely the instrument that tells whether we can move the cursor.
+<!-- Notes: Point often forgotten: the position is not fixed. The escalation rate (next block) is precisely the instrument that tells whether we can move the cursor. -->
 
 ---
 
 ## Slide 14 — When AI adds value
 
-### The value triangle```
-        Volume élevé
+### The value triangle
+
+```
+        High volume
            ▲
           ╱ ╲
          ╱   ╲
         ╱  💎 ╲
        ╱───────╲
-Tolérance à     Boucle de
-l'imperfection  rétroaction claire
-```**All three conditions together — not two out of three.**
+Tolerance of    Clear feedback
+imperfection    loop
+```
 
-> **Notes:** Each condition: *volume* (the task comes up often enough to absorb the effort), *tolerance* (an error is corrected without disaster), *feedback* (we know how to measure whether the AI is doing well, and the signal fuels the improvement).
+**All three conditions together — not two out of three.**
+
+<!-- Notes: Each condition: *volume* (the task comes up often enough to absorb the effort), *tolerance* (an error is corrected without disaster), *feedback* (we know how to measure whether the AI is doing well, and the signal fuels the improvement). -->
 
 ---
 
@@ -185,7 +194,7 @@ l'imperfection  rétroaction claire
 | Payroll calculation | ✅ | ❌ | ✅ | ❌ No |
 | Annual shareholders report | ❌ | ❌ | ❌ | ❌ No |
 
-> **Notes:** Reverse exercise with the group: “give a task from your job, let’s test it against the triangle”. 2–3 rounds. This is exercise 1.1 of the exercise folder — and exit ticket #4.
+<!-- Notes: Reverse exercise with the group: “give a task from your job, let’s test it against the triangle”. 2–3 rounds. This is exercise 1.1 of the exercise folder — and exit ticket #4. -->
 
 ---
 
@@ -195,7 +204,7 @@ l'imperfection  rétroaction claire
 - Volume + feedback, **without tolerance** → each error costs too much (payroll, transfers, legal)
 - Tolerance + feedback, **without volume** → the game is not worth the effort (bi-annual task)
 
-> **Notes:** Emphasize the first case, the most sneaky: the product “works” at launch then silently deteriorates. Hence the metric block that follows.
+<!-- Notes: Emphasize the first case, the most sneaky: the product “works” at launch then silently deteriorates. Hence the metric block that follows. -->
 
 ---
 
@@ -208,7 +217,7 @@ l'imperfection  rétroaction claire
 | **User Trust Score** | Surveys + reuse rate |
 | **Escalation rate** | How often do humans take control? |
 
-> **Notes:** The escalation rate is the canary in the mine: it often goes up **before** complaints arrive. “Time saved”: distrust of the declarative – users overestimate or underestimate; measure actual timestamps.
+<!-- Notes: The escalation rate is the canary in the mine: it often goes up **before** complaints arrive. “Time saved”: distrust of the declarative – users overestimate or underestimate; measure actual timestamps. -->
 
 ---
 
@@ -222,7 +231,7 @@ l'imperfection  rétroaction claire
 
 **What happened?**
 
-> **Notes:** Have the group searched: update of the prompt/model which degraded a use case, new segment of users with different needs, drift of input data, etc. Action: compare the escalated cases before/after, rollback if necessary. This is exit ticket n°2 (written, 3 min).
+<!-- Notes: Have the group searched: update of the prompt/model which degraded a use case, new segment of users with different needs, drift of input data, etc. Action: compare the escalated cases before/after, rollback if necessary. This is exit ticket n°2 (written, 3 min). -->
 
 ---
 
@@ -233,7 +242,7 @@ l'imperfection  rétroaction claire
 2. **Model routing** — fast small model for simple cases, big model for complex ones
 3. **Feature flags** (software switches) — activate for 5% of users, observe, expand
 
-> **Notes:** A/B test = compare two variants on distinct populations. Methodological reminders: statistical significance (a difference over 40 users proves nothing), only one variable at a time, progressive deployment. Quiz question 6.
+<!-- Notes: A/B test = compare two variants on distinct populations. Methodological reminders: statistical significance (a difference over 40 users proves nothing), only one variable at a time, progressive deployment. Quiz question 6. -->
 
 ---
 
@@ -244,7 +253,9 @@ l'imperfection  rétroaction claire
 | API calls (per request) ⚠ | Time saved × hourly cost |
 | Infrastructure & accommodation | Additional income |
 | Maintenance & evolution of prompts | Quality gains (fewer errors, fewer reworks) |
-| **Human supervision & escalations** | Customer satisfaction/retention |> **Notes:** API = Application Programming Interface. ⚠ API pricing is changing quickly — give orders of magnitude “as I speak” and show official pricing pages. The most underestimated cost: **human supervision** — a product with 82% precision retains 18% manual processing.
+| **Human supervision & escalations** | Customer satisfaction/retention |
+
+<!-- Notes: API = Application Programming Interface. ⚠ API pricing is changing quickly — give orders of magnitude “as I speak” and show official pricing pages. The most underestimated cost: **human supervision** — a product with 82% precision retains 18% manual processing. -->
 
 ---
 
@@ -258,7 +269,7 @@ l'imperfection  rétroaction claire
 
 **→ Interactive page, “ROI Calculator” tab**
 
-> **Notes:** ROI = Return On Investment. Live demo: enter values, show monthly economy and breakeven. Then play: “What happens if the accuracy drops to 60%?” » → show that precision weighs more than API cost. This is the heart of exercise 2.
+<!-- Notes: ROI = Return On Investment. Live demo: enter values, show monthly economy and breakeven. Then play: “What happens if the accuracy drops to 60%?” → show that precision weighs more than API cost. This is the heart of exercise 2. -->
 
 ---
 
@@ -271,21 +282,25 @@ l'imperfection  rétroaction claire
 
 **Manage the escalation rate, not the price negotiation.**
 
-> **Notes:** This is the expected conclusion of exercise 2.4. Product corollary: investing in improving precision (better prompts, better data) pays off more than changing supplier for 20% less.
+<!-- Notes: This is the expected conclusion of exercise 2.4. Product corollary: investing in improving precision (better prompts, better data) pays off more than changing supplier for 20% less. -->
 
 ---
 
-## Slide 23 — The decision tree: build / buy / fine-tune```
-Besoin identifié
+## Slide 23 — The decision tree: build / buy / fine-tune
+
+```
+Need identified
    │
-   ├─ Une API sur étagère + bon prompt suffit ? ──── OUI → 🛒 BUY (≈80 % des cas)
-   │                │ NON
-   ├─ Domaine spécifique + données d'entraînement
-   │  + volume qui justifie le coût ? ─────────────── OUI → 🔧 FINE-TUNE
-   │                │ NON
-   └─ Souveraineté totale exigée / le modèle EST
-      le produit / budget conséquent ? ────────────── OUI → 🏗️ BUILD (rare)
-```> **Notes:** Fine-tuning = refining an existing model on its own data. Build from scratch = build from scratch. Important reading order: we go down the tree, we don't jump floors. “Buy” is the default; the other two are justified by proof.
+   ├─ Off-the-shelf API + good prompt is enough? ──── YES → 🛒 BUY (≈80% of cases)
+   │                │ NO
+   ├─ Specific domain + training data
+   │  + volume that justifies the cost? ───────────── YES → 🔧 FINE-TUNE
+   │                │ NO
+   └─ Total sovereignty required / the model IS
+      the product / substantial budget? ───────────── YES → 🏗️ BUILD (rare)
+```
+
+<!-- Notes: Fine-tuning = refining an existing model on its own data. Build from scratch = build from scratch. Important reading order: we go down the tree, we don't jump floors. “Buy” is the default; the other two are justified by proof. -->
 
 ---
 
@@ -299,7 +314,7 @@ Besoin identifié
 | Maintenance | Minimal | Continue (re-workouts) | Total |
 | When ? | Default (≈80%) | Ceiling accuracy + volume + data | Sovereignty / core business |
 
-> **Notes:** ML = Machine Learning. Demo: “Decision tree” tab of the interactive page — have the group respond for 2 scenarios: classification of internal emails (→ buy), very high volume proprietary fraud detection (→ fine-tune, or even build if the model is the competitive advantage).
+<!-- Notes: ML = Machine Learning. Demo: “Decision tree” tab of the interactive page — have the group respond for 2 scenarios: classification of internal emails (→ buy), very high volume proprietary fraud detection (→ fine-tune, or even build if the model is the competitive advantage). -->
 
 ---
 
@@ -308,7 +323,7 @@ Besoin identifié
 ### An SME wants a quote writing assistant.
 ### Build, buy or fine-tune? Justify in one sentence.
 
-> **Notes:** SME = Small and Medium Enterprise. Expected response: **buy** — an API + a structured prompt with quote templates is enough; fine-tuning would only be justified with a high volume and specificity proven after testing. If someone defends fine-tune, ask: "with what data?" at what cost? to win what? »
+<!-- Notes: SME = Small and Medium Enterprise. Expected response: **buy** — an API + a structured prompt with quote templates is enough; fine-tuning would only be justified with a high volume and specificity proven after testing. If someone defends fine-tune, ask: "with what data?" at what cost? to win what?” -->
 
 ---
 
@@ -319,7 +334,7 @@ Besoin identifié
 2. **Show sources** — clickable citations, traceability
 3. **Allow corrections** — “this is wrong” button that powers improvement
 
-> **Notes:** Anti-example: the assistant who asserts without citing → confidence collapses at the **first** error detected, and does not return. User correction closes the feedback loop of the value triangle — it all comes together.
+<!-- Notes: Anti-example: the assistant who asserts without citing → confidence collapses at the **first** error detected, and does not return. User correction closes the feedback loop of the value triangle — it all comes together. -->
 
 ---
 
@@ -331,7 +346,7 @@ Besoin identifié
 
 **Design for the day the AI gets it wrong. That day will come.**
 
-> **Notes:** Link to the frustrations in slide 3. Transition to responsible AI: “user trust is one thing. Responsibility to those affected is another. »
+<!-- Notes: Link to the frustrations in slide 3. Transition to responsible AI: “user trust is one thing. Responsibility to those affected is another.” -->
 
 ---
 
@@ -346,7 +361,7 @@ Besoin identifié
 
 ⚠ Regulatory framework: European AI Act (evolving application schedule) + GDPR.
 
-> **Notes:** GDPR = General Data Protection Regulation. CV = Curriculum Vitae. The first name test is real (studies on CV sorting bias). Exercise 3 is a full audit of one such case — announce it here.Non-negotiable even if the timing is tight.
+<!-- Notes: GDPR = General Data Protection Regulation. CV = Curriculum Vitae. The first name test is real (studies on CV sorting bias). Exercise 3 is a full audit of one such case — announce it here.Non-negotiable even if the timing is tight. -->
 
 ---
 
@@ -358,7 +373,7 @@ Besoin identifié
 | **Content Pipeline** | Human brief → AI draft → human review → publication | Time saved, recovery rate |
 | **Internal knowledge base** | RAG + mandatory citations + report button | Completion, confidence, reports |
 
-> **Notes:** 90 seconds per case. For each person, have the group name: position on the human in the loop spectrum, and validation of the value triangle. Common point of the three: **the AI makes the first draft, the human keeps the decision.**
+<!-- Notes: 90 seconds per case. For each person, have the group name: position on the human in the loop spectrum, and validation of the value triangle. Common point of the three: **the AI makes the first draft, the human keeps the decision. -->
 
 ---
 
@@ -376,4 +391,4 @@ Besoin identifié
 - Exercises: product canvas (possible pair), cost-benefit, responsible AI audit
 - Quiz of 10 questions in autonomy
 
-> **Notes:** Distribute the last two exit tickets. Remember that the interactive page is reusable on their own projects — it is the tool, not just the course support. Fence.
+<!-- Notes: Distribute the last two exit tickets. Remember that the interactive page is reusable on their own projects — it is the tool, not just the course support. Fence. -->

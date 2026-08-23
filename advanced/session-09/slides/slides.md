@@ -11,7 +11,7 @@ theme: "ink #1A2230 / teal #0F7A6C / copper #B4612A / light-teal #E9F6F3 / bg #F
 **Applied AI — Niveau Avancé · Session 9**
 Yann Isola · Préparation *Claude Certified Architect*
 
-> Notes : Rien de nouveau aujourd'hui — tout assembler sous l'angle exact de l'examen. Penser comme l'auteur des questions.
+<!-- Notes: Rien de nouveau aujourd'hui — tout assembler sous l'angle exact de l'examen. Penser comme l'auteur des questions. -->
 
 ---
 
@@ -24,7 +24,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 - S'auto-évaluer et **prioriser la révision** par poids de domaine
 - S'entraîner en **conditions chronométrées**
 
-> Notes : Session de synthèse et d'entraînement. Insister : l'examen évalue le jugement d'architecte, pas la récitation.
+<!-- Notes: Session de synthèse et d'entraînement. Insister : l'examen évalue le jugement d'architecte, pas la récitation. -->
 
 ---
 
@@ -39,7 +39,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 | Pénalité pour erreur | **Aucune** |
 | Scénarios | **4 tirés parmi 8** |
 
-> Notes : ⚠ = chiffres volatils, vérifier la page officielle Anthropic avant de réserver. Trois conséquences au slide suivant.
+<!-- Notes: ⚠ = chiffres volatils, vérifier la page officielle Anthropic avant de réserver. Trois conséquences au slide suivant. -->
 
 ---
 
@@ -51,7 +51,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 
 **67 % de l'examen = Domaines 1 + 3 + 4.** Solides là-dessus = marge confortable.
 
-> Notes : Dédramatiser le seuil, dramatiser l'impasse. Le tirage aléatoire des scénarios est l'argument massue contre la révision sélective.
+<!-- Notes: Dédramatiser le seuil, dramatiser l'impasse. Le tirage aléatoire des scénarios est l'argument massue contre la révision sélective. -->
 
 ---
 
@@ -65,7 +65,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 | 4. Prompt engineering & sortie structurée | **20 %** | ~12 |
 | 5. Gestion du contexte & fiabilité | **15 %** | ~9 |
 
-> Notes : D1 pèse presque le double de D5 — une heure de révision D1 « rapporte » plus. Mais les domaines s'entrecroisent dans les scénarios.
+<!-- Notes: D1 pèse presque le double de D5 — une heure de révision D1 « rapporte » plus. Mais les domaines s'entrecroisent dans les scénarios. -->
 
 ---
 
@@ -77,7 +77,7 @@ Yann Isola · Préparation *Claude Certified Architect*
 
 Les mots « le plus », « d'abord », « au moindre effort » ⇒ plusieurs options techniquement valables — on départage au **rapport coût/impact**.
 
-> Notes : Lire la question AVANT la situation pour savoir quoi chercher. Les chiffres de la situation pointent la cause racine.
+<!-- Notes: Lire la question AVANT la situation pour savoir quoi chercher. Les chiffres de la situation pointent la cause racine. -->
 
 ---
 
@@ -90,7 +90,7 @@ Les mots « le plus », « d'abord », « au moindre effort » ⇒ plusieurs opt
 | 👻 **Fonctionnalité inventée** | `CLAUDE_HEADLESS=true`, `--batch`, `.claude/config.json` |
 | 🎭 **Symptôme, pas la cause** | Correction plausible… d'un autre problème |
 
-> Notes : Faire remplir le tableau par la salle avec les exemples des sessions précédentes. Chacun a un biais dominant — le quiz de fin le révélera.
+<!-- Notes: Faire remplir le tableau par la salle avec les exemples des sessions précédentes. Chacun a un biais dominant — le quiz de fin le révélera. -->
 
 ---
 
@@ -101,7 +101,7 @@ Les mots « le plus », « d'abord », « au moindre effort » ⇒ plusieurs opt
    → déterministe : hooks / préconditions · probabiliste : prompt / few-shot
 3. **Parmi les options qui traitent la cause : meilleur rapport effort/impact ?**
 
-> Notes : Dérouler en démo sur la question canonique des préconditions de remboursement. La réponse sort en 30 s avec la grille.
+<!-- Notes: Dérouler en démo sur la question canonique des préconditions de remboursement. La réponse sort en 30 s avec la grille. -->
 
 ---
 
@@ -118,7 +118,7 @@ Les mots « le plus », « d'abord », « au moindre effort » ⇒ plusieurs opt
 | S7 IA conversationnelle | **D5** · D1 |
 | S8 Outils agentiques | D2 · D1 |
 
-> Notes : D1 et D3 sont partout. D2 se joue sur S1/S4/S8, D4 sur S5/S6, D5 culmine sur S7.
+<!-- Notes: D1 et D3 sont partout. D2 se joue sur S1/S4/S8, D4 sur S5/S6, D5 culmine sur S7. -->
 
 ---
 
@@ -132,7 +132,7 @@ Décisions attendues :
 - Mauvais routage d'outils → **enrichir les descriptions** d'abord
 - Escalade mal calibrée → **critères explicites + few-shot**
 
-> Notes : MCP = Model Context Protocol. SDK = Software Development Kit. Trois pannes, trois réflexes — chacune est une question type.
+<!-- Notes: MCP = Model Context Protocol. SDK = Software Development Kit. Trois pannes, trois réflexes — chacune est une question type. -->
 
 ---
 
@@ -144,7 +144,7 @@ Décisions attendues :
 - 🙋 **Demande explicite d'humain** → escalade **immédiate**, sans investigation
 - 📋 Handoff = **résumé structuré** (ID, motif, tenté, recommandé), pas la conversation brute
 
-> Notes : L'analyse de sentiment est quasi systématiquement un distracteur sur ce scénario.
+<!-- Notes: L'analyse de sentiment est quasi systématiquement un distracteur sur ce scénario. -->
 
 ---
 
@@ -156,7 +156,7 @@ Décisions attendues :
 - Descriptions qui se chevauchent → réécrire/renommer (`analyze_content` → `extract_web_results`)
 - `tool_choice` : `"auto"` (texte possible) · `"any"` (outil obligatoire) · forcé (`{"type":"tool","name":…}`)
 
-> Notes : Scénario moins documenté ⚠ mais entièrement couvert par D1/D2. « any » = sortie structurée garantie quand plusieurs schémas existent.
+<!-- Notes: Scénario moins documenté ⚠ mais entièrement couvert par D1/D2. « any » = sortie structurée garantie quand plusieurs schémas existent. -->
 
 ---
 
@@ -171,7 +171,7 @@ Décisions attendues :
 
 **Piège d'or :** échec d'accès ≠ **résultat vide valide**. Masquer un échec en succès = anti-modèle certain.
 
-> Notes : `errorCategory` + `isRetryable` + message lisible. « Operation failed » générique empêche toute récupération intelligente.
+<!-- Notes: `errorCategory` + `isRetryable` + message lisible. « Operation failed » générique empêche toute récupération intelligente. -->
 
 ---
 
@@ -184,7 +184,7 @@ Décisions attendues :
 3. Parallélisme = plusieurs `Task` dans **un** tour du coordinateur
 4. Prompts du coordinateur en **objectifs + critères**, pas en pas-à-pas
 
-> Notes : L'invariant n°2 est le plus testé de tout le Domaine 1. « En t'appuyant sur la phase 1 » ne transmet RIEN au sous-agent.
+<!-- Notes: L'invariant n°2 est le plus testé de tout le Domaine 1. « En t'appuyant sur la phase 1 » ne transmet RIEN au sous-agent. -->
 
 ---
 
@@ -196,7 +196,7 @@ Décisions attendues :
 | Timeout → workflow entier échoue | Propagation d'erreurs mal conçue → **erreur structurée + résultats partiels** |
 | Latence +40 % en allers-retours | → outil `verify_fact` **limité** à la synthèse (moindre privilège gradué) |
 
-> Notes : Panne 1 : sous-agents corrects + couverture partielle = suspecter le donneur d'ordre. Panne 3 : 85 % de vérifications simples → outil local ; 15 % complexes → via coordinateur.
+<!-- Notes: Panne 1 : sous-agents corrects + couverture partielle = suspecter le donneur d'ordre. Panne 3 : 85 % de vérifications simples → outil local ; 15 % complexes → via coordinateur. -->
 
 ---
 
@@ -209,7 +209,7 @@ Deux sources crédibles : **40 %** (rapport gouv.) vs **12 %** (étude sectoriel
 
 Provenance : exiger des sous-agents les correspondances **« affirmation → source »** (URL, document, citation, date) — sinon l'attribution meurt au résumé.
 
-> Notes : Souvent la « contradiction » est une différence temporelle (2023 vs 2025). Le consensus par vote vaut pour les jugements, pas les faits sourcés.
+<!-- Notes: Souvent la « contradiction » est une différence temporelle (2023 vs 2025). Le consensus par vote vaut pour les jugements, pas les faits sourcés. -->
 
 ---
 
@@ -225,7 +225,7 @@ Pas de session côté serveur — l'historique est **votre** responsabilité app
 | Résumé progressif | **dilution des chiffres, dates, montants** |
 | Hybride + « case facts » | ✅ complexité assumée |
 
-> Notes : Sessions avec état = SDK/Claude Code (`--resume`, `fork_session`), pas l'API Messages de base.
+<!-- Notes: Sessions avec état = SDK/Claude Code (`--resume`, `fork_session`), pas l'API Messages de base. -->
 
 ---
 
@@ -238,7 +238,7 @@ Pas de session côté serveur — l'historique est **votre** responsabilité app
 - Effet « perdu au milieu » : réinjecter les contraintes critiques **près de la fin** du contexte
 - Structurer en XML (XML = eXtensible Markup Language) : système / données / instructions
 
-> Notes : Question type : « au 60ᵉ tour l'assistant se trompe sur la franchise annoncée au 5ᵉ tour » → case facts, pas « résumer moins fort ».
+<!-- Notes: Question type : « au 60ᵉ tour l'assistant se trompe sur la franchise annoncée au 5ᵉ tour » → case facts, pas « résumer moins fort ». -->
 
 ---
 
@@ -253,7 +253,7 @@ Pas de session côté serveur — l'historique est **votre** responsabilité app
 
 Diagnostic type : « le nouveau n'a pas les conventions » → niveau **utilisateur** au lieu de **projet**.
 
-> Notes : VCS = Version Control System. Modularisation : syntaxe `@path` pour inclure des fichiers, rules thématiques vs CLAUDE.md monolithique.
+<!-- Notes: VCS = Version Control System. Modularisation : syntaxe `@path` pour inclure des fichiers, rules thématiques vs CLAUDE.md monolithique. -->
 
 ---
 
@@ -265,7 +265,7 @@ Diagnostic type : « le nouveau n'a pas les conventions » → niveau **utilisat
 - **Exécution directe** : correction simple, trace de pile claire, un fichier
 - ❌ Distracteur : « commencer direct, planifier quand ça coince » (réactif = reprise déjà payée)
 
-> Notes : Le sous-agent Explore isole la sortie verbeuse de découverte — protection du contexte pendant les tâches multi-phases.
+<!-- Notes: Le sous-agent Explore isole la sortie verbeuse de découverte — protection du contexte pendant les tâches multi-phases. -->
 
 ---
 
@@ -280,7 +280,7 @@ Diagnostic type : « le nouveau n'a pas les conventions » → niveau **utilisat
 
 Exploration d'une base inconnue : **Grep les points d'entrée → Read pour tracer → incrémental**
 
-> Notes : Grep vs Glob = question quasi garantie. MCP : `.mcp.json` projet + `${TOKEN}` en variable d'env, jamais de secret versionné.
+<!-- Notes: Grep vs Glob = question quasi garantie. MCP : `.mcp.json` projet + `${TOKEN}` en variable d'env, jamais de secret versionné. -->
 
 ---
 
@@ -296,7 +296,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 - 👻 Inventés : `CLAUDE_HEADLESS=true`, `--batch`
 - CLAUDE.md = contexte projet pour la CI (normes, fixtures, critères)
 
-> Notes : CI/CD = Continuous Integration/Continuous Deployment. PR = Pull Request. La sortie JSON schématisée alimente les commentaires inline de PR.
+<!-- Notes: CI/CD = Continuous Integration/Continuous Deployment. PR = Pull Request. La sortie JSON schématisée alimente les commentaires inline de PR. -->
 
 ---
 
@@ -308,7 +308,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 4. Grande PR : **passes par fichier + passe d'intégration** — une fenêtre plus grande ne répare pas l'attention
 5. Re-run après commits : inclure la revue antérieure → ne signaler que le **nouveau**
 
-> Notes : Point 4 : distracteur récurrent « prendre un modèle à plus grande fenêtre » — c'est la dilution d'attention, pas la capacité, qui est en cause.
+<!-- Notes: Point 4 : distracteur récurrent « prendre un modèle à plus grande fenêtre » — c'est la dilution d'attention, pas la capacité, qui est en cause. -->
 
 ---
 
@@ -323,7 +323,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 - Échec partiel → re-soumettre **uniquement** les échecs
 - Pas d'appels d'outils multi-tours dans une requête batch ⚠
 
-> Notes : SLA = Service Level Agreement. Question type : un manager veut tout passer en batch pour économiser 50 % → séparer bloquant/non bloquant.
+<!-- Notes: SLA = Service Level Agreement. Question type : un manager veut tout passer en batch pour économiser 50 % → séparer bloquant/non bloquant. -->
 
 ---
 
@@ -336,7 +336,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 5. Auto-vérification : `calculated_total` vs `stated_total`
 6. Réessai avec feedback d'erreurs précises — **inutile si l'info est absente de la source**
 
-> Notes : JSON = JavaScript Object Notation. Les points 2, 3 et 6 sont chacun une question d'examen à part entière.
+<!-- Notes: JSON = JavaScript Object Notation. Les points 2, 3 et 6 sont chacun une question d'examen à part entière. -->
 
 ---
 
@@ -349,7 +349,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 - Routage en revue humaine : confiance faible, échec sémantique, source ambiguë
 - **Échantillonnage aléatoire stratifié continu** après automatisation
 
-> Notes : IBAN = International Bank Account Number. Séquence attendue : échantillon → itération → validation stratifiée → seuils calibrés → automatisation segmentée + surveillance.
+<!-- Notes: IBAN = International Bank Account Number. Séquence attendue : échantillon → itération → validation stratifiée → seuils calibrés → automatisation segmentée + surveillance. -->
 
 ---
 
@@ -361,7 +361,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 4. Questions à scénario : lire la **question avant la situation**
 5. Après chaque erreur en entraînement : « **quelle famille de distracteur m'a eu ?** »
 
-> Notes : 90 s/question en moyenne, mais la distribution est inégale : les questions de configuration se règlent en 30 s, les scénarios multi-agents en 2-3 min.
+<!-- Notes: 90 s/question en moyenne, mais la distribution est inégale : les questions de configuration se règlent en 30 s, les scénarios multi-agents en 2-3 min. -->
 
 ---
 
@@ -373,7 +373,7 @@ claude -p "Analyse cette PR pour la sécurité" \
 - Score individuel + correction collective des 3 questions les plus ratées
 - Objectif : identifier votre **biais de distracteur dominant**
 
-> Notes : Relever les scores à main levée pour la correction collective. La méthode compte plus que le score du jour.
+<!-- Notes: Relever les scores à main levée pour la correction collective. La méthode compte plus que le score du jour. -->
 
 ---
 
@@ -386,7 +386,7 @@ Règle de priorisation :
 2. Puis les 🟡
 3. Un 🔴 en D1 ≈ 4 questions perdues · en D5 ≈ 1,5
 
-> Notes : Chaque participant repart avec son plan. Vérifier la logistique d'examen sur la page officielle ⚠ (inscription, surveillance, repassage).
+<!-- Notes: Chaque participant repart avec son plan. Vérifier la logistique d'examen sur la page officielle ⚠ (inscription, surveillance, repassage). -->
 
 ---
 
@@ -403,4 +403,4 @@ Règle de priorisation :
 
 **Exercices : architecture S1 · comparaison S3 · grille d'évaluation S6. Session 10 : examen blanc complet.**
 
-> Notes : Clôture. Exit ticket : scénario le plus faible + créneau de révision planifié. Tous les chiffres ⚠ à re-vérifier avant l'examen réel.
+<!-- Notes: Clôture. Exit ticket : scénario le plus faible + créneau de révision planifié. Tous les chiffres ⚠ à re-vérifier avant l'examen réel. -->

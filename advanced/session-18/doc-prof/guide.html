@@ -1,0 +1,232 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guide du professeur — Cache KV, mémoire récurrente, MLA et bas rang</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 18</span><div class="kind">Guide du professeur — Cache KV, mémoire récurrente, MLA et bas rang</div></div><div class="toolbar"><a class="back" href="/fr/">← Retour au programme</a><a class="back" href="/en/advanced/session-18/doc-prof/guide.html" hreflang="en">English</a><a class="src" href="/fr/advanced/session-18/doc-prof/guide.md">Source .md</a></div><main class="content"><h1>Guide du professeur — Cache KV, mémoire récurrente, MLA et bas rang</h1>
+<p><strong>Durée:</strong> 120 minutes<br>
+<strong>Positionnement:</strong> Comparer trois budgets mémoire et distinguer compression par token, état fixe et factorisation bas rang.<br>
+<strong>Preuve attendue:</strong> Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.</p>
+<h2>Résultats observables et préparation</h2>
+<ul>
+<li>Calculer la croissance d’un cache KV.</li>
+<li>Comparer MLA et état fixe.</li>
+<li>Distinguer bas rang architectural et LoRA.</li>
+</ul>
+<p>Avant la séance, le formateur exécute lui-même le cas guidé et le laboratoire, imprime le paquet d’exercices, prépare un tableau à quatre colonnes — hypothèse, prédiction, observation, écart — et vérifie que chaque notation mathématique est accompagnée de ses dimensions. La démonstration ne doit pas devenir une lecture de slides.</p>
+<h2>Diagnostic</h2>
+<ol>
+<li>Expliquez en une phrase: <strong>Cache KV standard</strong>. Quelle observation rendrait votre explication fausse ?</li>
+<li>Expliquez en une phrase: <strong>État récurrent fixe</strong>. Quelle observation rendrait votre explication fausse ?</li>
+<li>Expliquez en une phrase: <strong>MLA</strong>. Quelle observation rendrait votre explication fausse ?</li>
+</ol>
+<p><strong>Décision pédagogique:</strong> si deux réponses sur trois restent nominales ou sans condition de validité, reprendre le vocabulaire avec un exemple numérique avant toute formule. Une réponse fluide mais non falsifiable n’est pas considérée comme acquise.</p>
+<h2>Plan minuté</h2>
+<table>
+<thead>
+<tr>
+<th>Temps</th>
+<th>Activité</th>
+<th>Preuve observable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10 min</td>
+<td>Diagnostic individuel, puis comparaison en binôme</td>
+<td>Trois réponses et une incertitude nommée</td>
+</tr>
+<tr>
+<td>10–25 min</td>
+<td>Mise en situation et vocabulaire</td>
+<td>Schéma entrée → état → sortie annoté</td>
+</tr>
+<tr>
+<td>25–55 min</td>
+<td>Développement du mécanisme au tableau</td>
+<td>Formes, hypothèses et calcul intermédiaire visibles</td>
+</tr>
+<tr>
+<td>55–75 min</td>
+<td>Cas guidé, erreurs volontairement introduites</td>
+<td>Correction argumentée, pas seulement le bon nombre</td>
+</tr>
+<tr>
+<td>75–95 min</td>
+<td>Laboratoire causal : prédire, modifier une variable, exécuter</td>
+<td>Tableau prédiction / observation / écart</td>
+</tr>
+<tr>
+<td>95–112 min</td>
+<td>Exercices 1 et 2, correction croisée</td>
+<td>Production conservée et barème appliqué</td>
+</tr>
+<tr>
+<td>112–120 min</td>
+<td>Ticket de sortie et transfert</td>
+<td>Mécanisme, frontière, prochaine expérience</td>
+</tr>
+</tbody>
+</table>
+<h2>Notes pédagogiques</h2>
+<h2>Chapitre 13 — Enregistrements complets contre mémoire compressée</h2>
+<h3>13.1 Deux stratégies de mémoire</h3>
+<p>But : comparer les enregistrements exacts aux résumés. Le cache clés-valeurs standard conserve des données par jeton. La mémoire linéaire récurrente compresse de nombreux jetons dans un état de taille fixe.</p>
+<p>Une archive vidéo conserve chaque image ; un compte rendu conserve un résumé compact. Chacun répond mieux à certaines questions.</p>
+<p><strong>Étape par étape</strong></p>
+<ul>
+<li>
+<p>Cache par jeton : grandit avec le contexte ; préserve un accès plus direct aux jetons individuels.</p>
+</li>
+<li>
+<p>État fixe : ne grandit pas avec le nombre de jetons ; risque l’interférence et la perte d’information.</p>
+</li>
+<li>
+<p>Les conceptions hybrides peuvent employer les deux mécanismes dans des couches ou rôles différents.</p>
+</li>
+</ul>
+<p><strong>Exemple détaillé :</strong> Pour 1 000 jetons, une méthode par jeton conserve 1 000 enregistrements par couche concernée. Une méthode à état fixe conserve un état de forme prédéterminée. Cela ne prouve pas qu’elle utilise toujours moins de mémoire au total, mais explique la différence d’échelle.</p>
+<p><strong>Pourquoi c’est important :</strong> L’architecture est un compromis entre fidélité, vitesse, trafic mémoire et facilité d’entraînement.</p>
+<p><strong>Vérification rapide :</strong> quelle stratégie est la plus susceptible de retrouver un ancien jeton précis ? Réponse : l’enregistrement par jeton, même si la qualité dépend toujours de l’attention apprise.</p>
+<h3>13.2 Compression latente et MLA</h3>
+<p>But : réduire la taille du cache sans condenser toute l’histoire dans une seule matrice récurrente. Un vecteur latent est une représentation apprise plus petite. Multi-head Latent Attention, abrégé MLA, stocke une information latente comprimée et reconstruit les clés ou valeurs propres aux têtes lorsque nécessaire.</p>
+<p>Stocke un dossier compressé au lieu de plusieurs copies déployées, puis décompresse la vue nécessaire à chaque travailleur.</p>
+<p><strong>Étape par étape</strong></p>
+<ul>
+<li>
+<p>Comprimer la représentation cachée x en c = xW_down.</p>
+</li>
+<li>
+<p>Mettre en cache le latent plus petit c.</p>
+</li>
+<li>
+<p>Utiliser des projections apprises vers le haut pour créer les formes de clés/valeurs nécessaires aux têtes d’attention.</p>
+</li>
+<li>
+<p>Une tête est un sous-espace d’attention parallèle ; plusieurs têtes peuvent apprendre des relations différentes.</p>
+</li>
+</ul>
+<p><strong>Exemple détaillé :</strong> Exemple de formes : x possède 8 coordonnées. La compression à 2 donne c avec 2 coordonnées. Ré-étendre c en une clé à 8 coordonnées ne préserve pas magiquement tous les vecteurs 8-D possibles ; la clé est limitée aux motifs apprenables à travers le goulot de 2 dimensions.</p>
+<p><strong>Pourquoi c’est important :</strong> MLA est une mémoire comprimée par jeton, pas un unique état récurrent fixe pour tout le passé.</p>
+<p><strong>Vérification rapide :</strong> le cache MLA reste-t-il normalement constant lorsque le nombre de jetons augmente ? Réponse : non. Il peut être plus petit par jeton, mais grandit encore avec le nombre de jetons.</p>
+<h3>13.3 Factorisation de faible rang et LoRA</h3>
+<p>But : comprendre les espaces intermédiaires étroits. Une matrice complète 8×8 contient 64 nombres. La remplacer par une matrice 8×2 suivie d’une matrice 2×8 utilise 16+16=32 nombres dans ce comptage simplifié.</p>
+<p>Un couloir étroit limite le nombre de flux indépendants pouvant passer en même temps.</p>
+<p><strong>Étape par étape</strong></p>
+<ul>
+<li>
+<p>Projeter vers le bas : h = xA.</p>
+</li>
+<li>
+<p>Projeter vers le haut : y = hB.</p>
+</li>
+<li>
+<p>La transformation combinée AB a un rang au plus égal à la largeur étroite.</p>
+</li>
+<li>
+<p>Low-Rank Adaptation, LoRA, ajoute généralement une mise à jour de faible rang entraînable à un poids de base gelé ; les mathématiques sont liées, mais l’usage n’est pas automatiquement identique à la compression architecturale.</p>
+</li>
+</ul>
+<p><strong>Exemple détaillé :</strong> Cette distinction évite une confusion fréquente : toute factorisation de faible rang n’est pas nécessairement un adaptateur LoRA de spécialisation.</p>
+<p><strong>Pourquoi c’est important :</strong> Le faible rang échange une partie de la flexibilité contre moins de paramètres, de stockage ou de calcul, selon son emplacement.</p>
+<p><strong>Vérification rapide :</strong> combien de nombres contiennent des matrices 10×3 et 3×10 ensemble ? Réponse : 30+30=60.</p>
+<h3>Conduite du cas guidé</h3>
+<p>Avec 32 couches, 8 têtes KV, d_head=128, BF16 et 4 096 tokens, le cache brut simplifié vaut 4 096×32×2×8×128×2 octets = 536 870 912 octets = 512 Mio (0,5 Gio). Diviser la largeur latente par quatre réduit le terme par token, pas sa croissance linéaire.</p>
+<p>Ne révélez pas le résultat en une fois. Faites annoncer la prochaine opération, sa forme et le signe attendu. Après chaque ligne, demandez : « Qu’est-ce qui a changé ? Qu’est-ce qui est resté fixe ? Quelle hypothèse avons-nous utilisée ? » Une erreur de calcul corrigée avec une chaîne causale vaut davantage qu’un résultat deviné.</p>
+<h3>Protocole du laboratoire</h3>
+<ol>
+<li>Écrire une prédiction qualitative et, si possible, numérique avant de toucher le contrôle.</li>
+<li>Modifier une seule variable; garder une capture ou relever les valeurs initiales et finales.</li>
+<li>Expliquer l’écart avec le mécanisme, pas avec « l’outil a fait cela ».</li>
+<li>Tester une valeur limite et dire où la maquette cesse de représenter un système réel.</li>
+</ol>
+<h2>Idées fausses</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Idée fausse observable</th>
+<th>Correction ancrée</th>
+<th>Relance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>« Cache KV standard suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
+<td>Le cache conserve clés et valeurs de chaque token passé, par couche : bytes ≈ tokens × couches × 2 × têtes × d_head × octets. La lecture est fidèle — attention exacte sur tout le passé — et le calcul se refait facteur par facteur, sans calculatrice.</td>
+<td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>« État récurrent fixe suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
+<td>L’état S — 32 couches × 128 × 128 × BF16 = 1 Mio — résume tout le passé : 4 096 ou 524 288 tokens, toujours 1 Mio. La croissance disparaît ; c’est l’aboutissement des mémoires des sessions précédentes.</td>
+<td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>« MLA suffit à garantir le résultat, sans hypothèse ni mesure. »</td>
+<td>Multi-head Latent Attention compresse chaque token en un vecteur latent c_t (512 valeurs) — la seule chose mise en cache — puis reconstruit K et V via W_UK et W_UV au moment de lire. Largeur ÷ 4 ⇒ 32 Kio/token, 4 Gio à 131 072 tokens.</td>
+<td>Demander un contre-exemple, puis faire reformuler le mécanisme avec sa condition de validité.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Frontière à maintenir:</strong> Les formules simplifiées omettent alignement, quantification, buffers et détails de partage. Elles servent à comparer des tendances, pas à promettre une empreinte réelle.</p>
+</blockquote>
+<h2>Questions de relance</h2>
+<ol>
+<li>Si nous supprimons ou inversons <strong>Cache KV standard</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+<li>Si nous supprimons ou inversons <strong>État récurrent fixe</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+<li>Si nous supprimons ou inversons <strong>MLA</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+<li>Si nous supprimons ou inversons <strong>Factorisation bas rang</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+<li>Si nous supprimons ou inversons <strong>MLA n’est pas mémoire fixe</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+<li>Si nous supprimons ou inversons <strong>Bas rang n’est pas LoRA</strong>, quelle sortie change en premier, et quelle observation le montrerait ?</li>
+</ol>
+<h2>Évaluation</h2>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Critère</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Répète des termes sans relier entrée, transformation et sortie.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Décrit la chaîne mais ne vérifie ni forme ni hypothèse.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Exécute le cas, explique le résultat et nomme une limite.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Transfère sur un cas inédit, compare une alternative et propose une mesure qui pourrait invalider son choix.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Seuil de sortie :</strong> niveau 2 sur le cas guidé et au moins un exercice; une formule mémorisée sans interprétation reste niveau 1.</p>
+<h2>Protocole d’observation et de reprise</h2>
+<p>Pendant les échanges, le formateur relève des preuves et non des impressions. Une preuve de compréhension contient un objet nommé, une transformation justifiée et une conséquence vérifiable. Si un apprenant donne le bon résultat sans chaîne, demander de reconstruire la ligne précédente. S’il donne une chaîne cohérente avec un résultat faux, conserver la chaîne et isoler l’erreur de calcul. S’il emploie le vocabulaire d’un autre concept, faire comparer les deux mécanismes dans un tableau entrée, état, sortie, coût et limite. La reprise se fait sur la première rupture seulement : vocabulaire, formes, opération, interprétation ou portée de l’affirmation. Après correction, proposer un cas voisin avec une valeur différente; la réussite sur le même exemple ne prouve pas le transfert. Pour le travail en binôme, attribuer les rôles « opérateur » et « vérificateur », puis les inverser. Le vérificateur ne donne pas la réponse : il exige une hypothèse, contrôle la forme et demande quelle observation pourrait contredire le raisonnement. Le formateur conserve le ticket de sortie et classe la rupture dominante. La séance suivante commence par un problème de trois minutes ciblant cette rupture, plutôt que par une répétition générale du cours.</p>
+<h2>Différenciation</h2>
+<ul>
+<li><strong>Soutien:</strong> fournir les formes et la première transformation; laisser l’apprenant compléter l’interprétation et la limite.</li>
+<li><strong>Parcours nominal:</strong> cas guidé sans résultat, laboratoire avec une variable imposée, exercice de diagnostic.</li>
+<li><strong>Prolongement:</strong> changer une hypothèse, comparer deux mécanismes et définir la métrique qui déciderait entre eux.</li>
+</ul>
+<h2>Suivi après la séance</h2>
+<p>Dans les vingt-quatre heures, renvoyer à chaque apprenant son ticket annoté avec une seule priorité, la ressource précise à rouvrir et un mini-cas différent du cas guidé. La reprise demande trois éléments : une prédiction écrite, une trace conservée et une phrase expliquant l’écart. Au cours suivant, échantillonner deux productions : une qui a réparé la rupture et une qui reste ambiguë. Les discuter sans nommer les auteurs, puis faire expliciter le critère qui distingue les deux. Ne pas utiliser le taux de complétion comme preuve de maîtrise. La preuve de reprise est une chaîne correcte sur un cas nouveau, accompagnée d’une limite. Si la même rupture apparaît chez plus d’un tiers du groupe, corriger le support ou la démonstration avant d’attribuer le problème aux apprenants.</p>
+<p>Le suivi est clos seulement lorsque la nouvelle production montre la chaîne causale, la vérification et la frontière, et non lorsque le fichier a simplement été rendu.</p>
+<h2>Sources et frontière de preuve</h2>
+<ul>
+<li>Dossier de cours bilingue fourni par le propriétaire, chapitre 13.</li>
+<li>DeepSeek-AI, “DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model” (introduces Multi-head Latent Attention), arXiv:2405.04434 (2024).</li>
+<li>Hu et al., “LoRA: Low-Rank Adaptation of Large Language Models”, ICLR (2022).</li>
+<li>Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.</li>
+</ul>
+<blockquote>
+<p><strong>Portée:</strong> Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.</p>
+</blockquote>
+<h2>Ticket de sortie</h2>
+<p>En six lignes maximum : mécanisme; calcul ou trace; observation; frontière; niveau de preuve; prochaine expérience. Le formateur annote une seule rupture causale prioritaire pour la reprise.</p>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

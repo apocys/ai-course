@@ -1,0 +1,160 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exercices corrigés — Kimi Delta Attention : étude de cas bornée</title><style>:root{--ink:#1A2230;--teal:#0F7A6C;--copper:#B4612A;--mint:#E9F6F3;--paper:#F4F7F6;--line:#d7e2df}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Segoe UI','Helvetica Neue',Arial,sans-serif}.doc-header{background:var(--ink);color:var(--mint);padding:1.6rem 1.5rem;text-align:center}.doc-header .badge{display:inline-block;background:var(--teal);color:#fff;padding:.2rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}.doc-header .kind{margin-top:.45rem}.toolbar{position:sticky;top:0;z-index:20;text-align:center;padding:.8rem;background:#fff;border-bottom:1px solid var(--line)}.toolbar a{display:inline-block;text-decoration:none;font-weight:700;font-size:.85rem;margin:.2rem .35rem;padding:.4rem 1rem;border-radius:8px}.toolbar .back{background:var(--mint);color:var(--teal)}.toolbar .src{background:var(--copper);color:#fff}.content{max-width:820px;margin:auto;padding:2rem 1.4rem 4rem;overflow-wrap:anywhere}.content h1{color:var(--teal);font-size:1.9rem}.content h2{color:var(--ink);border-bottom:3px solid var(--teal);padding-bottom:.3rem;margin:2rem 0 .6rem;font-size:1.4rem}.content h3{color:var(--copper);margin:1.4rem 0 .4rem}.content h4{color:var(--ink)}.content strong{color:var(--teal)}.content blockquote{border-left:6px solid var(--copper);background:var(--mint);margin:1rem 0;padding:.7rem 1.1rem;border-radius:8px}.content code{background:var(--mint);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}.content pre{background:var(--ink);color:var(--mint);padding:1rem;border-radius:10px;overflow:auto}.content table{border-collapse:collapse;width:100%;margin:1rem 0;box-shadow:0 2px 8px #1a223014}.content th{background:var(--teal);color:#fff;text-align:left;padding:.6rem .9rem}.content td{padding:.55rem .9rem;border-top:1px solid #e2e8e6;background:#fff}.content details{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:9px;padding:.8rem 1rem;margin:.8rem 0}.content summary{cursor:pointer;font-weight:800}.content hr{border:0;border-top:2px dashed #cfdcd9;margin:1.6rem 0}footer{text-align:center;padding:1.4rem;color:#6b7684;border-top:1px solid var(--line)}@media(max-width:560px){.content{padding:1.2rem .9rem 3rem}.toolbar a{margin:.15rem}.content table{display:block;overflow:auto}}</style></head><body><div class="doc-header"><span class="badge">Applied AI · advanced · Session 17</span><div class="kind">Exercices corrigés — Kimi Delta Attention : étude de cas bornée</div></div><div class="toolbar"><a class="back" href="/fr/">← Retour au programme</a><a class="back" href="/en/advanced/session-17/exercises/exercises.html" hreflang="en">English</a><a class="src" href="/fr/advanced/session-17/exercises/exercises.md">Source .md</a></div><main class="content"><h1>Exercices corrigés — Kimi Delta Attention : étude de cas bornée</h1>
+<p><strong>Consigne générale:</strong> chaque réponse doit montrer les données, la transformation, le résultat, une vérification et une limite. Un nombre seul ou une définition recopiée ne suffit pas.</p>
+<blockquote>
+<p><strong>Données de départ:</strong> Pour une porte vectorielle [0,9;0,2], le premier canal conserve presque toute sa trace tandis que le second oublie rapidement. La même correction delta peut donc avoir des effets temporels différents par canal.</p>
+<p><strong>Frontière à conserver:</strong> Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon ; le rapport technique du fournisseur (Kimi Linear, arXiv:2510.26692, à vérifier) est cité sans réplication indépendante.</p>
+</blockquote>
+<h2>Exercice 1 — Trace calculée — Mécanisme établi</h2>
+<p>Reproduisez puis commentez la chaîne <code>input → state → output</code>. Augmentez le second canal de la porte [0,9;0,2] à [0,9;0,24]. Comparez la trace retenue dans ce canal après un pas, les autres valeurs restant fixes.</p>
+<p><strong>Livrable:</strong> un tableau données → opération → résultat → interprétation, plus deux phrases sur la valeur modifiée.</p>
+<details><summary>Solution guidée</summary>
+<p>Pour une porte vectorielle [0,9;0,2], le premier canal conserve presque toute sa trace tandis que le second oublie rapidement. La même correction delta peut donc avoir des effets temporels différents par canal.</p>
+<p><strong>Variante résolue:</strong> Pour une trace initiale 1, le second canal retient 0,24 au lieu de 0,20, soit 20 % de plus. Le premier canal reste à 0,9; la porte vectorielle modifie donc la mémoire canal par canal.</p>
+<p>Premier tri : le noyau de KDA s’étudie sans produit. Lire-comparer-corriger (session 14) plus une porte d’oubli (session 16) — chaque nombre de cette partie se recalcule ici, au tableau. Remplacer le scalaire par un vecteur : a = [0,9 ; 0,2], S′ = diag(a)·S. Le canal 1 retient — demi-vie ln(0,5)/ln(0,9) ≈ 6,6 tokens — quand le canal 2 purge (≈ 0,43) : un rapport de 15× dans le même état. La vérification minimale consiste à contrôler les dimensions, le signe et l’ordre de grandeur. Si la variation obtenue contredit la prédiction, localiser la première opération qui change de sens au lieu de corriger seulement la dernière ligne.</p>
+</details>
+<h3>Barème Exercice 1 — /10</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Données et formes explicites</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Calcul traçable</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Prédiction avant variation</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Interprétation et vérification</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Limite nommée</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<h2>Exercice 2 — Diagnostic d’une explication séduisante — Correction delta</h2>
+<p>Un collègue affirme: « Correction delta prouve que le système sera exact, rapide et stable dans tous les contextes. »</p>
+<ol>
+<li>Séparez mécanisme, hypothèse, observation et conclusion.</li>
+<li>Citez deux éléments corrects de la leçon et deux extrapolations non justifiées.</li>
+<li>Proposez une expérience bornée avec variable contrôlée, métrique et seuil d’arrêt.</li>
+<li>Réécrivez l’affirmation en une phrase défendable.</li>
+</ol>
+<details><summary>Solution argumentée</summary>
+<p>La trace le chiffre : correction β=1 sur le canal 2 → exactement [4,4] ; deux pas de porte 0,2 plus tard : 4×0,2² = 0,160. La correction a réussi ET la valeur a disparu — « corrigé » et « conservé » sont deux propriétés indépendantes. Le chunkwise transporte l’état de bloc en bloc et parallélise l’intérieur — démontré EXACT en session 15 (o₅ = [3,5] avec ou sans chunks). C’est une stratégie d’exécution : elle change le coût, jamais les nombres. Les spécifications exactes de Kimi K3 ne sont pas revendiquées comme vérifiées dans cette leçon ; le rapport technique du fournisseur (Kimi Linear, arXiv:2510.26692, à vérifier) est cité sans réplication indépendante.</p>
+<p>L’affirmation mélange une relation locale et une garantie globale. Une version défendable décrit seulement le mécanisme observé, les conditions du test et la métrique relevée. Le test doit s’arrêter si les formes deviennent invalides, si la métrique se dégrade au-delà du seuil annoncé ou si une autre variable a changé.</p>
+</details>
+<h3>Barème Exercice 2 — /10</h3>
+<p>2 points par élément : séparation, ancrage dans la leçon, extrapolations, protocole, reformulation.</p>
+<h2>Exercice 3 — Décision d’architecture et transfert — Rapporté par la source</h2>
+<p>Vous devez reproduire le cas guidé « Pour une porte vectorielle [0,9;0,2], le premier canal conserve presque toute sa trace tandis que le second oublie rapidement. La même correction delta peut donc avoir des effets temporels différents par canal. » dans deux conditions. Option A utilise la chaîne complète jusqu’à « Rapporté par la source ». Option B est une référence transparente qui conserve « Mécanisme établi », calcule directement la sortie attendue et n’utilise pas le mécanisme de compression ou d’ajustement étudié. Construisez une fiche de décision comportant:</p>
+<ul>
+<li>la charge et la contrainte dominante;</li>
+<li>le mécanisme de chaque option, sans slogan;</li>
+<li>une prédiction qualité, mémoire ou latence;</li>
+<li>un cas où votre procédure préférée perd;</li>
+<li>un protocole A/B, métriques et seuil de retour arrière;</li>
+<li>un verdict borné : choisir, différer ou refuser.</li>
+</ul>
+<details><summary>Éléments d’une bonne solution</summary>
+<p>Le statut exact : « rapporté ». La source primaire est un rapport technique du fournisseur (Kimi Linear, arXiv:2510.26692 — à vérifier) : citable, informatif, non répliqué indépendamment ici. L’information circule avec son étiquette, ni supprimée ni blanchie. L’habitude : séparer systématiquement (a) l’équation vérifiable, (b) le choix d’implémentation rapporté, © le résultat expérimental — et exiger une preuve proportionnée à la précision de chaque affirmation. Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source.</p>
+<p>Une bonne réponse ne présente pas le mécanisme récent comme gagnant par défaut. Elle conserve une référence mesurable, fixe le seuil avant le test et distingue le coût du composant du comportement du système complet. Le verdict doit citer ce qui reste incertain et la prochaine preuve qui pourrait le modifier.</p>
+</details>
+<h3>Barème Exercice 3 — /15</h3>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th style="text-align:right">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cadrage et référence</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Chaînes causales comparées</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Protocole et métriques</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Seuil de retour arrière</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Verdict borné</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table>
+<h2>Prolongement</h2>
+<p>Refaites l’exercice 3 en inversant la contrainte dominante. Si vous aviez optimisé la mémoire, imposez maintenant une qualité minimale stricte; si vous aviez optimisé la fidélité, imposez une enveloppe mémoire divisée par deux. Identifiez le premier point du verdict qui change et la preuve nécessaire.</p>
+<h2>Relecture avant remise</h2>
+<p>Relisez votre paquet comme si un autre groupe devait reproduire votre travail sans vous parler. Toutes les valeurs ou hypothèses de départ sont-elles présentes ? Les formes ou rôles sont-ils écrits avant les opérations ? La prédiction précède-t-elle réellement l’observation ? Le résultat est-il traduit en comportement plutôt que laissé comme nombre isolé ? Avez-vous testé une valeur limite et identifié une condition d’arrêt ? Le choix de procédure ou d’architecture conserve-t-il une référence mesurable et un seuil de retour arrière fixé avant le test ? Enfin, surlignez une phrase qui décrit ce qui est établi, une phrase qui reste une hypothèse et une mesure susceptible de changer votre verdict. Si l’un de ces éléments manque, le travail n’est pas reproductible.</p>
+<h2>Annexe de référence pour la correction</h2>
+<h2>Chapitre 12 — Kimi Delta Attention</h2>
+<h3>12.1 Décroissance par canal</h3>
+<p>But : rendre l’oubli plus précis. Un canal est une coordonnée d’une représentation apprise. Un seul scalaire α traite tous les canaux de la même façon ; un vecteur de décroissances peut les traiter différemment.</p>
+<p>Au lieu d’un seul variateur pour tout un bâtiment, donne un variateur à chaque pièce.</p>
+<p><strong>Étape par étape</strong></p>
+<ul>
+<li>
+<p>Soit le vecteur de décroissance a=[0,9; 0,2].</p>
+</li>
+<li>
+<p>Si une ligne de mémoire vaut [10,10], la décroissance par canal donne [9,2].</p>
+</li>
+<li>
+<p>Le premier canal conserve l’information ; le second se renouvelle rapidement.</p>
+</li>
+<li>
+<p>Le modèle apprend les contrôles de décroissance à partir des données.</p>
+</li>
+</ul>
+<p><strong>Exemple détaillé :</strong> Différents canaux peuvent se spécialiser dans des motifs ayant des durées utiles différentes, comme la syntaxe locale ou le thème général.</p>
+<p><strong>Pourquoi c’est important :</strong> La décroissance par canal augmente la flexibilité, mais aussi la complexité de l’implémentation et de l’optimisation.</p>
+<p><strong>Vérification rapide :</strong> si la décroissance d’un canal est proche de zéro, que se passe-t-il ? Réponse : son ancien contenu est presque entièrement oublié avant la nouvelle mise à jour.</p>
+<h3>12.2 Ce que nous pouvons affirmer prudemment</h3>
+<p>But : séparer le mécanisme des spécifications produit incertaines. Kimi Delta Attention, abrégé KDA, est décrit comme combinant des mises à jour associatives de type delta, une décroissance apprise plus fine et un calcul par blocs adapté au matériel.</p>
+<p>Traite les descriptions d’architecture comme une carte avec des niveaux de confiance : les routes vérifiées par des sources primaires sont pleines ; les rumeurs sont en pointillés.</p>
+<p><strong>Étape par étape</strong></p>
+<ul>
+<li>
+<p>Fondation établie : opérations matricielles, prédiction causale, état récurrent, portes et correction delta.</p>
+</li>
+<li>
+<p>Affirmation dépendant de la source : la manière exacte dont un modèle Kimi nommé combine ces composants.</p>
+</li>
+<li>
+<p>Les détails non vérifiés — nombre exact de couches, d’experts ou résultats de benchmarks — doivent être contrôlés dans un rapport officiel ou du code publié.</p>
+</li>
+</ul>
+<p><strong>Exemple détaillé :</strong> La valeur pédagogique de KDA reste claire sans croire chaque chiffre produit : il montre comment une mémoire compressée peut devenir plus sélective et corrigible.</p>
+<p><strong>Pourquoi c’est important :</strong> Ce cours décrira l’architecture au niveau soutenu par la source fournie et signalera les détails incertains au lieu de les inventer.</p>
+<p><strong>Vérification rapide :</strong> faut-il traiter un benchmark annoncé comme une identité mathématique ? Réponse : non. Il dépend de la version du modèle, du protocole, du matériel et de la méthode de mesure.</p>
+<h2>Sources et frontière de preuve</h2>
+<ul>
+<li>Dossier de cours bilingue fourni par le propriétaire, chapitre 12.</li>
+<li>Kimi Linear / Kimi Delta Attention technical report, arXiv:2510.26692 (à vérifier / to verify).</li>
+<li>Yang, Kautz &amp; Hatamizadeh, “Gated Delta Networks: Improving Mamba2 with Delta Rule”, ICLR (2025).</li>
+<li>Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.</li>
+</ul>
+<blockquote>
+<p><strong>Portée:</strong> Mixte : mécanismes établis + choix de type Kimi K3 rapportés par la source. Ces références soutiennent le cadre de la session; elles ne transforment pas un choix de produit rapporté en résultat indépendant.</p>
+</blockquote>
+</main><footer>Applied AI · SpawnKit · Yann Isola</footer></body></html>

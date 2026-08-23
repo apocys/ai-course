@@ -67,9 +67,9 @@ color: var(--sk-teal);
 ### Applied AI · Beginner Level 🟢 · Session 10 — THE FINAL
 **Yann Isola**
 
-**[Image: stylized rocket taking off from an open book, trail of teal and copper light on a night background #1A2230, small stars. Warm flat design style.]**
+**![bg right:40%](../../../../../assets/beginner/session-10/-fus-e-stylis-e-d-collant-d-un.png)**
 
-<!-- Notes: warmly welcome. Announce the promise: “Today, no new chapter. Today, YOU are the chapter. You will invent and present your own AI application. » -->
+<!-- Notes: warmly welcome. Announce the promise: “Today, no new chapter. Today, YOU are the chapter. You will invent and present your own AI application.” -->
 
 ---
 
@@ -100,9 +100,9 @@ color: var(--sk-teal);
 | **S4** The art of the prompt | **S5** AI that sees, hears, creates | **S6** Ethics |
 | **S7** AI in real life | **S8** AI and creativity | **S9** Critical thinking |
 
-**[Image: winding road with 9 colored kilometer markers, a character at the start (small, hesitant) and the same character at the finish (tall, smiling, teal superhero cape).]**
+**![bg right:40%](../../../../../assets/beginner/session-10/slide-3-le-grand-voyage-route-sinueuse-avec-9-bornes-k.png)**
 
-<!-- Notes: rebuild the timeline WITH them: “Who remembers session 3? A word! » Fast pace, memory game atmosphere. 10 min max. -->
+<!-- Notes: rebuild the timeline WITH them: “Who remembers session 3? A word!” Fast pace, memory game atmosphere. 10 min max. -->
 
 ---
 
@@ -133,7 +133,7 @@ color: var(--sk-teal);
 - Answer **A, B, C or D** on the slate
 - 1 point per correct answer · immediate correction
 
-**[Image: four raised slates displaying A, B, C, D, enthusiastic hands, discreet confetti in the colors of the palette.]**
+**![bg right:40%](../../../../../assets/beginner/session-10/slide-5-quiz-de-r-vision-quatre-ardoises-lev-es-afficha.png)**
 
 <!-- Notes: use quiz/quiz.md or the quiz section of the web page. Correct in one sentence per question. The teams trained here stay on for the project — that’s by design. -->
 
@@ -144,7 +144,7 @@ color: var(--sk-teal);
 # 🛠️ THE FINAL PROJECT
 ### “Invent your AI application”
 
-**[Image: architect's plan rolled out with a light bulb in the center, pencils, square, small app icons around. Copper and teal tones on a dark background.]**
+**![bg right:40%](../../../../../assets/beginner/session-10/slide-5-quiz-de-r-vision-plan-d-architecte-d-roul-avec.png)**
 
 <!-- Notes: mark the turning point of the session. From now on, THEY work, you coach. -->
 
@@ -213,7 +213,7 @@ color: var(--sk-teal);
 6. **A risk + your parade** 🛡️
 7. **The “wow” moment** — when the user says thank you 🙏
 
-**[Image: stylized canvas sheet with boxes to fill in, hand holding a copper pencil.]**<!-- Notes: 5 minutes of storm of ideas (we note everything, we don't judge), 5 minutes of choice, 15 minutes of outline. Circulate between teams, follow-up questions in the guide. -->
+**![bg right:40%](../../../../../assets/beginner/session-10/slide-10-le-canevas-projet-fiche-canevas-stylis-e-avec-ca.png)**<!-- Notes: 5 minutes of storm of ideas (we note everything, we don't judge), 5 minutes of choice, 15 minutes of outline. Circulate between teams, follow-up questions in the guide. -->
 
 ---
 
@@ -248,7 +248,7 @@ color: var(--sk-teal);
 - **How AI helps**
 - **A risk + your solution** 🛡️
 
-**[Image: example A3 poster, hand-drawn, colored markers, joyful and imperfect style — to show that we are not looking for perfection.]**
+**![bg right:40%](../../../../../assets/beginner/session-10/slide-12-l-affiche-affiche-a3-exemple-dessin-e-la.png)**
 
 <!-- Notes: phase 2, after the break. 15 minutes flat. The imperfect but clear poster beats the pretty but empty poster. -->
 
@@ -258,10 +258,10 @@ color: var(--sk-teal);
 
 # 2 minutes to convince 🎤
 
-1. **The hook** (15 s) — *“You know that moment when…? »* (the problem in mini-story)
-2. **The solution** (45 s) — *“Here is **[NAME]**! She [does what] thanks to the AI ​​that [capacity]. »*
+1. **The hook** (15 s) — *“You know that moment when…?”* (the problem in mini-story)
+2. **The solution** (45 s) — *“Here is **[NAME]**! She [does what] thanks to the AI ​​that [capacity].”*
 3. **Responsibility** (30 s) — *“We thought about the risk of… Our solution:…”*
-4. **The Fall** (15 s) — *“Imagine a world where… This world begins with **[NAME]**. »*
+4. **The Fall** (15 s) — *“Imagine a world where… This world begins with **[NAME]**.”*
 
 **Rules:** ⏱️ 2 min max · 🗣️ everyone speaks · 👀 we look at the audience · 👏 we applaud everyone
 
@@ -274,7 +274,7 @@ color: var(--sk-teal);
 # 🎤 Time for pitches!
 ### 2 minutes · applause required · vote with your stickers 🗳️
 
-**[Image: small stage with projector, silhouettes of children and adults presenting a poster, enthusiastic audience. Warm copper/teal atmosphere.]**
+**![bg right:40%](../../../../../assets/beginner/session-10/slide-13-le-gabarit-de-pitch-petite-sc-ne-avec-projecteur-s.png)**
 
 <!-- Notes: order of passage on the board. Signal at 1:30, firm stop (and smiling) at 2 minutes. One question from the public or the teacher per team, 30 seconds max. -->
 
@@ -324,7 +324,7 @@ color: var(--sk-teal);
 | **Supervising AI** ⚖️ | AI lawyer, ethicist, compliance manager |
 | **Use AI** 🌍 | doctor, farmer, artist, teacher, journalist… **almost all!** |
 
-<!-- Notes: session 7 reminder: AI transforms jobs more than it eliminates them. First ask “what jobs do you think?” » before displaying. -->
+<!-- Notes: session 7 reminder: AI transforms jobs more than it eliminates them. First ask “what jobs do you think?” before displaying. -->
 
 ---
 
@@ -354,7 +354,7 @@ color: var(--sk-teal);
 - 🔍 **Remain critical** — cross-reference sources, be wary of sensational headlines
 - 🚀 **Continue with Applied AI** — the intermediate level awaits!
 
-**[Image: stylized compass whose needle points towards a star, multiple paths going in several directions, all lit.]**
+**![bg right:40%](../../../../../assets/beginner/session-10/slide-19-comment-continuer-apprendre-boussole-stylis-e-dont-l-aigui.png)**
 
 <!-- Notes: insist on “10 min/week with a real goal”: regularity beats intensity. Mention the workshops in the media library for audiences without equipment. -->
 
@@ -369,7 +369,7 @@ color: var(--sk-teal);
 - Voluntary reading of some commitments 🙋
 - The post-it leaves with you: it is your contract with yourself
 
-**[Image: hand sticking a teal post-it on a wall covered with other colorful post-its, warmth and pride in the composition.]**
+**![bg right:40%](../../../../../assets/beginner/session-10/slide-20-votre-engagement-main-collant-un-post-it-sarcel.png)**
 
 <!-- Notes: quiet, personal moment. Examples if necessary: ​​“…I check before sharing”, “…I use AI to review”, “…I explain to my grandparents what a deepfake is”. -->
 
@@ -383,7 +383,7 @@ color: var(--sk-teal);
 2. **Your critical thinking is worth more than any algorithm.** 🔍
 3. **The future of AI is not written** — it will be what YOU make of it. ✊
 
-**[Image: three stylized gemstones (teal, copper, mint) placed on an open book, soft radiance.]**
+**![bg right:40%](../../../../../assets/beginner/session-10/slide-21-les-3-choses-retenir-pour-toujours-trois-pierres-pr-cieuses-styli.png)**
 
 <!-- Notes: slow down the flow.These three sentences are the legacy of the course. Maybe have them repeat it out loud — yes, it works, even with teenagers. -->
 
@@ -398,6 +398,6 @@ color: var(--sk-teal);
 
 **Yann Isola · Applied AI · Beginner Level 🟢**
 
-**[Image: the same scene as slide 1 — the child and the little robot on the bench — but this time they get up and walk together towards a copper sunrise. Full circle.]**
+**![bg right:40%](../../../../../assets/beginner/session-10/slide-21-les-3-choses-retenir-pour-toujours-la-m-me-sc-ne-que-la-slide-1-l.png)**
 
 <!-- Notes: graduation ceremony 🎓 if printed, group photo with posters (⚠ image permissions, especially for minors!), final applause. Remain available after the session for questions “what now?” ". -->
