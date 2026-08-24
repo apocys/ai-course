@@ -355,10 +355,22 @@ function buildQuizHtml(src, answers) {
     // OUTSIDE the hidden container, exposing it before the learner responded.
     // Neutralise structural closers here; inline markup and <details> blocks,
     // which the course legitimately uses, still render.
+    //
+    // Closers are not the only escape. <style> needs no structural break at all:
+    // CSS applies document-wide regardless of where the tag sits, so a source
+    // carrying <style>.quiz-explanation{display:block}</style> re-reveals the
+    // hidden container from INSIDE it. Verified in Chromium: computed display
+    // went none -> block. <script> and <link> reach the same result, and <meta>
+    // can navigate. Escape those tags outright: no course source uses them
+    // (0 occurrences across 215 canonical/**/*.md), while <details>, <summary>,
+    // <br> and <img> — which the course does use — are untouched.
     const explanationSafe = q.explanationLines
       .join('\n')
       .replace(/<\/\s*(div|section|main|article|aside|body|html|form)\s*>/gi,
+        (t) => escHtml(t))
+      .replace(/<\/?\s*(style|script|link|meta|base|iframe|object|embed)\b[^>]*>/gi,
         (t) => escHtml(t));
+
     const explanationRendered = q.explanationLines.length
       ? md.render(explanationSafe)
       : (correctLetter ? `<p><strong>Réponse : ${correctLetter}</strong></p>` : '');
