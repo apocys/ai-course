@@ -190,21 +190,46 @@ test('exactly four systems sessions per locale expose all five supports and answ
   }
 });
 
-test('four dependency-free systems interactives expose assumptions, formulas, and caveats', () => {
-  const expected = ['tokenizer', 'cpu-gpu', 'quantization', 'kv-cache'];
+test('every systems quiz is self-marking with in-range answer keys', () => {
+  for (const locale of ['fr', 'en']) {
+    for (const session of ['session-01', 'session-02', 'session-03', 'session-04']) {
+      const rel = `systems/${locale}/${session}/quiz.html`;
+      const html = read(rel);
+      const cards = html.match(/data-correct="(\d+)"/g) || [];
+      assert.equal(cards.length, 10, `${rel} should expose 10 gradeable questions`);
+      const radios = (html.match(/<input type="radio"/g) || []).length;
+      assert.equal(radios, 40, `${rel} should expose 4 options per question`);
+      for (let i = 0; i < 10; i += 1) {
+        const key = Number(/data-correct="(\d+)"/.exec(cards[i])[1]);
+        assert.ok(key >= 0 && key <= 3, `${rel} answer key out of range on question ${i + 1}`);
+      }
+      assert.match(html, /id="grade"/, `${rel} has no grading control`);
+      assert.match(html, /id="score"/, `${rel} has no score readout`);
+      assert.doesNotMatch(html, /<script[^>]+src=/i, `${rel} must stay dependency-free`);
+    }
+  }
+});
+
+test('five dependency-free systems interactives expose assumptions, formulas, and caveats in both locales', () => {
+  const expected = ['tokenizer', 'cpu-gpu', 'quantization', 'kv-cache', 'context-budget'];
   const directory = path.join(ROOT, 'interactives');
   const files = fs.readdirSync(directory).filter(name => name.endsWith('.html')).sort();
-  assert.deepEqual(files, expected.map(name => `${name}.html`).sort());
+  const wanted = expected.flatMap(name => [`${name}.html`, `${name}.fr.html`]).sort();
+  assert.deepEqual(files, wanted);
   for (const name of expected) {
-    const html = read(`interactives/${name}.html`);
-    assert.match(html, /<meta\s+name="viewport"/i);
-    assert.match(html, /<script>/i);
-    assert.doesNotMatch(html, /<script[^>]+src=/i);
-    assert.doesNotMatch(html, /(?:src|href)=["']https?:\/\//i);
-    assert.match(html, /(?:Assumptions|Hypothèses)/i);
-    assert.match(html, /(?:Formula|Formule)/i);
-    assert.match(html, /(?:approx|estimate|estimation|caveat|limite)/i);
-    assert.match(html, /(?:input|button|select|textarea)\b/i);
+    for (const variant of [`${name}.html`, `${name}.fr.html`]) {
+      const html = read(`interactives/${variant}`);
+      assert.match(html, /<meta\s+name="viewport"/i);
+      assert.match(html, /<script>/i);
+      assert.doesNotMatch(html, /<script[^>]+src=/i);
+      assert.doesNotMatch(html, /(?:src|href)=["']https?:\/\//i);
+      assert.match(html, /(?:Assumptions|Hypothèses)/i);
+      assert.match(html, /(?:Formula|Formule)/i);
+      assert.match(html, /(?:approx|estimate|estimation|caveat|limite)/i);
+      assert.match(html, /(?:input|button|select|textarea)\b/i);
+      const locale = variant.endsWith('.fr.html') ? 'fr' : 'en';
+      assert.match(html, new RegExp(`<html\\b[^>]*\\blang=["']${locale}["']`, 'i'));
+    }
   }
 });
 
