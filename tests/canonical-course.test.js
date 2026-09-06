@@ -165,14 +165,14 @@ test('canonical locale indexes expose identical additive 43 × 5 course structur
   }
 });
 
-test('exactly three systems sessions per locale expose all five supports and answer disclosures', () => {
+test('exactly four systems sessions per locale expose all five supports and answer disclosures', () => {
   for (const locale of ['fr', 'en']) {
     const root = path.join(ROOT, 'systems', locale);
     const sessions = fs.readdirSync(root, { withFileTypes: true })
       .filter(entry => entry.isDirectory() && /^session-\d{2}$/.test(entry.name))
       .map(entry => entry.name)
       .sort();
-    assert.deepEqual(sessions, ['session-01', 'session-02', 'session-03']);
+    assert.deepEqual(sessions, ['session-01', 'session-02', 'session-03', 'session-04']);
     for (const session of sessions) {
       for (const support of SYSTEM_SUPPORTS) {
         const relativePath = `systems/${locale}/${session}/${support}`;

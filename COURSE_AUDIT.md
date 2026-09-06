@@ -4,7 +4,7 @@
 
 - Canonical course: **43 sessions × 5 supports = 215 supports per locale**
 - English translated Markdown: **215 sources**
-- Systems path: **exactly 3 sessions × 5 supports = 15 supports per locale**
+- Systems path: **exactly 4 sessions × 5 supports = 20 supports per locale**
 - Interactives: **12 dependency-free HTML tools**
 - Protected pre-expansion baseline: **634 files checked by SHA-256 in the expansion test**
 - Reviewed French baseline: **300 files checked by SHA-256**
