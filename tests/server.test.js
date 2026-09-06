@@ -37,7 +37,7 @@ test('French home exposes English and all systems levels', async () => {
   assert.equal(response.status, 200);
   assert.match(html, /<html lang="fr">/);
   assert.match(html, /href="\/en\/"/);
-  for (let index = 1; index <= 3; index += 1) {
+  for (let index = 1; index <= 4; index += 1) {
     assert.match(html, new RegExp(`/systems/fr/session-0${index}/course\\.html`));
   }
 });
@@ -58,9 +58,9 @@ test('canonical English index exposes all 43 sessions and translated learner rou
   assert.equal(retiredAcademyData.status, 404, 'the former 129-topic academy must not remain the English product');
 });
 
-test('three systems sessions and all four interactives are served', async () => {
+test('four systems sessions and all four interactives are served', async () => {
   for (const locale of ['fr', 'en']) {
-    for (let index = 1; index <= 3; index += 1) {
+    for (let index = 1; index <= 4; index += 1) {
       const response = await fetch(`${baseUrl}/systems/${locale}/session-0${index}/course.html`);
       const html = await response.text();
       assert.equal(response.status, 200);

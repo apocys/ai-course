@@ -54,6 +54,28 @@ const content = {
       exercise: ['Estimate cache memory for short and long contexts.', 'Repeat at concurrency 1, 8, and 32.', 'Propose a bounded-context or prefix-reuse experiment and define success metrics.'],
       guide: 'State architecture assumptions before using the formula. Compare the estimate with runtime telemetry and discuss fragmentation and implementation overhead.',
     },
+    {
+      title: 'Choosing an LLM surface: chat, search, code, and voice', interactive: '/interactives/tokenizer.html',
+      intro: 'Consumer LLM products expose the same underlying models through different surfaces. Each surface changes what enters the context window, what the model may call, and what the operator must verify.',
+      sections: [
+        ['Surfaces are context policies', 'A plain chat turn is a self-contained token stream with a knowledge cutoff. A search surface injects retrieved passages. A code surface injects repository files. A document surface injects an uploaded corpus. Choosing a surface is choosing what occupies the context window, not merely which button to press.'],
+        ['Retrieval shifts the failure mode', 'Without retrieval the risk is stale or fabricated recall. With retrieval the risk moves to source quality, passage selection, and unfaithful summarization. Retrieval reduces staleness; it does not remove the need to open the cited source and confirm the claim.'],
+        ['Delegated computation and code execution', 'When a surface can execute code, arithmetic and data work leave the token stream and run in an interpreter. This removes mental-arithmetic errors but introduces a new checkable artifact: the emitted program. Read the code, not only the number it printed. Extrapolations beyond the observed data range remain assumptions.'],
+        ['Operating cost and persistence', 'Longer context costs more and decodes more slowly, so bound what you paste. Memory, custom instructions, and saved configurations persist state across sessions: they are convenience features and a privacy surface, and they should be reviewed rather than accumulated silently.'],
+      ],
+      checks: [
+        ['Does enabling a search tool make an answer trustworthy?', 'No. It changes the failure mode from stale recall to source and summarization quality. The cited source still has to be opened and checked.'],
+        ['Why prefer a code-executing surface for arithmetic?', 'The computation runs in an interpreter instead of being predicted token by token, and it leaves an inspectable program as the artifact to review.'],
+        ['What is the cost of pasting a very long document into context?', 'Higher price per turn and slower decoding, since attention and decoding scale with the tokens held in the window.'],
+      ],
+      exercise: [
+        'Take one factual question and answer it on a no-retrieval surface, then on a retrieval surface. Record both answers.',
+        'Open every cited source and mark each claim supported, unsupported, or unverifiable.',
+        'Run one arithmetic task on a code-executing surface, read the emitted program, and state one assumption that the number alone would have hidden.',
+      ],
+      guide: 'Demonstrate with a question whose answer changed recently, so the knowledge-cutoff gap is observable rather than asserted. Require learners to open at least one citation and report an unsupported claim. This session is a practitioner survey of product surfaces, not an architecture lesson: keep vendor comparisons descriptive and dated, since consumer features change quickly.',
+      attribution: { text: 'Framing informed by Andrej Karpathy, “How I use LLMs” (public lecture). Concepts here are restated and adapted for this course; the original is the authoritative source.', href: 'https://www.youtube.com/watch?v=EWvNQjAaOHw' },
+    },
   ],
 };
 content.fr = [
@@ -61,19 +83,41 @@ content.fr = [
   { ...content.en[1], title: 'CPU, GPU et quantification', intro: 'Le choix matériel dépend de la forme de la charge. La quantification peut réduire la mémoire des poids, mais compatibilité, latence et qualité doivent être mesurées.', sections: [['Rôles CPU et GPU', 'Le CPU convient au contrôle, au prétraitement et aux charges modestes. Le GPU offre beaucoup d’unités parallèles et une forte bande passante pour les tenseurs. Le prefill est parallèle ; le décodage reste séquentiel entre positions.'], ['Estimation mémoire', 'Une première estimation des poids vaut paramètres × bits par poids ÷ 8. Elle exclut cache KV, activations, surcoût de l’allocateur, buffers et parfois des couches non quantifiées.'], ['Porte de sortie quantifiée', 'Comparer au modèle de référence sur des tâches représentatives. Relever qualité, TTFT, latence inter-token, débit, pic mémoire, matériel, runtime et hash de l’artefact.']], checks: [['Un fichier plus petit garantit-il une latence plus basse ?', 'Non. Kernels, déquantification, charge et matériel peuvent inverser le résultat.'], ['Quantifier les poids réduit-il automatiquement le cache KV ?', 'Non. La précision des poids et celle du cache sont deux choix distincts.']], exercise: ['Estimer les poids d’un modèle 7B en 16, 8 et 4 bits.', 'Définir des cas CPU/GPU à concurrence 1 et 8.', 'Fixer un seuil de retour arrière qualité.'], guide: 'Garder charge, prompts, runtime et grille qualité constants. Séparer estimations et mémoire résidente mesurée.' },
   { ...content.en[2], title: 'Dimensionnement et optimisation du cache KV', intro: 'Le cache clé-valeur conserve l’état d’attention des tokens déjà traités. Il accélère le décodage mais croît avec le contexte et les séquences concurrentes.', sections: [['Modèle de taille', 'Une estimation courante vaut 2 × couches × têtes KV × dimension de tête × tokens en cache × octets par élément. Multiplier par les séquences actives lorsque les caches sont indépendants.'], ['Leviers d’optimisation', 'Borner le contexte, regrouper les requêtes, utiliser GQA/MQA si le modèle le permet, paginer les blocs, réutiliser les préfixes vérifiés et évaluer séparément une précision de cache réduite.'], ['Mesurer le service', 'Suivre TTFT, latence inter-token, débit, occupation du cache, évictions/recalculs et latences p50/p95 avec des contextes et une concurrence réalistes.']], checks: [['Que devient la mémoire KV si le contexte actif double ?', 'Dans l’estimation linéaire simplifiée, elle double approximativement.'], ['Le prompt caching fournisseur est-il identique au cache KV actif ?', 'Non. La réutilisation de préfixe suit des règles propres au fournisseur.']], exercise: ['Estimer la mémoire pour des contextes courts et longs.', 'Répéter à concurrence 1, 8 et 32.', 'Proposer une expérience de contexte borné ou de préfixe partagé.'], guide: 'Énoncer les hypothèses d’architecture puis comparer avec la télémétrie du runtime, y compris fragmentation et surcoût.' },
 ];
+content.fr.push({ ...content.en[3],
+  title: 'Choisir une surface LLM : chat, recherche, code et voix',
+  intro: 'Les produits LLM grand public exposent les mêmes modèles à travers des surfaces différentes. Chaque surface modifie ce qui entre dans la fenêtre de contexte, ce que le modèle peut appeler, et ce que l’opérateur doit vérifier.',
+  sections: [
+    ['Une surface est une politique de contexte', 'Un tour de chat simple est un flux de tokens autonome, borné par la date de coupure des connaissances. Une surface de recherche y injecte des passages récupérés. Une surface de code y injecte des fichiers du dépôt. Une surface documentaire y injecte un corpus déposé. Choisir une surface, c’est choisir ce qui occupe la fenêtre de contexte, pas seulement cliquer sur un bouton.'],
+    ['La récupération déplace le mode de défaillance', 'Sans récupération, le risque est un rappel périmé ou fabriqué. Avec récupération, le risque se déplace vers la qualité des sources, la sélection des passages et la fidélité du résumé. La récupération réduit l’obsolescence ; elle ne dispense pas d’ouvrir la source citée et de confirmer l’affirmation.'],
+    ['Calcul délégué et exécution de code', 'Quand une surface peut exécuter du code, le calcul et le travail sur données quittent le flux de tokens pour s’exécuter dans un interpréteur. Cela supprime les erreurs de calcul mental mais introduit un nouvel artefact vérifiable : le programme émis. Lisez le code, pas seulement le nombre affiché. Toute extrapolation au-delà des données observées reste une hypothèse.'],
+    ['Coût d’exploitation et persistance', 'Un contexte plus long coûte plus cher et décode plus lentement : bornez ce que vous collez. Mémoire, instructions personnalisées et configurations enregistrées persistent entre les sessions : ce sont des commodités autant qu’une surface de confidentialité, à réviser plutôt qu’à accumuler silencieusement.'],
+  ],
+  checks: [
+    ['Activer un outil de recherche rend-il une réponse fiable ?', 'Non. Cela déplace le mode de défaillance du rappel périmé vers la qualité des sources et du résumé. La source citée doit toujours être ouverte et vérifiée.'],
+    ['Pourquoi préférer une surface exécutant du code pour un calcul ?', 'Le calcul s’exécute dans un interpréteur au lieu d’être prédit token par token, et il laisse un programme inspectable comme artefact à relire.'],
+    ['Quel est le coût de coller un très long document dans le contexte ?', 'Un prix par tour plus élevé et un décodage plus lent, car l’attention et le décodage croissent avec les tokens maintenus dans la fenêtre.'],
+  ],
+  exercise: [
+    'Poser une même question factuelle sur une surface sans récupération, puis sur une surface avec récupération. Consigner les deux réponses.',
+    'Ouvrir chaque source citée et marquer chaque affirmation : étayée, non étayée ou invérifiable.',
+    'Exécuter un calcul sur une surface exécutant du code, lire le programme émis, et énoncer une hypothèse que le seul nombre aurait masquée.',
+  ],
+  guide: 'Démontrer avec une question dont la réponse a changé récemment, afin que l’écart lié à la date de coupure soit observable et non asserté. Exiger que les apprenants ouvrent au moins une citation et signalent une affirmation non étayée. Cette session est un panorama praticien des surfaces produit, pas une leçon d’architecture : garder les comparaisons entre fournisseurs descriptives et datées, car ces fonctionnalités évoluent vite.',
+  attribution: { text: 'Cadrage inspiré d’Andrej Karpathy, « How I use LLMs » (conférence publique). Les concepts sont ici reformulés et adaptés pour ce cours ; l’original fait autorité.', href: 'https://www.youtube.com/watch?v=EWvNQjAaOHw' },
+});
 
 function escapeHtml(value) { return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function shell(locale, index, kind, body) {
   const labels = copy[locale]; const item = content[locale][index]; const other = locale === 'en' ? 'fr' : 'en';
   const links = [['course.html', labels.course], ['guide.html', labels.guide], ['exercises.html', labels.exercises], ['quiz.html', labels.quiz], ['slides.html', labels.slides]];
-  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(item.title)} — ${escapeHtml(kind)}</title><style>${CSS}</style></head><body><header><div><nav><a href="/${locale}/">← ${labels.home}</a><a href="/systems/${other}/session-${String(index + 1).padStart(2, '0')}/${kind === labels.course ? 'course.html' : kind === labels.guide ? 'guide.html' : kind === labels.exercises ? 'exercises.html' : kind === labels.quiz ? 'quiz.html' : 'slides.html'}" hreflang="${other}">${labels.other}</a></nav><p>${labels.session} ${index + 1}/3 · ${kind}</p><h1>${escapeHtml(item.title)}</h1><nav>${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav></div></header><main>${body}</main><footer>Applied AI · SpawnKit</footer></body></html>`;
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(item.title)} — ${escapeHtml(kind)}</title><style>${CSS}</style></head><body><header><div><nav><a href="/${locale}/">← ${labels.home}</a><a href="/systems/${other}/session-${String(index + 1).padStart(2, '0')}/${kind === labels.course ? 'course.html' : kind === labels.guide ? 'guide.html' : kind === labels.exercises ? 'exercises.html' : kind === labels.quiz ? 'quiz.html' : 'slides.html'}" hreflang="${other}">${labels.other}</a></nav><p>${labels.session} ${index + 1}/${index < 3 ? 3 : 4} · ${kind}</p><h1>${escapeHtml(item.title)}</h1><nav>${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav></div></header><main>${body}</main><footer>Applied AI · SpawnKit</footer></body></html>`;
 }
 function details(labels, question, answer) { return `<div class="card" data-question><p class="question">${escapeHtml(question)}</p><details class="answer"><summary>${labels.answer}</summary><p>${escapeHtml(answer)}</p></details></div>`; }
 function buildSystems() {
-  for (const locale of ['fr', 'en']) for (let index = 0; index < 3; index += 1) {
+  for (const locale of ['fr', 'en']) for (let index = 0; index < 4; index += 1) {
     const labels = copy[locale]; const item = content[locale][index]; const dir = path.join(SYSTEM_ROOT, locale, `session-${String(index + 1).padStart(2, '0')}`); fs.mkdirSync(dir, { recursive: true });
     const sections = item.sections.map(([title, body]) => `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join('');
-    const tools = `<p><a class="button" href="${item.interactive}">${labels.interactive}</a>${item.interactive2 ? ` <a class="button" href="${item.interactive2}">${labels.interactive}</a>` : ''}</p>`;
+    const tools = `<p><a class="button" href="${item.interactive}">${labels.interactive}</a>${item.interactive2 ? ` <a class="button" href="${item.interactive2}">${labels.interactive}</a>` : ''}</p>${item.attribution ? `<section class="caveat"><p>${escapeHtml(item.attribution.text)} <a href="${item.attribution.href}" rel="noopener noreferrer" target="_blank">${escapeHtml(item.attribution.href)}</a></p></section>` : ''}`;
     fs.writeFileSync(path.join(dir, 'course.html'), shell(locale, index, labels.course, `<p>${escapeHtml(item.intro)}</p>${sections}${tools}<h2>${labels.quick}</h2>${item.checks.map(check => details(labels, ...check)).join('')}`));
     fs.writeFileSync(path.join(dir, 'guide.html'), shell(locale, index, labels.guide, `<section><h2>${labels.assumptions}</h2><p>${escapeHtml(item.guide)}</p><h2>60 min</h2><ol><li>10 min — framing</li><li>20 min — concepts</li><li>20 min — measured activity</li><li>10 min — review</li></ol></section>`));
     fs.writeFileSync(path.join(dir, 'exercises.html'), shell(locale, index, labels.exercises, `<section><ol>${item.exercise.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol><details class="answer"><summary>${labels.answer}</summary><p>${escapeHtml(item.checks.map(check => check[1]).join(' '))}</p></details></section>`));
@@ -97,4 +141,4 @@ function buildInteractives() {
 }
 buildSystems();
 buildInteractives();
-console.log('Generated 30 systems supports and 4 interactives.');
+console.log('Generated 40 systems supports and 4 interactives.');
