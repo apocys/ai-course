@@ -3,6 +3,21 @@
 // Version française : traduction intégrale de la version anglaise, même profondeur.
 
 const fr = {
+  hero: 'surfaceInjection',
+  diagrams: {
+    surfaceInjection: {
+      title: 'Chaque surface injecte une matière différente dans la même fenêtre de contexte',
+      window: 'Fenêtre de contexte',
+      output: 'Réponse',
+      sources: ['Votre question', 'Passages récupérés', 'Fichiers joints', 'Mémoire persistante'],
+    },
+    contextBudget: {
+      title: 'Une pièce jointe longue est facturée à chaque tour où elle reste dans la fenêtre',
+      window: 'Fenêtre de contexte',
+      reserved: 'réservé à la sortie',
+      rows: [['Système', 8], ['Historique', 22], ['Document collé', 48], ['Question', 6], ['Sortie', 16]],
+    },
+  },
   objectives: [
     'Énoncer, pour n’importe quelle requête, ce que contient réellement la fenêtre de contexte : la question, les sources injectées, les fichiers joints et la mémoire persistante.',
     'Prédire quel mode de défaillance produit une surface donnée : rappel périmé, résumé infidèle, ou calcul non vérifié.',
@@ -121,7 +136,7 @@ const fr = {
     { title: 'Lire le programme, pas le nombre', bullets: ['Quelles lignes ont été retenues ?', 'Comment les valeurs nulles ou mal formées ont-elles été traitées ?', 'Quelle colonne a réellement été utilisée ?'], notes: 'Ces trois questions attrapent la majorité des erreurs silencieuses en calcul délégué.' },
     { title: 'Atelier B — le calcul délégué', body: 'Un agrégat, une extrapolation. Lisez les deux programmes avant de lire l’un ou l’autre résultat.', notes: '20 minutes en binôme. Gardez un jeu de données minuscule pour que cela ne devienne pas une séance de débogage.' },
     { title: 'Arithmétique exacte, monde supposé', body: 'Une régression parfaitement calculée suppose quand même que la tendance se poursuive. Les données ne peuvent pas le dire.', notes: 'Débriefez l’atelier B. Exigez que l’hypothèse soit écrite à côté du chiffre chaque fois qu’il est rapporté.' },
-    { title: 'Le contexte est facturé au compteur', body: 'Attention et décodage croissent avec les tokens retenus dans la fenêtre — payés à chaque tour.', notes: 'Utilisez l’outil tokenizer en direct ici. Montrez le document complet, puis l’extrait qui aurait suffi à répondre.' },
+    { title: 'Le contexte est facturé au compteur', diagram: 'contextBudget', body: 'Attention et décodage croissent avec les tokens retenus dans la fenêtre — payés à chaque tour.', notes: 'Utilisez l’outil tokenizer en direct ici. Montrez le document complet, puis l’extrait qui aurait suffi à répondre.' },
     { title: 'Bornez ce que vous collez', body: 'L’extrait qui répond à la question représente en général une petite fraction du document joint.', notes: 'Faites rapporter leur ratio par deux ou trois participants après l’atelier C. L’écart est systématiquement plus grand qu’attendu.' },
     { title: 'La persistance est une surface de confidentialité', bullets: ['La mémoire transporte un état d’une session à l’autre', 'Les instructions personnalisées s’appliquent silencieusement à chaque tour', 'Les configurations enregistrées s’accumulent par défaut'], notes: 'Auditez un panneau mémoire en direct au projecteur, avec un compte jetable. Jamais un compte personnel.' },
     { title: 'La règle de sélection', body: 'Choisir la surface la moins coûteuse capable de répondre correctement, puis effectuer la vérification que cette surface exige.', notes: 'C’est le livrable de la session. Faites-la noter par les participants avant la diapositive de clôture.' },
