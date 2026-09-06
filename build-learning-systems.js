@@ -1,18 +1,21 @@
 #!/usr/bin/env node
 const fs = require('node:fs');
 const path = require('node:path');
+const rich04 = require('./systems-session-04-content.js');
+const rich04fr = require('./systems-session-04-content.fr.js');
 
 const ROOT = __dirname;
 const SYSTEM_ROOT = path.join(ROOT, 'systems');
 const INTERACTIVE_ROOT = path.join(ROOT, 'interactives');
 const CSS = `:root{--ink:#17212d;--teal:#0f7a6c;--mint:#e9f6f3;--paper:#f4f7f6;--line:#cfddda;--copper:#a45125}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}header{background:linear-gradient(135deg,var(--ink),var(--teal));color:#fff;padding:3.5rem 1.2rem}header>div,main{max-width:900px;margin:auto}header a{color:#fff}h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;margin:.7rem 0}main{padding:2rem 1rem 5rem}nav{display:flex;gap:.6rem;flex-wrap:wrap}nav a,.button{padding:.55rem .8rem;border-radius:.6rem;background:var(--mint);color:var(--teal);font-weight:750;text-decoration:none}section,.card,details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}h2{color:var(--teal);margin-top:2rem}code{background:var(--mint);padding:.12rem .3rem;border-radius:.25rem}pre{overflow:auto;background:var(--ink);color:#fff;padding:1rem;border-radius:.7rem}.answer{border-left:5px solid var(--teal)}summary{cursor:pointer;font-weight:800}.question{margin-bottom:.35rem;font-weight:750}.formula{font:700 1rem/1.5 ui-monospace,monospace;background:var(--ink);color:#fff}.caveat{border-left:5px solid var(--copper)}ul,ol{padding-left:1.4rem}footer{text-align:center;padding:2rem}@media(max-width:520px){header{padding-top:2.2rem}section,.card,details{padding:.85rem}nav a{flex:1 1 42%;text-align:center}}`;
+const RICH_CSS = `table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}th{background:var(--mint);color:var(--teal)}tbody tr:nth-child(even){background:#fafcfb}.slide{border-left:5px solid var(--teal)}.kicker{margin:0;font-size:.75rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}@media(max-width:520px){table,thead,tbody,th,td,tr{display:block}thead{display:none}td{border:none;border-bottom:1px solid var(--line)}}`;
 
 const copy = {
   en: {
-    home: 'Course home', other: 'Français', course: 'Learner course', guide: 'Instructor guide', exercises: 'Exercises', quiz: 'Quiz & review', slides: 'Slides', quick: 'Quick check', answer: 'Show answer', assumptions: 'Assumptions', formula: 'Formula', caveat: 'Approximation boundary', interactive: 'Open the interactive', session: 'Systems session',
+    home: 'Course home', other: 'Français', course: 'Learner course', guide: 'Instructor guide', exercises: 'Exercises', quiz: 'Quiz & review', slides: 'Slides', quick: 'Quick check', answer: 'Show answer', assumptions: 'Assumptions', formula: 'Formula', caveat: 'Approximation boundary', interactive: 'Open the interactive', session: 'Systems session', objectives: 'Learning objectives', materials: 'Materials', timing: 'Minute-by-minute plan', pitfalls: 'Common pitfalls', keyMessages: 'Key messages to land', answerKey: 'Answer key', scoring: 'Scoring', notes: 'Presenter notes', solution: 'Worked solution', why: 'Why it matters',
   },
   fr: {
-    home: 'Accueil du cours', other: 'English', course: 'Cours apprenant', guide: 'Guide formateur', exercises: 'Exercices', quiz: 'Quiz et corrigé', slides: 'Diapositives', quick: 'Vérification rapide', answer: 'Afficher la réponse', assumptions: 'Hypothèses', formula: 'Formule', caveat: 'Limite de l’estimation', interactive: 'Ouvrir l’outil interactif', session: 'Session systèmes',
+    home: 'Accueil du cours', other: 'English', course: 'Cours apprenant', guide: 'Guide formateur', exercises: 'Exercices', quiz: 'Quiz et corrigé', slides: 'Diapositives', quick: 'Vérification rapide', answer: 'Afficher la réponse', assumptions: 'Hypothèses', formula: 'Formule', caveat: 'Limite de l’estimation', interactive: 'Ouvrir l’outil interactif', session: 'Session systèmes', objectives: 'Objectifs pédagogiques', materials: 'Matériel nécessaire', timing: 'Déroulé minute par minute', pitfalls: 'Pièges fréquents', keyMessages: 'Messages clés à faire passer', answerKey: 'Corrigé', scoring: 'Barème', notes: 'Notes du présentateur', solution: 'Corrigé détaillé', why: 'Pourquoi c’est important',
   },
 };
 
@@ -55,7 +58,7 @@ const content = {
       guide: 'State architecture assumptions before using the formula. Compare the estimate with runtime telemetry and discuss fragmentation and implementation overhead.',
     },
     {
-      title: 'Choosing an LLM surface: chat, search, code, and voice', interactive: '/interactives/tokenizer.html',
+      title: 'Choosing an LLM surface: chat, search, code, and voice', interactive: '/interactives/tokenizer.html', rich: rich04.en,
       intro: 'Consumer LLM products expose the same underlying models through different surfaces. Each surface changes what enters the context window, what the model may call, and what the operator must verify.',
       sections: [
         ['Surfaces are context policies', 'A plain chat turn is a self-contained token stream with a knowledge cutoff. A search surface injects retrieved passages. A code surface injects repository files. A document surface injects an uploaded corpus. Choosing a surface is choosing what occupies the context window, not merely which button to press.'],
@@ -84,7 +87,7 @@ content.fr = [
   { ...content.en[2], title: 'Dimensionnement et optimisation du cache KV', intro: 'Le cache clé-valeur conserve l’état d’attention des tokens déjà traités. Il accélère le décodage mais croît avec le contexte et les séquences concurrentes.', sections: [['Modèle de taille', 'Une estimation courante vaut 2 × couches × têtes KV × dimension de tête × tokens en cache × octets par élément. Multiplier par les séquences actives lorsque les caches sont indépendants.'], ['Leviers d’optimisation', 'Borner le contexte, regrouper les requêtes, utiliser GQA/MQA si le modèle le permet, paginer les blocs, réutiliser les préfixes vérifiés et évaluer séparément une précision de cache réduite.'], ['Mesurer le service', 'Suivre TTFT, latence inter-token, débit, occupation du cache, évictions/recalculs et latences p50/p95 avec des contextes et une concurrence réalistes.']], checks: [['Que devient la mémoire KV si le contexte actif double ?', 'Dans l’estimation linéaire simplifiée, elle double approximativement.'], ['Le prompt caching fournisseur est-il identique au cache KV actif ?', 'Non. La réutilisation de préfixe suit des règles propres au fournisseur.']], exercise: ['Estimer la mémoire pour des contextes courts et longs.', 'Répéter à concurrence 1, 8 et 32.', 'Proposer une expérience de contexte borné ou de préfixe partagé.'], guide: 'Énoncer les hypothèses d’architecture puis comparer avec la télémétrie du runtime, y compris fragmentation et surcoût.' },
 ];
 content.fr.push({ ...content.en[3],
-  title: 'Choisir une surface LLM : chat, recherche, code et voix',
+  title: 'Choisir une surface LLM : chat, recherche, code et voix', rich: rich04fr.fr,
   intro: 'Les produits LLM grand public exposent les mêmes modèles à travers des surfaces différentes. Chaque surface modifie ce qui entre dans la fenêtre de contexte, ce que le modèle peut appeler, et ce que l’opérateur doit vérifier.',
   sections: [
     ['Une surface est une politique de contexte', 'Un tour de chat simple est un flux de tokens autonome, borné par la date de coupure des connaissances. Une surface de recherche y injecte des passages récupérés. Une surface de code y injecte des fichiers du dépôt. Une surface documentaire y injecte un corpus déposé. Choisir une surface, c’est choisir ce qui occupe la fenêtre de contexte, pas seulement cliquer sur un bouton.'],
@@ -110,19 +113,44 @@ function escapeHtml(value) { return String(value).replace(/&/g, '&amp;').replace
 function shell(locale, index, kind, body) {
   const labels = copy[locale]; const item = content[locale][index]; const other = locale === 'en' ? 'fr' : 'en';
   const links = [['course.html', labels.course], ['guide.html', labels.guide], ['exercises.html', labels.exercises], ['quiz.html', labels.quiz], ['slides.html', labels.slides]];
-  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(item.title)} — ${escapeHtml(kind)}</title><style>${CSS}</style></head><body><header><div><nav><a href="/${locale}/">← ${labels.home}</a><a href="/systems/${other}/session-${String(index + 1).padStart(2, '0')}/${kind === labels.course ? 'course.html' : kind === labels.guide ? 'guide.html' : kind === labels.exercises ? 'exercises.html' : kind === labels.quiz ? 'quiz.html' : 'slides.html'}" hreflang="${other}">${labels.other}</a></nav><p>${labels.session} ${index + 1}/${index < 3 ? 3 : 4} · ${kind}</p><h1>${escapeHtml(item.title)}</h1><nav>${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav></div></header><main>${body}</main><footer>Applied AI · SpawnKit</footer></body></html>`;
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(item.title)} — ${escapeHtml(kind)}</title><style>${CSS}${item.rich ? RICH_CSS : ''}</style></head><body><header><div><nav><a href="/${locale}/">← ${labels.home}</a><a href="/systems/${other}/session-${String(index + 1).padStart(2, '0')}/${kind === labels.course ? 'course.html' : kind === labels.guide ? 'guide.html' : kind === labels.exercises ? 'exercises.html' : kind === labels.quiz ? 'quiz.html' : 'slides.html'}" hreflang="${other}">${labels.other}</a></nav><p>${labels.session} ${index + 1}/${index < 3 ? 3 : 4} · ${kind}</p><h1>${escapeHtml(item.title)}</h1><nav>${links.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}</nav></div></header><main>${body}</main><footer>Applied AI · SpawnKit</footer></body></html>`;
 }
 function details(labels, question, answer) { return `<div class="card" data-question><p class="question">${escapeHtml(question)}</p><details class="answer"><summary>${labels.answer}</summary><p>${escapeHtml(answer)}</p></details></div>`; }
+function table(rows, head) { return `<table><thead><tr>${head.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; }
+function richGuide(labels, item) {
+  if (!item.rich) return '';
+  const r = item.rich;
+  return `<section><h2>${labels.objectives}</h2><ol>${r.objectives.map(o => `<li>${escapeHtml(o)}</li>`).join('')}</ol></section>`
+    + `<section><h2>${labels.materials}</h2><ul>${r.materials.map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul></section>`
+    + `<section><h2>${labels.timing}</h2>${table(r.timing, r.timingHead)}</section>`
+    + `<section><h2>${labels.keyMessages}</h2><ol>${r.keyMessages.map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ol></section>`
+    + `<section><h2>${labels.pitfalls}</h2>${r.pitfalls.map(([p, fix]) => `<div class="card"><p class="question">${escapeHtml(p)}</p><p>${escapeHtml(fix)}</p></div>`).join('')}</section>`;
+}
+function richExercises(labels, item) {
+  if (!item.rich) return '';
+  return item.rich.labs.map(lab => `<section><h2>${escapeHtml(lab.title)}</h2><p><b>${escapeHtml(lab.meta)}</b></p><p>${escapeHtml(lab.brief)}</p>${lab.table ? table(lab.table, lab.tableHead) : ''}${lab.steps ? `<ol>${lab.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ol>` : ''}<details class="answer"><summary>${labels.solution}</summary><p>${escapeHtml(lab.solution)}</p></details></section>`).join('');
+}
+function richQuiz(labels, item) {
+  if (!item.rich) return '';
+  const q = item.rich.quiz;
+  return `<section><p>${escapeHtml(item.rich.quizIntro)}</p></section>`
+    + q.map((row, i) => `<div class="card" data-question><p class="question">${i + 1}. ${escapeHtml(row.q)}</p><ul>${row.options.map((o, oi) => `<li>${String.fromCharCode(65 + oi)}) ${escapeHtml(o)}</li>`).join('')}</ul><details class="answer"><summary>${labels.answer}</summary><p><b>${String.fromCharCode(65 + row.correct)}</b> — ${escapeHtml(row.why)}</p></details></div>`).join('')
+    + `<section><h2>${labels.scoring}</h2><p>${escapeHtml(item.rich.scoring)}</p></section>`;
+}
+function richSlides(labels, item) {
+  if (!item.rich) return '';
+  return item.rich.slides.map((s, i) => `<section class="slide"><p class="kicker">${i + 1}/${item.rich.slides.length}</p><h2>${escapeHtml(s.title)}</h2>${s.body ? `<p>${escapeHtml(s.body)}</p>` : ''}${s.bullets ? `<ul>${s.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}${s.table ? table(s.table, s.tableHead) : ''}<details class="answer"><summary>${labels.notes}</summary><p>${escapeHtml(s.notes)}</p></details></section>`).join('');
+}
 function buildSystems() {
   for (const locale of ['fr', 'en']) for (let index = 0; index < 4; index += 1) {
     const labels = copy[locale]; const item = content[locale][index]; const dir = path.join(SYSTEM_ROOT, locale, `session-${String(index + 1).padStart(2, '0')}`); fs.mkdirSync(dir, { recursive: true });
     const sections = item.sections.map(([title, body]) => `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join('');
     const tools = `<p><a class="button" href="${item.interactive}">${labels.interactive}</a>${item.interactive2 ? ` <a class="button" href="${item.interactive2}">${labels.interactive}</a>` : ''}</p>${item.attribution ? `<section class="caveat"><p>${escapeHtml(item.attribution.text)} <a href="${item.attribution.href}" rel="noopener noreferrer" target="_blank">${escapeHtml(item.attribution.href)}</a></p></section>` : ''}`;
     fs.writeFileSync(path.join(dir, 'course.html'), shell(locale, index, labels.course, `<p>${escapeHtml(item.intro)}</p>${sections}${tools}<h2>${labels.quick}</h2>${item.checks.map(check => details(labels, ...check)).join('')}`));
-    fs.writeFileSync(path.join(dir, 'guide.html'), shell(locale, index, labels.guide, `<section><h2>${labels.assumptions}</h2><p>${escapeHtml(item.guide)}</p><h2>60 min</h2><ol><li>10 min — framing</li><li>20 min — concepts</li><li>20 min — measured activity</li><li>10 min — review</li></ol></section>`));
-    fs.writeFileSync(path.join(dir, 'exercises.html'), shell(locale, index, labels.exercises, `<section><ol>${item.exercise.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol><details class="answer"><summary>${labels.answer}</summary><p>${escapeHtml(item.checks.map(check => check[1]).join(' '))}</p></details></section>`));
-    fs.writeFileSync(path.join(dir, 'quiz.html'), shell(locale, index, labels.quiz, item.checks.concat([[locale === 'en' ? 'What evidence closes this lesson?' : 'Quelle preuve clôt cette leçon ?', locale === 'en' ? 'A measured result with assumptions, exact revisions, and a quality check.' : 'Un résultat mesuré avec hypothèses, révisions exactes et contrôle qualité.']]).map(check => details(labels, ...check)).join('')));
-    fs.writeFileSync(path.join(dir, 'slides.html'), shell(locale, index, labels.slides, `<section><h2>${escapeHtml(item.intro)}</h2></section>${item.sections.map(([title, body]) => `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join('')}<section class="caveat"><h2>${labels.caveat}</h2><p>${escapeHtml(item.guide)}</p></section>`));
+    fs.writeFileSync(path.join(dir, 'guide.html'), shell(locale, index, labels.guide, item.rich ? `<section><h2>${labels.assumptions}</h2><p>${escapeHtml(item.guide)}</p></section>${richGuide(labels, item)}` : `<section><h2>${labels.assumptions}</h2><p>${escapeHtml(item.guide)}</p><h2>60 min</h2><ol><li>10 min — framing</li><li>20 min — concepts</li><li>20 min — measured activity</li><li>10 min — review</li></ol></section>`));
+    fs.writeFileSync(path.join(dir, 'exercises.html'), shell(locale, index, labels.exercises, item.rich ? `<section><ol>${item.exercise.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol></section>${richExercises(labels, item)}` : `<section><ol>${item.exercise.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol><details class="answer"><summary>${labels.answer}</summary><p>${escapeHtml(item.checks.map(check => check[1]).join(' '))}</p></details></section>`));
+    fs.writeFileSync(path.join(dir, 'quiz.html'), shell(locale, index, labels.quiz, item.rich ? richQuiz(labels, item) : item.checks.concat([[locale === 'en' ? 'What evidence closes this lesson?' : 'Quelle preuve clôt cette leçon ?', locale === 'en' ? 'A measured result with assumptions, exact revisions, and a quality check.' : 'Un résultat mesuré avec hypothèses, révisions exactes et contrôle qualité.']]).map(check => details(labels, ...check)).join('')));
+    fs.writeFileSync(path.join(dir, 'slides.html'), shell(locale, index, labels.slides, item.rich ? `${richSlides(labels, item)}<section class="caveat"><h2>${labels.caveat}</h2><p>${escapeHtml(item.guide)}</p></section>` : `<section><h2>${escapeHtml(item.intro)}</h2></section>${item.sections.map(([title, body]) => `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join('')}<section class="caveat"><h2>${labels.caveat}</h2><p>${escapeHtml(item.guide)}</p></section>`));
   }
 }
 
