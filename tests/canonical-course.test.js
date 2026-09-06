@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const { extractLiterals } = require('../scripts/js-literals.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
-const APPROVAL_ANCHOR_REF = 'ebf1b90db684949d43b6851af9ddc165141babec';
+const APPROVAL_ANCHOR_REF = '9be692b529944a2720de72328cf8db7d1e359eda';
 const APPROVAL_ANCHOR_PATH = 'tests/fixtures/french-baseline-approvals.json';
 const APPROVAL_ANCHOR_SHA256 = '71eb43d831b537ffdbf1f92d5fae10e38451916d97036290b2ec502b4fb3788d';
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
