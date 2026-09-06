@@ -21,18 +21,25 @@ for (const [pack, slideIndex, diagram] of [
 }
 const rich04fr = require('./systems-session-04-content.fr.js');
 
+const TOOL_NAMES = {
+  '/interactives/tokenizer.html': { en: 'tokenizer', fr: 'tokenizer' },
+  '/interactives/cpu-gpu.html': { en: 'CPU vs GPU', fr: 'CPU et GPU' },
+  '/interactives/quantization.html': { en: 'quantization', fr: 'quantification' },
+  '/interactives/kv-cache.html': { en: 'KV cache', fr: 'cache KV' },
+};
+
 const ROOT = __dirname;
 const SYSTEM_ROOT = path.join(ROOT, 'systems');
 const INTERACTIVE_ROOT = path.join(ROOT, 'interactives');
 const CSS = `:root{--ink:#17212d;--teal:#0f7a6c;--mint:#e9f6f3;--paper:#f4f7f6;--line:#cfddda;--copper:#a45125}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}header{background:linear-gradient(135deg,var(--ink),var(--teal));color:#fff;padding:3.5rem 1.2rem}header>div,main{max-width:900px;margin:auto}header a{color:#fff}h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;margin:.7rem 0}main{padding:2rem 1rem 5rem}nav{display:flex;gap:.6rem;flex-wrap:wrap}nav a,.button{padding:.55rem .8rem;border-radius:.6rem;background:var(--mint);color:var(--teal);font-weight:750;text-decoration:none}section,.card,details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}h2{color:var(--teal);margin-top:2rem}code{background:var(--mint);padding:.12rem .3rem;border-radius:.25rem}pre{overflow:auto;background:var(--ink);color:#fff;padding:1rem;border-radius:.7rem}.answer{border-left:5px solid var(--teal)}summary{cursor:pointer;font-weight:800}.question{margin-bottom:.35rem;font-weight:750}.formula{font:700 1rem/1.5 ui-monospace,monospace;background:var(--ink);color:#fff}.caveat{border-left:5px solid var(--copper)}ul,ol{padding-left:1.4rem}footer{text-align:center;padding:2rem}@media(max-width:520px){header{padding-top:2.2rem}section,.card,details{padding:.85rem}nav a{flex:1 1 42%;text-align:center}}`;
-const RICH_CSS = `table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}th{background:var(--mint);color:var(--teal)}tbody tr:nth-child(even){background:#fafcfb}.slide{border-left:5px solid var(--teal)}.kicker{margin:0;font-size:.75rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}@media(max-width:520px){table,thead,tbody,th,td,tr{display:block}thead{display:none}td{border:none;border-bottom:1px solid var(--line)}}`;
+const RICH_CSS = `table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}th{background:var(--mint);color:var(--teal)}tbody tr:nth-child(even){background:#fafcfb}.slide{border-left:5px solid var(--teal)}.kicker{margin:0;font-size:.75rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}.objectives{background:var(--mint);border-left:5px solid var(--teal);border-radius:0 10px 10px 0;padding:1rem 1.25rem;margin:1.25rem 0}.objectives h2{margin:.15rem 0 .5rem}.objectives ul{margin:0;padding-left:1.1rem}.objectives li{margin:.3rem 0}.practise{border-top:2px solid var(--line);margin-top:2rem;padding-top:1rem}@media(max-width:520px){table,thead,tbody,th,td,tr{display:block}thead{display:none}td{border:none;border-bottom:1px solid var(--line)}}`;
 
 const copy = {
   en: {
-    home: 'Course home', other: 'Français', course: 'Learner course', guide: 'Instructor guide', exercises: 'Exercises', quiz: 'Quiz & review', slides: 'Slides', quick: 'Quick check', answer: 'Show answer', assumptions: 'Assumptions', formula: 'Formula', caveat: 'Approximation boundary', interactive: 'Open the interactive', session: 'Systems session', objectives: 'Learning objectives', materials: 'Materials', timing: 'Minute-by-minute plan', pitfalls: 'Common pitfalls', keyMessages: 'Key messages to land', answerKey: 'Answer key', scoring: 'Scoring', notes: 'Presenter notes', solution: 'Worked solution', why: 'Why it matters',
+    home: 'Course home', other: 'Français', course: 'Learner course', guide: 'Instructor guide', exercises: 'Exercises', quiz: 'Quiz & review', slides: 'Slides', quick: 'Quick check', answer: 'Show answer', assumptions: 'Assumptions', formula: 'Formula', caveat: 'Approximation boundary', interactive: 'Open the interactive', session: 'Systems session', objectives: 'Learning objectives', materials: 'Materials', timing: 'Minute-by-minute plan', pitfalls: 'Common pitfalls', keyMessages: 'Key messages to land', answerKey: 'Answer key', scoring: 'Scoring', notes: 'Presenter notes', solution: 'Worked solution', why: 'Why it matters', youWillLearn: 'What you will be able to do', duration: '2-hour session', practise: 'Practise this', practiseBody: 'Work the three labs, then check yourself against the 10-question quiz.', toLabs: 'Go to the exercises', toQuiz: 'Take the quiz', questionCount: 'questions',
   },
   fr: {
-    home: 'Accueil du cours', other: 'English', course: 'Cours apprenant', guide: 'Guide formateur', exercises: 'Exercices', quiz: 'Quiz et corrigé', slides: 'Diapositives', quick: 'Vérification rapide', answer: 'Afficher la réponse', assumptions: 'Hypothèses', formula: 'Formule', caveat: 'Limite de l’estimation', interactive: 'Ouvrir l’outil interactif', session: 'Session systèmes', objectives: 'Objectifs pédagogiques', materials: 'Matériel nécessaire', timing: 'Déroulé minute par minute', pitfalls: 'Pièges fréquents', keyMessages: 'Messages clés à faire passer', answerKey: 'Corrigé', scoring: 'Barème', notes: 'Notes du présentateur', solution: 'Corrigé détaillé', why: 'Pourquoi c’est important',
+    home: 'Accueil du cours', other: 'English', course: 'Cours apprenant', guide: 'Guide formateur', exercises: 'Exercices', quiz: 'Quiz et corrigé', slides: 'Diapositives', quick: 'Vérification rapide', answer: 'Afficher la réponse', assumptions: 'Hypothèses', formula: 'Formule', caveat: 'Limite de l’estimation', interactive: 'Ouvrir l’outil interactif', session: 'Session systèmes', objectives: 'Objectifs pédagogiques', materials: 'Matériel nécessaire', timing: 'Déroulé minute par minute', pitfalls: 'Pièges fréquents', keyMessages: 'Messages clés à faire passer', answerKey: 'Corrigé', scoring: 'Barème', notes: 'Notes du présentateur', solution: 'Corrigé détaillé', why: 'Pourquoi c’est important', youWillLearn: 'Ce que vous saurez faire', duration: 'Séance de 2 heures', practise: 'Mettre en pratique', practiseBody: 'Faites les trois ateliers, puis vérifiez-vous avec le quiz de 10 questions.', toLabs: 'Aller aux exercices', toQuiz: 'Passer le quiz', questionCount: 'questions',
   },
 };
 
@@ -134,6 +141,18 @@ function shell(locale, index, kind, body) {
 }
 function details(labels, question, answer) { return `<div class="card" data-question><p class="question">${escapeHtml(question)}</p><details class="answer"><summary>${labels.answer}</summary><p>${escapeHtml(answer)}</p></details></div>`; }
 function table(rows, head) { return `<table><thead><tr>${head.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; }
+function richCourseOpen(labels, item) {
+  if (!item.rich) return '';
+  return `<section class="objectives"><h2>${labels.youWillLearn}</h2><p class="kicker">${labels.duration}</p>`
+    + `<ul>${item.rich.objectives.map(o => `<li>${escapeHtml(o)}</li>`).join('')}</ul></section>`;
+}
+
+function richCourseClose(labels, item) {
+  if (!item.rich) return '';
+  return `<section class="practise"><h2>${labels.practise}</h2><p>${labels.practiseBody}</p>`
+    + `<p><a href="exercises.html">${labels.toLabs}</a> · <a href="quiz.html">${labels.toQuiz}</a></p></section>`;
+}
+
 function richGuide(labels, item) {
   if (!item.rich) return '';
   const r = item.rich;
@@ -152,7 +171,8 @@ function richQuiz(labels, item) {
   const q = item.rich.quiz;
   return `<section><p>${escapeHtml(item.rich.quizIntro)}</p></section>`
     + q.map((row, i) => `<div class="card" data-question><p class="question">${i + 1}. ${escapeHtml(row.q)}</p><ul>${row.options.map((o, oi) => `<li>${String.fromCharCode(65 + oi)}) ${escapeHtml(o)}</li>`).join('')}</ul><details class="answer"><summary>${labels.answer}</summary><p><b>${String.fromCharCode(65 + row.correct)}</b> — ${escapeHtml(row.why)}</p></details></div>`).join('')
-    + `<section><h2>${labels.scoring}</h2><p>${escapeHtml(item.rich.scoring)}</p></section>`;
+    + `<section><h2>${labels.scoring}</h2><p>${escapeHtml(item.rich.scoring)}</p>`
+    + `<p><a href="course.html">${labels.course}</a> · <a href="exercises.html">${labels.toLabs}</a></p></section>`;
 }
 function richSlides(labels, item) {
   if (!item.rich) return '';
@@ -162,12 +182,14 @@ function buildSystems() {
   for (const locale of ['fr', 'en']) for (let index = 0; index < 4; index += 1) {
     const labels = copy[locale]; const item = content[locale][index]; const dir = path.join(SYSTEM_ROOT, locale, `session-${String(index + 1).padStart(2, '0')}`); fs.mkdirSync(dir, { recursive: true });
     const sections = item.sections.map(([title, body]) => `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join('');
-    const tools = `<p><a class="button" href="${item.interactive}">${labels.interactive}</a>${item.interactive2 ? ` <a class="button" href="${item.interactive2}">${labels.interactive}</a>` : ''}</p>${item.attribution ? `<section class="caveat"><p>${escapeHtml(item.attribution.text)} <a href="${item.attribution.href}" rel="noopener noreferrer" target="_blank">${escapeHtml(item.attribution.href)}</a></p></section>` : ''}`;
-    fs.writeFileSync(path.join(dir, 'course.html'), shell(locale, index, labels.course, `<p>${escapeHtml(item.intro)}</p>${item.rich && item.rich.diagrams && item.rich.hero ? diagrams[item.rich.hero](item.rich.diagrams[item.rich.hero]) : ''}${sections}${tools}<h2>${labels.quick}</h2>${item.checks.map(check => details(labels, ...check)).join('')}`));
-    fs.writeFileSync(path.join(dir, 'guide.html'), shell(locale, index, labels.guide, item.rich ? `<section><h2>${labels.assumptions}</h2><p>${escapeHtml(item.guide)}</p></section>${richGuide(labels, item)}` : `<section><h2>${labels.assumptions}</h2><p>${escapeHtml(item.guide)}</p><h2>60 min</h2><ol><li>10 min — framing</li><li>20 min — concepts</li><li>20 min — measured activity</li><li>10 min — review</li></ol></section>`));
-    fs.writeFileSync(path.join(dir, 'exercises.html'), shell(locale, index, labels.exercises, item.rich ? `<section><ol>${item.exercise.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol></section>${richExercises(labels, item)}` : `<section><ol>${item.exercise.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol><details class="answer"><summary>${labels.answer}</summary><p>${escapeHtml(item.checks.map(check => check[1]).join(' '))}</p></details></section>`));
+    const toolLabel = (href) => `${labels.interactive}${TOOL_NAMES[href] ? ` — ${TOOL_NAMES[href][locale]}` : ''}`;
+    const toolButtons = `<p><a class="button" href="${item.interactive}">${toolLabel(item.interactive)}</a>${item.interactive2 ? ` <a class="button" href="${item.interactive2}">${toolLabel(item.interactive2)}</a>` : ''}</p>`;
+    const tools = `${toolButtons}${item.attribution ? `<section class="caveat"><p>${escapeHtml(item.attribution.text)} <a href="${item.attribution.href}" rel="noopener noreferrer" target="_blank">${escapeHtml(item.attribution.href)}</a></p></section>` : ''}`;
+    fs.writeFileSync(path.join(dir, 'course.html'), shell(locale, index, labels.course, `<p>${escapeHtml(item.intro)}</p>${item.rich && item.rich.diagrams && item.rich.hero ? diagrams[item.rich.hero](item.rich.diagrams[item.rich.hero]) : ''}${richCourseOpen(labels, item)}${sections}${tools}<h2>${labels.quick}</h2>${item.checks.map(check => details(labels, ...check)).join('')}${richCourseClose(labels, item)}`));
+    fs.writeFileSync(path.join(dir, 'guide.html'), shell(locale, index, labels.guide, item.rich ? richGuide(labels, item) : `<section><h2>${labels.assumptions}</h2><p>${escapeHtml(item.guide)}</p><h2>60 min</h2><ol><li>10 min — framing</li><li>20 min — concepts</li><li>20 min — measured activity</li><li>10 min — review</li></ol></section>`));
+    fs.writeFileSync(path.join(dir, 'exercises.html'), shell(locale, index, labels.exercises, item.rich ? `${richExercises(labels, item)}${toolButtons}` : `<section><ol>${item.exercise.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol><details class="answer"><summary>${labels.answer}</summary><p>${escapeHtml(item.checks.map(check => check[1]).join(' '))}</p></details></section>`));
     fs.writeFileSync(path.join(dir, 'quiz.html'), shell(locale, index, labels.quiz, item.rich ? richQuiz(labels, item) : item.checks.concat([[locale === 'en' ? 'What evidence closes this lesson?' : 'Quelle preuve clôt cette leçon ?', locale === 'en' ? 'A measured result with assumptions, exact revisions, and a quality check.' : 'Un résultat mesuré avec hypothèses, révisions exactes et contrôle qualité.']]).map(check => details(labels, ...check)).join('')));
-    fs.writeFileSync(path.join(dir, 'slides.html'), shell(locale, index, labels.slides, item.rich ? `${richSlides(labels, item)}<section class="caveat"><h2>${labels.caveat}</h2><p>${escapeHtml(item.guide)}</p></section>` : `<section><h2>${escapeHtml(item.intro)}</h2></section>${item.sections.map(([title, body]) => `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join('')}<section class="caveat"><h2>${labels.caveat}</h2><p>${escapeHtml(item.guide)}</p></section>`));
+    fs.writeFileSync(path.join(dir, 'slides.html'), shell(locale, index, labels.slides, item.rich ? richSlides(labels, item) : `<section><h2>${escapeHtml(item.intro)}</h2></section>${item.sections.map(([title, body]) => `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join('')}<section class="caveat"><h2>${labels.caveat}</h2><p>${escapeHtml(item.guide)}</p></section>`));
   }
 }
 
