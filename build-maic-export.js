@@ -37,6 +37,12 @@ function plain(s) {
     .replace(/\*\*([^*]*)\*\*/g, '$1')
     .replace(/\*([^*]*)\*/g, '$1')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    // Heading and blockquote markers: some decks nest "#"/"###" inside a slide
+    // body, where they would render as a literal "#" in the player. Handle both
+    // line-start markers and ones left mid-string after joining wrapped lines.
+    .replace(/^\s*#{1,6}\s+/gm, '')
+    .replace(/^\s*>\s?/gm, '')
+    .replace(/(^|[\s—·])#{1,6}\s+/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -190,6 +196,16 @@ function parseSlides(mdPath) {
     if (/notes? du présentateur/i.test(line)) continue;
     if (/^\d+\s+slides?\s*·/i.test(line)) continue;
 
+    // A markdown table flattened onto one line reads as "|---|---|" noise.
+    // Drop the separator row and render each row as readable cells.
+    if (/^\|?\s*:?-{2,}/.test(line.replace(/\|/g, '')) && line.includes('|')) continue;
+    if (/^\|.*\|$/.test(line)) {
+      const cells = line.split('|').slice(1, -1).map(c => plain(c)).filter(Boolean);
+      if (cells.length) current.body.push(cells.join(' — '));
+      continue;
+    }
+    if (/^```/.test(line)) continue;              // fence markers are not content
+
     const bullet = line.match(/^[-*+]\s+(.+)$/) || line.match(/^\d+[.)]\s+(.+)$/);
     const text = plain(bullet ? bullet[1] : line);
     if (text) current.body.push(text);
@@ -329,7 +345,10 @@ function buildStage(sess) {
       stageId,
       title: slide.title,
       order: order++,
-      content: { type: 'slide', slide: slideDoc(slideId, slide.title, slide.body, slide.script) },
+      // The field is `canvas`. OpenMAIC's importer reads scene.content.canvas
+      // (dsl SlideContent); `slide` is silently ignored and the scene imports
+      // blank. validateStage does not catch this — it accepts either name.
+      content: { type: 'slide', canvas: slideDoc(slideId, slide.title, slide.body, slide.script) },
     });
   });
 

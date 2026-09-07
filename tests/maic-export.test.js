@@ -107,6 +107,55 @@ test('exported text is traceable to the canonical markdown', () => {
   }
 });
 
+test('slide scenes expose the canvas OpenMAIC actually reads', () => {
+  // validateStage accepts `{type:'slide'}` with no canvas at all, so passing it
+  // proves nothing about renderability. The importer reads content.canvas
+  // (dsl SlideContent); anything else imports as a blank scene. This shipped
+  // once — the export used `slide` and every deck imported empty.
+  let checked = 0;
+  for (const stage of stages()) {
+    for (const scene of stage.scenes.filter(s => s.content.type === 'slide')) {
+      const canvas = scene.content.canvas;
+      assert.ok(canvas, `${scene.id}: content.canvas missing (keys: ${Object.keys(scene.content)})`);
+      assert.ok(!('slide' in scene.content), `${scene.id}: uses the ignored 'slide' key`);
+
+      for (const field of ['id', 'viewportSize', 'viewportRatio', 'theme', 'elements']) {
+        assert.notEqual(canvas[field], undefined, `${scene.id}: canvas.${field} missing`);
+      }
+      assert.ok(canvas.elements.length > 0, `${scene.id}: canvas has no elements`);
+
+      for (const el of canvas.elements) {
+        for (const field of ['id', 'left', 'top', 'width', 'height', 'rotate', 'type', 'content']) {
+          assert.notEqual(el[field], undefined, `${scene.id}: element.${field} missing`);
+        }
+      }
+      checked++;
+    }
+  }
+  assert.ok(checked > 100, `expected the beginner decks, only saw ${checked} slides`);
+});
+
+test('slide text is prose, not raw markdown', () => {
+  // A "#" or "|---|" that survives conversion renders literally in the player.
+  const syntax = [
+    [/(^|[\s—·])#{1,6}\s/, 'heading #'],
+    [/\*\*/, 'bold **'],
+    [/\]\(/, 'link []()'],
+    [/`/, 'code `'],
+    [/\|\s*:?-{2,}/, 'table rule |---|'],
+  ];
+  for (const stage of stages()) {
+    for (const scene of stage.scenes.filter(s => s.content.type === 'slide')) {
+      for (const el of scene.content.canvas.elements) {
+        const text = String(el.content || '').replace(/<[^>]+>/g, ' ');
+        for (const [re, label] of syntax) {
+          assert.ok(!re.test(text), `${scene.title}: ${label} leaked -> ${text.trim().slice(0, 70)}`);
+        }
+      }
+    }
+  }
+});
+
 test('stages satisfy the OpenMAIC DSL contract', async () => {
   const { validateStage } = await import('@openmaic/dsl');
   for (const stage of stages()) {
@@ -129,7 +178,7 @@ test('slides carry real content, not just a title', () => {
   for (const stage of stages()) {
     for (const scene of stage.scenes.filter(s => s.content.type === 'slide')) {
       slides++;
-      const slide = scene.content.slide;
+      const slide = scene.content.canvas;
 
       // The renderer requires these; a slide without them cannot be laid out.
       assert.equal(slide.viewportSize, 1000, `${slide.id}: no viewport size`);
