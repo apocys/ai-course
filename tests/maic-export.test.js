@@ -192,6 +192,41 @@ test('stage and scene titles name the lesson, not the source file', () => {
   }
 });
 
+test('the index links a classroom archive that actually exists', () => {
+  const ROOT = path.join(__dirname, '..');
+  for (const [locale, label] of [['fr', 'Classe IA'], ['en', 'AI classroom']]) {
+    const html = fs.readFileSync(path.join(ROOT, 'canonical', locale, 'index.html'), 'utf8');
+    const links = [...html.matchAll(/href="\/(maic\/classrooms\/[^"]+\.maic\.zip)"/g)].map(m => m[1]);
+
+    assert.equal(links.length, 11, `${locale}: expected 11 classroom links, got ${links.length}`);
+    assert.equal(
+      (html.match(new RegExp(label, 'g')) || []).length,
+      11,
+      `${locale}: label "${label}" count does not match the archives`
+    );
+
+    // A link the site advertises but cannot serve is worse than no link.
+    for (const rel of links) {
+      assert.ok(fs.existsSync(path.join(ROOT, rel)), `${locale}: dead classroom link -> /${rel}`);
+    }
+
+    // The archive is a beginner artifact; other levels must not claim one.
+    const afterBeginner = html.split('id="intermediate"')[1] || '';
+    assert.ok(
+      !afterBeginner.includes('classroom-link'),
+      `${locale}: classroom link leaked past the beginner track`
+    );
+
+    // The 215-support contract counts class="support-link; the archive is a
+    // different kind of artifact and must not inflate that count.
+    assert.equal(
+      (html.match(/class="support-link/g) || []).length,
+      215,
+      `${locale}: classroom link must not be counted as a course support`
+    );
+  }
+});
+
 test('the index lists every stage that was written', () => {
   const index = INDEX;
   const written = stages().map(s => s.id).sort();
