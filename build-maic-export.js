@@ -151,20 +151,145 @@ function parseExplanations(src) {
   return out;
 }
 
-/** Slide titles become scene titles; the deck carries the lesson spine. */
+/**
+ * Slides carry the lesson spine. Keep the body, not just the heading: a deck of
+ * 25 titled but empty slides would import cleanly and teach nothing.
+ */
 function parseSlides(mdPath) {
   if (!fs.existsSync(mdPath)) return [];
   const src = fs.readFileSync(mdPath, 'utf8');
-  return src
-    .split('\n')
-    .filter(l => /^##\s+/.test(l) && !/^##\s+Les questions/i.test(l))
-    .map(l => plain(l.replace(/^##\s+/, '')))
-    .filter(Boolean);
+  const lines = src.split('\n');
+  const slides = [];
+  let current = null;
+
+  for (const raw of lines) {
+    const heading = raw.match(/^##\s+(.+)$/);
+    if (heading) {
+      if (current) slides.push(current);
+      // "Slide 4 — La définition" is authoring bookkeeping. A teacher agent
+      // reading that aloud sounds like a script, not a lesson: keep the meaning.
+      const title = plain(heading[1]).replace(/^Slide\s+\d+\s*[—–-]\s*/i, '').trim();
+      current = /^Les questions/i.test(title) ? null : { title, body: [], script: [] };
+      continue;
+    }
+    if (!current) continue;
+
+    const line = raw.trim();
+    if (!line || /^[-*_]{3,}$/.test(line)) continue;
+    if (/^!\[/.test(line)) continue;                 // images have no source file here
+
+    // Presenter notes live in HTML comments. They belong to the teacher agent's
+    // script, never on the slide a learner reads.
+    const note = line.match(/^<!--\s*(?:Notes?\s*:)?\s*(.+?)\s*-->$/i);
+    if (note) { current.script.push(plain(note[1])); continue; }
+    if (/^<!--/.test(line) || /-->$/.test(line)) continue;
+
+    // Authoring metadata (palette swatches, deck bookkeeping) is production
+    // apparatus, not lesson content.
+    if (/\(?\bPalette\s*:/i.test(line)) continue;
+    if (/notes? du présentateur/i.test(line)) continue;
+    if (/^\d+\s+slides?\s*·/i.test(line)) continue;
+
+    const bullet = line.match(/^[-*+]\s+(.+)$/) || line.match(/^\d+[.)]\s+(.+)$/);
+    const text = plain(bullet ? bullet[1] : line);
+    if (text) current.body.push(text);
+  }
+  if (current) slides.push(current);
+  return slides.filter(s => s.title);
 }
 
-function sessionTitle(src, fallback) {
-  const m = src.match(/^#\s+(.+)$/m);
-  return m ? plain(m[1]) : fallback;
+/** Slide geometry, in the 1000x562.5 viewport OpenMAIC's renderer assumes. */
+const SLIDE_THEME = {
+  backgroundColor: '#ffffff',
+  themeColors: ['#0f7a6c', '#a45125', '#17212d'],
+  fontColor: '#17212d',
+  fontName: 'system-ui',
+};
+
+function slideDoc(id, title, body, script) {
+  const elements = [
+    {
+      id: `${id}-title`,
+      type: 'text',
+      left: 60,
+      top: 60,
+      width: 880,
+      height: 90,
+      rotate: 0,
+      content: `<p><strong>${escapeXml(title)}</strong></p>`,
+      defaultFontName: 'system-ui',
+      defaultColor: '#0f7a6c',
+      textType: 'title',
+    },
+  ];
+
+  if (body.length) {
+    const items = body
+      .slice(0, 8)
+      .map(t => `<li>${escapeXml(t)}</li>`)
+      .join('');
+    elements.push({
+      id: `${id}-body`,
+      type: 'text',
+      left: 60,
+      top: 175,
+      width: 880,
+      height: 320,
+      rotate: 0,
+      content: `<ul>${items}</ul>`,
+      defaultFontName: 'system-ui',
+      defaultColor: '#17212d',
+      textType: 'content',
+      lineHeight: 1.5,
+    });
+  }
+
+  return {
+    id,
+    viewportSize: 1000,
+    viewportRatio: 0.5625,
+    theme: SLIDE_THEME,
+    elements,
+    ...(script && script.length ? { script: script.join(' ') } : {}),
+  };
+}
+
+function escapeXml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+/**
+ * Source files are titled by artifact ("Quiz — Session 1"), which names the
+ * support, not the lesson. A classroom needs the subject, so prefer the deck's
+ * opening content slide and fall back to the artifact title.
+ */
+function sessionTitle(src, fallback, slides) {
+  const artifact = src.match(/^#\s+(.+)$/m);
+  const label = artifact ? plain(artifact[1]) : fallback;
+  const session = label.match(/Session\s+\d+/i);
+
+  // Opening slides are often boilerplate ("La dernière fois…", the programme
+  // banner, a recap). Those name the ritual, not the lesson — skip them and
+  // take the first slide that states a subject.
+  const BOILERPLATE =
+    /^(pause|titre|la derni[èe]re fois|applied ai|programme|sommaire|plan|objectifs?|bienvenue|rappel|au menu|r[ée]cap)/i;
+  const opening = (slides || []).find(s => s.title && !BOILERPLATE.test(s.title));
+
+  if (opening) {
+    const subject = opening.title
+      .replace(/^[«"']\s*|\s*[»"']$/g, '')
+      .replace(/\s*[:：]\s*$/, '')          // "L'affaire à juger :" is a lead-in
+      .trim();
+    // Don't restate the session number when the slide already carries one.
+    if (!session || /Session\s+\d+/i.test(subject)) return subject;
+    return `${subject} · ${session[0]}`;
+  }
+  // No usable deck: strip the artifact prefix so "Quiz avec réponses — X"
+  // presents as the lesson X rather than as a file.
+  return label.replace(/^(?:Quiz|Slides?|Exercices?|Corrigé)[^—–-]*[—–-]\s*/i, '').trim() || label;
 }
 
 function buildStage(sess) {
@@ -192,14 +317,19 @@ function buildStage(sess) {
   const stageId = `${TRACK}-${sess}`;
   const scenes = [];
   let order = 0;
+  const stageName = sessionTitle(src, `Session ${sess.replace('session-', '')}`, slides);
 
-  slides.forEach((title, i) => {
+  slides.forEach((slide, i) => {
+    const slideId = `${stageId}-sl-${i + 1}`;
+    // A slide left titled just "Titre" tells a learner nothing; the opening
+    // slide is the session itself, so name it after the session.
+    if (/^titre$/i.test(slide.title)) slide.title = stageName;
     scenes.push({
       id: `${stageId}-slide-${i + 1}`,
       stageId,
-      title,
+      title: slide.title,
       order: order++,
-      content: { type: 'slide', slide: { id: `${stageId}-sl-${i + 1}`, elements: [] } },
+      content: { type: 'slide', slide: slideDoc(slideId, slide.title, slide.body, slide.script) },
     });
   });
 
@@ -225,7 +355,7 @@ function buildStage(sess) {
 
   const stage = {
     id: stageId,
-    name: sessionTitle(src, `Session ${sess.replace('session-', '')}`),
+    name: stageName,
     description: `Applied AI — niveau débutant · ${sess}`,
     createdAt: now,
     updatedAt: now,

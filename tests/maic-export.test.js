@@ -123,6 +123,75 @@ test('stages satisfy the OpenMAIC DSL contract', async () => {
   }
 });
 
+test('slides carry real content, not just a title', () => {
+  let slides = 0;
+  let withBody = 0;
+  for (const stage of stages()) {
+    for (const scene of stage.scenes.filter(s => s.content.type === 'slide')) {
+      slides++;
+      const slide = scene.content.slide;
+
+      // The renderer requires these; a slide without them cannot be laid out.
+      assert.equal(slide.viewportSize, 1000, `${slide.id}: no viewport size`);
+      assert.ok(slide.theme && slide.theme.backgroundColor, `${slide.id}: no theme`);
+      assert.ok(
+        slide.elements.length >= 1,
+        `${slide.id}: empty slide — it would import cleanly and teach nothing`
+      );
+
+      const body = slide.elements.find(e => e.textType === 'content');
+      if (body) withBody++;
+
+      // Authoring apparatus must never reach a learner's screen.
+      for (const el of slide.elements) {
+        assert.doesNotMatch(el.content, /Palette\s*:/i, `${slide.id}: palette note leaked`);
+        assert.doesNotMatch(el.content, /&lt;!--/, `${slide.id}: HTML comment leaked`);
+        assert.doesNotMatch(
+          el.content,
+          /notes? du présentateur/i,
+          `${slide.id}: presenter-note marker leaked onto the slide`
+        );
+      }
+    }
+  }
+  assert.ok(slides >= 120, `expected 120+ slides, got ${slides}`);
+  assert.ok(
+    withBody / slides > 0.8,
+    `only ${withBody}/${slides} slides have a body — the deck is mostly empty`
+  );
+});
+
+test('stage and scene titles name the lesson, not the source file', () => {
+  for (const stage of stages()) {
+    // "Quiz — Session 1" names the artifact a learner opened, not the subject.
+    assert.doesNotMatch(
+      stage.name,
+      /^(Quiz|Slides?|Exercices?|Corrigé)\b/i,
+      `${stage.id}: stage named after its source artifact — "${stage.name}"`
+    );
+    assert.doesNotMatch(
+      stage.name,
+      /(Session\s+\d+).*\1/i,
+      `${stage.id}: session number repeated — "${stage.name}"`
+    );
+    assert.ok(stage.name.length > 8, `${stage.id}: title too thin — "${stage.name}"`);
+
+    for (const scene of stage.scenes) {
+      // A teacher agent announcing "Slide 4 — La définition" reads as a script.
+      assert.doesNotMatch(
+        scene.title,
+        /^Slide\s+\d+/i,
+        `${stage.id}: scene keeps authoring prefix — "${scene.title}"`
+      );
+      assert.doesNotMatch(
+        scene.title,
+        /^(Titre)$/i,
+        `${stage.id}: placeholder scene title — "${scene.title}"`
+      );
+    }
+  }
+});
+
 test('the index lists every stage that was written', () => {
   const index = INDEX;
   const written = stages().map(s => s.id).sort();

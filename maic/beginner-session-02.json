@@ -1,333 +1,1333 @@
 {
   "id": "beginner-session-02",
-  "name": "🟢 Session 2 — Quiz : Comment l'IA apprend-elle ?",
+  "name": "Le jeu du prof et de l'élève 🎲 · Session 2",
   "description": "Applied AI — niveau débutant · session-02",
-  "createdAt": 1788791029590,
-  "updatedAt": 1788791029590,
+  "createdAt": 1788792112656,
+  "updatedAt": 1788792112656,
   "languageDirective": "fr-FR",
   "scenes": [
     {
       "id": "beginner-session-02-slide-1",
       "stageId": "beginner-session-02",
-      "title": "Slide 1 — Titre",
+      "title": "Le jeu du prof et de l'élève 🎲 · Session 2",
       "order": 0,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-1",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-1-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le jeu du prof et de l'élève 🎲 · Session 2</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-1-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li># Comment l'IA apprend-elle ? 🧠</li><li>### Applied AI · Session 2 · Niveau Débutant 🟢</li><li>Yann Isola</li><li>&gt; Aujourd'hui, on ouvre le capot.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-2",
       "stageId": "beginner-session-02",
-      "title": "Slide 2 — La dernière fois…",
+      "title": "La dernière fois…",
       "order": 1,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-2",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-2-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>La dernière fois…</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-2-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Session 1 : c'est quoi, une IA ?</li><li>Réponse en une phrase : un programme qui apprend à partir d'exemples, au lieu de suivre uniquement des règles écrites à la main.</li><li>Question du jour : d'accord, mais elle apprend COMMENT ?</li><li>Note animateur : faire répondre la salle avant d'afficher la définition.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-3",
       "stageId": "beginner-session-02",
-      "title": "Slide 3 — Le jeu du prof et de l'élève 🎲",
+      "title": "Le jeu du prof et de l'élève 🎲",
       "order": 2,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-3",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-3-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le jeu du prof et de l'élève 🎲</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-3-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Un volontaire devient \"l'IA\"</li><li>On lui montre des objets avec la bonne catégorie : « Ballon → A. Livre → B… »</li><li>Puis un objet nouveau, sans la réponse : « Assiette → ? »</li><li>&gt; S'il trouve : il a généralisé. Personne ne lui a donné la règle !</li><li>Note : jouer VRAIMENT le jeu (10 min). C'est la meilleure accroche de la session.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-4",
       "stageId": "beginner-session-02",
-      "title": "Slide 4 — Il y a 3 grandes façons d'apprendre",
+      "title": "Il y a 3 grandes façons d'apprendre",
       "order": 3,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-4",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-4-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Il y a 3 grandes façons d'apprendre</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-4-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>👩‍🏫 Supervisé — le prof qui corrige des copies</li><li>🍬 Non supervisé — trier des bonbons sans consigne</li><li>🎮 Renforcement — apprendre un jeu vidéo</li><li>&gt; Trois façons, trois analogies. À la fin de la séance, vous les connaîtrez par cœur… enfin non : vous les aurez comprises. 😏</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-5",
       "stageId": "beginner-session-02",
-      "title": "Slide 5 — L'apprentissage supervisé 👩‍🏫",
+      "title": "L'apprentissage supervisé 👩‍🏫",
       "order": 4,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-5",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-5-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L'apprentissage supervisé 👩‍🏫</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-5-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>On donne : des exemples + les bonnes réponses (les \"étiquettes\")</li><li>L'IA propose une réponse → on compare à la bonne → elle se corrige</li><li>Comme un élève : exercice → correction du prof → ajustement</li><li>Répété des millions de fois</li><li>Exemples : photos \"chat\"/\"chien\" · e-mails \"spam\"/\"pas spam\" · prix des appartements</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-6",
       "stageId": "beginner-session-02",
-      "title": "Slide 6 — Le vocabulaire du supervisé (3 mots, pas plus)",
+      "title": "Le vocabulaire du supervisé (3 mots, pas plus)",
       "order": 5,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-6",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-6-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le vocabulaire du supervisé (3 mots, pas plus)</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-6-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>| Mot | C'est-à-dire… |</li><li>|---|---|</li><li>| Entrée (input) | Ce qu'on donne à l'IA (photo, texte…) |</li><li>| Étiquette (label) | La bonne réponse (\"chat\", \"spam\"…) |</li><li>| Erreur | L'écart entre sa réponse et la bonne |</li><li>&gt; Apprendre = réduire l'erreur, exemple après exemple.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-7",
       "stageId": "beginner-session-02",
-      "title": "Slide 7 — L'apprentissage non supervisé 🍬",
+      "title": "L'apprentissage non supervisé 🍬",
       "order": 6,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-7",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-7-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L'apprentissage non supervisé 🍬</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-7-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>On donne : des exemples… et c'est tout. Zéro réponse.</li><li>On vous verse un sac de bonbons : « Triez. »</li><li>Vous regroupez par couleur, forme, taille… vous inventez les catégories</li><li>L'IA fait pareil : elle découvre des groupes et des ressemblances cachées</li><li>Exemples : familles de clients · playlists automatiques · détection de comportements \"bizarres\" (fraude)</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-8",
       "stageId": "beginner-session-02",
-      "title": "Slide 8 — L'apprentissage par renforcement 🎮",
+      "title": "L'apprentissage par renforcement 🎮",
       "order": 7,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-8",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-8-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L'apprentissage par renforcement 🎮</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-8-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>On donne : un terrain de jeu + des points</li><li>Bonne action → récompense 🟢 · Mauvaise action → punition 🔴</li><li>Essai → résultat → ajustement → on recommence (des millions de fois)</li><li>Comme votre première partie d'un jeu vidéo : vous tombez, vous recommencez, vous progressez</li><li>Exemples : AlphaGo (champion du monde de go battu en 2016) · robots qui apprennent à marcher · voitures autonomes en simulateur</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-9",
       "stageId": "beginner-session-02",
-      "title": "Slide 9 — Récap' : les 3 modes en un tableau",
+      "title": "Récap' : les 3 modes en un tableau",
       "order": 8,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-9",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-9-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Récap' : les 3 modes en un tableau</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-9-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>| Mode | On lui donne… | Elle apprend… | Analogie |</li><li>|---|---|---|---|</li><li>| 👩‍🏫 Supervisé | Exemples + réponses | À prédire | Le prof qui corrige |</li><li>| 🍬 Non supervisé | Exemples seuls | À regrouper | Trier des bonbons |</li><li>| 🎮 Renforcement | Jeu + points | Une stratégie | Le jeu vidéo |</li><li>&gt; ⚠ Et ChatGPT ? Un mélange des modes — les recettes exactes évoluent vite.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-10",
       "stageId": "beginner-session-02",
-      "title": "Slide 10 — Les données : le carburant de l'IA ⛽",
+      "title": "Les données : le carburant de l'IA ⛽",
       "order": 9,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-10",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-10-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Les données : le carburant de l'IA ⛽</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-10-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Pas de données → pas d'IA. Tout son \"savoir\" vient de ses exemples.</li><li>Plus de données = souvent meilleur apprentissage (1000 exercices &gt; 10 exercices)</li><li>MAIS… ce n'est pas juste une question de quantité →</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-11",
       "stageId": "beginner-session-02",
-      "title": "Slide 11 — … pas n'importe quelles données ! ⚠️",
+      "title": "… pas n'importe quelles données ! ⚠️",
       "order": 10,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-11",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-11-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>… pas n'importe quelles données ! ⚠️</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-11-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>3 pièges :</li><li>Données fausses → IA fausse (prof qui corrige avec un corrigé faux)</li><li>Données pas variées → IA à œillères (que des labradors → chihuahua non reconnu)</li><li>Données biaisées → IA injuste (IA de recrutement défavorisant les femmes, entraînée sur des historiques déséquilibrés — cas réel)</li><li>&gt; « Garbage in, garbage out » : déchets en entrée, déchets en sortie.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-12",
       "stageId": "beginner-session-02",
-      "title": "Slide 12 — Entraînement vs utilisation 🏋️⚡",
+      "title": "Entraînement vs utilisation 🏋️⚡",
       "order": 11,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-12",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-12-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Entraînement vs utilisation 🏋️⚡</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-12-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>| | 🏋️ Entraînement | ⚡ Utilisation (inférence) |</li><li>|---|---|---|</li><li>| Quoi ? | L'IA apprend | L'IA répond |</li><li>| Durée | Semaines / mois | &lt; 1 seconde |</li><li>| Coût | ⚠ Très cher (millions) | Minime par requête |</li><li>| Fréquence | Une fois | Des milliards de fois/jour |</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-13",
       "stageId": "beginner-session-02",
-      "title": "Slide 13 — L'analogie du médecin 🩺",
+      "title": "L'analogie du médecin 🩺",
       "order": 12,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-13",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-13-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L'analogie du médecin 🩺</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-13-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Former un médecin : 10 ans, très coûteux → l'entraînement</li><li>Consulter un médecin : 20 minutes → l'inférence</li><li>On ne re-forme pas le médecin à chaque patient !</li><li>&gt; Quand vous parlez à ChatGPT, il n'apprend pas : il utilise ce qu'il sait déjà. Son \"cerveau\" est figé depuis l'entraînement.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-14",
       "stageId": "beginner-session-02",
-      "title": "Slide 14 — Le neurone artificiel : un petit calculateur 🔬",
+      "title": "Le neurone artificiel : un petit calculateur 🔬",
       "order": 13,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-14",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-14-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le neurone artificiel : un petit calculateur 🔬</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-14-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>⚠️ Inspiré du cerveau — pas une copie (un vrai neurone est infiniment plus complexe)</li><li>Un neurone artificiel fait 3 choses :</li><li>Reçoit des signaux (des nombres)</li><li>Les pèse : certains comptent beaucoup, d'autres peu → les poids</li><li>Décide : si le total dépasse un seuil → il \"s'allume\" et transmet</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-15",
       "stageId": "beginner-session-02",
-      "title": "Slide 15 — L'analogie du videur 🚪",
+      "title": "L'analogie du videur 🚪",
       "order": 14,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-15",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-15-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L'analogie du videur 🚪</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-15-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Le videur de la boîte de nuit :</li><li>reçoit plusieurs infos (âge, tenue, attitude…)</li><li>donne plus ou moins d'importance à chacune → les poids</li><li>décide : entre / n'entre pas → le signal de sortie</li><li>&gt; Un neurone artificiel = un videur mathématique. Un réseau = des milliers de videurs qui se passent le mot.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-16",
       "stageId": "beginner-session-02",
-      "title": "Slide 16 — Le réseau : des couches de calculateurs 🕸️",
+      "title": "Le réseau : des couches de calculateurs 🕸️",
       "order": 15,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-16",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-16-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le réseau : des couches de calculateurs 🕸️</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-16-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Couche d'entrée : les données brutes (ex. : pixels d'une image)</li><li>Couches cachées : détectent des choses de plus en plus complexes</li><li>(traits → formes → oreilles, moustaches → « chat ! »)</li><li>Couche de sortie : la réponse</li><li>&gt; ⚠ Les grandes IA : l'équivalent de centaines de milliards de poids — chiffres périmés chaque année.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-17",
       "stageId": "beginner-session-02",
-      "title": "Slide 17 — 🖥️ DÉMO : le visualiseur de réseau",
+      "title": "🖥️ DÉMO : le visualiseur de réseau",
       "order": 16,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-17",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-17-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>🖥️ DÉMO : le visualiseur de réseau</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-17-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Page interactive, onglet « Réseau de neurones »</li><li>Regardez les signaux traverser les couches</li><li>Bougez les curseurs de poids → la sortie change !</li><li>Bouton \"Entraînement auto\" : les poids se règlent tout seuls</li><li>&gt; Apprendre = régler ces curseurs automatiquement. Sauf qu'il y en a des milliards.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-18",
       "stageId": "beginner-session-02",
-      "title": "Slide 18 — Le secret de l'apprentissage, en une phrase",
+      "title": "Le secret de l'apprentissage, en une phrase",
       "order": 17,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-18",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-18-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le secret de l'apprentissage, en une phrase</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-18-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li># Apprendre = ajuster les poids pour réduire l'erreur. 🎯</li><li>L'IA se trompe → elle décale légèrement chaque poids dans le bon sens</li><li>Des millions de micro-ajustements plus tard : elle est devenue forte</li><li>C'est TOUT. Pas de magie. Des réglages.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-19",
       "stageId": "beginner-session-02",
-      "title": "Slide 19 — L'overfitting : l'élève qui apprend par cœur 🧠📄",
+      "title": "L'overfitting : l'élève qui apprend par cœur 🧠📄",
       "order": 18,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-19",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-19-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L'overfitting : l'élève qui apprend par cœur 🧠📄</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-19-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Deux élèves, même livre de 50 exercices corrigés :</li><li>Élève A : comprend les méthodes → réussit le contrôle (exercices nouveaux) ✅</li><li>Élève B : mémorise les 50 réponses → échoue totalement ❌</li><li>&gt; L'élève B, c'est l'overfitting (surapprentissage) : brillant sur le connu, nul sur le nouveau. Or une IA ne sert QUE sur du nouveau !</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-20",
       "stageId": "beginner-session-02",
-      "title": "Slide 20 — Comment détecter l'apprentissage par cœur ?",
+      "title": "Comment détecter l'apprentissage par cœur ?",
       "order": 19,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-20",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-20-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Comment détecter l'apprentissage par cœur ?</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-20-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>On garde des exercices secrets : les données de test</li><li>L'IA ne les voit JAMAIS pendant l'entraînement</li><li>Score entraînement 99,9 % mais score test 60 % ? → par cœur détecté ! 🚨</li><li>🖥️ DÉMO — onglet « Overfitting » : regardez les deux courbes diverger — le moment exact où l'IA se met à réciter.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-21",
       "stageId": "beginner-session-02",
-      "title": "Slide 21 — 🖐️ À vous : entraînez votre propre IA !",
+      "title": "🖐️ À vous : entraînez votre propre IA !",
       "order": 20,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-21",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-21-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>🖐️ À vous : entraînez votre propre IA !</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-21-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Option A — Teachable Machine (⚠ outil Google gratuit, interface évolutive)</li><li>Deux classes : ✋ main ouverte / ✊ poing</li><li>~30 photos par classe en variant les angles</li><li>« Entraîner » (30 s) → testez en direct !</li><li>Le twist : testez avec l'autre main… ça rate ? Pourquoi ? 😏</li><li>Option B (hors ligne) — onglet « Simulateur supervisé » de la page interactive.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-22",
       "stageId": "beginner-session-02",
-      "title": "Slide 22 — Débriefing de l'atelier 💬",
+      "title": "Débriefing de l'atelier 💬",
       "order": 21,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-22",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-22-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Débriefing de l'atelier 💬</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-22-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Qu'est-ce qui a rendu votre modèle bon ? mauvais ?</li><li>Réponses attendues : nombre d'exemples · diversité · qualité</li><li>Vous venez de vivre en 10 minutes ce que vivent les ingénieurs IA pendant des mois</li><li>&gt; Toute la théorie de la séance vient de se vérifier sous vos yeux.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-23",
       "stageId": "beginner-session-02",
-      "title": "Slide 23 — Les 6 idées à retenir 📌",
+      "title": "Les 6 idées à retenir 📌",
       "order": 22,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-23",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-23-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Les 6 idées à retenir 📌</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-23-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>L'IA apprend à partir d'exemples</li><li>3 modes : prof 👩‍🏫 · bonbons 🍬 · jeu vidéo 🎮</li><li>Données = carburant : quantité, qualité, diversité</li><li>Entraîner = long et cher · Utiliser = rapide</li><li>Réseau = couches de calculateurs · apprendre = régler les poids</li><li>Overfitting = par cœur ≠ comprendre · le test sur du jamais-vu est le juge</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-24",
       "stageId": "beginner-session-02",
-      "title": "Slide 24 — Quiz ! 🏆",
+      "title": "Quiz ! 🏆",
       "order": 23,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-24",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-24-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Quiz ! 🏆</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-24-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>10 questions, en équipes, à main levée</li><li>&gt; Celui qui a tout compris sans apprendre par cœur… a parfaitement généralisé. 😉</li><li>Note animateur : quiz/quiz.md — corrigé commenté inclus.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
     {
       "id": "beginner-session-02-slide-25",
       "stageId": "beginner-session-02",
-      "title": "Slide 25 — La prochaine fois… 🎬",
+      "title": "La prochaine fois… 🎬",
       "order": 24,
       "content": {
         "type": "slide",
         "slide": {
           "id": "beginner-session-02-sl-25",
-          "elements": []
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-02-sl-25-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>La prochaine fois… 🎬</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-02-sl-25-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li># L'IA générative ✨</li><li>Comment une machine peut-elle écrire, dessiner, composer ?</li><li>ChatGPT, générateurs d'images… que se passe-t-il vraiment sous le capot ?</li><li>Session 3 — à ne pas manquer.</li><li>Applied AI · Yann Isola · 🟢 Débutant</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ]
         }
       }
     },
