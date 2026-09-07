@@ -1,0 +1,253 @@
+{
+  "id": "beginner-session-11",
+  "name": "Quiz avec réponses — Comment un modèle apprend à partir d’exemples",
+  "description": "Applied AI — niveau débutant · session-11",
+  "createdAt": 1788791029594,
+  "updatedAt": 1788791029594,
+  "languageDirective": "fr-FR",
+  "scenes": [
+    {
+      "id": "beginner-session-11-quiz",
+      "stageId": "beginner-session-11",
+      "title": "Quiz et corrigé",
+      "order": 0,
+      "content": {
+        "type": "quiz",
+        "questions": [
+          {
+            "id": "beginner-session-11-q-1",
+            "type": "single",
+            "question": "Résolvez la variante du cas guidé : Remplacez l’entrée 2 par 2,4 en gardant le poids 0,4 et la cible 1. Prédisez si l’erreur augmente ou diminue, puis recalculez prédiction et erreur avant toute mise à jour.",
+            "options": [
+              {
+                "value": "A",
+                "label": "La prédiction devient 0,4×2,4=0,96 et l’erreur cible−prédiction passe de 0,20 à 0,04. L’ajustement garde la même direction, mais son amplitude doit diminuer car le modèle est déjà plus proche de la cible."
+              },
+              {
+                "value": "B",
+                "label": "Avec poids 0,4, entrée 2 et cible 1 : prédiction 0,8, erreur 0,2. Avec un taux de 0,1, le poids augmente légèrement. Le laboratoire montre que la nouvelle prédiction se rapproche de 1."
+              },
+              {
+                "value": "C",
+                "label": "Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs."
+              },
+              {
+                "value": "D",
+                "label": "Le modèle applique son réglage actuel, quel qu’il soit : p = w × x. Avec w = 0,4 et x = 2, il propose p = 0,8. Ce 0,8 n’est ni bon ni mauvais en soi : c’est la matière première de la comparaison avec la cible 1."
+              }
+            ],
+            "answer": [
+              "A"
+            ],
+            "analysis": "La prédiction devient 0,4×2,4=0,96 et l’erreur cible−prédiction passe de 0,20 à 0,04. L’ajustement garde la même direction, mais son amplitude doit diminuer car le modèle est déjà plus proche de la cible. La bonne réponse exécute la modification demandée et donne un résultat contrôlable; les autres textes ne ferment pas ce calcul ou cette trace.",
+            "hasAnswer": true,
+            "points": 1
+          },
+          {
+            "id": "beginner-session-11-q-2",
+            "type": "single",
+            "question": "Quel ordre causal relie correctement les trois premières étapes de « Comment un modèle apprend à partir d’exemples » ?",
+            "options": [
+              {
+                "value": "A",
+                "label": "Mesurer l’erreur → La prédiction → Un exemple et une cible"
+              },
+              {
+                "value": "B",
+                "label": "Un exemple et une cible → La prédiction → Mesurer l’erreur"
+              },
+              {
+                "value": "C",
+                "label": "La prédiction → Un exemple et une cible → Mesurer l’erreur"
+              },
+              {
+                "value": "D",
+                "label": "Un exemple et une cible → Mesurer l’erreur → La prédiction"
+              }
+            ],
+            "answer": [
+              "B"
+            ],
+            "analysis": "Un exemple et une cible → La prédiction → Mesurer l’erreur La chaîne suit la progression enseignée; inverser les étapes fait utiliser une représentation ou un état avant sa production.",
+            "hasAnswer": true,
+            "points": 1
+          },
+          {
+            "id": "beginner-session-11-q-3",
+            "type": "single",
+            "question": "Si « Mesurer l’erreur » est retiré, quelle méthode de diagnostic est défendable ?",
+            "options": [
+              {
+                "value": "A",
+                "label": "Changer aussi les données pour amplifier la différence."
+              },
+              {
+                "value": "B",
+                "label": "Observer uniquement la dernière sortie et inventer la cause."
+              },
+              {
+                "value": "C",
+                "label": "Conserver la même entrée, prédire la première sortie dépendante de « Mesurer l’erreur », puis comparer la trace avant/après."
+              },
+              {
+                "value": "D",
+                "label": "Conclure que le système entier échoue avant toute mesure."
+              }
+            ],
+            "answer": [
+              "C"
+            ],
+            "analysis": "Conserver la même entrée, prédire la première sortie dépendante de « Mesurer l’erreur », puis comparer la trace avant/après. Une seule intervention et une prédiction préalable permettent d’attribuer l’écart au mécanisme retiré.",
+            "hasAnswer": true,
+            "points": 1
+          },
+          {
+            "id": "beginner-session-11-q-4",
+            "type": "single",
+            "question": "Quel verdict respecte la frontière de validité de cette session ?",
+            "options": [
+              {
+                "value": "A",
+                "label": "Le mécanisme garantit exactitude, vitesse et stabilité pour toute charge."
+              },
+              {
+                "value": "B",
+                "label": "Un exemple réussi prouve la supériorité de l’architecture complète."
+              },
+              {
+                "value": "C",
+                "label": "Le nom du mécanisme suffit pour choisir la production."
+              },
+              {
+                "value": "D",
+                "label": "Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs."
+              }
+            ],
+            "answer": [
+              "D"
+            ],
+            "analysis": "Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs. La réponse correcte borne la conclusion; les autres transforment une relation locale en garantie globale.",
+            "hasAnswer": true,
+            "points": 1
+          },
+          {
+            "id": "beginner-session-11-q-5",
+            "type": "single",
+            "question": "Quelle preuve répond le mieux au statut annoncé pour « Comment un modèle apprend à partir d’exemples » ?",
+            "options": [
+              {
+                "value": "A",
+                "label": "Mécanismes établis ; les simplifications numériques sont pédagogiques."
+              },
+              {
+                "value": "B",
+                "label": "La route charge sans erreur."
+              },
+              {
+                "value": "C",
+                "label": "Tous les apprenants ont ouvert le fichier."
+              },
+              {
+                "value": "D",
+                "label": "Le même résultat est supposé sur tout matériel."
+              }
+            ],
+            "answer": [
+              "A"
+            ],
+            "analysis": "Mécanismes établis ; les simplifications numériques sont pédagogiques. Une preuve produit ou mécanisme doit rester attribuée et mesurée; disponibilité et complétion ne prouvent pas la valeur.",
+            "hasAnswer": true,
+            "points": 1
+          },
+          {
+            "id": "beginner-session-11-q-6",
+            "type": "single",
+            "question": "Quand faut-il préférer une référence plus simple à « Répéter sur beaucoup d’exemples » ?",
+            "options": [
+              {
+                "value": "A",
+                "label": "Jamais : le mécanisme le plus récent gagne par défaut."
+              },
+              {
+                "value": "B",
+                "label": "Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité."
+              },
+              {
+                "value": "C",
+                "label": "Dès qu’une seule métrique mémoire baisse, quelle que soit la qualité."
+              },
+              {
+                "value": "D",
+                "label": "Dès que le diagramme contient moins de composants."
+              }
+            ],
+            "answer": [
+              "B"
+            ],
+            "analysis": "Quand un test contrôlé montre une qualité équivalente avec moins de mémoire, de latence ou de complexité. Le choix dépend d’un compromis mesuré sur la charge réelle, pas de la nouveauté ni d’une métrique isolée.",
+            "hasAnswer": true,
+            "points": 1
+          },
+          {
+            "id": "beginner-session-11-q-7",
+            "type": "single",
+            "question": "Un apprenant obtient le bon résultat mais ne peut pas expliquer « La prédiction ». Quelle reprise est la plus utile ?",
+            "options": [
+              {
+                "value": "A",
+                "label": "Valider la réponse puisque le nombre final est correct."
+              },
+              {
+                "value": "B",
+                "label": "Donner le résultat final une seconde fois."
+              },
+              {
+                "value": "C",
+                "label": "Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin."
+              },
+              {
+                "value": "D",
+                "label": "Changer plusieurs variables et demander une intuition."
+              }
+            ],
+            "answer": [
+              "C"
+            ],
+            "analysis": "Reconstruire la première transformation manquante, annoter ses entrées et sorties, puis tester un cas voisin. La reprise cible la première rupture causale et exige ensuite un transfert, au lieu de récompenser un résultat deviné.",
+            "hasAnswer": true,
+            "points": 1
+          },
+          {
+            "id": "beginner-session-11-q-8",
+            "type": "single",
+            "question": "Quel livrable démontre réellement l’objectif « Exécuter une mise à jour numérique simple. » ?",
+            "options": [
+              {
+                "value": "A",
+                "label": "Une liste de termes sans relation causale."
+              },
+              {
+                "value": "B",
+                "label": "Une capture d’écran sans valeurs ni interprétation."
+              },
+              {
+                "value": "C",
+                "label": "Une affirmation confiante sans référence ni seuil."
+              },
+              {
+                "value": "D",
+                "label": "Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience."
+              }
+            ],
+            "answer": [
+              "D"
+            ],
+            "analysis": "Une trace avec données de départ, transformations, résultat observé, limite et prochaine expérience. Le livrable correct rend le raisonnement reproductible et le verdict révisable par une mesure future.",
+            "hasAnswer": true,
+            "points": 1
+          }
+        ]
+      }
+    }
+  ]
+}

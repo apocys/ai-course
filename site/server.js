@@ -110,6 +110,7 @@ function createServer() {
     if (pathname.startsWith('/fr/')) { sendFrenchMaterial(res, pathname.slice(4)); return; }
     if (pathname.startsWith('/systems/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (pathname.startsWith('/interactives/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
+    if (pathname.startsWith('/maic/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (pathname.startsWith('/core/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (pathname.startsWith('/assets/')) { sendFile(res, COURSE_ROOT, pathname.slice(1)); return; }
     if (/^\/(beginner|intermediate|advanced)\//.test(pathname)) { sendFrenchMaterial(res, pathname.slice(1)); return; }

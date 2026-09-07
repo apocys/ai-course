@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "node scripts/generate-curriculum-expansion.js && node scripts/rebuild-curriculum-quality.js && node build-course-index.js && node build-learning-systems.js",
+    "build": "node scripts/generate-curriculum-expansion.js && node scripts/rebuild-curriculum-quality.js && node build-course-index.js && node build-learning-systems.js && node build-maic-export.js",
     "test": "node --test tests/*.test.js",
     "verify": "npm test && npm run build && npm run audit",
     "audit": "node scripts/audit-course.js && node tests/curriculum-product-quality.test.js && npm run audit:substance",
@@ -25,6 +25,7 @@
     "@marp-team/marp-cli": "^4.4.0"
   },
   "devDependencies": {
+    "@openmaic/dsl": "^0.11.1",
     "acorn": "^8.15.0",
     "acorn-walk": "^8.3.4",
     "google-translate-api-x": "^10.7.3",
