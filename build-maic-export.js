@@ -168,8 +168,15 @@ function parseSlides(mdPath) {
   const slides = [];
   let current = null;
 
+  // Decks are not consistent: some break slides on "##", others on "#".
+  // Assuming "##" silently exported 13 sessions as zero slides. Pick whichever
+  // level this deck actually uses to separate slides.
+  const h1 = (src.match(/^#\s+/gm) || []).length;
+  const h2 = (src.match(/^##\s+/gm) || []).length;
+  const marker = h2 >= h1 ? /^##\s+(.+)$/ : /^#\s+(.+)$/;
+
   for (const raw of lines) {
-    const heading = raw.match(/^##\s+(.+)$/);
+    const heading = raw.match(marker);
     if (heading) {
       if (current) slides.push(current);
       // "Slide 4 — La définition" is authoring bookkeeping. A teacher agent

@@ -2,15 +2,1635 @@
   "id": "beginner-session-11",
   "name": "Comment un modèle apprend à partir d’exemples",
   "description": "Applied AI — niveau débutant · session-11",
-  "createdAt": 1788796009821,
-  "updatedAt": 1788796009821,
+  "createdAt": 1788796240556,
+  "updatedAt": 1788796240556,
   "languageDirective": "fr-FR",
   "scenes": [
+    {
+      "id": "beginner-session-11-slide-1",
+      "stageId": "beginner-session-11",
+      "title": "Comment un modèle apprend à partir d’exemples",
+      "order": 0,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-1",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-1-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Comment un modèle apprend à partir d’exemples</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-1-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Suivre une boucle d’apprentissage complète sans calcul avancé : exemple, prédiction, erreur, petit ajustement, répétition.</li><li>Applied AI · beginner · Session 11</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Poser le problème avant de nommer le mécanisme. Recueillir une prédiction initiale et la conserver pour le ticket de sortie."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-2",
+      "stageId": "beginner-session-11",
+      "title": "Carte du mécanisme",
+      "order": 1,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-2",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-2-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Carte du mécanisme</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-2-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>UN EXEMPLE LE MODÈLE</li><li>entrée x = 2 poids w = 0,4</li><li>cible y = 1</li><li>│ │</li><li>└────────────────┬────────────────┘</li><li>▼</li><li>┌────────────────┐</li><li>│ prédiction │ p = w × x = 0,8</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Faire relier chaque étape à la suivante par un verbe causal. Signaler toute flèche purement décorative."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-3",
+      "stageId": "beginner-session-11",
+      "title": "Le problème — Un exemple et une cible",
+      "order": 2,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-3",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-3-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le problème — Un exemple et une cible</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-3-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Vous voulez qu’un programme complète « le ciel est… ». Sans exemples, il faudrait écrire une règle par phrase possible : 10 000 phrases, 10 000 règles, et la 10 001ᵉ échoue quand même. Personne ne maintient un tel catalogue.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Lancer : « écrivez la règle qui complète n’importe quelle phrase française ». 60 secondes suffisent pour faire sentir l’impasse du catalogue ; garder une règle proposée pour la comparer au couple (x ; y) du beat suivant. Noter la prédiction initiale de la salle pour le ticket de sortie."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-4",
+      "stageId": "beginner-session-11",
+      "title": "L’idée — Un exemple et une cible",
+      "order": 3,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-4",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-4-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L’idée — Un exemple et une cible</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-4-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Un exemple remplace la règle par un signal : une entrée et la réponse attendue. Pour « le ciel est… », la cible « bleu » n’explique rien — elle donne un point de comparaison. Notre maquette n’en garde que les nombres : entrée x = 2, cible y = 1.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Faire écrire au tableau, côte à côte, « ce que je donne » et « ce que j’attends » pour trois exemples proposés par la salle. Ne pas commenter la qualité : l’objectif est qu’ils voient que la cible est une donnée, pas une instruction."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-5",
+      "stageId": "beginner-session-11",
+      "title": "Pourquoi / à quel prix — Un exemple et une cible",
+      "order": 4,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-5",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-5-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Pourquoi / à quel prix — Un exemple et une cible</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-5-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Cela marche parce qu’un signal de comparaison se collecte par millions, là où les règles se rédigent une à une. Le prix : la cible ne dit jamais pourquoi. Un exemple faux — « le ciel est… → vert » — serait appris avec la même docilité qu’un exemple juste.</li><li>Contrôle : La cible de « le ciel est… » est « bleu ». Proposez un deuxième exemple dont la cible serait différente, et dites ce que la comparaison des deux apprend au modèle qu’un seul exemple n’apprend pas.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Réponse visée : un exemple dont la cible diffère, p. ex. « le gazon est… → vert ». Comparer les deux apprend que la sortie dépend de l’entrée, pas d’un mot favori global. Erreur fréquente : changer la phrase mais garder « bleu », ce qui n’oppose rien. 2 minutes en binôme, une réponse fausse réparée au tableau."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-6",
+      "stageId": "beginner-session-11",
+      "title": "Le problème — La prédiction",
+      "order": 5,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-6",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-6-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le problème — La prédiction</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-6-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Comment corriger un modèle qui ne sait encore rien ? « Il devine mal » n’est pas mesurable. Sans une sortie chiffrée à comparer à la cible, il n’existe ni écart calculable, ni direction de progrès : la boucle ne peut même pas démarrer.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Question éclair : « que répond un modèle qui ne sait rien ? ». Réponse visée : n’importe quoi — mais un nombre. Beaucoup répondront « rien » : montrer qu’une sortie nulle est encore une sortie, et qu’on ne peut corriger que du chiffré. 2 minutes maximum."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-7",
+      "stageId": "beginner-session-11",
+      "title": "L’idée — La prédiction",
+      "order": 6,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-7",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-7-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L’idée — La prédiction</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-7-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Le modèle applique son réglage actuel, quel qu’il soit : p = w × x. Avec w = 0,4 et x = 2, il propose p = 0,8. Ce 0,8 n’est ni bon ni mauvais en soi : c’est la matière première de la comparaison avec la cible 1.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Faire calculer 0,4 × 2 avant d’annoncer le résultat, puis demander à main levée si 0,8 est « faux ». Récolter les hésitations : elles montrent qu’une prédiction imparfaite n’est pas une panne."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-8",
+      "stageId": "beginner-session-11",
+      "title": "Pourquoi / à quel prix — La prédiction",
+      "order": 7,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-8",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-8-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Pourquoi / à quel prix — La prédiction</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-8-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Pourquoi c’est suffisant : même une mauvaise prédiction chiffrée rend l’écart mesurable, donc corrigeable. Le prix : une prédiction n’engage à rien — 0,8 peut être presque juste pour un couple (x ; y) et absurde pour un autre. On ne juge jamais un modèle sur une seule sortie.</li><li>Contrôle : Avec w = 0,4 et x = 2, la prédiction vaut 0,8. Quelle valeur de w donnerait exactement la cible 1, et comment la trouvez-vous sans faire tourner la boucle ?</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Réponse : w = 0,5, en résolvant 1 = w × 2. Erreur fréquente : 0,4 + 0,2 = 0,6 — ajouter l’erreur au poids sans passer par le taux ni par x. Conclure : ici on sait résoudre ; avec des millions de poids on ne sait plus, et c’est précisément pour cela que la boucle existe."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-9",
+      "stageId": "beginner-session-11",
+      "title": "Le problème — Mesurer l’erreur",
+      "order": 8,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-9",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-9-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le problème — Mesurer l’erreur</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-9-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>« La prédiction est mauvaise » — mauvaise de combien, et dans quel sens ? Si vous ignorez si 0,8 est trop haut ou trop bas par rapport à 1, vous ne savez pas s’il faut augmenter ou diminuer w. Un jugement sans signe ne guide rien.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Faire voter à main levée : 0,8 est-il « trop haut » ou « trop bas » ? Le vote force chacun à chercher la cible avant la formule. Garder le décompte au tableau : les erreurs de signe votées ici reviennent au beat de la mise à jour."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-10",
+      "stageId": "beginner-session-11",
+      "title": "L’idée — Mesurer l’erreur",
+      "order": 9,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-10",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-10-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L’idée — Mesurer l’erreur</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-10-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>L’erreur transforme le jugement en nombre signé : e = 1 − 0,8 = +0,20, donc prédire plus haut. Une prédiction de 1,3 donnerait e = −0,30 : prédire plus bas. Le signe donne la direction, la valeur donne l’ampleur du geste.</li><li>error = target − prediction</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Demander le signe de l’erreur avant sa valeur. Faire tester une prédiction supérieure à la cible (1,3) pour que le signe négatif apparaisse en salle plutôt que dans la diapositive."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-11",
+      "stageId": "beginner-session-11",
+      "title": "Pourquoi / à quel prix — Mesurer l’erreur",
+      "order": 10,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-11",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-11-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Pourquoi / à quel prix — Mesurer l’erreur</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-11-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Pourquoi ça marche : un nombre signé est exactement ce que la mise à jour peut consommer. Le prix : e ne mesure qu’un exemple. Un modèle peut être parfait sur (2 ; 1) et faux partout ailleurs — c’est une boussole locale, pas un certificat général.</li><li>Contrôle : Ici e = 1 − 0,8 = 0,20. Que vaudrait e si la prédiction était 1,3 ? Donnez le signe et dites dans quel sens le poids doit alors bouger.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Réponse : e = 1 − 1,3 = −0,30 ; w doit descendre. Erreur fréquente : annoncer +0,30 en inversant cible − prédiction, donc pousser w vers le haut. Faire vérifier le signe sur la droite du support visuel avant de corriger quiconque."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-12",
+      "stageId": "beginner-session-11",
+      "title": "Support visuel — Mesurer l’erreur",
+      "order": 11,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-12",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-12-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Support visuel — Mesurer l’erreur</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-12-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>axe des prédictions</li><li>0 ─────────── 0,8 ───────────── 1 ───────────── 1,3 ─────▶</li><li>p cible p′</li><li>e = 1 − 0,8 = +0,20 → w doit monter</li><li>e = 1 − 1,3 = −0,30 → w doit descendre</li><li>règle : le signe de e pointe toujours vers la cible</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Faire placer une troisième prédiction (p. ex. 0,95) sur la droite et donner son erreur sans calcul écrit. La droite sert ensuite de juge de paix pour toutes les erreurs de signe de la séance."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-13",
+      "stageId": "beginner-session-11",
+      "title": "Le problème — Ajuster un paramètre",
+      "order": 12,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-13",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-13-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le problème — Ajuster un paramètre</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-13-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Vous savez qu’il faut prédire plus haut. De combien bouger w = 0,4 ? Sauter directement à la valeur parfaite sur-réagit à un exemple peut-être atypique ; ne rien bouger n’apprend rien. Il faut un pas dosé entre ces deux excès.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Demander une proposition chiffrée : « vous bougez w de combien ? ». Recueillir trois valeurs typiques (0,1 ; 0,5 ; « directement à la valeur parfaite ») et les afficher sans commenter — la table des taux les départagera dans deux slides."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-14",
+      "stageId": "beginner-session-11",
+      "title": "L’idée — Ajuster un paramètre",
+      "order": 13,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-14",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-14-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L’idée — Ajuster un paramètre</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-14-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>La mise à jour dose le pas avec le taux d’apprentissage : w ← 0,4 + 0,1 × 0,20 = 0,42. La nouvelle prédiction 0,84 se rapproche de la cible 1 sans l’atteindre : chaque exemple tire un peu le réglage, aucun ne le dicte.</li><li>new weight = old weight + learning rate × error</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Faire jouer la mise à jour trois fois à la main avec un taux de 0,1, puis relancer avec 3. Le contraste 0,42 / 1,00 doit être vécu au tableau ; ne pas donner la conclusion à l’avance."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-15",
+      "stageId": "beginner-session-11",
+      "title": "Pourquoi / à quel prix — Ajuster un paramètre",
+      "order": 14,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-15",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-15-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Pourquoi / à quel prix — Ajuster un paramètre</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-15-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Le prix du dosage se lit dans la table des taux : à 0,001 le progrès est invisible, à 3 l’erreur explose de 0,20 à 5,00. Le taux n’est pas un détail d’implémentation : c’est le compromis vitesse/stabilité, et c’est un humain qui le choisit.</li><li>Contrôle : Avec un taux de 0,1, w passe de 0,4 à 0,42. Refaites le calcul avec un taux de 3, puis la nouvelle prédiction. Le modèle s’est-il amélioré ou aggravé ?</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Réponse : w = 0,4 + 3 × 0,20 = 1,00, puis p = 2,00 et e = −1,00 : le modèle s’est aggravé. Erreur attendue : « plus grand = plus rapide ». Renvoyer à la table des taux : la ligne 3,0 diverge et la ligne 1,0 oscille déjà. 3 minutes, calcul individuel puis comparaison."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-16",
+      "stageId": "beginner-session-11",
+      "title": "Le problème — Répéter sur beaucoup d’exemples",
+      "order": 15,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-16",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-16-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le problème — Répéter sur beaucoup d’exemples</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-16-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Entraîné seulement sur (2 ; 1), le modèle converge vers w = 0,5 — parfait sur cet exemple. Arrive l’exemple B : x = 1, cible 0,7. Il voudrait w = 0,7. Aucun poids unique ne satisfait les deux : le spécialiste d’un exemple échoue sur le suivant.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Poser le piège avant la solution : « le modèle est parfait sur A ; que va-t-il faire sur B ? ». Laisser la salle prédire « il sera bon aussi » — c’est exactement l’idée fausse que ce beat démonte. Recueillir deux prédictions écrites."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-17",
+      "stageId": "beginner-session-11",
+      "title": "L’idée — Répéter sur beaucoup d’exemples",
+      "order": 16,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-17",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-17-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L’idée — Répéter sur beaucoup d’exemples</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-17-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>La pré-formation répète la boucle sur des millions d’exemples variés, servis par lots. Tiré tour à tour vers 0,5 et vers 0,7, w se stabilise vers un compromis (≈ 0,54) qui réduit l’erreur moyenne — aucun exemple n’est parfait, tous sont approchés.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Demander combien de pas il faudrait pour atteindre w = 0,5 avec un taux de 0,001. Laisser l’ordre de grandeur les surprendre : c’est la meilleure introduction à l’échelle des corpus de pré-formation."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-18",
+      "stageId": "beginner-session-11",
+      "title": "Pourquoi / à quel prix — Répéter sur beaucoup d’exemples",
+      "order": 17,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-18",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-18-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Pourquoi / à quel prix — Répéter sur beaucoup d’exemples</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-18-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Ce compromis est précisément ce qui se généralise : il capture le motif commun, pas un cas isolé. Le prix : la moyenne penche du côté du nombre. Si 99 % des exemples disent une chose et 1 % une autre, le poids final ignore presque la minorité — la composition du corpus décide.</li><li>Contrôle : Après convergence sur l’exemple A, w = 0,5. L’exemple B donne x = 1 et cible 0,7. Calculez prédiction et erreur avec ce poids « parfait » : que montre le résultat ?</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Réponse : p = 0,5 × 1 = 0,5 et e = 0,7 − 0,5 = +0,20 — le poids parfait sur A se trompe de 0,20 sur B ; aucun w unique n’annule les deux erreurs, d’où le compromis w ≈ 0,54. Erreur attendue : « il suffit de continuer la boucle sur A ». Rappel : ce compromis devient la perte moyenne d’un lot en session intermédiaire 11."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-19",
+      "stageId": "beginner-session-11",
+      "title": "Support visuel — Répéter sur beaucoup d’exemples",
+      "order": 18,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-19",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-19-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Support visuel — Répéter sur beaucoup d’exemples</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-19-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>exemple A (x = 2, y = 1) voudrait w = 0,5</li><li>exemple B (x = 1, y = 0,7) voudrait w = 0,7</li><li>tir de A tir de B</li><li>w = 0,5 ◀───────── w ≈ 0,54 ─────────▶ w = 0,7</li><li>│</li><li>erreur A ≈ 0,08 erreur B ≈ 0,16</li><li>aucune erreur nulle — mais les deux restent petites</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Vérifier au tableau : avec w = 0,54, A prédit 1,08 (écart 0,08) et B prédit 0,54 (écart 0,16). Demander pourquoi le compromis est plus près de 0,5 que de 0,7 — A pèse plus car son x est plus grand."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-20",
+      "stageId": "beginner-session-11",
+      "title": "Le problème — Entraînement ≠ conversation",
+      "order": 19,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-20",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-20-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Le problème — Entraînement ≠ conversation</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-20-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Vous corrigez l’assistant dans le chat, sa réponse suivante s’améliore… puis une conversation neuve répète la même erreur. S’il « apprend », pourquoi a-t-il oublié ? Confondre les deux régimes fait attendre du chat ce que seul l’entraînement peut faire.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Sonder l’expérience vécue : qui a déjà « corrigé » un assistant en chat ? Faire raconter la rechute dans une conversation neuve avant toute explication : l’anecdote vécue rend la distinction mémorable. Garder l’anecdote pour la démo en direct du beat suivant."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-21",
+      "stageId": "beginner-session-11",
+      "title": "L’idée — Entraînement ≠ conversation",
+      "order": 20,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-21",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-21-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>L’idée — Entraînement ≠ conversation</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-21-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Ce sont deux régimes distincts. Pendant l’entraînement, w change : 0,4 → 0,42. Pendant une conversation, w est figé ; seul le contenu de la fenêtre de contexte varie. Votre correction vit dans le contexte, pas dans les poids.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Faire l’expérience en direct : corriger l’assistant dans un chat, puis rouvrir une conversation vierge et reposer la même question. La rechute observée règle le débat mieux qu’une explication."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-22",
+      "stageId": "beginner-session-11",
+      "title": "Pourquoi / à quel prix — Entraînement ≠ conversation",
+      "order": 21,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-22",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-22-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Pourquoi / à quel prix — Entraînement ≠ conversation</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-22-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Image utile : le contexte est un post-it, les poids sont la gravure. Le post-it disparaît avec la fenêtre ; regraver exige un ré-entraînement coûteux et contrôlé. Ce gel est un choix de conception — il protège le modèle de chaque conversation — pas une panne.</li><li>Contrôle : Vous corrigez le modèle dans le chat et sa réponse suivante s’améliore. Le poids 0,42 a-t-il changé ? Si non, où vit la correction, et que se passe-t-il quand vous ouvrez une nouvelle conversation ?</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Réponse : non, w = 0,42 n’a pas bougé ; la correction vit dans la fenêtre de contexte et disparaît avec elle. Erreur fréquente : « il a appris de moi ». Si le matériel le permet, faire la démonstration en direct — chat corrigé, puis conversation neuve — avant de donner la réponse."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-23",
+      "stageId": "beginner-session-11",
+      "title": "Support visuel — Entraînement ≠ conversation",
+      "order": 22,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-23",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-23-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Support visuel — Entraînement ≠ conversation</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-23-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>ENTRAÎNEMENT (l’usine) CONVERSATION (le guichet)</li><li>┌──────────────────────┐ ┌──────────────────────┐</li><li>│ exemples en masse │ │ votre message │</li><li>│ w bouge : 0,4 → 0,42 │ │ w figé : 0,42 │</li><li>│ coût : GPU, semaines │ │ le contexte varie │</li><li>└──────────────────────┘ └──────────────────────┘</li><li>la correction du chat vit à droite : elle disparaît avec</li><li>la fenêtre ; la gravure de gauche, elle, reste</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Faire classer trois événements — « le modèle répond », « le modèle est ré-entraîné », « vous corrigez dans le chat » — dans la bonne colonne. Le troisième est le piège : il va à droite, pas à gauche."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-24",
+      "stageId": "beginner-session-11",
+      "title": "Cas guidé — trace complète",
+      "order": 23,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-24",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-24-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Cas guidé — trace complète</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-24-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Avec poids 0,4, entrée 2 et cible 1 : prédiction 0,8, erreur 0,2. Avec un taux de 0,1, le poids augmente légèrement. Le laboratoire montre que la nouvelle prédiction se rapproche de 1.</li><li>Données : x = 2, cible y = 1. Départ : w = 0,4, taux = 0,1</li><li>pas 1 p = 0,4 × 2 = 0,8 e = 1 − 0,8 = 0,20</li><li>w = 0,4 + 0,1 × 0,20 = 0,42</li><li>pas 2 p = 0,42 × 2 = 0,84 e = 1 − 0,84 = 0,16 ✅ l’erreur a baissé</li><li>w = 0,42 + 0,1 × 0,16 = 0,436</li><li>pas 3 p = 0,872 e = 0,128 ✅ on converge vers w = 0,5</li><li>MÊME EXEMPLE, TAUX = 3 (le pas est trop grand)</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Dérouler ligne par ligne. Une incohérence se localise à la première étape fautive, pas seulement sur la dernière ligne."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-25",
+      "stageId": "beginner-session-11",
+      "title": "Choisir le taux d’apprentissage sur cet exemple",
+      "order": 24,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-25",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-25-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Choisir le taux d’apprentissage sur cet exemple</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-25-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Taux — w après un pas (départ 0,4) — Ce que l’on observe</li><li>0,001 — 0,4002 — Progrès presque invisible : des milliers de pas nécessaires</li><li>0,1 — 0,42 — Baisse régulière de l’erreur : régime sain</li><li>1,0 — 0,60 — Saute au-delà de 0,5 puis revient : oscillation</li><li>3,0 — 1,00 — Divergence : l’erreur grandit à chaque pas</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Faire remplir la dernière ligne par les apprenants avant de la révéler : c’est le compromis qui décide en production."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-26",
+      "stageId": "beginner-session-11",
+      "title": "Laboratoire causal",
+      "order": 25,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-26",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-26-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Laboratoire causal</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-26-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Prédire → modifier une variable → exécuter → expliquer l’écart</li><li>/interactives/curriculum/training-step.html?lang=fr</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Conserver les valeurs initiales et finales. Interdire les changements simultanés qui rendent l’écart impossible à attribuer."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-27",
+      "stageId": "beginner-session-11",
+      "title": "Erreurs fréquentes",
+      "order": 26,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-27",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-27-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Erreurs fréquentes</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-27-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>« Le modèle mémorise la bonne réponse quand on la lui donne. »</li><li>La cible n’est jamais stockée : elle sert uniquement à produire le nombre e = 0,20, qui déplace w de 0,4 à 0,42. Aucune trace de « bleu » n’entre dans le modèle — seul un réglage bouge.</li><li>« Un pas plus grand fait apprendre plus vite. »</li><li>La trace le contredit : avec un taux de 3, w saute à 1,00 puis à −2,00 et l’erreur passe de 0,20 à 5,00. La vitesse utile s’arrête là où le pas dépasse la cible.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Pour chaque affirmation, faire produire le contre-exemple minimal par le groupe avant de donner la correction."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-28",
+      "stageId": "beginner-session-11",
+      "title": "Frontière, preuve et sources",
+      "order": 27,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-28",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-28-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Frontière, preuve et sources</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-28-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Cette boucle à un poids est une maquette pédagogique. Les vrais modèles ont de très nombreux paramètres, des gradients et des optimisateurs.</li><li>Statut de preuve : Mécanismes établis ; les simplifications numériques sont pédagogiques.</li><li>Rumelhart, Hinton &amp; Williams, “Learning representations by back-propagating errors”, Nature (1986).</li><li>Dossier source fourni par le propriétaire; les détails sur des produits nommés restent attribués à cette source jusqu’à vérification primaire.</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Séparer mécanisme vérifiable, choix d’implémentation rapporté et résultat expérimental. La précision de la preuve doit suivre celle de l’affirmation."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-29",
+      "stageId": "beginner-session-11",
+      "title": "Défi de transfert",
+      "order": 28,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-29",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-29-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Défi de transfert</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-29-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Reprenez la boucle avec l’exemple B (x = 1 ; cible 0,7) en partant de w = 0,42.</li><li>Prédisez le signe de e avant tout calcul.</li><li>Faites deux pas à taux 0,1 et notez w après chacun.</li><li>Décidez : quel taux garderiez-vous pour apprendre A et B ensemble, et quelle observation vous ferait revenir en arrière ?</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Réponses : e = +0,28 ; w passe à 0,448 puis 0,4732. Idée fausse attendue : « le modèle va atteindre 0,5 ET 0,7 » — faire constater que chaque pas sur B dégrade A (rappel du compromis w ≈ 0,54). Seuil de retour arrière raisonnable : l’erreur sur A dépasse 0,2. 8 à 10 minutes en binôme, calculatrice autorisée."
+        }
+      }
+    },
+    {
+      "id": "beginner-session-11-slide-30",
+      "stageId": "beginner-session-11",
+      "title": "Synthèse et ticket de sortie",
+      "order": 29,
+      "content": {
+        "type": "slide",
+        "canvas": {
+          "id": "beginner-session-11-sl-30",
+          "viewportSize": 1000,
+          "viewportRatio": 0.5625,
+          "theme": {
+            "backgroundColor": "#ffffff",
+            "themeColors": [
+              "#0f7a6c",
+              "#a45125",
+              "#17212d"
+            ],
+            "fontColor": "#17212d",
+            "fontName": "system-ui"
+          },
+          "elements": [
+            {
+              "id": "beginner-session-11-sl-30-title",
+              "type": "text",
+              "left": 60,
+              "top": 60,
+              "width": 880,
+              "height": 90,
+              "rotate": 0,
+              "content": "<p><strong>Synthèse et ticket de sortie</strong></p>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#0f7a6c",
+              "textType": "title"
+            },
+            {
+              "id": "beginner-session-11-sl-30-body",
+              "type": "text",
+              "left": 60,
+              "top": 175,
+              "width": 880,
+              "height": 320,
+              "rotate": 0,
+              "content": "<ul><li>Un exemple et une cible</li><li>La prédiction</li><li>Mesurer l’erreur</li><li>Ajuster un paramètre</li><li>Répéter sur beaucoup d’exemples</li><li>Entraînement ≠ conversation</li><li>Ticket : mécanisme · trace · observation · frontière · preuve · prochaine expérience</li></ul>",
+              "defaultFontName": "system-ui",
+              "defaultColor": "#17212d",
+              "textType": "content",
+              "lineHeight": 1.5
+            }
+          ],
+          "script": "Notes formateur: Faire reconstruire la chaîne sans regarder les slides, puis remplir le ticket en six lignes maximum. Comparer à la prédiction initiale du premier slide et nommer ce qui a réellement changé."
+        }
+      }
+    },
     {
       "id": "beginner-session-11-quiz",
       "stageId": "beginner-session-11",
       "title": "Quiz et corrigé",
-      "order": 0,
+      "order": 30,
       "content": {
         "type": "quiz",
         "questions": [

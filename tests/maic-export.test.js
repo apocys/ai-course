@@ -135,6 +135,15 @@ test('slide scenes expose the canvas OpenMAIC actually reads', () => {
   assert.ok(checked > 100, `expected the beginner decks, only saw ${checked} slides`);
 });
 
+test('every beginner deck exports its slides', () => {
+  // The parser assumed "##" slide breaks; decks using "#" exported zero slides
+  // and the archive still validated. Each session has a real deck behind it.
+  for (const stage of stages()) {
+    const slides = stage.scenes.filter(s => s.content.type === 'slide').length;
+    assert.ok(slides >= 10, `${stage.id}: only ${slides} slides — deck likely unparsed`);
+  }
+});
+
 test('slide text is prose, not raw markdown', () => {
   // A "#" or "|---|" that survives conversion renders literally in the player.
   const syntax = [
