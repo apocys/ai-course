@@ -230,7 +230,7 @@ style: |
 | Santé · Jeux · Musique | | **Voix** et sons |
 | Voyage · Cuisine · Amis | | **Prédire** · **recommander** |
 
-*Exemple : Nature × Images → l'app qui identifie les champignons dangereux 🍄*
+*Exemple : Nature × Images → l'app qui identifie les oiseaux du jardin 🐦*
 
 > Le « générateur d'idées » de la page web fait le croisement pour vous !
 

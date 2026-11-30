@@ -224,7 +224,7 @@ Entrée ──▶ [1. Garde-fous d'entrée] ──▶ LLM ──▶ [2. Filtrage
 | 🟡 **Limité** | Transparence obligatoire | Chatbot qui doit se déclarer IA, deepfakes signalés |
 | 🟢 **Minimal** | Pas d'obligation spécifique | Anti-spam, correcteur |
 
-Sanctions maximales : de l'ordre de 35 M€ ou 7 % du CA mondial ⚠.
+Sanctions : pratiques interdites jusqu'à 35 M€ ou 7 % du CA mondial ; manquements haut risque jusqu'à 15 M€ ou 3 % ⚠.
 
 <!-- Notes formateur: prudence — vous n'êtes pas juriste, l'objectif est de savoir POSER les questions. Répétez le ⚠ oralement : calendrier et montants évoluent, vérifier au moment du projet. -->
 

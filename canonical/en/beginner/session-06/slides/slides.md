@@ -271,7 +271,7 @@ It often works very well... but **explaining each decision** is very difficult.
 # Laws: the European AI Act 📜 ⚠
 
 - 🇪🇺 Adopted in **2024** ⚠ — first major law in the world dedicated to AI
-- Gradual application over several years ⚠
+- High risk postponed: Dec 2027 (hiring, education), Aug 2028 (products) ⚠
 - The brilliant idea: classify AI by **risk level** 🔺
 
 **The European duo:**

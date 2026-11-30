@@ -410,7 +410,7 @@ function auditPerms(allow,deny,bashPatterns){
   else if(regime['Bash']==='allow'&&bashPatterns.length) pts.push(['ok','Bash restreint par liste blanche de motifs \u2014 le bon r\u00e9flexe']);
   if(regime['WebFetch']==='allow') pts.push(['warn','WebFetch en allow : contenu web non fiable = vecteur d\u2019injection de prompt + exfiltration possible']);
   const writers=['Write','Edit','MultiEdit'].filter(w=>regime[w]==='allow');
-  if(writers.length) pts.push(['warn','\u00c9criture auto-accept\u00e9e ('+writers.join(', ')+') : l\u00e9gitime seulement si la t\u00e2che l\u2019exige \u2014 pensez au hook PreToolCall pour limiter les chemins']);
+  if(writers.length) pts.push(['warn','\u00c9criture auto-accept\u00e9e ('+writers.join(', ')+') : l\u00e9gitime seulement si la t\u00e2che l\u2019exige \u2014 pensez au hook PreToolUse pour limiter les chemins']);
   if(regime['mcp__*']==='allow') pts.push(['warn','mcp__* en allow global : auditez chaque serveur MCP comme une d\u00e9pendance de s\u00e9curit\u00e9']);
   const asks=tools.filter(t=>regime[t.n]==='ask').length;
   if(asks>0) pts.push(['warn',asks+' outil(s) en \u00ab Ask \u00bb : OK en interactif, mais en mode HEADLESS ces outils seront simplement REFUS\u00c9S (personne ne confirme)']);

@@ -94,7 +94,7 @@ Une IA multimodale peut **comprendre et créer** :
 | La vue 👁 | Vision par ordinateur | Déverrouillage facial |
 | L'ouïe 👂 | Reconnaissance vocale | « Dis Siri… » |
 | La parole 🗣 | Synthèse vocale | Le GPS qui parle |
-| Le dessin ✍ | Génération d'images | DALL-E, Midjourney ⚠ |
+| Le dessin ✍ | Génération d'images | ChatGPT Images, Midjourney ⚠ |
 
 ⚠ **Nuance :** l'IA ne « voit » pas comme nous.
 Elle transforme tout en **nombres** et y cherche des motifs. Pas de conscience — du calcul.
@@ -178,7 +178,7 @@ C'est pour ça que l'humain garde le contrôle sur les décisions importantes.
 Vous écrivez une **description** (un *prompt*) → l'IA crée l'image.
 
 **Les grands noms** ⚠ *(ça évolue vite !)* :
-- **DALL-E** (OpenAI) — intégré à ChatGPT
+- **ChatGPT Images** (OpenAI) — remplace DALL-E depuis 2026
 - **Midjourney** — le rendu artistique
 - **Stable Diffusion** — open source (code ouvert)
 
@@ -239,7 +239,7 @@ L'IA a appris sur des **milliers d'heures de parole**.
 **Musique — Suno, Udio…** ⚠
 Une description → une chanson complète : paroles, voix, instruments 🤯
 
-**Vidéo — Sora, Veo, Runway…** ⚠
+**Vidéo — Veo, Runway (OpenAI a fermé Sora en 2026)…** ⚠
 Un texte → une courte vidéo réaliste.
 Encore imparfait : physique bizarre, objets qui apparaissent/disparaissent…
 

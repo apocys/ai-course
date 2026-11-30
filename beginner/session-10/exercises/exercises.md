@@ -38,7 +38,7 @@
 | Planète / écologie | Recommander / personnaliser |
 | Jeux / loisirs | Traduire / résumer |
 
-*Exemple de croisement : Nature × Reconnaître des images → une app qui identifie les champignons dangereux en photo.* 🍄
+*Exemple de croisement : Nature × Reconnaître des images → une app qui identifie les oiseaux en photo.* 🐦
 
 ### Étape 2 — Choisir UNE idée (5 min)
 

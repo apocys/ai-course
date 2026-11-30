@@ -32,7 +32,7 @@
 
 1. Structurer un **CLAUDE.md** qui change tout
 2. Verrouiller les **permissions** outil par outil (`settings.json`)
-3. Concevoir des **hooks** (PreToolCall, PostToolCall, Notification, Stop)
+3. Concevoir des **hooks** (PreToolUse, PostToolUse, Notification, Stop)
 4. Intégrer Claude Code **headless** dans un pipeline CI/CD
 5. Maîtriser **coûts** et sessions longues (`/cost`, `/compact`, caching)
 
@@ -263,23 +263,23 @@ un commentaire de code ou une page web piégés peuvent contenir des instruction
 
 | Événement | Quand | Peut bloquer ? | Exemple |
 |---|---|---|---|
-| `PreToolCall` | Avant chaque appel d'outil | ✅ **Oui** | Refuser `psql` vers la prod |
-| `PostToolCall` | Après chaque appel | ❌ Non | Reformater après chaque `Edit` |
+| `PreToolUse` | Avant chaque appel d'outil | ✅ **Oui** | Refuser `psql` vers la prod |
+| `PostToolUse` | Après chaque appel | ❌ Non | Reformater après chaque `Edit` |
 | `Notification` | Besoin d'attention humaine | ❌ Non | Ping Slack |
 | `Stop` | Fin de la réponse/tâche | ❌ Non | Archiver le journal, notifier |
 
-<!-- Notes orateur: Faites verbaliser un cas d'usage par événement par la salle avant de montrer la colonne exemple. Subtilité PreToolCall : le blocage renvoie un *message* au modèle, qui ajuste sa stratégie — c'est un dialogue, pas un mur muet. -->
+<!-- Notes orateur: Faites verbaliser un cas d'usage par événement par la salle avant de montrer la colonne exemple. Subtilité PreToolUse : le blocage renvoie un *message* au modèle, qui ajuste sa stratégie — c'est un dialogue, pas un mur muet. -->
 
 ---
 
 ## Slide 21 — Les 3 familles de hooks
 
-1. **Garde-fous** (`PreToolCall`) — politiques inviolables
+1. **Garde-fous** (`PreToolUse`) — politiques inviolables
    *permissions = QUELS outils · hooks = QUELLES utilisations*
-2. **Automatisation qualité** (`PostToolCall`) — lint, format, vérif build
+2. **Automatisation qualité** (`PostToolUse`) — lint, format, vérif build
 3. **Observabilité** (tous) — journal d'audit complet de chaque action
 
-<!-- Notes orateur: La famille 3 parle aux participants en environnement régulé : le journal d'audit des actions de l'agent est ce que demandera l'auditeur. Un hook PostToolCall qui journalise outil + paramètres + résultat = auditabilité native. -->
+<!-- Notes orateur: La famille 3 parle aux participants en environnement régulé : le journal d'audit des actions de l'agent est ce que demandera l'auditeur. Un hook PostToolUse qui journalise outil + paramètres + résultat = auditabilité native. -->
 
 ---
 
@@ -289,8 +289,8 @@ un commentaire de code ou une page web piégés peuvent contenir des instruction
 |---|---|
 | « Commente en français » | `CLAUDE.md` (persuasion) |
 | « Jamais de `git push` » | Permission `deny` (capacité) |
-| « `psql` OK sauf vers prod-db » | Hook `PreToolCall` (contrôle fin) |
-| « Reformater après édition » | Hook `PostToolCall` (garantie) |
+| « `psql` OK sauf vers prod-db » | Hook `PreToolUse` (contrôle fin) |
+| « Reformater après édition » | Hook `PostToolUse` (garantie) |
 
 <!-- Notes orateur: LA grille de lecture pour l'examen. Question type : « curl interdit vers l'externe mais autorisé en interne » → hook (logique conditionnelle), pas permission (trop binaire). Faites débattre 2 minutes puis lancez l'Exercice 3 (conception de hooks — 15 min de démarrage). -->
 
@@ -344,7 +344,7 @@ bugs, sécurité, conventions CLAUDE.md" → commentaire sur la PR
 
 **Génération de tests** (couverture en baisse)
 - Permissions : lecture + `Write` + `Bash(pytest:*)`
-- 💍 Mariage permission + hook : `Write` autorisé, hook `PreToolCall` vérifie que le chemin commence par `tests/`
+- 💍 Mariage permission + hook : `Write` autorisé, hook `PreToolUse` vérifie que le chemin commence par `tests/`
 - Sortie : **branche + PR**, jamais de push direct sur main
 
 **Mise à jour de doc** (après merge sur main)

@@ -17,7 +17,7 @@
 2. **Structurer un fichier `CLAUDE.md` efficace** : vue d'ensemble du projet, conventions, commandes courantes, pièges connus (gotchas) — et expliquer pourquoi ce fichier est *le levier n°1* de la qualité des sorties.
 3. **Configurer le répertoire `.claude/`** : `settings.json` (outils autorisés via `allowedTools`), commandes personnalisées (`.claude/commands/`), hooks.
 4. **Maîtriser le modèle de permissions** : allow/deny par outil, motifs d'auto-acceptation (auto-accept patterns), principe du moindre privilège appliqué à un agent de codage.
-5. **Concevoir un système de hooks** : événements de cycle de vie (`PreToolCall`, `PostToolCall`, `Notification`, `Stop`) pour l'automatisation personnalisée — audit, garde-fous, notifications.
+5. **Concevoir un système de hooks** : événements de cycle de vie (`PreToolUse`, `PostToolUse`, `Notification`, `Stop`) pour l'automatisation personnalisée — audit, garde-fous, notifications.
 6. **Exécuter Claude Code en mode headless** (sans interface, non interactif) avec `--print` / `-p` pour l'intégrer dans un pipeline CI/CD (Continuous Integration / Continuous Deployment, intégration et déploiement continus).
 7. **Concevoir trois patterns d'intégration CI/CD** : revue automatique de PR (Pull Request, demande de fusion), génération de tests, mise à jour de documentation.
 8. **Cartographier les outils intégrés** (Chapitre 13) : `Read`, `Write`, `Edit`, `MultiEdit`, `Bash`, `Glob`, `Grep`, `LS`, `TodoRead`, `TodoWrite`, `WebFetch`, `mcp__*` — et associer chaque outil à son niveau de risque et son besoin de permission.
@@ -81,7 +81,7 @@ La répétition du même contexte ancre les concepts et prépare aux questions d
 | 2:15 – 2:25 | 10 min | **Exercice 2 (cadrage) : Pipeline CI/CD avec Claude Code** — lancement, finition à la maison | Feuille d'exercices |
 | 2:25 – 2:30 | 5 min | Quiz éclair + Exit Tickets + annonce Session 7 | Slides 28–30 |
 
-**Note de flexibilité :** l'Exercice 2 (CI/CD complet) est le plus long — il est conçu pour être *cadré en séance et terminé à la maison*. Si vous prenez du retard, compressez la Partie D à 10 minutes (montrez uniquement `PreToolCall` et `Stop`), mais ne sacrifiez **jamais** la Partie C (permissions) : c'est le cœur du modèle de sécurité et le sujet le plus piégeux à l'examen.
+**Note de flexibilité :** l'Exercice 2 (CI/CD complet) est le plus long — il est conçu pour être *cadré en séance et terminé à la maison*. Si vous prenez du retard, compressez la Partie D à 10 minutes (montrez uniquement `PreToolUse` et `Stop`), mais ne sacrifiez **jamais** la Partie C (permissions) : c'est le cœur du modèle de sécurité et le sujet le plus piégeux à l'examen.
 
 ---
 
@@ -228,23 +228,23 @@ Voir feuille d'exercices. Les participants rédigent un `CLAUDE.md` complet pour
 1. **Définition.** Un hook est un script **à vous** que Claude Code exécute automatiquement à des moments précis du cycle de vie. Contrairement au prompt (que le modèle peut mal interpréter), un hook est **déterministe** : il s'exécute toujours, exactement comme écrit.
 
 2. **Les quatre événements :**
-   - `PreToolCall` — *avant* chaque appel d'outil. Peut **bloquer** l'appel (garde-fou). Ex. : refuser tout `Bash` contenant `DROP TABLE`.
-   - `PostToolCall` — *après* chaque appel d'outil. Ne bloque pas, mais observe et réagit. Ex. : lancer le formateur de code après chaque `Edit`.
+   - `PreToolUse` — *avant* chaque appel d'outil. Peut **bloquer** l'appel (garde-fou). Ex. : refuser tout `Bash` contenant `DROP TABLE`.
+   - `PostToolUse` — *après* chaque appel d'outil. Ne bloque pas, mais observe et réagit. Ex. : lancer le formateur de code après chaque `Edit`.
    - `Notification` — quand Claude Code a besoin d'une attention humaine (demande de permission, question). Ex. : envoyer un message Slack.
    - `Stop` — quand l'agent termine sa réponse/sa tâche. Ex. : jouer un son, déclencher la suite du pipeline, archiver le journal de session.
 
 3. **Cas d'usage d'architecte (les trois familles) :**
-   - **Garde-fous** (PreToolCall) : politiques de sécurité *inviolables*, complémentaires aux permissions — les permissions disent *quels* outils, les hooks disent *quelles utilisations* de ces outils.
-   - **Automatisation qualité** (PostToolCall) : lint/format automatique, vérification que les fichiers modifiés compilent.
+   - **Garde-fous** (PreToolUse) : politiques de sécurité *inviolables*, complémentaires aux permissions — les permissions disent *quels* outils, les hooks disent *quelles utilisations* de ces outils.
+   - **Automatisation qualité** (PostToolUse) : lint/format automatique, vérification que les fichiers modifiés compilent.
    - **Observabilité** (tous) : journal d'audit complet de chaque action de l'agent — exigence fréquente en environnement régulé. Reliez au contexte des participants : dans une banque, ce journal est ce que l'auditeur demandera.
 
-4. **Sémantique de blocage :** un hook `PreToolCall` qui sort avec un code d'échec (et/ou un message) **empêche l'appel** et renvoie l'explication au modèle, qui peut ajuster sa stratégie. C'est un dialogue, pas juste un mur.
+4. **Sémantique de blocage :** un hook `PreToolUse` qui sort avec un code d'échec (et/ou un message) **empêche l'appel** et renvoie l'explication au modèle, qui peut ajuster sa stratégie. C'est un dialogue, pas juste un mur.
 
 **À dire :**
 
 > « Retenez la division du travail : `CLAUDE.md` = ce que l'agent *devrait* faire (persuasion). Permissions = ce qu'il *peut* faire (capacité). Hooks = ce qui se passe *quand il agit* (contrôle et réaction). Un architecte certifié sait choisir le bon niveau : on ne met pas dans le prompt ce qui doit être un hook, et on ne met pas dans un hook ce qui doit être une permission. »
 
-**Question type certification :** « L'équipe sécurité exige qu'aucune commande contenant `curl` vers un domaine externe ne soit jamais exécutée, même si l'utilisateur l'approuve. Prompt, permission ou hook ? » → Hook `PreToolCall` (inspection du contenu de la commande + blocage inconditionnel). Une permission `deny Bash(curl:*)` est aussi défendable — excellente occasion de débattre : la permission bloque *tout* curl, le hook permet une logique fine (curl interne OK, externe non).
+**Question type certification :** « L'équipe sécurité exige qu'aucune commande contenant `curl` vers un domaine externe ne soit jamais exécutée, même si l'utilisateur l'approuve. Prompt, permission ou hook ? » → Hook `PreToolUse` (inspection du contenu de la commande + blocage inconditionnel). Une permission `deny Bash(curl:*)` est aussi défendable — excellente occasion de débattre : la permission bloque *tout* curl, le hook permet une logique fine (curl interne OK, externe non).
 
 ---
 
@@ -252,7 +252,7 @@ Voir feuille d'exercices. Les participants rédigent un `CLAUDE.md` complet pour
 
 Voir feuille d'exercices. Travail sur papier/éditeur : concevoir les hooks d'un environnement régulé. Pas besoin d'exécuter — l'exercice évalue le **design** : choix de l'événement, logique de filtrage, action.
 
-**Circulation :** l'erreur classique est de tout mettre en `PreToolCall`. Poussez à justifier : « pourquoi ce contrôle *avant* plutôt qu'*après* ? Qu'est-ce que ça coûte en latence ? »
+**Circulation :** l'erreur classique est de tout mettre en `PreToolUse`. Poussez à justifier : « pourquoi ce contrôle *avant* plutôt qu'*après* ? Qu'est-ce que ça coûte en latence ? »
 
 ---
 
@@ -268,7 +268,7 @@ Voir feuille d'exercices. Travail sur papier/éditeur : concevoir les hooks d'un
 
    **a) Revue automatique de PR.** Déclencheur : ouverture/mise à jour d'une PR. Le job checkout le code, lance `claude -p "Révise ce diff : bugs, sécurité, conventions du CLAUDE.md. Formate en Markdown."` avec des permissions **lecture seule** + `Bash(git diff:*)`. La sortie est postée en commentaire de PR via l'API de la forge (GitHub/GitLab). *Point d'architecte : la revue IA complète la revue humaine, elle ne la remplace pas — configurez-la comme non bloquante au début.*
 
-   **b) Génération de tests.** Déclencheur : baisse de couverture ou demande manuelle. Permissions : lecture + `Write` (limité au dossier `tests/` si possible via hook !) + `Bash(pytest:*)`. Le job commit les tests sur une branche et ouvre une PR — **jamais de push direct sur main**. *Voilà un mariage parfait permission + hook : `Write` autorisé, hook `PreToolCall` qui vérifie que le chemin commence par `tests/`.*
+   **b) Génération de tests.** Déclencheur : baisse de couverture ou demande manuelle. Permissions : lecture + `Write` (limité au dossier `tests/` si possible via hook !) + `Bash(pytest:*)`. Le job commit les tests sur une branche et ouvre une PR — **jamais de push direct sur main**. *Voilà un mariage parfait permission + hook : `Write` autorisé, hook `PreToolUse` qui vérifie que le chemin commence par `tests/`.*
 
    **c) Mise à jour de documentation.** Déclencheur : merge sur main. Claude Code compare le code et la doc, met à jour les sections périmées, ouvre une PR de doc. Permissions : lecture + `Edit` sur `docs/`.
 

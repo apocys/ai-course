@@ -148,7 +148,7 @@ Ajoutez un **second job** : génération de tests quand la couverture baisse. Co
 
 Pour **chaque exigence E1–E4**, remplissez la table :
 
-| Exigence | Événement de hook choisi (`PreToolCall` / `PostToolCall` / `Notification` / `Stop`) | Bloquant ? | Logique du script (pseudo-code, 3–6 lignes) | Pourquoi PAS une simple instruction dans CLAUDE.md ? |
+| Exigence | Événement de hook choisi (`PreToolUse` / `PostToolUse` / `Notification` / `Stop`) | Bloquant ? | Logique du script (pseudo-code, 3–6 lignes) | Pourquoi PAS une simple instruction dans CLAUDE.md ? |
 |---|---|---|---|---|
 | E1 | | | | |
 | E2 | | | | |
@@ -166,8 +166,8 @@ Pour **chaque exigence E1–E4**, remplissez la table :
 #### Partie 3 — Questions d'architecte (3–5 lignes chacune)
 
 1. **E1 pourrait aussi être traité par une permission `deny`** (ex. interdire `Bash(psql:*)`). Comparez les deux approches : que perd-on, que gagne-t-on avec le hook ? Quand choisir l'un ou l'autre ?
-2. **E3 en `PreToolCall` ou `PostToolCall` ?** L'énoncé demande de journaliser les *résultats* — qu'est-ce que cela impose ? Peut-on avoir besoin des deux ?
-3. Un hook `PostToolCall` de reformatage (E2) qui **échoue** (ruff plante) : que doit-il se passer ? La session doit-elle s'arrêter ? Justifiez votre politique d'échec.
+2. **E3 en `PreToolUse` ou `PostToolUse` ?** L'énoncé demande de journaliser les *résultats* — qu'est-ce que cela impose ? Peut-on avoir besoin des deux ?
+3. Un hook `PostToolUse` de reformatage (E2) qui **échoue** (ruff plante) : que doit-il se passer ? La session doit-elle s'arrêter ? Justifiez votre politique d'échec.
 4. La direction demande : « peut-on faire confiance au modèle pour respecter E1 si on l'écrit en MAJUSCULES dans CLAUDE.md ? » Rédigez la réponse d'architecte en 3 phrases, avec les mots *probabiliste* et *déterministe*.
 
 ### Critères d'évaluation (/10)
@@ -180,8 +180,8 @@ Pour **chaque exigence E1–E4**, remplissez la table :
 
 ### Corrigé attendu (aide-mémoire enseignant — ne pas distribuer)
 
-- **E1** → `PreToolCall`, bloquant. Hook plutôt que permission si l'on veut autoriser `psql` vers les bases de dev/staging (logique conditionnelle fine, impossible avec un simple motif deny).
-- **E2** → `PostToolCall` (filtré sur `Edit`/`MultiEdit`/`Write`), non bloquant. Instruction CLAUDE.md insuffisante : le formatage doit être *garanti*, pas probable.
-- **E3** → `PostToolCall` pour capter les résultats (le `PreToolCall` ne connaît pas encore le résultat) ; les deux si l'on veut aussi tracer les tentatives bloquées. Non bloquant, mais politique d'échec stricte à discuter (un audit qui ne journalise plus est un audit mort).
+- **E1** → `PreToolUse`, bloquant. Hook plutôt que permission si l'on veut autoriser `psql` vers les bases de dev/staging (logique conditionnelle fine, impossible avec un simple motif deny).
+- **E2** → `PostToolUse` (filtré sur `Edit`/`MultiEdit`/`Write`), non bloquant. Instruction CLAUDE.md insuffisante : le formatage doit être *garanti*, pas probable.
+- **E3** → `PostToolUse` pour capter les résultats (le `PreToolUse` ne connaît pas encore le résultat) ; les deux si l'on veut aussi tracer les tentatives bloquées. Non bloquant, mais politique d'échec stricte à discuter (un audit qui ne journalise plus est un audit mort).
 - **E4** → `Stop`, non bloquant, appelle `notify-slack.sh`.
 - Question 4, réponse type : « Non. Une instruction de prompt est *probabiliste* : le modèle la suit presque toujours, mais "presque" est inacceptable pour une exigence de conformité. Un hook est *déterministe* : il s'exécute à chaque fois, quel que soit l'état du contexte. Les exigences réglementaires vont dans du code, pas dans du texte. »

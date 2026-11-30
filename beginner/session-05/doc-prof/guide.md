@@ -74,7 +74,7 @@ Analogie efficace : *« Les premières IA de texte, c'était comme discuter avec
 | La vue 👁 | Vision par ordinateur | Déverrouillage facial |
 | L'ouïe 👂 | Reconnaissance vocale | « Dis Siri… » |
 | La parole 🗣 | Synthèse vocale | GPS qui parle |
-| Le dessin ✍ | Génération d'images | DALL-E, Midjourney ⚠ |
+| Le dessin ✍ | Génération d'images | ChatGPT Images, Midjourney ⚠ |
 
 **Nuance importante à donner :** l'IA ne « voit » pas et n'« entend » pas comme nous. Elle transforme tout en **nombres** et cherche des motifs (patterns) dans ces nombres. Pas de conscience, pas de ressenti — du calcul. C'est le pont avec la séquence suivante.
 
@@ -106,7 +106,7 @@ Analogie : *« C'est comme apprendre à lire : d'abord les lettres, puis les syl
 **Vulgarisation du fonctionnement (optionnelle, pour les curieux) :** beaucoup de ces IA fonctionnent par **diffusion** : elles partent d'un « brouillard » de pixels aléatoires et le « débruitent » petit à petit, guidées par votre description, jusqu'à faire apparaître l'image. Comme un polaroid qui se révèle, mais piloté par le texte.
 
 **Outils à citer ⚠ (vérifier avant la session) :**
-- **DALL-E** (OpenAI) — intégré à ChatGPT
+- **ChatGPT Images** (OpenAI) — remplace DALL-E depuis 2026
 - **Midjourney** — réputé pour le rendu artistique
 - **Stable Diffusion** — open source (code ouvert), utilisable sur son propre ordinateur
 
@@ -129,7 +129,7 @@ Applications : GPS, lecture d'articles et de livres audio, voix pour les personn
 Section **très volatile** — à re-vérifier systématiquement.
 
 - **Musique :** des outils comme **Suno** ou **Udio** ⚠ génèrent des chansons complètes (paroles, voix, instruments) à partir d'une description. Faites écouter un extrait si possible — l'effet « wow » est garanti.
-- **Vidéo :** des outils comme **Sora** (OpenAI), **Veo** (Google), **Runway** ou **Meta Muse Image** ⚠ génèrent de courtes vidéos réalistes à partir d'un texte. C'est LA frontière du moment : résultats spectaculaires mais encore imparfaits (physique bizarre, objets qui apparaissent/disparaissent, mains et foules étranges).
+- **Vidéo :** des outils comme **Veo** (Google), **Runway** ou **Meta Muse Image** ⚠ génèrent de courtes vidéos réalistes à partir d'un texte. C'est LA frontière du moment : résultats spectaculaires mais encore imparfaits (physique bizarre, objets qui apparaissent/disparaissent, mains et foules étranges).
 
 > 📌 **Repère état de l'art (juillet 2026, à re-vérifier ⚠) :** les grands modèles généralistes se comptent désormais en familles. Côté OpenAI, **GPT-5.6** (9 juillet 2026) décline *Sol / Terra / Luna* et **Sol Ultra** : effort de raisonnement jusqu'à `max`, et un « ultra mode » qui mobilise des sous-agents ; **Terra** vise grosso modo le niveau GPT-5.5 à moitié prix. Côté xAI, **Grok 4.5** (8 juillet 2026) est positionné « Opus-class », très fort en code et agentique, avec API à environ **2 $/M tokens d'entrée** et **6 $/M tokens de sortie**, et un effort de raisonnement *low / medium / high* ; xAI a aussi acquis Cursor. Côté Meta, **Muse Spark 1.1** (Meta Superintelligence Labs, 9 juillet 2026) devient le successeur multimodal et agentic-coding de Llama ; **Spark 1.0** datait d'avril 2026, **Muse Image** du 7 juillet, et la **Meta Model API** est en preview. Ne mémorisez pas les numéros de version — ils changent tous les mois. Retenez la logique : chaque éditeur propose un **grand modèle** puissant et cher, et des **variantes plus légères** moins chères pour les tâches simples. C'est ce raisonnement « bon modèle pour la bonne tâche » qui compte, pas le nom du jour.
 
@@ -221,7 +221,7 @@ Quiz : 12 QCM (voir quiz.md) — en classe ou à la maison.
 
 - Vidéoprojecteur + son (indispensable pour les démos audio).
 - La page web interactive de la session (fonctionne hors ligne) : `webpage/index.html`.
-- ⚠ **Veille pré-session (15 min) :** vérifier les noms/capacités des outils cités (DALL-E, Midjourney, Stable Diffusion, Suno, Sora…), préparer 1-2 exemples récents de deepfakes ayant fait l'actualité, tester les outils prévus pour l'activité.
+- ⚠ **Veille pré-session (15 min) :** vérifier les noms/capacités des outils cités (ChatGPT Images, Midjourney, Stable Diffusion, Suno, Veo…), préparer 1-2 exemples récents de deepfakes ayant fait l'actualité, tester les outils prévus pour l'activité.
 - Pour l'activité créative : accès à au moins un outil de génération d'images gratuit ⚠, ou les alternatives « papier » de l'exercice 3.
 - Impressions : exercices (1/participant), quiz si fait sur papier.
 

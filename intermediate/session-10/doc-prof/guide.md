@@ -170,7 +170,7 @@ Entrée utilisateur → [1. Garde-fous d'entrée] → LLM → [2. Filtrage de so
 
 **Prudence pédagogique :** vous n'êtes pas juriste et les participants non plus. L'objectif est qu'ils sachent **poser les bonnes questions**, pas réciter des articles. Marquez ⚠ oralement : les dates d'application et montants évoluent — toujours vérifier l'état du droit au moment du projet.
 
-1. **AI Act (règlement européen sur l'IA)** ⚠ — première réglementation horizontale au monde sur l'IA, adoptée en 2024, application progressive (échelonnée jusqu'en 2026-2027 ⚠). Approche **par les risques**, 4 catégories :
+1. **AI Act (règlement européen sur l'IA)** ⚠ — première réglementation horizontale au monde sur l'IA, adoptée en 2024, application progressive (échelonnée : annexe III, dont recrutement, 2 déc. 2027 ; annexe I, 2 août 2028 ⚠). Approche **par les risques**, 4 catégories :
    - **Risque inacceptable** → interdit. Exemples : notation sociale généralisée, manipulation subliminale.
    - **Haut risque** → autorisé sous obligations lourdes (gestion des risques, données de qualité, documentation, supervision humaine, enregistrement). Exemples : recrutement (**RecrutIA est ici !**), crédit, éducation, dispositifs médicaux.
    - **Risque limité** → obligations de transparence. Exemple : un chatbot doit se déclarer comme IA ; contenus générés type deepfakes à signaler.

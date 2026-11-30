@@ -3,7 +3,6 @@
 
 **Programme :** Applied AI — Niveau Débutant · Instructeur : Yann Isola
 **24 slides · notes du présentateur incluses**
-*(Palette : encre #1A2230, sarcelle #0F7A6C, cuivre #B4612A, sarcelle clair #E9F6F3, fond #F4F7F6)*
 
 ---
 

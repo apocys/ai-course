@@ -43,7 +43,7 @@ Lequel de ces outils sert à **générer des images** à partir d'une descriptio
 
 - A) Shazam
 - B) Un GPS
-- C) DALL-E, Midjourney ou Stable Diffusion
+- C) ChatGPT Images, Midjourney ou Stable Diffusion
 - D) Un correcteur d'orthographe
 
 ### Question 6
@@ -115,7 +115,7 @@ Pourquoi dit-on qu'un bébé ou un chat possède déjà une forme de modèle du 
 
 **4 — B.** L'IA part des pixels, détecte d'abord des indices simples (contours, taches de couleur), les combine en formes (œil, oreille…), puis reconnaît l'objet entier avec un score de confiance. Comme apprendre à lire : lettres → syllabes → mots.
 
-**5 — C.** DALL-E, Midjourney et Stable Diffusion transforment une description écrite (un *prompt*) en image. ⚠ Les noms et capacités de ces outils évoluent vite — le principe, lui, reste le même.
+**5 — C.** ChatGPT Images, Midjourney et Stable Diffusion transforment une description écrite (un *prompt*) en image. ⚠ Les noms et capacités de ces outils évoluent vite — le principe, lui, reste le même.
 
 **6 — B.** Reconnaissance vocale = son → texte (la machine écoute). L'inverse, texte → son, s'appelle la **synthèse vocale** (la machine parle) — c'était la réponse A.
 

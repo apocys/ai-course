@@ -41,7 +41,7 @@
 - C. Uniquement `Write`, pour rédiger le commentaire de revue
 - D. `Bash` sans restriction, car la CI est déjà un environnement isolé
 
-**Q6. Quelle est la différence de nature entre une règle écrite dans `CLAUDE.md` et un hook `PreToolCall` ?**
+**Q6. Quelle est la différence de nature entre une règle écrite dans `CLAUDE.md` et un hook `PreToolUse` ?**
 
 - A. Aucune : les deux garantissent le même niveau de contrôle
 - B. Le `CLAUDE.md` est plus fiable car il est lu à chaque session
@@ -51,8 +51,8 @@
 **Q7. L'équipe veut que chaque fichier modifié par Claude Code soit immédiatement reformaté par le formateur maison, sans exception. Quel mécanisme ?**
 
 - A. Une instruction en gras dans `CLAUDE.md`
-- B. Un hook `PreToolCall` qui bloque toutes les éditions
-- C. Un hook `PostToolCall` filtré sur les outils d'édition (`Edit`, `MultiEdit`, `Write`), qui lance le formateur après chaque modification
+- B. Un hook `PreToolUse` qui bloque toutes les éditions
+- C. Un hook `PostToolUse` filtré sur les outils d'édition (`Edit`, `MultiEdit`, `Write`), qui lance le formateur après chaque modification
 - D. Un hook `Stop` qui reformate tout le dépôt à la fin de la session
 
 **Q8. En mode headless (`claude -p "..."`), que se passe-t-il quand Claude Code veut utiliser un outil non autorisé par la configuration ?**
@@ -88,7 +88,7 @@
 | Q4 | **B** | Les motifs d'auto-acceptation sont par préfixe de commande. Le `deny` l'emporte toujours sur le `allow`. |
 | Q5 | **B** | Moindre privilège : une revue lit, elle n'écrit pas. Chaque outil superflu élargit la surface d'attaque (notamment face à l'injection de prompt). |
 | Q6 | **C** | LA distinction d'architecte de la session : persuasion (prompt) vs capacité (permissions) vs contrôle (hooks). |
-| Q7 | **C** | « Après chaque modification » → `PostToolCall` filtré. `Stop` (D) est trop tardif et ne couvre pas les vérifications intermédiaires. |
+| Q7 | **C** | « Après chaque modification » → `PostToolUse` filtré. `Stop` (D) est trop tardif et ne couvre pas les vérifications intermédiaires. |
 | Q8 | **C** | Conséquence directe de l'absence d'humain dans la boucle. Question quasi certaine à l'examen sous une forme ou une autre. |
 | Q9 | **B** | Le contenu tiers lu par l'agent est un vecteur d'injection. La défense n'est pas la confiance dans le modèle mais la réduction du périmètre : permissions, hooks, isolation des secrets. |
 | Q10 | **B** | Gestion des sessions longues : contexte (`/compact`), visibilité coûts (`/cost`), économie structurelle (prompt caching). |

@@ -243,7 +243,7 @@ jobs:
 <thead>
 <tr>
 <th>Exigence</th>
-<th>Événement de hook choisi (<code>PreToolCall</code> / <code>PostToolCall</code> / <code>Notification</code> / <code>Stop</code>)</th>
+<th>Événement de hook choisi (<code>PreToolUse</code> / <code>PostToolUse</code> / <code>Notification</code> / <code>Stop</code>)</th>
 <th>Bloquant ?</th>
 <th>Logique du script (pseudo-code, 3–6 lignes)</th>
 <th>Pourquoi PAS une simple instruction dans <a href="http://CLAUDE.md">CLAUDE.md</a> ?</th>
@@ -291,8 +291,8 @@ jobs:
 <h4>Partie 3 — Questions d’architecte (3–5 lignes chacune)</h4>
 <ol>
 <li><strong>E1 pourrait aussi être traité par une permission <code>deny</code></strong> (ex. interdire <code>Bash(psql:*)</code>). Comparez les deux approches : que perd-on, que gagne-t-on avec le hook ? Quand choisir l’un ou l’autre ?</li>
-<li><strong>E3 en <code>PreToolCall</code> ou <code>PostToolCall</code> ?</strong> L’énoncé demande de journaliser les <em>résultats</em> — qu’est-ce que cela impose ? Peut-on avoir besoin des deux ?</li>
-<li>Un hook <code>PostToolCall</code> de reformatage (E2) qui <strong>échoue</strong> (ruff plante) : que doit-il se passer ? La session doit-elle s’arrêter ? Justifiez votre politique d’échec.</li>
+<li><strong>E3 en <code>PreToolUse</code> ou <code>PostToolUse</code> ?</strong> L’énoncé demande de journaliser les <em>résultats</em> — qu’est-ce que cela impose ? Peut-on avoir besoin des deux ?</li>
+<li>Un hook <code>PostToolUse</code> de reformatage (E2) qui <strong>échoue</strong> (ruff plante) : que doit-il se passer ? La session doit-elle s’arrêter ? Justifiez votre politique d’échec.</li>
 <li>La direction demande : « peut-on faire confiance au modèle pour respecter E1 si on l’écrit en MAJUSCULES dans <a href="http://CLAUDE.md">CLAUDE.md</a> ? » Rédigez la réponse d’architecte en 3 phrases, avec les mots <em>probabiliste</em> et <em>déterministe</em>.</li>
 </ol>
 <h3>Critères d’évaluation (/10)</h3>
@@ -320,9 +320,9 @@ jobs:
 </table>
 <h3>Corrigé attendu (aide-mémoire enseignant — ne pas distribuer)</h3>
 <ul>
-<li><strong>E1</strong> → <code>PreToolCall</code>, bloquant. Hook plutôt que permission si l’on veut autoriser <code>psql</code> vers les bases de dev/staging (logique conditionnelle fine, impossible avec un simple motif deny).</li>
-<li><strong>E2</strong> → <code>PostToolCall</code> (filtré sur <code>Edit</code>/<code>MultiEdit</code>/<code>Write</code>), non bloquant. Instruction <a href="http://CLAUDE.md">CLAUDE.md</a> insuffisante : le formatage doit être <em>garanti</em>, pas probable.</li>
-<li><strong>E3</strong> → <code>PostToolCall</code> pour capter les résultats (le <code>PreToolCall</code> ne connaît pas encore le résultat) ; les deux si l’on veut aussi tracer les tentatives bloquées. Non bloquant, mais politique d’échec stricte à discuter (un audit qui ne journalise plus est un audit mort).</li>
+<li><strong>E1</strong> → <code>PreToolUse</code>, bloquant. Hook plutôt que permission si l’on veut autoriser <code>psql</code> vers les bases de dev/staging (logique conditionnelle fine, impossible avec un simple motif deny).</li>
+<li><strong>E2</strong> → <code>PostToolUse</code> (filtré sur <code>Edit</code>/<code>MultiEdit</code>/<code>Write</code>), non bloquant. Instruction <a href="http://CLAUDE.md">CLAUDE.md</a> insuffisante : le formatage doit être <em>garanti</em>, pas probable.</li>
+<li><strong>E3</strong> → <code>PostToolUse</code> pour capter les résultats (le <code>PreToolUse</code> ne connaît pas encore le résultat) ; les deux si l’on veut aussi tracer les tentatives bloquées. Non bloquant, mais politique d’échec stricte à discuter (un audit qui ne journalise plus est un audit mort).</li>
 <li><strong>E4</strong> → <code>Stop</code>, non bloquant, appelle <code>notify-slack.sh</code>.</li>
 <li>Question 4, réponse type : « Non. Une instruction de prompt est <em>probabiliste</em> : le modèle la suit presque toujours, mais “presque” est inacceptable pour une exigence de conformité. Un hook est <em>déterministe</em> : il s’exécute à chaque fois, quel que soit l’état du contexte. Les exigences réglementaires vont dans du code, pas dans du texte. »</li>
 </ul>

@@ -273,7 +273,7 @@ On constate → on comprend → on ajuste.
 # Les lois : l'AI Act européen 📜 ⚠
 
 - 🇪🇺 Adopté en **2024** ⚠ — première grande loi au monde dédiée à l'IA
-- Application progressive sur plusieurs années ⚠
+- Haut risque reporté : déc. 2027 (recrutement, éducation), août 2028 (produits) ⚠
 - L'idée géniale : classer les IA par **niveau de risque** 🔺
 
 **Le duo européen :**

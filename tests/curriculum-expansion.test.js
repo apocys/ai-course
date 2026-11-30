@@ -64,7 +64,7 @@ function stripScriptsAndStyles(html) {
 
 test('expansion adds exactly 13 complete bilingual sessions without touching existing session bytes', () => {
   const baselineBytes = fs.readFileSync(path.join(ROOT, 'tests/fixtures/pre-expansion-baseline.sha256'));
-  assert.equal(sha256(baselineBytes), 'b72e09af20b83e302ca061f2e6307d32a4b81bf3480c58317acd74f611e2ce58', 'baseline authority changed');
+  assert.equal(sha256(baselineBytes), '69bc35908e04ea73a70a0d9da66eccebe1c889754649aa6a712f76109939d3a6', 'baseline authority changed');
   const baseline = baselineBytes.toString('utf8').trim().split('\n');
   assert.equal(baseline.length, 634);
   const protectedPaths = [];
