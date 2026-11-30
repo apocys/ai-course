@@ -72,7 +72,7 @@ Effective analogy: *“Early text AIs were like texting someone in the dark. Mul
 | The view 👁 | Computer vision | Face unlock |
 | Hearing 👂 | Voice recognition | “Hey Siri…” |
 | The word 🗣 | Speech synthesis | Talking GPS |
-| The drawing ✍ | Image generation | DALL-E, Midjourney ⚠ |
+| The drawing ✍ | Image generation | ChatGPT Images, Midjourney ⚠ |
 
 **Important nuance to give:** AI does not “see” or “hear” like us. It transforms everything into **numbers** and looks for patterns in these numbers. No consciousness, no feeling — calculation. This is the bridge with the following sequence.
 
@@ -102,7 +102,7 @@ Analogy: *“It’s like learning to read: first the letters, then the syllables
 **Popularization of the operation (optional, for the curious):** many of these AIs work by **diffusion**: they start from a “fog” of random pixels and “denoise” it little by little, guided by your description, until the image appears. Like a Polaroid that reveals itself, but driven by the text.
 
 **Tools to cite ⚠ (check before the session):**
-- **DALL-E** (OpenAI) — integrated with ChatGPT
+- **ChatGPT Images** (OpenAI) — replaced DALL-E in 2026
 - **Midjourney** — renowned for artistic rendering
 - **Stable Diffusion** — open source (open code), usable on your own computer
 
@@ -125,7 +125,7 @@ Applications: GPS, reading articles and audiobooks, voice for people who cannot 
 **Very volatile** section — to re-check systematically.
 
 - **Music:** tools like **Suno** or **Udio** ⚠ generate complete songs (lyrics, vocals, instruments) from a description. Play an excerpt if possible — the “wow” effect is guaranteed.
-- **Video:** tools like **Sora** (OpenAI), **Veo** (Google), **Runway** or **Meta Muse Image** ⚠ generate short realistic videos from text. This is THE frontier of the moment: spectacular but still imperfect results (bizarre physics, objects that appear/disappear, strange hands and crowds).
+- **Video:** tools like **Veo** (Google), **Runway** or **Meta Muse Image** ⚠ generate short realistic videos from text. This is THE frontier of the moment: spectacular but still imperfect results (bizarre physics, objects that appear/disappear, strange hands and crowds).
 
 > 📌 **State-of-the-art benchmark (July 2026, to be re-checked ⚠):** the major general models are now counted in families. On the OpenAI side, **GPT-5.6** (July 9, 2026) declines *Sol / Terra / Luna* and **Sol Ultra**: reasoning effort up to `max`, and an “ultra mode” which mobilizes sub-agents; **Terra** is roughly aiming for the GPT-5.5 level at half price.On the xAI side, **Grok 4.5** (July 8, 2026) is positioned “Opus-class”, very strong in code and agentic, with API at approximately **2 $/M tokens d'entrée** et **6 $/M output tokens**, and a *low / medium / high* reasoning effort; xAI also acquired Cursor. On the Meta side, **Muse Spark 1.1** (Meta Superintelligence Labs, July 9, 2026) becomes the multimodal and agentic-coding successor to Llama; **Spark 1.0** was from April 2026, **Muse Image** from July 7, and the **Meta Model API** is in preview. Don't memorize version numbers — they change every month. Remember the logic: each publisher offers a powerful and expensive **large model**, and cheaper **lighter variants** for simple tasks. It’s this “right model for the right task” reasoning that matters, not the name of the day.
 
@@ -215,7 +215,7 @@ Quiz: 12 multiple choice questions (see quiz.md) — in class or at home.
 
 ## 4. Materials and preparation- Video projector + sound (essential for audio demos).
 - The interactive web page of the session (works offline): `webpage/index.html`.
-- ⚠ **Pre-session monitoring (15 min):** check the names/capabilities of the tools mentioned (DALL-E, Midjourney, Stable Diffusion, Suno, Sora, etc.), prepare 1-2 recent examples of deepfakes that have made the news, test the tools planned for the activity.
+- ⚠ **Pre-session monitoring (15 min):** check the names/capabilities of the tools mentioned (ChatGPT Images, Midjourney, Stable Diffusion, Suno, Veo, etc.), prepare 1-2 recent examples of deepfakes that have made the news, test the tools planned for the activity.
 - For creative activity: access to at least one free image generation tool ⚠, or the “paper” alternatives from exercise 3.
 - Printouts: exercises (1/participant), quiz if done on paper.
 

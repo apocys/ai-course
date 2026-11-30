@@ -1,5 +1,5 @@
 # Quiz — Session 3 (Intermediate level)
-# Structured outing, temperature & assessments
+# Structured output, temperature & assessments
 
 **Program:** Applied AI — Yann Isola
 **10 questions — only one correct answer per question, unless otherwise noted.**

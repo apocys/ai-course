@@ -133,7 +133,7 @@ For non-urgent classification of 80,000 documents, what combination (discount, S
 - A. −25%; results in 1 hour guaranteed; 10,000 requests max; results returned in order of submission
 - B. −50%; 24-hour SLA (often much faster in practice); up to 100,000 requests per batch; compulsory correlation by `custom_id` because the order is not guaranteed
 - C. −50%; real time; 100,000 requests; correlation by array index
-- D. −90%; 24-hour ALS; unlimited queries; the batch shares conversational memory between requests
+- D. −90%; 24-hour SLA; unlimited queries; the batch shares conversational memory between requests
 
 **Answer: B.** ⚠ 50% discount on input and output, commitment to processing within 24 hours (the majority of batches finish in less than an hour), cap of 100,000 requests (~256 MB). The queries are independent (no shared state — D false) and the results arrive in any order: `custom_id` is the only reliable correlation key. Certification bonus: batch and prompt caching are cumulative (hits not guaranteed).
 

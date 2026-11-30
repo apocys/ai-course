@@ -142,7 +142,7 @@ Add a **second job**: generation of tests when coverage drops. Constraint: the g
 
 For **each requirement R1–E4**, complete the table:
 
-| Requirement | Hook event chosen (`PreToolCall` / `PostToolCall` / `Notification` / `Stop`) | Blocking? | Script logic (pseudo-code, 3–6 lines) | Why NOT a simple instruction in CLAUDE.md? |
+| Requirement | Hook event chosen (`PreToolUse` / `PostToolUse` / `Notification` / `Stop`) | Blocking? | Script logic (pseudo-code, 3–6 lines) | Why NOT a simple instruction in CLAUDE.md? |
 |---|---|---|---|---|
 | E1 | | | | |
 | E2 | | | | |
@@ -160,8 +160,8 @@ Write the **E1** hook script (bash or python, your choice). He must:
 #### Part 3 — Architect Questions (3–5 lines each)
 
 1. **E1 could also be processed by a permission `deny`** (e.g. prohibit `Bash(psql:*)`). Compare the two approaches: what do we lose, what do we gain with the hook? When to choose one or the other?
-2. **E3 in `PreToolCall` or `PostToolCall`?** The statement asks to log the *results* — what does this require? Can you need both?
-3. A `PostToolCall` reformatting hook (E2) that **fails** (ruff crashes): what should happen? Should the session end? Justify your failure policy.
+2. **E3 in `PreToolUse` or `PostToolUse`?** The statement asks to log the *results* — what does this require? Can you need both?
+3. A `PostToolUse` reformatting hook (E2) that **fails** (ruff crashes): what should happen? Should the session end? Justify your failure policy.
 4. Management asks: “can we trust the model to respect E1 if we write it in ALL CAPS in CLAUDE.md? » Write the architect's answer in 3 sentences, with the words *probabilistic* and *deterministic*.
 
 ### Evaluation criteria (/10)
@@ -174,8 +174,8 @@ Write the **E1** hook script (bash or python, your choice). He must:
 
 ### Expected answer (teacher's aide-memoire — do not distribute)
 
-- **E1** → `PreToolCall`, blocking. Hook rather than permission if you want to authorize `psql` to the dev/staging databases (fine conditional logic, impossible with a simple deny pattern).
-- **E2** → `PostToolCall` (filtered on `Edit`/`MultiEdit`/`Write`), non-blocking. Insufficient CLAUDE.md instruction: formatting must be *guaranteed*, not likely.
-- **E3** → `PostToolCall` to capture the results (the `PreToolCall` does not yet know the result); both if we also want to track blocked attempts. Non-blocking, but strict failure policy to discuss (an audit that no longer logs is a dead audit).
+- **E1** → `PreToolUse`, blocking. Hook rather than permission if you want to authorize `psql` to the dev/staging databases (fine conditional logic, impossible with a simple deny pattern).
+- **E2** → `PostToolUse` (filtered on `Edit`/`MultiEdit`/`Write`), non-blocking. Insufficient CLAUDE.md instruction: formatting must be *guaranteed*, not likely.
+- **E3** → `PostToolUse` to capture the results (the `PreToolUse` does not yet know the result); both if we also want to track blocked attempts. Non-blocking, but strict failure policy to discuss (an audit that no longer logs is a dead audit).
 - **E4** → `Stop`, non-blocking, calls `notify-slack.sh`.
 - Question 4, standard answer: “No. A prompt instruction is *probabilistic*: the model almost always follows it, but "almost" is unacceptable for a conformance requirement. A hook is *deterministic*: it executes every time, regardless of the state of the context. Regulatory requirements go in code, not text. »

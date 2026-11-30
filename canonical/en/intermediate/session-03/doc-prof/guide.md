@@ -1,5 +1,5 @@
 # Teacher guide — Session 3 (Intermediate level)
-# Structured outing, temperature & assessments
+# Structured output, temperature & assessments
 
 **Program:** Applied AI — Yann Isola
 **Duration:** 2 hours
@@ -122,7 +122,7 @@ climb_to_human(document)
 
 Key points:
 - The feedback must be **specific** (“the amount 402 does not correspond to any number in the document”) — a blind retry without feedback almost never converges.
-- **Always** an attempt cap (2–3) and a human climbing route. Infinite loop = infinite API bill.
+- **Always** an attempt cap (2–3) and a human escalation route. Infinite loop = infinite API bill.
 - Business validations are classic, deterministic, free code: they catch a huge share of semantic errors (negative amounts, future dates, inconsistent totals).
 
 **C3. Mini-quick exercise (5 min).** Orally: “For an expense report extractor, cite 3 business validation rules. » Expected: amount > 0; date not in the future; date not earlier than N years; currency ∈ allowed list; VAT ≤ amount including tax; etc.
@@ -213,7 +213,7 @@ Distribute the quiz (or link) + exit tickets.
 1. **Explain in one sentence why “the model returns valid JSON 99% of the time” is a problem in production.**
 *Expected: at high volume, 1% failure = daily outages; only the schema constraint (function calling) eliminates the error class.*
 
-2. **The model returns `{"montant": 402}` for a receipt of “forty-two euros”. Syntactic or semantic? What parade?**
+2. **The model returns `{"montant": 402}` for a receipt of “forty-two euros”. Syntactic or semantic? What safeguard?**
 *Expected: semantics; business validation / cross-checking + retry with specific feedback, human escalation if repeated failure.*
 
 3. **True or false: “At temperature 0, the model no longer makes factual errors. » Justify.**

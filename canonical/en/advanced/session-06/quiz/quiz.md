@@ -41,7 +41,7 @@
 - C. Only `Write`, to write the review comment
 - D. `Bash` without restriction, because the CI is already an isolated environment
 
-**Q6. What is the difference in nature between a rule written in `CLAUDE.md` and a hook `PreToolCall`?**
+**Q6. What is the difference in nature between a rule written in `CLAUDE.md` and a hook `PreToolUse`?**
 
 - A. None: both guarantee the same level of control
 - B. The `CLAUDE.md` is more reliable because it is read every session
@@ -51,8 +51,8 @@
 **Q7. The team wants every file modified by Claude Code to be immediately reformatted by the in-house formatter, without exception. What mechanism?**
 
 - A. A bold statement in `CLAUDE.md`
-- B. A hook `PreToolCall` which blocks all edits
-- C.A filtered `PostToolCall` hook on editing tools (`Edit`, `MultiEdit`, `Write`), which launches the formatter after each modification
+- B. A hook `PreToolUse` which blocks all edits
+- C.A filtered `PostToolUse` hook on editing tools (`Edit`, `MultiEdit`, `Write`), which launches the formatter after each modification
 - D. A hook `Stop` which reformats the entire repository at the end of the session
 
 **Q8. In headless mode (`claude -p "..."`), what happens when Claude Code wants to use a tool not authorized by the configuration?**
@@ -88,7 +88,7 @@
 | Q4 | **B** | Self-acceptance reasons are by order prefix. The `deny` always wins over the `allow`. |
 | Q5 | **B** | Least privilege: a magazine reads, it does not write. Each superfluous tool widens the attack surface (especially in the face of prompt injection). |
 | Q6 | **C** | THE session architect distinction: persuasion (prompt) vs. capacity (permissions) vs. control (hooks). |
-| Q7 | **C** | “After each change” → `PostToolCall` filtered. `Stop` (D) is too late and does not cover intermediate checks. |
+| Q7 | **C** | “After each change” → `PostToolUse` filtered. `Stop` (D) is too late and does not cover intermediate checks. |
 | Q8 | **C** | Direct consequence of the absence of humans in the loop. Almost certain question under consideration in one form or another. |
 | Q9 | **B** | Third-party content read by the agent is an injection vector.The defense is not trust in the model but reduction of the perimeter: permissions, hooks, isolation of secrets. |
 | Q10 | **B** | Management of long sessions: context (`/compact`), cost visibility (`/cost`), structural economy (prompt caching). |

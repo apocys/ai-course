@@ -43,7 +43,7 @@ Which of these tools is used to **generate images** from a text description? ⚠
 
 -A)Shazam
 - B) A GPS
-- C) DALL-E, Midjourney or Stable Diffusion
+- C) ChatGPT Images, Midjourney or Stable Diffusion
 - D) A spelling checker
 
 ### Question 6
@@ -113,7 +113,7 @@ Why do we say that a baby or a cat already has some form of model of the world?-
 
 **4 — B.** The AI ​​starts from pixels, first detects simple clues (outlines, color spots), combines them into shapes (eye, ear, etc.), then recognizes the entire object with a confidence score. Like learning to read: letters → syllables → words.
 
-**5 — C.** DALL-E, Midjourney and Stable Diffusion transform a written description (a *prompt*) into an image. ⚠ The names and capabilities of these tools evolve quickly — the principle remains the same.
+**5 — C.** ChatGPT Images, Midjourney and Stable Diffusion transform a written description (a *prompt*) into an image. ⚠ The names and capabilities of these tools evolve quickly — the principle remains the same.
 
 **6 — B.** Voice recognition = sound → text (the machine listens). The opposite, text → sound, is called **speech synthesis** (the machine speaks) — that was answer A.
 

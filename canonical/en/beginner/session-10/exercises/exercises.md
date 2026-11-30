@@ -38,7 +38,7 @@
 | Planet / ecology | Recommend / personalize |
 | Games/leisure | Translate / summarize |
 
-*Example of crossing: Nature × Recognizing images → an app that identifies dangerous mushrooms in photos.* 🍄
+*Example of crossing: Nature × Recognizing images → an app that identifies birds in photos.* 🍄
 
 ### Step 2 — Choose ONE idea (5 min)
 

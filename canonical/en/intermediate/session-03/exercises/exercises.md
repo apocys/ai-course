@@ -1,5 +1,5 @@
 # Exercises — Session 3 (Intermediate level)
-# Structured outing, temperature & assessments
+# Structured output, temperature & assessments
 
 **Program:** Applied AI — Yann Isola
 **Estimated total time:** 60–75 min (Exercise 3 is the main lab)

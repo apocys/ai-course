@@ -94,7 +94,7 @@ AI **simulates** millions of molecules on a computer and suggests the most promi
 
 - **Connected watches** that detect heart rhythm abnormalities and alert.
 - AI which monitors patient constants in the hospital and **warns the team** before a deterioration.
-- Medication reminders, fall detection in the elderly.**Question to the group:** *“Would you like an AI to read your radios? And she decides on the treatment on her own? »* → Almost everyone says yes to the first, no to the second. This is exactly the right intuition: **attend ≠ replace**.
+- Medication reminders, fall detection in the elderly.**Question to the group:** *“Would you like an AI to read your X-rays? And she decides on the treatment on her own? »* → Almost everyone says yes to the first, no to the second. This is exactly the right intuition: **attend ≠ replace**.
 
 ---
 

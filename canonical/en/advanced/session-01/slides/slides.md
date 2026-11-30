@@ -314,7 +314,7 @@ data: {"delta":{"type":"text_delta","text":"The"}}
 
 ---
 
-# Slide 20 — The HSE event cycle
+# Slide 20 — The SSE event cycle
 
 ```
 message_start          ← id, model, INPUT usage

@@ -170,7 +170,7 @@ An internal MCP server exposes 22 tools, including `get_client_name`, `get_clien
 
 A team is hesitating between stdio transport and HTTP (streamable) transport for its MCP servers. Which statement is correct?
 
-- HAS.stdio is suitable for local servers launched as a subprocess of the host application; HTTP is suitable for remote, shared servers with authentication
+- A.stdio is suitable for local servers launched as a subprocess of the host application; HTTP is suitable for remote, shared servers with authentication
 - B. HTTP is always preferable because it is more modern
 - C. stdio allows sharing of the same server between several remote machines
 - D. The transport modifies the available primitives: the resources only exist in HTTP

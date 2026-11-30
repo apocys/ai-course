@@ -74,7 +74,7 @@ What is the purpose of the attention mechanism in a transformer?
 - D. To compress the text to save memory
 
 **✅ Answer: B.**
-**Explanation:** Attention assigns to each pair of tokens a relevance weight, dynamically recalculated according to the context: in “The avocado eats an avocado”, the second “avocado” is pulled towards the meaning “fruit” by “eats”. It is this mechanism that resolves long-distance dependencies (e.g. attaching a pronoun to its distant antecedent).
+**Explanation:** Attention assigns to each pair of tokens a relevance weight, dynamically recalculated according to the context: in “the bank approved the loan”, “bank” is pulled towards the meaning “fruit” by “eats”. It is this mechanism that resolves long-distance dependencies (e.g. attaching a pronoun to its distant antecedent).
 
 ---
 
@@ -166,7 +166,7 @@ In the FineWeb type data pipeline presented in the session (the one that Andrej 
 
 The FineWeb authors compared two strategies: deduplicating all 96 crawls globally, or deduplicating each crawl independently. What did they notice?
 
-- HAS.Global deduplication results in better models because it removes more duplicates
+- A.Global deduplication results in better models because it removes more duplicates
 - B. Both strategies give identical results, deduplication is useless
 - C. Crawl by crawl deduplication gives better models: the global version over-represented old, poor quality data
 - D. Global deduplication is better but too expensive, so they chose the crawl version to save money

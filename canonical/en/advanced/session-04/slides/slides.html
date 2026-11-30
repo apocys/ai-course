@@ -142,7 +142,7 @@ If one agent is enough, one agent is enough.</p>
 Vertical/horizontal discriminant: <em>sequence of different natures</em> vs <em>parallelism of domains</em>.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="11" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
-<h1 id="slide-10--climbing-an-architectural-requirement">Slide 10 — Climbing: an architectural requirement</h1>
+<h1 id="slide-10--climbing-an-architectural-requirement">Slide 10 — Escalation: an architectural requirement</h1>
 <p>No agent system achieves 100% reliable autonomy.</p>
 <p><strong>HITL</strong> (<em>Human-in-the-Loop</em>): mechanisms by which a human <strong>validates, corrects or resumes</strong> the work of an agent.</p>
 <blockquote>
@@ -240,7 +240,7 @@ The confidence threshold alone does not catch it → hence this independent trig
 <li>the initial request</li>
 <li>the history of the agent's actions</li>
 <li>the hypotheses tested</li>
-<li>the <strong>precise</strong> reason for the climbing</li>
+<li>the <strong>precise</strong> reason for the escalation</li>
 </ul>
 <blockquote>
 <p>A transfer without context destroys the value of agent work.</p>
@@ -470,7 +470,7 @@ A component that “loses” the ID = broken observability at that specific loca
 <td>Diagram + 3 criteria</td>
 </tr>
 <tr>
-<td>Climbing</td>
+<td>Escalation</td>
 <td>Triggers, patterns, SLA?</td>
 <td>Policy + risk matrix</td>
 </tr>
@@ -501,7 +501,7 @@ A component that “loses” the ID = broken observability at that specific loca
 <li><strong>Retry without idempotence = duplicates</strong> → idempotence key first</li>
 <li><strong>Half-open</strong>: failure in semi-open → direct return to OPEN</li>
 <li><strong>Degrade capacity, never control</strong> → untouchable guardrails</li>
-<li>Cross-questions: “5 failures of a sub-agent?” → <strong>circuit breaker THEN climbing</strong></li>
+<li>Cross-questions: “5 failures of a sub-agent?” → <strong>circuit breaker THEN escalation</strong></li>
 </ol>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="31" data-paginate="true" data-theme="spawnkit" lang="fr-FR" data-marpit-pagination="31" style="--paginate:true;--theme:spawnkit;" data-marpit-pagination-total="31">
@@ -509,7 +509,7 @@ A component that “loses” the ID = broken observability at that specific loca
 <p><strong>Today:</strong></p>
 <ul>
 <li><img class="emoji" draggable="false" alt="🧪" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f9ea.svg" data-marp-twemoji=""/> 3 exercises: choice of decomposition · escalation policy · implementation errors</li>
-<li><img class="emoji" draggable="false" alt="🖥" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Interactive demo: decomposition visualizer, climbing builder, circuit breaker simulator</li>
+<li><img class="emoji" draggable="false" alt="🖥" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f5a5.svg" data-marp-twemoji=""/> Interactive demo: decomposition visualizer, escalation builder, circuit breaker simulator</li>
 <li><img class="emoji" draggable="false" alt="✅" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/2705.svg" data-marp-twemoji=""/> Validation quiz (10 questions — objective 8/10)</li>
 </ul>
 <p><strong>Session 5:</strong> evaluation and benchmarking of agentic systems</p>

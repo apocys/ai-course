@@ -176,7 +176,7 @@ color: var(--sk-teal);
 |---|---|
 | **Useful** 🎯 | What real problem? For which real people? |
 | **Realistic** 🔧 | What AI capacity seen in progress? What learning data? |
-| **Responsible** 🛡️ | What risk (bias, privacy, error)? What parade? |
+| **Responsible** 🛡️ | What risk (bias, privacy, error)? What safeguard? |
 
 > ⚠ **Forbidden: the magical AI that does everything.** If you can't tell what data it uses... the idea isn't ready!
 
@@ -210,7 +210,7 @@ color: var(--sk-teal);
 3. **For whom?** — describe ONE typical person
 4. **What does the app do?** — in one sentence
 5. **AI capacity + data** — how it learns
-6. **A risk + your parade** 🛡️
+6. **A risk + your safeguard** 🛡️
 7. **The “wow” moment** — when the user says thank you 🙏
 
 **![bg right:40%](../../../../../assets/beginner/session-10/slide-10-le-canevas-projet-fiche-canevas-stylis-e-avec-ca.png)**<!-- Notes: 5 minutes of storm of ideas (we note everything, we don't judge), 5 minutes of choice, 15 minutes of outline. Circulate between teams, follow-up questions in the guide. -->
@@ -228,7 +228,7 @@ color: var(--sk-teal);
 | Health · Games · Music | | **Voices** and sounds |
 | Travel · Cooking · Friends | | **Predict** · **recommend** |
 
-*Example: Nature × Images → the app that identifies dangerous mushrooms 🍄*
+*Example: Nature × Images → the app that identifies birds in your garden 🍄*
 
 > The web page’s “idea generator” does the cross-referencing for you!
 

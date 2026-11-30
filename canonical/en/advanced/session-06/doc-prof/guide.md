@@ -17,7 +17,7 @@ At the end of this session, each participant should be able to:
 2. **Structure an effective `CLAUDE.md` file**: project overview, conventions, common commands, known pitfalls (gotchas) — and explain why this file is *the #1 lever* for output quality.
 3. **Configure directory `.claude/`**: `settings.json` (tools authorized via `allowedTools`), custom commands (`.claude/commands/`), hooks.
 4. **Master the permissions model**: allow/deny by tool, auto-accept patterns, principle of least privilege applied to a coding agent.
-5. **Design a hooks system**: lifecycle events (`PreToolCall`, `PostToolCall`, `Notification`, `Stop`) for custom automation — auditing, guardrails, notifications.
+5. **Design a hooks system**: lifecycle events (`PreToolUse`, `PostToolUse`, `Notification`, `Stop`) for custom automation — auditing, guardrails, notifications.
 6. **Execute Claude Code in headless mode** (without interface, non-interactive) with `--print` / `-p` to integrate it into a CI/CD (Continuous Integration / Continuous Deployment) pipeline.
 7. **Design three CI/CD integration patterns**: automatic PR review (Pull Request, merge request), test generation, documentation update.
 8. **Mapping Built-in Tools** (Chapter 13): `Read`, `Write`, `Edit`, `MultiEdit`, `Bash`, `Glob`, `Grep`, `LS`, `TodoRead`, `TodoWrite`, `WebFetch`, `mcp__*` — and associate each tool with its risk level and permission requirement.
@@ -79,7 +79,7 @@ Repetition of the same context anchors concepts and prepares for the certificati
 | 2:15 – 2:25 | 10 mins | **Exercise 2 (scoping): CI/CD pipeline with Claude Code** — launching, finishing at home | Worksheet |
 | 2:25 – 2:30 | 5 mins | Quick quiz + Exit Tickets + announcement Session 7 | Slides 28–30 |
 
-**Flexibility note:** Exercise 2 (complete CI/CD) is the longest — it is designed to be *framed in session and completed at home*. If you fall behind, compress Part D to 10 minutes (only show `PreToolCall` and `Stop`), but **never** sacrifice Part C (permissions): this is the heart of the security model and the most tricky subject on the exam.
+**Flexibility note:** Exercise 2 (complete CI/CD) is the longest — it is designed to be *framed in session and completed at home*. If you fall behind, compress Part D to 10 minutes (only show `PreToolUse` and `Stop`), but **never** sacrifice Part C (permissions): this is the heart of the security model and the most tricky subject on the exam.
 
 ---
 
@@ -220,23 +220,23 @@ See worksheet. Participants write a`CLAUDE.md`complete for a project described i
 1. **Definition.** A hook is a **your own** script that Claude Code automatically executes at specific points in the lifecycle. Unlike the prompt (which the model can misinterpret), a hook is **deterministic**: it always executes, exactly as written.
 
 2. **The four events:**
-- `PreToolCall` — *before* each tool call. Can **block** the call (guardrail). Ex.: refuse any `Bash` containing `DROP TABLE`.
-- `PostToolCall` — *after* each tool call. Do not block, but observe and react. Ex.: launch the code formatter after each `Edit`.
+- `PreToolUse` — *before* each tool call. Can **block** the call (guardrail). Ex.: refuse any `Bash` containing `DROP TABLE`.
+- `PostToolUse` — *after* each tool call. Do not block, but observe and react. Ex.: launch the code formatter after each `Edit`.
 - `Notification` — when Claude Code needs human attention (permission request, question). Ex.: send a Slack message.
 - `Stop` — when the agent completes its response/task. E.g.: play a sound, trigger the rest of the pipeline, archive the session log.
 
 3. **Architect use case (the three families):**
-- **Guardrails** (PreToolCall): *inviolable* security policies, complementary to permissions — permissions say *which* tools, hooks say *what uses* of these tools.
-- **Quality automation** (PostToolCall): automatic lint/format, checking that modified files compile.
+- **Guardrails** (PreToolUse): *inviolable* security policies, complementary to permissions — permissions say *which* tools, hooks say *what uses* of these tools.
+- **Quality automation** (PostToolUse): automatic lint/format, checking that modified files compile.
 - **Observability** (all): complete audit log of each agent action — a frequent requirement in a regulated environment. Link to participant context: In a bank, this log is what the auditor will ask for.
 
-4.**Blocking semantics:** a `PreToolCall` hook that exits with a failure code (and/or message) **prevents the call** and returns the explanation to the model, which can adjust its strategy. It's a dialogue, not just a wall.
+4.**Blocking semantics:** a `PreToolUse` hook that exits with a failure code (and/or message) **prevents the call** and returns the explanation to the model, which can adjust its strategy. It's a dialogue, not just a wall.
 
 **To say:**
 
 > “Remember the division of labor: `CLAUDE.md` = what the agent *should* do (persuasion). Permissions = what it *can* do (capacity). Hooks = what happens *when he acts* (control and reaction). A certified architect knows how to choose the right level: you don't put in the prompt what should be a hook, and you don't put in a hook what should be a permission. »
 
-**Certification type question:** “The security team requires that no command containing `curl` to an external domain is ever executed, even if the user approves it. Prompt, permission or hook? » → Hook `PreToolCall` (inspection of command content + unconditional blocking). A `deny Bash(curl:*)` permission is also defensible — excellent opportunity to debate: the permission blocks *all* curl, the hook allows fine-grained logic (internal curl OK, external no).
+**Certification type question:** “The security team requires that no command containing `curl` to an external domain is ever executed, even if the user approves it. Prompt, permission or hook? » → Hook `PreToolUse` (inspection of command content + unconditional blocking). A `deny Bash(curl:*)` permission is also defensible — excellent opportunity to debate: the permission blocks *all* curl, the hook allows fine-grained logic (internal curl OK, external no).
 
 ---
 
@@ -244,7 +244,7 @@ See worksheet. Participants write a`CLAUDE.md`complete for a project described i
 
 See worksheet. Work on paper/publisher: design the hooks for a regulated environment. No need to execute — the exercise evaluates the **design**: choice of event, filtering logic, action.
 
-**Circulation:** the classic mistake is to put everything in `PreToolCall`. Push to justify: “why this control *before* rather than *after*? What does it cost in latency? »
+**Circulation:** the classic mistake is to put everything in `PreToolUse`. Push to justify: “why this control *before* rather than *after*? What does it cost in latency? »
 
 ---
 
@@ -260,7 +260,7 @@ See worksheet. Work on paper/publisher: design the hooks for a regulated environ
 
 **a) Automatic PR review.** Trigger: opening/updating a PR. The job checks out the code, launches `claude -p "Révise ce diff : bugs, sécurité, conventions du CLAUDE.md. Formate en Markdown."` with **read-only** permissions + `Bash(git diff:*)`. The output is posted as a PR comment via the forge API (GitHub/GitLab). *Architect's point: the AI review complements the human review, it does not replace it — configure it as non-blocking at first.*
 
-**b) Test generation.** Trigger: coverage drop or manual request. Permissions: read + `Write` (limited to the `tests/` folder if possible via hook!) + `Bash(pytest:*)`. The job commits the tests to a branch and opens a PR — **never direct push to main**. *Here is a perfect permission + hook marriage: `Write` authorized, hook `PreToolCall` which checks that the path starts with `tests/`.*
+**b) Test generation.** Trigger: coverage drop or manual request. Permissions: read + `Write` (limited to the `tests/` folder if possible via hook!) + `Bash(pytest:*)`. The job commits the tests to a branch and opens a PR — **never direct push to main**. *Here is a perfect permission + hook marriage: `Write` authorized, hook `PreToolUse` which checks that the path starts with `tests/`.*
 
 **c) Documentation update.** Trigger: merge on main. Claude Code compares code and doc, updates outdated sections, opens a doc PR.Permissions: read + `Edit` on `docs/`.
 

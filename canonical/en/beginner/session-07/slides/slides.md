@@ -85,10 +85,10 @@ Then:
 
 # 🏥 Assisted diagnosis
 
-A radiologist sees **hundreds of images per day**. At 300ᵉ, the eye gets tired.
-An AI analyzes the 300ᵉ with the same attention as the 1ʳᵉ.
+A radiologist sees **hundreds of images per day**. By the 300th, the eye gets tired.
+An AI analyzes the 300th with the same attention as the 1st.
 
-**How did she learn?** As for cats (session 2):
+**How did it learn?** As for cats (session 2):
 **hundreds of thousands of x-rays** labeled by doctors → the AI identifies the patterns.
 
 - Breast cancers on mammograms
@@ -135,8 +135,8 @@ a 50 year old puzzle. Nobel Prize in Chemistry 2024. ⚠
 
 # 🚗 Autonomous cars: the 5 levels ⚠| Level | Who drives? | Example |
 |---|---|---|
-| **1** | Humans, helped with ONE thing | Adaptive regulator |
-| **2** | Humans, speed + power steering | Most current “autopilots” |
+| **1** | Humans, helped with ONE thing | Adaptive cruise control |
+| **2** | Humans, speed + steering | Most current “autopilots” |
 | **3** | The car, under conditions | Highway traffic jams, rare models |
 | **4** | The car, in a defined area | Robotaxis (some cities) |
 | **5** | The car, everywhere, always | **Doesn't exist yet!** |
@@ -319,7 +319,7 @@ For each task, place the cursor between
 4. **WHAT HUMAN KEEP** — what decision remains human?
 5. **NAME + SLOGAN** — that hits! ✨
 
-⏱ **2 minutes flat** At 2:00 sharp: applause, even in full sentence.
+⏱ **2 minutes flat** At 2 minutes sharp: applause, even in full sentence.
 
 > The killer question (get ready):
 > * “And what do humans keep in your system?”*

@@ -1,5 +1,5 @@
 # Slides — Session 3 (Intermediate level)
-# Structured outing, temperature & assessments
+# Structured output, temperature & assessments
 
 **Program:** Applied AI — Yann Isola · 2 h · 28 slides
 Format: each slide = title + projected content + **speaker notes**.
@@ -153,7 +153,7 @@ if failure after N attempts:
     escalader_vers_humain(document)
 ```
 
-<!-- Notes: Three non-negotiable rules: (1) SPECIFIC feedback — “amount 402 is not shown anywhere in the document”, not “this is wrong, try again”; (2) attempt ceiling (2–3); (3) human climbing route. Infinite loop = infinite bill. -->
+<!-- Notes: Three non-negotiable rules: (1) SPECIFIC feedback — “amount 402 is not shown anywhere in the document”, not “this is wrong, try again”; (2) attempt ceiling (2–3); (3) human escalation route. Infinite loop = infinite bill. -->
 
 ---
 

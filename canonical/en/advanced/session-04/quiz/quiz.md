@@ -60,7 +60,7 @@
 
 ---
 
-**Q6.** An agent prepares funds withdrawal instructions. The policy requires that a human approve each instruction before execution, but the agent must not be stuck waiting. Which climbing pattern corresponds?
+**Q6.** An agent prepares funds withdrawal instructions. The policy requires that a human approve each instruction before execution, but the agent must not be stuck waiting. Which escalation pattern corresponds?
 
 - A) Pause-and-ask: the agent suspends its execution until the response
 - B) Queue-for-review: the agent finishes its preparation, the result awaits approval in a queue, the agent is released
@@ -123,5 +123,5 @@
 
 **Analysis of common errors:**
 - Q4 and Q5 are the discriminators of the certification level: volume ≠ decomposition, and self-declared confidence ≠ perimeter detection.
-- Q6 vs Q7: check that the distinction between the three climbing patterns is acquired; otherwise, return to §2.3 of the guide with a chronological example.
+- Q6 vs Q7: check that the distinction between the three escalation patterns is acquired; otherwise, return to §2.3 of the guide with a chronological example.
 - Q9: circuit breaker transitions are systematically evaluated during the exam — use the simulator on the web page in the event of collective failure.

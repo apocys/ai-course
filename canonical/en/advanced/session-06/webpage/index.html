@@ -410,7 +410,7 @@ function auditPerms(allow,deny,bashPatterns){
   else if(regime['Bash']==='allow'&&bashPatterns.length) pts.push(['ok',"Bash restricted by pattern whitelist — the right reflex"]);
   if(regime['WebFetch']==='allow') pts.push(['warn',"WebFetch in allow: unreliable web content = prompt injection vector + exfiltration possible"]);
   const writers=['Write','Edit','MultiEdit'].filter(w=>regime[w]==='allow');
-  if(writers.length) pts.push(['warn',"Self-accepted writing ("+writers.join(', ')+"): legitimate only if the task requires it — consider the PreToolCall hook to limit the paths"]);
+  if(writers.length) pts.push(['warn',"Self-accepted writing ("+writers.join(', ')+"): legitimate only if the task requires it — consider the PreToolUse hook to limit the paths"]);
   if(regime['mcp__*']==='allow') pts.push(['warn',"mcp__* en allow global: audit each MCP server as a security dependency"]);
   const asks=tools.filter(t=>regime[t.n]==='ask').length;
   if(asks>0) pts.push(['warn',asks+" tool(s) in “Ask”: OK in interactive, but in HEADLESS mode these tools will simply be REFUSED (no one confirms)"]);

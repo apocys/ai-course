@@ -94,7 +94,7 @@ A multimodal AI can **understand and create**:
 | The view 👁 | Computer vision | Face unlock |
 | Hearing 👂 | Voice recognition | “Hey Siri…” |
 | The word 🗣 | Speech synthesis | The GPS that speaks |
-| The drawing ✍ | Image generation | DALL-E, Midjourney ⚠ |
+| The drawing ✍ | Image generation | ChatGPT Images, Midjourney ⚠ |
 
 ⚠ **Nuance:** AI does not “see” like we do.
 She transforms everything into **numbers** and looks for patterns in them. No consciousness — of calculation.
@@ -178,7 +178,7 @@ This is why humans maintain control over important decisions.
 You write a **description** (a *prompt*) → the AI creates the image.
 
 **The big names** ⚠ *(it’s evolving quickly!)*:
-- **DALL-E** (OpenAI) — integrated with ChatGPT
+- **ChatGPT Images** (OpenAI) — replaced DALL-E in 2026
 - **Midjourney** — the artistic rendering
 - **Stable Diffusion** — open source (open code)
 
@@ -237,7 +237,7 @@ The AI ​​learned from **thousands of hours of speaking**.
 **Music — Suno, Udio…** ⚠
 A description → a complete song: lyrics, vocals, instruments 🤯
 
-**Video — Sora, Veo, Runway…** ⚠
+**Video — Veo, Runway (OpenAI closed Sora in 2026)…** ⚠
 A text → a short realistic video.
 Still imperfect: weird physics, objects that appear/disappear…
 

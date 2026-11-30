@@ -243,7 +243,7 @@ jobs:
 <thead>
 <tr>
 <th>Requirement</th>
-<th>Chosen hook event (<code>PreToolCall </code> / <code>PostToolCall </code> / <code>Notification </code> / <code>Stop </code>)</th>
+<th>Chosen hook event (<code>PreToolUse </code> / <code>PostToolUse </code> / <code>Notification </code> / <code>Stop </code>)</th>
 <th>Blocking?</th>
 <th>Script logic (pseudo-code, 3–6 lines)</th>
 <th>Why NOT a simple instruction in <a href="http://CLAUDE.md">CLAUDE.md</a> ?</th>
@@ -291,8 +291,8 @@ jobs:
 <h4>Part 3 — Architect Questions (3–5 lines each)</h4>
 <ol>
 <li><strong>E1 could also be handled by a permission <code>deny </code></strong> (e.g. prohibit <code>Bash(psql:*)</code>). Compare the two approaches: what do we lose, what do we gain with the hook? When to choose one or the other?</li>
-<li><strong>E3 in <code>PreToolCall </code> Or <code>PostToolCall </code> ?</strong> The statement asks to log the <em>results </em> — what does this impose? Can you need both?</li>
-<li>A hook <code>PostToolCall </code> reformatting (E2) which <strong>failed </strong> (plant ruff): what should happen? Should the session end? Justify your failure policy.</li>
+<li><strong>E3 in <code>PreToolUse </code> Or <code>PostToolUse </code> ?</strong> The statement asks to log the <em>results </em> — what does this impose? Can you need both?</li>
+<li>A hook <code>PostToolUse </code> reformatting (E2) which <strong>failed </strong> (plant ruff): what should happen? Should the session end? Justify your failure policy.</li>
 <li>Management asks: “can we trust the model to respect E1 if we write it in UPPER CASE in <a href="http://CLAUDE.md">CLAUDE.md</a> ? » Write the architect’s response in 3 sentences, with the words <em>probabilistic </em> And <em>determinist </em>.</li>
 </ol>
 <h3>Evaluation criteria (/10)</h3>
@@ -320,9 +320,9 @@ jobs:
 </table>
 <h3>Expected answer key (teacher’s cheat sheet — do not distribute)</h3>
 <ul>
-<li><strong>E1</strong> → <code>PreToolCall </code>, blocking. Hook rather than permission if you want to authorize <code>psql </code> towards the basics of dev/staging (fine conditional logic, impossible with a simple deny pattern).</li>
-<li><strong>E2</strong> → <code>PostToolCall </code> (filtered on <code>Edit </code>/<code>MultiEdit </code>/<code>Write </code>), non-blocking. Instruction <a href="http://CLAUDE.md">CLAUDE.md</a> insufficient: formatting must be <em>guaranteed </em>, not likely.</li>
-<li><strong>E3</strong> → <code>PostToolCall </code> to capture the results (the <code>PreToolCall </code> does not yet know the result); both if we also want to track blocked attempts. Non-blocking, but strict failure policy to discuss (an audit that no longer logs is a dead audit).</li>
+<li><strong>E1</strong> → <code>PreToolUse </code>, blocking. Hook rather than permission if you want to authorize <code>psql </code> towards the basics of dev/staging (fine conditional logic, impossible with a simple deny pattern).</li>
+<li><strong>E2</strong> → <code>PostToolUse </code> (filtered on <code>Edit </code>/<code>MultiEdit </code>/<code>Write </code>), non-blocking. Instruction <a href="http://CLAUDE.md">CLAUDE.md</a> insufficient: formatting must be <em>guaranteed </em>, not likely.</li>
+<li><strong>E3</strong> → <code>PostToolUse </code> to capture the results (the <code>PreToolUse </code> does not yet know the result); both if we also want to track blocked attempts. Non-blocking, but strict failure policy to discuss (an audit that no longer logs is a dead audit).</li>
 <li><strong>E4</strong> → <code>Stop </code>, non-blocking, calls <code>notify-slack.sh </code>.</li>
 <li>Question 4, standard answer: “No. A prompt instruction is <em>probabilistic </em> : the model almost always follows it, but “almost” is unacceptable for a conformance requirement. A hook is <em>determinist </em> : it executes every time, regardless of the state of the context. Regulatory requirements go in code, not text. »</li>
 </ul>

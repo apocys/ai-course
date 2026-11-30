@@ -96,7 +96,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li><strong>Structure a file <code>CLAUDE.md </code> effective </strong> : project overview, conventions, common commands, known gotchas — and explain why this file is <em>lever n°1</em> of the quality of the outputs.</li>
 <li><strong>Configure directory <code>.claude/</code></strong> : <code>settings.json </code> (tools authorized via <code>allowedTools </code>), custom orders (<code>.claude/commands/</code>), hooks.</li>
 <li><strong>Master the permissions model </strong> : allow/deny by tool, auto-accept patterns, principle of least privilege applied to a coding agent.</li>
-<li><strong>Design a hook system </strong> : lifecycle events (<code>PreToolCall </code>, <code>PostToolCall </code>, <code>Notification </code>, <code>Stop </code>) for custom automation — auditing, guardrails, notifications.</li>
+<li><strong>Design a hook system </strong> : lifecycle events (<code>PreToolUse </code>, <code>PostToolUse </code>, <code>Notification </code>, <code>Stop </code>) for custom automation — auditing, guardrails, notifications.</li>
 <li><strong>Execute Claude Code in headless mode </strong> (without interface, non-interactive) with <code>--print </code> / <code>-p </code> to integrate it into a CI/CD pipeline (Continuous Integration / Continuous Deployment).</li>
 <li><strong>Design three CI/CD integration patterns </strong> : automatic PR review (Pull Request, merge request), test generation, documentation update.</li>
 <li><strong>Map built-in tools </strong> (Chapter 13): <code>Read </code>, <code>Write </code>, <code>Edit </code>, <code>MultiEdit </code>, <code>Bash </code>, <code>Glob </code>, <code>Grep </code>, <code>LS </code>, <code>TodoRead </code>, <code>TodoWrite </code>, <code>WebFetch </code>, <code>mcp__*</code> — and associate each tool with its level of risk and its need for permission.</li>
@@ -219,7 +219,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 </tr>
 </tbody>
 </table>
-<p><strong>Flexibility rating:</strong> Exercise 2 (complete CI/CD) is the longest — it is designed to be <em>framed in session and finished at home </em>. If you fall behind, compress Part D to 10 minutes (show only <code>PreToolCall </code> And <code>Stop </code>), but do not sacrifice <strong>Never </strong> Part C (permissions): this is the heart of the security model and the most tricky subject under examination.</p>
+<p><strong>Flexibility rating:</strong> Exercise 2 (complete CI/CD) is the longest — it is designed to be <em>framed in session and finished at home </em>. If you fall behind, compress Part D to 10 minutes (show only <code>PreToolUse </code> And <code>Stop </code>), but do not sacrifice <strong>Never </strong> Part C (permissions): this is the heart of the security model and the most tricky subject under examination.</p>
 <hr>
 <h2>3. Detailed teaching notes by sequence</h2>
 <h3>0:00 – 0:05 | Reception and framing</h3>
@@ -427,8 +427,8 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li>
 <p><strong>The four events:</strong></p>
 <ul>
-<li><code>PreToolCall </code> — <em>Before </em> each tool call. Can <strong>to block </strong> the appeal (safeguard). Ex.: refuse everything <code>Bash </code> containing <code>DROP TABLE </code>.</li>
-<li><code>PostToolCall </code> — <em>After </em> each tool call. Do not block, but observe and react. Ex.: launch the code formatter after each <code>Edit </code>.</li>
+<li><code>PreToolUse </code> — <em>Before </em> each tool call. Can <strong>to block </strong> the appeal (safeguard). Ex.: refuse everything <code>Bash </code> containing <code>DROP TABLE </code>.</li>
+<li><code>PostToolUse </code> — <em>After </em> each tool call. Do not block, but observe and react. Ex.: launch the code formatter after each <code>Edit </code>.</li>
 <li><code>Notification </code> — when Claude Code needs human attention (permission request, question). Ex.: send a Slack message.</li>
 <li><code>Stop </code> — when the agent completes its response/task. E.g.: play a sound, trigger the rest of the pipeline, archive the session log.</li>
 </ul>
@@ -436,24 +436,24 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li>
 <p><strong>Architect use cases (the three families):</strong></p>
 <ul>
-<li><strong>Guardrails </strong> (PreToolCall): security policies <em>inviolable </em>, complementary to permissions — permissions say <em>which </em> tools, hooks say <em>what uses </em> of these tools.</li>
-<li><strong>Quality automation </strong> (PostToolCall): Auto lint/format, check that modified files compile.</li>
+<li><strong>Guardrails </strong> (PreToolUse): security policies <em>inviolable </em>, complementary to permissions — permissions say <em>which </em> tools, hooks say <em>what uses </em> of these tools.</li>
+<li><strong>Quality automation </strong> (PostToolUse): Auto lint/format, check that modified files compile.</li>
 <li><strong>Observability </strong> (all): complete audit log of each agent action — common requirement in a regulated environment. Link to the context of the participants: in a bank, this log is what the auditor will ask for.</li>
 </ul>
 </li>
 <li>
-<p><strong>Blocking semantics:</strong> a hook <code>PreToolCall </code> which exits with a failure code (and/or message) <strong>prevents the call </strong> and sends the explanation back to the model, which can adjust its strategy. It’s a dialogue, not just a wall.</p>
+<p><strong>Blocking semantics:</strong> a hook <code>PreToolUse </code> which exits with a failure code (and/or message) <strong>prevents the call </strong> and sends the explanation back to the model, which can adjust its strategy. It’s a dialogue, not just a wall.</p>
 </li>
 </ol>
 <p><strong>To say:</strong></p>
 <blockquote>
 <p>“Remember the division of labor: <code>CLAUDE.md </code> = what the agent <em>should </em> do (persuasion). Permissions = what <em>can </em> do (ability). Hooks = what happens <em>when he acts </em> (control and reaction). A certified architect knows how to choose the right level: you don't put in the prompt what should be a hook, and you don't put in a hook what should be a permission. »</p>
 </blockquote>
-<p><strong>Standard certification question:</strong> “The security team requires that no order containing <code>curl </code> to an external domain is never executed, even if the user approves it. Prompt, permission or hook? » → Hook <code>PreToolCall </code> (inspection of order content + unconditional blocking). A permission <code>deny Bash(curl:*)</code> is also defensible — excellent opportunity for debate: permission blocks <em>All </em> curl, the hook allows fine logic (internal curl OK, external no).</p>
+<p><strong>Standard certification question:</strong> “The security team requires that no order containing <code>curl </code> to an external domain is never executed, even if the user approves it. Prompt, permission or hook? » → Hook <code>PreToolUse </code> (inspection of order content + unconditional blocking). A permission <code>deny Bash(curl:*)</code> is also defensible — excellent opportunity for debate: permission blocks <em>All </em> curl, the hook allows fine logic (internal curl OK, external no).</p>
 <hr>
 <h3>1:45 – 2:00 | Exercise 3 (getting started) — Design a hook system</h3>
 <p>See worksheet. Work on paper/publisher: design the hooks for a regulated environment. No need to perform — the exercise assesses the <strong>design </strong> : choice of event, filtering logic, action.</p>
-<p><strong>Traffic :</strong> the classic mistake is to put everything <code>PreToolCall </code>. Push to justify: “why this control <em>Before </em> rather than <em>After </em> ? What does it cost in latency? »</p>
+<p><strong>Traffic :</strong> the classic mistake is to put everything <code>PreToolUse </code>. Push to justify: “why this control <em>Before </em> rather than <em>After </em> ? What does it cost in latency? »</p>
 <hr>
 <h3>2:00 – 2:15 | Part E — Headless mode &amp; CI/CD: the pipeline employee</h3>
 <p><strong>Key concepts:</strong></p>
@@ -467,7 +467,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <li>
 <p><strong>The three integration patterns to know for certification:</strong></p>
 <p><strong>a) Automatic PR review.</strong> Trigger: opening/updating a PR. The job checks out the code, launches <code>claude -p &quot;Révise ce diff : bugs, sécurité, conventions du CLAUDE.md. Formate en Markdown.&quot;</code> with permissions <strong>read only </strong> + <code>Bash(git diff:*)</code>. The output is posted as a PR comment via the forge API (GitHub/GitLab). <em>Architect's point: the AI ​​review complements the human review, it does not replace it — configure it as non-blocking at the start.</em></p>
-<p><strong>b) Test generation.</strong> Trigger: coverage drop or manual request. Permissions: read + <code>Write </code> (limited to the file <code>tests/</code> if possible via hook!) + <code>Bash(pytest:*)</code>. The job commits the tests to a branch and opens a PR — <strong>never direct push on hand </strong>. <em>Here is a perfect permission + hook marriage: <code>Write </code> allowed hook <code>PreToolCall </code> which checks that the path begins with <code>tests/</code>.</em></p>
+<p><strong>b) Test generation.</strong> Trigger: coverage drop or manual request. Permissions: read + <code>Write </code> (limited to the file <code>tests/</code> if possible via hook!) + <code>Bash(pytest:*)</code>. The job commits the tests to a branch and opens a PR — <strong>never direct push on hand </strong>. <em>Here is a perfect permission + hook marriage: <code>Write </code> allowed hook <code>PreToolUse </code> which checks that the path begins with <code>tests/</code>.</em></p>
 <p><strong>c) Documentation update.</strong> Trigger: merge on main. Claude Code compares code and doc, updates outdated sections, opens a doc PR. Permissions: read + <code>Edit </code> on <code>docs/</code>.</p>
 </li>
 <li>

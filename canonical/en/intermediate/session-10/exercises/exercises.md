@@ -104,7 +104,7 @@ Design **a complete AI product, from the blank sheet to the deployment plan**, o
 | 4 | **Evaluation plan** | /15 | Realistic and sourced evaluation game (5); explicit production metrics and threshold (5); continuous post-launch evaluation + segmentation if relevant (5) |
 | 5 | **Deployment plan** | /12 | Boss justified (4); latency budget + cost estimate with assumptions ⚠ (4); observability and soft launch (4) |
 | 6 | **Risk analysis** | /15 | 5 risks covering technical/ethical/legal (6); correct and well-argued AI Act classification ⚠ (4); concrete and proportionate mitigations (5) |
-| 7 | **Governance** | /12 | Clear nominal responsibilities (4); human in the loop positioned in the right place (4); climbing + documentary artifacts (4) |
+| 7 | **Governance** | /12 | Clear nominal responsibilities (4); human in the loop positioned in the right place (4); escalation + documentary artifacts (4) |
 | 8 | **Pitch quality** | /7 | Time keeping (2); clarity and structure (3); answers to questions (2) |
 | | **TOTAL** | **/100** | |
 

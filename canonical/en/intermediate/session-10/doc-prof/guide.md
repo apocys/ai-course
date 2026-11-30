@@ -169,7 +169,7 @@ Entrée utilisateur → [1. Garde-fous d'entrée] → LLM → [2. Filtrage de so
 - **High risk** → authorized under heavy obligations (risk management, quality data, documentation, human supervision, recording). Examples: recruitment (**RecrutIA is here!**), credit, education, medical devices.
 - **Limited risk** → transparency obligations. Example: a chatbot must declare itself as AI; generated content such as deepfakes to report.
 - **Minimal risk** → no specific obligation. Examples: spam filter, corrector.
-- Maximum sanctions of around €35 ​​million or 7% of global turnover ⚠ for prohibited practices.
+- Sanctions: prohibited practices up to €35M or 7% of global turnover; high-risk breaches up to €15M or 3% ⚠ for prohibited practices.
 2. **GDPR**: applies as soon as there is personal data - therefore to almost any corporate AI project. AI touchpoints: legal basis for processing, minimization, right of access/deletion (complicated with a history of prompts!), and the article governing **fully automated decisions** producing significant effects — yet another argument for the human in the loop.
 3. **Sector:** finance (regulators' requirements on models), health (medical device if AI participates in diagnosis ⚠), legal, insurance. Message: “Your sector probably already has a text that concerns you — ask your compliance. »
 

@@ -144,7 +144,7 @@ This is the heart of the session. An analogy by fashion, to be hammered home.
 
 Two VERY different moments in the life of an AI:
 
-| | 🏋️ Workout | ⚡ Usage (inference) |
+| | 🏋️ Training | ⚡ Usage (inference) |
 |---|---|---|
 | It's what ? | AI learns from data | AI answers a question |
 | How long ? | Weeks, months | Less than a second |

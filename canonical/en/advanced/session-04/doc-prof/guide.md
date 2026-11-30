@@ -25,7 +25,7 @@ At the end of this session, participants will be able to:
 | Block | Duration | Content |
 |------|-------|---------|
 | 1 | 40 mins | Task Decomposition Strategies (Chapter 8) |
-| 2 | 40 mins | Climbing and Human-in-the-Loop (Chapter 9) |
+| 2 | 40 mins | Escalation and Human-in-the-Loop (Chapter 9) |
 | 3 | 40 mins | Multi-agent error handling (Chapter 10) |
 | 4 | 90 mins | Practical exercises + interactive demonstration (web page) |
 | 5 | 10 mins | Validation and summary quiz |
@@ -144,9 +144,9 @@ Orchestrateur racine
 
 ---
 
-# Block 2 — Climbing and Human-in-the-Loop (HITL)
+# Block 2 — Escalation and Human-in-the-Loop (HITL)
 
-## 2.1 Why climbing is an architecture requirement, not an option
+## 2.1 Why escalation is an architecture requirement, not an option
 
 No agent system achieves 100% reliable autonomy. The architect must design *from the start* the paths by which the system returns to humans. A system without explicit escalation still escalates — but in a chaotic way: support tickets, incidents, loss of confidence.
 
@@ -183,7 +183,7 @@ Certain actions are escalated *by nature*, regardless of trust: transfer beyond 
 | **Medium** | Autonomous + retrospective review | Prior human approval |
 | **High** | Prior human approval | Human approval + double validation |
 
-## 2.3 The three climbing patterns
+## 2.3 The three escalation patterns
 
 ### Pattern 1 — Pause-and-ask
 
@@ -210,7 +210,7 @@ The agent **abandons** the task and transfers it entirely to a human, with all t
 
 ## 2.4 Integration of human feedback
 
-Climbing isn't just a safety net — it's a **learning sensor**.Every human correction is data.
+Escalation isn't just a safety net — it's a **learning sensor**.Every human correction is data.
 
 **Four-step feedback loop:**
 
@@ -475,7 +475,7 @@ Trace corr-a1b9f3 (durée totale : 42,3 s)
 | Domain | Design Question | Deliverable artifact |
 |---|---|---|
 | Decomposition | Vertical, horizontal, recursive — and why? | Architecture diagram + justification of the 3 criteria |
-| Climbing | What triggers, what patterns, what SLAs? | Escalation policy + risk matrix |
+| Escalation | What triggers, what patterns, what SLAs? | Escalation policy + risk matrix |
 | Errors | What happens when X falls? (for each X) | Failure mode map + degradation scale |
 | Retry | Which tools are idempotent? | Annotated tool specification |
 | Observability | Can we replay the story of a request? | Correlation ID propagation scheme |

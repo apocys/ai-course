@@ -117,7 +117,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <tr>
 <td>2</td>
 <td>40 mins</td>
-<td>Climbing and Human-in-the-Loop (Chapter 9)</td>
+<td>Escalation and Human-in-the-Loop (Chapter 9)</td>
 </tr>
 <tr>
 <td>3</td>
@@ -270,8 +270,8 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <p><strong>Certification pitfall:</strong> exam questions often oppose vertical and horizontal on an ambiguous case. The reliable discriminator: <em>sequentiality of different natures </em> → vertical; <em>domain parallelism </em> → horizontal.</p>
 </blockquote>
 <hr>
-<h1>Block 2 — Climbing and Human-in-the-Loop (HITL)</h1>
-<h2>2.1 Why climbing is an architectural requirement, not an option</h2>
+<h1>Block 2 — Escalation and Human-in-the-Loop (HITL)</h1>
+<h2>2.1 Why escalation is an architectural requirement, not an option</h2>
 <p>No agent system achieves 100% reliable autonomy. The architect must design <em>from the start </em> the paths by which the system gives back to humans. A system without explicit escalation still escalates — but in a chaotic way: support tickets, incidents, loss of confidence.</p>
 <p><strong>HITL (Human-in-the-Loop)</strong> designates the set of mechanisms by which a human validates, corrects or takes over the work of an agent.</p>
 <h2>2.2 The three escalation triggers</h2>
@@ -320,7 +320,7 @@ if assessment.confidence &lt; CONFIDENCE_THRESHOLD:
 </tr>
 </tbody>
 </table>
-<h2>2.3 The three climbing patterns</h2>
+<h2>2.3 The three escalation patterns</h2>
 <h3>Pattern 1 — Pause-and-ask</h3>
 <p>The agent <strong>suspend </strong> its execution, asks a specific question to the human, waits for the answer, then continues. Synchronous from a task perspective.</p>
 <ul>
@@ -342,7 +342,7 @@ if assessment.confidence &lt; CONFIDENCE_THRESHOLD:
 <li><strong>Golden rule of transfer:</strong> humans must not <strong>never start from scratch </strong>. The transfer packet contains: the initial request, the history of the agent's actions, the hypotheses tested, the precise reason for the escalation. A transfer without context destroys the value of agent work.</li>
 </ul>
 <h2>2.4 Integration of human feedback</h2>
-<p>Climbing isn’t just a safety net — it’s a <strong>learning sensor </strong>. Every human correction is data.</p>
+<p>Escalation isn’t just a safety net — it’s a <strong>learning sensor </strong>. Every human correction is data.</p>
 <p><strong>Four-step feedback loop:</strong></p>
 <ol>
 <li><strong>Capture </strong> : each human decision (approval, rejection, correction) is logged in a structured way: <code>{task_id, sortie_agent, action_humaine, sortie_corrigée, motif}</code>.</li>

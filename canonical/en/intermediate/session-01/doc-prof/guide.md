@@ -80,7 +80,7 @@ Repeat this idea in different forms throughout the session. This is the common t
 
 **What to say - the narrative framework in 4 eras:**
 
-1. **The era of rules (1950s–1990s).** “It was believed that it was enough to write all the rules by hand. Concrete example: a rules-based spam filter — “if the email contains the word FREE in capital letters, it’s spam.” Problem: Spammers write "GR4TUIT" and the rule fails. Handwritten rules don't scale. »
+1. **The era of rules (1950s–1990s).** “It was believed that it was enough to write all the rules by hand. Concrete example: a rules-based spam filter — “if the email contains the word FREE in capital letters, it’s spam.” Problem: Spammers write "FR33" and the rule fails. Handwritten rules don't scale. »
 
 2. **Classic machine learning (1990s–2010s).** “Change in philosophy: instead of writing the rules, we show examples and the machine discovers the rules itself. The spam filter learns from 100,000 emails labeled "spam/not spam". But a human must still choose the characteristics to observe (word frequency, presence of links, etc.). »
 
@@ -173,7 +173,7 @@ Answer: more powerful. A thesaurus is binary (synonymous or not). The space of e
 
 **What to say:**
 
-1. **The problem of ambiguity.** Write on the board: “The avocado eats an avocado. » “The word 'lawyer' appears twice — a profession, a fruit. How does the model know? Thanks to the context: "eat" points to the fruit for the second, "L'" + subject position points to the person for the first.Attention is the mechanism that formalizes this “look towards the context”. »
+1. **The problem of ambiguity.** Write on the board: “The bank by the river closed; my bank approved the loan. » “The word 'lawyer' appears twice — a profession, a fruit. How does the model know? Thanks to the context: "eat" points to the fruit for the second, "L'" + subject position points to the person for the first.Attention is the mechanism that formalizes this “look towards the context”. »
 
 2. **Intuitive mechanics.** “For each token, the model asks the question: *what other tokens in the sentence help me clarify my meaning here, now?* Each token distributes “attention weights” — a percentage of importance — over all other tokens. Then it updates its own representation by mixing the information from the tokens deemed relevant. And this is done in parallel for all the tokens, over dozens of successive layers. »
 
@@ -217,8 +217,8 @@ See exercise sheet, Exercise 2. In pairs, 6 minutes + 2 minutes of collective co
 
 | Step | Analogy | What we learn | Cost order |
 |---|---|---|---|
-| Pre-workout | University | Language, facts, reasoning | Very high ⚠ |
-| Post-workout (RLHF) | Finishing School | Usefulness, tone, security | Medium ⚠ |
+| Pre-training | University | Language, facts, reasoning | Very high ⚠ |
+| Post-training (RLHF) | Finishing School | Usefulness, tone, security | Medium ⚠ |
 | Fine-tuning | Onboarding in business | Job specialization | Low ⚠ |
 
 4. **Inference — and the memory bottleneck.** “Once trained, using the model is called *inference*: your prompt goes in, the tokens come out one by one. Counterintuitive point: what limits speed is not computing power, it's **memory bandwidth**. For what ? To generate EACH token, all of the model parameters — tens or hundreds of gigabytes — must be transferred from memory to the calculation units. The calculation itself is fast; it's the moving of the data that takes time. Analogy: a star chef (calculation) who must fetch each ingredient from a warehouse on the other side of the city (memory). The boss is never the problem; the shuttle, yes. » Practical consequence to be given: “this is why chip manufacturers are fighting over memory bandwidth (HBM — High Bandwidth Memory), and why small models respond faster: fewer parameters to move per token. »

@@ -78,7 +78,7 @@ What do we say about the environmental impact of training very large AIs? ⚠
 - D. Only small AIs consume energy
 
 ### Question 10
-The European AI Act (2024 ⚠) classifies AI by level of risk. What use is INTERDIT (unacceptable risk)?
+The European AI Act (2024 ⚠) classifies AI by level of risk. What use is BANNED (unacceptable risk)?
 
 - A. A spam filter for emails
 - B. A chatbot that clearly indicates that it is an AI

@@ -64,7 +64,7 @@ What does MCP mean and what problem does it solve?
 ### Question 8
 In the MCP architecture, what are the roles of the Host, Client and Server?
 
-- HAS.Host = the datacenter; Customer = the human user; Server = the AI model
+- A.Host = the datacenter; Customer = the human user; Server = the AI model
 - B. Host = the tool provider; Client = your application; Server = model
 - C. Host = your application (where the model lives); Client = the connector inside the host (one per server); Server = the program that exposes tools, resources and prompts
 - D. The three terms designate the same component seen from three angles

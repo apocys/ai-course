@@ -221,7 +221,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <p><strong>What to say - the narrative framework in 4 eras:</strong></p>
 <ol>
 <li>
-<p><strong>The period era (1950s–1990s).</strong> “We believed that it was enough to write all the rules by hand. Concrete example: a rules-based spam filter — “if the email contains the word FREE in capital letters, it’s spam”. Problem: Spammers write “GR4TUIT” and the rule fails. Handwritten rules don’t scale. »</p>
+<p><strong>The rules era (1950s–1990s).</strong> “We believed that it was enough to write all the rules by hand. Concrete example: a rules-based spam filter — “if the email contains the word FREE in capital letters, it’s spam”. Problem: Spammers write “FR33” and the rule fails. Handwritten rules don’t scale. »</p>
 </li>
 <li>
 <p><strong>Classical machine learning (1990s–2010s).</strong> “Change of philosophy: instead of writing the rules, we show examples and the machine discovers the rules itself. The spam filter learns from 100,000 emails labeled “spam/not spam”. But a human must still choose the characteristics to observe (word frequency, presence of links, etc.). »</p>
@@ -315,7 +315,7 @@ Answer: more powerful. A thesaurus is binary (synonymous or not). The space of e
 <p><strong>What to say:</strong></p>
 <ol>
 <li>
-<p><strong>The problem of ambiguity.</strong> Write on the board: “The avocado eats an avocado. » “The word “lawyer” appears twice — a profession, a fruit. How does the model know? Thanks to the context: “eat” points to the fruit for the second, “L” + subject position points to the person for the first. Attention is the mechanism that formalizes this “look towards the context”. »</p>
+<p><strong>The problem of ambiguity.</strong> Write on the board: “The bank by the river closed; my bank approved the loan. » “The word “lawyer” appears twice — a profession, a fruit. How does the model know? Thanks to the context: “eat” points to the fruit for the second, “L” + subject position points to the person for the first. Attention is the mechanism that formalizes this “look towards the context”. »</p>
 </li>
 <li>
 <p><strong>Intuitive mechanics.</strong> “For each token, the model asks the question: <em>what other tokens in the sentence help me clarify my meaning here, now?</em> Each token distributes “attention weights” — a percentage of importance — over all other tokens. Then it updates its own representation by mixing the information from the tokens deemed relevant. And this is done in parallel for all the tokens, over dozens of successive layers. »</p>
@@ -347,7 +347,7 @@ Honest answer to give: “It’s calculation — matrix multiplications — whos
 <p><strong>What to say — the analogy of training a professional:</strong></p>
 <ol>
 <li>
-<p><strong>Pre-workout = college.</strong> “We make the model read an immense part of the available text: thousands of billions of tokens (⚠ orders of magnitude in constant growth). The task is disarmingly simple: <em>predict the next token </em>. “The cat sleeps on the ___” → “sofa”. By practicing billions of times, the model is forced to absorb grammar, facts, styles, basic reasoning — because all of this helps predict better. Result: a very learned but rough model – like a brilliant graduate who has never spoken to a client. He completes the text, he does not “respond”. Cost: tens to hundreds of millions of dollars of calculation for the largest models (⚠ figures changing rapidly). »</p>
+<p><strong>Pre-training = college.</strong> “We make the model read an immense part of the available text: thousands of billions of tokens (⚠ orders of magnitude in constant growth). The task is disarmingly simple: <em>predict the next token </em>. “The cat sleeps on the ___” → “sofa”. By practicing billions of times, the model is forced to absorb grammar, facts, styles, basic reasoning — because all of this helps predict better. Result: a very learned but rough model – like a brilliant graduate who has never spoken to a client. He completes the text, he does not “respond”. Cost: tens to hundreds of millions of dollars of calculation for the largest models (⚠ figures changing rapidly). »</p>
 </li>
 <li>
 <p><strong>Post-training / RLHF = finishing school.</strong> “RLHF: Reinforcement Learning from Human Feedback. Annotators compare pairs of responses (“which is more useful, more honest, less dangerous?”) and the model is adjusted to produce more responses of the preferred type. This is what turns a completion engine into an assistant: tone, format, refusal of dangerous requests, ability to follow instructions. Analogy: finishing school — the knowledge is already there, we learn the manners, the format, the ethics. »</p>
@@ -368,13 +368,13 @@ Honest answer to give: “It’s calculation — matrix multiplications — whos
 </thead>
 <tbody>
 <tr>
-<td>Pre-workout</td>
+<td>Pre-training</td>
 <td>University</td>
 <td>Language, facts, reasoning</td>
 <td>Very high ⚠</td>
 </tr>
 <tr>
-<td>Post-workout (RLHF)</td>
+<td>Post-training (RLHF)</td>
 <td>Finishing school</td>
 <td>Usefulness, tone, security</td>
 <td>Average ⚠</td>

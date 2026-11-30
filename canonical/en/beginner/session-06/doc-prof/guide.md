@@ -233,7 +233,7 @@ In **2024**, Europe adopted the first major law in the world specifically on AI:
 
 | Level | Examples | Rule |
 |---|---|---|
-| 🔴 **Unacceptable** | Widespread social scoring of citizens, manipulation of vulnerable people, some mass biometric surveillance | **INTERDIT** |
+| 🔴 **Unacceptable** | Widespread social scoring of citizens, manipulation of vulnerable people, some mass biometric surveillance | **BANNED** |
 | 🟠 **High risk** | AI for recruitment, bank credit, justice, exams, medical devices | **Authorized under strict conditions**: tests, transparency, human control, documentation |
 | 🟡 **Limited risk** | Chatbots, generated images, deepfakes | **Obligation of transparency**: clearly say that it is AI / generated content |
 | 🟢 **Minimal risk** | Spam filter, video game AI, basic recommendations | **Free** (good practices encouraged) |
@@ -304,8 +304,8 @@ Quiz (10 questions) in class or at home. Fixed commented in `quiz/quiz.md`.
 
 - **Public 12–14 years old:** favor the school/telephone/social media examples; simplify the AI ​​Act to “prohibited/highly monitored/must prevent/free”; Court in short version (1 min pleadings).
 - **Adult public:** dig into GDPR (concrete rights, CNIL, how to exercise a right of access), AI at work (employee rights, AI and HR = high risk), and regulatory news ⚠.
-- **1:30 a.m.:** cut the autonomous car mini-debate (mention it in 2 mins) and reduce the Tribunal to 15 mins.
-- **2:30 a.m.:** do two trials (two different cases) by reversing the roles — spectacular to show that we can argue both sides.
+- **1 h 30:** cut the autonomous car mini-debate (mention it in 2 mins) and reduce the Tribunal to 15 mins.
+- **2 h 30:** do two trials (two different cases) by reversing the roles — spectacular to show that we can argue both sides.
 
 ## 6. Pitfalls and difficult questions
 

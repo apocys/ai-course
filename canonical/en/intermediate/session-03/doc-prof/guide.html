@@ -85,7 +85,7 @@ footer { text-align:center; padding:1.4rem; color:#6b7684; font-size:.85rem; bor
 <h1>Teacher guide — Session 3 (Intermediate level)</h1>
 <h1>Structured output, temperature &amp; evaluations</h1>
 <p><strong>Program :</strong> Applied AI — Yann Isola
-<strong>Duration :</strong> 2:00 a.m.
+<strong>Duration :</strong> 2 h
 <strong>Prerequisites:</strong> Sessions 1–2 (anatomy of a prompt, context, system/user roles, API concepts — Application Programming Interface)
 <strong>Source module:</strong> Module 2, part 2</p>
 <hr>
@@ -204,7 +204,7 @@ si erreurs:
 <p>Key points:</p>
 <ul>
 <li>The feedback must be <strong>specific </strong> (“the amount 402 does not match any number in the document”) — a blind retry without feedback almost never converges.</li>
-<li><strong>Always </strong> an attempt cap (2–3) and a human climbing route. Infinite loop = infinite API bill.</li>
+<li><strong>Always </strong> an attempt cap (2–3) and a human escalation route. Infinite loop = infinite API bill.</li>
 <li>Business validations are classic, deterministic, free code: they catch a huge share of semantic errors (negative amounts, future dates, inconsistent totals).</li>
 </ul>
 <p><strong>C3. Quick mini-exercise (5 min).</strong> Orally: “For an expense report extractor, cite 3 business validation rules. » Expected: amount &gt; 0 ; date not in the future; date not earlier than N years; currency ∈ allowed list; VAT ≤ amount including tax; etc.</p>
@@ -297,7 +297,7 @@ If a behavior isn't covered by an evaluation, you don't know if it works. “It 
 <em>Expected: at high volume, 1% failure = daily outages; only the schema constraint (function calling) eliminates the error class.</em></p>
 </li>
 <li>
-<p><strong>The model returns <code>{&quot;montant&quot;: 402}</code> for a receipt of “forty-two euros”. Syntactic or semantic? What parade?</strong>
+<p><strong>The model returns <code>{&quot;montant&quot;: 402}</code> for a receipt of “forty-two euros”. Syntactic or semantic? What safeguard?</strong>
 <em>Expected: semantics; business validation / cross-checking + retry with specific feedback, human escalation if repeated failure.</em></p>
 </li>
 <li>

@@ -21,7 +21,7 @@ level: "🟢 Beginner — from 12 years old, no prerequisites"
 
 - Session 1: **what is AI?**
 - One-sentence answer: *a program that learns from examples, instead of just following hand-written rules.*
-- Question of the day: **okay, but HOW does she learn?**
+- Question of the day: **okay, but HOW does it learn?**
 
 *Moderator note: have the room respond before displaying the definition.*
 
@@ -66,7 +66,7 @@ level: "🟢 Beginner — from 12 years old, no prerequisites"
 | Word | That is to say… |
 |---|---|
 | **Input** (input) | What we give to AI (photo, text, etc.) |
-| **Label** (label) | The correct answer (“chat”, “spam”…) |
+| **Label** (label) | The correct answer (“cat”, “spam”…) |
 | **Error** | The gap between his answer and the correct one |
 
 > **Learn = reduce the error, example after example.**
@@ -99,7 +99,7 @@ level: "🟢 Beginner — from 12 years old, no prerequisites"
 
 ## Slide 9 — Recap: the 3 modes in one table
 
-| Fashion | We give him… | She learns… | Analogy |
+| Mode | We give him… | She learns… | Analogy |
 |---|---|---|---|
 | 👩‍🏫 Supervised | Examples + answers | To predict | The teacher who corrects |
 | 🍬 Unsupervised | Examples only | To group | Sort candy |
@@ -131,7 +131,7 @@ level: "🟢 Beginner — from 12 years old, no prerequisites"
 
 ## Slide 12 — Training vs. use 🏋️⚡
 
-| | 🏋️ Workout | ⚡ Usage (inference) |
+| | 🏋️ Training | ⚡ Usage (inference) |
 |---|---|---|
 | What ? | AI **learns** | The AI ​​**responds** |
 | Duration | Weeks / months | < 1 second |
